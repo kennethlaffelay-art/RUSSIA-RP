@@ -86,21 +86,28 @@ if __name__=="__main__":
         assert "RoadRadar" not in tree and "Закрыть карту" not in tree and "Навигация" not in tree
     map_xml=(root/"map-window.txt").read_text()
     legend_xml=(root/"menu-window.txt").read_text()
+    assert "PlacesView" not in (root/"join-window.txt").read_text()
+    assert "PlacesView" in (root/"minimap-window.txt").read_text()
     assert "Раскрыть легенду" in map_xml
     assert "Свернуть легенду" in legend_xml and "Государственные фракции" in legend_xml
+    for tree in (map_xml,legend_xml):
+        assert "PlacesView" not in tree and "Сервер МОСКВА" not in tree
+    pause=root/"pause-window.txt"
+    if pause.exists():
+        assert "PlacesView" not in pause.read_text()
     closed=(root/"map-closed.txt").read_text()
     assert "SurfaceView" in closed and "легенду" not in closed and "RoadRadar" not in closed
     (root/"scooter-road.json").write_text(json.dumps(checks,indent=2))
     from PIL import ImageDraw, ImageFont
-    labels=[(13,"Автомобиль · фары выключены"),(14,"Автомобиль · фары включены"),
-            (10,"Со скутера · фара выключена"),(11,"Со скутера · фара включена"),
-            (18,"Вывеска магазина"),(7,"Управление транспортом"),(22,"Штатная карта"),(23,"Легенда")]
-    sheet=Image.new("RGB",(1280,4*392),(26,28,35))
+    labels=[("before-game.png","Выбор сервера"),("minimap-before.png","Мини-карта в игре"),
+            ("scene-22.png","Штатная карта"),("scene-23.png","Легенда на штатной карте"),
+            ("scene-18.png","Вывеска магазина"),("scene-7.png","Управление транспортом")]
+    sheet=Image.new("RGB",(1280,3*392),(26,28,35))
     font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",18)
     pen=ImageDraw.Draw(sheet)
-    for i,(frame,title) in enumerate(labels):
+    for i,(file,title) in enumerate(labels):
         x=(i%2)*640;y=(i//2)*392
-        with Image.open(root/f"scene-{frame}.png") as im:
+        with Image.open(root/file) as im:
             sheet.paste(im.convert("RGB").resize((640,360),Image.Resampling.LANCZOS),(x,y+32))
         pen.text((x+12,y+4),title,font=font,fill=(252,252,255))
     sheet.save(root/"Moscow-1.7.36-Android.jpg",quality=91)

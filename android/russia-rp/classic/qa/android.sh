@@ -174,18 +174,25 @@ for n in $(seq 1 660); do
         adb exec-out screencap -p >evidence/minimap-before.png
         snapshot_ui evidence/minimap-window.txt
         if test "${QA_NATIVE_MAP:-0}" = 1; then
-          # The game's radar opens the pause menu, whose map preview opens the map.
-          adb shell input swipe 238 140 238 140 140
-          sleep 1
-          adb exec-out screencap -p >evidence/pause-preview.png
-          snapshot_ui evidence/map-window.txt
-          if ! grep -Fq 'Раскрыть легенду' evidence/map-window.txt; then
-            adb shell input swipe 640 232 640 232 140
-          fi
-          if ! await_legend evidence/map-window.txt 'Раскрыть легенду'; then
-            adb shell input swipe 640 232 640 232 180
-            await_legend evidence/map-window.txt 'Раскрыть легенду' || echo 'Native map opening failed'
-          fi
+          # Classic hides the gameplay HUD before showing the native pause preview.
+          # Wait for that transition before touching the preview (or for a direct map open).
+          for attempt in $(seq 1 12); do
+            snapshot_ui evidence/map-window.txt
+            if grep -Fq 'Раскрыть легенду' evidence/map-window.txt; then break; fi
+            if grep -Fq 'ProgressBar' evidence/map-window.txt; then
+              if test "$attempt" = 3 || test "$attempt" = 7; then
+                adb shell input keyevent KEYCODE_BACK
+              else
+                adb shell input tap 238 140
+              fi
+            else
+              cp evidence/map-window.txt evidence/pause-window.txt
+              adb exec-out screencap -p >evidence/pause-preview.png
+              adb shell input tap 640 230
+            fi
+            sleep 1.2
+          done
+          await_legend evidence/map-window.txt 'Раскрыть легенду' || echo 'Native map opening failed'
         else
           adb shell input tap 238 140
           if ! await_legend evidence/map-window.txt 'Раскрыть легенду'; then
@@ -199,9 +206,16 @@ for n in $(seq 1 660); do
         fi
         await_legend evidence/menu-window.txt 'Свернуть легенду' || echo 'Expanded legend missing; proof will report the failed check'
       elif test "${QA_NATIVE_MAP:-0}" = 1 && test "$stage" = "$(( ${QA_MAP_FIRST:-13} + 2 ))"; then
-        adb shell input swipe 1222 683 1222 683 160
-        sleep 1
-        snapshot_ui evidence/map-closed.txt
+        for action in touch back touch; do
+          if test "$action" = back; then
+            adb shell input keyevent KEYCODE_BACK
+          else
+            adb shell input tap 1222 683
+          fi
+          sleep 1
+          snapshot_ui evidence/map-closed.txt
+          if ! grep -Fq 'легенду' evidence/map-closed.txt; then break; fi
+        done
       fi
     fi
     if test "${QA_MAP_LIFETIME:-0}" = 1 && (( stage >= 17 )); then
