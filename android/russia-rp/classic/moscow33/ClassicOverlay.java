@@ -84,17 +84,21 @@ public final class ClassicOverlay implements Runnable, View.OnAttachStateChangeL
         return Math.round(n * game.getResources().getDisplayMetrics().density);
     }
 
+    private boolean shown(int resourceId) {
+        View view = parent.findViewById(resourceId);
+        return view != null && view.isShown();
+    }
+
     @Override public void run() {
         if (game.isFinishing() || game.isDestroyed() || !parent.isAttachedToWindow()) return;
         long mask = parent.hasWindowFocus() ? visibleSprites() : -1L;
-        View hudLogo = parent.findViewById(0x7f09012e);
         // Classic hides brHudMoney when it switches from gameplay to the pause map preview.
-        View hudMoney = parent.findViewById(0x7f090130);
         boolean inWorld = entered && mask == -1L && parent.hasWindowFocus()
-                && hudMoney != null && hudMoney.isShown();
-        boolean showBadge = inWorld && (hudLogo == null || !hudLogo.isShown());
+                && shown(0x7f090130);
+        boolean showBadge = inWorld && !shown(0x7f09012e);
         badge.setVisibility(showBadge ? View.VISIBLE : View.GONE);
-        places.display(inWorld);
+        // The underlying HUD can already be live behind server, loading and spawn screens.
+        places.display(inWorld && !shown(0x7f0901a3) && !shown(0x7f0901a4) && !shown(0x7f0903bc));
         if (mask != previous) {
             previous = mask;
             if (mask == -1L) {
