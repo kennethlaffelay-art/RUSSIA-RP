@@ -31,35 +31,60 @@ def manifest(data):
     next(e for e in doc.elements() if e.tag=='application').set('label',3,doc.pool.add('RUSSIA RP · МОСКВА HD'))
     return doc.encode()
 
+EDITS = (('RRM9',CACHE),('com.russiarp.moscow',PACKAGE),('1.7.36','1.7.37'),
+         ('moscow-rp-v','moshd9-rp-v'),('moscow-update.json','moshd9-update.json'))
+
+def dex_strings(data):
+    count,table=struct.unpack_from('<II',data,56)
+    for number in range(count):
+        pos=struct.unpack_from('<I',data,table+4*number)[0]
+        while data[pos]&128:pos+=1
+        pos+=1
+        yield data[pos:data.index(0,pos)]
+
 def strings(data):
     out=data
-    for old,new in ((b'RRM9',CACHE.encode()),(b'com.russiarp.moscow',PACKAGE.encode()),
-                    (b'1.7.36',b'1.7.37'),(b'moscow-rp-v',b'moshd9-rp-v'),(b'moscow-update.json',b'moshd9-update.json')):
+    for old,new in EDITS:
         assert len(old)==len(new)
-        out=out.replace(old,new)
+        out=out.replace(old.encode(),new.encode())
     if out==data:return data
+    # ART requires string_ids in sorted UTF-16 order. For ASCII edits, ensure
+    # that every affected pair which was ordered stays ordered.
+    previous_old=previous_new=b''
+    for old,new in zip(dex_strings(data),dex_strings(out)):
+        if (old!=new or previous_old!=previous_new) and previous_old<old and previous_new>=new:
+            raise ValueError('DEX edit needs string-pool reassembly')
+        previous_old,previous_new=old,new
     out=bytearray(out);out[12:32]=hashlib.sha1(out[32:]).digest()
     struct.pack_into('<I',out,8,zlib.adler32(out[12:])&0xffffffff);return out
 
-def compile_config(apk,tool,work):
+def compile_dex(apk,tool,work,name):
     assert hashlib.sha256(tool.read_bytes()).hexdigest()=='56d59c524fc764263ba8d345754d8daf55b1887818b15cd3b594f555d249e2db'
     with ZipFile(work/'input.apk','w') as seed:
         for n in ['AndroidManifest.xml','resources.arsc']:seed.writestr(n,apk.read(n))
-        seed.writestr('classes.dex',apk.read('classes3.dex'))
+        seed.writestr('classes.dex',apk.read(name))
     args=['java','-Xmx1400m','-jar',str(tool)]
     dec=work/'decoded';subprocess.run([*args,'d','-r','-j','2',str(work/'input.apk'),'-o',str(dec)],check=True)
-    apply_render_scale(dec)
-    p=next(dec.rglob('com/wn/blackrussia/BuildConfig.smali'));old=p.read_text()
-    assert 'VERSION_CODE:I = 0x4c' in old
-    p.write_text(old.replace('VERSION_CODE:I = 0x4c','VERSION_CODE:I = 0x4d'))
+    if name=='classes3.dex':
+        apply_render_scale(dec)
+        p=next(dec.rglob('com/wn/blackrussia/BuildConfig.smali'));old=p.read_text()
+        assert 'VERSION_CODE:I = 0x4c' in old
+        p.write_text(old.replace('VERSION_CODE:I = 0x4c','VERSION_CODE:I = 0x4d'))
+    for smali in dec.rglob('*.smali'):
+        original=smali.read_text();changed=original
+        for old,new in EDITS:changed=changed.replace(old,new)
+        if changed!=original:smali.write_text(changed)
     subprocess.run([*args,'b','-j','2',str(dec),'-o',str(work/'config.apk')],check=True)
-    with ZipFile(work/'config.apk') as z:return strings(z.read('classes.dex'))
+    with ZipFile(work/'config.apk') as z:return z.read('classes.dex')
 
 def build(source,assets,apktool,dest):
     with source.open('rb') as s:assert hashlib.file_digest(s,'sha256').hexdigest()==SOURCE
     dest.parent.mkdir(exist_ok=True,parents=True)
     with ZipFile(source) as apk,TemporaryDirectory() as td,ZipFile(dest,'w',compression=8,compresslevel=5) as out:
-        changed={'AndroidManifest.xml':manifest(apk.read('AndroidManifest.xml')),'classes3.dex':compile_config(apk,apktool,Path(td))}
+        changed={'AndroidManifest.xml':manifest(apk.read('AndroidManifest.xml'))}
+        for dex in ('classes3.dex','classes13.dex'):
+            directory=Path(td)/dex;directory.mkdir()
+            changed[dex]=compile_dex(apk,apktool,directory,dex)
         for abi,(expected,offset) in LIBS.items():
             name=f'lib/{abi}/libmultiplayer.so';data=apk.read(name);assert hashlib.sha256(data).hexdigest()==expected
             # CMirrors::RenderReflections compares elapsed game milliseconds to this writable setting.
