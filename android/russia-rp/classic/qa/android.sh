@@ -83,12 +83,12 @@ DOCKER
 docker run --name qa-server --network container:qa-phone -v "$PWD/Server:/input:ro" --tmpfs /stage:rw,exec,size=256m -w /stage -d qa-loopback sh -ec 'cp -a /input/. .; LD_LIBRARY_PATH=qawno qemu-i386 qawno/pawncc gamemodes/plaza.pwn -iqawno/include -ogamemodes/plaza.amx; exec qemu-i386 ./omp-server'
 if test "${EDITION:-baseline}" = candidate; then
   apksigner sign --ks qa.p12 --ks-pass pass:android-test --out old-qa.apk original.apk
-  adb install -g old-qa.apk
-  adb install -r -g client-qa.apk | tee evidence/qa-upgrade.txt
+  adb install --no-incremental -g old-qa.apk
+  adb install --no-incremental -r -g client-qa.apk | tee evidence/qa-upgrade.txt
 else
-  adb install -g client-qa.apk
+  adb install --no-incremental -g client-qa.apk
 fi
-adb install -t recorder/test.apk
+adb install --no-incremental -t recorder/test.apk
 adb shell appops set --uid "$pkg" MANAGE_EXTERNAL_STORAGE allow
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
@@ -130,7 +130,8 @@ for n in $(seq 1 660); do
     adb exec-out screencap -p >"evidence/scene-$stage.png"
     adb shell rm -f "$record_dir/world.png"
     adb shell touch "$record_dir/capture.request"
-    for tick in $(seq 1 18); do
+    for tick in $(seq 1 36); do
+      if test "$tick" = 18; then adb shell touch "$record_dir/capture.request"; fi
       if adb shell test -s "$record_dir/world.png"; then
         adb pull "$record_dir/world.png" "evidence/world-$stage.png" >/dev/null
         break

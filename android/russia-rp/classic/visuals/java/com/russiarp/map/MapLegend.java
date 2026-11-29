@@ -32,6 +32,7 @@ public final class MapLegend extends LinearLayout {
         void setCategoryVisible(String category, boolean visible);
     }
 
+    private final boolean interactive;
     private final TextView header;
     private final ScrollView scroll;
     private final Map<String,TextView> buttons = new LinkedHashMap<>();
@@ -39,6 +40,7 @@ public final class MapLegend extends LinearLayout {
 
     public MapLegend(Context context, OnVisibilityChanged listener) throws IOException, JSONException {
         super(context);
+        interactive = listener != null;
         setOrientation(VERTICAL);
         header = button("Легенда");
         header.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
@@ -72,7 +74,7 @@ public final class MapLegend extends LinearLayout {
             drawable.setBounds(0,0,dp(22),dp(22));
             row.setCompoundDrawables(drawable,null,null,null);
             row.setCompoundDrawablePadding(dp(6));
-            row.setOnClickListener(view -> {
+            if (interactive) row.setOnClickListener(view -> {
                 boolean visible = !row.isSelected();
                 listener.setCategoryVisible(key, visible);
                 select(row,visible);
@@ -90,8 +92,15 @@ public final class MapLegend extends LinearLayout {
     public void bind(Set<String> available, Set<String> hidden) {
         for (Map.Entry<String,TextView> entry : buttons.entrySet()) {
             TextView row = entry.getValue();
-            row.setVisibility(available.contains(entry.getKey()) ? View.VISIBLE : View.GONE);
-            select(row, !hidden.contains(entry.getKey()));
+            boolean present = available.contains(entry.getKey());
+            if (interactive) {
+                row.setVisibility(present ? View.VISIBLE : View.GONE);
+                select(row, !hidden.contains(entry.getKey()));
+            } else {
+                row.setVisibility(View.VISIBLE);
+                row.setAlpha(present ? 1f : .5f);
+                row.setContentDescription(row.getText() + (present ? ", есть на карте" : ""));
+            }
         }
     }
 
