@@ -1,4 +1,4 @@
-"""Render the native 12 by 12 map using the vehicle paths from this cache."""
+"""Render the native 12 by 12 map from the road surfaces in this cache."""
 import re
 import struct
 from io import BytesIO

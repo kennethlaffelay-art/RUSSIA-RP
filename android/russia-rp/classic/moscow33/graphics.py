@@ -38,6 +38,7 @@ def build(root, base, out):
             entry["sprites"]=[id for id,key in SLOTS.values() if entry["key"]==key]
         sheet.save(style/"legend.png");(style/"categories.json").write_text(json.dumps(entries,ensure_ascii=False))
         triangles=projected_roads(root)
+        terrain=style/"terrain";terrain.mkdir(exist_ok=True)
         for manifest in ("assets/classic/weik-stock.json","assets/json/weik-cache.json"):
             files=json.loads(apk.read(manifest))["files"]
             for db in ("gta3","txd"):
@@ -66,13 +67,28 @@ def build(root, base, out):
                     picture=cartography(raw,triangles)
                     proof=out.parent/"map-preview.jpg"
                     picture.resize((1120,1120),Image.Resampling.LANCZOS).save(proof,quality=90)
+                    picture.resize((1024,1024),Image.Resampling.LANCZOS).save(terrain/"overview.webp",quality=89,method=4)
                     def artwork(key):
                         n=int(key[5:]);x=(n%12)*TILE;y=(n//12)*TILE
                         return picture.crop((x,y,x+TILE,y+TILE))
                 else:
                     assert len(source)==len(SLOTS)
                     def artwork(key):return icons[SLOTS[key[6:]][1]]
-                for key,(a,b) in offsets.items():edits.append((a,b,record(artwork(key),source[key])))
+                thumb_source=load("dxt.tmb")
+                thumbs=bytearray(thumb_source);cursor=0
+                for line in lines:
+                    if "affiliate=" in line:continue
+                    key=line.split('"')[1].lower()
+                    tag,w,h,length,marker=struct.unpack_from("<IHHII",thumbs,cursor)
+                    end=cursor+length+12
+                    if key in offsets:
+                        im=artwork(key);a,b=offsets[key];edits.append((a,b,record(im,source[key])))
+                        if db=="gta3":
+                            im.save(terrain/(str(int(key[5:]))+".webp"),quality=91,method=4)
+                        assert marker==0 and length-4==w*h*4
+                        thumbs[cursor+16:end]=im.convert("RGBA").resize((w,h),Image.Resampling.BOX).tobytes()
+                    cursor=end
+                assert cursor==len(thumbs)
                 newdata,newtoc=table(data,toc,edits)
                 def append(ext,old,new,method,payload):
                     h=digest(payload);asset="map33-"+h[:26]+".bin";(graphics/asset).write_bytes(payload)
@@ -82,6 +98,7 @@ def build(root, base, out):
                 for a,b,new in edits:
                     h=digest(new);(tiles/h).write_bytes(new);desc.extend(struct.pack(">QII32s",a,b-a,len(new),bytes.fromhex(h)))
                 append("dxt.dat",data,newdata,"B",bytes(desc));append("dxt.toc",toc,newtoc,"F",newtoc)
+                append("dxt.tmb",thumb_source,bytes(thumbs),"F",bytes(thumbs))
                 if db=="gta3":
                     adjusted=re.sub(rb'(?mi)^"radar\d+"[^\r\n]*',lambda m:re.sub(rb'(width|height)=256',rb'\1=512',m[0]),text)
                     assert adjusted!=text;append("txt",text,adjusted,"F",adjusted)
