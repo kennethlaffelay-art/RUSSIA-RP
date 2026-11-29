@@ -40,18 +40,26 @@ if __name__=="__main__":
             measure(root,10,11,12,(.25,.48,.75,.81),"rider")]
     checks.append(measure(root,13,14,15,(.24,.18,.76,.82),"car"))
     from PIL import ImageChops
-    # Estimate the added light using the same ground pixels with lights off twice.
-    # Report the per-channel gains and distribution along the road for review.
-    frames=[Image.open(root/f"world-{i}.png").convert("RGB") for i in (13,14,15)]
-    gain=ImageChops.darker(ImageChops.subtract(frames[1],frames[0]),ImageChops.subtract(frames[1],frames[2]))
-    w,h=gain.size
-    region=gain.crop((int(w*.25),int(h*.20),int(w*.75),int(h*.76)))
-    lit=[v for v in region.getdata() if min(v)>=12]
-    assert len(lit)>200,"Car has no common RGB road illumination"
-    channels=[sum(v[i] for v in lit)/len(lit) for i in range(3)]
-    print("Car RGB road-light gain",channels,flush=True)
-    if min(channels)/max(channels)<.73:raise ValueError("Visible ground tint on car")
-    checks[-1]["rgbGain"]=channels
+    samples=[(1,2,3,(.28,.29,.72,.53)),(4,5,6,(.32,.42,.75,.68)),
+             (10,11,12,(.25,.48,.75,.81)),(13,14,15,(.25,.20,.75,.76))]
+    for check,(before,on,after,box) in zip(checks,samples):
+        frames=[Image.open(root/f"world-{i}.png").convert("RGB") for i in (before,on,after)]
+        gain=ImageChops.darker(ImageChops.subtract(frames[1],frames[0]),ImageChops.subtract(frames[1],frames[2]))
+        w,h=gain.size
+        region=gain.crop(tuple(round(s*f) for f,s in zip(box,(w,h,w,h))))
+        lit=[v for v in region.getdata() if min(v)>=12]
+        assert len(lit)>200,("Missing headlight projection",check["name"])
+        channels=[sum(v[i] for v in lit)/len(lit) for i in range(3)]
+        check["rgbGain"]=channels
+        print(check["name"],"RGB road-light gain",channels,flush=True)
+        if min(channels)/max(channels)<.73:raise ValueError("Visible road tint in "+check["name"])
+        if check["name"]=="car":
+            def coverage(top,bottom):
+                band=gain.crop((w//3,round(h*top),2*w//3,round(h*bottom))).convert("L")
+                return sum(band.histogram()[10:])/(band.width*band.height)
+            near,far=coverage(.36,.7),coverage(.06,.24)
+            check["nearCoverage"],check["farCoverage"]=near,far
+            assert far<max(.004,near*.10),("Beam extends beyond the near road",near,far)
     for stage,wanted in [(17,["point 55 -102 632"]),(18,["point 55 -102 632"]),(19,[]),
                          (20,["point 55 -119 660"]),(21,[])]:
         for i in range(1,4):
