@@ -17,46 +17,49 @@ def projected_roads(root):
     allowed = np.array([i for i,n in enumerate(names) if PAVEMENT.match(n.upper())])
     if not len(allowed): raise ValueError("Missing driving-surface definitions")
     ids={}
-    for ide in (root/"data/maps").rglob("*.ide"):
+    for ide in root.rglob("*.ide"):
         for row in ide.read_text("latin1").splitlines():
             fields=row.lower().split(",")
             if len(fields)>=4 and fields[0].strip().isdigit():ids[int(fields[0])]=fields[1].strip()
     locations=defaultdict(list)
-    for p in (root/"data/maps").glob("*.ipl"):
+    for p in root.rglob("*.ipl"):
         if p.stem.lower().startswith(("interior","paths")):continue
         for row in p.read_text("latin1").splitlines():
             f=[x.strip() for x in row.split(",")]
             if len(f)==11 and f[0].isdigit() and f[2]=="0":
                 locations[f[1].lower()].append(tuple(map(float,f[3:10])))
     shapes={}
-    with (root/"texdb/gta3.img").open("rb") as bank:
-        index=img_index(bank)
-        for name,(at,size) in index.items():
-            if not name.endswith((".col",".ipl")):continue
-            bank.seek(at);data=bank.read(size)
-            if name.endswith(".ipl"):
-                if data[:4]!=b"bnry" or "interior" in name:continue
-                count=struct.unpack_from("<I",data,4)[0]
-                start=struct.unpack_from("<I",data,32)[0]
-                if start+count*40>size:raise ValueError("Invalid IPL "+name)
-                for *transform,model,interior,lod in struct.iter_unpack("<7fiii",data[start:start+count*40]):
-                    if interior&255==0 and model in ids:locations[ids[model]].append(transform)
-                continue
-            pos=0
-            while data[pos:pos+4] in (b"COLL",b"COL2",b"COL3",b"COL4"):
-                length=struct.unpack_from("<I",data,pos+4)[0]+8
-                if length<80 or pos+length>len(data):raise ValueError("Invalid collision record "+name)
-                if data[pos:pos+4]!=b"COLL":
-                    model=data[pos+8:pos+30].split(b"\0")[0].decode("latin1").lower()
-                    faces=struct.unpack_from("<H",data,pos+76)[0]
-                    vo,fo=struct.unpack_from("<II",data,pos+96)
-                    if faces and vo and fo:
-                        face=np.frombuffer(data,dtype=np.dtype([('idx','<u2',(3,)),('mat','u1'),('light','u1')]),count=faces,offset=pos+4+fo)
-                        selected=face['idx'][np.isin(face['mat'],allowed)]
-                        if len(selected):
-                            vertices=np.frombuffer(data,dtype='<i2',count=3*(1+int(selected.max())),offset=pos+4+vo).reshape(-1,3)/128.
-                            shapes[model]=vertices[selected]
-                pos+=length
+    for archive in sorted((root/"texdb").glob("*.img")):
+        with archive.open("rb") as bank:
+            index=img_index(bank)
+            print(archive.name, len(index), [n for n in index if n.endswith(".col")][:6], [n for n in index if n.endswith(".ipl")][:6],flush=True)
+            for name,(at,size) in index.items():
+                if not name.endswith((".col",".ipl")):continue
+                bank.seek(at);data=bank.read(size)
+                if name.endswith(".ipl"):
+                    if data[:4]!=b"bnry" or "interior" in name:continue
+                    count=struct.unpack_from("<I",data,4)[0]
+                    start=struct.unpack_from("<I",data,32)[0]
+                    if start+count*40>size:raise ValueError("Invalid IPL "+name)
+                    for *transform,model,interior,lod in struct.iter_unpack("<7fiii",data[start:start+count*40]):
+                        if interior&255==0 and model in ids:locations[ids[model]].append(transform)
+                    continue
+                pos=0
+                while data[pos:pos+4] in (b"COLL",b"COL2",b"COL3",b"COL4"):
+                    length=struct.unpack_from("<I",data,pos+4)[0]+8
+                    if length<80 or pos+length>len(data):raise ValueError("Invalid collision record "+name)
+                    if data[pos:pos+4]!=b"COLL":
+                        model=data[pos+8:pos+30].split(b"\0")[0].decode("latin1").lower()
+                        faces=struct.unpack_from("<H",data,pos+76)[0]
+                        vo,fo=struct.unpack_from("<II",data,pos+96)
+                        if faces and vo and fo:
+                            face=np.frombuffer(data,dtype=np.dtype([('idx','<u2',(3,)),('mat','u1'),('light','u1')]),count=faces,offset=pos+4+fo)
+                            selected=face['idx'][np.isin(face['mat'],allowed)]
+                            if len(selected):
+                                vertices=np.frombuffer(data,dtype='<i2',count=3*(1+int(selected.max())),offset=pos+4+vo).reshape(-1,3)/128.
+                                shapes[model]=vertices[selected]
+                    pos+=length
+    print("Common models",len(set(shapes)&set(locations)),list(shapes)[:18],flush=True)
     result=[]
     for model,transforms in locations.items():
         if model not in shapes or model.startswith("lod"):continue
