@@ -17,11 +17,14 @@ jobs:
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: 46252798878
-          github-token: ${{ github.token }}
-          name: moscow37-immutable-inputs
+      - name: Fetch the pinned release and original Weik cache
+        run: |
+          curl -fsSL --retry 3 https://github.com/sunshineq1/cash-samp-russia/releases/download/v1.0/Weik.zip -o Weik.zip
+          curl -fsSL --retry 3 https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moscow-rp-v1.7.36/RUSSIA-RP-1.7.36.apk -o Moscow.apk
+          sha256sum -c <<'HASHES'
+          090aaaf02b2697e8a6945cf4e0a82aa28c459a85d426f7a3a038e0aa8871050b  Weik.zip
+          3cda786e89c1e83c7664bc1dd1bb4f5b7510861998cb45b40230b8904e986453  Moscow.apk
+          HASHES
       - name: Compile both cache variants and APK
         run: |
           set -eu
@@ -63,6 +66,7 @@ jobs:
         with:
           name: hd-sign-03
           path: part-03
+          if-no-files-found: ignore
           compression-level: 0
       - uses: actions/upload-artifact@v4
         with:
@@ -107,7 +111,7 @@ jobs:
           apksigner sign --ks "$RUNNER_TEMP/initial-qa.p12" --ks-pass pass:android-test --out "$RUNNER_TEMP/moscow.apk" unsigned/hd-unsigned.apk
           curl -fsSL --retry 3 https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moscow-rp-v1.7.36/RUSSIA-RP-1.7.36.apk -o "$RUNNER_TEMP/previous36.apk"
           bash android/russia-rp/classic/qa/android.sh
-          ANDROID_SERIAL=127.0.0.1:5555 python3 android/russia-rp/classic/graphics37/verify_device.py "$RUNNER_TEMP/winter/evidence" checks
+          ANDROID_SERIAL=127.0.0.1:5555 python3 android/russia-rp/classic/graphics37/verify_device.py "$RUNNER_TEMP/winter/evidence" checks/output
       - uses: actions/upload-artifact@v4
         if: always()
         with:
