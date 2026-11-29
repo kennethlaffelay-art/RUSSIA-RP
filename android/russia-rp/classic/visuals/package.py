@@ -34,9 +34,14 @@ def edit_smali(root):
     s=game.read_text()
     begin=s.index('.method public onCreate(Landroid/os/Bundle;)V')
     end=s.index('.end method',begin)
-    s=s[:begin]+once(s[begin:end],'    return-void','''    invoke-static {p0}, Lcom/russiarp/map/ClassicOverlay;->attach(Landroid/app/Activity;)V
-
-    return-void''')+s[end:]
+    method=s[begin:end]
+    anchor='    return-void\n\n    :catch_0'
+    method=once(method,anchor,'    invoke-static {p0}, Lcom/russiarp/map/ClassicOverlay;->attach(Landroid/app/Activity;)V\n\n'+anchor)
+    s=s[:begin]+method+s[end:]
+    begin=s.index('.method private hideLoadingScreen()V')
+    end=s.index('.end method',begin)
+    method=once(s[begin:end],'    return-void','    invoke-static {p0}, Lcom/russiarp/map/ClassicOverlay;->worldReady(Landroid/app/Activity;)V\n\n    return-void')
+    s=s[:begin]+method+s[end:]
     game.write_text(s)
     path=root/'smali_classes11/com/russiarp/ui/ServerMark.smali'
     s=once(path.read_text(),'const v2, 0x7f070197','const v2, 0x7f0701a7')
@@ -110,6 +115,12 @@ def pack(base, cache, tools, output):
                 n=entry.filename
                 if re.fullmatch(r'META-INF/(MANIFEST\.MF|[^/]+\.(SF|RSA|EC|DSA))',n,re.I):continue
                 raw=files.pop(n) if n in files else apk.read(n)
+                if n.endswith('/libmultiplayer.so'):
+                    message='{FFFFFF}Клиент {D68B60}RUSSIA RP{FFFFFF} запущен'.encode('cp1251')
+                    new=('{D68B60}Клиент RUSSIA RP '+VERSION).encode('cp1251')
+                    assert len(new)<=len(message)
+                    raw=once(raw,message+b'\0',new.ljust(len(message),b'\0')+b'\0')
+                    raw=once(raw,b'RUSSIA RP 1.7.31%.0s',b'RUSSIA RP 1.7.32%.0s')
                 put(n,raw,entry.compress_type)
             for n,raw in sorted(files.items()):put(n,raw,0 if n.endswith('.so') else 8)
         with ZipFile(temp/'output.apk') as check:

@@ -8,6 +8,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.Toast;
 import java.util.Collections;
 import java.util.HashSet;
@@ -18,7 +19,19 @@ public final class ClassicOverlay implements Runnable, View.OnAttachStateChangeL
     private final Activity game;
     private final FrameLayout parent;
     private final MapLegend legend;
+    private final ImageView badge;
+    private boolean entered;
     private long previous = -1;
+    private static final String TAG = "rrp.classic.overlay";
+
+    public static void worldReady(Activity activity) {
+        activity.runOnUiThread(() -> {
+            View owner = activity.getWindow().getDecorView().findViewWithTag(TAG);
+            if (owner != null && owner.getTag(0x7f09012e) instanceof ClassicOverlay) {
+                ((ClassicOverlay)owner.getTag(0x7f09012e)).entered = true;
+            }
+        });
+    }
 
     public static void attach(Activity activity) {
         try {
@@ -47,6 +60,17 @@ public final class ClassicOverlay implements Runnable, View.OnAttachStateChangeL
         layout.topMargin = dp(10);
         layout.bottomMargin = dp(12);
         parent.addView(legend, layout);
+        legend.setTag(TAG);
+        legend.setTag(0x7f09012e, this);
+        badge = new ImageView(activity);
+        badge.setImageResource(0x7f0701a7);
+        badge.setContentDescription("Сервер МОСКВА ×4");
+        badge.setVisibility(View.GONE);
+        FrameLayout.LayoutParams corner = new FrameLayout.LayoutParams(dp(116),dp(29),
+                Gravity.BOTTOM | Gravity.START);
+        corner.leftMargin = dp(8);
+        corner.bottomMargin = dp(12);
+        parent.addView(badge,corner);
         legend.addOnAttachStateChangeListener(this);
         parent.post(this);
     }
@@ -58,6 +82,10 @@ public final class ClassicOverlay implements Runnable, View.OnAttachStateChangeL
     @Override public void run() {
         if (game.isFinishing() || game.isDestroyed() || !parent.isAttachedToWindow()) return;
         long mask = parent.hasWindowFocus() ? visibleSprites() : -1L;
+        View hudLogo = parent.findViewById(0x7f09012e);
+        boolean showBadge = entered && mask == -1L && parent.hasWindowFocus()
+                && (hudLogo == null || !hudLogo.isShown());
+        badge.setVisibility(showBadge ? View.VISIBLE : View.GONE);
         if (mask != previous) {
             previous = mask;
             if (mask == -1L) {
