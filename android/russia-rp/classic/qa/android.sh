@@ -102,7 +102,11 @@ if test "${EDITION:-baseline}" = candidate; then
 elif test "${EDITION:-baseline}" = moscow; then
   source "$classic/moscow/coexist.sh"
 elif test "${EDITION:-baseline}" = moscow-hd; then
-  source "$classic/graphics37/device-install.sh"
+  if test "${QA_SLIM:-0}" = 1; then
+    source "$classic/lite38/install-test.sh"
+  else
+    source "$classic/graphics37/device-install.sh"
+  fi
 else
   adb install --no-incremental -g client-qa.apk
 fi
@@ -112,6 +116,9 @@ adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 adb shell settings put secure immersive_mode_confirmations confirmed
 if [[ "${EDITION:-baseline}" != moscow && "${EDITION:-baseline}" != moscow-hd ]]; then adb push Weik/. "/sdcard/$root/" >push.log; fi
+if test "${QA_SLIM:-0}" = 1; then
+  source "$classic/lite38/download-test.sh"
+fi
 adb shell am instrument -w com.russiarp.qa.capture/com.russiarp.qa.CacheUpgrade >evidence/cache-upgrade.txt 2>&1
 cat evidence/cache-upgrade.txt
 grep -Fq 'verified offline, zero archive requests' evidence/cache-upgrade.txt
