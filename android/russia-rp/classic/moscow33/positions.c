@@ -60,23 +60,15 @@ JNIEXPORT jint JNICALL Java_com_russiarp_map_PlacesView_positions(JNIEnv *e,jcla
 // system as the collision-derived tiles. One shared snapshot drives both views.
 JNIEXPORT jint JNICALL Java_com_russiarp_map_RoadRadar_readWorld(JNIEnv *e,jclass cl,jfloatArray result) {
     static Vec3 (*player)(int);
-    static const unsigned char *focus,*players;
     static const unsigned char *gpsEnabled;
     if (!load_api() || *area!=0 || (*e)->GetArrayLength(e,result)<4+250*3) return -1;
-    if (!player || !focus || !players) {
+    if (!player) {
         void *g=dlopen("libGame.so",RTLD_NOW|RTLD_NOLOAD);
-        player=dlsym(g,"_Z15FindPlayerCoorsi");focus=dlsym(g,"_ZN6CWorld13PlayerInFocusE");
-        players=dlsym(g,"_ZN6CWorld7PlayersE");
-        if (!player || !focus || !players) return -1;
+        player=dlsym(g,"_Z15FindPlayerCoorsi");
+        if (!player) return -1;
     }
-    unsigned slot=*focus;
-    if(slot>=2)return -1;
-    uintptr_t actor=0;
-    memcpy(&actor,players+slot*(sizeof(void*)==8?472:404),sizeof(actor));
-    if(!actor)return -1;
-    // This accessor handles a missing vehicle or a despawn on its own. The
-    // separate game heading accessor requires a live pedestrian even at startup.
-    Vec3 p=player((int)slot);
+    // The game's accessor selects its active player pool and handles despawn.
+    Vec3 p=player(-1);
     if(!isfinite(p.x)||!isfinite(p.y)||!isfinite(p.z))return -1;
     if(!gpsEnabled) {
         void *mp=dlopen("libmultiplayer.so",RTLD_NOW|RTLD_NOLOAD);

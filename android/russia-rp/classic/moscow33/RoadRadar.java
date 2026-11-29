@@ -180,7 +180,7 @@ final class RoadRadar extends View {
                 hasPosition=true;
             }else hasPosition=false;
         }
-        if(count<0 || (!full && live[2]>0f)){postInvalidateDelayed(120);return;}
+        if(!full && (count<0 || live[2]>0f)){postInvalidateDelayed(120);return;}
         if(!full && now-lastHudLookup>1800){lastHudLookup=now;findHud(parent);}
         if(!full||follow){centerX=live[0];centerY=live[1];}
         geometry();
@@ -203,10 +203,13 @@ final class RoadRadar extends View {
             float x=sx(live[4+i*3]),y=sy(live[5+i*3]);
             if(kind!=null && x>=left-size && x<=right+size && y>=top-size && y<=bottom+size)icon(c,kind,x,y,size);
         }
+        if(hasPosition){
         c.save();c.translate(sx(live[0]),sy(live[1]));c.rotate(bearing);
         float s=full?dp(7):Math.max(dp(5),radius*.1f);pointer.reset();pointer.moveTo(0,-s);pointer.lineTo(s*.74f,s*.82f);pointer.lineTo(0,s*.48f);pointer.lineTo(-s*.74f,s*.82f);pointer.close();
         paint.setColor(0xff22232b);paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(dp(2));c.drawPath(pointer,paint);
-        paint.setStyle(Paint.Style.FILL);paint.setColor(0xffffcd57);c.drawPath(pointer,paint);c.restore();c.restore();
+        paint.setStyle(Paint.Style.FILL);paint.setColor(0xffffcd57);c.drawPath(pointer,paint);c.restore();
+        }
+        c.restore();
         if(!full){paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(dp(1));paint.setColor(0xe3dddded);c.drawCircle(cx,cy,radius,paint);paint.setStyle(Paint.Style.FILL);}
         postInvalidateDelayed(full?120:80);
     }
@@ -214,6 +217,7 @@ final class RoadRadar extends View {
         if(passThrough || (!mini && !full) || (!full && live[2]>0f))return false;
         float x=e.getX(),y=e.getY();int action=e.getActionMasked();
         if(action==MotionEvent.ACTION_DOWN) {
+            geometry();
             if(!full && (x-cx)*(x-cx)+(y-cy)*(y-cy)>radius*radius)return false;
             downX=previousX=x;downY=previousY=y;didScale=false;
         }

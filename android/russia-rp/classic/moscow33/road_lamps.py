@@ -1,4 +1,4 @@
-"""Generate two neutral low-beam textures and extend each supported cache chain."""
+"""Generate two colour-corrected low-beam textures and extend each supported cache chain."""
 import hashlib
 import json
 import math
@@ -43,7 +43,9 @@ def mask(width, height, paired):
                           for center in ((-.25,.25) if paired else (0.,)))
             value = round(228*min(1.,profile)*envelope)
             if x in (0,width-1) or y in (0,height-1):value=0
-            pixels.extend((value,value,value,255))
+            # The winter road pass multiplies the channels by its warm night grade.
+            # The raster stores BGRX. Balance the projected light after that pass.
+            pixels.extend((value,round(value*.77),round(value*.60),255))
     return bytes(pixels)
 
 
