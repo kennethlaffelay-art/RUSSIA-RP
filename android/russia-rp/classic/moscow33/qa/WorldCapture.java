@@ -28,6 +28,19 @@ public final class WorldCapture extends Instrumentation {
             for(int i=0;i<g.getChildCount();i++)visible(g.getChildAt(i),out);
         }
     }
+    private static void readMarkers(Activity game,StringBuilder out){
+        try{
+            Class<?> radar=Class.forName("com.russiarp.map.RoadRadar",true,game.getClassLoader());
+            java.lang.reflect.Method sample=radar.getDeclaredMethod("readWorld",float[].class);
+            sample.setAccessible(true);
+            float[] points=new float[754];
+            int count=(int)sample.invoke(null,(Object)points);
+            for(int i=0;i<count;i++){
+                int j=4+3*i;out.append("point ").append((int)points[j+2]).append(' ')
+                  .append(Math.round(points[j])).append(' ').append(Math.round(points[j+1])).append('\n');
+            }
+        }catch(ReflectiveOperationException ex){throw new IllegalStateException(ex);}
+    }
     @Override public void onCreate(Bundle args) { super.onCreate(args); start(); }
 
     @Override public void onStart() {
@@ -58,7 +71,7 @@ public final class WorldCapture extends Instrumentation {
                 }
                 if(new File(dir,"ui.request").delete()) {
                     StringBuilder tree=new StringBuilder();
-                    runOnMainSync(()->visible(game.getWindow().getDecorView(),tree));
+                    runOnMainSync(()->{visible(game.getWindow().getDecorView(),tree);readMarkers(game,tree);});
                     File part=new File(dir,"ui.part");
                     try(FileOutputStream f=new FileOutputStream(part)){f.write(tree.toString().getBytes("UTF-8"));}
                     if(!part.renameTo(new File(dir,"ui.txt")))throw new java.io.IOException("UI dump");

@@ -166,18 +166,24 @@ for n in $(seq 1 660); do
       adb shell dumpsys SurfaceFlinger --list >evidence/surfaces.txt
     fi
     if test "${QA_MAP_PROBE:-0}" = 1; then
-      if test "$stage" = 13; then
+      if test "$stage" = "${QA_MAP_FIRST:-13}"; then
         adb exec-out screencap -p >evidence/minimap-before.png
         adb shell input tap 238 140
         if ! await_legend evidence/map-window.txt 'Раскрыть легенду'; then
           adb shell input tap 238 140
           await_legend evidence/map-window.txt 'Раскрыть легенду'
         fi
-      elif test "$stage" = 14; then
+      elif test "$stage" = "$(( ${QA_MAP_FIRST:-13} + 1 ))"; then
         read -r header_x header_y < <(map_header evidence/map-window.txt)
         adb shell input tap "$header_x" "$header_y"
         await_legend evidence/menu-window.txt 'Свернуть легенду' 
       fi
+    fi
+    if test "${QA_MAP_LIFETIME:-0}" = 1 && (( stage >= 17 )); then
+      for sample in 1 2 3; do
+        snapshot_ui "evidence/markers-$stage-$sample.txt"
+        sleep .2
+      done
     fi
     adb exec-out screencap -p >"evidence/scene-$stage.png"
     adb shell rm -f "$record_dir/world.png"
