@@ -83,15 +83,29 @@ JNIEXPORT jint JNICALL Java_com_russiarp_map_PlacesView_positions(JNIEnv *e,jcla
 // system as the collision-derived tiles. One shared snapshot drives both views.
 JNIEXPORT jint JNICALL Java_com_russiarp_map_RoadRadar_readWorld(JNIEnv *e,jclass cl,jfloatArray result) {
     static Vec3 (*player)(int);
-    static float (*heading)(int);
+    static const unsigned char *focus,*players;
+    static const unsigned char *gpsEnabled;
     if (!load_api() || *area!=0 || (*e)->GetArrayLength(e,result)<4+250*3) return -1;
-    if (!player || !heading) {
+    if (!player || !focus || !players) {
         void *g=dlopen("libGame.so",RTLD_NOW|RTLD_NOLOAD);
-        player=dlsym(g,"_Z15FindPlayerCoorsi");heading=dlsym(g,"_Z17FindPlayerHeadingi");
-        if (!player || !heading) return -1;
+        player=dlsym(g,"_Z15FindPlayerCoorsi");focus=dlsym(g,"_ZN6CWorld13PlayerInFocusE");
+        players=dlsym(g,"_ZN6CWorld7PlayersE");
+        if (!player || !focus || !players) return -1;
     }
-    Vec3 p=player(-1);
-    float out[4+250*3]={p.x,p.y,heading(-1),p.z};
+    unsigned slot=*focus;
+    if(slot>=2)return -1;
+    uintptr_t actor=0;
+    memcpy(&actor,players+slot*(sizeof(void*)==8?472:404),sizeof(actor));
+    if(!actor)return -1;
+    // This accessor handles a missing vehicle or a despawn on its own. The
+    // separate game heading accessor requires a live pedestrian even at startup.
+    Vec3 p=player((int)slot);
+    if(!isfinite(p.x)||!isfinite(p.y)||!isfinite(p.z))return -1;
+    if(!gpsEnabled) {
+        void *mp=dlopen("libmultiplayer.so",RTLD_NOW|RTLD_NOLOAD);
+        if(mp)gpsEnabled=dlsym(mp,"_ZN3GPS7enabledE");
+    }
+    float out[4+250*3]={p.x,p.y,gpsEnabled && *gpsEnabled ? 1.f:0.f,p.z};
     int stride=sizeof(void*)==8?48:40, off=sizeof(void*)==8?40:36, n=0;
     for(int i=0;i<250;i++) {
         const unsigned char *raw=traces+i*stride;

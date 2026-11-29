@@ -21,7 +21,7 @@ final class RoadRadar extends View {
     private final String[] kinds;
     private final FrameLayout parent;
     private final MapLegend legend;
-    private final TextView close;
+    private final TextView close,navigation;
     private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
     private final RectF rect=new RectF();
     private final Path circle=new Path(),pointer=new Path();
@@ -31,7 +31,8 @@ final class RoadRadar extends View {
     private final Set<String> available=new HashSet<>();
     private final ExecutorService loader=Executors.newSingleThreadExecutor();
     private final ScaleGestureDetector pinch;
-    private boolean full,mini,follow=true,didScale;
+    private boolean full,mini,follow=true,didScale,passThrough,hasPosition;
+    private float lastPlayerX,lastPlayerY,bearing;
     private int count;
     private float zoom=1,centerX,centerY,cx,cy,scale,radius,previousX,previousY,downX,downY;
     private long snapshotTime,lastTap;
@@ -66,7 +67,13 @@ final class RoadRadar extends View {
         close=new TextView(a);close.setText("×");close.setTextColor(Color.WHITE);close.setTextSize(26);
         close.setContentDescription("Закрыть карту");close.setGravity(Gravity.CENTER);close.setBackgroundColor(0xca202128);
         lp=new FrameLayout.LayoutParams(dp(46),dp(46),Gravity.TOP|Gravity.END);lp.rightMargin=dp(10);lp.topMargin=dp(8);
-        p.addView(close,lp);close.setOnClickListener(v->open(false));close.setVisibility(GONE);setVisibility(GONE);
+        p.addView(close,lp);
+        navigation=new TextView(a);navigation.setText("Навигация");navigation.setTextColor(Color.WHITE);
+        navigation.setTextSize(15);navigation.setGravity(Gravity.CENTER);navigation.setBackgroundColor(0xca202128);
+        FrameLayout.LayoutParams navLayout=new FrameLayout.LayoutParams(dp(110),dp(46),Gravity.TOP|Gravity.END);
+        navLayout.topMargin=dp(8);navLayout.rightMargin=dp(62);p.addView(navigation,navLayout);
+        navigation.setVisibility(GONE);navigation.setOnClickListener(v->openNavigation());
+        close.setOnClickListener(v->open(false));close.setVisibility(GONE);setVisibility(GONE);
     }
     private int dp(float v){return Math.round(v*getResources().getDisplayMetrics().density);}
     boolean isOpen(){return full;}
@@ -81,9 +88,20 @@ final class RoadRadar extends View {
             zoom=1;follow=false;centerX=centerY=0;bringToFront();requestFocus();
             available.clear();Collections.addAll(available,kinds);
             for(int i=0;i<count;i++){String key=legend.categoryFor((int)live[6+i*3]);if(key!=null)available.add(key);}
-            legend.bind(available,Collections.emptySet());legend.setExpanded(false);legend.bringToFront();close.bringToFront();
+            legend.bind(available,Collections.emptySet());legend.setExpanded(false);legend.bringToFront();close.bringToFront();navigation.bringToFront();
         } else clearFocus();
-        legend.setVisibility(value?VISIBLE:GONE);close.setVisibility(value?VISIBLE:GONE);invalidate();
+        legend.setVisibility(value?VISIBLE:GONE);close.setVisibility(value?VISIBLE:GONE);navigation.setVisibility(value?VISIBLE:GONE);invalidate();
+    }
+    private void openNavigation() {
+        open(false);geometry();
+        final float x=cx,y=cy;final long stamp=SystemClock.uptimeMillis();
+        passThrough=true;
+        try{
+            for(int action:new int[]{MotionEvent.ACTION_DOWN,MotionEvent.ACTION_UP}){
+                MotionEvent e=MotionEvent.obtain(stamp,SystemClock.uptimeMillis(),action,x,y,0);
+                try{parent.dispatchTouchEvent(e);}finally{e.recycle();}
+            }
+        }finally{passThrough=false;}
     }
     @Override public boolean onKeyUp(int key,KeyEvent e) {
         if(full && (key==KeyEvent.KEYCODE_BACK || key==KeyEvent.KEYCODE_ESCAPE)){open(false);return true;}
@@ -130,8 +148,17 @@ final class RoadRadar extends View {
     @Override protected void onDraw(Canvas c) {
         if(!mini && !full)return;
         long now=SystemClock.uptimeMillis();
-        if(now-snapshotTime>70){count=readWorld(live);snapshotTime=now;}
-        if(count<0)return;
+        if(now-snapshotTime>70){
+            count=readWorld(live);snapshotTime=now;
+            if(count>=0) {
+                float dx=live[0]-lastPlayerX,dy=live[1]-lastPlayerY;
+                if(hasPosition && dx*dx+dy*dy>.04f && dx*dx+dy*dy<2500)
+                    bearing=(float)Math.toDegrees(Math.atan2(dx,dy));
+                if(!hasPosition || dx*dx+dy*dy>.04f){lastPlayerX=live[0];lastPlayerY=live[1];}
+                hasPosition=true;
+            }else hasPosition=false;
+        }
+        if(count<0 || (!full && live[2]>0f))return;
         if(!full && now-lastHudLookup>1800){lastHudLookup=now;findHud(parent);}
         if(!full||follow){centerX=live[0];centerY=live[1];}
         geometry();
@@ -160,7 +187,7 @@ final class RoadRadar extends View {
                   (kind.equals(kinds[k]) || (id==42 && kinds[k].equals("media")))){duplicate=true;break;}
             if(!duplicate){float x=sx(px),y=sy(py);if(x>=left-size && x<=right+size && y>=top-size && y<=bottom+size)icon(c,kind,x,y,size);}
         }
-        c.save();c.translate(sx(live[0]),sy(live[1]));c.rotate(-(float)Math.toDegrees(live[2]));
+        c.save();c.translate(sx(live[0]),sy(live[1]));c.rotate(bearing);
         float s=full?dp(7):Math.max(dp(5),radius*.1f);pointer.reset();pointer.moveTo(0,-s);pointer.lineTo(s*.74f,s*.82f);pointer.lineTo(0,s*.48f);pointer.lineTo(-s*.74f,s*.82f);pointer.close();
         paint.setColor(0xff22232b);paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(dp(2));c.drawPath(pointer,paint);
         paint.setStyle(Paint.Style.FILL);paint.setColor(0xffffcd57);c.drawPath(pointer,paint);c.restore();c.restore();
@@ -168,7 +195,7 @@ final class RoadRadar extends View {
         postInvalidateDelayed(full?120:80);
     }
     @Override public boolean onTouchEvent(MotionEvent e) {
-        if(!mini && !full)return false;
+        if(passThrough || (!mini && !full) || (!full && live[2]>0f))return false;
         float x=e.getX(),y=e.getY();int action=e.getActionMasked();
         if(action==MotionEvent.ACTION_DOWN) {
             if(!full && (x-cx)*(x-cx)+(y-cy)*(y-cy)>radius*radius)return false;
