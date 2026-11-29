@@ -1,0 +1,50 @@
+name: Moscow 1.7.33 build
+on:
+  push:
+    branches: [release/moscow-1.7.33]
+    paths: ['.github/workflows/moscow33-build.yml','android/russia-rp/classic/moscow33/*.java','android/russia-rp/classic/moscow33/*.c','android/russia-rp/classic/moscow33/package33.py','android/russia-rp/classic/moscow33/lighting.py','android/russia-rp/classic/moscow33/places.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46223080506
+          name: moscow33-graphics
+          github-token: ${{ github.token }}
+          path: graphics
+      - name: Compile map and package update over 1.7.32
+        run: |
+          set -euo pipefail
+          src=android/russia-rp/classic/moscow33
+          curl -fsSL --retry 3 https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moscow-rp-v1.7.32/RUSSIA-RP-1.7.32.apk -o old.apk
+          mkdir -p compiled/classes compiled/dex dist
+          curl -fsSL --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o compiled/apktool.jar
+          api="$ANDROID_HOME/platforms/android-35/android.jar"
+          bt="$ANDROID_HOME/build-tools/35.0.0"
+          ndk=$(find "$ANDROID_HOME/ndk" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          cc="$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          for abi in arm64-v8a armeabi-v7a; do
+            case "$abi" in arm64-v8a) tool=aarch64-linux-android26-clang ;; *) tool=armv7a-linux-androideabi26-clang ;; esac
+            mkdir -p "compiled/lib/$abi"
+            "$cc/$tool" -shared -fPIC -O2 -Wl,-z,max-page-size=16384,-soname,librrpclassicmap.so android/russia-rp/classic/visuals/native/legend.c "$src/positions.c" -ldl -o "compiled/lib/$abi/librrpclassicmap.so"
+          done
+          javac -source 8 -target 8 -cp "$api" -d compiled/classes "$src"/*.java
+          jar cf compiled/map.jar -C compiled/classes .
+          "$bt/d8" --min-api 26 --lib "$api" --output compiled/dex compiled/map.jar
+          pip install -q Pillow
+          python "$src/package33.py" old.apk graphics compiled dist/moscow.apk
+          "$bt/zipalign" -c -P 16 4 dist/moscow.apk
+          "$bt/aapt" dump badging dist/moscow.apk > metadata.txt
+          head -1 metadata.txt
+          grep -q "versionCode='73' versionName='1.7.33'" metadata.txt
+          cp "$bt/lib/apksigner.jar" dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moscow33-unsigned
+          path: dist/
+          compression-level: 0
