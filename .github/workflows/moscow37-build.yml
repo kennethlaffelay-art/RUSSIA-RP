@@ -1,0 +1,71 @@
+name: Build Moscow HD winter graphics
+on:
+  push:
+    branches: [release/moscow-1.7.37]
+    paths:
+      - '.github/workflows/moscow37-build.yml'
+      - 'android/russia-rp/classic/graphics37/*.py'
+      - 'android/russia-rp/classic/graphics37/*.c'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46252798878
+          github-token: ${{ github.token }}
+          name: moscow37-immutable-inputs
+      - name: Compile both cache variants and APK
+        run: |
+          set -eu
+          unzip -q Weik.zip 'Weik/texdb/*/*.dxt.*' 'Weik/texdb/*/*.txt' 'Weik/texdb/loader_skin/*.etc.*' 'Weik/data/timecyc.dat' 'Weik/data/colorcycle.dat' 'Weik/loader/BR_Nebo_*'
+          rm Weik.zip
+          curl -fsSL --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o apktool.jar
+          python -m venv env
+          env/bin/pip -q install Pillow==12.2.0 numpy==2.2.6 scipy==1.15.3
+          src=android/russia-rp/classic/graphics37
+          OPENBLAS_NUM_THREADS=1 env/bin/python "$src/build.py" Moscow.apk Weik output
+          env/bin/python "$src/package_hd.py" Moscow.apk output apktool.jar dist/hd-unsigned.apk
+          bt="$ANDROID_HOME/build-tools/35.0.0"
+          "$bt/zipalign" -c -P 16 4 dist/hd-unsigned.apk
+          "$bt/aapt" dump badging dist/hd-unsigned.apk >package.txt
+          head -1 package.txt | grep -F "name='com.russiarp.moshd9' versionCode='77' versionName='1.7.37'"
+          sha256sum dist/hd-unsigned.apk >unsigned.sha256
+          split -b 160M -d dist/hd-unsigned.apk part-
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hd-unsigned-package
+          path: dist/hd-unsigned.apk
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hd-sign-00
+          path: part-00
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hd-sign-01
+          path: part-01
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hd-sign-02
+          path: part-02
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hd-sign-03
+          path: part-03
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hd-build-checks
+          path: |
+            output/*.json
+            output/*.jpg
+            unsigned.sha256

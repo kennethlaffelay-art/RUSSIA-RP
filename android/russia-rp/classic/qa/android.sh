@@ -33,12 +33,13 @@ pkg=com.russiarp.winter27.classic
 if test "${EDITION:-baseline}" = moscow; then pkg=com.russiarp.moscow; fi
 root=Weik
 if test "${EDITION:-baseline}" = moscow; then root=RRM9; fi
+if test "${EDITION:-baseline}" = moscow-hd; then pkg=com.russiarp.moshd9; root=RMHD; fi
 app=original.apk
 mkdir -p recorder
 fetch https://storage.googleapis.com/r8-releases/raw/8.3.37/r8.jar recorder/r8.jar
 if test "${EDITION:-baseline}" = candidate; then
   app="$RUNNER_TEMP/classic-candidate.apk"
-elif test "${EDITION:-baseline}" = moscow; then
+elif [[ "${EDITION:-baseline}" = moscow || "${EDITION:-baseline}" = moscow-hd ]]; then
   app="$RUNNER_TEMP/moscow.apk"
 fi
 python3 "$src/qa/stage.py" Weik original.apk cache20.zip
@@ -91,6 +92,8 @@ if test "${EDITION:-baseline}" = candidate; then
   adb install --no-incremental -r -g client-qa.apk | tee evidence/qa-upgrade.txt
 elif test "${EDITION:-baseline}" = moscow; then
   source "$classic/moscow/coexist.sh"
+elif test "${EDITION:-baseline}" = moscow-hd; then
+  source "$classic/graphics37/device-install.sh"
 else
   adb install --no-incremental -g client-qa.apk
 fi
@@ -99,7 +102,7 @@ adb shell appops set --uid "$pkg" MANAGE_EXTERNAL_STORAGE allow
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 adb shell settings put secure immersive_mode_confirmations confirmed
-if test "${EDITION:-baseline}" != moscow; then adb push Weik/. "/sdcard/$root/" >push.log; fi
+if [[ "${EDITION:-baseline}" != moscow && "${EDITION:-baseline}" != moscow-hd ]]; then adb push Weik/. "/sdcard/$root/" >push.log; fi
 adb shell am instrument -w com.russiarp.qa.capture/com.russiarp.qa.CacheUpgrade >evidence/cache-upgrade.txt 2>&1
 cat evidence/cache-upgrade.txt
 grep -Fq 'verified offline, zero archive requests' evidence/cache-upgrade.txt
@@ -224,6 +227,10 @@ for n in $(seq 1 660); do
         sleep .2
       done
     fi
+    if [[ "${EDITION:-baseline}" = moscow-hd && "$stage" = 3 ]]; then
+      adb shell screenrecord --size 960x540 --bit-rate 3000000 --time-limit 5 /sdcard/motion.mp4
+      adb pull /sdcard/motion.mp4 evidence/motion.mp4
+    fi
     adb exec-out screencap -p >"evidence/scene-$stage.png"
     adb shell rm -f "$record_dir/world.png"
     adb shell touch "$record_dir/capture.request"
@@ -300,3 +307,4 @@ if test "${EDITION:-baseline}" = moscow; then
   cat evidence/classic-cache-after-moscow.txt
   grep -Fq 'verified offline, zero archive requests' evidence/classic-cache-after-moscow.txt
 fi
+
