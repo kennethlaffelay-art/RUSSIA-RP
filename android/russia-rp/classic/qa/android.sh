@@ -68,8 +68,8 @@ fetch https://github.com/katursis/Pawn.RakNet/releases/download/1.6.0-omp/pawnra
 echo '0cdc9690ea421dead02560f6c550c68ea17540d00a27eed4c8b6e3b0841afbe6  plates-qa.tar.gz' | sha256sum -c -
 tar xOf plates-qa.tar.gz pawnraknet.so >Server/components/pawnraknet.so
 tar xOf plates-qa.tar.gz Pawn.RakNet.inc >Server/qawno/include/Pawn.RakNet.inc
-cp "$src/qa/plaza.pwn" Server/gamemodes/
-expected_frames=38
+cp "${QA_ROUTE:-$src/qa/plaza.pwn}" Server/gamemodes/plaza.pwn
+expected_frames=${QA_FRAMES:-38}
 python3 - <<'PY'
 from pathlib import Path
 import json
@@ -166,13 +166,14 @@ wait "$recorder_pid"
 grep -q 'INSTRUMENTATION_CODE: -1' evidence/recorder.txt
 test "${#seen[@]}" = "$expected_frames"
 for ((frame=0; frame<expected_frames; frame++)); do test -s "evidence/world-$frame.png"; done
-test "$(sha256sum evidence/scene-*.png | cut -d' ' -f1 | sort -u | wc -l)" -ge 7
+test "$(sha256sum evidence/scene-*.png | cut -d' ' -f1 | sort -u | wc -l)" -ge "${QA_MIN_UNIQUE:-7}"
 
-python3 - <<'PYTEST'
+QA_FRAMES=$expected_frames python3 - <<'PYTEST'
 from pathlib import Path
 from PIL import Image, ImageStat
 frames=sorted(Path("evidence").glob("world-*.png"))
-assert len(frames)==38
+import os
+assert len(frames)==int(os.environ['QA_FRAMES'])
 for p in frames:
     with Image.open(p) as im:
         low=im.convert("L").resize((128,72))

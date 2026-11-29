@@ -1,0 +1,88 @@
+name: Moscow 1.7.33 signed Android test and release
+on:
+  push:
+    branches: [release/moscow-1.7.33]
+    paths: ['.github/workflows/moscow33-test.yml','android/russia-rp/classic/moscow33/release/**','android/russia-rp/classic/moscow33/scooter.pwn','android/russia-rp/classic/moscow33/proof.py','android/russia-rp/classic/qa/android.sh']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test-release:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d43bfceae78820197bedd8f70e296f63751c8a0
+          path: reference
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46223531392
+          github-token: ${{ github.token }}
+          name: moscow33-unsigned
+          path: unsigned
+      - name: Restore the signed update and download its released predecessor
+        run: |
+          data=android/russia-rp/classic/moscow33/release
+          for name in moscow; do
+            echo "$(jq -r --arg n "$name" '.[$n].unsigned' "$data/checksums.json")  unsigned/$name.apk" | sha256sum -c -
+            zstd -qd --long=28 --patch-from="unsigned/$name.apk" "$data/$name.zst" -o "$RUNNER_TEMP/$name.apk"
+            echo "$(jq -r --arg n "$name" '.[$n].signed' "$data/checksums.json")  $RUNNER_TEMP/$name.apk" | sha256sum -c -
+          done
+          curl -fsSL --retry 3 https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moscow-rp-v1.7.32/RUSSIA-RP-1.7.32.apk -o "$RUNNER_TEMP/upgrade-fixture.apk"
+          echo "aad9a3774fb232f855beb72adaf3070ee1fb7524f8a83e8cce5745f9386665d9  $RUNNER_TEMP/upgrade-fixture.apk" | sha256sum -c -
+      - name: Verify installation, shared Weik cache and native gameplay on ARM64
+        env:
+          EDITION: moscow
+          QA_ROUTE: ${{ github.workspace }}/android/russia-rp/classic/moscow33/scooter.pwn
+          QA_FRAMES: '9'
+          QA_MIN_UNIQUE: '5' 
+        run: bash android/russia-rp/classic/qa/android.sh
+      - name: Measure road illumination and verify all installed texture banks
+        env:
+          ANDROID_SERIAL: 127.0.0.1:5555
+        run: python3 android/russia-rp/classic/moscow33/proof.py "$RUNNER_TEMP/winter/evidence" "$RUNNER_TEMP/moscow.apk"
+      - name: Prepare verified download and updater metadata
+        run: |
+          mkdir -p distribution
+          mv "$RUNNER_TEMP/moscow.apk" distribution/RUSSIA-RP-1.7.33.apk
+          jq '{format:1,package:"com.russiarp.moscow",versionName:"1.7.33",size:.moscow.size,sha256:.moscow.signed}' android/russia-rp/classic/moscow33/release/checksums.json >distribution/moscow-update.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moscow33-signed-distribution
+          path: distribution/
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: moscow33-android-evidence
+          path: ${{ runner.temp }}/winter/evidence/
+  publish:
+    needs: test-release
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: moscow33-signed-distribution
+          path: distribution
+      - name: Publish the verified Moscow Android client
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          cd distribution
+          tag=moscow-rp-v1.7.33
+          apk=RUSSIA-RP-1.7.33.apk
+          expected=$(jq -r .sha256 moscow-update.json)
+          echo "$expected  $apk" | sha256sum -c -
+          if gh release view "$tag" >/dev/null 2>&1; then
+            actual=$(gh release view "$tag" --json assets --jq '.assets[] | select(.name=="RUSSIA-RP-1.7.33.apk") | .digest')
+            test "$actual" = "sha256:$expected"
+          else
+            gh release create "$tag" "$apk" moscow-update.json --target "$COMMIT" --latest=false --title 'RUSSIA RP · МОСКВА 1.7.33' --notes 'Обновление клиента МОСКВА с версии 1.7.32. Более детальная карта, точки из серверного мода, оформление меток и свет фар скутера. Существующий кеш МОСКВЫ находится в RRM9, исходный кеш Classic 9 — в Weik.'
+          fi
