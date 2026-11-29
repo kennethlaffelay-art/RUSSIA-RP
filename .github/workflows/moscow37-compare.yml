@@ -1,0 +1,51 @@
+name: Previous Moscow client on the HD winter test route
+on:
+  push:
+    branches: [release/moscow-1.7.37]
+    paths: ['.github/workflows/moscow37-compare.yml']
+permissions:
+  contents: read
+jobs:
+  previous:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d43bfceae78820197bedd8f70e296f63751c8a0
+          path: reference
+      - name: Run the released Moscow 1.7.36 client on the matching camera route
+        env:
+          EDITION: moscow
+          QA_DRIVE_CAPTURE: '1'
+          QA_FRAMES: '8'
+          QA_MAP_FIRST: '5'
+          QA_NATIVE_MAP: '1'
+          QA_MAP_PROBE: '1'
+          QA_CAPTURE_ACK: '1'
+          QA_MIN_UNIQUE: '5'
+          QA_ROUTE: ${{ github.workspace }}/android/russia-rp/classic/graphics37/winter_route.pwn
+          QA_CAPTURE: ${{ github.workspace }}/android/russia-rp/classic/moscow33/qa/WorldCapture.java
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y ffmpeg
+          origin=https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download
+          for version in 32 35 36; do
+            curl -fsSL --retry 3 "$origin/moscow-rp-v1.7.$version/RUSSIA-RP-1.7.$version.apk" -o "$RUNNER_TEMP/v$version.apk"
+          done
+          cd "$RUNNER_TEMP"
+          sha256sum -c <<'HASHES'
+          aad9a3774fb232f855beb72adaf3070ee1fb7524f8a83e8cce5745f9386665d9  v32.apk
+          f461a3a40147d2cdb89ae440245b528191c51b6590885bfd38450dd4e7285275  v35.apk
+          3cda786e89c1e83c7664bc1dd1bb4f5b7510861998cb45b40230b8904e986453  v36.apk
+          HASHES
+          mv v32.apk upgrade-fixture.apk
+          mv v36.apk moscow.apk
+          export QA_BRIDGE_APK="$RUNNER_TEMP/v35.apk"
+          bash "$GITHUB_WORKSPACE/android/russia-rp/classic/qa/android.sh"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hd-baseline-evidence
+          path: ${{ runner.temp }}/winter/evidence

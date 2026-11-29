@@ -227,9 +227,8 @@ for n in $(seq 1 660); do
         sleep .2
       done
     fi
-    if [[ "${EDITION:-baseline}" = moscow-hd && "$stage" = 3 ]]; then
-      adb shell screenrecord --size 960x540 --bit-rate 3000000 --time-limit 5 /sdcard/motion.mp4
-      adb pull /sdcard/motion.mp4 evidence/motion.mp4
+    if [[ "$stage" = 3 && ( "${EDITION:-baseline}" = moscow-hd || "${QA_DRIVE_CAPTURE:-0}" = 1 ) ]]; then
+      python3 "$classic/graphics37/qa/drive.py" evidence/motion.mp4
     fi
     adb exec-out screencap -p >"evidence/scene-$stage.png"
     adb shell rm -f "$record_dir/world.png"
