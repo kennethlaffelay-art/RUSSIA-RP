@@ -26,18 +26,23 @@ def headlights(original,abi,name):
         # DoHeadLightReflectionSingle: 9 m half-length places the bright core
         # close to the front wheel. The previous 18 m put it far down the road.
         replace(0x6b4c04,"1050261e","1050241e")
+        # Limit the single lamp on reflective snow while retaining the nearby footprint.
+        for address,reg in [(0x6b4c54,4),(0x6b4c58,5),(0x6b4c5c,6)]:
+            replace(address,struct.pack("<I",0x52800000+(168<<5)+reg).hex(),
+                    struct.pack("<I",0x52800000+(96<<5)+reg).hex())
     elif name=="Game":
         replace(0x5b9d7a,"51d0","00bf")
         replace(0x5b9db6,"2fdd","00bf")
         replace(0x590c54,"f3ee020a","f2ee020a")
+        replace(0x590c72,"a823","6023")
     elif abi=="arm64-v8a":
         # The multiplayer renderer already limits the shadow to nearby vehicles.
         # Keep the distance cutoff, remove the extra camera-facing test and
-        # retain 87.5% of the lamp's RGB instead of 49% on the normal camera.
+        # keep half of the lamp RGB on the normal camera to protect reflective snow.
         replace(0x1c50a8,"6cfaff54","1f2003d5")
         replace(0x1c50b4,"08299c52","08008052")
-        replace(0x1c50bc,"48dfa772","08eca772")
+        replace(0x1c50bc,"48dfa772","08e0a772")
     else:
         replace(0x13343c,"a4dc","00bf")
-        replace(0x13349c,"48e1fa3e",struct.pack("<f",.875).hex())
+        replace(0x13349c,"48e1fa3e",struct.pack("<f",.5).hex())
     return bytes(out)

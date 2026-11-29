@@ -78,3 +78,27 @@ JNIEXPORT jint JNICALL Java_com_russiarp_map_PlacesView_positions(JNIEnv *e,jcla
     (*e)->SetFloatArrayRegion(e,output,0,placed*4,out);
     return placed;
 }
+
+// Player position and current streamed objects are in the same world coordinate
+// system as the collision-derived tiles. One shared snapshot drives both views.
+JNIEXPORT jint JNICALL Java_com_russiarp_map_RoadRadar_readWorld(JNIEnv *e,jclass cl,jfloatArray result) {
+    static Vec3 (*player)(int);
+    static float (*heading)(int);
+    if (!load_api() || *area!=0 || (*e)->GetArrayLength(e,result)<4+250*3) return -1;
+    if (!player || !heading) {
+        void *g=dlopen("libGame.so",RTLD_NOW|RTLD_NOLOAD);
+        player=dlsym(g,"_Z15FindPlayerCoorsi");heading=dlsym(g,"_Z17FindPlayerHeadingi");
+        if (!player || !heading) return -1;
+    }
+    Vec3 p=player(-1);
+    float out[4+250*3]={p.x,p.y,heading(-1),p.z};
+    int stride=sizeof(void*)==8?48:40, off=sizeof(void*)==8?40:36, n=0;
+    for(int i=0;i<250;i++) {
+        const unsigned char *raw=traces+i*stride;
+        if(!(raw[off+1]&2) || raw[off]<2 || raw[off]>63)continue;
+        memcpy(out+4+n*3,raw+8,sizeof(float)*2);
+        out[6+n*3]=raw[off];n++;
+    }
+    (*e)->SetFloatArrayRegion(e,result,0,4+n*3,out);
+    return n;
+}
