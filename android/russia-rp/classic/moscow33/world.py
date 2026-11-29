@@ -8,6 +8,7 @@ import numpy as np
 from resources import img_index
 
 PAVEMENT = re.compile(r'^(?:TARMAC|CONCRETE_PAVEMENT|GRAVEL|PAVEMENT|PAVED|ROAD|CARPARK|RUMBLE_STRIP)')
+ROAD_MODEL = re.compile(r"(road|dorog|asfalt|trass|most[0-9_])", re.I)
 WORLD_FILE = re.compile(r'^map\d+_stream\d+\.ipl$',re.I)
 
 
@@ -40,8 +41,8 @@ def projected_roads(root):
                 if name.endswith(".ipl"):
                     if data[:4]!=b"bnry" or "interior" in name:continue
                     count=struct.unpack_from("<I",data,4)[0]
-                    start=struct.unpack_from("<I",data,32)[0]
-                    if start+count*40>size:raise ValueError("Invalid IPL "+name)
+                    start=struct.unpack_from("<I",data,28)[0]
+                    if start<32 or start+count*40>size:raise ValueError("Invalid IPL "+name)
                     for *transform,model,interior,lod in struct.iter_unpack("<7fiii",data[start:start+count*40]):
                         if interior&255==0 and model in ids:locations[ids[model]].append(transform)
                     continue
@@ -66,7 +67,7 @@ def projected_roads(root):
                         vo,fo=struct.unpack_from("<II",data,pos+96)
                         if faces and vo and fo:
                             face=np.frombuffer(data,dtype=np.dtype([('idx','<u2',(3,)),('mat','u1'),('light','u1')]),count=faces,offset=pos+4+fo)
-                            selected=face['idx'][np.isin(face['mat'],allowed)]
+                            selected=face['idx'] if ROAD_MODEL.search(model) else face['idx'][np.isin(face['mat'],allowed)]
                             if len(selected):
                                 vertices=np.frombuffer(data,dtype='<i2',count=3*(1+int(selected.max())),offset=pos+4+vo).reshape(-1,3)/128.
                                 shapes[model]=vertices[selected]
@@ -84,7 +85,7 @@ def projected_roads(root):
             areas=np.abs(np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0])[:,2])
             visible=(areas>1.2)&(areas<120000)
             if np.any(visible):result.append(t[visible,:,:2]+np.array([x,y]))
-    if not result:raise ValueError(f"No road geometry: {len(locations)} placements, {len(shapes)} collision meshes, surfaces {names[:12]}")
+    if len(result)<50:raise ValueError(f"No road geometry: {len(locations)} placements, {len(shapes)} collision meshes, surfaces {names[:12]}")
     triangles=np.concatenate(result)
     print("Real map pavement:",len(triangles),"triangles in",len(result),"instances",flush=True)
     return triangles
