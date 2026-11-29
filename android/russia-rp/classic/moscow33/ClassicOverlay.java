@@ -21,7 +21,7 @@ public final class ClassicOverlay implements Runnable, View.OnAttachStateChangeL
     private final MapLegend legend;
     private final ImageView badge;
     private final PlacesView places;
-    private final RoadRadar radar;
+    private static native void installShopLabels();
     private boolean entered;
     private long previous = -1;
     private static final String TAG = "rrp.classic.overlay";
@@ -44,6 +44,7 @@ public final class ClassicOverlay implements Runnable, View.OnAttachStateChangeL
         }
         try {
             System.loadLibrary("rrpclassicmap");
+            installShopLabels();
             if(activity.getWindow().getDecorView().findViewWithTag(TAG)==null)new ClassicOverlay(activity);
         } catch (Exception | UnsatisfiedLinkError error) {
             Log.w("Classic", "Легенда карты недоступна", error);
@@ -75,7 +76,6 @@ public final class ClassicOverlay implements Runnable, View.OnAttachStateChangeL
         corner.leftMargin = dp(8);
         corner.bottomMargin = dp(12);
         parent.addView(badge,corner);
-        radar=new RoadRadar(activity,parent);
         legend.addOnAttachStateChangeListener(this);
         parent.post(this);
     }
@@ -91,8 +91,7 @@ public final class ClassicOverlay implements Runnable, View.OnAttachStateChangeL
         boolean showBadge = entered && mask == -1L && parent.hasWindowFocus()
                 && (hudLogo == null || !hudLogo.isShown());
         badge.setVisibility(showBadge ? View.VISIBLE : View.GONE);
-        radar.visible(entered && mask==-1L && parent.hasWindowFocus());
-        places.display(!radar.isOpen() && entered && parent.hasWindowFocus() && mask==-1L);
+        places.display(entered && parent.hasWindowFocus() && mask==-1L);
         if (mask != previous) {
             previous = mask;
             if (mask == -1L) {

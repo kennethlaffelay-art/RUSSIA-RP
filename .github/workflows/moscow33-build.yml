@@ -1,8 +1,8 @@
-name: Moscow 1.7.35 build
+name: Moscow 1.7.36 build
 on:
   push:
-    branches: [release/moscow-1.7.35]
-    paths: ['.github/workflows/moscow33-build.yml','android/russia-rp/classic/moscow33/*.java','android/russia-rp/classic/moscow33/*.c','android/russia-rp/classic/moscow33/package33.py','android/russia-rp/classic/moscow33/lighting.py','android/russia-rp/classic/moscow33/road_lamps.py','android/russia-rp/classic/moscow33/places.json']
+    branches: [release/moscow-1.7.36]
+    paths: ['.github/workflows/moscow33-build.yml','android/russia-rp/classic/moscow33/*.java','android/russia-rp/classic/moscow33/*.c','android/russia-rp/classic/moscow33/*.cpp','android/russia-rp/classic/moscow33/package33.py','android/russia-rp/classic/moscow33/lighting.py','android/russia-rp/classic/moscow33/road_lamps.py','android/russia-rp/classic/moscow33/places.json']
 permissions:
   contents: read
   actions: read
@@ -34,7 +34,11 @@ jobs:
           for abi in arm64-v8a armeabi-v7a; do
             case "$abi" in arm64-v8a) tool=aarch64-linux-android26-clang ;; *) tool=armv7a-linux-androideabi26-clang ;; esac
             mkdir -p "compiled/lib/$abi"
-            "$cc/$tool" -shared -fPIC -O2 -Wl,-z,max-page-size=16384,-soname,librrpclassicmap.so android/russia-rp/classic/visuals/native/legend.c "$src/positions.c" -ldl -o "compiled/lib/$abi/librrpclassicmap.so"
+            out="compiled/lib/$abi"
+            unzip -p old.apk "lib/$abi/libshadowhook.so" > "$out/libshadowhook.so"
+            "$cc/$tool" -O2 -fPIC -c android/russia-rp/classic/visuals/native/legend.c -o "$out/legend.o"
+            "$cc/$tool" -O2 -fPIC -c "$src/positions.c" -o "$out/positions.o"
+            "$cc/${tool}++" -shared -O2 -fPIC -std=c++17 -static-libstdc++ -fvisibility=hidden -Wl,-z,max-page-size=16384,-soname,librrpclassicmap.so "$src/shop_labels.cpp" "$out/legend.o" "$out/positions.o" -L"$out" -lshadowhook -ldl -llog -o "$out/librrpclassicmap.so"
           done
           javac -source 8 -target 8 -cp "$api" -d compiled/classes "$src"/*.java
           jar cf compiled/map.jar -C compiled/classes .
@@ -44,10 +48,10 @@ jobs:
           "$bt/zipalign" -c -P 16 4 dist/moscow.apk
           "$bt/aapt" dump badging dist/moscow.apk > metadata.txt
           head -1 metadata.txt
-          grep -q "versionCode='75' versionName='1.7.35'" metadata.txt
+          grep -q "versionCode='76' versionName='1.7.36'" metadata.txt
           cp "$bt/lib/apksigner.jar" dist/
       - uses: actions/upload-artifact@v4
         with:
-          name: moscow35-unsigned
+          name: moscow36-unsigned
           path: dist/
           compression-level: 0

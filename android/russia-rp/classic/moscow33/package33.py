@@ -43,7 +43,7 @@ def badge(raw):
 
 def dex_version(raw):
     if b"1.7.32" not in raw:return raw
-    data=bytearray(raw.replace(b"1.7.32",b"1.7.35"))
+    data=bytearray(raw.replace(b"1.7.32",b"1.7.36"))
     data[12:32]=hashlib.sha1(data[32:]).digest()
     struct.pack_into("<I",data,8,zlib.adler32(data[12:])&0xffffffff)
     return bytes(data)
@@ -56,9 +56,9 @@ def build(base,graphics,compiled,destination):
     with ZipFile(base) as apk:
         doc=Doc(apk.read("AndroidManifest.xml"));root=doc.elements()[0]
         assert root.get("versionCode")==72 and doc.pool.values[root.get("package")]=="com.russiarp.moscow"
-        root.set("versionCode",16,75);root.set("versionName",3,doc.pool.add("1.7.35"))
+        root.set("versionCode",16,76);root.set("versionName",3,doc.pool.add("1.7.36"))
         edits={"AndroidManifest.xml":doc.encode(),"res/SJ.webp":badge(apk.read("res/SJ.webp")),
-               "classes12.dex":(compiled/"dex/classes.dex").read_bytes(),"assets/classic9/places.json":(here/"places.json").read_bytes()}
+               "classes12.dex":(compiled/"dex/classes.dex").read_bytes()}
         # BuildConfig contains the numeric version in addition to the name.
         apktool=compiled/"apktool.jar"
         assert hashlib.sha256(apktool.read_bytes()).hexdigest()=="56d59c524fc764263ba8d345754d8daf55b1887818b15cd3b594f555d249e2db"
@@ -71,11 +71,12 @@ def build(base,graphics,compiled,destination):
         cfg=next(decoded.rglob("com/wn/blackrussia/BuildConfig.smali"))
         source=cfg.read_text()
         assert "VERSION_CODE:I = 0x48" in source
-        cfg.write_text(source.replace("VERSION_CODE:I = 0x48","VERSION_CODE:I = 0x4b"))
+        cfg.write_text(source.replace("VERSION_CODE:I = 0x48","VERSION_CODE:I = 0x4c"))
         output=compiled/"config-new.apk";subprocess.run([*command,"b","-j","2",str(decoded),"-o",str(output)],check=True)
         with ZipFile(output) as assembled:edits["classes3.dex"]=dex_version(assembled.read("classes.dex"))
         for p in graphics.rglob("*"):
-            if p.is_file():edits[p.relative_to(graphics).as_posix()]=p.read_bytes()
+            if p.is_file() and "terrain" not in p.relative_to(graphics).parts:
+                edits[p.relative_to(graphics).as_posix()]=p.read_bytes()
         categories=json.loads(edits["assets/classic9/categories.json"])
         for category in categories:
             category["sprites"]=[id for id,key in SLOTS.values() if key==category["key"]]
@@ -93,7 +94,7 @@ def build(base,graphics,compiled,destination):
                 key=f"lib/{abi}/lib{name}.so";data=headlights(apk.read(key),abi,name)
                 if name=="multiplayer":
                     assert data.count(b"1.7.32")==2
-                    data=data.replace(b"1.7.32-Classic.9\0",b"1.7.35\0"+bytes(len(b"-Classic.9"))).replace(b"1.7.32%.0s",b"1.7.35%.0s")
+                    data=data.replace(b"1.7.32-Classic.9\0",b"1.7.36\0"+bytes(len(b"-Classic.9"))).replace(b"1.7.32%.0s",b"1.7.36%.0s")
                     assert len(data)==len(apk.read(key))
                 edits[key]=data
             path="lib/"+abi+"/librrpclassicmap.so";edits[path]=(compiled/path).read_bytes()

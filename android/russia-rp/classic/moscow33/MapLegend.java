@@ -53,7 +53,7 @@ public final class MapLegend extends LinearLayout {
         LinearLayout list = new LinearLayout(context);
         list.setOrientation(VERTICAL);
         scroll.addView(list);
-        addView(scroll, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
+        addView(scroll, new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
 
         StringBuilder json = new StringBuilder();
         Bitmap sheet;
