@@ -1,0 +1,128 @@
+name: Verify and publish the offline-signed Moscow HD client
+on:
+  push:
+    branches: [release/moscow-1.7.37]
+    paths:
+      - '.github/workflows/moscow37-release.yml'
+      - 'android/russia-rp/classic/graphics37/signature/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d43bfceae78820197bedd8f70e296f63751c8a0
+          path: reference
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46254820192
+          github-token: ${{ github.token }}
+          name: hd-unsigned-package
+          path: unsigned
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46254820192
+          github-token: ${{ github.token }}
+          name: hd-build-checks
+          path: checks
+      - name: Verify the public release signature
+        run: |
+          jar="$RUNNER_TEMP/apksigner.jar"
+          if test -n "${ANDROID_HOME:-}" && test -f "$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar"; then
+            cp "$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" "$jar"
+          else
+            curl -fsSL --retry 3 https://dl.google.com/android/repository/build-tools_r35_linux.zip -o "$RUNNER_TEMP/bt35.zip"
+            unzip -p "$RUNNER_TEMP/bt35.zip" '*/lib/apksigner.jar' >"$jar"
+          fi
+          echo "00ef9948f843fe395d2440ae3ef41405b8040a6d5d46493bd1902ac0ee6deae7  $jar" | sha256sum -c -
+          python3 android/russia-rp/classic/moscow33/finalize_apk.py unsigned/hd-unsigned.apk "$jar" android/russia-rp/classic/graphics37/signature "$RUNNER_TEMP/moscow.apk"
+          java -jar "$jar" verify --print-certs "$RUNNER_TEMP/moscow.apk" | grep 09dd7a70838e74aa3aeb75354288eb8eb6533e8b7da147b9664161d64dec397f
+          rm -r unsigned
+          curl -fsSL --retry 3 https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moscow-rp-v1.7.36/RUSSIA-RP-1.7.36.apk -o "$RUNNER_TEMP/previous36.apk"
+          echo "3cda786e89c1e83c7664bc1dd1bb4f5b7510861998cb45b40230b8904e986453  $RUNNER_TEMP/previous36.apk" | sha256sum -c -
+      - name: Import existing Weik and drive using the native Android render surface
+        env:
+          EDITION: moscow-hd
+          QA_FRAMES: '8'
+          QA_MAP_FIRST: '5'
+          QA_NATIVE_MAP: '1'
+          QA_MAP_PROBE: '1'
+          QA_CAPTURE_ACK: '1'
+          QA_MIN_UNIQUE: '5'
+          QA_ROUTE: ${{ github.workspace }}/android/russia-rp/classic/graphics37/winter_route.pwn
+          QA_CAPTURE: ${{ github.workspace }}/android/russia-rp/classic/moscow33/qa/WorldCapture.java
+          ANDROID_SERIAL: 127.0.0.1:5555
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y ffmpeg
+          bash android/russia-rp/classic/qa/android.sh
+          python3 android/russia-rp/classic/graphics37/verify_device.py "$RUNNER_TEMP/winter/evidence" checks/output
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46254972181
+          github-token: ${{ github.token }}
+          name: hd-baseline-evidence
+          path: previous
+      - name: Package verified download and matching update channel
+        run: |
+          mkdir distribution
+          python3 android/russia-rp/classic/graphics37/qa/compare.py previous "$RUNNER_TEMP/winter/evidence" distribution/Moscow-HD-Comparison.jpg
+          cp "$RUNNER_TEMP/winter/evidence/"{Moscow-HD-Android.jpg,motion.mp4,device.json} distribution/
+          mv "$RUNNER_TEMP/moscow.apk" distribution/RUSSIA-RP-1.7.37.apk
+          cp checks/output/{map.jpg,materials.jpg} distribution/
+          jq '{format:1,package:"com.russiarp.moshd9",versionName:"1.7.37",size:.moscow.size,sha256:.moscow.signed}' android/russia-rp/classic/graphics37/signature/checksums.json >distribution/moshd9-update.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hd37-public-distribution
+          path: distribution
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hd37-release-evidence
+          path: ${{ runner.temp }}/winter/evidence
+  publish:
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hd37-public-distribution
+          path: distribution
+      - name: Publish verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          cd distribution
+          tag=moshd9-rp-v1.7.37
+          apk=RUSSIA-RP-1.7.37.apk
+          expected=$(jq -r .sha256 moshd9-update.json)
+          echo "$expected  $apk" | sha256sum -c -
+          title='RUSSIA RP · МОСКВА HD 1.7.37'
+          notes='Отдельная HD-версия с новым сертификатом. Импортирует кеш Weik в RMHD. Переработаны материалы, штатная карта, небо и зимнее освещение. Увеличено разрешение 3D-кадра и сокращён интервал обновления отражений.'
+          rid=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -r --arg tag "$tag" '.[] | select(.tag_name==$tag) | .id')
+          if test -z "$rid"; then
+            rid=$(gh api --method POST "repos/$GH_REPO/releases" -f tag_name="$tag" -f target_commitish="$COMMIT" -f name="$title" -f body="$notes" -F draft=true --jq .id)
+          fi
+          if test "$(gh api "repos/$GH_REPO/releases/$rid" --jq .draft)" = true; then
+            for asset in *; do
+              hash="sha256:$(sha256sum "$asset" | cut -d' ' -f1)"
+              published=$(gh api "repos/$GH_REPO/releases/$rid/assets" | jq -r --arg name "$asset" '.[] | select(.name==$name) | .digest')
+              if test -z "$published"; then
+                gh api --method POST -H "Content-Type: application/octet-stream" "https://uploads.github.com/repos/$GH_REPO/releases/$rid/assets?name=$asset" --input "$asset" --silent
+              fi
+              gh api "repos/$GH_REPO/releases/$rid/assets" | jq -e --arg asset "$asset" --arg digest "$hash" 'any(.[]; .name==$asset and .digest==$digest)'
+            done
+            gh api --method PATCH "repos/$GH_REPO/releases/$rid" -F draft=false -f make_latest=false --silent
+          fi
+          gh api "repos/$GH_REPO/releases/tags/$tag" | jq -e --arg apk "$apk" --arg expected "sha256:$expected" '.draft==false and any(.assets[]; .name==$apk and .digest==$expected)'
