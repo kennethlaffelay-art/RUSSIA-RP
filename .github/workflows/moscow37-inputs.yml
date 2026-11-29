@@ -22,3 +22,60 @@ jobs:
           path: input/
           retention-days: 2
           compression-level: 0
+      - name: Export texture-bank sources by material family
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import shutil
+          with ZipFile('input/Weik.zip') as z:
+              catalog=Path('catalog/Weik')
+              for info in z.infolist():
+                  n=info.filename
+                  if not n.startswith('Weik/') or info.is_dir():continue
+                  p=Path(n).relative_to('Weik')
+                  if p.parts[0]=='texdb' and len(p.parts)==3 and (p.name.endswith(('.dxt.dat','.dxt.toc','.dxt.tmb','.txt'))):
+                      out=Path('banks')/p.parts[1]/p.name
+                  elif p.suffix.lower() in ('.dat','.cfg','.ide','.ini','.txt','.png','.ipl') and info.file_size<8000000:
+                      out=catalog/p
+                  else:continue
+                  out.parent.mkdir(parents=True,exist_ok=True)
+                  with out.open('wb') as f,z.open(info) as src:shutil.copyfileobj(src,f)
+              (catalog.parent/'sizes.tsv').write_text('\n'.join(f'{i.file_size}\t{i.filename}' for i in z.infolist()))
+          PY
+          du -sh banks/*
+          mkdir -p sources
+          cp input/Moscow.apk sources/
+          cp -r catalog sources/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moscow37-source-catalog
+          path: sources/
+          retention-days: 2
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moscow37-streets
+          path: banks/gta3/
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moscow37-wardrobe
+          path: |
+            banks/loader_skin/
+            banks/loader_acc/
+            banks/ped/
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moscow37-vehicles
+          path: banks/loader_car/
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moscow37-shared-materials
+          path: |
+            banks/txd/
+            banks/gta_int/
+            banks/samp/
+          retention-days: 2
