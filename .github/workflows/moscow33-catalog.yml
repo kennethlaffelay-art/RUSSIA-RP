@@ -1,0 +1,31 @@
+name: Moscow map and vehicle assets
+on:
+  push:
+    branches: [release/moscow-1.7.33]
+    paths: ['.github/workflows/moscow33-catalog.yml', 'android/russia-rp/classic/moscow33/catalog.py']
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read map geometry, game models and release resources
+        run: |
+          mkdir catalog
+          curl -fsSL --retry 3 https://github.com/sunshineq1/cash-samp-russia/releases/download/v1.0/Weik.zip -o stock.zip
+          echo '090aaaf02b2697e8a6945cf4e0a82aa28c459a85d426f7a3a038e0aa8871050b  stock.zip' | sha256sum -c -
+          curl -fsSL --retry 3 https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moscow-rp-v1.7.32/RUSSIA-RP-1.7.32.apk -o old.apk
+          python3 android/russia-rp/classic/moscow33/catalog.py
+          curl -fsSL --retry 3 https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/russia-f701d99e857a2d9e5fe9127ab00c0161-b9180d3ebef8/Rkkdev.zip -o alternate.zip
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          with ZipFile('alternate.zip') as z:
+              files=[n for n in z.namelist() if n.lower().endswith(('.pwn','.amx','.ide','.sql'))]
+              print('Map and mod files in archived project:',files[:90])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moscow-map-catalog
+          path: catalog/
+          retention-days: 14
