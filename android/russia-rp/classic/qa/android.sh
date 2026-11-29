@@ -48,7 +48,7 @@ mkdir -p recorder/classes recorder/dex
 fetch https://raw.githubusercontent.com/Sable/android-platforms/1e98db1a199e8f7f85541af26bfc27019501b132/android-31/android.jar recorder/android.jar
 echo 'd53c940da56e816deb259c3b43b667b43d82d8615029ee10fa5bff641ef0123d  recorder/android.jar' | sha256sum -c -
 echo '900dfbc649519969fc5a4c7520d6b7355338e565fa1249874e0190b8d61b1199  recorder/r8.jar' | sha256sum -c -
-javac -source 8 -target 8 -classpath recorder/android.jar -d recorder/classes "$src/qa/WorldCapture.java" "$classic/qa/CacheUpgrade.java"
+javac -source 8 -target 8 -classpath recorder/android.jar -d recorder/classes "${QA_CAPTURE:-$src/qa/WorldCapture.java}" "$classic/qa/CacheUpgrade.java"
 java -cp recorder/r8.jar com.android.tools.r8.D8 --min-api 26 --lib recorder/android.jar --output recorder/dex recorder/classes/com/russiarp/qa/*.class
 cat >recorder/AndroidManifest.xml <<XML
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.russiarp.qa.capture">
@@ -116,6 +116,18 @@ for n in $(seq 1 30); do
   if adb shell pidof "$pkg" >/dev/null; then break; fi
   sleep 1
 done
+snapshot_ui() {
+  adb shell rm -f "$record_dir/ui.txt"
+  adb shell touch "$record_dir/ui.request"
+  for attempt in $(seq 1 35); do
+    if adb shell test -s "$record_dir/ui.txt"; then
+      adb pull "$record_dir/ui.txt" "$1" >/dev/null
+      return
+    fi
+    sleep 0.1
+  done
+  return 1
+}
 declare -A seen
 for n in $(seq 1 660); do
   docker logs qa-server >evidence/server.txt 2>&1
@@ -138,17 +150,15 @@ for n in $(seq 1 660); do
         adb exec-out screencap -p >evidence/minimap-before.png
         adb shell input tap 238 140
         sleep 1
-        timeout 5 adb shell uiautomator dump /sdcard/probe.xml >/dev/null || true
-        adb pull /sdcard/probe.xml evidence/map-window.xml >/dev/null || true
+        snapshot_ui evidence/map-window.txt
       elif test "$stage" = 14; then
-        if test -s evidence/map-window.xml && grep -qi 'легенду' evidence/map-window.xml; then
+        if test -s evidence/map-window.txt && grep -qi 'легенду' evidence/map-window.txt; then
           adb shell input tap 70 38
         else
           adb shell input tap 82 274
         fi
         sleep 1
-        timeout 5 adb shell uiautomator dump /sdcard/probe.xml >/dev/null || true
-        adb pull /sdcard/probe.xml evidence/menu-window.xml >/dev/null || true
+        snapshot_ui evidence/menu-window.txt
       fi
     fi
     adb exec-out screencap -p >"evidence/scene-$stage.png"

@@ -17,7 +17,12 @@ def measure(root,off,on,off_again,bounds,name):
     count=sum(gain.histogram()[10:]);fraction=count/(gain.width*gain.height)
     print(name,rect,count,f"{fraction:.2%}",flush=True)
     if fraction<.012:raise ValueError("Insufficient repeatable road illumination in "+name)
-    return dict(name=name,area=list(rect),litPixels=count,fraction=fraction)
+    rgb=Image.open(root/f"world-{on}.png").convert("RGB").crop(rect)
+    clipped=sum(delta>=10 and min(color)>=246 for delta,color in zip(gain.getdata(),rgb.getdata()))
+    ratio=clipped/max(1,count)
+    print(name,"white fraction",round(ratio,4),flush=True)
+    if ratio>.13:raise ValueError("Snow highlight clipping in "+name)
+    return dict(name=name,area=list(rect),litPixels=count,fraction=fraction,clippedFraction=ratio)
 
 if __name__=="__main__":
     root=Path(sys.argv[1])
@@ -29,8 +34,24 @@ if __name__=="__main__":
         installed[path]={"actual":result,"verified":result in accepted}
     (root/"installed-map.json").write_text(json.dumps(installed,indent=2))
     print(json.dumps(installed,indent=2),flush=True)
-    assert len(installed)==5 and all(r["verified"] for r in installed.values())
+    assert len(installed)==7 and all(r["verified"] for r in installed.values())
     checks=[measure(root,1,2,3,(.28,.29,.72,.53),"behind"),
             measure(root,4,5,6,(.32,.42,.75,.68),"side"),
             measure(root,10,11,12,(.25,.48,.75,.81),"rider")]
+    map_xml=(root/"map-window.txt").read_text()
+    legend_xml=(root/"menu-window.txt").read_text()
+    assert "Закрыть карту" in map_xml and "Раскрыть легенду" in map_xml
+    assert "Свернуть легенду" in legend_xml and "Государственные фракции" in legend_xml
     (root/"scooter-road.json").write_text(json.dumps(checks,indent=2))
+    from PIL import ImageDraw, ImageFont
+    labels=[(10,"Со скутера · фара выключена"),(11,"Со скутера · фара включена"),
+            (7,"Управление транспортом"),(8,"Закусочная"),(13,"Карта"),(14,"Раскрытая легенда")]
+    sheet=Image.new("RGB",(1280,3*392),(26,28,35))
+    font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",18)
+    pen=ImageDraw.Draw(sheet)
+    for i,(frame,title) in enumerate(labels):
+        x=(i%2)*640;y=(i//2)*392
+        with Image.open(root/f"scene-{frame}.png") as im:
+            sheet.paste(im.convert("RGB").resize((640,360),Image.Resampling.LANCZOS),(x,y+32))
+        pen.text((x+12,y+4),title,font=font,fill=(252,252,255))
+    sheet.save(root/"Moscow-1.7.34-Android.jpg",quality=91)

@@ -41,6 +41,13 @@ launch_moscow_test "$pkg" moscow-before
 sentinel="/sdcard/Android/data/$pkg/files/moscow-update-test.txt"
 adb shell mkdir -p "/sdcard/Android/data/$pkg/files"
 adb shell "echo moscow-release-test > '$sentinel'"
+if test -n "${QA_BRIDGE_APK:-}"; then
+  apksigner verify --print-certs "$QA_BRIDGE_APK" >evidence/bridge-cert.txt
+  grep -Fqi 117b19ca45499954602776b7b0e8b953faac9f5d8c0ee21d0c874054c4af86d1 evidence/bridge-cert.txt
+  adb install --no-incremental -r -g "$QA_BRIDGE_APK" | tee evidence/bridge-upgrade.txt
+  grep -Fq Success evidence/bridge-upgrade.txt
+  launch_moscow_test "$pkg" moscow-bridge
+fi
 adb install --no-incremental -r -g "$release" | tee evidence/signed-upgrade.txt
 grep -Fq Success evidence/signed-upgrade.txt
 adb shell cat "$sentinel" | grep -Fq moscow-release-test
