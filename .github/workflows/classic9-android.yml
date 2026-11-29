@@ -1,0 +1,26 @@
+name: Classic 9 Android
+on:
+  push:
+    branches: [work/classic-9-visuals]
+    paths: ['android/russia-rp/classic/**', '.github/workflows/classic9-android.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d43bfceae78820197bedd8f70e296f63751c8a0
+          path: reference
+      - run: bash android/russia-rp/classic/qa/android.sh
+        env:
+          EDITION: baseline
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: classic9-baseline-android
+          path: ${{ runner.temp }}/winter/evidence/
