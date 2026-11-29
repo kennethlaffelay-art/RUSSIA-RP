@@ -6,6 +6,8 @@ on:
       - '.github/workflows/moscow37-build.yml'
       - 'android/russia-rp/classic/graphics37/*.py'
       - 'android/russia-rp/classic/graphics37/*.c'
+      - 'android/russia-rp/classic/graphics37/*.pwn'
+      - 'android/russia-rp/classic/graphics37/*.sh'
 permissions:
   actions: read
   contents: read
@@ -69,3 +71,45 @@ jobs:
             output/*.json
             output/*.jpg
             unsigned.sha256
+  android:
+    needs: build
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d43bfceae78820197bedd8f70e296f63751c8a0
+          path: reference
+      - uses: actions/download-artifact@v4
+        with:
+          name: hd-unsigned-package
+          path: unsigned
+      - uses: actions/download-artifact@v4
+        with:
+          name: hd-build-checks
+          path: checks
+      - name: Exercise full-resolution driving, winter lighting, native map and cache import
+        env:
+          EDITION: moscow-hd
+          QA_FRAMES: '8'
+          QA_MAP_FIRST: '5'
+          QA_NATIVE_MAP: '1'
+          QA_MAP_PROBE: '1'
+          QA_CAPTURE_ACK: '1'
+          QA_MIN_UNIQUE: '5'
+          QA_ROUTE: ${{ github.workspace }}/android/russia-rp/classic/graphics37/winter_route.pwn
+          QA_CAPTURE: ${{ github.workspace }}/android/russia-rp/classic/moscow33/qa/WorldCapture.java
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y apksigner ffmpeg
+          keytool -genkeypair -alias qa -keystore "$RUNNER_TEMP/initial-qa.p12" -storepass android-test -keyalg RSA -validity 2 -dname 'CN=Disposable Android Test'
+          apksigner sign --ks "$RUNNER_TEMP/initial-qa.p12" --ks-pass pass:android-test --out "$RUNNER_TEMP/moscow.apk" unsigned/hd-unsigned.apk
+          curl -fsSL --retry 3 https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moscow-rp-v1.7.36/RUSSIA-RP-1.7.36.apk -o "$RUNNER_TEMP/previous36.apk"
+          bash android/russia-rp/classic/qa/android.sh
+          ANDROID_SERIAL=127.0.0.1:5555 python3 android/russia-rp/classic/graphics37/verify_device.py "$RUNNER_TEMP/winter/evidence" checks
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hd-android-evidence
+          path: ${{ runner.temp }}/winter/evidence

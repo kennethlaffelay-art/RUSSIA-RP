@@ -12,6 +12,7 @@ import zlib
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'branding'))
 from android_xml import Doc
+from render_scale import apply as apply_render_scale
 
 SOURCE='3cda786e89c1e83c7664bc1dd1bb4f5b7510861998cb45b40230b8904e986453'
 PACKAGE='com.russiarp.moshd9'
@@ -47,6 +48,7 @@ def compile_config(apk,tool,work):
         seed.writestr('classes.dex',apk.read('classes3.dex'))
     args=['java','-Xmx1400m','-jar',str(tool)]
     dec=work/'decoded';subprocess.run([*args,'d','-r','-j','2',str(work/'input.apk'),'-o',str(dec)],check=True)
+    apply_render_scale(dec)
     p=next(dec.rglob('com/wn/blackrussia/BuildConfig.smali'));old=p.read_text()
     assert 'VERSION_CODE:I = 0x4c' in old
     p.write_text(old.replace('VERSION_CODE:I = 0x4c','VERSION_CODE:I = 0x4d'))

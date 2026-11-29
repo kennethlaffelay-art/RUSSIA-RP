@@ -42,6 +42,7 @@ def unpack(raw):
     fmt=tag>>16
     if fmt not in (0x83f0,0x83f1,0x83f3,0x8033,0x1401):return None
     block={0x83f0:8,0x83f1:8,0x83f3:16,0x8033:2,0x1401:4}[fmt]
+    run_unit=4 if fmt in (0x8033,0x1401) else block
     if marker==0:payload=raw[16:]
     else:
         out=bytearray();pos=16
@@ -49,7 +50,7 @@ def unpack(raw):
             count=1
             if raw[pos]==marker:
                 count=raw[pos+1];pos+=2
-            out.extend(raw[pos:pos+block]*count);pos+=block
+            out.extend(raw[pos:pos+run_unit]*count);pos+=run_unit
         if pos!=len(raw):raise ValueError('Malformed texture run')
         payload=out
     size=(w&32767,h&32767)
