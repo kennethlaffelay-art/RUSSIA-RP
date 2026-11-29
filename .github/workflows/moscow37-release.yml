@@ -22,13 +22,13 @@ jobs:
           path: reference
       - uses: actions/download-artifact@v4
         with:
-          run-id: 46254820192
+          run-id: 46256037482
           github-token: ${{ github.token }}
           name: hd-unsigned-package
           path: unsigned
       - uses: actions/download-artifact@v4
         with:
-          run-id: 46254820192
+          run-id: 46256037482
           github-token: ${{ github.token }}
           name: hd-build-checks
           path: checks
@@ -66,7 +66,7 @@ jobs:
           python3 android/russia-rp/classic/graphics37/verify_device.py "$RUNNER_TEMP/winter/evidence" checks/output
       - uses: actions/download-artifact@v4
         with:
-          run-id: 46254972181
+          run-id: 46256134816
           github-token: ${{ github.token }}
           name: hd-baseline-evidence
           path: previous
