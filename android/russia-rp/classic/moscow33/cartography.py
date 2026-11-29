@@ -37,7 +37,7 @@ def cartography(tiles, triangles):
     neutral=np.clip(1-chroma/47,0,1)
     water=np.clip((blue-red-4)/17,0,1)*np.clip((blue-green+2)/12,0,1)
     lum=.23*red+.55*green+.22*blue
-    base=24 + .105*lum + neutral*np.maximum(0,lum-46)*.52
+    base=23 + .12*lum + neutral*np.maximum(0,lum-35)*.69
     pixels=np.stack((base+4*water,base+1+6*water,base+5+17*water),axis=2)
     out=Image.fromarray(np.clip(pixels,0,255).astype('uint8')).resize((GRID*TILE,)*2,Image.Resampling.LANCZOS)
     pavement=np.zeros((GRID*TILE, GRID*TILE),np.uint8)
@@ -46,6 +46,12 @@ def cartography(tiles, triangles):
         cv2.fillConvexPoly(pavement,face,255,lineType=cv2.LINE_AA)
     # A flat road fill retains local surface detail, junction shapes and exact turn widths.
     pavement=cv2.GaussianBlur(pavement,(3,3),.55)
+    # Compound collision meshes include large grass or concrete slabs alongside
+    # the road. Register them against the mapped grey street pixels before drawing.
+    street=((chroma<35)&(lum>48)&(water<.15)).astype(np.uint8)*255
+    street=cv2.dilate(street,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5)))
+    support=cv2.resize(street,(GRID*TILE,GRID*TILE),interpolation=cv2.INTER_LINEAR)
+    pavement=np.minimum(pavement,support)
     ground=np.array(out)
     fill=np.maximum(ground,np.array([86,88,101],np.uint8))
     mix=np.asarray(pavement,dtype=np.float32)[:,:,None]/255

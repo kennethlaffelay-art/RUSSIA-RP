@@ -34,6 +34,8 @@ def build(root, base, out):
         rows=[s.split("\t") for s in apk.read(PREFIX+"index.tsv").decode().splitlines()]
         extra={};entries=json.loads(apk.read("assets/classic9/categories.json"))
         sheet,icons=atlas(entries,Image.open(BytesIO(apk.read("assets/classic9/legend.png"))).convert("RGBA"))
+        for entry in entries:
+            entry["sprites"]=[id for id,key in SLOTS.values() if entry["key"]==key]
         sheet.save(style/"legend.png");(style/"categories.json").write_text(json.dumps(entries,ensure_ascii=False))
         triangles=projected_roads(root)
         for manifest in ("assets/classic/weik-stock.json","assets/json/weik-cache.json"):
@@ -84,6 +86,10 @@ def build(root, base, out):
                     adjusted=re.sub(rb'(?mi)^"radar\d+"[^\r\n]*',lambda m:re.sub(rb'(width|height)=256',rb'\1=512',m[0]),text)
                     assert adjusted!=text;append("txt",text,adjusted,"F",adjusted)
                 print(db,len(offsets),len(data),len(newdata),flush=True)
+        expected={}
+        for row in extra.values():
+            expected.setdefault(row[0],[]).append(row[3])
+        (style/"endpoints.json").write_text(json.dumps(expected,sort_keys=True))
         (graphics/"index.tsv").write_text("\n".join("\t".join(r) for r in [*rows,*extra.values()])+"\n")
 
 
