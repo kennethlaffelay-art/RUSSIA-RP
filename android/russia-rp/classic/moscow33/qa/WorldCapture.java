@@ -23,6 +23,15 @@ public final class WorldCapture extends Instrumentation {
         if(view instanceof android.widget.TextView)out.append(" ").append(((android.widget.TextView)view).getText());
         int[] xy=new int[2];view.getLocationOnScreen(xy);
         out.append(" @").append(xy[0]).append(",").append(xy[1]).append(" ").append(view.getWidth()).append("x").append(view.getHeight()).append("\n");
+        if(view.getClass().getName().equals("com.russiarp.map.RoadRadar")){
+            for(String key:new String[]{"mini","full","count","hasPosition","cx","cy","radius","cachedHudRadius"}){
+                try{
+                    java.lang.reflect.Field field=view.getClass().getDeclaredField(key);field.setAccessible(true);
+                    out.append(key).append("=").append(field.get(view)).append(" ");
+                }catch(ReflectiveOperationException ex){throw new IllegalStateException(ex);}
+            }
+            out.append("\n");
+        }
         if(view instanceof android.view.ViewGroup){
             android.view.ViewGroup g=(android.view.ViewGroup)view;
             for(int i=0;i<g.getChildCount();i++)visible(g.getChildAt(i),out);
@@ -35,6 +44,7 @@ public final class WorldCapture extends Instrumentation {
             sample.setAccessible(true);
             float[] points=new float[754];
             int count=(int)sample.invoke(null,(Object)points);
+            out.append("snapshot ").append(count).append(" ").append(points[0]).append(" ").append(points[1]).append(" gps=").append(points[2]).append(" z=").append(points[3]).append('\n');
             for(int i=0;i<count;i++){
                 int j=4+3*i;out.append("point ").append((int)points[j+2]).append(' ')
                   .append(Math.round(points[j])).append(' ').append(Math.round(points[j+1])).append('\n');

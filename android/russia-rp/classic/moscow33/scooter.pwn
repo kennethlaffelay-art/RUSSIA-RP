@@ -85,9 +85,9 @@ public Frame(p,step) {
             Camera(p,2745.4907,-2435.1067,23.0,2745.4907,-2429.1067,22.2);
         }
         case 17: {
-            TogglePlayerControllable(p,true);
             SetPlayerPos(p,-136.2,645.7,12.7);
-            SetCameraBehindPlayer(p);
+            TogglePlayerControllable(p,false);
+            Camera(p,-135.0,644.5,13.5,-134.5114,650.3594,12.5);
             SetPlayerMapIcon(p,6,-102.0,632.0,12.0,55,0,MAPICON_GLOBAL);
         }
         case 18: { /* Hold whilst the legend opens. */ }

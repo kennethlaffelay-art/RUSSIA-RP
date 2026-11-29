@@ -168,15 +168,17 @@ for n in $(seq 1 660); do
     if test "${QA_MAP_PROBE:-0}" = 1; then
       if test "$stage" = "${QA_MAP_FIRST:-13}"; then
         adb exec-out screencap -p >evidence/minimap-before.png
+        snapshot_ui evidence/minimap-window.txt
         adb shell input tap 238 140
         if ! await_legend evidence/map-window.txt 'Раскрыть легенду'; then
           adb shell input tap 238 140
-          await_legend evidence/map-window.txt 'Раскрыть легенду'
+          await_legend evidence/map-window.txt 'Раскрыть легенду' || echo 'Map did not open; capturing the remaining server transitions'
         fi
       elif test "$stage" = "$(( ${QA_MAP_FIRST:-13} + 1 ))"; then
-        read -r header_x header_y < <(map_header evidence/map-window.txt)
-        adb shell input tap "$header_x" "$header_y"
-        await_legend evidence/menu-window.txt 'Свернуть легенду' 
+        if read -r header_x header_y < <(map_header evidence/map-window.txt); then
+          adb shell input tap "$header_x" "$header_y"
+        fi
+        await_legend evidence/menu-window.txt 'Свернуть легенду' || echo 'Expanded legend missing; proof will report the failed check' 
       fi
     fi
     if test "${QA_MAP_LIFETIME:-0}" = 1 && (( stage >= 17 )); then
