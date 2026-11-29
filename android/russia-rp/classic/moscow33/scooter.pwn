@@ -2,6 +2,7 @@
 new scooter;
 forward StartRoute(p);
 forward Frame(p,step);
+forward AwaitCapture(p,step);
 main() {}
 public OnGameModeInit() {
     ManualVehicleEngineAndLights();
@@ -73,5 +74,12 @@ public Frame(p,step) {
         default: {print("RRP QA END");return 1;}
     }
     printf("RRP QA FRAME %d",step);
-    SetTimerEx("Frame",(step>=13)?20000:9000,false,"ii",p,step+1);return 1;
+    SetTimerEx("AwaitCapture",250,false,"ii",p,step);
+    return 1;
+}
+public AwaitCapture(p,step) {
+    new name[32];format(name,sizeof name,"frame-%d.ack",step);
+    if(!fexist(name)) {SetTimerEx("AwaitCapture",250,false,"ii",p,step);return 1;}
+    fremove(name);SetTimerEx("Frame",300,false,"ii",p,step+1);
+    return 1;
 }

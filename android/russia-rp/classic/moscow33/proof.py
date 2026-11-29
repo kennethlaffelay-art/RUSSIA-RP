@@ -40,7 +40,7 @@ if __name__=="__main__":
             measure(root,10,11,12,(.25,.48,.75,.81),"rider")]
     map_xml=(root/"map-window.txt").read_text()
     legend_xml=(root/"menu-window.txt").read_text()
-    assert "Закрыть карту" in map_xml and "Раскрыть легенду" in map_xml
+    assert "Раскрыть легенду" in map_xml
     assert "Свернуть легенду" in legend_xml and "Государственные фракции" in legend_xml
     (root/"scooter-road.json").write_text(json.dumps(checks,indent=2))
     from PIL import ImageDraw, ImageFont

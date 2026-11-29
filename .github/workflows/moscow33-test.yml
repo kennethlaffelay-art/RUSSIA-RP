@@ -40,6 +40,7 @@ jobs:
           QA_ROUTE: ${{ github.workspace }}/android/russia-rp/classic/moscow33/scooter.pwn
           QA_FRAMES: '15'
           QA_MAP_PROBE: '1'
+          QA_CAPTURE_ACK: '1'
           QA_CAPTURE: ${{ github.workspace }}/android/russia-rp/classic/moscow33/qa/WorldCapture.java
           QA_MIN_UNIQUE: '5' 
         run: QA_BRIDGE_APK="$RUNNER_TEMP/previous33.apk" bash android/russia-rp/classic/qa/android.sh

@@ -128,6 +128,26 @@ snapshot_ui() {
   done
   return 1
 }
+map_header() {
+  python3 - "$1" <<'PYHEADER'
+import re,sys
+for line in open(sys.argv[1]):
+    if 'TextView' in line and ('Раскрыть легенду' in line or 'Свернуть легенду' in line):
+        m=re.search(r'@(-?\d+),(-?\d+) (\d+)x(\d+)',line)
+        if m:
+            x,y,w,h=map(int,m.groups());print(x+w//2,y+h//2);sys.exit(0)
+sys.exit(1)
+PYHEADER
+}
+await_legend() {
+  local dest=$1 required=$2
+  for attempt in $(seq 1 8); do
+    snapshot_ui "$dest"
+    if grep -Fq "$required" "$dest"; then return 0; fi
+    sleep 0.45
+  done
+  return 1
+}
 declare -A seen
 for n in $(seq 1 660); do
   docker logs qa-server >evidence/server.txt 2>&1
@@ -149,16 +169,14 @@ for n in $(seq 1 660); do
       if test "$stage" = 13; then
         adb exec-out screencap -p >evidence/minimap-before.png
         adb shell input tap 238 140
-        sleep 1
-        snapshot_ui evidence/map-window.txt
-      elif test "$stage" = 14; then
-        if test -s evidence/map-window.txt && grep -qi 'легенду' evidence/map-window.txt; then
-          adb shell input tap 70 38
-        else
-          adb shell input tap 82 274
+        if ! await_legend evidence/map-window.txt 'Раскрыть легенду'; then
+          adb shell input tap 238 140
+          await_legend evidence/map-window.txt 'Раскрыть легенду'
         fi
-        sleep 1
-        snapshot_ui evidence/menu-window.txt
+      elif test "$stage" = 14; then
+        read -r header_x header_y < <(map_header evidence/map-window.txt)
+        adb shell input tap "$header_x" "$header_y"
+        await_legend evidence/menu-window.txt 'Свернуть легенду' 
       fi
     fi
     adb exec-out screencap -p >"evidence/scene-$stage.png"
@@ -181,6 +199,10 @@ for n in $(seq 1 660); do
       fi
     done < <(adb shell dumpsys SurfaceFlinger --list | tr -d '\r' | grep SurfaceView | grep -F "$pkg")
     seen[$stage]=yes
+    if test "${QA_CAPTURE_ACK:-0}" = 1; then
+      [[ $stage =~ ^[0-9]+$ ]]
+      docker exec qa-server touch "/stage/scriptfiles/frame-$stage.ack"
+    fi
   fi
   if grep -q 'RRP QA END' evidence/server.txt; then break; fi
   if ! adb shell pidof "$pkg" >/dev/null; then break; fi
