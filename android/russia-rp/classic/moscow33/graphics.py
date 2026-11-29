@@ -23,7 +23,7 @@ def table(data, toc, edits):
         cursor=end;ends.append(end)
         shifts.append(shifts[-1]+len(new)-(end-start))
     parts.append(data[cursor:])
-    newtable=b"".join(struct.pack("<I",v+shifts[bisect.bisect_right(ends,v)]) for (v,) in struct.iter_unpack("<I",toc))
+    newtable=b"".join(struct.pack("<I",v if v==0xffffffff else v+shifts[bisect.bisect_right(ends,v)]) for (v,) in struct.iter_unpack("<I",toc))
     return b"".join(parts),newtable
 
 

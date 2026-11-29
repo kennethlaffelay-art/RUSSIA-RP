@@ -36,6 +36,7 @@ def projected_roads(root):
             for name,(at,size) in index.items():
                 if not name.endswith((".col",".ipl")):continue
                 bank.seek(at);data=bank.read(size)
+                if name in ("arzamas.col","batyrevo.col","map0_stream0.ipl"):print(name,repr(data[:32]),flush=True)
                 if name.endswith(".ipl"):
                     if data[:4]!=b"bnry" or "interior" in name:continue
                     count=struct.unpack_from("<I",data,4)[0]
@@ -48,8 +49,19 @@ def projected_roads(root):
                 while data[pos:pos+4] in (b"COLL",b"COL2",b"COL3",b"COL4"):
                     length=struct.unpack_from("<I",data,pos+4)[0]+8
                     if length<80 or pos+length>len(data):raise ValueError("Invalid collision record "+name)
-                    if data[pos:pos+4]!=b"COLL":
-                        model=data[pos+8:pos+30].split(b"\0")[0].decode("latin1").lower()
+                    model=data[pos+8:pos+30].split(b"\0")[0].decode("latin1").lower()
+                    if data[pos:pos+4]==b"COLL":
+                        at=pos+72
+                        spheres=struct.unpack_from("<I",data,at)[0];at+=8+20*spheres
+                        boxes=struct.unpack_from("<I",data,at)[0];at+=4+28*boxes
+                        count=struct.unpack_from("<I",data,at)[0];at+=4
+                        verts=np.frombuffer(data,dtype="<f4",count=count*3,offset=at).reshape(-1,3)
+                        at+=12*count
+                        count=struct.unpack_from("<I",data,at)[0];at+=4
+                        fs=np.frombuffer(data,dtype="<u4",count=count*4,offset=at).reshape(-1,4)
+                        selected=fs[np.isin(fs[:,3]&255,allowed),:3]
+                        if selected.size:shapes[model]=verts[selected]
+                    else:
                         faces=struct.unpack_from("<H",data,pos+76)[0]
                         vo,fo=struct.unpack_from("<II",data,pos+96)
                         if faces and vo and fo:
