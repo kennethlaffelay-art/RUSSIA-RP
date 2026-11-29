@@ -1,0 +1,23 @@
+name: Moscow HD source formats
+on:
+  push:
+    branches: [release/moscow-1.7.37]
+    paths: ['.github/workflows/moscow37-formats.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  formats:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46252798878
+          github-token: ${{ github.token }}
+          name: moscow37-immutable-inputs
+      - run: unzip -q Weik.zip 'Weik/texdb/loader_skin/loader_skin.etc.*' 'Weik/texdb/player/*'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moscow37-alternate-formats
+          path: Weik/
+          retention-days: 2
