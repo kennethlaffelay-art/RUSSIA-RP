@@ -8,6 +8,8 @@ import android.view.*;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import java.io.*;
+import org.json.JSONArray;
+import org.json.JSONObject;
 import java.util.*;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -16,6 +18,8 @@ import java.util.concurrent.Executors;
 final class RoadRadar extends View {
     private static native int readWorld(float[] snapshot);
     private final float[] live=new float[4+250*3];
+    // A location may clarify a shared sprite only while that server icon is live.
+    private final ArrayList<JSONObject> sharedSprites=new ArrayList<>();
     private final FrameLayout parent;
     private final MapLegend legend;
     private final TextView close,navigation;
@@ -41,6 +45,16 @@ final class RoadRadar extends View {
         legend=new MapLegend(a,null);
         try(InputStream in=getContext().getAssets().open("classic9/terrain/overview.webp")) {overview=BitmapFactory.decodeStream(in);}
         if(overview==null)throw new IOException("Missing map overview");
+        try(BufferedReader reader=new BufferedReader(new InputStreamReader(a.getAssets().open("classic9/places.json"),"UTF-8"))){
+            StringBuilder source=new StringBuilder();
+            for(String line;(line=reader.readLine())!=null;)source.append(line);
+            JSONArray places=new JSONArray(source.toString());
+            for(int i=0;i<places.length();i++){
+                JSONObject point=places.getJSONObject(i);
+                int sprite=point.getInt("sprite");
+                if(sprite>0 && !point.getString("category").equals(legend.categoryFor(sprite)))sharedSprites.add(point);
+            }
+        }
         pinch=new ScaleGestureDetector(a,new ScaleGestureDetector.SimpleOnScaleGestureListener() {
             @Override public boolean onScale(ScaleGestureDetector d) {
                 float fx=d.getFocusX()-cx,fy=d.getFocusY()-cy,old=scale;
@@ -79,11 +93,19 @@ final class RoadRadar extends View {
         } else clearFocus();
         legend.setVisibility(value?VISIBLE:GONE);close.setVisibility(value?VISIBLE:GONE);navigation.setVisibility(value?VISIBLE:GONE);invalidate();
     }
+    private String liveCategory(int index){
+        int base=4+index*3,sprite=(int)live[base+2];
+        for(JSONObject point:sharedSprites){
+            if(point.optInt("sprite")==sprite && Math.abs(point.optDouble("x")-live[base])<2
+                && Math.abs(point.optDouble("y")-live[base+1])<2)return point.optString("category");
+        }
+        return legend.categoryFor(sprite);
+    }
     private final Set<String> currentCategories=new HashSet<>();
     private void refreshLegend() {
         currentCategories.clear();
         for(int i=0;i<count;i++){
-            String kind=legend.categoryFor((int)live[6+i*3]);
+            String kind=liveCategory(i);
             if(kind!=null)currentCategories.add(kind);
         }
         if(!available.equals(currentCategories) || !legend.isShown()){
@@ -177,7 +199,7 @@ final class RoadRadar extends View {
         }
         float size=full?Math.max(dp(13),getHeight()*.022f):Math.max(dp(8),radius*.19f);
         for(int i=0;i<count;i++) {
-            String kind=legend.categoryFor((int)live[6+i*3]);
+            String kind=liveCategory(i);
             float x=sx(live[4+i*3]),y=sy(live[5+i*3]);
             if(kind!=null && x>=left-size && x<=right+size && y>=top-size && y<=bottom+size)icon(c,kind,x,y,size);
         }
