@@ -1,0 +1,136 @@
+name: Verify and publish Moscow Lite 1.7.38
+on:
+  push:
+    branches: [release/moscow-lite-1.7.38]
+    paths:
+      - '.github/workflows/moscow38-standalone-release.yml'
+      - 'android/russia-rp/classic/lite38/standalone/signature/**'
+      - 'android/russia-rp/classic/lite38/standalone/*.sh'
+      - 'android/russia-rp/classic/qa/android.sh'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  android:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d43bfceae78820197bedd8f70e296f63751c8a0
+          path: reference
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46300435525
+          github-token: ${{ github.token }}
+          name: lite38-final-input
+          path: unsigned
+      - name: Verify the signed APK, size and cache endpoints
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          src=android/russia-rp/classic
+          apk="$RUNNER_TEMP/moscow.apk"
+          data="$src/lite38/standalone/signature"
+          python3 "$src/moscow33/finalize_apk.py" unsigned/lite-unsigned.apk unsigned/apksigner.jar "$data" "$apk"
+          java -jar unsigned/apksigner.jar verify --print-certs "$apk" | grep 'certificate SHA-256 digest: 3f3f0b372dba107534fab4eda34f4beebd340e6625952b7e8f73dd8e6a9483ee'
+          test "$(stat -c %s "$apk")" -le 60000000
+          gh api "repos/$GH_REPO/releases/tags/moshd9-cache-v1.7.38" >cache-release.json
+          python3 - "$apk" <<'PY'
+          import sys,json,zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              rows=z.read('assets/classic38/packs.tsv').decode().splitlines()
+          assets={a['name']:a for a in json.load(open('cache-release.json'))['assets']}
+          for row in rows:
+              if row.startswith('P\t'):
+                  _,group,h,size=row.split('\t')
+                  a=assets[f'{group}-{h}.zip']; assert a['state']=='uploaded' and a['size']==int(size) and a['digest']=='sha256:'+h
+          PY
+          origin=https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moshd9-rp-v1.7.37
+          curl -fsSL --retry 3 "$origin/RUSSIA-RP-1.7.37.apk" -o "$RUNNER_TEMP/previous37.apk"
+          echo "837d7f8c35842e2169b5b2ac28d8b0e8ec342180ebe50330fa3ab7fdafb2d692  $RUNNER_TEMP/previous37.apk" | sha256sum -c -
+          mkdir checks
+          curl -fsSL --retry 3 "$origin/device.json" | jq '.checkedFiles|with_entries(.value=[.value])' >checks/verified-endpoints.json
+      - name: Exercise coexistence, cache import, native gameplay and offline restart
+        env:
+          EDITION: moscow-hd
+          QA_SLIM: '1'
+          QA_STANDALONE: '1'
+          QA_FRAMES: '8'
+          QA_MAP_FIRST: '5'
+          QA_NATIVE_MAP: '1'
+          QA_MAP_PROBE: '1'
+          QA_CAPTURE_ACK: '1'
+          QA_MIN_UNIQUE: '5'
+          QA_ROUTE: ${{ github.workspace }}/android/russia-rp/classic/graphics37/winter_route.pwn
+          QA_CAPTURE: ${{ github.workspace }}/android/russia-rp/classic/moscow33/qa/WorldCapture.java
+          ANDROID_SERIAL: 127.0.0.1:5555
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y ffmpeg
+          src=android/russia-rp/classic
+          bash "$src/qa/android.sh"
+          python3 "$src/graphics37/verify_device.py" "$RUNNER_TEMP/winter/evidence" checks RMLT
+          bash "$src/lite38/standalone/hd-import-test.sh"
+      - name: Prepare distribution
+        run: |
+          mkdir dist
+          mv "$RUNNER_TEMP/moscow.apk" dist/RUSSIA-RP-1.7.38.apk
+          cp "$RUNNER_TEMP/winter/evidence/"{device.json,Moscow-HD-Android.jpg} dist/
+          jq '{format:1,package:"com.russiarp.moslt9",versionName:"1.7.38",size:.moscow.size,sha256:.moscow.signed}' android/russia-rp/classic/lite38/standalone/signature/checksums.json >dist/moslt9-update.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moscow-lite38-distribution
+          path: dist/
+          compression-level: 0
+      - name: Collect diagnostics
+        if: failure()
+        run: |
+          mkdir -p "$RUNNER_TEMP/winter/evidence"
+          adb -s 127.0.0.1:5555 logcat -b crash -d >"$RUNNER_TEMP/winter/evidence/lite-crash.txt" || true
+          adb -s 127.0.0.1:5555 logcat -d -s ClassicCache AndroidRuntime >"$RUNNER_TEMP/winter/evidence/lite-cache-log.txt" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: moscow-lite38-android-proof
+          path: ${{ runner.temp }}/winter/evidence
+  publish:
+    needs: android
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: moscow-lite38-distribution
+          path: dist
+      - name: Publish Moscow Lite on its own update channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          cd dist
+          tag=moslt9-rp-v1.7.38
+          apk=RUSSIA-RP-1.7.38.apk
+          expected=$(jq -r .sha256 moslt9-update.json)
+          echo "$expected  $apk" | sha256sum -c -
+          id=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -r --arg tag "$tag" '.[] | select(.tag_name==$tag) | .id')
+          if test -z "$id"; then
+            id=$(gh api -X POST "repos/$GH_REPO/releases" -f tag_name="$tag" -f target_commitish="$COMMIT" -f name='RUSSIA RP · МОСКВА Lite 1.7.38' -f body='Отдельный клиент с HD-графикой и новым ключом. APK занимает менее 54 МБ. Устанавливается рядом с МОСКВА HD. При первом запуске импортирует готовый кеш RMHD или Weik в папку RMLT. Недостающая графика загружается отдельно.' -F draft=true --jq .id)
+          fi
+          for file in "$apk" moslt9-update.json device.json Moscow-HD-Android.jpg; do
+            hash="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            previous=$(gh api "repos/$GH_REPO/releases/$id/assets" | jq -r --arg f "$file" '.[]|select(.name==$f)|.digest')
+            if test -z "$previous"; then
+              gh api -X POST "https://uploads.github.com/repos/$GH_REPO/releases/$id/assets?name=$file" -H 'Content-Type: application/octet-stream' --input "$file" --silent
+            fi
+            gh api "repos/$GH_REPO/releases/$id/assets" | jq -e --arg f "$file" --arg h "$hash" 'any(.[];.name==$f and .digest==$h)'
+          done
+          if test "$(gh api "repos/$GH_REPO/releases/$id" --jq .draft)" = true; then
+            gh api -X PATCH "repos/$GH_REPO/releases/$id" -F draft=false -f make_latest=false --silent
+          fi
+          gh api "repos/$GH_REPO/releases/tags/$tag" | jq -e --arg f "$apk" --arg h "sha256:$expected" '.draft==false and any(.assets[];.name==$f and .digest==$h)'

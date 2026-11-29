@@ -33,7 +33,10 @@ pkg=com.russiarp.winter27.classic
 if test "${EDITION:-baseline}" = moscow; then pkg=com.russiarp.moscow; fi
 root=Weik
 if test "${EDITION:-baseline}" = moscow; then root=RRM9; fi
-if test "${EDITION:-baseline}" = moscow-hd; then pkg=com.russiarp.moshd9; root=RMHD; fi
+if test "${EDITION:-baseline}" = moscow-hd; then
+  pkg=com.russiarp.moshd9; root=RMHD
+  if test "${QA_STANDALONE:-0}" = 1; then pkg=com.russiarp.moslt9; root=RMLT; fi
+fi
 app=original.apk
 mkdir -p recorder
 fetch https://storage.googleapis.com/r8-releases/raw/8.3.37/r8.jar recorder/r8.jar
@@ -102,7 +105,9 @@ if test "${EDITION:-baseline}" = candidate; then
 elif test "${EDITION:-baseline}" = moscow; then
   source "$classic/moscow/coexist.sh"
 elif test "${EDITION:-baseline}" = moscow-hd; then
-  if test "${QA_SLIM:-0}" = 1; then
+  if test "${QA_STANDALONE:-0}" = 1; then
+    source "$classic/lite38/standalone/clean-install.sh"
+  elif test "${QA_SLIM:-0}" = 1; then
     source "$classic/lite38/install-test.sh"
   else
     source "$classic/graphics37/device-install.sh"

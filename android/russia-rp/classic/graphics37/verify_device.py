@@ -6,12 +6,14 @@ import subprocess
 import sys
 from PIL import Image,ImageChops,ImageStat,ImageDraw,ImageFont
 
-root,checks=map(Path,sys.argv[1:])
+root,checks=map(Path,sys.argv[1:3])
+world_dir=sys.argv[3] if len(sys.argv)>3 else 'RMHD'
+assert world_dir in ('RMHD','RMLT')
 def shell(*args):return subprocess.check_output(['adb','shell',*args],text=True).strip()
 expected=json.loads((checks/'verified-endpoints.json').read_text())
 checked={}
 for path,accepted in expected.items():
-    actual=shell('sha256sum','/sdcard/RMHD/'+path).split()[0]
+    actual=shell('sha256sum',f'/sdcard/{world_dir}/'+path).split()[0]
     assert actual in accepted,(path,actual,accepted)
     checked[path]=actual
 assert len(checked)>=30
