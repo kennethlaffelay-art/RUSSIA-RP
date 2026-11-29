@@ -1,0 +1,37 @@
+name: Moscow standalone Android
+on:
+  push:
+    branches: [release/moscow-classic9-standalone]
+    paths:
+      - 'android/russia-rp/classic/moscow/**'
+      - '.github/workflows/moscow-standalone.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: classic9-candidate
+          run-id: 46216877685
+          github-token: ${{ github.token }}
+          path: input
+      - name: Build standalone and upgrade fixture
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o apktool.jar
+          python3 android/russia-rp/classic/moscow/package.py input/classic-candidate.apk apktool.jar prepared
+          cp "$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" prepared/
+          for apk in prepared/*.apk; do
+            "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 4 "$apk"
+            "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" | head -n 1 || test "${PIPESTATUS[0]}" = 141
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moscow-offline-signing
+          path: prepared/
+          compression-level: 0
+          retention-days: 30
