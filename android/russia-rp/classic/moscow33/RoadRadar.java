@@ -7,7 +7,6 @@ import android.util.LruCache;
 import android.view.*;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.json.*;
 import java.io.*;
 import java.util.*;
 import java.util.concurrent.ExecutorService;
@@ -17,8 +16,6 @@ import java.util.concurrent.Executors;
 final class RoadRadar extends View {
     private static native int readWorld(float[] snapshot);
     private final float[] live=new float[4+250*3];
-    private final float[] xs,ys;
-    private final String[] kinds;
     private final FrameLayout parent;
     private final MapLegend legend;
     private final TextView close,navigation;
@@ -26,7 +23,7 @@ final class RoadRadar extends View {
     private final RectF rect=new RectF();
     private final Path circle=new Path(),pointer=new Path();
     private final Bitmap overview;
-    private final LruCache<Integer,Bitmap> tiles=new LruCache<Integer,Bitmap>(20);
+    private final LruCache<Integer,Bitmap> tiles=new LruCache<Integer,Bitmap>(48);
     private final Set<Integer> pending=new HashSet<>();
     private final Set<String> available=new HashSet<>();
     private final ExecutorService loader=Executors.newSingleThreadExecutor();
@@ -44,14 +41,6 @@ final class RoadRadar extends View {
         legend=new MapLegend(a,null);
         try(InputStream in=getContext().getAssets().open("classic9/terrain/overview.webp")) {overview=BitmapFactory.decodeStream(in);}
         if(overview==null)throw new IOException("Missing map overview");
-        StringBuilder data=new StringBuilder();
-        try(BufferedReader r=new BufferedReader(new InputStreamReader(a.getAssets().open("classic9/places.json"),"UTF-8"))) {
-            for(String line;(line=r.readLine())!=null;)data.append(line);
-        }
-        JSONArray places=new JSONArray(data.toString());xs=new float[places.length()];ys=xs.clone();kinds=new String[xs.length];
-        for(int i=0;i<xs.length;i++) {
-            JSONObject place=places.getJSONObject(i);xs[i]=(float)place.getDouble("x");ys[i]=(float)place.getDouble("y");kinds[i]=place.getString("category");
-        }
         pinch=new ScaleGestureDetector(a,new ScaleGestureDetector.SimpleOnScaleGestureListener() {
             @Override public boolean onScale(ScaleGestureDetector d) {
                 float fx=d.getFocusX()-cx,fy=d.getFocusY()-cy,old=scale;
@@ -86,11 +75,21 @@ final class RoadRadar extends View {
         full=value;setContentDescription(value?"Карта МОСКВЫ":"Открыть карту МОСКВЫ");
         if(value) {
             zoom=1;follow=false;centerX=centerY=0;bringToFront();requestFocus();
-            available.clear();Collections.addAll(available,kinds);
-            for(int i=0;i<count;i++){String key=legend.categoryFor((int)live[6+i*3]);if(key!=null)available.add(key);}
-            legend.bind(available,Collections.emptySet());legend.setExpanded(false);legend.bringToFront();close.bringToFront();navigation.bringToFront();
+            refreshLegend();legend.setExpanded(false);legend.bringToFront();close.bringToFront();navigation.bringToFront();
         } else clearFocus();
         legend.setVisibility(value?VISIBLE:GONE);close.setVisibility(value?VISIBLE:GONE);navigation.setVisibility(value?VISIBLE:GONE);invalidate();
+    }
+    private final Set<String> currentCategories=new HashSet<>();
+    private void refreshLegend() {
+        currentCategories.clear();
+        for(int i=0;i<count;i++){
+            String kind=legend.categoryFor((int)live[6+i*3]);
+            if(kind!=null)currentCategories.add(kind);
+        }
+        if(!available.equals(currentCategories) || !legend.isShown()){
+            available.clear();available.addAll(currentCategories);
+            legend.bind(available,Collections.emptySet());
+        }
     }
     private void openNavigation() {
         open(false);geometry();
@@ -150,6 +149,7 @@ final class RoadRadar extends View {
         long now=SystemClock.uptimeMillis();
         if(now-snapshotTime>70){
             count=readWorld(live);snapshotTime=now;
+            if(full)refreshLegend();
             if(count>=0) {
                 float dx=live[0]-lastPlayerX,dy=live[1]-lastPlayerY;
                 if(hasPosition && dx*dx+dy*dy>.04f && dx*dx+dy*dy<2500)
@@ -158,7 +158,7 @@ final class RoadRadar extends View {
                 hasPosition=true;
             }else hasPosition=false;
         }
-        if(count<0 || (!full && live[2]>0f))return;
+        if(count<0 || (!full && live[2]>0f)){postInvalidateDelayed(120);return;}
         if(!full && now-lastHudLookup>1800){lastHudLookup=now;findHud(parent);}
         if(!full||follow){centerX=live[0];centerY=live[1];}
         geometry();
@@ -167,7 +167,7 @@ final class RoadRadar extends View {
         if(!full){circle.reset();circle.addCircle(cx,cy,radius,Path.Direction.CW);c.clipPath(circle);}
         c.drawColor(0xff222430);
         paint.setColor(Color.WHITE);rect.set(sx(-3000),sy(3000),sx(3000),sy(-3000));c.drawBitmap(overview,null,rect,paint);
-        if(scale*500>100) {
+        if(scale*500>Math.max(100,Math.max((right-left)/6f,(bottom-top)/4f))) {
             int x0=Math.max(0,(int)Math.floor((centerX+(left-cx)/scale+3000)/500)),x1=Math.min(11,(int)Math.floor((centerX+(right-cx)/scale+3000)/500));
             int y0=Math.max(0,(int)Math.floor((3000-centerY+(top-cy)/scale)/500)),y1=Math.min(11,(int)Math.floor((3000-centerY+(bottom-cy)/scale)/500));
             for(int y=y0;y<=y1;y++)for(int x=x0;x<=x1;x++) {
@@ -176,16 +176,10 @@ final class RoadRadar extends View {
             }
         }
         float size=full?Math.max(dp(13),getHeight()*.022f):Math.max(dp(8),radius*.19f);
-        for(int i=0;i<xs.length;i++) {
-            float x=sx(xs[i]),y=sy(ys[i]);if(x>=left-size && x<=right+size && y>=top-size && y<=bottom+size)icon(c,kinds[i],x,y,size);
-        }
         for(int i=0;i<count;i++) {
-            float px=live[4+i*3],py=live[5+i*3];int id=(int)live[6+i*3];String kind=legend.categoryFor(id);
-            if(kind==null)continue;
-            boolean duplicate=false;
-            for(int k=0;k<xs.length;k++) if(Math.abs(px-xs[k])<2 && Math.abs(py-ys[k])<2 &&
-                  (kind.equals(kinds[k]) || (id==42 && kinds[k].equals("media")))){duplicate=true;break;}
-            if(!duplicate){float x=sx(px),y=sy(py);if(x>=left-size && x<=right+size && y>=top-size && y<=bottom+size)icon(c,kind,x,y,size);}
+            String kind=legend.categoryFor((int)live[6+i*3]);
+            float x=sx(live[4+i*3]),y=sy(live[5+i*3]);
+            if(kind!=null && x>=left-size && x<=right+size && y>=top-size && y<=bottom+size)icon(c,kind,x,y,size);
         }
         c.save();c.translate(sx(live[0]),sy(live[1]));c.rotate(bearing);
         float s=full?dp(7):Math.max(dp(5),radius*.1f);pointer.reset();pointer.moveTo(0,-s);pointer.lineTo(s*.74f,s*.82f);pointer.lineTo(0,s*.48f);pointer.lineTo(-s*.74f,s*.82f);pointer.close();

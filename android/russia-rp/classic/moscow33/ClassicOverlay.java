@@ -44,7 +44,7 @@ public final class ClassicOverlay implements Runnable, View.OnAttachStateChangeL
         }
         try {
             System.loadLibrary("rrpclassicmap");
-            new ClassicOverlay(activity);
+            if(activity.getWindow().getDecorView().findViewWithTag(TAG)==null)new ClassicOverlay(activity);
         } catch (Exception | UnsatisfiedLinkError error) {
             Log.w("Classic", "Легенда карты недоступна", error);
         }
@@ -92,14 +92,14 @@ public final class ClassicOverlay implements Runnable, View.OnAttachStateChangeL
                 && (hudLogo == null || !hudLogo.isShown());
         badge.setVisibility(showBadge ? View.VISIBLE : View.GONE);
         radar.visible(entered && mask==-1L && parent.hasWindowFocus());
-        places.display(!radar.isOpen() && entered && parent.hasWindowFocus(),mask != -1L);
+        places.display(!radar.isOpen() && entered && parent.hasWindowFocus() && mask==-1L);
         if (mask != previous) {
             previous = mask;
             if (mask == -1L) {
                 legend.setVisibility(View.GONE);
                 legend.setExpanded(false);
             } else {
-                Set<String> active = new HashSet<>(places.permanent);
+                Set<String> active = new HashSet<>();
                 for (int i = 0; i < 64; ++i) {
                     if ((mask & (1L << i)) != 0) {
                         String group = legend.categoryFor(i);
