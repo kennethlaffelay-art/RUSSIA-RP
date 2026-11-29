@@ -1,0 +1,143 @@
+name: Verify the original HD signing certificate and release 1.7.38
+on:
+  push:
+    branches: [release/moscow-1.7.38]
+    paths: ['.github/workflows/moscow38-release.yml','android/russia-rp/classic/lite38/release/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  signing:
+    runs-on: ubuntu-24.04
+    outputs:
+      available: ${{ steps.key.outputs.available }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check availability of the HD release signer
+        id: key
+        env:
+          HAS_REPO_SIGNER: ${{ secrets.MOSCOW_HD_KEYSTORE_BASE64 != '' && secrets.MOSCOW_HD_STORE_PASSWORD != '' }}
+        run: |
+          if test -s android/russia-rp/classic/lite38/release/android-signatures.json || test "$HAS_REPO_SIGNER" = true; then
+            echo available=true >>"$GITHUB_OUTPUT"
+          else
+            echo available=false >>"$GITHUB_OUTPUT"
+            echo 'The HD release certificate is required for a compatible public update.' >>"$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.key.outputs.available == 'true'
+        with:
+          run-id: 46294108828
+          github-token: ${{ github.token }}
+          name: moscow38-signing-input
+          path: unsigned
+      - name: Restore or sign the APK and verify the identity of the previous release
+        if: steps.key.outputs.available == 'true'
+        env:
+          SIGNER: ${{ secrets.MOSCOW_HD_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.MOSCOW_HD_STORE_PASSWORD }}
+        run: |
+          set -eu
+          umask 077
+          mkdir distribution
+          apk=distribution/RUSSIA-RP-1.7.38.apk
+          src=android/russia-rp/classic
+          if test -s "$src/lite38/release/android-signatures.json"; then
+            python3 "$src/moscow33/finalize_apk.py" unsigned/hd-unsigned.apk unsigned/apksigner.jar "$src/lite38/release" "$apk"
+          else
+            key=$(mktemp)
+            trap 'rm -f "$key"' EXIT
+            printf '%s' "$SIGNER" | base64 -d >"$key"
+            java -jar unsigned/apksigner.jar sign --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false --ks "$key" --ks-key-alias moscow-hd --ks-pass env:STORE_PASSWORD --out "$apk" unsigned/hd-unsigned.apk
+          fi
+          java -jar unsigned/apksigner.jar verify --verbose --print-certs "$apk" | tee certificate.txt
+          grep -Fqi 'certificate SHA-256 digest: 09dd7a70838e74aa3aeb75354288eb8eb6533e8b7da147b9664161d64dec397f' certificate.txt
+          bytes=$(stat -c %s "$apk")
+          test "$bytes" -le 60000000
+          hash=$(sha256sum "$apk" | cut -d' ' -f1)
+          jq -n --arg h "$hash" --argjson size "$bytes" '{format:1,package:"com.russiarp.moshd9",versionName:"1.7.38",size:$size,sha256:$h}' >distribution/moshd9-update.json
+      - uses: actions/upload-artifact@v4
+        if: steps.key.outputs.available == 'true'
+        with:
+          name: moscow38-signed-distribution
+          path: distribution
+          compression-level: 0
+  android:
+    needs: signing
+    if: needs.signing.outputs.available == 'true'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d43bfceae78820197bedd8f70e296f63751c8a0
+          path: reference
+      - uses: actions/download-artifact@v4
+        with:
+          name: moscow38-signed-distribution
+          path: distribution
+      - name: Install the production update and exercise the cached world
+        env:
+          EDITION: moscow-hd
+          QA_SLIM: '1'
+          QA_PRODUCTION_SIGNATURE: '1'
+          QA_FRAMES: '8'
+          QA_MAP_FIRST: '5'
+          QA_NATIVE_MAP: '1'
+          QA_MAP_PROBE: '1'
+          QA_CAPTURE_ACK: '1'
+          QA_MIN_UNIQUE: '5'
+          QA_ROUTE: ${{ github.workspace }}/android/russia-rp/classic/graphics37/winter_route.pwn
+          QA_CAPTURE: ${{ github.workspace }}/android/russia-rp/classic/moscow33/qa/WorldCapture.java
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y ffmpeg
+          cp distribution/RUSSIA-RP-1.7.38.apk "$RUNNER_TEMP/moscow.apk"
+          origin=https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moshd9-rp-v1.7.37
+          curl -fsSL --retry 3 "$origin/RUSSIA-RP-1.7.37.apk" -o "$RUNNER_TEMP/previous37.apk"
+          echo "837d7f8c35842e2169b5b2ac28d8b0e8ec342180ebe50330fa3ab7fdafb2d692  $RUNNER_TEMP/previous37.apk" | sha256sum -c -
+          mkdir checks
+          curl -fsSL --retry 3 "$origin/device.json" | jq '.checkedFiles | with_entries(.value=[.value])' >checks/verified-endpoints.json
+          bash android/russia-rp/classic/qa/android.sh
+          ANDROID_SERIAL=127.0.0.1:5555 python3 android/russia-rp/classic/graphics37/verify_device.py "$RUNNER_TEMP/winter/evidence" checks
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: moscow38-release-proof
+          path: ${{ runner.temp }}/winter/evidence
+  publish:
+    needs: android
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: moscow38-signed-distribution
+          path: distribution
+      - name: Publish the tested APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          cd distribution
+          tag=moshd9-rp-v1.7.38
+          id=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -r --arg tag "$tag" '.[] | select(.tag_name==$tag) | .id')
+          if test -z "$id"; then
+            id=$(gh api -X POST "repos/$GH_REPO/releases" -f tag_name="$tag" -f target_commitish="$COMMIT" -f name='RUSSIA RP · МОСКВА HD 1.7.38' -f body='Облегчённый универсальный APK. Данные графики и восстановления загружаются в кеш по необходимости. Установленный мир RMHD сохраняется.' -F draft=true --jq .id)
+          fi
+          for file in RUSSIA-RP-1.7.38.apk moshd9-update.json; do
+            digest="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            previous=$(gh api "repos/$GH_REPO/releases/$id/assets" | jq -r --arg f "$file" '.[]|select(.name==$f)|.digest')
+            if test -z "$previous"; then
+              gh api -X POST "https://uploads.github.com/repos/$GH_REPO/releases/$id/assets?name=$file" -H 'Content-Type: application/octet-stream' --input "$file" --silent
+            fi
+            gh api "repos/$GH_REPO/releases/$id/assets" | jq -e --arg f "$file" --arg h "$digest" 'any(.[];.name==$f and .digest==$h)'
+          done
+          if test "$(gh api "repos/$GH_REPO/releases/$id" --jq .draft)" = true; then
+            gh api -X PATCH "repos/$GH_REPO/releases/$id" -F draft=false -f make_latest=false --silent
+          fi
