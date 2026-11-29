@@ -5,10 +5,9 @@ test "${#hash}" = 64
 file="graphics-$hash.zip"
 curl -fsSL --retry 3 -r 0-1048575 "https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moshd9-cache-v1.7.38/$file" -o graphics-prefix
 test "$(stat -c %s graphics-prefix)" = 1048576
-adb shell mkdir -p "$cache"
-adb push graphics-prefix "$cache/$file.part"
+adb push graphics-prefix /sdcard/Download/qa-graphics-prefix
 adb logcat -c
-adb shell am instrument -w -e warm 1 com.russiarp.qa.capture/com.russiarp.qa.CacheUpgrade | tee evidence/slim-first-download.txt
+adb shell am instrument -w -e warm 1 -e seed "$file" com.russiarp.qa.capture/com.russiarp.qa.CacheUpgrade | tee evidence/slim-first-download.txt
 grep -Fq 'Existing cache prepared for offline reuse' evidence/slim-first-download.txt
 adb shell sha256sum "$cache/$file" | grep -F "$hash" >evidence/slim-cache-digest.txt
 adb shell test ! -f "$cache/$file.part"

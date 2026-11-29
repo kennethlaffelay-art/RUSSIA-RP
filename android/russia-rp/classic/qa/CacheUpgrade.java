@@ -14,9 +14,11 @@ import java.util.concurrent.atomic.AtomicInteger;
 /** Exercise the same admission check the Classic launcher runs before offering repair. */
 public final class CacheUpgrade extends Instrumentation {
     private boolean warm;
+    private String seed;
 
     @Override public void onCreate(Bundle args) {
         super.onCreate(args);
+        seed = args == null ? null : args.getString("seed");
         warm = args != null && "1".equals(args.getString("warm"));
         start();
     }
@@ -32,6 +34,17 @@ public final class CacheUpgrade extends Instrumentation {
                     }
                 } : null);
             Context ctx = getTargetContext();
+            if (warm && seed != null) {
+                if (!seed.matches("graphics-[0-9a-f]{64}\\.zip")) throw new IOException("Unexpected seed name");
+                java.io.File cache = ctx.getExternalCacheDir();
+                if (cache == null) cache = ctx.getCacheDir();
+                java.nio.file.Path dir = new java.io.File(cache,"classic-hd").toPath();
+                java.nio.file.Files.createDirectories(dir);
+                java.io.File downloads = android.os.Environment.getExternalStoragePublicDirectory(
+                        android.os.Environment.DIRECTORY_DOWNLOADS);
+                java.nio.file.Files.copy(new java.io.File(downloads,"qa-graphics-prefix").toPath(),
+                        dir.resolve(seed + ".part"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
             Method ready = ctx.getClassLoader().loadClass("blackrussia.online.ClassicEntry")
                     .getMethod("installed", Context.class);
             for (int run = 1; run <= 2; run++) {
