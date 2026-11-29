@@ -1,0 +1,81 @@
+name: Build the 60 MB Moscow HD client and publish its data cache
+on:
+  push:
+    branches: [release/moscow-1.7.38]
+    paths:
+      - '.github/workflows/moscow38-build.yml'
+      - 'android/russia-rp/classic/lite38/package.py'
+      - 'android/russia-rp/classic/lite38/ResourceZip.java'
+      - 'android/russia-rp/classic/lite38/stubs/**'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile the cached data reader and rebuild the universal APK
+        run: |
+          src=android/russia-rp/classic/lite38
+          curl -fsSL --retry 3 https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moshd9-rp-v1.7.37/RUSSIA-RP-1.7.37.apk -o previous.apk
+          curl -fsSL --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o apktool.jar
+          bt="$ANDROID_HOME/build-tools/35.0.0"
+          sdk="$ANDROID_HOME/platforms/android-35/android.jar"
+          mkdir -p build/classes build/dex dist
+          javac -source 8 -target 8 -classpath "$sdk" -d build/classes "$src/stubs/blackrussia/online/LocalWorld.java" "$src/ResourceZip.java"
+          "$bt/d8" --min-api 26 --lib "$sdk" --classpath build/classes --output build/dex build/classes/blackrussia/online/ResourceZip*.class
+          python3 "$src/package.py" previous.apk apktool.jar build/dex/classes.dex dist
+          "$bt/zipalign" -c 4 dist/hd-unsigned.apk
+          "$bt/aapt" dump badging dist/hd-unsigned.apk >build/badging.txt
+          head -1 build/badging.txt | grep -F "name='com.russiarp.moshd9' versionCode='78' versionName='1.7.38'"
+          cp "$bt/lib/apksigner.jar" dist/
+          cd dist; sha256sum hd-unsigned.apk >unsigned.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moscow38-signing-input
+          path: |
+            dist/hd-unsigned.apk
+            dist/apksigner.jar
+            dist/unsigned.sha256
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moscow38-cache-content
+          path: dist/*.zip
+          compression-level: 0
+  cache-release:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: moscow38-cache-content
+          path: data
+      - name: Publish hash-addressed cache downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          cd data
+          tag=moshd9-cache-v1.7.38
+          find_release() { gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -r --arg tag "$tag" '.[]| select(.tag_name==$tag) | .id'; }
+          id=$(find_release)
+          if test -z "$id"; then
+            id=$(gh api -X POST "repos/$GH_REPO/releases" -f tag_name="$tag" -f target_commitish="$COMMIT" -f name='Кеш МОСКВА HD 1.7.38' -f body='Пакеты графики и восстановления данных для автоматической загрузки клиентом.' -F draft=true --jq .id)
+          fi
+          for file in *.zip; do
+            hash=$(sha256sum "$file" | cut -d' ' -f1)
+            [[ "$file" == *-"$hash".zip ]]
+            previous=$(gh api "repos/$GH_REPO/releases/$id/assets" | jq -r --arg f "$file" '.[]|select(.name==$f)|.digest')
+            if test -z "$previous"; then
+              gh api -X POST "https://uploads.github.com/repos/$GH_REPO/releases/$id/assets?name=$file" -H 'Content-Type: application/zip' --input "$file" --silent
+            fi
+            gh api "repos/$GH_REPO/releases/$id/assets" | jq -e --arg f "$file" --arg h "sha256:$hash" 'any(.[]; .name==$f and .digest==$h)'
+          done
+          if test "$(gh api "repos/$GH_REPO/releases/$id" --jq .draft)" = true; then
+            gh api -X PATCH "repos/$GH_REPO/releases/$id" -F draft=false -f make_latest=false --silent
+          fi
