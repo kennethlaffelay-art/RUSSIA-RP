@@ -13,6 +13,13 @@ launch_moscow_test() {
   case "$component" in "$package"/*) ;; *) echo "Launcher missing: $package"; return 1;; esac
   adb shell am start -W -n "$component" | tee "evidence/launcher-$label.txt"
   grep -Fq 'Status: ok' "evidence/launcher-$label.txt"
+  if test "$package" = "$pkg"; then
+    for tick in $(seq 1 180); do
+      if adb shell test -d /sdcard/RRM9/SAMP; then break; fi
+      sleep 1
+    done
+    adb shell test -s /sdcard/RRM9/SAMP/settings.ini
+  fi
   sleep 3
   adb shell pidof "$package" >>"evidence/launcher-$label.txt"
   adb shell am force-stop "$package"
@@ -22,9 +29,14 @@ adb install --no-incremental -g "$fixture"
 adb shell appops set --uid "$old" MANAGE_EXTERNAL_STORAGE allow
 adb shell appops set --uid "$pkg" MANAGE_EXTERNAL_STORAGE allow
 adb push Weik/. /sdcard/Weik/ >push.log
+rm -r "$jobdir/Weik"
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 launch_moscow_test "$old" classic-before
+cache_hashes() {
+  adb shell 'cd /sdcard/Weik && sha256sum models/particle.txd texdb/gta3/gta3.dxt.dat texdb/txd/txd.dxt.dat'
+}
+cache_hashes >evidence/weik-before-moscow.txt
 launch_moscow_test "$pkg" moscow-before
 sentinel="/sdcard/Android/data/$pkg/files/moscow-update-test.txt"
 adb shell mkdir -p "/sdcard/Android/data/$pkg/files"

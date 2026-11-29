@@ -32,6 +32,7 @@ rm world.zip
 pkg=com.russiarp.winter27.classic
 if test "${EDITION:-baseline}" = moscow; then pkg=com.russiarp.moscow; fi
 root=Weik
+if test "${EDITION:-baseline}" = moscow; then root=RRM9; fi
 app=original.apk
 mkdir -p recorder
 fetch https://storage.googleapis.com/r8-releases/raw/8.3.37/r8.jar recorder/r8.jar
@@ -103,9 +104,9 @@ adb shell am instrument -w com.russiarp.qa.capture/com.russiarp.qa.CacheUpgrade 
 cat evidence/cache-upgrade.txt
 grep -Fq 'verified offline, zero archive requests' evidence/cache-upgrade.txt
 # Keep test traffic on the disposable open.mp instance after launcher defaults are installed.
-adb pull /sdcard/Weik/SAMP/settings.ini settings.ini
+adb pull "/sdcard/$root/SAMP/settings.ini" settings.ini
 sed -Ei 's/^(host[[:blank:]]*=).*/\1 127.0.0.1/; s/^(port[[:blank:]]*=).*/\1 7777/' settings.ini
-adb push settings.ini /sdcard/Weik/SAMP/settings.ini
+adb push settings.ini "/sdcard/$root/SAMP/settings.ini"
 adb logcat -c
 # Launch the real native activity with the loopback settings already written.
 record_dir="/sdcard/Android/data/$pkg/files"
@@ -182,6 +183,8 @@ PYTEST
 
 if test "${EDITION:-baseline}" = moscow; then
   # Re-test the unmodified Classic admission code against the cache left by Moscow.
+  cache_hashes >evidence/weik-after-moscow.txt
+  cmp evidence/weik-before-moscow.txt evidence/weik-after-moscow.txt
   original_pkg=com.russiarp.winter27.classic
   adb uninstall "$original_pkg"
   apksigner sign --ks qa.p12 --ks-pass pass:android-test --out classic-probe.apk original.apk

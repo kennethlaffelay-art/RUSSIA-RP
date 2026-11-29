@@ -24,7 +24,12 @@ jobs:
       - name: Build standalone and upgrade fixture
         run: |
           curl --fail --silent --show-error --location --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o apktool.jar
-          python3 android/russia-rp/classic/moscow/package.py input/classic-candidate.apk apktool.jar prepared
+          mkdir -p importer/classes importer/dex
+          api="$ANDROID_HOME/platforms/android-35/android.jar"
+          javac -source 8 -target 8 -cp "$api" -d importer/classes android/russia-rp/classic/moscow/CacheImportActivity.java
+          jar cf importer/classes.jar -C importer/classes .
+          "$ANDROID_HOME/build-tools/35.0.0/d8" --min-api 26 --lib "$api" --output importer/dex importer/classes.jar
+          python3 android/russia-rp/classic/moscow/package.py input/classic-candidate.apk apktool.jar prepared importer/dex/classes.dex
           cp "$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" prepared/
           for apk in prepared/*.apk; do
             "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 4 "$apk"
@@ -105,5 +110,5 @@ jobs:
             actual=$(gh release view "$tag" --json assets --jq '.assets[] | select(.name=="RUSSIA-RP-1.7.32.apk") | .digest')
             test "$actual" = "sha256:$expected"
           else
-            gh release create "$tag" "$apk" moscow-update.json --target "$COMMIT" --latest=false --title 'RUSSIA RP · МОСКВА 1.7.32' --notes 'Отдельный Android-клиент com.russiarp.moscow. Устанавливается рядом с Classic 9. Для уже скачанного кеша используется папка Weik в корне общего хранилища. При первом запуске предоставьте запрошенный доступ к файлам.'
+            gh release create "$tag" "$apk" moscow-update.json --target "$COMMIT" --latest=false --title 'RUSSIA RP · МОСКВА 1.7.32' --notes 'Отдельный Android-клиент com.russiarp.moscow. Устанавливается рядом с Classic 9. При первом запуске клиент локально копирует установленный кеш из Weik в отдельную папку RRM9. Понадобится свободное место по размеру Weik. Оригинальный кеш остаётся доступен Classic 9. При первом запуске предоставьте запрошенный доступ к файлам.'
           fi

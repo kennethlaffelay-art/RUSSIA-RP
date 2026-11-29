@@ -31,22 +31,34 @@ def manifest(data, version, code):
     root.set("versionCode", 16, code)
     application = next(e for e in doc.elements() if e.tag == "application")
     application.set("label", 3, doc.pool.add("RUSSIA RP · МОСКВА"))
+    splash = next(e for e in doc.elements() if e.tag == "activity" and
+                  doc.pool.values[e.get("name")] == "blackrussia.online.activities.SplashActivity")
+    # Keep the game's real activity registered, and give its launcher filter to the importer.
+    from android_xml import Element, U, H
+    clone = Element(doc, splash.encode())
+    position = doc.parts.index(splash)
+    end = next(i for i in range(position + 1, len(doc.parts))
+               if isinstance(doc.parts[i], bytes) and H(doc.parts[i], 0) == 0x103
+               and doc.pool.values[U(doc.parts[i], 20)] == "activity")
+    doc.parts[end + 1:end + 1] = [clone, doc.parts[end]]
+    splash.set("name", 3, doc.pool.add("com.russiarp.moscow.setup.CacheImportActivity"))
     return doc.encode()
 
 
 def reassemble(apk, apktool, work):
-    indexes = (3, 7)
+    indexes = (1, 3, 7, 9, 10)
     with ZipFile(work / "input.apk", "w") as subset:
         for name in ("AndroidManifest.xml", "resources.arsc"):
             subset.writestr(name, apk.read(name))
         for index, real in enumerate(indexes, 1):
             target = "classes.dex" if index == 1 else f"classes{index}.dex"
-            subset.writestr(target, apk.read(f"classes{real}.dex"))
+            subset.writestr(target, apk.read("classes.dex" if real == 1 else f"classes{real}.dex"))
     command = ["java", "-Xmx1500m", "-jar", str(apktool.resolve())]
     decoded = work / "decoded"
     subprocess.run([*command, "d", "-r", "-j", "2", str(work / "input.apk"), "-o", str(decoded)], check=True)
     changes = {CLASSIC: MOSCOW, "russia-rp-v": "moscow-rp-v",
-               "client-update.json": "moscow-update.json", "1.7.32-Classic.9": "1.7.32"}
+               "client-update.json": "moscow-update.json", "1.7.32-Classic.9": "1.7.32",
+               '"/Weik/"': '"/RRM9/"', '"Weik"': '"RRM9"' }
     seen = set()
     for path in decoded.rglob("*.smali"):
         source = path.read_text()
@@ -61,10 +73,12 @@ def reassemble(apk, apktool, work):
         raise ValueError(f"Missing application identifiers: {changes.keys() - seen}")
     subprocess.run([*command, "b", "-j", "2", str(decoded), "-o", str(work / "output.apk")], check=True)
     with ZipFile(work / "output.apk") as compiled:
-        return {"classes3.dex": compiled.read("classes.dex"), "classes7.dex": compiled.read("classes2.dex")}
+        return {("classes.dex" if real == 1 else f"classes{real}.dex"):
+                    compiled.read("classes.dex" if index == 1 else f"classes{index}.dex")
+                    for index, real in enumerate(indexes, 1)}
 
 
-def write_apk(apk, edits, output):
+def write_apk(apk, edits, output, importer):
     with ZipFile(output, "w") as result:
         for item in apk.infolist():
             name = item.filename
@@ -77,17 +91,26 @@ def write_apk(apk, edits, output):
                 pad = (-(result.fp.tell() + 34 + len(name.encode()))) % alignment
                 entry.extra = struct.pack("<HH", 0xBEEF, pad) + bytes(pad)
             result.writestr(entry, edits[name] if name in edits else apk.read(name))
+        result.writestr(ZipInfo("classes13.dex", (2026, 1, 1, 0, 0, 0)), importer, compress_type=8)
 
 
-def main(base, apktool, destination):
+def main(base, apktool, destination, importer_dex):
     if digest(base) != BASE_SHA256 or digest(apktool) != APKTOOL_SHA256:
         raise ValueError("Unrecognized Android build input")
     destination.mkdir(parents=True, exist_ok=True)
     with ZipFile(base) as apk, TemporaryDirectory() as tmp:
         edits = reassemble(apk, apktool, Path(tmp))
+        for abi in ("arm64-v8a", "armeabi-v7a"):
+            member = f"lib/{abi}/libmultiplayer.so"
+            raw = apk.read(member)
+            before = b"/storage/emulated/0/Weik/"
+            if raw.count(before) != 1:
+                raise ValueError("Unexpected native cache path in " + member)
+            edits[member] = raw.replace(before, b"/storage/emulated/0/RRM9/")
+        importer = importer_dex.read_bytes()
         for version, code, name in (("1.7.31", 71, "upgrade-fixture"), ("1.7.32", 72, "moscow")):
             edits["AndroidManifest.xml"] = manifest(apk.read("AndroidManifest.xml"), version, code)
-            write_apk(apk, edits, destination / (name + ".apk"))
+            write_apk(apk, edits, destination / (name + ".apk"), importer)
 
 
 if __name__ == "__main__":
