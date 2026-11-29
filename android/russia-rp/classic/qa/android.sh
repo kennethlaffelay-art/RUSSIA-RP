@@ -86,6 +86,15 @@ FROM debian:bookworm-slim
 RUN dpkg --add-architecture i386 && apt-get -qq update && apt-get -qq install -y --no-install-recommends qemu-user libc6:i386 libstdc++6:i386 libatomic1:i386 zlib1g:i386
 DOCKER
 docker run --name qa-server --network container:qa-phone -v "$PWD/Server:/input:ro" --tmpfs /stage:rw,exec,size=256m -w /stage -d qa-loopback sh -ec 'cp -a /input/. .; LD_LIBRARY_PATH=qawno qemu-i386 qawno/pawncc gamemodes/plaza.pwn -iqawno/include -ogamemodes/plaza.amx; exec qemu-i386 ./omp-server'
+for check in $(seq 1 30); do
+  docker logs qa-server >evidence/server.txt 2>&1
+  if test "$(docker inspect -f '{{.State.Running}}' qa-server)" != true; then
+    cat evidence/server.txt
+    exit 1
+  fi
+  if grep -Eqi 'server started|started server|loaded .*\.amx' evidence/server.txt; then break; fi
+  sleep 0.2
+done
 if test "${EDITION:-baseline}" = candidate; then
   apksigner sign --ks qa.p12 --ks-pass pass:android-test --out old-qa.apk original.apk
   adb install --no-incremental -g old-qa.apk
@@ -154,6 +163,10 @@ await_legend() {
 declare -A seen
 for n in $(seq 1 660); do
   docker logs qa-server >evidence/server.txt 2>&1
+  if test "$(docker inspect -f '{{.State.Running}}' qa-server)" != true; then
+    cat evidence/server.txt
+    exit 1
+  fi
   stage=$(awk '/RRP QA FRAME [0-9]+/{print $NF}' evidence/server.txt | tail -1)
   if [[ -n "$stage" && -z "${seen[$stage]:-}" ]]; then
     if test "$stage" = 0; then

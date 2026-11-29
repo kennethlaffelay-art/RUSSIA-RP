@@ -1,10 +1,11 @@
 #include <open.mp>
 new car;
-forward Frame(playerid,step);
-forward WaitCapture(playerid,step);
+forward Frame(p,step);
+forward WaitCapture(p,step);
 forward SpawnUser(playerid);
 main() {}
 public OnGameModeInit() {
+    ManualVehicleEngineAndLights();
     AddPlayerClass(60,889.0,-2530.0,39.8,0.0,WEAPON_FIST,0,WEAPON_FIST,0,WEAPON_FIST,0);
     car=CreateVehicle(411,889.0,-2530.0,39.8,0,1,1,-1);
     return 1;
