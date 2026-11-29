@@ -1,0 +1,36 @@
+name: Moscow native cartography
+on:
+  push:
+    branches: [release/moscow-1.7.33]
+    paths: ['android/russia-rp/classic/moscow33/graphics.py','android/russia-rp/classic/moscow33/cartography.py','android/russia-rp/classic/moscow33/world.py','android/russia-rp/classic/moscow33/icons.py','.github/workflows/moscow33-graphics.yml']
+permissions:
+  contents: read
+jobs:
+  resources:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d43bfceae78820197bedd8f70e296f63751c8a0
+          path: reference
+      - name: Build georeferenced map and semantic sprites
+        run: |
+          curl -fsSL --retry 3 https://github.com/sunshineq1/cash-samp-russia/releases/download/v1.0/Weik.zip -o world.zip
+          echo '090aaaf02b2697e8a6945cf4e0a82aa28c459a85d426f7a3a038e0aa8871050b  world.zip' | sha256sum -c -
+          unzip -q world.zip 'Weik/texdb/gta3.img' 'Weik/data/*' 'Weik/texdb/txd/*' 'Weik/texdb/gta3/*'
+          curl -fsSL --retry 3 https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moscow-rp-v1.7.32/RUSSIA-RP-1.7.32.apk -o old.apk
+          echo 'aad9a3774fb232f855beb72adaf3070ee1fb7524f8a83e8cce5745f9386665d9  old.apk' | sha256sum -c -
+          python3 -m venv env
+          env/bin/pip -q install Pillow==12.2.0 numpy opencv-python-headless
+          export PYTHONPATH="$PWD/reference/winter/2027:$PWD/android/russia-rp/classic/visuals"
+          env/bin/python android/russia-rp/classic/moscow33/graphics.py Weik old.apk output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moscow33-graphics
+          path: output/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: moscow33-cartography-preview
+          path: map-preview.jpg
