@@ -31,5 +31,6 @@ if __name__=="__main__":
     print(json.dumps(installed,indent=2),flush=True)
     assert len(installed)==5 and all(r["verified"] for r in installed.values())
     checks=[measure(root,1,2,3,(.28,.29,.72,.53),"behind"),
-            measure(root,4,5,6,(.32,.42,.75,.68),"side")]
+            measure(root,4,5,6,(.32,.42,.75,.68),"side"),
+            measure(root,10,11,12,(.25,.48,.75,.81),"rider")]
     (root/"scooter-road.json").write_text(json.dumps(checks,indent=2))

@@ -133,6 +133,24 @@ for n in $(seq 1 660); do
       adb pull /sdcard/qa-window.xml evidence/window.xml >/dev/null || true
       adb shell dumpsys SurfaceFlinger --list >evidence/surfaces.txt
     fi
+    if test "${QA_MAP_PROBE:-0}" = 1; then
+      if test "$stage" = 13; then
+        adb exec-out screencap -p >evidence/minimap-before.png
+        adb shell input tap 238 140
+        sleep 1
+        timeout 5 adb shell uiautomator dump /sdcard/probe.xml >/dev/null || true
+        adb pull /sdcard/probe.xml evidence/map-window.xml >/dev/null || true
+      elif test "$stage" = 14; then
+        if test -s evidence/map-window.xml && grep -qi 'легенду' evidence/map-window.xml; then
+          adb shell input tap 70 38
+        else
+          adb shell input tap 82 274
+        fi
+        sleep 1
+        timeout 5 adb shell uiautomator dump /sdcard/probe.xml >/dev/null || true
+        adb pull /sdcard/probe.xml evidence/menu-window.xml >/dev/null || true
+      fi
+    fi
     adb exec-out screencap -p >"evidence/scene-$stage.png"
     adb shell rm -f "$record_dir/world.png"
     adb shell touch "$record_dir/capture.request"

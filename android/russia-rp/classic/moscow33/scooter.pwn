@@ -52,8 +52,26 @@ public Frame(p,step) {
             SetPlayerMapIcon(p,3,2745.4907,-2429.1067,21.773,17,0,MAPICON_LOCAL);
             Camera(p,2745.4907,-2435.1067,23.0,2745.4907,-2429.1067,22.2);
         }
+        case 9: {
+            SetPlayerTime(p,22,0);SetPlayerPos(p,x+2.0,y,z+0.3);
+            TogglePlayerControllable(p,true);
+            SetVehicleParamsEx(scooter,1,0,0,0,0,0,0);
+        }
+        case 10: {
+            PutPlayerInVehicle(p,scooter,0);
+            Camera(p,x,y+0.3,z+1.6,x,y+6.0,z+0.05);
+            SetVehicleParamsEx(scooter,1,0,0,0,0,0,0);
+        }
+        case 11: SetVehicleParamsEx(scooter,1,1,0,0,0,0,0);
+        case 12: SetVehicleParamsEx(scooter,1,0,0,0,0,0,0);
+        case 13: {
+            RemovePlayerFromVehicle(p);SetPlayerPos(p,-136.2,645.7,12.7);
+            SetPlayerTime(p,13,0);SetCameraBehindPlayer(p);
+            SetPlayerMapIcon(p,1,-134.5114,650.3594,12.0310,55,0,MAPICON_LOCAL);
+        }
+        case 14: { /* Hold the same position while the QA driver opens the map. */ }
         default: {print("RRP QA END");return 1;}
     }
     printf("RRP QA FRAME %d",step);
-    SetTimerEx("Frame",9000,false,"ii",p,step+1);return 1;
+    SetTimerEx("Frame",(step>=13)?20000:9000,false,"ii",p,step+1);return 1;
 }
