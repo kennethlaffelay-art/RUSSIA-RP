@@ -1,0 +1,24 @@
+name: Classic 9 graphics source cache
+on:
+  push:
+    branches: [release/moscow-1.7.37]
+    paths: ['.github/workflows/moscow37-inputs.yml']
+permissions:
+  contents: read
+jobs:
+  inputs:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Fetch the released client and its original cache
+        run: |
+          mkdir input
+          curl -fLsS --retry 3 https://github.com/sunshineq1/cash-samp-russia/releases/download/v1.0/Weik.zip -o input/Weik.zip
+          curl -fLsS --retry 3 https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moscow-rp-v1.7.36/RUSSIA-RP-1.7.36.apk -o input/Moscow.apk
+          echo '090aaaf02b2697e8a6945cf4e0a82aa28c459a85d426f7a3a038e0aa8871050b  input/Weik.zip' | sha256sum -c -
+          echo '3cda786e89c1e83c7664bc1dd1bb4f5b7510861998cb45b40230b8904e986453  input/Moscow.apk' | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moscow37-immutable-inputs
+          path: input/
+          retention-days: 2
+          compression-level: 0
