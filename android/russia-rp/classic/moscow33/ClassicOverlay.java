@@ -88,10 +88,13 @@ public final class ClassicOverlay implements Runnable, View.OnAttachStateChangeL
         if (game.isFinishing() || game.isDestroyed() || !parent.isAttachedToWindow()) return;
         long mask = parent.hasWindowFocus() ? visibleSprites() : -1L;
         View hudLogo = parent.findViewById(0x7f09012e);
-        boolean showBadge = entered && mask == -1L && parent.hasWindowFocus()
-                && (hudLogo == null || !hudLogo.isShown());
+        // Classic hides brHudMoney when it switches from gameplay to the pause map preview.
+        View hudMoney = parent.findViewById(0x7f090130);
+        boolean inWorld = entered && mask == -1L && parent.hasWindowFocus()
+                && hudMoney != null && hudMoney.isShown();
+        boolean showBadge = inWorld && (hudLogo == null || !hudLogo.isShown());
         badge.setVisibility(showBadge ? View.VISIBLE : View.GONE);
-        places.display(entered && parent.hasWindowFocus() && mask==-1L);
+        places.display(inWorld);
         if (mask != previous) {
             previous = mask;
             if (mask == -1L) {

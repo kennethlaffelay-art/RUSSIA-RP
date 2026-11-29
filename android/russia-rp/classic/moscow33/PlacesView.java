@@ -24,6 +24,7 @@ public final class PlacesView extends View {
         super(context);
         this.legend=legend;
         density=getResources().getDisplayMetrics().density;
+        setVisibility(GONE);
         setClickable(false);setFocusable(false);setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
     }
     void display(boolean on) {
