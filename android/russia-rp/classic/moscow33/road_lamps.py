@@ -58,7 +58,7 @@ def textures(source):
         cursor+=12+size
         assert cursor<=len(source)
         if kind!=0x15:continue
-        name=source[header+8:header+40].split(b"\0")[0]
+        name=bytes(source[header+8:header+40]).split(b"\0")[0]
         if name not in (b"headlight",b"headlight1"):continue
         fmt,w,h,depth,mips,_,_,length=struct.unpack_from("<IHH4BI",source,header+76)
         assert (fmt,depth,mips,length)==(22,32,1,w*h*4) and header+92+length<=cursor
