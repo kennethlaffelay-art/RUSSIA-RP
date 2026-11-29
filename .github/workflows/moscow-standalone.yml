@@ -11,6 +11,7 @@ permissions:
   actions: read
 jobs:
   prepare:
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[release-check]')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -35,3 +36,74 @@ jobs:
           path: prepared/
           compression-level: 0
           retention-days: 30
+  test-release:
+    if: contains(github.event.head_commit.message, '[release-check]')
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d43bfceae78820197bedd8f70e296f63751c8a0
+          path: reference
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46218126147
+          github-token: ${{ github.token }}
+          name: moscow-offline-signing
+          path: unsigned
+      - name: Restore the two offline-signed APKs
+        run: |
+          data=android/russia-rp/classic/moscow/release
+          for name in moscow upgrade-fixture; do
+            echo "$(jq -r --arg n "$name" '.[$n].unsigned' "$data/checksums.json")  unsigned/$name.apk" | sha256sum -c -
+            zstd -qd --long=28 --patch-from="unsigned/$name.apk" "$data/$name.zst" -o "$RUNNER_TEMP/$name.apk"
+            echo "$(jq -r --arg n "$name" '.[$n].signed' "$data/checksums.json")  $RUNNER_TEMP/$name.apk" | sha256sum -c -
+          done
+      - name: Verify installation, shared Weik cache and native gameplay on ARM64
+        env:
+          EDITION: moscow
+        run: bash android/russia-rp/classic/qa/android.sh
+      - name: Prepare verified download and updater metadata
+        run: |
+          mkdir -p distribution
+          mv "$RUNNER_TEMP/moscow.apk" distribution/RUSSIA-RP-1.7.32.apk
+          jq '{format:1,package:"com.russiarp.moscow",versionName:"1.7.32",size:.moscow.size,sha256:.moscow.signed}' android/russia-rp/classic/moscow/release/checksums.json >distribution/moscow-update.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moscow-signed-distribution
+          path: distribution/
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: moscow-android-evidence
+          path: ${{ runner.temp }}/winter/evidence/
+  publish:
+    needs: test-release
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: moscow-signed-distribution
+          path: distribution
+      - name: Publish the verified Moscow Android client
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          cd distribution
+          tag=moscow-rp-v1.7.32
+          apk=RUSSIA-RP-1.7.32.apk
+          expected=$(jq -r .sha256 moscow-update.json)
+          echo "$expected  $apk" | sha256sum -c -
+          if gh release view "$tag" >/dev/null 2>&1; then
+            actual=$(gh release view "$tag" --json assets --jq '.assets[] | select(.name=="RUSSIA-RP-1.7.32.apk") | .digest')
+            test "$actual" = "sha256:$expected"
+          else
+            gh release create "$tag" "$apk" moscow-update.json --target "$COMMIT" --latest=false --title 'RUSSIA RP · МОСКВА 1.7.32' --notes 'Отдельный Android-клиент com.russiarp.moscow. Устанавливается рядом с Classic 9. Для уже скачанного кеша используется папка Weik в корне общего хранилища. При первом запуске предоставьте запрошенный доступ к файлам.'
+          fi

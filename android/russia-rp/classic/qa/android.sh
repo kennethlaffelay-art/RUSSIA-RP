@@ -30,12 +30,15 @@ echo '090aaaf02b2697e8a6945cf4e0a82aa28c459a85d426f7a3a038e0aa8871050b  world.zi
 unzip -q world.zip
 rm world.zip
 pkg=com.russiarp.winter27.classic
+if test "${EDITION:-baseline}" = moscow; then pkg=com.russiarp.moscow; fi
 root=Weik
 app=original.apk
 mkdir -p recorder
 fetch https://storage.googleapis.com/r8-releases/raw/8.3.37/r8.jar recorder/r8.jar
 if test "${EDITION:-baseline}" = candidate; then
   app="$RUNNER_TEMP/classic-candidate.apk"
+elif test "${EDITION:-baseline}" = moscow; then
+  app="$RUNNER_TEMP/moscow.apk"
 fi
 python3 "$src/qa/stage.py" Weik original.apk cache20.zip
 keytool -genkeypair -keystore qa.p12 -storetype PKCS12 -storepass android-test -keyalg RSA -keysize 2048 -alias qa -dname 'CN=Isolated Android QA' -validity 5
@@ -85,6 +88,8 @@ if test "${EDITION:-baseline}" = candidate; then
   apksigner sign --ks qa.p12 --ks-pass pass:android-test --out old-qa.apk original.apk
   adb install --no-incremental -g old-qa.apk
   adb install --no-incremental -r -g client-qa.apk | tee evidence/qa-upgrade.txt
+elif test "${EDITION:-baseline}" = moscow; then
+  source "$classic/moscow/coexist.sh"
 else
   adb install --no-incremental -g client-qa.apk
 fi
@@ -93,7 +98,7 @@ adb shell appops set --uid "$pkg" MANAGE_EXTERNAL_STORAGE allow
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 adb shell settings put secure immersive_mode_confirmations confirmed
-adb push Weik/. "/sdcard/$root/" >push.log
+if test "${EDITION:-baseline}" != moscow; then adb push Weik/. "/sdcard/$root/" >push.log; fi
 adb shell am instrument -w com.russiarp.qa.capture/com.russiarp.qa.CacheUpgrade >evidence/cache-upgrade.txt 2>&1
 cat evidence/cache-upgrade.txt
 grep -Fq 'verified offline, zero archive requests' evidence/cache-upgrade.txt
@@ -173,3 +178,22 @@ for p in frames:
         if max(low.getdata())<40 or ImageStat.Stat(low).stddev[0]<6:
             raise AssertionError(f"Blank native game surface in {p.name}")
 PYTEST
+
+
+if test "${EDITION:-baseline}" = moscow; then
+  # Re-test the unmodified Classic admission code against the cache left by Moscow.
+  original_pkg=com.russiarp.winter27.classic
+  adb uninstall "$original_pkg"
+  apksigner sign --ks qa.p12 --ks-pass pass:android-test --out classic-probe.apk original.apk
+  adb install --no-incremental -g classic-probe.apk
+  adb shell appops set --uid "$original_pkg" MANAGE_EXTERNAL_STORAGE allow
+  sed -i "s/android:targetPackage=\"$pkg\"/android:targetPackage=\"$original_pkg\"/g" recorder/AndroidManifest.xml
+  aapt package -f -M recorder/AndroidManifest.xml -I recorder/android.jar -F recorder/old.apk
+  zip -qj recorder/old.apk recorder/dex/classes.dex
+  apksigner sign --ks qa.p12 --ks-pass pass:android-test --out recorder/classic.apk recorder/old.apk
+  adb uninstall com.russiarp.qa.capture
+  adb install --no-incremental -t recorder/classic.apk
+  adb shell am instrument -w com.russiarp.qa.capture/com.russiarp.qa.CacheUpgrade > evidence/classic-cache-after-moscow.txt
+  cat evidence/classic-cache-after-moscow.txt
+  grep -Fq 'verified offline, zero archive requests' evidence/classic-cache-after-moscow.txt
+fi
