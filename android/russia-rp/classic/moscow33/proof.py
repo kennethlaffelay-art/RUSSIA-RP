@@ -88,6 +88,8 @@ if __name__=="__main__":
     legend_xml=(root/"menu-window.txt").read_text()
     assert "Раскрыть легенду" in map_xml
     assert "Свернуть легенду" in legend_xml and "Государственные фракции" in legend_xml
+    closed=(root/"map-closed.txt").read_text()
+    assert "SurfaceView" in closed and "легенду" not in closed and "RoadRadar" not in closed
     (root/"scooter-road.json").write_text(json.dumps(checks,indent=2))
     from PIL import ImageDraw, ImageFont
     labels=[(13,"Автомобиль · фары выключены"),(14,"Автомобиль · фары включены"),
