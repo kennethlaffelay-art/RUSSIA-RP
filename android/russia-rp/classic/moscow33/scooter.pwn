@@ -1,5 +1,5 @@
 #include <open.mp>
-new scooter, sedan;
+new scooter, sedan, Text3D:shopLabel;
 forward StartRoute(p);
 forward Frame(p,step);
 forward AwaitCapture(p,step);
@@ -81,19 +81,37 @@ public Frame(p,step) {
             SetPlayerPos(p,2745.4907,-2431.1067,21.773);
             RemovePlayerMapIcon(p,3);
             SetPlayerMapIcon(p,3,2745.4907,-2429.1067,21.773,50,0,MAPICON_LOCAL);
-            Create3DTextLabel("Магазин 24/7",0xFFFF00FF,2745.4907,-2429.1067,22.1,15.0,0);
             Camera(p,2745.4907,-2435.1067,23.0,2745.4907,-2429.1067,22.2);
         }
         case 17: {
+            // The Classic text RPC transports Cyrillic as CP1251 bytes.
+            new prompt[] = {0xcc,0xe0,0xe3,0xe0,0xe7,0xe8,0xed,0xa,0xcf,0xee,0xe4,0xee,0xe9,0xe4,0xe8,0xf2,0xe5,0x20,0xea,0xee,0x20,0xe2,0xf5,0xee,0xe4,0xf3,0};
+            shopLabel=Create3DTextLabel(prompt,0xFF00FFFF,2745.4907,-2429.1067,22.1,15.0,0);
+        }
+        case 18: {
+            new mixed[] = {0xcc,0xe0,0xe3,0xe0,0xe7,0xe8,0xed,0x20,0x32,0x34,0x2f,0x37,0xa,0x7b,0x46,0x46,0x30,0x30,0x46,0x46,0x7d,0xcf,0xee,0xe4,0xee,0xe9,0xe4,0xe8,0xf2,0xe5,0x20,0xea,0xee,0x20,0xe2,0xf5,0xee,0xe4,0xf3,0};
+            Update3DTextLabelText(shopLabel,0x00FFFFFF,mixed);
+        }
+        case 19: {
+            new title[] = {0xcc,0xe0,0xe3,0xe0,0xe7,0xe8,0xed,0x20,0x32,0x34,0x2f,0x37,0};
+            Update3DTextLabelText(shopLabel,0x00FFFFFF,title);
+        }
+        case 20: Update3DTextLabelText(shopLabel,0xFF00FFFF,"QA CONTROL");
+        case 21: {
+            Delete3DTextLabel(shopLabel);
+            TogglePlayerControllable(p,true);
+            PutPlayerInVehicle(p,sedan,0);
+            SetCameraBehindPlayer(p);
+        }
+        case 22: {
+            RemovePlayerFromVehicle(p);
             SetPlayerPos(p,-136.2,645.7,12.7);
-            TogglePlayerControllable(p,false);
-            Camera(p,-135.0,644.5,13.5,-134.5114,650.3594,12.5);
+            SetPlayerTime(p,13,0);
+            SetCameraBehindPlayer(p);
             SetPlayerMapIcon(p,6,-102.0,632.0,12.0,55,0,MAPICON_GLOBAL);
         }
-        case 18: { /* Hold whilst the legend opens. */ }
-        case 19: RemovePlayerMapIcon(p,6);
-        case 20: SetPlayerMapIcon(p,6,-119.0,660.0,12.0,55,0,MAPICON_GLOBAL);
-        case 21: RemovePlayerMapIcon(p,6);
+        case 23: { /* Hold the native map while the legend opens. */ }
+        case 24: RemovePlayerMapIcon(p,6);
         default: {print("RRP QA END");return 1;}
     }
     printf("RRP QA FRAME %d",step);

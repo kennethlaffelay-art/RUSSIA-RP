@@ -154,6 +154,10 @@ for n in $(seq 1 660); do
   stage=$(awk '/RRP QA FRAME [0-9]+/{print $NF}' evidence/server.txt | tail -1)
   if [[ -n "$stage" && -z "${seen[$stage]:-}" ]]; then
     if test "$stage" = 0; then
+      if test "${QA_NATIVE_MAP:-0}" = 1; then
+        snapshot_ui evidence/join-window.txt
+        adb exec-out screencap -p > evidence/before-game.png
+      fi
       adb shell touch "$record_dir/spawn.complete"
       sleep 1
     fi
@@ -217,6 +221,10 @@ for n in $(seq 1 660); do
   sleep 1
 done
 adb logcat -b crash -d >evidence/crash.txt
+if test "${QA_NATIVE_MAP:-0}" = 1; then
+  adb logcat -d -s MoscowShop >evidence/shop-filter.txt
+  grep -q 'shop label filter ready' evidence/shop-filter.txt
+fi
 adb shell "tail -120 /sdcard/$root/reBRClientLog.txt" >evidence/client.txt || true
 grep -q 'RRP QA END' evidence/server.txt
 adb shell touch "$record_dir/route.complete"

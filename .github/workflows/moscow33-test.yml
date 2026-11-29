@@ -1,8 +1,8 @@
-name: Moscow 1.7.35 signed Android test and release
+name: Moscow 1.7.36 signed Android test and release
 on:
   push:
-    branches: [release/moscow-1.7.35]
-    paths: ['.github/workflows/moscow33-test.yml','android/russia-rp/classic/moscow33/release35/**','android/russia-rp/classic/moscow33/scooter.pwn','android/russia-rp/classic/moscow33/proof.py','android/russia-rp/classic/qa/android.sh']
+    branches: [release/moscow-1.7.36]
+    paths: ['.github/workflows/moscow33-test.yml','android/russia-rp/classic/moscow33/release36/**','android/russia-rp/classic/moscow33/scooter.pwn','android/russia-rp/classic/moscow33/proof.py','android/russia-rp/classic/qa/android.sh']
 permissions:
   contents: read
   actions: read
@@ -18,30 +18,30 @@ jobs:
           path: reference
       - uses: actions/download-artifact@v4
         with:
-          run-id: 46230258072
+          run-id: 46232255766
           github-token: ${{ github.token }}
-          name: moscow35-unsigned
+          name: moscow36-unsigned
           path: unsigned
       - name: Restore the signed update and download its released predecessor
         run: |
-          data=android/russia-rp/classic/moscow33/release35
+          data=android/russia-rp/classic/moscow33/release36
           python3 android/russia-rp/classic/moscow33/finalize_apk.py unsigned/moscow.apk unsigned/apksigner.jar "$data" "$RUNNER_TEMP/moscow.apk"
           curl -fsSL --retry 3 https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moscow-rp-v1.7.32/RUSSIA-RP-1.7.32.apk -o "$RUNNER_TEMP/upgrade-fixture.apk"
           echo "aad9a3774fb232f855beb72adaf3070ee1fb7524f8a83e8cce5745f9386665d9  $RUNNER_TEMP/upgrade-fixture.apk" | sha256sum -c -
-          curl -fsSL --retry 3 https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moscow-rp-v1.7.34/RUSSIA-RP-1.7.34.apk -o "$RUNNER_TEMP/previous34.apk"
-          echo "f6834ed42b3d101809bedf543437d0ad82de6e64a6a4f86eecc477cb550b74e5  $RUNNER_TEMP/previous34.apk" | sha256sum -c -
+          curl -fsSL --retry 3 https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moscow-rp-v1.7.35/RUSSIA-RP-1.7.35.apk -o "$RUNNER_TEMP/previous35.apk"
+          echo "f461a3a40147d2cdb89ae440245b528191c51b6590885bfd38450dd4e7285275  $RUNNER_TEMP/previous35.apk" | sha256sum -c -
       - name: Verify installation, shared Weik cache and native gameplay on ARM64
         env:
           EDITION: moscow
           QA_ROUTE: ${{ github.workspace }}/android/russia-rp/classic/moscow33/scooter.pwn
-          QA_FRAMES: '22'
-          QA_MAP_FIRST: '17'
-          QA_MAP_LIFETIME: '1'
+          QA_FRAMES: '25'
+          QA_MAP_FIRST: '22'
+          QA_NATIVE_MAP: '1'
           QA_MAP_PROBE: '1'
           QA_CAPTURE_ACK: '1'
           QA_CAPTURE: ${{ github.workspace }}/android/russia-rp/classic/moscow33/qa/WorldCapture.java
           QA_MIN_UNIQUE: '5' 
-        run: QA_BRIDGE_APK="$RUNNER_TEMP/previous34.apk" bash android/russia-rp/classic/qa/android.sh
+        run: QA_BRIDGE_APK="$RUNNER_TEMP/previous35.apk" bash android/russia-rp/classic/qa/android.sh
       - name: Measure road illumination and verify all installed texture banks
         env:
           ANDROID_SERIAL: 127.0.0.1:5555
@@ -49,18 +49,18 @@ jobs:
       - name: Prepare verified download and updater metadata
         run: |
           mkdir -p distribution
-          cp "$RUNNER_TEMP/winter/evidence/Moscow-1.7.35-Android.jpg" distribution/
-          mv "$RUNNER_TEMP/moscow.apk" distribution/RUSSIA-RP-1.7.35.apk
-          jq '{format:1,package:"com.russiarp.moscow",versionName:"1.7.35",size:.moscow.size,sha256:.moscow.signed}' android/russia-rp/classic/moscow33/release35/checksums.json >distribution/moscow-update.json
+          cp "$RUNNER_TEMP/winter/evidence/Moscow-1.7.36-Android.jpg" distribution/
+          mv "$RUNNER_TEMP/moscow.apk" distribution/RUSSIA-RP-1.7.36.apk
+          jq '{format:1,package:"com.russiarp.moscow",versionName:"1.7.36",size:.moscow.size,sha256:.moscow.signed}' android/russia-rp/classic/moscow33/release36/checksums.json >distribution/moscow-update.json
       - uses: actions/upload-artifact@v4
         with:
-          name: moscow35-signed-distribution
+          name: moscow36-signed-distribution
           path: distribution/
           compression-level: 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: moscow35-android-evidence
+          name: moscow36-android-evidence
           path: ${{ runner.temp }}/winter/evidence/
   publish:
     needs: test-release
@@ -71,7 +71,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: moscow35-signed-distribution
+          name: moscow36-signed-distribution
           path: distribution
       - name: Publish the verified Moscow Android client
         env:
@@ -80,25 +80,28 @@ jobs:
           COMMIT: ${{ github.sha }}
         run: |
           cd distribution
-          tag=moscow-rp-v1.7.35
-          apk=RUSSIA-RP-1.7.35.apk
+          tag=moscow-rp-v1.7.36
+          apk=RUSSIA-RP-1.7.36.apk
           expected=$(jq -r .sha256 moscow-update.json)
           echo "$expected  $apk" | sha256sum -c -
-          draft=462092685
-          endpoint="repos/$GH_REPO/releases/$draft"
-          info=$(gh api "$endpoint")
-          title='RUSSIA RP · МОСКВА 1.7.35'
-          test "$(jq -r .name <<<"$info")" = "$title"
-          if jq -e .draft <<<"$info" >/dev/null; then
-            gh api --method PATCH "$endpoint" -f tag_name="$tag" -f target_commitish="$COMMIT" --silent
-            for asset in "$apk" moscow-update.json Moscow-1.7.35-Android.jpg; do
-              hash="sha256:$(sha256sum "$asset" | cut -d' ' -f1)"
-              published=$(gh api "$endpoint/assets" | jq -r --arg name "$asset" '.[] | select(.name==$name) | .digest')
-              if test -z "$published"; then
-                published=$(gh api --method POST -H 'Content-Type: application/octet-stream' "https://uploads.github.com/repos/$GH_REPO/releases/$draft/assets?name=$asset" --input "$asset" --jq .digest)
-              fi
-              test "$published" = "$hash"
-            done
-            gh api --method PATCH "$endpoint" -F draft=false -F prerelease=false -f make_latest=false --silent
+          title='RUSSIA RP · МОСКВА 1.7.36'
+          notes='Возвращены штатные карта и радар Classic 9. У магазинов убраны дополнительные стрелки и подсказки о входе. Подписанное обновление поверх МОСКВЫ 1.7.35.'
+          find_release() {
+            gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -r --arg tag "$tag" '.[] | select(.tag_name==$tag) | .id'
+          }
+          rid=$(find_release)
+          if test -z "$rid"; then
+            rid=$(gh api --method POST "repos/$GH_REPO/releases" -f tag_name="$tag" -f target_commitish="$COMMIT" -f name="$title" -f body="$notes" -F draft=true --jq .id)
           fi
-          gh api "$endpoint" | jq -e --arg tag "$tag" --arg apk "$apk" --arg sha "sha256:$expected" '.draft==false and .tag_name==$tag and any(.assets[]; .name==$apk and .digest==$sha)'
+          if test "$(gh api "repos/$GH_REPO/releases/$rid" --jq .draft)" = true; then
+            for asset in "$apk" moscow-update.json Moscow-1.7.36-Android.jpg; do
+              hash="sha256:$(sha256sum "$asset" | cut -d' ' -f1)"
+              published=$(gh api "repos/$GH_REPO/releases/$rid/assets" | jq -r --arg name "$asset" '.[] | select(.name==$name) | .digest')
+              if test -z "$published"; then
+                gh api --method POST -H "Content-Type: application/octet-stream" "https://uploads.github.com/repos/$GH_REPO/releases/$rid/assets?name=$asset" --input "$asset" --silent
+              fi
+              gh api "repos/$GH_REPO/releases/$rid/assets" | jq -e --arg asset "$asset" --arg digest "$hash" 'any(.[]; .name==$asset and .digest==$digest)'
+            done
+            gh api --method PATCH "repos/$GH_REPO/releases/$rid" -F draft=false -f make_latest=false --silent
+          fi
+          gh api "repos/$GH_REPO/releases/tags/$tag" | jq -e --arg apk "$apk" --arg digest "sha256:$expected" '.draft==false and any(.assets[]; .name==$apk and .digest==$digest)'

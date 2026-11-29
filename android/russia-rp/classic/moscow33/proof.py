@@ -60,11 +60,30 @@ if __name__=="__main__":
             near,far=coverage(.36,.7),coverage(.06,.24)
             check["nearCoverage"],check["farCoverage"]=near,far
             assert far<max(.004,near*.10),("Beam extends beyond the near road",near,far)
-    for stage,wanted in [(17,["point 55 -102 632"]),(18,["point 55 -102 632"]),(19,[]),
-                         (20,["point 55 -119 660"]),(21,[])]:
-        for i in range(1,4):
-            observed=(root/f"markers-{stage}-{i}.txt").read_text().splitlines()
-            assert sorted(v for v in observed if v in ("point 55 -102 632","point 55 -119 660"))==wanted,(stage,i,observed)
+    with ZipFile(sys.argv[2]) as apk:
+        assert not any(n.startswith("assets/classic9/terrain/") for n in apk.namelist())
+        for n in apk.namelist():
+            if n.endswith(".dex"):
+                assert b"Lcom/russiarp/map/RoadRadar;" not in apk.read(n),n
+    # Positive controls prove the same scene can actually display each text colour.
+    def color_counts(stage):
+        with Image.open(root/f"world-{stage}.png") as im:
+            w,h=im.size
+            pixels=im.convert("RGB").crop((w//4,h//4,3*w//4,4*h//5)).getdata()
+            pink=sum(r>170 and b>170 and g<100 for r,g,b in pixels)
+            cyan=sum(g>170 and b>170 and r<100 for r,g,b in pixels)
+            return pink,cyan
+    observed={i:color_counts(i) for i in range(16,21)}
+    print("Storefront colour controls",observed,flush=True)
+    empty=observed[16]
+    assert observed[20][0]>empty[0]+15,("Missing unrelated control label",observed)
+    assert observed[19][1]>empty[1]+15,("Missing store name",observed)
+    for frame in (17,18):
+        assert observed[frame][0]<=empty[0]+4,("Entrance instruction visible",frame,observed)
+    assert abs(observed[18][1]-observed[19][1])<=max(12,observed[19][1]*.15),("Store name changed",observed)
+    for filename in ("join-window.txt","minimap-window.txt","map-window.txt","menu-window.txt"):
+        tree=(root/filename).read_text()
+        assert "RoadRadar" not in tree and "Закрыть карту" not in tree and "Навигация" not in tree
     map_xml=(root/"map-window.txt").read_text()
     legend_xml=(root/"menu-window.txt").read_text()
     assert "Раскрыть легенду" in map_xml
@@ -73,7 +92,7 @@ if __name__=="__main__":
     from PIL import ImageDraw, ImageFont
     labels=[(13,"Автомобиль · фары выключены"),(14,"Автомобиль · фары включены"),
             (10,"Со скутера · фара выключена"),(11,"Со скутера · фара включена"),
-            (16,"Магазин 24/7"),(7,"Управление транспортом"),(17,"Карта"),(19,"Отзыв метки сервером")]
+            (18,"Вывеска магазина"),(7,"Управление транспортом"),(22,"Штатная карта"),(23,"Легенда")]
     sheet=Image.new("RGB",(1280,4*392),(26,28,35))
     font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",18)
     pen=ImageDraw.Draw(sheet)
@@ -82,4 +101,4 @@ if __name__=="__main__":
         with Image.open(root/f"scene-{frame}.png") as im:
             sheet.paste(im.convert("RGB").resize((640,360),Image.Resampling.LANCZOS),(x,y+32))
         pen.text((x+12,y+4),title,font=font,fill=(252,252,255))
-    sheet.save(root/"Moscow-1.7.35-Android.jpg",quality=91)
+    sheet.save(root/"Moscow-1.7.36-Android.jpg",quality=91)
