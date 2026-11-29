@@ -27,7 +27,7 @@ import java.util.Locale;
 import java.util.UUID;
 
 /** Imports the existing world once, before any Moscow game code can update its textures. */
-public final class CacheImportActivity extends Activity {
+public class CacheImportActivity extends Activity {
     private static final Object LOCK = new Object();
     private static volatile boolean running, finished;
     private static volatile long total, done;
@@ -47,7 +47,7 @@ public final class CacheImportActivity extends Activity {
         layout.setPadding(40, 24, 40, 24);
         layout.setBackgroundColor(0xff1a2229);
         TextView title = new TextView(this);
-        title.setText("RUSSIA RP · МОСКВА");
+        title.setText(getApplicationInfo().loadLabel(getPackageManager()));
         title.setTextColor(0xffffb787);
         title.setTextSize(24);
         layout.addView(title);
@@ -83,7 +83,7 @@ public final class CacheImportActivity extends Activity {
         handler.removeCallbacks(refresh);
         if (started || isFinishing()) return;
         if (!hasAccess()) {
-            detail.setText("Разрешите доступ к файлам, чтобы открыть установленный кеш Weik.");
+            detail.setText("Разрешите доступ к файлам, чтобы открыть установленный кеш игры.");
             progress.setVisibility(android.view.View.GONE);
             action.setVisibility(android.view.View.VISIBLE);
             action.setText("Разрешить доступ");
@@ -125,16 +125,20 @@ public final class CacheImportActivity extends Activity {
         long size = total;
         progress.setIndeterminate(size == 0);
         if (size > 0) progress.setProgress((int) (done * 1000 / size));
-        detail.setText(size == 0 ? "Проверяем файлы Weik…" : String.format(Locale.ROOT,
-                "Копируем Weik для «МОСКВЫ» · %d из %d МБ", done / 1_000_000, size / 1_000_000));
+        detail.setText(size == 0 ? "Проверяем файлы игры…" : String.format(Locale.ROOT,
+                "Копируем кеш для «МОСКВЫ» · %d из %d МБ", done / 1_000_000, size / 1_000_000));
         handler.postDelayed(refresh, 400);
     }
+
+    protected String worldDirectory() { return "RRM9"; }
+
+    protected File sourceDirectory(File volume) { return new File(volume,"Weik"); }
 
     private void prepare() {
         try {
             File volume = Environment.getExternalStorageDirectory();
-            File world = new File(volume, "RRM9");
-            File source = new File(volume, "Weik");
+            File world = new File(volume, worldDirectory());
+            File source = sourceDirectory(volume);
             if (!world.isDirectory() && source.isDirectory()) importWorld(source, world);
             finished = true;
         } catch (Exception ex) {
@@ -179,7 +183,7 @@ public final class CacheImportActivity extends Activity {
             out.setLastModified(f.lastModified());
             done += f.length();
         }
-        if (world.exists() || !stage.renameTo(world)) throw new IOException("Не удалось завершить перенос в RRM9.");
+        if (world.exists() || !stage.renameTo(world)) throw new IOException("Не удалось завершить перенос в " + world.getName());
         prefs.edit().remove("staging").apply();
     }
 

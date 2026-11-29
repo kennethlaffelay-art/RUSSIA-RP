@@ -1,0 +1,39 @@
+name: Build standalone Moscow Lite 1.7.38
+on:
+  push:
+    branches: [release/moscow-lite-1.7.38]
+    paths: ['.github/workflows/moscow38-standalone-build.yml','android/russia-rp/classic/lite38/standalone/build.py','android/russia-rp/classic/lite38/standalone/LiteImportActivity.java','android/russia-rp/classic/moscow/CacheImportActivity.java']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46294108828
+          github-token: ${{ github.token }}
+          name: moscow38-signing-input
+          path: base
+      - name: Compile the launcher and assemble the independent client
+        run: |
+          src=android/russia-rp/classic
+          sdk="$ANDROID_HOME/platforms/android-35/android.jar"
+          bt="$ANDROID_HOME/build-tools/35.0.0"
+          mkdir -p build/classes build/dex dist
+          javac -source 8 -target 8 -classpath "$sdk" -d build/classes "$src/moscow/CacheImportActivity.java" "$src/lite38/standalone/LiteImportActivity.java"
+          "$bt/d8" --min-api 26 --lib "$sdk" --output build/dex build/classes/com/russiarp/moscow/setup/*.class
+          python3 "$src/lite38/standalone/build.py" base/hd-unsigned.apk build/dex/classes.dex dist/lite-unsigned.apk
+          "$bt/zipalign" -c 4 dist/lite-unsigned.apk
+          "$bt/aapt" dump badging dist/lite-unsigned.apk >build/badging.txt
+          head -1 build/badging.txt | grep -F "name='com.russiarp.moslt9' versionCode='78' versionName='1.7.38'"
+          grep -F "name='com.russiarp.moscow.setup.LiteImportActivity'" build/badging.txt
+          cp base/apksigner.jar dist/
+          cd dist; sha256sum lite-unsigned.apk >unsigned.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lite38-final-input
+          path: dist/
+          compression-level: 0
