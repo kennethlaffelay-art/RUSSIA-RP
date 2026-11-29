@@ -18,6 +18,13 @@ def headlights(original,abi,name):
         assert len(before)==len(after) and out[at:at+len(before)]==before,(name,abi,hex(at))
         out[at:at+len(before)]=after
     if name=="Game" and abi=="arm64-v8a":
+        # This release generates the displayed beam at runtime in addition to the
+        # fallback particle raster. Correct the three colour curves independently.
+        for addr,reg,old,new in [(0x812740,15,255,164),(0x812744,16,240,183),(0x81275c,17,216,229)]:
+            def mov_float(value):
+                high=struct.unpack("<I",struct.pack("<f",value))[0]>>16
+                return struct.pack("<I",0x52a00000+(high<<5)+reg).hex()
+            replace(addr,mov_float(old),mov_float(new))
         # StoreCarLightShadow used to drop upright parked bikes in exterior cameras.
         # Submit the same projected shadow as the moving vehicle at that call site.
         replace(0x6de4dc,"e1010054","0f000014")
@@ -34,6 +41,8 @@ def headlights(original,abi,name):
                 replace(address+4*channel,struct.pack("<I",0x52800000+(168<<5)+reg).hex(),
                         struct.pack("<I",0x52800000+(100<<5)+reg).hex())
     elif name=="Game":
+        for addr,old,new in [(0x65e0d4,255,164),(0x65e0cc,240,183),(0x65e0d0,216,229)]:
+            replace(addr,struct.pack("<f",old).hex(),struct.pack("<f",new).hex())
         replace(0x5b9d7a,"51d0","00bf")
         replace(0x5b9db6,"2fdd","00bf")
         replace(0x590c54,"f3ee020a","f1ee060a")
