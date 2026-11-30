@@ -22,13 +22,16 @@ jobs:
           if [[ ! -d "$ndk" ]]; then sdkmanager 'ndk;27.3.13750724'; fi
           python3 "$src/build.py" base.apk "$ndk" apktool.jar unsigned.apk
           bt="$ANDROID_HOME/build-tools/35.0.0"
+          cp "$bt/lib/apksigner.jar" apksigner.jar
           "$bt/zipalign" -c 4 unsigned.apk
           "$bt/aapt" dump badging unsigned.apk >badging.txt
           grep -F "name='com.russiarp.moshud' versionCode='80' versionName='1.7.40'" badging.txt
       - uses: actions/upload-artifact@v4
         with:
           name: lite40-unsigned
-          path: unsigned.apk
+          path: |
+            unsigned.apk
+            apksigner.jar
           compression-level: 0
   android:
     needs: build
@@ -65,7 +68,7 @@ jobs:
           sudo apt-get -qq update
           sudo apt-get -qq install -y apksigner ffmpeg
           src=android/russia-rp/classic
-          python3 "$src/moscow33/finalize_apk.py" unsigned.apk "$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" "$src/lite40/signature" "$RUNNER_TEMP/moscow.apk"
+          python3 "$src/moscow33/finalize_apk.py" unsigned.apk apksigner.jar "$src/lite40/signature" "$RUNNER_TEMP/moscow.apk"
           apksigner verify --print-certs "$RUNNER_TEMP/moscow.apk" | grep -F 81c8fac54d9e03e18329402b90768abceea0fc23a4cb720975a05ebfbecff070
           # Install the user's 1.7.38 next to 1.7.40 on the disposable device.
           curl -fsSL --retry 3 "https://github.com/$GITHUB_REPOSITORY/releases/download/moslt9-rp-v1.7.38/RUSSIA-RP-1.7.38.apk" -o "$RUNNER_TEMP/previous37.apk"
