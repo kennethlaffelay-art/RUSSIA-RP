@@ -1,0 +1,125 @@
+name: Moscow Lite 1.7.39 radar
+on:
+  push:
+    branches: [fix/lite39-radar]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the two native HUD libraries and package the update
+        run: |
+          set -eu
+          base="https://github.com/$GITHUB_REPOSITORY/releases/download/moslt9-rp-v1.7.38"
+          curl -fsSL --retry 3 "$base/RUSSIA-RP-1.7.38.apk" -o base.apk
+          curl -fsSL --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o apktool.jar
+          ndk="$ANDROID_HOME/ndk/27.3.13750724"
+          if [[ ! -d "$ndk" ]]; then sdkmanager 'ndk;27.3.13750724'; fi
+          python3 android/russia-rp/classic/lite39/build.py base.apk "$ndk" apktool.jar unsigned.apk
+          bt="$ANDROID_HOME/build-tools/35.0.0"
+          "$bt/zipalign" -c 4 unsigned.apk
+          "$bt/aapt" dump badging unsigned.apk >badging.txt
+          grep -F "name='com.russiarp.moslt9' versionCode='79' versionName='1.7.39'" badging.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lite39-unsigned
+          path: unsigned.apk
+          compression-level: 0
+  android:
+    needs: build
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d43bfceae78820197bedd8f70e296f63751c8a0
+          path: reference
+      - uses: actions/download-artifact@v4
+        with:
+          name: lite39-unsigned
+      - name: Run the real game and capture the HUD on Android
+        env:
+          EDITION: moscow-hd
+          QA_SLIM: '1'
+          QA_STANDALONE: '1'
+          QA_LITE_VERSION_CODE: '79'
+          QA_FRAMES: '8'
+          QA_MAP_FIRST: '5'
+          QA_NATIVE_MAP: '1'
+          QA_MAP_PROBE: '1'
+          QA_CAPTURE_ACK: '1'
+          QA_MIN_UNIQUE: '5'
+          QA_ROUTE: ${{ github.workspace }}/android/russia-rp/classic/graphics37/winter_route.pwn
+          QA_CAPTURE: ${{ github.workspace }}/android/russia-rp/classic/moscow33/qa/WorldCapture.java
+          ANDROID_SERIAL: 127.0.0.1:5555
+        run: |
+          set -eu
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y apksigner ffmpeg
+          keytool -genkeypair -keystore "$RUNNER_TEMP/qa.p12" -storepass android-test -alias qa -keyalg RSA -dname 'CN=Isolated HUD test' -validity 2
+          apksigner sign --ks "$RUNNER_TEMP/qa.p12" --ks-pass pass:android-test --out "$RUNNER_TEMP/moscow.apk" unsigned.apk
+          origin="https://github.com/$GITHUB_REPOSITORY/releases/download/moshd9-rp-v1.7.37"
+          curl -fsSL --retry 3 "$origin/RUSSIA-RP-1.7.37.apk" -o "$RUNNER_TEMP/previous37.apk"
+          echo "837d7f8c35842e2169b5b2ac28d8b0e8ec342180ebe50330fa3ab7fdafb2d692  $RUNNER_TEMP/previous37.apk" | sha256sum -c -
+          bash android/russia-rp/classic/qa/android.sh
+          adb logcat -d -s MoscowRadar >"$RUNNER_TEMP/winter/evidence/radar.txt"
+          grep -F 'Native radar surround at ' "$RUNNER_TEMP/winter/evidence/radar.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lite39-gameplay
+          path: |
+            ${{ runner.temp }}/winter/evidence/radar.txt
+            ${{ runner.temp }}/winter/evidence/crash.txt
+            ${{ runner.temp }}/winter/evidence/minimap-before.png
+            ${{ runner.temp }}/winter/evidence/scene-1.png
+            ${{ runner.temp }}/winter/evidence/scene-2.png
+  release:
+    needs: android
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: lite39-unsigned
+      - name: Sign with the Moscow Lite release identity
+        id: sign
+        env:
+          SIGNER: ${{ secrets.MOSCOW_LITE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.MOSCOW_LITE_STORE_PASSWORD }}
+        run: |
+          set -eu
+          if [[ -z "$SIGNER" || -z "$STORE_PASSWORD" ]]; then
+            echo 'Waiting for the Moscow Lite offline signer.' >>"$GITHUB_STEP_SUMMARY"
+            echo 'signed=false' >>"$GITHUB_OUTPUT"
+            exit 0
+          fi
+          umask 077
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$SIGNER" | base64 -d >"$key"
+          apk=RUSSIA-RP-1.7.39.apk
+          signer="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          "$signer" sign --ks "$key" --ks-pass env:STORE_PASSWORD --v1-signing-enabled false --v4-signing-enabled false --out "$apk" unsigned.apk
+          "$signer" verify --verbose --print-certs "$apk" >certificate.txt
+          grep -F 'certificate SHA-256 digest: 3f3f0b372dba107534fab4eda34f4beebd340e6625952b7e8f73dd8e6a9483ee' certificate.txt
+          jq -n --arg h "$(sha256sum "$apk" | cut -d' ' -f1)" --argjson s "$(stat -c %s "$apk")" '{format:1,package:"com.russiarp.moslt9",versionName:"1.7.39",size:$s,sha256:$h}' >moslt9-update.json
+          echo 'signed=true' >>"$GITHUB_OUTPUT"
+      - name: Publish the verified update
+        if: steps.sign.outputs.signed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag=moslt9-rp-v1.7.39
+          if gh release view "$tag" >/dev/null 2>&1; then
+            expected="sha256:$(jq -r .sha256 moslt9-update.json)"
+            gh api "repos/$GH_REPO/releases/tags/$tag" | jq -e --arg hash "$expected" 'any(.assets[]; .name == "RUSSIA-RP-1.7.39.apk" and .digest == $hash)'
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --latest=false --title 'RUSSIA RP · МОСКВА Lite 1.7.39' --notes 'Исправлено смещение подложки мини-карты. Обновление поверх МОСКВА Lite 1.7.38.' RUSSIA-RP-1.7.39.apk moslt9-update.json
+          fi

@@ -3,7 +3,7 @@ adb install --no-incremental -g "$RUNNER_TEMP/previous37.apk" | tee evidence/hd-
 adb install --no-incremental -g "$app" | tee evidence/lite-install.txt
 adb shell pm path com.russiarp.moshd9 | tee evidence/hd-package.txt
 adb shell pm path "$pkg" | tee evidence/lite-package.txt
-adb shell dumpsys package "$pkg" | grep -F versionCode=78 >evidence/lite-version.txt
+adb shell dumpsys package "$pkg" | grep -F "versionCode=${QA_LITE_VERSION_CODE:-78} " >evidence/lite-version.txt
 native=$(adb shell pm path "$pkg" | tr -d '\r' | sed -n '1s/^package://p')
 adb shell test -s "${native%/*}/lib/arm64/libGame.so"
 adb push Weik/. /sdcard/Weik/ >push.log
