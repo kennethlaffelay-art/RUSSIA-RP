@@ -1,0 +1,118 @@
+name: Moscow Lite HUD 1.7.40
+on:
+  push:
+    branches: [release/moscow-hud-1.7.40]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile the client and verify label handling
+        run: |
+          set -eu
+          src=android/russia-rp/classic/lite40
+          c++ -std=c++17 -Wall -Wextra -pedantic "$src/hints_test.cpp" -o /tmp/hints-test
+          /tmp/hints-test
+          curl -fsSL --retry 3 "https://github.com/$GITHUB_REPOSITORY/releases/download/moslt9-rp-v1.7.38/RUSSIA-RP-1.7.38.apk" -o base.apk
+          curl -fsSL --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o apktool.jar
+          ndk="$ANDROID_HOME/ndk/27.3.13750724"
+          if [[ ! -d "$ndk" ]]; then sdkmanager 'ndk;27.3.13750724'; fi
+          python3 "$src/build.py" base.apk "$ndk" apktool.jar unsigned.apk
+          bt="$ANDROID_HOME/build-tools/35.0.0"
+          "$bt/zipalign" -c 4 unsigned.apk
+          "$bt/aapt" dump badging unsigned.apk >badging.txt
+          grep -F "name='com.russiarp.moshud' versionCode='80' versionName='1.7.40'" badging.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lite40-unsigned
+          path: unsigned.apk
+          compression-level: 0
+  android:
+    needs: build
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d43bfceae78820197bedd8f70e296f63751c8a0
+          path: reference
+      - uses: actions/download-artifact@v4
+        with:
+          name: lite40-unsigned
+      - name: Verify signed client and run on Android
+        env:
+          EDITION: moscow-hd
+          QA_SLIM: '1'
+          QA_STANDALONE: '1'
+          QA_LITE_PACKAGE: com.russiarp.moshud
+          QA_PREVIOUS_PACKAGE: com.russiarp.moslt9
+          QA_LITE_VERSION_CODE: '80'
+          QA_FRAMES: '8'
+          QA_MAP_FIRST: '5'
+          QA_NATIVE_MAP: '1'
+          QA_MAP_PROBE: '1'
+          QA_CAPTURE_ACK: '1'
+          QA_MIN_UNIQUE: '5'
+          QA_ROUTE: ${{ github.workspace }}/android/russia-rp/classic/graphics37/winter_route.pwn
+          QA_CAPTURE: ${{ github.workspace }}/android/russia-rp/classic/moscow33/qa/WorldCapture.java
+          ANDROID_SERIAL: 127.0.0.1:5555
+        run: |
+          set -eu
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y apksigner ffmpeg
+          src=android/russia-rp/classic
+          python3 "$src/moscow33/finalize_apk.py" unsigned.apk "$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" "$src/lite40/signature" "$RUNNER_TEMP/moscow.apk"
+          apksigner verify --print-certs "$RUNNER_TEMP/moscow.apk" | grep -F 81c8fac54d9e03e18329402b90768abceea0fc23a4cb720975a05ebfbecff070
+          # Install the user's 1.7.38 next to 1.7.40 on the disposable device.
+          curl -fsSL --retry 3 "https://github.com/$GITHUB_REPOSITORY/releases/download/moslt9-rp-v1.7.38/RUSSIA-RP-1.7.38.apk" -o "$RUNNER_TEMP/previous37.apk"
+          echo "5d45d25d01bab245cc1fb0548e5840a4a039f613321dd95a280f242e8fd8e1da  $RUNNER_TEMP/previous37.apk" | sha256sum -c -
+          bash "$src/qa/android.sh"
+          adb logcat -d -s MoscowRadar MoscowShop >"$RUNNER_TEMP/winter/evidence/hud.txt"
+          grep -F 'Native radar surround at ' "$RUNNER_TEMP/winter/evidence/hud.txt"
+          grep -F 'shop label filter ready' "$RUNNER_TEMP/winter/evidence/hud.txt"
+          mkdir dist
+          cp "$RUNNER_TEMP/moscow.apk" dist/RUSSIA-RP-1.7.40.apk
+          jq '{format:1,package:"com.russiarp.moshud",versionName:"1.7.40",size:.moscow.size,sha256:.moscow.signed}' "$src/lite40/signature/checksums.json" >dist/moshud-update.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lite40-dist
+          path: dist/
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lite40-gameplay
+          path: |
+            ${{ runner.temp }}/winter/evidence/hud.txt
+            ${{ runner.temp }}/winter/evidence/crash.txt
+            ${{ runner.temp }}/winter/evidence/scene-1.png
+            ${{ runner.temp }}/winter/evidence/scene-2.png
+  release:
+    needs: android
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: lite40-dist
+          path: dist
+      - name: Publish the verified APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          cd dist
+          tag=moshud-rp-v1.7.40
+          apk=RUSSIA-RP-1.7.40.apk
+          expected=$(jq -r .sha256 moshud-update.json)
+          echo "$expected  $apk" | sha256sum -c -
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --latest=false --title 'RUSSIA RP · МОСКВА Lite HUD 1.7.40' --notes 'Круг мини-карты выровнен по центру. Убраны вторичные иконки и подсказки подхода. Устанавливается рядом с 1.7.38 и использует готовый кеш RMLT.' "$apk" moshud-update.json
+          fi
+          gh api "repos/$GH_REPO/releases/tags/$tag" | jq -e --arg h "sha256:$expected" '.draft==false and any(.assets[]; .name=="RUSSIA-RP-1.7.40.apk" and .digest==$h)'

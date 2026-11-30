@@ -20,7 +20,6 @@ public final class ClassicOverlay implements Runnable, View.OnAttachStateChangeL
     private final FrameLayout parent;
     private final MapLegend legend;
     private final ImageView badge;
-    private final PlacesView places;
     private static native void installShopLabels();
     private boolean entered;
     private long previous = -1;
@@ -55,8 +54,6 @@ public final class ClassicOverlay implements Runnable, View.OnAttachStateChangeL
         game = activity;
         parent = activity.findViewById(android.R.id.content);
         legend = new MapLegend(activity, null);
-        places = new PlacesView(activity,legend);
-        parent.addView(places,new FrameLayout.LayoutParams(-1,-1));
         legend.setVisibility(View.GONE);
         FrameLayout.LayoutParams layout = new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.MATCH_PARENT,
@@ -98,7 +95,6 @@ public final class ClassicOverlay implements Runnable, View.OnAttachStateChangeL
         boolean showBadge = inWorld && !shown(0x7f09012e);
         badge.setVisibility(showBadge ? View.VISIBLE : View.GONE);
         // The underlying HUD can already be live behind server, loading and spawn screens.
-        places.display(inWorld && !shown(0x7f0901a3) && !shown(0x7f0901a4) && !shown(0x7f0903bc));
         if (mask != previous) {
             previous = mask;
             if (mask == -1L) {

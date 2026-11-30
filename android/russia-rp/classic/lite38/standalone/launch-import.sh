@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-pkg=com.russiarp.moslt9
+pkg=${QA_LITE_PACKAGE:-com.russiarp.moslt9}
 adb shell appops set --uid "$pkg" MANAGE_EXTERNAL_STORAGE allow
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard

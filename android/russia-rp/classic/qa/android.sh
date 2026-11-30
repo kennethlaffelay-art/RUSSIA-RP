@@ -35,7 +35,7 @@ root=Weik
 if test "${EDITION:-baseline}" = moscow; then root=RRM9; fi
 if test "${EDITION:-baseline}" = moscow-hd; then
   pkg=com.russiarp.moshd9; root=RMHD
-  if test "${QA_STANDALONE:-0}" = 1; then pkg=com.russiarp.moslt9; root=RMLT; fi
+  if test "${QA_STANDALONE:-0}" = 1; then pkg=${QA_LITE_PACKAGE:-com.russiarp.moslt9}; root=RMLT; fi
 fi
 app=original.apk
 mkdir -p recorder
