@@ -16,5 +16,7 @@ def main():
  if not a.no_pack:
   from cache_tool import pack
   report=pack(work/'materialized-g20',work/'release',HERE/'target-manifest.json',repo=a.repository,tag=a.tag,compress=not a.raw)
+  from verify_release import verify
+  verify(work/'release')
   print(json.dumps({'release':str(work/'release'),'assets':len(report['assets']),'downloadBytes':sum(x['size'] for x in report['assets']),'logicalBytes':sum(x['size'] for x in report['files']),'compressed':not a.raw}),flush=True)
 if __name__=='__main__':main()

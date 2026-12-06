@@ -7,39 +7,6 @@ def sha(p):
  with p.open('rb') as f:
   for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
  return h.hexdigest()
-def download(url,size,digest,name):
- final=DL/name;part=DL/(name+'.part');last=0
- if final.exists():
-  if final.stat().st_size==size and sha(final)==digest:return final
-  raise ValueError('Existing completed download hash mismatch: '+name)
- for attempt in range(12):
-  offset=part.stat().st_size if part.exists() else 0
-  if offset>size:raise ValueError('Partial download exceeds pinned size')
-  if offset==size:
-   if sha(part)!=digest:raise ValueError('Complete download SHA mismatch; never activate')
-   part.rename(final);return final
-  req=urllib.request.Request(url,headers={'User-Agent':'RUSSIA-RP-CacheBuilder/1','Accept-Encoding':'identity','Range':'bytes='+str(offset)+'-'})
-  try:
-   with urllib.request.urlopen(req,timeout=60) as r:
-    code=r.status
-    if offset and code!=206:
-     if code!=200:raise ValueError('Unexpected HTTP status')
-     offset=0
-    if code==206:
-     wanted='bytes '+str(offset)+'-';actual=r.headers.get('Content-Range','')
-     if not actual.startswith(wanted) or actual.split('/')[-1]!=str(size):raise ValueError('Invalid resumed Content-Range')
-    if r.headers.get('Content-Encoding','identity')!='identity':raise ValueError('Encoded HTTP response')
-    with part.open('ab' if offset else 'wb') as f:
-     while True:
-      b=r.read(1024*1024)
-      if not b:break
-      if offset+len(b)>size:raise ValueError('Response exceeds pinned download size')
-      f.write(b);offset+=len(b)
-      if time.monotonic()-last>10:print(json.dumps({'download':name,'bytes':offset,'total':size}),flush=True);last=time.monotonic()
-   if offset!=size:raise OSError('Incomplete HTTP body')
-  except (OSError,urllib.error.URLError) as e:
-   print(json.dumps({'download':name,'retry':attempt+1,'reason':type(e).__name__}),flush=True);time.sleep(min(attempt+1,5));continue
- raise OSError('Download retry limit reached: '+name)
 def safe(name):
  if not name or ':' in name or '\\' in name or any(x in ('','.','..') for x in name.split('/')):raise ValueError('Unsafe target')
  p=OUT.joinpath(*name.split('/'))
@@ -78,6 +45,8 @@ local={k:ROOT/sources[k]['localPath'] for k in ['apk','legacy_defaults']}
 for k,p in local.items():
  if sha(p)!=sources[k]['sha256']:raise ValueError('Pinned local source changed: '+k)
 archives={'stock':zipfile.ZipFile(stockzip),'channel20':zipfile.ZipFile(channelzip),**{k:zipfile.ZipFile(p) for k,p in local.items()}}
+def open_member(origin,member):
+ return archives[origin].open(('Weik/' if origin=='stock' else '')+member)
 counts={};records=[]
 try:
  for i,x in enumerate(PLAN['files']):
@@ -86,13 +55,13 @@ try:
   temp=dst.with_name(dst.name+'.rrp-pending')
   if kind=='ws14_patch':
    b=recipe['base'];p=recipe['patch'];
-   with archives[b['source']].open(b['member']) as stream:checked_copy(stream,temp,b['size'],b['sha256'])
+   with open_member(b['source'],b['member']) as stream:checked_copy(stream,temp,b['size'],b['sha256'])
    payload=archives[p['source']].read(p['member'])
    if len(payload)!=p['size'] or hashlib.sha256(payload).hexdigest()!=p['sha256']:raise ValueError('Patch SHA mismatch')
    patch_ws14(temp,payload,x['size'])
    if temp.stat().st_size!=x['size'] or sha(temp)!=x['sha256']:raise ValueError('WS14 final target SHA mismatch: '+x['path'])
   else:
-   with archives[kind].open(recipe['member']) as stream:checked_copy(stream,temp,x['size'],x['sha256'])
+   with open_member(kind,recipe['member']) as stream:checked_copy(stream,temp,x['size'],x['sha256'])
   os.replace(temp,dst);records.append({'path':x['path'],'sha256':x['sha256'],'size':x['size'],'reused':False})
   if i%20==0 or i+1==len(PLAN['files']):print(json.dumps({'materialized':i+1,'total':len(PLAN['files']),'path':x['path']}),flush=True)
 finally:

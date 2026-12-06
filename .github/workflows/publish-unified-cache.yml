@@ -31,8 +31,6 @@ jobs:
           CACHE_TAG: ${{ inputs.tag || 'rrp-cache-g20-r1' }}
           CACHE_REPO: ${{ github.repository }}
         run: python cache/ci_cache_builder.py --workspace "$RUNNER_TEMP/rrp-cache" --repository "$CACHE_REPO" --tag "$CACHE_TAG"
-      - name: Verify compressed release reconstruction
-        run: python cache/verify_release.py "$RUNNER_TEMP/rrp-cache/release"
       - name: Publish immutable release assets
         env:
           GH_TOKEN: ${{ github.token }}
