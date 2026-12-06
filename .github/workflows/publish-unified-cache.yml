@@ -4,19 +4,22 @@ on:
     branches:
       - codex/unified-wake-20261206
     paths:
-      - android/russia-rp/unified-2.0.0/cache/**
+      - android/russia-rp/unified-2.0.1/cache/**
       - .github/workflows/publish-unified-cache.yml
   workflow_dispatch:
     inputs:
       tag:
         description: Immutable release tag
         required: true
-        default: rrp-cache-g20-r1
+        default: rrp-cache-g20-r2
 permissions:
   contents: write
+env:
+  # Hash-verified public cache data; native compatibility is reported separately.
+  PUBLISH_CACHE: 'true'
 defaults:
   run:
-    working-directory: android/russia-rp/unified-2.0.0
+    working-directory: android/russia-rp/unified-2.0.1
 jobs:
   cache:
     runs-on: ubuntu-latest
@@ -26,18 +29,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Materialize and verify 314 public files
+      - name: Materialize and verify 313 public files
         env:
-          CACHE_TAG: ${{ inputs.tag || 'rrp-cache-g20-r1' }}
+          CACHE_TAG: ${{ inputs.tag || 'rrp-cache-g20-r2' }}
           CACHE_REPO: ${{ github.repository }}
         run: python cache/ci_cache_builder.py --workspace "$RUNNER_TEMP/rrp-cache" --repository "$CACHE_REPO" --tag "$CACHE_TAG"
       - name: Publish immutable release assets
+        if: env.PUBLISH_CACHE == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          CACHE_TAG: ${{ inputs.tag || 'rrp-cache-g20-r1' }}
-        run: |
-          if gh release view "$CACHE_TAG" >/dev/null 2>&1; then
-            echo 'Refusing to overwrite an existing cache release'
-            exit 1
-          fi
-          gh release create "$CACHE_TAG" "$RUNNER_TEMP/rrp-cache/release/"* --latest=false --title "RUSSIA RP cache $CACHE_TAG" --notes '314 hash-verified public files. Wake on phone was not inspected. Native runtime compatibility is a separate check.'
+          CACHE_TAG: ${{ inputs.tag || 'rrp-cache-g20-r2' }}
+        run: python cache/publish_release.py "$RUNNER_TEMP/rrp-cache/release" --approved
+      - name: Keep verification proof without publishing a game release
+        uses: actions/upload-artifact@v4
+        with:
+          name: rrp-cache-proof
+          retention-days: 7
+          path: |
+            ${{ runner.temp }}/rrp-cache/materialize-report.json
+            ${{ runner.temp }}/rrp-cache/release/manifest.json
+            ${{ runner.temp }}/rrp-cache/release/manifest.sha256
+            ${{ runner.temp }}/rrp-cache/release/verification.json

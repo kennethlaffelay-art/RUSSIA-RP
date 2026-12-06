@@ -1,0 +1,73 @@
+{
+  "schema": "russia-rp-emulator-runtime-v1",
+  "apk": {
+    "version": "2.0.0",
+    "versionCode": 81,
+    "bytes": 135256905,
+    "sha256": "9b52b2302b59d59d7625b77fb97ee77603459895528c0c33398b0f260177db85"
+  },
+  "environment": {
+    "api": 30,
+    "systemImage": "Google APIs x86_64 revision16",
+    "emulatorVersion": "37.3.10",
+    "acceleration": "WHPX",
+    "nativeBridge": "libndk_translation.so",
+    "isolatedADBPort": 5038,
+    "serial": "emulator-5580",
+    "hostEmulatorPID": 19528,
+    "physicalPhoneUsed": false
+  },
+  "launcher": {
+    "installSuccess": true,
+    "coldStartMilliseconds": 565,
+    "pid": 5622,
+    "fatalException": false,
+    "uiScreenshot": "launcher.png",
+    "allFilesPermissionNormalUI": true,
+    "safPickerOpened": true,
+    "realPhoneWakeImportTested": false
+  },
+  "cache": {
+    "files": 314,
+    "bytes": 3433137406,
+    "pushSeconds": 19.804,
+    "onDeviceFullSHAValidated": true,
+    "readyMarkerCreated": true,
+    "samePidThroughout": true,
+    "screenshot": "cache-result.png"
+  },
+  "nativeGame": {
+    "passed": false,
+    "rendered": false,
+    "serverConnected": false,
+    "arm64": {
+      "shadowHookInitReturn": 12,
+      "storageRootLog": "/storage/emulated/0/RMLT/",
+      "fatal": "SIGABRT ImFontAtlas::AddFontFromFileTTF imgui_draw.cpp1642",
+      "syscallRootPrefix": "(null)",
+      "pidBefore": 5622,
+      "pidAfter": 7007
+    },
+    "oldMainControl": {
+      "coldStartMilliseconds": 840,
+      "sameFailure": true,
+      "log": "old-main-game.logcat.txt",
+      "syscallTrace": "old-main-nvevent-files.trace"
+    },
+    "arm32Control": {
+      "forcedABI": "armeabi-v7a",
+      "installSuccess": true,
+      "launcherColdStartMilliseconds": 630,
+      "sameShadowHook12AndAssertion": true,
+      "log": "game-arm32.logcat.txt"
+    },
+    "nativeLibrariesPatched": false,
+    "privatePointerPatched": false,
+    "physicalARMTested": false
+  },
+  "limitations": [
+    "All-thread strace interfered with scheduling; only original untraced crash and successful single-NVEvent-thread trace support native behavior claims.",
+    "An emulator translation/hook-engine failure is not proof of failure on native ARM hardware.",
+    "2.0.1 cache313 is separately prepared and was not yet installed by this report."
+  ]
+}
