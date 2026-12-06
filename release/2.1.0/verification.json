@@ -1,0 +1,415 @@
+{
+  "schema": "rrp-native-renderer-verification-v1",
+  "gpu": {
+    "schema": "rrp-native-renderer-final-verification-v1",
+    "status": "passed",
+    "labAPK_SHA256": "ac16fd4114fa0cf03f93ba43e695810f2819940f421b3f8eb5dd2cbcd257105a",
+    "gameAPK_SHA256": "7b9419c1f52aa09d715da0048789c5e8ec6c05f83592f15e9583ae795555a91c",
+    "nativeSourceSHA256": {
+      "CMakeLists.txt": "ca3dee918c3f1e066ef10dc5d773c165c272572810f84b4c222c159f2693c46f",
+      "render_core.cpp": "29b0d0e2cc4abc5616ab60402670d5e18b9e5d67aea791ff3620ea3b5731bbca",
+      "render_core.h": "d3e3c91600a3afd3a5521b9d0ebec6247aecd1e00e72baf4ea42f4abd0dc184a",
+      "shaders.h": "f2c43ed784a924d7ed4336f2cb4e18cb70917ee70d619181831a0f1adf16b24e"
+    },
+    "nativeLibraries": {
+      "armeabi-v7a": {
+        "file": "build\\native\\armeabi-v7a\\librrprender.so",
+        "bytes": 493720,
+        "sha256": "4a49494929ab2de28b01142b69fb0c0c992016d6ac43d72bd7e39da6eaf8af5a",
+        "elfMachine": 40,
+        "needed": [
+          "libGLESv2.so",
+          "libEGL.so",
+          "liblog.so",
+          "libdl.so",
+          "libm.so",
+          "libc.so"
+        ],
+        "jniExports": [
+          "Java_com_russiarp_render_NativeRenderer_getStatsJSON",
+          "Java_com_russiarp_render_NativeRenderer_onContextCreated",
+          "Java_com_russiarp_render_NativeRenderer_processFrame",
+          "Java_com_russiarp_render_NativeRenderer_requestShutdown"
+        ],
+        "loadAlignment": [
+          "0x4000",
+          "0x4000",
+          "0x4000",
+          "0x4000"
+        ]
+      },
+      "arm64-v8a": {
+        "file": "build\\native\\arm64-v8a\\librrprender.so",
+        "bytes": 834752,
+        "sha256": "8cdf1bfc60723c507b29fd5e40af1c7cbd28c449fd93ab1a213c4703e446487f",
+        "elfMachine": 183,
+        "needed": [
+          "libGLESv2.so",
+          "libEGL.so",
+          "liblog.so",
+          "libdl.so",
+          "libm.so",
+          "libc.so"
+        ],
+        "jniExports": [
+          "Java_com_russiarp_render_NativeRenderer_getStatsJSON",
+          "Java_com_russiarp_render_NativeRenderer_onContextCreated",
+          "Java_com_russiarp_render_NativeRenderer_processFrame",
+          "Java_com_russiarp_render_NativeRenderer_requestShutdown"
+        ],
+        "loadAlignment": [
+          "0x4000",
+          "0x4000",
+          "0x4000",
+          "0x4000"
+        ]
+      },
+      "x86_64": {
+        "file": "build\\native\\x86_64\\librrprender.so",
+        "bytes": 798848,
+        "sha256": "1b96dfa999048f8883034f55ec1520c124cc2f7254fb26e35e7bbeca1a7d0118",
+        "elfMachine": 62,
+        "needed": [
+          "libGLESv2.so",
+          "libEGL.so",
+          "liblog.so",
+          "libdl.so",
+          "libm.so",
+          "libc.so"
+        ],
+        "jniExports": [
+          "Java_com_russiarp_render_NativeRenderer_getStatsJSON",
+          "Java_com_russiarp_render_NativeRenderer_onContextCreated",
+          "Java_com_russiarp_render_NativeRenderer_processFrame",
+          "Java_com_russiarp_render_NativeRenderer_requestShutdown"
+        ],
+        "loadAlignment": [
+          "0x4000",
+          "0x4000",
+          "0x4000",
+          "0x4000"
+        ]
+      }
+    },
+    "labSourceLock": {
+      "lab\\java\\com\\russiarp\\renderlab\\GLObserverProbe.java": "a6b2ef08408ce60fe28f4c9fc33a882c2998e2344e74c8d419f121440e7638f5",
+      "lab\\java\\com\\russiarp\\renderlab\\RenderLabActivity.java": "d54bbb85cdf72a247bf38bec1da21d7210af46a8d43e342bbddfd11969be2495",
+      "integration\\Java\\src\\main\\java\\com\\russiarp\\render\\NativeRenderer.java": "1beed3033e3a1e64c7c556402418ddef5d230c8f456ab88b4cb4af7d11f02098",
+      "lab\\AndroidManifest.xml": "337388fc603264ed9917967623bec5b2ca2aaa8701326eb5853d929a73cdb42a",
+      "NOTICE.runtime.txt": "f96f763beb66a7ba7a667647fc64c0226ace875e590c831fdd9579ec1c1d91e1"
+    },
+    "runs": [
+      {
+        "glesRequested": 2,
+        "actualGLVersion": "OpenGL ES 2.0 (4.5.0 NVIDIA 621.01)",
+        "nativeESMajor": 2,
+        "passed": true,
+        "failed": 0,
+        "assertions": 346,
+        "reportFile": "lab/.qa/strict-final-host-gles2/gles2-report.json",
+        "reportSHA256": "649269bd4781cdcdfa1550e932ff0ea30833e060f6b4f78d858da813852c96c7",
+        "device": "owned Android11 API30 x86_64 emulator5594; hostRTX5060 OpenGL translator",
+        "renderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+        "adbPort": 5048,
+        "environmentReceipt": "lab/.qa/strict-final-host-gles2/process.json",
+        "GLESDynamicVersion": "explicitly-disabled-for-actual-GLES2-branch-QA",
+        "distinctLiveContextTests": 18,
+        "contextsCreated": 2,
+        "resizeVerified": true,
+        "benchmark": {
+          "samples": 24,
+          "processedFrames": 24,
+          "skippedFrames": 0,
+          "meanIncludesSafeSkips": true,
+          "meanProcessedMs": 43.49592791666666,
+          "meanMs": 43.49592791666666,
+          "medianMs": 43.413087,
+          "p95Ms": 48.47705,
+          "nativeAtBenchmarkEnd": {
+            "session": 7,
+            "enabled": true,
+            "shutdownRequested": false,
+            "failReason": "",
+            "esMajor": 2,
+            "surfaceWidth": 1184,
+            "surfaceHeight": 720,
+            "framesSeen": 25,
+            "framesProcessed": 25,
+            "framesSkipped": 0,
+            "preexistingErrorsConsumed": 0,
+            "bloomLevels": 2,
+            "aaEnabled": true,
+            "qualityReductions": 1,
+            "elapsedMsEWMA": 47.032,
+            "cpuMsEWMA": 47.032,
+            "gpuMsEWMA": 0,
+            "frameIntervalMsEWMA": 65.8323,
+            "timingSource": "CPU-enqueue-and-frame-cadence",
+            "gpuSamples": 0,
+            "glVersion": "OpenGL ES 2.0 (4.5.0 NVIDIA 621.01)",
+            "renderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+            "captureFormat": "RGBA8-LDR",
+            "trueHDR": false,
+            "maxResourceBytes": 50331648
+          }
+        },
+        "images": {
+          "before": {
+            "file": "lab/.qa/strict-final-host-gles2/before-gles2.png",
+            "sha256": "191a6885df4e90dd79e6c04cd999826b57c060a2545a7abee09c4aa12b259d6f"
+          },
+          "after": {
+            "file": "lab/.qa/strict-final-host-gles2/after-gles2.png",
+            "sha256": "d150a16830100a2d8c3055d791262d01d23bc8d7145a4e9d3c65941c62868224"
+          }
+        },
+        "publicReportFile": "qa-gles2.json"
+      },
+      {
+        "glesRequested": 3,
+        "actualGLVersion": "OpenGL ES 3.1 (4.5.0 NVIDIA 621.01)",
+        "nativeESMajor": 3,
+        "passed": true,
+        "failed": 0,
+        "assertions": 378,
+        "reportFile": "lab/.qa/strict-final-host-gles3/gles3-report.json",
+        "reportSHA256": "36a5149b51fb79ce6b335a27f543302f8afdda486b03bc6912737019f033b798",
+        "device": "owned Android11 API30 x86_64 emulator5594; hostRTX5060 OpenGL translator",
+        "renderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+        "adbPort": 5048,
+        "environmentReceipt": "lab/.qa/strict-final-host-gles3/process.json",
+        "GLESDynamicVersion": "explicitly-enabled-for-owned-lab-only",
+        "distinctLiveContextTests": 18,
+        "contextsCreated": 2,
+        "resizeVerified": true,
+        "benchmark": {
+          "samples": 24,
+          "processedFrames": 24,
+          "skippedFrames": 0,
+          "meanIncludesSafeSkips": true,
+          "meanProcessedMs": 75.68233754166666,
+          "meanMs": 75.68233754166666,
+          "medianMs": 75.241978,
+          "p95Ms": 81.895569,
+          "nativeAtBenchmarkEnd": {
+            "session": 11,
+            "enabled": true,
+            "shutdownRequested": false,
+            "failReason": "",
+            "esMajor": 3,
+            "surfaceWidth": 1184,
+            "surfaceHeight": 720,
+            "framesSeen": 26,
+            "framesProcessed": 25,
+            "framesSkipped": 1,
+            "preexistingErrorsConsumed": 0,
+            "bloomLevels": 2,
+            "aaEnabled": true,
+            "qualityReductions": 1,
+            "elapsedMsEWMA": 71.6501,
+            "cpuMsEWMA": 71.6501,
+            "gpuMsEWMA": 0,
+            "frameIntervalMsEWMA": 95.318,
+            "timingSource": "CPU-enqueue-and-frame-cadence",
+            "gpuSamples": 0,
+            "glVersion": "OpenGL ES 3.1 (4.5.0 NVIDIA 621.01)",
+            "renderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+            "captureFormat": "RGBA8-LDR",
+            "trueHDR": false,
+            "maxResourceBytes": 50331648
+          }
+        },
+        "images": {
+          "before": {
+            "file": "lab/.qa/strict-final-host-gles3/before-gles3.png",
+            "sha256": "191a6885df4e90dd79e6c04cd999826b57c060a2545a7abee09c4aa12b259d6f"
+          },
+          "after": {
+            "file": "lab/.qa/strict-final-host-gles3/after-gles3.png",
+            "sha256": "f1aa2ab191666c98204aea998ae67040b2bbbe312e5adda08927bdf9b93a2293"
+          }
+        },
+        "publicReportFile": "qa-gles3.json"
+      }
+    ],
+    "physicalGameFrameVerified": false,
+    "physicalPhoneTested": false,
+    "ARMNativeRuntimeTested": false,
+    "serverIntegrationTested": false,
+    "emulatorPerformanceIsNotPhonePerformance": true,
+    "callerPresentationIsolationEvidence": "lab/.qa/presentation-isolation-proof.json",
+    "allOriginalStrictAssertionsRetained": true,
+    "priorDiagnosticsAndFailuresArchived": [
+      {
+        "directory": "candidate-024169-gles3-remaining-fixture-diagnostics",
+        "reportFile": "lab/.qa/candidate-024169-gles3-remaining-fixture-diagnostics/gles3-report.json",
+        "reportSHA256": "ce2ff9d889c36d51d1f885ba0b0d242715b8f5e9726ca3daf607cabb341257ae",
+        "reportedPassed": false,
+        "failed": 7,
+        "excludedFromFinalStrictRuns": true,
+        "diagnosticOrPriorCandidate": true
+      },
+      {
+        "directory": "candidate-29b0-host-strict5fails",
+        "reportFile": "lab/.qa/candidate-29b0-host-strict5fails/gles3-report.json",
+        "reportSHA256": "86d17e3b3dd3d10629476d98a87db0e156db79fe28852d37398bf6ef98ccf5f6",
+        "reportedPassed": false,
+        "failed": 5,
+        "excludedFromFinalStrictRuns": true,
+        "diagnosticOrPriorCandidate": true
+      },
+      {
+        "directory": "candidate-29b0-swiftshader-strict6fails",
+        "reportFile": "lab/.qa/candidate-29b0-swiftshader-strict6fails/gles3-report.json",
+        "reportSHA256": "937fcc19293835d0f08e8a9d9ab0bc9e1335d93b722609eab0ec0f659a5da793",
+        "reportedPassed": false,
+        "failed": 6,
+        "excludedFromFinalStrictRuns": true,
+        "diagnosticOrPriorCandidate": true
+      },
+      {
+        "directory": "candidate-99047-gles3-sampler-failure",
+        "reportFile": "lab/.qa/candidate-99047-gles3-sampler-failure/gles3-report.json",
+        "reportSHA256": "0e488b7cdbde21bf97e1e95df258e4ffaadedbb5f60fd28f3fcde5e60482a723",
+        "reportedPassed": false,
+        "failed": 27,
+        "excludedFromFinalStrictRuns": true,
+        "diagnosticOrPriorCandidate": true
+      },
+      {
+        "directory": "first-run-invalid-version-parser",
+        "reportFile": "lab/.qa/first-run-invalid-version-parser/gles2-report.json",
+        "reportSHA256": "cfecdaa22dc4491bfc1bd9a682c74342db1eea1ac3879d9a58b477f217102486",
+        "reportedPassed": false,
+        "failed": 42,
+        "excludedFromFinalStrictRuns": true,
+        "diagnosticOrPriorCandidate": true
+      },
+      {
+        "directory": "observer-frame-boundary-host",
+        "reportFile": "lab/.qa/observer-frame-boundary-host/gles3-report.json",
+        "reportSHA256": "d155cd2484a5ac42acd7a2cc0741d39b9ffebc45fc8292ebe420b2869e653ed2",
+        "reportedPassed": false,
+        "failed": 7,
+        "excludedFromFinalStrictRuns": true,
+        "diagnosticOrPriorCandidate": true
+      },
+      {
+        "directory": "observer-mode-host",
+        "reportFile": "lab/.qa/observer-mode-host/gles3-report.json",
+        "reportSHA256": "a4aa353500650cae5883289fb2d515ca6a1b1627a93a88708596fe797f86b7f9",
+        "reportedPassed": false,
+        "failed": 6,
+        "excludedFromFinalStrictRuns": true,
+        "diagnosticOrPriorCandidate": true
+      },
+      {
+        "directory": "presentation-no-native-dirty-host",
+        "reportFile": "lab/.qa/presentation-no-native-dirty-host/gles3-report.json",
+        "reportSHA256": "3a35fbedccbd81a415cf17591b7152330fcfd2f83cc1a1be54bfbe1975ac868c",
+        "reportedPassed": false,
+        "failed": 38,
+        "excludedFromFinalStrictRuns": true,
+        "diagnosticOrPriorCandidate": true
+      },
+      {
+        "directory": "presentation-no-native-safe-host",
+        "reportFile": "lab/.qa/presentation-no-native-safe-host/gles3-report.json",
+        "reportSHA256": "bf3f4e3a86cfafbd3abbb7a187559e273293a4301e87f7333a39b2e9ae7a153d",
+        "reportedPassed": true,
+        "failed": 0,
+        "excludedFromFinalStrictRuns": true,
+        "diagnosticOrPriorCandidate": true
+      },
+      {
+        "directory": "strict-requested2-actual3-host",
+        "reportFile": "lab/.qa/strict-requested2-actual3-host/gles2-report.json",
+        "reportSHA256": "fe295dc808714b14c982b19ce4d7bb03a1ce18dc3ff21738517479575d9d54d8",
+        "reportedPassed": true,
+        "failed": 0,
+        "excludedFromFinalStrictRuns": true,
+        "diagnosticOrPriorCandidate": true
+      }
+    ],
+    "userDevicesTouched": false,
+    "cleanupRecord": "lab/.qa/shutdown.json",
+    "gameInstallSmokeRecord": "lab/.qa/game-install-smoke.json",
+    "gameVersionCode": 88,
+    "previousGameAPK_SHA256_obsolete": "a8dd00dce120a6a47af147a539a50bf14c3d771a7b4e71c255b9006aa4affae3",
+    "oldGameCandidateSuperseded": true,
+    "uiMergeVerification": "lab/.qa/merged-game-static.json",
+    "preservedUIAssetsFrom2_0_6": 190,
+    "gameInstallSmokeSHA256": "4284a996b5b5c7e1a8dc07c320c08b066fc806e46b574e78b5e78f54f1ff534d"
+  },
+  "gameInstallSmoke": {
+    "schema": "rrp-game-install-update-smoke-v1",
+    "status": "passed",
+    "gameAPK_SHA256": "7b9419c1f52aa09d715da0048789c5e8ec6c05f83592f15e9583ae795555a91c",
+    "oldAPK_SHA256": "78ba88be5c642f5d90dced77cd6f717ed95572bc7e70a223a74bfe5d41e59745",
+    "serial": "emulator-5594",
+    "adbPort": 5048,
+    "ownedEmulatorOnly": true,
+    "userDevicesTouched": false,
+    "old": {
+      "userId": "10168",
+      "versionCode": "87",
+      "versionName": "2.0.6",
+      "dataDir": "/data/user/0/com.russiarp.client",
+      "codePath": "/data/app/~~-oT726ohzrTeNUqZS607Ow==/com.russiarp.client-DlqO_gR6HThbUSUxeHOzhA=="
+    },
+    "new": {
+      "userId": "10168",
+      "versionCode": "88",
+      "versionName": "2.1.0",
+      "dataDir": "/data/user/0/com.russiarp.client",
+      "codePath": "/data/app/~~3FrWt5R0HfdzJELehTs3kw==/com.russiarp.client-5XtWiJ2OwdRwc1SkiGpiYg=="
+    },
+    "oldLauncher": {
+      "status": "ok",
+      "pid": 3511,
+      "fatalJavaOrNativeErrors": false
+    },
+    "newLauncher": {
+      "status": "ok",
+      "pid": 4268,
+      "fatalJavaOrNativeErrors": false
+    },
+    "updateInstallR": true,
+    "sameUID": true,
+    "privatePreferenceMarkerRetained": true,
+    "renderGameActivityRegistered": true,
+    "renderGameActivityExported": false,
+    "forcedGameStart": false,
+    "physicalGameFrameVerified": false,
+    "ARMGameFrameTested": false,
+    "cacheOrServerGameTested": false,
+    "scope": "Install 2.0.6 code87, preserve private preferences and UID across 2.1.0 code88 update, open launcher, inspect registered nonexported game adapter. Game is never force-started.",
+    "uiAssetPrefix": "assets/unified/ui/",
+    "uiAssetsPreservedByteExact": 190,
+    "uiMergeStaticRecord": "lab/.qa/merged-game-static.json",
+    "launcherScreenshotSHA256": {
+      "old": "2c33ebc31d4a98415c2a228b1939548f956c6e6ff379721dd92d0726310e6431",
+      "new": "2c33ebc31d4a98415c2a228b1939548f956c6e6ff379721dd92d0726310e6431"
+    },
+    "launcherScreenshotsByteIdentical": true,
+    "launcherScreenshotsVisuallyInspected": true
+  },
+  "launcher206": {
+    "baseAPK_SHA256": "78ba88be5c642f5d90dced77cd6f717ed95572bc7e70a223a74bfe5d41e59745",
+    "gameAPK_SHA256": "7b9419c1f52aa09d715da0048789c5e8ec6c05f83592f15e9583ae795555a91c",
+    "versionCode": 88,
+    "canonicalSourcesUnchangedBeforeAndAfter": true,
+    "canonicalSourceFiles": 219,
+    "snapshotCanonicalDifferenceOnlyLaunchTarget": true,
+    "all206AssetsBytePreserved": true,
+    "baseAssetCount": 421,
+    "originalUIAssetCount": 165
+  },
+  "gameAPK_SHA256": "7b9419c1f52aa09d715da0048789c5e8ec6c05f83592f15e9583ae795555a91c",
+  "labAPK_SHA256": "ac16fd4114fa0cf03f93ba43e695810f2819940f421b3f8eb5dd2cbcd257105a",
+  "physicalGameFrameVerified": false,
+  "fullGameplayEngineReplaced": false,
+  "phonePerformanceMeasured": false,
+  "signatureV2Verified": true,
+  "encryptedSourceBackupVerified": true
+}
