@@ -1,0 +1,104 @@
+{
+  "active_base": {
+    "file": "gamemodes/supreme.pwn",
+    "original_sha256": "09dce4566015f1830a999bf9d965908c4e488b89a31298c0425226c8786b01c9",
+    "selection": "attractiverp/server.cfg gamemode0 supreme"
+  },
+  "donors": [
+    {
+      "name": "Attractive RP",
+      "source": "oregok.rar:attractiverp/gamemodes/supreme.pwn",
+      "result": "full gameplay base retained",
+      "scope": [
+        "factions",
+        "professions",
+        "houses",
+        "businesses",
+        "families",
+        "vehicles",
+        "administration",
+        "legacy currencies and shops"
+      ]
+    },
+    {
+      "name": "YouTube",
+      "source": "youtube_gamemode (1).zip:gamemodes/youtube_logs.pwn",
+      "result": "mechanics adapted into premium_activity.inc",
+      "scope": [
+        "onboarding achievements",
+        "free and premium season tracks",
+        "activity progression"
+      ],
+      "excluded": [
+        "CEF-specific client HUD",
+        "unchecked seasonal prize indices",
+        "granting administrator ranks as prizes",
+        "media button-generated currencies"
+      ]
+    },
+    {
+      "name": "Civic",
+      "source": "civic.pwn",
+      "result": "catalogue concepts adapted into premium_shop.inc",
+      "scope": [
+        "collectible titles",
+        "wardrobe",
+        "premium personal fleet",
+        "tiered privileges"
+      ],
+      "not_ported": [
+        "Euro professions",
+        "VIP house/family-war database model",
+        "inventory/donate_container dependencies absent from provided single PWN",
+        "keys/roulette"
+      ],
+      "excluded": [
+        "negative-quantity purchases",
+        "unchecked key confirmation",
+        "updating every car of a house in one purchase"
+      ]
+    },
+    {
+      "name": "Criminal",
+      "source": "criminal server osnova.zip:gamemodes/astara.pwn",
+      "result": "permanent entitlement and activity-reward concepts adapted",
+      "scope": [
+        "one-time rights bundles",
+        "daily active-play goals"
+      ],
+      "excluded": [
+        "nickname owner checks",
+        "hardcoded RCON/password disclosure",
+        "separate non-atomic wallet and grant saves",
+        "unpaid weapon-body grant"
+      ]
+    },
+    {
+      "name": "RUSSIA RP",
+      "source": "/workspace/work/interior-crash-fix",
+      "result": "purchase/recovery invariants used in redesigned independent core; original unchanged",
+      "scope": [
+        "confirmation snapshots",
+        "durable purchase proof",
+        "receipt replay protection",
+        "session guards"
+      ],
+      "not_ported": [
+        "camper and luxury interior modules depend on different world/house/player contracts"
+      ]
+    }
+  ],
+  "wallet_policy": {
+    "new_wallet": "R-Coins",
+    "legacy_balances": "separate, no conversion or migration",
+    "credits": "manual, logged RCON operator, globally unique positive receipt"
+  },
+  "persistence": "new InnoDB profile+ledger, revision CAS, connection/session transaction guards, proof after uncertain COMMIT",
+  "client_ui": "standard SA-MP dialogs, no CEF dependency",
+  "source_encoding": "CP1251; main/modules CRLF",
+  "deployment": {
+    "live_server_changed": false,
+    "original_russia_source_changed": false,
+    "android_walkthrough_verified": false
+  }
+}
