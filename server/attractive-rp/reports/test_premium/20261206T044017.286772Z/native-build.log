@@ -1,0 +1,43 @@
+
+/workspace/tooling/pawn/amx-ansi64.c: In function ‘amx_Callback’:
+/workspace/tooling/pawn/amx-ansi64.c:471:7: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+  471 |     f=(AMX_NATIVE)func->address;
+      |       ^
+/workspace/tooling/pawn/amx-ansi64.c:504:20: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  504 |       *(cell*)code=(cell)f;
+      |                    ^
+/workspace/tooling/pawn/amx-ansi64.c: In function ‘amx_Init’:
+/workspace/tooling/pawn/amx-ansi64.c:984:28: warning: taking address of packed member of ‘struct tagAMX_HEADER’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  984 |     amx_Align32((uint32_t*)&hdr->nametable);
+      |                            ^~~~~~~~~~~~~~~
+/workspace/tooling/pawn/amx-ansi64.c:1142:20: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+ 1142 |       lib->address=(ucell)hlib;
+      |                    ^
+/workspace/tooling/pawn/amx-ansi64.c: In function ‘amx_Cleanup’:
+/workspace/tooling/pawn/amx-ansi64.c:1279:39: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 1279 |           libcleanup=(AMX_ENTRY)dlsym((void*)lib->address,funcname);
+      |                                       ^
+/workspace/tooling/pawn/amx-ansi64.c:1286:19: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 1286 |           dlclose((void*)lib->address);
+      |                   ^
+/workspace/tooling/pawn/amx-ansi64.c: In function ‘amx_Register’:
+/workspace/tooling/pawn/amx-ansi64.c:1713:23: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+ 1713 |         func->address=(ucell)funcptr;
+      |                       ^
+/workspace/tooling/pawn/3.10.10-source/source/amx/amxaux.c: In function ‘aux_ProgramSize’:
+/workspace/tooling/pawn/3.10.10-source/source/amx/amxaux.c:43:15: warning: taking address of packed member of ‘struct tagAMX_HEADER’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+   43 |   amx_Align16(&hdr.magic);
+      |               ^~~~~~~~~~
+/workspace/tooling/pawn/3.10.10-source/source/amx/amxaux.c:44:27: warning: taking address of packed member of ‘struct tagAMX_HEADER’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+   44 |   amx_Align32((uint32_t *)&hdr.stp);
+      |                           ^~~~~~~~
+/workspace/tooling/pawn/3.10.10-source/source/amx/amxaux.c: In function ‘aux_LoadProgram’:
+/workspace/tooling/pawn/3.10.10-source/source/amx/amxaux.c:63:15: warning: taking address of packed member of ‘struct tagAMX_HEADER’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+   63 |   amx_Align16(&hdr.magic);
+      |               ^~~~~~~~~~
+/workspace/tooling/pawn/3.10.10-source/source/amx/amxaux.c:64:27: warning: taking address of packed member of ‘struct tagAMX_HEADER’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+   64 |   amx_Align32((uint32_t *)&hdr.size);
+      |                           ^~~~~~~~~
+/workspace/tooling/pawn/3.10.10-source/source/amx/amxaux.c:65:27: warning: taking address of packed member of ‘struct tagAMX_HEADER’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+   65 |   amx_Align32((uint32_t *)&hdr.stp);
+      |                           ^~~~~~~~

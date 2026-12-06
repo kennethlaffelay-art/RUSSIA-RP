@@ -1,0 +1,34 @@
+Installing MariaDB/MySQL system tables in '/workspace/tooling/mariadb/test-runs/20261206T044425.413047Z/data' ...
+OK
+
+To start mariadbd at boot time you have to copy
+support-files/mariadb.service to the right place for your system
+
+
+PLEASE REMEMBER TO SET A PASSWORD FOR THE MariaDB root USER !
+To do so, start the server, then issue the following command:
+
+'/workspace/tooling/mariadb/root/usr/bin/mariadb-secure-installation'
+
+which will also give you the option of removing the test
+databases and anonymous user created by default.  This is
+strongly recommended for production servers.
+
+See the MariaDB Documentation at https://mariadb.com/docs
+
+You can start the MariaDB daemon with:
+cd '/workspace/tooling/mariadb/root/usr' ; /workspace/tooling/mariadb/root/usr/bin/mariadbd-safe --datadir='/workspace/tooling/mariadb/test-runs/20261206T044425.413047Z/data'
+
+You can test the MariaDB daemon with mariadb-test-run.pl
+cd '/workspace/tooling/mariadb/root/usr/share/mariadb/mariadb-test' ; perl mariadb-test-run.pl
+
+Please report any problems at https://mariadb.org/jira
+
+The latest information about MariaDB is available at https://mariadb.org/.
+
+Consider joining MariaDB's strong and vibrant community:
+https://mariadb.org/get-involved/
+
+
+2026-12-06  7:44:26 0 [Warning] mariadbd: io_uring_queue_init() failed with EPERM: sysctl kernel.io_uring_disabled has the value 2, or 1 and the user of the process is not a member of sysctl kernel.io_uring_group. (see man 2 io_uring_setup).
+create_uring failed: falling back to libaio

@@ -1,0 +1,91 @@
+{
+  "module": "/workspace/work/attractive-donate/gamemodes/rrp/premium_activity.inc",
+  "module_sha256": "d86502d52cd9c9a24c0d02cd531163147e4db9d38c58583ecfd8344f73599e53",
+  "fixture": "/workspace/work/attractive-donate/tools/test_activity_fixture.pwn",
+  "fixture_sha256": "44322595904f1e099a857db72edc4f7d59948d2d21828e643601529739183fe7",
+  "command": [
+    "/workspace/tooling/bin/pawncc",
+    "/workspace/work/attractive-donate/tools/test_activity_fixture.pwn",
+    "-i/workspace/tooling/pawn/3.10.10-source/include",
+    "-i/workspace/work/attractive-donate/pawno/include",
+    "-o/workspace/work/attractive-donate/tools/test_activity_fixture.amx",
+    "-d3"
+  ],
+  "compile_exit": 0,
+  "limitations": [
+    "Actual compiled activity Pawn runs in trusted 32-cell VM with deterministic game-native adapters and an explicit commit-failure adapter. It does not execute the live server, renderer, or production database. The native format adapter returns success rather than SA-MP output length; activity uses it only for messages. Lifecycle reset coverage in main is integrated by root, not executed by this standalone fixture."
+  ],
+  "run_exit": 0,
+  "cases": [
+    [
+      "PASS",
+      "calendar-preserves-permanent-rights"
+    ],
+    [
+      "PASS",
+      "moscow-midnight-stale-daily-dialog"
+    ],
+    [
+      "PASS",
+      "season-boundary-stale-reward-dialog"
+    ],
+    [
+      "PASS",
+      "free-then-premium-no-double-free-reward"
+    ],
+    [
+      "PASS",
+      "season-bounds-and-all-ten-tier-prizes"
+    ],
+    [
+      "PASS",
+      "daily-task-payout-idempotence"
+    ],
+    [
+      "PASS",
+      "wallet-overflow-keeps-all-rewards-unclaimed"
+    ],
+    [
+      "PASS",
+      "onboarding-rewards-use-real-base-state-once"
+    ],
+    [
+      "PASS",
+      "verified-walk-progress-once-per-minute"
+    ],
+    [
+      "PASS",
+      "verified-driver-progress"
+    ],
+    [
+      "PASS",
+      "eighteen-afk-state-location-cadence-account-guards"
+    ],
+    [
+      "PASS",
+      "session-and-lifecycle-reset-baselines"
+    ],
+    [
+      "PASS",
+      "failed-minute-commit-consumes-sample"
+    ],
+    [
+      "PASS",
+      "ambiguous-minute-commit-reload-no-double-progress"
+    ],
+    [
+      "PASS",
+      "ambiguous-reward-commit-reload-idempotence"
+    ],
+    [
+      "PASS",
+      "menu-spam-and-dialog-account-isolation"
+    ]
+  ],
+  "failures": [],
+  "summary": {
+    "scenarios": 16,
+    "assertions": 86,
+    "failures": 0
+  }
+}
