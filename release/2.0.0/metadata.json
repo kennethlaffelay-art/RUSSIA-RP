@@ -1,0 +1,117 @@
+{
+  "schema": "russia-rp-public-reconstruction-v1",
+  "version": "2.0.0",
+  "versionCode": 81,
+  "package": "com.russiarp.moshud",
+  "tag": "russia-rp-v2.0.0",
+  "prerelease": true,
+  "latest": false,
+  "artifact": {
+    "name": "RUSSIA-RP-2.0.0.apk",
+    "bytes": 135256905,
+    "sha256": "9b52b2302b59d59d7625b77fb97ee77603459895528c0c33398b0f260177db85",
+    "signerCertificateSHA256": "464b211cf1e45291464d5cc8454a0e322e615b62744c47bf2a6cf533aa362939"
+  },
+  "alignedDictionary": {
+    "bytes": 135079410,
+    "sha256": "fa058369c24a35081e5c1b4c39826c4c800813ddbc6116e85e6a3c77723f9dd9"
+  },
+  "payloads": {
+    "launcher.dex": {
+      "bytes": 50652,
+      "sha256": "740a6bc0824ad65b8a2b76ffef8aad136761aef4402f528289cca06dbe8ed4bd"
+    },
+    "assets/unified/source-plan.json": {
+      "bytes": 151552,
+      "sha256": "5c1dfda9c9212e357334e94a5da075b976ff19747e6dc0157d167d076cfa5f27"
+    },
+    "assets/unified/target-manifest.json": {
+      "bytes": 51644,
+      "sha256": "762a558229512be171c15b6ef12c97859deafa47a5175bce521b3b8f0a735f35"
+    },
+    "bootstrap.zst": {
+      "bytes": 224813,
+      "sha256": "25551aaf93bdf0d433a58fc66864dc9f4152d09119743c730036fa7a7bad3d19"
+    }
+  },
+  "sourceLocks": {
+    "android/russia-rp/unified-2.0.0/tools/assemble_public.py": {
+      "bytes": 3055,
+      "sha256": "0791edd9125994db3741a77c7a885b90b3ccb7446aa26ba76ac781d7489f1c4e"
+    },
+    "android/russia-rp/unified-2.0.0/client/backend/axml.py": {
+      "bytes": 9711,
+      "sha256": "b7c4be760e27731fa2b9cf8066254451c29553d433b979965319d0b818a5117c"
+    },
+    "android/russia-rp/unified-2.0.0/client/src/main/java/com/russiarp/unified/BackendBridge.java": {
+      "bytes": 19271,
+      "sha256": "8ec3792d483af3e52f24733e4cc99c7fca5a2b9b39f0bcb2b077d5ccfd4638d7"
+    },
+    "android/russia-rp/unified-2.0.0/client/src/main/java/com/russiarp/unified/CacheGate.java": {
+      "bytes": 20801,
+      "sha256": "cf98d3bad6a9cf0a732800cf858c1184e67ec1b0b820f5a059d91c71252abb80"
+    },
+    "android/russia-rp/unified-2.0.0/client/src/main/java/com/russiarp/unified/LauncherActivity.java": {
+      "bytes": 12931,
+      "sha256": "ec170da754e5fa9867ed3b1cf33f0c42eb5f4fbde73048dc59e98fa4850a603f"
+    }
+  },
+  "inputs": {
+    "base": {
+      "url": "https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moshud-rp-v1.7.40/RUSSIA-RP-1.7.40.apk",
+      "sha256": "f341eb289a6086c0c4af4d8e01bc556ef4565bbee763273a8737ea1e882ceb1d",
+      "bytes": 53604910,
+      "githubAssetId": 811694212
+    },
+    "defaults": {
+      "url": "https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moshd9-cache-v1.7.38/defaults-8786a549a92120c5a2204e6fae83f8439355b75ee24258a6d7a56ab20a2694d4.zip",
+      "sha256": "8786a549a92120c5a2204e6fae83f8439355b75ee24258a6d7a56ab20a2694d4",
+      "bytes": 43575370,
+      "githubAssetId": 809394033
+    }
+  },
+  "toolchain": {
+    "python": "3.12",
+    "zstandard": "0.25.0",
+    "zstd": [
+      1,
+      5,
+      7
+    ],
+    "androidBuildTools": "36.0.0",
+    "zipalignArguments": [
+      "-f",
+      "-P",
+      "16",
+      "4"
+    ],
+    "buildToolsLinuxURL": "https://dl.google.com/android/repository/build-tools_r36_linux.zip",
+    "buildToolsLinuxBytes": 63737259,
+    "buildToolsLinuxSHA1": "b0b6376977657e8ad9b969bacf4093601da2c6fb"
+  },
+  "delta": {
+    "format": "zstd-raw-content-dictionary",
+    "dictionary": "exact reconstructed aligned.apk",
+    "windowLog": 29,
+    "compressionLevel": 19,
+    "longDistanceMatching": true,
+    "encoder": {
+      "version": "zstd CLI 1.5.7",
+      "sha256": "8076aae03feac7c66b319579e82172eed168deed2a3f25e5e2d3c60f55e84111",
+      "releaseURL": "https://github.com/meta/zstd/releases/tag/v1.5.7",
+      "archiveSHA256": "acb4e8111511749dc7a3ebedca9b04190e37a17afeb73f55d4425dbf0b90fad9",
+      "arguments": [
+        "--patch-from=aligned.apk",
+        "--long=29",
+        "-19"
+      ]
+    },
+    "reconstructionSHA256Verified": true,
+    "privateKeyRequiredInCI": false
+  },
+  "claims": {
+    "apkSignatureCopiedAsPublicBytes": true,
+    "privateKeyPublished": false,
+    "runtimeProof": "See separate runtime reports; delta verification proves byte reproduction only."
+  }
+}
