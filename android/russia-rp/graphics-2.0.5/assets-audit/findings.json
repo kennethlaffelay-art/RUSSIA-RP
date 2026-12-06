@@ -1,0 +1,53 @@
+{
+  "schema": "rrp-graphics-assets-readonly-findings-v1",
+  "productionOrCacheModified": false,
+  "phoneWakeInspected": false,
+  "engineCompatibility": {
+    "current": "SA mobile / custom SA-MP native runtime preserved from 1.7.40",
+    "revc": "Vice City source; not a compatible replacement for this SA cache, model namespace, coordinates and network protocol",
+    "decision": "Preserve existing IMG, TEXDB, IDE, skeletons, materials, collision and model IDs. An APK launcher update does not port these assets to reVC."
+  },
+  "verified": {
+    "pinnedFiles": "313/313 size and SHA256 matches",
+    "containers": "12 VER2 IMG directories; 21453 entries; zero directory/data range or overlapping allocation errors",
+    "dffEntries": 20475,
+    "nativeWrappedDFF": "826 loader_cars DFF payloads begin with 0xab921033, not a standard RenderWare clump",
+    "duplicateName": "texdb/samp.img has two mobilephone1.dff candidates. Effective native first/last-match behavior is not guessed.",
+    "tests": "8/8 synthetic validator checks: valid IMG, out-of-range data, directory alias, overlap, unsafe name, opaque native wrapper, bad magic, mixed IDE separators."
+  },
+  "textureMetadata": {
+    "source": "Shipped texdb/*.txt dimensions; GPU payloads were not decoded",
+    "maxDimensions": {
+      "gta_int": 2048,
+      "samp": 4096,
+      "loader_car": 1024,
+      "loader_skin": 1024,
+      "player": 256,
+      "playerhi": 512
+    },
+    "playerhiCaveat": "High-detail playerhi payload is PVR only. Existing player has DXT and PVR. The current loader list includes player, not playerhi. Do not globally force playerhi on unknown Android GPUs."
+  },
+  "safeActionsNow": [
+    "Use the existing pinned mobile assets and validated native-supported graphics settings; keep model IDs unchanged.",
+    "Run audit_cache.py against each newly built cache with --manifest and --fail-on-container-or-pin before publication.",
+    "Keep file integrity verification in the launcher before game entry so interrupted downloads cannot activate partial models or textures.",
+    "Expose accurate graphics preset labels. Do not claim HD replacements, ray tracing or a reVC engine migration when only graphics settings changed."
+  ],
+  "adaptationRequirements": [
+    "Skin replacements require SA-compatible skeleton/bones, weights, materials, texture names and preserved server IDs.",
+    "Vehicle replacements require compatible dummies, doors, wheels, collision, damage parts and existing handling/model assignments.",
+    "Objects require matching IDE ID/name/TXD, collision and mobile-compatible geometry. Keep current CRMP coordinates and interiors.",
+    "TEXDB replacements require a proven mobile encoder/loader contract, GPU compression variants, alpha and mipmap validation; image upscaling alone is not adaptation.",
+    "The stock IDE files include candidate registrations not present as ordinary DFF in these archives. Resolve effective native load order before treating a candidate as absent or deleting/replacing its ID.",
+    "Final appearance, memory use, GPU support and actual game entry require a supported ARM device; static inventory does not certify runtime compatibility."
+  ],
+  "outputs": [
+    "audit_cache.py",
+    "summary.json",
+    "img-entry-index.json",
+    "ide-model-index.json",
+    "ide-missing-dff-candidates.json",
+    "check_auditor.py",
+    "checks.json"
+  ]
+}

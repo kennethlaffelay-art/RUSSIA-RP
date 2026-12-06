@@ -1,0 +1,419 @@
+{
+  "schema": "rrp-graphics-java-codec-real-assets-proof-v1",
+  "source": "work\\graphics-upgrade-20261206\\project\\src\\main\\java\\com\\russiarp\\unified\\GraphicsAssets.java",
+  "sourceSHA256": "4713e2ff5e8a86dfb7c4c823c32612561e529f8f7928414ea42e30354a147be3",
+  "classSHA256": "3b541733b34d3ce394e5661e516d78ed3c5d80dba74092552ea7d5f81c3c6f9e",
+  "packSHA256": "7d9d038d11224f6eb3c16a1a475c34a27ba3ca4bfd4be3f002d3bec44b5b8fda",
+  "hostJDK": "25.0.1",
+  "JSONBoundary": "Host-only Map-backed JSONObject getString/getLong adapter; actual production codec, JDK ZIP/filesystem/hash/atomicmove/tone processing used without mocking. Separate official Android36 javac compile performed.",
+  "stepsVerified": 85,
+  "expectedSteps": 85,
+  "changedPaths": 41,
+  "allFinalsMatchIndependentPython": true,
+  "everyStepInputAndOutputChecked": true,
+  "guards": [
+    {
+      "name": "unsupported-local-copy",
+      "status": "PASS",
+      "rejection": "Unsupported graphics operation",
+      "stagingInputUnchanged": true,
+      "temporaryFilesCleaned": true
+    },
+    {
+      "name": "wrong-output-hash",
+      "status": "PASS",
+      "rejection": "Graphics output SHA256 or length mismatch",
+      "stagingInputUnchanged": true,
+      "temporaryFilesCleaned": true
+    },
+    {
+      "name": "trailing-full-asset",
+      "status": "PASS",
+      "rejection": "Trailing graphics input bytes",
+      "stagingInputUnchanged": true,
+      "temporaryFilesCleaned": true
+    },
+    {
+      "name": "bad-patch-magic",
+      "status": "PASS",
+      "rejection": "Invalid RRG2 graphics recipe",
+      "stagingInputUnchanged": true,
+      "temporaryFilesCleaned": true
+    },
+    {
+      "name": "literal-outside-input",
+      "status": "PASS",
+      "rejection": "Graphics literal outside input bounds",
+      "stagingInputUnchanged": true,
+      "temporaryFilesCleaned": true
+    },
+    {
+      "name": "excessive-tone-count",
+      "status": "PASS",
+      "rejection": "Excessive graphics record count",
+      "stagingInputUnchanged": true,
+      "temporaryFilesCleaned": true
+    },
+    {
+      "name": "rebuild-outside-input",
+      "status": "PASS",
+      "rejection": "HDR2 segment outside ordered input bounds",
+      "stagingInputUnchanged": true,
+      "temporaryFilesCleaned": true
+    },
+    {
+      "name": "corrupted-tile-hash",
+      "status": "PASS",
+      "rejection": "HDR2 tile SHA256 mismatch",
+      "stagingInputUnchanged": true,
+      "temporaryFilesCleaned": true
+    }
+  ],
+  "cancellation": [
+    {
+      "when": "entry",
+      "status": "PASS",
+      "interruptFlagPreserved": true,
+      "originalStagingInputUnchanged": true,
+      "temporaryFilesCleaned": true
+    },
+    {
+      "when": "during-rebuild",
+      "status": "PASS",
+      "interruptFlagPreserved": true,
+      "originalStagingInputUnchanged": true,
+      "temporaryFilesCleaned": true
+    }
+  ],
+  "runtimeScope": "Pure-Java host codec proof; does not claim physical phone/GPU/native gameplay validation.",
+  "files": [
+    {
+      "path": "loader/BR_Nebo_Day.png",
+      "bytes": 1408539,
+      "sha256": "ecd906d42d5599c2e66575acfc675584f25718405cfcc923b0518246acb91d9c",
+      "pythonSHA256": "ecd906d42d5599c2e66575acfc675584f25718405cfcc923b0518246acb91d9c",
+      "javaSHA256": "ecd906d42d5599c2e66575acfc675584f25718405cfcc923b0518246acb91d9c",
+      "identical": true
+    },
+    {
+      "path": "loader/BR_Nebo_Day_blur.png",
+      "bytes": 1286466,
+      "sha256": "3248eb1a88b9abe0ee6dd3834240dbf5bc46ccb5fda764e30115597f3deb3b61",
+      "pythonSHA256": "3248eb1a88b9abe0ee6dd3834240dbf5bc46ccb5fda764e30115597f3deb3b61",
+      "javaSHA256": "3248eb1a88b9abe0ee6dd3834240dbf5bc46ccb5fda764e30115597f3deb3b61",
+      "identical": true
+    },
+    {
+      "path": "loader/BR_Nebo_Nght.png",
+      "bytes": 928769,
+      "sha256": "1355ae22234671c83b88475d974b35ce6d614d4b986afdcea30db36e436fc314",
+      "pythonSHA256": "1355ae22234671c83b88475d974b35ce6d614d4b986afdcea30db36e436fc314",
+      "javaSHA256": "1355ae22234671c83b88475d974b35ce6d614d4b986afdcea30db36e436fc314",
+      "identical": true
+    },
+    {
+      "path": "loader/BR_Nebo_Nght_blur.png",
+      "bytes": 749717,
+      "sha256": "194974c9a358023b935a05e5c412dfad115238b071b41bff4ae1a1c37d55d6e8",
+      "pythonSHA256": "194974c9a358023b935a05e5c412dfad115238b071b41bff4ae1a1c37d55d6e8",
+      "javaSHA256": "194974c9a358023b935a05e5c412dfad115238b071b41bff4ae1a1c37d55d6e8",
+      "identical": true
+    },
+    {
+      "path": "loader/BR_Nebo_Rasv.png",
+      "bytes": 1264307,
+      "sha256": "fd6bb0c9520f708a89f7e59caf133d47df4ed71f5d2dc291d6ebf43767cfffa7",
+      "pythonSHA256": "fd6bb0c9520f708a89f7e59caf133d47df4ed71f5d2dc291d6ebf43767cfffa7",
+      "javaSHA256": "fd6bb0c9520f708a89f7e59caf133d47df4ed71f5d2dc291d6ebf43767cfffa7",
+      "identical": true
+    },
+    {
+      "path": "loader/BR_Nebo_Rasv_blur.png",
+      "bytes": 1163143,
+      "sha256": "f782f870d729c16dbf9dc9c1ea81097d757e3e96512ecb22a97afb8d762d6523",
+      "pythonSHA256": "f782f870d729c16dbf9dc9c1ea81097d757e3e96512ecb22a97afb8d762d6523",
+      "javaSHA256": "f782f870d729c16dbf9dc9c1ea81097d757e3e96512ecb22a97afb8d762d6523",
+      "identical": true
+    },
+    {
+      "path": "loader/BR_Nebo_Zakat.png",
+      "bytes": 1236322,
+      "sha256": "53ccf7ab9b4124e74c280344ce5a14e7c9507377d4b253ba1d16a6b6dcf0713a",
+      "pythonSHA256": "53ccf7ab9b4124e74c280344ce5a14e7c9507377d4b253ba1d16a6b6dcf0713a",
+      "javaSHA256": "53ccf7ab9b4124e74c280344ce5a14e7c9507377d4b253ba1d16a6b6dcf0713a",
+      "identical": true
+    },
+    {
+      "path": "loader/BR_Nebo_Zakat_blur.png",
+      "bytes": 1122793,
+      "sha256": "95e4d51859253e22e167899daaa5d0b5979d8e1e3ae065d42323f4a88547a604",
+      "pythonSHA256": "95e4d51859253e22e167899daaa5d0b5979d8e1e3ae065d42323f4a88547a604",
+      "javaSHA256": "95e4d51859253e22e167899daaa5d0b5979d8e1e3ae065d42323f4a88547a604",
+      "identical": true
+    },
+    {
+      "path": "loader/img/loader_car.img",
+      "bytes": 209250304,
+      "sha256": "eba867d1f31d9d8765797c605ca3771e50d659f16198ee0ef0a60eae0cd32284",
+      "pythonSHA256": "eba867d1f31d9d8765797c605ca3771e50d659f16198ee0ef0a60eae0cd32284",
+      "javaSHA256": "eba867d1f31d9d8765797c605ca3771e50d659f16198ee0ef0a60eae0cd32284",
+      "identical": true
+    },
+    {
+      "path": "loader/img/loader_cars.img",
+      "bytes": 184725504,
+      "sha256": "cb049dfdafe491981f8773ffff73ff8c61d869278214eb9e9f0f84489168dfc2",
+      "pythonSHA256": "cb049dfdafe491981f8773ffff73ff8c61d869278214eb9e9f0f84489168dfc2",
+      "javaSHA256": "cb049dfdafe491981f8773ffff73ff8c61d869278214eb9e9f0f84489168dfc2",
+      "identical": true
+    },
+    {
+      "path": "loader/img/loader_skin.img",
+      "bytes": 157517824,
+      "sha256": "e8363b89344890fcf7e8f2163cf0541714bd7b553bc2e5f7b84c0a0326886dac",
+      "pythonSHA256": "e8363b89344890fcf7e8f2163cf0541714bd7b553bc2e5f7b84c0a0326886dac",
+      "javaSHA256": "e8363b89344890fcf7e8f2163cf0541714bd7b553bc2e5f7b84c0a0326886dac",
+      "identical": true
+    },
+    {
+      "path": "models/particle.txd",
+      "bytes": 6053288,
+      "sha256": "11ec387cf4d8e601dfe507cb841c094791a2f300ebae9074cace306b5cff808d",
+      "pythonSHA256": "11ec387cf4d8e601dfe507cb841c094791a2f300ebae9074cace306b5cff808d",
+      "javaSHA256": "11ec387cf4d8e601dfe507cb841c094791a2f300ebae9074cace306b5cff808d",
+      "identical": true
+    },
+    {
+      "path": "texdb/gta3/gta3.dxt.dat",
+      "bytes": 69104410,
+      "sha256": "6412d410f68bc6c8db35015d8dd34ca58d46a2b1009b3a739e6f16633ff658d0",
+      "pythonSHA256": "6412d410f68bc6c8db35015d8dd34ca58d46a2b1009b3a739e6f16633ff658d0",
+      "javaSHA256": "6412d410f68bc6c8db35015d8dd34ca58d46a2b1009b3a739e6f16633ff658d0",
+      "identical": true
+    },
+    {
+      "path": "texdb/gta3/gta3.dxt.tmb",
+      "bytes": 261536,
+      "sha256": "ca01197ee8fae2360ad75dc7026f2702fa62b45359f1f1f3a70fe8efd38a401b",
+      "pythonSHA256": "ca01197ee8fae2360ad75dc7026f2702fa62b45359f1f1f3a70fe8efd38a401b",
+      "javaSHA256": "ca01197ee8fae2360ad75dc7026f2702fa62b45359f1f1f3a70fe8efd38a401b",
+      "identical": true
+    },
+    {
+      "path": "texdb/gta3/gta3.dxt.toc",
+      "bytes": 5236,
+      "sha256": "7c5976e7787683453ca1385dd55e4044a9c0ae8028cba5afb9d5a07a43a0fc1b",
+      "pythonSHA256": "7c5976e7787683453ca1385dd55e4044a9c0ae8028cba5afb9d5a07a43a0fc1b",
+      "javaSHA256": "7c5976e7787683453ca1385dd55e4044a9c0ae8028cba5afb9d5a07a43a0fc1b",
+      "identical": true
+    },
+    {
+      "path": "texdb/gta3/gta3.txt",
+      "bytes": 74395,
+      "sha256": "d40fdefa9ebed8b7ad201304cc36c3f633b70cc893011ee655fcedd4283d800f",
+      "pythonSHA256": "d40fdefa9ebed8b7ad201304cc36c3f633b70cc893011ee655fcedd4283d800f",
+      "javaSHA256": "d40fdefa9ebed8b7ad201304cc36c3f633b70cc893011ee655fcedd4283d800f",
+      "identical": true
+    },
+    {
+      "path": "texdb/gta_int/gta_int.dxt.dat",
+      "bytes": 657153492,
+      "sha256": "45437ddad1c0515cd86b0c3e9688fd456edd4800f2e4af177f1ca65dd29b78e9",
+      "pythonSHA256": "45437ddad1c0515cd86b0c3e9688fd456edd4800f2e4af177f1ca65dd29b78e9",
+      "javaSHA256": "45437ddad1c0515cd86b0c3e9688fd456edd4800f2e4af177f1ca65dd29b78e9",
+      "identical": true
+    },
+    {
+      "path": "texdb/gta_int/gta_int.dxt.tmb",
+      "bytes": 2745264,
+      "sha256": "cc14ac92bcb63d63f74843fb99102afe922712ea86b1e806ebf3e2a1d8ba16a3",
+      "pythonSHA256": "cc14ac92bcb63d63f74843fb99102afe922712ea86b1e806ebf3e2a1d8ba16a3",
+      "javaSHA256": "cc14ac92bcb63d63f74843fb99102afe922712ea86b1e806ebf3e2a1d8ba16a3",
+      "identical": true
+    },
+    {
+      "path": "texdb/gta_int/gta_int.dxt.toc",
+      "bytes": 67396,
+      "sha256": "7e0d9edb072d60d3f4301ee518bba53492bc97d5da39f0eeb65ac0854bfbe02f",
+      "pythonSHA256": "7e0d9edb072d60d3f4301ee518bba53492bc97d5da39f0eeb65ac0854bfbe02f",
+      "javaSHA256": "7e0d9edb072d60d3f4301ee518bba53492bc97d5da39f0eeb65ac0854bfbe02f",
+      "identical": true
+    },
+    {
+      "path": "texdb/gta_int/gta_int.txt",
+      "bytes": 906877,
+      "sha256": "dbbe6a52da847cdf2c998b6b061f2573f2b012937433400c54f2fc5e2405adf6",
+      "pythonSHA256": "dbbe6a52da847cdf2c998b6b061f2573f2b012937433400c54f2fc5e2405adf6",
+      "javaSHA256": "dbbe6a52da847cdf2c998b6b061f2573f2b012937433400c54f2fc5e2405adf6",
+      "identical": true
+    },
+    {
+      "path": "texdb/loader_car/loader_car.dxt.dat",
+      "bytes": 109450284,
+      "sha256": "5b31174217bc15d4714c7fb972b3d67637d9a1bab14793e9ed74c8c1d11f87d2",
+      "pythonSHA256": "5b31174217bc15d4714c7fb972b3d67637d9a1bab14793e9ed74c8c1d11f87d2",
+      "javaSHA256": "5b31174217bc15d4714c7fb972b3d67637d9a1bab14793e9ed74c8c1d11f87d2",
+      "identical": true
+    },
+    {
+      "path": "texdb/loader_car/loader_car.dxt.tmb",
+      "bytes": 170544,
+      "sha256": "a1bf9f39bce2cb0c4b374bd24269f2649f2899b840c9c79960359d1537d0afca",
+      "pythonSHA256": "a1bf9f39bce2cb0c4b374bd24269f2649f2899b840c9c79960359d1537d0afca",
+      "javaSHA256": "a1bf9f39bce2cb0c4b374bd24269f2649f2899b840c9c79960359d1537d0afca",
+      "identical": true
+    },
+    {
+      "path": "texdb/loader_car/loader_car.dxt.toc",
+      "bytes": 2524,
+      "sha256": "cff62975448972f91a8c98c3940c4cbd5717e6ad148d76425db1a008dc854a71",
+      "pythonSHA256": "cff62975448972f91a8c98c3940c4cbd5717e6ad148d76425db1a008dc854a71",
+      "javaSHA256": "cff62975448972f91a8c98c3940c4cbd5717e6ad148d76425db1a008dc854a71",
+      "identical": true
+    },
+    {
+      "path": "texdb/loader_car/loader_car.txt",
+      "bytes": 42028,
+      "sha256": "4f92de349af1f25492c27f2002ccff2182c3577b8edcd4e85fdcbc2c8b9d31e6",
+      "pythonSHA256": "4f92de349af1f25492c27f2002ccff2182c3577b8edcd4e85fdcbc2c8b9d31e6",
+      "javaSHA256": "4f92de349af1f25492c27f2002ccff2182c3577b8edcd4e85fdcbc2c8b9d31e6",
+      "identical": true
+    },
+    {
+      "path": "texdb/loader_skin/loader_skin.dxt.dat",
+      "bytes": 152976346,
+      "sha256": "cfef5546aaf929e7b3ee18885129973bc1d0a4ff17a435cbd04e70ef1ec00842",
+      "pythonSHA256": "cfef5546aaf929e7b3ee18885129973bc1d0a4ff17a435cbd04e70ef1ec00842",
+      "javaSHA256": "cfef5546aaf929e7b3ee18885129973bc1d0a4ff17a435cbd04e70ef1ec00842",
+      "identical": true
+    },
+    {
+      "path": "texdb/loader_skin/loader_skin.dxt.tmb",
+      "bytes": 650896,
+      "sha256": "557e11a2e2793c2158297967ade4b44c12882418064a32ad27f98f09cf27100d",
+      "pythonSHA256": "557e11a2e2793c2158297967ade4b44c12882418064a32ad27f98f09cf27100d",
+      "javaSHA256": "557e11a2e2793c2158297967ade4b44c12882418064a32ad27f98f09cf27100d",
+      "identical": true
+    },
+    {
+      "path": "texdb/loader_skin/loader_skin.dxt.toc",
+      "bytes": 10132,
+      "sha256": "802fd1618b47c593dcdaf38f2efe47fd150f933d7eb1af986bd0b031a1ad2c88",
+      "pythonSHA256": "802fd1618b47c593dcdaf38f2efe47fd150f933d7eb1af986bd0b031a1ad2c88",
+      "javaSHA256": "802fd1618b47c593dcdaf38f2efe47fd150f933d7eb1af986bd0b031a1ad2c88",
+      "identical": true
+    },
+    {
+      "path": "texdb/loader_skin/loader_skin.etc.dat",
+      "bytes": 152836720,
+      "sha256": "7100916154e3f885db9087047c31f152f72dc3c77a48476dbab5648742255fbe",
+      "pythonSHA256": "7100916154e3f885db9087047c31f152f72dc3c77a48476dbab5648742255fbe",
+      "javaSHA256": "7100916154e3f885db9087047c31f152f72dc3c77a48476dbab5648742255fbe",
+      "identical": true
+    },
+    {
+      "path": "texdb/loader_skin/loader_skin.etc.toc",
+      "bytes": 10132,
+      "sha256": "b1f5f4a7dc22ac4cae0dfd2afd9c03e03e378e39945a048b7b8e76b21a2c3835",
+      "pythonSHA256": "b1f5f4a7dc22ac4cae0dfd2afd9c03e03e378e39945a048b7b8e76b21a2c3835",
+      "javaSHA256": "b1f5f4a7dc22ac4cae0dfd2afd9c03e03e378e39945a048b7b8e76b21a2c3835",
+      "identical": true
+    },
+    {
+      "path": "texdb/loader_skin/loader_skin.txt",
+      "bytes": 156483,
+      "sha256": "04f90c656447b42a4f66ddf7997db153eb2be1fc94c0545d73f30c66d7ea9624",
+      "pythonSHA256": "04f90c656447b42a4f66ddf7997db153eb2be1fc94c0545d73f30c66d7ea9624",
+      "javaSHA256": "04f90c656447b42a4f66ddf7997db153eb2be1fc94c0545d73f30c66d7ea9624",
+      "identical": true
+    },
+    {
+      "path": "texdb/player.img",
+      "bytes": 16224256,
+      "sha256": "074f66fc71b67377e9ee6a70ab884cb6daa3125d130048ed49512462d36a2991",
+      "pythonSHA256": "074f66fc71b67377e9ee6a70ab884cb6daa3125d130048ed49512462d36a2991",
+      "javaSHA256": "074f66fc71b67377e9ee6a70ab884cb6daa3125d130048ed49512462d36a2991",
+      "identical": true
+    },
+    {
+      "path": "texdb/player/player.dxt.dat",
+      "bytes": 6569414,
+      "sha256": "10a0bb05fa72ed09c2cde9ee48fed5acbacb6a432f68b35c88a697f777b83510",
+      "pythonSHA256": "10a0bb05fa72ed09c2cde9ee48fed5acbacb6a432f68b35c88a697f777b83510",
+      "javaSHA256": "10a0bb05fa72ed09c2cde9ee48fed5acbacb6a432f68b35c88a697f777b83510",
+      "identical": true
+    },
+    {
+      "path": "texdb/samp.img",
+      "bytes": 36325376,
+      "sha256": "51cf0b9cfcfa174ed37fbf9940dc4dae9919a362d1cba031b1725d5fe1ec00ba",
+      "pythonSHA256": "51cf0b9cfcfa174ed37fbf9940dc4dae9919a362d1cba031b1725d5fe1ec00ba",
+      "javaSHA256": "51cf0b9cfcfa174ed37fbf9940dc4dae9919a362d1cba031b1725d5fe1ec00ba",
+      "identical": true
+    },
+    {
+      "path": "texdb/samp/samp.dxt.dat",
+      "bytes": 353042632,
+      "sha256": "d1c9eb7578ecee0df1b52dbc6f2f41292d823b9d4854bb4ca49dbeab0f613119",
+      "pythonSHA256": "d1c9eb7578ecee0df1b52dbc6f2f41292d823b9d4854bb4ca49dbeab0f613119",
+      "javaSHA256": "d1c9eb7578ecee0df1b52dbc6f2f41292d823b9d4854bb4ca49dbeab0f613119",
+      "identical": true
+    },
+    {
+      "path": "texdb/samp/samp.dxt.tmb",
+      "bytes": 101864,
+      "sha256": "4b1443c5212eddd80a33877330f6d5f605936ae7d01a4ef65ca20e8089a4d72b",
+      "pythonSHA256": "4b1443c5212eddd80a33877330f6d5f605936ae7d01a4ef65ca20e8089a4d72b",
+      "javaSHA256": "4b1443c5212eddd80a33877330f6d5f605936ae7d01a4ef65ca20e8089a4d72b",
+      "identical": true
+    },
+    {
+      "path": "texdb/samp/samp.dxt.toc",
+      "bytes": 8144,
+      "sha256": "3838338b637a335f740f8fd74263ecad1b8786306adb7b757a644f72571fb4cb",
+      "pythonSHA256": "3838338b637a335f740f8fd74263ecad1b8786306adb7b757a644f72571fb4cb",
+      "javaSHA256": "3838338b637a335f740f8fd74263ecad1b8786306adb7b757a644f72571fb4cb",
+      "identical": true
+    },
+    {
+      "path": "texdb/samp/samp.txt",
+      "bytes": 123984,
+      "sha256": "8e02a41ba759be94948fb9615ee6b47d936fc8588f747456d10bd8f297ca48a5",
+      "pythonSHA256": "8e02a41ba759be94948fb9615ee6b47d936fc8588f747456d10bd8f297ca48a5",
+      "javaSHA256": "8e02a41ba759be94948fb9615ee6b47d936fc8588f747456d10bd8f297ca48a5",
+      "identical": true
+    },
+    {
+      "path": "texdb/txd/txd.dxt.dat",
+      "bytes": 120599816,
+      "sha256": "03dc753013d30ed6dd6bd425c51d86de1781f11957b53cda1e8dfe0501a5c5f6",
+      "pythonSHA256": "03dc753013d30ed6dd6bd425c51d86de1781f11957b53cda1e8dfe0501a5c5f6",
+      "javaSHA256": "03dc753013d30ed6dd6bd425c51d86de1781f11957b53cda1e8dfe0501a5c5f6",
+      "identical": true
+    },
+    {
+      "path": "texdb/txd/txd.dxt.tmb",
+      "bytes": 113648,
+      "sha256": "9ae2a911cec780c4e3bd8d42d65f66d6196de36193c9b36f7a1c660f274d0c8f",
+      "pythonSHA256": "9ae2a911cec780c4e3bd8d42d65f66d6196de36193c9b36f7a1c660f274d0c8f",
+      "javaSHA256": "9ae2a911cec780c4e3bd8d42d65f66d6196de36193c9b36f7a1c660f274d0c8f",
+      "identical": true
+    },
+    {
+      "path": "texdb/txd/txd.dxt.toc",
+      "bytes": 4220,
+      "sha256": "7cbbb186b4530954aef4d2fc095d7ff3729aac646f3748395d6dd0f1337b0dd5",
+      "pythonSHA256": "7cbbb186b4530954aef4d2fc095d7ff3729aac646f3748395d6dd0f1337b0dd5",
+      "javaSHA256": "7cbbb186b4530954aef4d2fc095d7ff3729aac646f3748395d6dd0f1337b0dd5",
+      "identical": true
+    },
+    {
+      "path": "texdb/txd/txd.txt",
+      "bytes": 73096,
+      "sha256": "7e13f5dac9a27aa438d77677d6528a3b606120dfb526f3065bd392cf7edada41",
+      "pythonSHA256": "7e13f5dac9a27aa438d77677d6528a3b606120dfb526f3065bd392cf7edada41",
+      "javaSHA256": "7e13f5dac9a27aa438d77677d6528a3b606120dfb526f3065bd392cf7edada41",
+      "identical": true
+    }
+  ]
+}

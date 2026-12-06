@@ -1,0 +1,153 @@
+{
+  "schema": "rrp-legacy-graphics64-codec-contract-v1",
+  "sourceAPK": {
+    "path": "outputs/RUSSIA-RP-2.0.4.apk",
+    "sha256": "1097b6eee9fc64193b867c85a3e1f10d9f77a08f1cc25f0598b83d179af7c889",
+    "graphicalNativeABIsIdenticalTo202": true
+  },
+  "index": {
+    "member": "assets/graphics64/index.tsv",
+    "bytes": 35772,
+    "sha256": "138213625d49e59a998ceaf638bf4cde03497c863c8a8ed5e87045e5cd040daf",
+    "rows": 154,
+    "paths": 49,
+    "columns": [
+      "path",
+      "inputSHA256",
+      "inputBytes",
+      "outputSHA256",
+      "outputBytes",
+      "mode",
+      "payload",
+      "optionalSourceCatalogSiblingDATSHA256"
+    ],
+    "selectedPaths": 41,
+    "selectedSteps": 85
+  },
+  "resourcePack": {
+    "url": "https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/moshd9-cache-v1.7.38/graphics-7d9d038d11224f6eb3c16a1a475c34a27ba3ca4bfd4be3f002d3bec44b5b8fda.zip",
+    "bytes": 287970623,
+    "sha256": "7d9d038d11224f6eb3c16a1a475c34a27ba3ca4bfd4be3f002d3bec44b5b8fda",
+    "rootPrefix": "assets/graphics64/",
+    "inAPK": false,
+    "originalVirtualization": "classes14.dex blackrussia.online.ResourceZip extends ZipFile; reads assets/classic38/packs.tsv; bind(Context,Progress) establishes externalCacheDir/classic-hd +ThreadLocal; ensure checks fullpackbytes/SHA before serving virtual members."
+  },
+  "tones": {
+    "APKMember": "assets/graphics64/tones.bin",
+    "bytes": 131072,
+    "sha256": "a74f4a25a64cdfa5ca1b2772b03fb4e02686175d91996c6117925d1c540e905f",
+    "format": "65536 little-endian uint16 values indexed by original RGB565 endpoint",
+    "inGraphicsPack": false
+  },
+  "sourceCatalogGuard": {
+    "confirmed": true,
+    "semantics": "For .toc paths, scope=path+@+result.catalog.release.files[sibling.dat].hash; this is immutable source catalog hash, not current on-disk DAT hash after preceding steps.",
+    "DEXProof": "LocalWorld.inspect classes10.dex: endsWith.toc@253; source catalog files get@261..299; scope concatenation@309..328. GraphicsPack.install retains entry.scope and advances step(scope,entry.updated).",
+    "baselineManifestSHA256": "93fd078a5527c052fbd43f05f31e76fa45cb8b8fe0f72372674e2723f0ff87e2"
+  },
+  "oldPipeline": [
+    "MainActivity.continuePlay ->GameLaunch.startGame ->ClassicEntry.start",
+    "ClassicEntry.lambda$0 ->LocalWorld.scan(Context,Progress)",
+    "LocalWorld.scan: ResourceZip.bind ->GraphicsPack.load(apk) ->inspect(root,catalogs)",
+    "If result.valid: GraphicsPack.install(apk,Result,Progress) ->DownloadService.ensureDefaults",
+    "GraphicsPack.install iterates result.visual entries; apply stage .rr64-part then step(entry.scope,entry.updated) until exhausted.",
+    "GameLaunch.startVerified ->Multiplayer explicitIntent onlyafter accepted LocalWorld flow."
+  ],
+  "newPipelineGap": "BackendBridge direct Multiplayer intent plus PlateAssets.install bypassed the GraphicsPack install. Merely keeping graphics64/index.tsv in APK never installed these texture/modelbank deltas.",
+  "legacyResult": {
+    "class": "blackrussia.online.LocalWorld$Result",
+    "access": "package-private final",
+    "constructor": "(File root,Catalog catalog,Catalog stock)",
+    "fields": {
+      "root": "File final",
+      "catalog": "Catalog final",
+      "stock": "Catalog final",
+      "visual": "List<GraphicsPack.Entry> final",
+      "bad": "List final",
+      "missing": "Set final",
+      "good": "int",
+      "goodBytes": "long"
+    },
+    "reuseRecommendation": "Do not forge Result or reflect into closed class; use independently verified bounded codec and updated targetmanifest/sourceplan."
+  },
+  "operations": {
+    "F": {
+      "format": "Payload is complete replacement bytes. Enforce exact outputBytes and EOF; verify outputSHA256 before commit."
+    },
+    "P": {
+      "header": "BE ASCII RRG2 +u32 regionCount",
+      "regions": "u32 start,u32 end,u8 blockStride(8or16),u8 marker. Bounds0<=start<=end<=inputBytes;end-start<=32MiB.",
+      "recolor": "Walk region: if marker!=0 and unsigned byte atcursor equalsmarker, skip2; advance blockStride. Requirewithinregion. Last8bytesofblock have twoLEuint16RGB565endpoints. Mapboth through tone table. Forstride8 preserve(oldc0>oldc1)==(newc0>newc1); also skipif marker!=0 &&newc0lowbyte==marker. Write mappedendpoints; preserveotherbytes.",
+      "literalHeader": "BE ASCII WS14 +u64 expectedInputBytes +u32 literalCount",
+      "literals": "u64 fileOffset +u32 literalLength +literalLength bytes. Offset/lengthwithininput; payloadEOFrequired. P preservesfilelength."
+    },
+    "B": {
+      "header": "BE ASCII HDR2 +u64 expectedInputBytes +u32 segmentCount(0..100000)",
+      "segments": "u64 inputOffset +u32 oldLength +u32 newLength +32byte SHA256 tile digest. Ordered nonoverlapping input spans. Copy sourcegap;skip oldLength;append newLengthbytes from assets/graphics64/tiles/{digest}. VerifytileEOF+SHA.",
+      "finish": "Copy remaining inputtail; enforce sourceEOF/recipeEOF/outputBytes/outputSHA256. Allsegments refer to source input coordinates, not growing output offsets."
+    },
+    "L": {
+      "status": "Deliberately excluded",
+      "reason": "Copies local playerhi.pvr variants to player.dxt/player.pvr/commonTXT slots. Filenames alone do not prove actual compression mismatch because baseline dxt/pvr bytes also match. GPU/backend compatibility and group-wide metadata mapping remain unproven; no crossformat copy performed."
+    }
+  },
+  "limits": {
+    "fileBytes": 8589934592,
+    "toneRegionBytes": 33554432,
+    "PRegionCount": 1000000,
+    "PLiteralCount": 1000000,
+    "BSegments": 100000
+  },
+  "nativeConsumers": {
+    "modelBankList": {
+      "method": "CStreaming::InitImageList",
+      "arm64Address": "0x1c708c",
+      "config": "%sloader/imgs.cfg",
+      "baselineNames": [
+        "loader_skin",
+        "loader_car",
+        "loader_cars"
+      ],
+      "archivePrefix": "LOADER\\IMG\\"
+    },
+    "textureBankList": {
+      "method": "TextureDatabaseRuntime::ReadTextureDBNamesFromCFG",
+      "arm64Address": "0x1d8768",
+      "config": "%sloader/texdbs.cfg",
+      "baselineNames": [
+        "samp",
+        "mobile",
+        "txd",
+        "gta3",
+        "gta_int",
+        "#loader_winter",
+        "player",
+        "menu",
+        "loader_skin",
+        "loader_car"
+      ]
+    },
+    "textureLoader": {
+      "method": "TextureDatabaseRuntime::Load(constchar*,bool,TextureDatabaseFormat)",
+      "arm64Address": "0x1cb7b0",
+      "nativePathPatterns": [
+        "texdb/%s/%s.txt",
+        "texdb/%s/%s.dxt",
+        "texdb/%s/%s.dxt.tmb",
+        "loader/texdb/%s/%s.txt",
+        "loader/texdb/%s/%s.dxt"
+      ],
+      "scope": "Existing backend resolves texture banks, IMGmodel streaming and gamefontsfromRMLT. AfontPNG alonecannotprovidecar/skin/objectbanks."
+    }
+  },
+  "newImplementation": {
+    "Python": "audit-engine-assets/graphics_codec.py apply_recipe(source,pack,step,destination,tones)",
+    "Java": "work\\graphics-upgrade-20261206\\project\\src\\main\\java\\com\\russiarp\\unified\\GraphicsAssets.java",
+    "JavaSHA256": "4713e2ff5e8a86dfb7c4c823c32612561e529f8f7928414ea42e30354a147be3",
+    "JavaAPI": "GraphicsAssets.apply(ZipFile pack,File isolatedStageTarget,JSONObject step,byte[] pinnedToneBytes)",
+    "atomicity": "P/F/B write separate temporary file, fsync, check size/SHA, move into stage target; source is preserved on failure or cancellation. Coordinator owns full generation activation/rollback.",
+    "cancellation": "Thread interruption checked atentry,beforecommit,andwithintransfer/hash/region/literal/tile/recolorloops; throwsInterruptedIOException without clearinginterruptflag."
+  },
+  "proof": "audit-engine-assets/java-qa/host-proof.json",
+  "status": "All85Java steps/41finalfiles match independently reconstructedPython and pinned expected SHA256;8faultguards+2cancellationchecks passed. Native phone/GPU gameplay not claimed."
+}
