@@ -1,0 +1,44 @@
+name: Publish reviewed RUSSIA RP donor integration
+on:
+  push:
+    branches: [codex/unified-wake-20261206]
+    paths: [release/2.2.1/**, .github/workflows/publish-donor-221.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: russia-rp-donor-221
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned decoder
+        run: python -m pip install zstandard==0.25.0
+      - name: Retrieve pinned signed baseline and verifier
+        run: |
+          mkdir -p .reconstruct/tools .reconstruct/out
+          gh release download russia-rp-v2.2.0 --repo "$GITHUB_REPOSITORY" --pattern 'RUSSIA-RP-2.2.0.apk' --output .reconstruct/base.apk
+          curl --fail --location --retry 3 https://dl.google.com/android/repository/build-tools_r36_linux.zip --output .reconstruct/tools.zip
+          echo 'b0b6376977657e8ad9b969bacf4093601da2c6fb  .reconstruct/tools.zip' | sha1sum --check
+          test "$(stat -c%s .reconstruct/tools.zip)" = 63737259
+          unzip -q .reconstruct/tools.zip -d .reconstruct/tools
+      - name: Reconstruct and verify the exact reviewed APK
+        run: |
+          SIGNER="$(find .reconstruct/tools -path '*/lib/apksigner.jar' -print -quit)"
+          test -n "$SIGNER"
+          python release/2.2.1/reconstruct.py .reconstruct/base.apk .reconstruct/out "$SIGNER"
+      - name: Publish reviewed prerelease and encrypted source
+        run: |
+          if gh release view russia-rp-v2.2.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Release already exists; refusing to overwrite artifacts.'
+            exit 1
+          fi
+          gh release create russia-rp-v2.2.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false --title 'RUSSIA RP 2.2.1 — адаптация ресурсов донора' --notes-file release/2.2.1/notes.txt .reconstruct/out/RUSSIA-RP-2.2.1.apk .reconstruct/out/signature-verification.txt .reconstruct/out/verification.json release/2.2.1/metadata.json release/2.2.1/qa-client.json release/2.2.1/qa-dialog.json release/2.2.1/qa-protocol.json release/2.2.1/qa-server.json .reconstruct/out/source.zip.enc release/2.2.1/source-backup.json release/2.2.1/TRANSFER_REPORT.txt release/2.2.1/FEATURES-TO-ADD.txt release/2.2.1/deployment.json release/2.2.1/decrypt_source_backup.cjs
