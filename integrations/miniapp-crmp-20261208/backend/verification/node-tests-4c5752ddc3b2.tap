@@ -1,0 +1,274 @@
+TAP version 13
+# Subtest: DB connection binds TCP address separately from verified TLS DNS identity
+ok 1 - DB connection binds TCP address separately from verified TLS DNS identity
+  ---
+  duration_ms: 4.0512
+  type: 'test'
+  ...
+# Subtest: missing or IP-only TLS identity fails closed with no insecure fallback
+ok 2 - missing or IP-only TLS identity fails closed with no insecure fallback
+  ---
+  duration_ms: 0.5289
+  type: 'test'
+  ...
+# Subtest: default configuration does not enable public linking or require unprovisioned bridge role
+ok 3 - default configuration does not enable public linking or require unprovisioned bridge role
+  ---
+  duration_ms: 1.1281
+  type: 'test'
+  ...
+# Subtest: service, code lookup and backend pepper must be distinct exact ASCIIhex64 keys
+ok 4 - service, code lookup and backend pepper must be distinct exact ASCIIhex64 keys
+  ---
+  duration_ms: 0.2215
+  type: 'test'
+  ...
+# Subtest: wrong Origin, unexpected charset and ambiguous deployment flag are rejected
+ok 5 - wrong Origin, unexpected charset and ambiguous deployment flag are rejected
+  ---
+  duration_ms: 0.1845
+  type: 'test'
+  ...
+# Subtest: HTTP session validates Telegram, sets secure cookie, never returns session token in JSON
+ok 6 - HTTP session validates Telegram, sets secure cookie, never returns session token in JSON
+  ---
+  duration_ms: 45.4572
+  type: 'test'
+  ...
+# Subtest: HTTP rejects forged initData, replay without original session, missing CSRF and bad origin
+ok 7 - HTTP rejects forged initData, replay without original session, missing CSRF and bad origin
+  ---
+  duration_ms: 22.8514
+  type: 'test'
+  ...
+# Subtest: current Telegram account switch replaces cookie identity, never reuses prior user state
+ok 8 - current Telegram account switch replaces cookie identity, never reuses prior user state
+  ---
+  duration_ms: 12.8738
+  type: 'test'
+  ...
+# Subtest: failed current Telegram verification clears old HTTP cookie session and actual browser adapter identity
+ok 9 - failed current Telegram verification clears old HTTP cookie session and actual browser adapter identity
+  ---
+  duration_ms: 11.6069
+  type: 'test'
+  ...
+# Subtest: client drops stale data responses racing a newer Telegram identity verification
+ok 10 - client drops stale data responses racing a newer Telegram identity verification
+  ---
+  duration_ms: 0.364
+  type: 'test'
+  ...
+# Subtest: a late old-login cookie cannot expose A accounts to a newly validated B client
+ok 11 - a late old-login cookie cannot expose A accounts to a newly validated B client
+  ---
+  duration_ms: 10.7869
+  type: 'test'
+  ...
+# Subtest: a stale logout finally cannot erase a newer successful client identity
+ok 12 - a stale logout finally cannot erase a newer successful client identity
+  ---
+  duration_ms: 0.3878
+  type: 'test'
+  ...
+# Subtest: idempotent authenticated session resume still consumes newly supplied initData replay digest
+ok 13 - idempotent authenticated session resume still consumes newly supplied initData replay digest
+  ---
+  duration_ms: 9.6971
+  type: 'test'
+  ...
+# Subtest: arbitrary or unlinked account IDs return NOT_FOUND before any game snapshot query
+ok 14 - arbitrary or unlinked account IDs return NOT_FOUND before any game snapshot query
+  ---
+  duration_ms: 8.5307
+  type: 'test'
+  ...
+# Subtest: actual HTTP TG confirmation and signed Game proof jointly enable only owned account stats
+ok 15 - actual HTTP TG confirmation and signed Game proof jointly enable only owned account stats
+  ---
+  duration_ms: 16.8222
+  type: 'test'
+  ...
+# Subtest: linking remains disabled until explicitly deployed; never hand out unserviceable codes
+ok 16 - linking remains disabled until explicitly deployed; never hand out unserviceable codes
+  ---
+  duration_ms: 7.5855
+  type: 'test'
+  ...
+# Subtest: DB failure is unavailable, not demo statistics or fabricated zero balances
+ok 17 - DB failure is unavailable, not demo statistics or fabricated zero balances
+  ---
+  duration_ms: 5.6729
+  type: 'test'
+  ...
+# Subtest: invalid request fields and oversized JSON are rejected without reflecting input
+ok 18 - invalid request fields and oversized JSON are rejected without reflecting input
+  ---
+  duration_ms: 8.1624
+  type: 'test'
+  ...
+# Subtest: ordinary EXP threshold is strict and expired VIP returns permanent floor
+ok 19 - ordinary EXP threshold is strict and expired VIP returns permanent floor
+  ---
+  duration_ms: 1.1129
+  type: 'test'
+  ...
+# Subtest: nickname or stale accounts.admin alone does not grant owner/admin authority
+ok 20 - nickname or stale accounts.admin alone does not grant owner/admin authority
+  ---
+  duration_ms: 0.2686
+  type: 'test'
+  ...
+# Subtest: paid administration packages and appointed staff retain separate gates
+ok 21 - paid administration packages and appointed staff retain separate gates
+  ---
+  duration_ms: 0.3125
+  type: 'test'
+  ...
+# Subtest: snapshot uses real source-specific car names, null unknown classes and never returns secrets
+ok 22 - snapshot uses real source-specific car names, null unknown classes and never returns secrets
+  ---
+  duration_ms: 1.7998
+  type: 'test'
+  ...
+# Subtest: account input injection and mismatched returned ownership fail closed
+ok 23 - account input injection and mismatched returned ownership fail closed
+  ---
+  duration_ms: 0.7124
+  type: 'test'
+  ...
+# Subtest: database exceptions are sanitized and never replaced with a demo response
+ok 24 - database exceptions are sanitized and never replaced with a demo response
+  ---
+  duration_ms: 0.2077
+  type: 'test'
+  ...
+# Subtest: SQL projects only SELECT-role columns, never contact/PIN/password or legacy raw command flags
+ok 25 - SQL projects only SELECT-role columns, never contact/PIN/password or legacy raw command flags
+  ---
+  duration_ms: 0.2876
+  type: 'test'
+  ...
+# Subtest: Telegram signature accepts 52-bit IDs without int32 truncation
+ok 26 - Telegram signature accepts 52-bit IDs without int32 truncation
+  ---
+  duration_ms: 2.1988
+  type: 'test'
+  ...
+# Subtest: HMAC retains Telegram signature field and decoded raw JSON exactly
+ok 27 - HMAC retains Telegram signature field and decoded raw JSON exactly
+  ---
+  duration_ms: 0.799
+  type: 'test'
+  ...
+# Subtest: signed Telegram input rejects tampering, duplicate keys, stale/future time and invalid escapes
+ok 28 - signed Telegram input rejects tampering, duplicate keys, stale/future time and invalid escapes
+  ---
+  duration_ms: 0.7296
+  type: 'test'
+  ...
+# Subtest: initData replay digest is canonical under parameter reorder and encoding aliases
+ok 29 - initData replay digest is canonical under parameter reorder and encoding aliases
+  ---
+  duration_ms: 0.2694
+  type: 'test'
+  ...
+# Subtest: sessions are durable state, expire, enforce CSRF and reject reused initData
+ok 30 - sessions are durable state, expire, enforce CSRF and reject reused initData
+  ---
+  duration_ms: 2.8011
+  type: 'test'
+  ...
+# Subtest: distinct ASCII lookup key hashes exact six digits including leading zero
+ok 31 - distinct ASCII lookup key hashes exact six digits including leading zero
+  ---
+  duration_ms: 0.2828
+  type: 'test'
+  ...
+# Subtest: queue rejects changed payload/MAC, noncanonical numbers, stale requests and wrong server
+ok 32 - queue rejects changed payload/MAC, noncanonical numbers, stale requests and wrong server
+  ---
+  duration_ms: 0.6149
+  type: 'test'
+  ...
+# Subtest: real SQLite two-sided flow cannot create a link before final logged-game proof
+ok 33 - real SQLite two-sided flow cannot create a link before final logged-game proof
+  ---
+  duration_ms: 6.0078
+  type: 'test'
+  ...
+# Subtest: Telegram-first confirmation also waits for game consent and current-session validation
+ok 34 - Telegram-first confirmation also waits for game consent and current-session validation
+  ---
+  duration_ms: 3.242
+  type: 'test'
+  ...
+# Subtest: wrong actor, forged nonce and missing Telegram consent never link
+ok 35 - wrong actor, forged nonce and missing Telegram consent never link
+  ---
+  duration_ms: 2.7511
+  type: 'test'
+  ...
+# Subtest: disconnect context cancellation and GMX cancel pending claims without deleting links
+ok 36 - disconnect context cancellation and GMX cancel pending claims without deleting links
+  ---
+  duration_ms: 3.1446
+  type: 'test'
+  ...
+# Subtest: global heartbeat only proves service liveness, not any player online
+ok 37 - global heartbeat only proves service liveness, not any player online
+  ---
+  duration_ms: 1.457
+  type: 'test'
+  ...
+# Subtest: expired challenges and expired game confirmations fail closed
+ok 38 - expired challenges and expired game confirmations fail closed
+  ---
+  duration_ms: 2.4015
+  type: 'test'
+  ...
+# Subtest: rate limit caps unknown-code attempts per authenticated game account
+ok 39 - rate limit caps unknown-code attempts per authenticated game account
+  ---
+  duration_ms: 2.5784
+  type: 'test'
+  ...
+# Subtest: one-use challenge and initData never persist raw short code or raw auth string
+ok 40 - one-use challenge and initData never persist raw short code or raw auth string
+  ---
+  duration_ms: 2.2403
+  type: 'test'
+  ...
+# Subtest: a different Telegram principal cannot read or approve another challenge
+ok 41 - a different Telegram principal cannot read or approve another challenge
+  ---
+  duration_ms: 2.8514
+  type: 'test'
+  ...
+# Subtest: overlapping ready challenges cannot bypass one-account quota across servers
+ok 42 - overlapping ready challenges cannot bypass one-account quota across servers
+  ---
+  duration_ms: 4.8145
+  type: 'test'
+  ...
+# Subtest: existing owned pair is ALREADY_LINKED, another Telegram cannot overwrite it
+ok 43 - existing owned pair is ALREADY_LINKED, another Telegram cannot overwrite it
+  ---
+  duration_ms: 4.0921
+  type: 'test'
+  ...
+# Subtest: same authenticated request ID with another payload is rejected without replaying state
+ok 44 - same authenticated request ID with another payload is rejected without replaying state
+  ---
+  duration_ms: 1.4571
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 278.4584

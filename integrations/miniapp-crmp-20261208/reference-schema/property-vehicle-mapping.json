@@ -1,0 +1,2057 @@
+{
+  "schema": "rrp-miniapp-property-vehicle-mapping-v1",
+  "scope": {
+    "deployedCandidateAMX_SHA256": "73d29616377ab685c02e13b49e2c2221c50ce58edf4fd5e496c86aad63c0ed4f",
+    "mainSourceSHA256": "d898d951f6622ca8b3736d60f7be8e7e2c91d5905483b6b2e4db4e9965be32b2",
+    "sourceLockSHA256": "29d5d53fba29695ff3a2bba79535d96ba1354f7a0c870212e162d4c6915971bb",
+    "sourceFilesVerified": 195,
+    "freshSchema": "live-schema.json",
+    "freshSchemaSHA256": "56723e627a90f4ee83144e9035c6a0af4e336f523271224cfe4ae3e07f7e1338",
+    "tableCount": 71,
+    "accountOrGameplayRowsQueried": false,
+    "DBOrServerWrites": false,
+    "otherDonorOrInactiveRrp2DataUsed": false
+  },
+  "tables": {
+    "ownable_cars": {
+      "engine": "MyISAM",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": "auto_increment"
+        },
+        {
+          "name": "owner_id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "model_id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "comfort",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "sport",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "sport_plus",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "drift",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "wheels_kl",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "wheels_size",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "wheels_raz",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "wheels_otkl",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "color_1",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "color_2",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "pos_x",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "pos_y",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "pos_z",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "angle",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "number",
+          "type": "varchar(7)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "status",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "alarm",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "key_in",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "mileage",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "create_time",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "health",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "vinilcar",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "pt_engine",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "pt_brake",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "pt_stability",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "nitro",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "launch",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "fars",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "diski",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "expire_time",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "expire_warned",
+          "type": "tinyint(4)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "fuel_litres",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "color",
+          "type": "varchar(16)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "wheel_color",
+          "type": "varchar(16)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "toner_color",
+          "type": "varchar(16)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "lights_color",
+          "type": "varchar(16)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "platetype",
+          "type": "tinyint(4)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "flash_active",
+          "type": "tinyint(4)",
+          "nullable": false,
+          "extra": ""
+        }
+      ],
+      "indexes": [
+        {
+          "TABLE_NAME": "ownable_cars",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        }
+      ],
+      "declaredForeignKey": false,
+      "DDL": {
+        "path": "ddl/ownable_cars.sql",
+        "sha256": "1fc70c87bd9ea85f2ded433da882b1b5f8558b1fc119b5d2646f69f7f23ac0e3"
+      },
+      "ownerFilterIndexed": false
+    },
+    "houses": {
+      "engine": "MyISAM",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": "auto_increment"
+        },
+        {
+          "name": "owner_id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "name",
+          "type": "varchar(20)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "improvements",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "rent_time",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "price",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "rent_price",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "type",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "entrance",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "lock",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "z",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "exit_x",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "exit_y",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "exit_z",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "exit_angle",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "car_x",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "car_y",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "car_z",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "car_angle",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "store_x",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "store_y",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "store_z",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "eviction",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "store_metall",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "store_drugs",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "store_weapon",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "store_ammo",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "store_skin",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "rp_slot",
+          "type": "int(11)",
+          "nullable": true,
+          "extra": ""
+        },
+        {
+          "name": "rp_entry",
+          "type": "int(11)",
+          "nullable": true,
+          "extra": ""
+        },
+        {
+          "name": "rp_angle",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "rp_position",
+          "type": "tinyint(4)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "rp_buy",
+          "type": "tinyint(4)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "rp_buy_p",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "rp_rent",
+          "type": "tinyint(4)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "rp_rent_p",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "dxp_receipt",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        }
+      ],
+      "indexes": [
+        {
+          "TABLE_NAME": "houses",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "houses",
+          "INDEX_NAME": "rp_home_address",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "rp_entry",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "houses",
+          "INDEX_NAME": "rp_home_address",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "2",
+          "COLUMN_NAME": "rp_slot",
+          "INDEX_TYPE": "BTREE"
+        }
+      ],
+      "declaredForeignKey": false,
+      "DDL": {
+        "path": "ddl/houses.sql",
+        "sha256": "9a368baca1e25fa229dc22c8f81421e4e6e4c6c2613606005a9dacf64f183bbc"
+      },
+      "ownerFilterIndexed": false
+    },
+    "business": {
+      "engine": "MyISAM",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": "auto_increment"
+        },
+        {
+          "name": "owner_id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "name",
+          "type": "varchar(24)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "improvements",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "products",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "prod_price",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "balance",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "rent_time",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "price",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "rent_price",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "type",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "interior",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "enter_price",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "enter_music",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "lock",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "z",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "exit_x",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "exit_y",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "exit_z",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "exit_angle",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "eviction",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "dxp_receipt",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        }
+      ],
+      "indexes": [
+        {
+          "TABLE_NAME": "business",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        }
+      ],
+      "declaredForeignKey": false,
+      "DDL": {
+        "path": "ddl/business.sql",
+        "sha256": "0aad925fa9fb36f3a680cda456b011282266d9bec0720c72e19170e23c67c91b"
+      },
+      "ownerFilterIndexed": false
+    },
+    "entrances": {
+      "engine": "MyISAM",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": "auto_increment"
+        },
+        {
+          "name": "floors",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "pos_x",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "pos_y",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "pos_z",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "exit_x",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "exit_y",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "exit_z",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "exit_angle",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        }
+      ],
+      "indexes": [
+        {
+          "TABLE_NAME": "entrances",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        }
+      ],
+      "declaredForeignKey": false,
+      "DDL": {
+        "path": "ddl/entrances.sql",
+        "sha256": "05e516373c1109354425b0cd9b75e74e21159ce5a181f5f589c7da2c809e52a3"
+      },
+      "ownerFilterIndexed": false
+    },
+    "houses_renters": {
+      "engine": "MyISAM",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": "auto_increment"
+        },
+        {
+          "name": "owner_id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "house_id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "room_id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "rent_time",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "time",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        }
+      ],
+      "indexes": [
+        {
+          "TABLE_NAME": "houses_renters",
+          "INDEX_NAME": "house_id",
+          "NON_UNIQUE": "1",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "house_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "houses_renters",
+          "INDEX_NAME": "owner_id",
+          "NON_UNIQUE": "1",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "owner_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "houses_renters",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        }
+      ],
+      "declaredForeignKey": false,
+      "DDL": {
+        "path": "ddl/houses_renters.sql",
+        "sha256": "b6b6f4ea6b173a57a5751487faab642d37b0fbfd61961bdacff09a7395961378"
+      },
+      "ownerFilterIndexed": true
+    },
+    "hotels": {
+      "engine": "MyISAM",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": "auto_increment"
+        },
+        {
+          "name": "hotel_id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "owner_id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "rent_time",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "status",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        }
+      ],
+      "indexes": [
+        {
+          "TABLE_NAME": "hotels",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        }
+      ],
+      "declaredForeignKey": false,
+      "DDL": {
+        "path": "ddl/hotels.sql",
+        "sha256": "e55e9b76f25e79be221d61bef18acf69ced5146b3d93f5c0af07ff45bb12b030"
+      },
+      "ownerFilterIndexed": false
+    },
+    "fuel_stations": {
+      "engine": "MyISAM",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": "auto_increment"
+        },
+        {
+          "name": "owner_id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "name",
+          "type": "varchar(20)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "improvements",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "fuels",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "fuel_price",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "buy_fuel_price",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "balance",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "rent_time",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "price",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "rent_price",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "lock",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "z",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "eviction",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        }
+      ],
+      "indexes": [
+        {
+          "TABLE_NAME": "fuel_stations",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        }
+      ],
+      "declaredForeignKey": false,
+      "DDL": {
+        "path": "ddl/fuel_stations.sql",
+        "sha256": "8ef3fdf0e915b2795e0b0e39d320eace0d469dcc1e62e1a7d5b56061f79497fb"
+      },
+      "ownerFilterIndexed": false
+    },
+    "family_cars": {
+      "engine": "InnoDB",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": "auto_increment"
+        },
+        {
+          "name": "model_id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "color_1",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "color_2",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "number",
+          "type": "varchar(7)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "pos_x",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "pos_y",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "pos_z",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "angle",
+          "type": "float",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "rang",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "family_owner",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "create_time",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        }
+      ],
+      "indexes": [
+        {
+          "TABLE_NAME": "family_cars",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        }
+      ],
+      "declaredForeignKey": false,
+      "DDL": {
+        "path": "ddl/family_cars.sql",
+        "sha256": "f80b71d05a6cdbe4d8fe5eb5cc1e45bae1edf76ac776fe401ecd8012c24ac999"
+      },
+      "ownerFilterIndexed": false
+    },
+    "dx_property_receipts": {
+      "engine": "InnoDB",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": "auto_increment"
+        },
+        {
+          "name": "actor",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "buyer",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "seller",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "kind",
+          "type": "tinyint(4)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "object_id",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "old_owner",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "new_owner",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "wallet",
+          "type": "tinyint(4)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "cost",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "phase",
+          "type": "tinyint(4)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "seller_paid",
+          "type": "tinyint(4)",
+          "nullable": false,
+          "extra": ""
+        },
+        {
+          "name": "created_at",
+          "type": "int(11)",
+          "nullable": false,
+          "extra": ""
+        }
+      ],
+      "indexes": [
+        {
+          "TABLE_NAME": "dx_property_receipts",
+          "INDEX_NAME": "pending",
+          "NON_UNIQUE": "1",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "phase",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "dx_property_receipts",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "dx_property_receipts",
+          "INDEX_NAME": "seller_queue",
+          "NON_UNIQUE": "1",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "seller",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "dx_property_receipts",
+          "INDEX_NAME": "seller_queue",
+          "NON_UNIQUE": "1",
+          "SEQ_IN_INDEX": "2",
+          "COLUMN_NAME": "seller_paid",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "dx_property_receipts",
+          "INDEX_NAME": "seller_queue",
+          "NON_UNIQUE": "1",
+          "SEQ_IN_INDEX": "3",
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        }
+      ],
+      "declaredForeignKey": false,
+      "DDL": {
+        "path": "ddl/dx_property_receipts.sql",
+        "sha256": "2c0ae3f3896e4f0f716654a4b4a000807dc1a8db5dc0f7371a432cb4ddce0f51"
+      },
+      "ownerFilterIndexed": false
+    }
+  },
+  "houseInteriorTypes": [
+    {
+      "type": 0,
+      "name": "Деревенский",
+      "interior": 1,
+      "rooms": 1,
+      "luxury": false,
+      "evidence": {
+        "path": "gamemodes/reBR.pwn",
+        "line": 5201
+      }
+    },
+    {
+      "type": 1,
+      "name": "Эконом",
+      "interior": 1,
+      "rooms": 2,
+      "luxury": false,
+      "evidence": {
+        "path": "gamemodes/reBR.pwn",
+        "line": 5209
+      }
+    },
+    {
+      "type": 2,
+      "name": "Средний №1",
+      "interior": 1,
+      "rooms": 3,
+      "luxury": false,
+      "evidence": {
+        "path": "gamemodes/reBR.pwn",
+        "line": 5217
+      }
+    },
+    {
+      "type": 3,
+      "name": "Средний №2",
+      "interior": 1,
+      "rooms": 4,
+      "luxury": false,
+      "evidence": {
+        "path": "gamemodes/reBR.pwn",
+        "line": 5225
+      }
+    },
+    {
+      "type": 4,
+      "name": "Высокий",
+      "interior": 1,
+      "rooms": 5,
+      "luxury": false,
+      "evidence": {
+        "path": "gamemodes/reBR.pwn",
+        "line": 5233
+      }
+    },
+    {
+      "type": 5,
+      "name": "Наивысший",
+      "interior": 1,
+      "rooms": 6,
+      "luxury": false,
+      "evidence": {
+        "path": "gamemodes/reBR.pwn",
+        "line": 5241
+      }
+    },
+    {
+      "type": 6,
+      "name": "Элитный",
+      "interior": 1,
+      "rooms": 7,
+      "luxury": false,
+      "evidence": {
+        "path": "gamemodes/reBR.pwn",
+        "line": 5249
+      }
+    },
+    {
+      "type": 7,
+      "name": "Таунхаус",
+      "interior": 3,
+      "rooms": 3,
+      "luxury": false,
+      "evidence": {
+        "path": "gamemodes/reBR.pwn",
+        "line": 5257
+      }
+    },
+    {
+      "type": 8,
+      "name": "Классика",
+      "interior": 2,
+      "rooms": 4,
+      "luxury": false,
+      "evidence": {
+        "path": "gamemodes/reBR.pwn",
+        "line": 5258
+      }
+    },
+    {
+      "type": 9,
+      "name": "Резиденция",
+      "interior": 8,
+      "rooms": 5,
+      "luxury": false,
+      "evidence": {
+        "path": "gamemodes/reBR.pwn",
+        "line": 5259
+      }
+    },
+    {
+      "type": 10,
+      "name": "Пентхаус Skyline",
+      "interior": 1,
+      "rooms": 5,
+      "luxury": true,
+      "evidence": {
+        "path": "gamemodes/reBR.pwn",
+        "line": 5260
+      }
+    },
+    {
+      "type": 11,
+      "name": "Вилла Riviera",
+      "interior": 1,
+      "rooms": 5,
+      "luxury": true,
+      "evidence": {
+        "path": "gamemodes/reBR.pwn",
+        "line": 5261
+      }
+    },
+    {
+      "type": 12,
+      "name": "Особняк Obsidian",
+      "interior": 1,
+      "rooms": 5,
+      "luxury": true,
+      "evidence": {
+        "path": "gamemodes/reBR.pwn",
+        "line": 5262
+      }
+    }
+  ],
+  "vehicleModelsSHA256": "7411793fcc452b76d70d019e588dde8a2c29f0787047c62712a7518ef2f5bd89",
+  "queriesAreTemplatesOnly": true,
+  "dbRowsOrCredentialsIncluded": false,
+  "logicalOwnerKey": {
+    "accountPK": "accounts.id",
+    "name": "accounts.name is display only, not owner key",
+    "telegramAccountBinding": "Not derived here; use a server-validated bound account_id. Never trust an arbitrary account ID from the Mini App browser.",
+    "relationshipKind": "Logical joins evidenced in current production code, not declared SQL FOREIGN KEY constraints."
+  },
+  "vehicles": {
+    "table": "ownable_cars",
+    "persistentPK": "id",
+    "ownerRelation": "owner_id = accounts.id",
+    "modelField": "model_id",
+    "modelName": "g_vehicle_info[model_id-400][VI_NAME]; exact212 names in vehicle-models.json/csv",
+    "nameDBField": null,
+    "classDBField": null,
+    "classLabel": null,
+    "classCaveat": "VI_TYPE raw field has no proven active semantic labels. car_market_data high/low ordering disagrees with active mxClasses0/2 labels. Keep null or expose clearly named raw catalog memberships, not an invented class.",
+    "plate": {
+      "text": "number varchar(7)",
+      "type": "platetype tinyint",
+      "placeholder": "------",
+      "regionDBField": null,
+      "runtimeRegionLiteral": "52 in loader; not a stored number suffix",
+      "evidence": [
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            37511,
+            37527,
+            37528,
+            37550,
+            37615
+          ]
+        }
+      ]
+    },
+    "state": {
+      "status": "status !=0 means V_LOCK: door locked, NOT spawned/garage/active/sold",
+      "owner": "owner_id>0 identifies ownership; owner0 can be pending purchase/free row",
+      "health": "health persisted; runtime state can be newer",
+      "mileage": "mileage float",
+      "fuel": "fuel_litres float",
+      "expiry": "expire_time0=permanent; otherwise configured expiry timestamp; expire_warned auxiliary",
+      "loadedOrStored": null,
+      "loadedProjectionNeed": "VehicleID/V_ACTION_ID/OC_SQL_ID exist in RAM only; DB status cannot prove if loaded or stored.",
+      "evidence": [
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            2771,
+            37552,
+            37553,
+            43015,
+            43023
+          ]
+        }
+      ]
+    },
+    "prices": {
+      "stateCatalog": "VI_PRICE, game rubles, current config, not per-owned-car database value",
+      "donateCatalog": "VI_RUB, separate configured donor-ruble amount",
+      "actualAcquisitionDBField": null,
+      "marketAskingPriceDBField": null,
+      "caveat": "No ownable_cars price/purchase_price field. Do not equate state/catalog value with amount paid or market value. Source array stale thousands comment is not a multiplier: purchase subtracts VI_PRICE directly.",
+      "evidence": [
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/include/system/vehicle.pwn",
+          "lines": [
+            65,
+            70,
+            102
+          ]
+        },
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            43570,
+            43571,
+            43577,
+            72805,
+            72806
+          ]
+        }
+      ]
+    },
+    "ownershipQueryTemplate": "SELECT id,owner_id,model_id,number,platetype,status,mileage,health,fuel_litres,create_time,expire_time FROM ownable_cars WHERE owner_id=:validated_account_id ORDER BY id;",
+    "queryExecuted": false,
+    "evidence": [
+      {
+        "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "lines": [
+          37489,
+          37499,
+          37500,
+          37502,
+          51435
+        ]
+      }
+    ]
+  },
+  "housing": {
+    "table": "houses",
+    "persistentPK": "id",
+    "ownerRelation": "owner_id = accounts.id",
+    "apartmentsSeparateTable": false,
+    "name": "houses.name mutable caption, not guaranteed interior/class label",
+    "classification": {
+      "detached": "No valid apartment rp_entry/rp_slot and runtime entrance=-1; leave unknown if only ambiguous legacy index exists",
+      "apartment": "same houses row, valid rp_entry/zero-based rp_slot",
+      "type": "houses.type indexes13-entry houseInteriorTypes; unrelated to accounts.house_type ownership/rent/hotel enum",
+      "genericPriceBasedClass": null,
+      "luxuryTypes": [
+        10,
+        11,
+        12
+      ],
+      "reservedSQLIDRange": null,
+      "specialNote": "Luxury10..12 are layout types, NOT SQL-ID ranges; runtime house virtualWorld=RAM house index+2000 is not a persistent PK.",
+      "evidence": [
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            5196,
+            5199,
+            5260,
+            5261,
+            5262
+          ]
+        },
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/dx_luxury_interiors.inc",
+          "lines": [
+            12,
+            70
+          ]
+        }
+      ]
+    },
+    "address": {
+      "streetDBField": null,
+      "stableEntranceFK": "rp_entry = entrances.id (nullable)",
+      "stableSlot": "rp_slot nullable zero-based, unique(rp_entry,rp_slot)",
+      "floorExpression": "FLOOR(rp_slot/4)+1",
+      "flatNumberExpression": "rp_slot+1",
+      "legacyWarning": "houses.entrance is a RAM entrance-array index. Do not join it to entrances.id. accounts.house is also an active RAM house selection, not guaranteed houses.id.",
+      "coordinates": [
+        "x",
+        "y",
+        "z"
+      ],
+      "positionOverrideFlag": "rp_position",
+      "evidence": [
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/housing.inc",
+          "lines": [
+            12,
+            13,
+            28,
+            47,
+            93,
+            115,
+            180
+          ]
+        },
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            37398,
+            37409,
+            38001
+          ]
+        }
+      ]
+    },
+    "prices": {
+      "normalStatePurchase": "price in game rubles",
+      "effectiveStatePurchase": "CASE WHEN rp_buy<>0 THEN rp_buy_p ELSE price END",
+      "purchaseCurrency": "rp_buy=0 game_rub; rp_buy<>0 donate_rub(accounts.rub)",
+      "effectiveDailyRent": "CASE WHEN rp_rent<>0 THEN rp_rent_p ELSE rent_price END; integer divide by2 when improvements>=4",
+      "rentCurrency": "rp_rent=0 game_rub; rp_rent<>0 donate_rub",
+      "currentMarketAskingPriceDBField": null,
+      "actualAcquisitionDBField": null,
+      "receiptHistory": "dx_property_receipts.kind1/object_id=houses.id/cost/wallet/phase is a receipt workflow, not necessarily every historical acquisition or a current market listing.",
+      "evidence": [
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/housing.inc",
+          "lines": [
+            82,
+            83,
+            84,
+            86,
+            237,
+            238,
+            339
+          ]
+        },
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/dx_property.inc",
+          "lines": [
+            119,
+            122,
+            291,
+            318,
+            324
+          ]
+        }
+      ]
+    },
+    "state": {
+      "owner": "owner_id>0 owned",
+      "locked": "lock<>0 door locked",
+      "transaction": "dxp_receipt>0 reservation/transfer pending; extra liveLIHouseBusy/dp locks affect availability",
+      "eviction": "eviction separate eviction/debt marker",
+      "rent_time": "paid-until timestamp",
+      "availability": "Not safely just owner_id=0 if receipt or live interior operation is active",
+      "evidence": [
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            2111,
+            38015,
+            38207
+          ]
+        },
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/dx_property.inc",
+          "lines": [
+            57,
+            64
+          ]
+        }
+      ]
+    },
+    "ownershipQueryTemplate": "SELECT id,owner_id,name,type,price,rent_price,rp_buy,rp_buy_p,rp_rent,rp_rent_p,rp_entry,rp_slot,`lock`,eviction,rent_time,dxp_receipt FROM houses WHERE owner_id=:validated_account_id ORDER BY id;",
+    "queryExecuted": false,
+    "evidence": [
+      {
+        "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "lines": [
+          37983,
+          37997,
+          37998
+        ]
+      },
+      {
+        "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/dx_property.inc",
+        "lines": [
+          41,
+          52,
+          105
+        ]
+      }
+    ]
+  },
+  "businesses": {
+    "table": "business (singular)",
+    "persistentPK": "id",
+    "ownerRelation": "owner_id=accounts.id",
+    "name": "name varchar(24), mutable owner/editor caption",
+    "typeCatalog": [
+      {
+        "type": 1,
+        "code": "BUSINESS_TYPE_SHOP_24_7",
+        "label": "Магазин24/7",
+        "evidence": {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            2946
+          ]
+        }
+      },
+      {
+        "type": 2,
+        "code": "BUSINESS_TYPE_CLUB",
+        "label": "Клуб",
+        "evidence": {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            2947
+          ]
+        }
+      },
+      {
+        "type": 3,
+        "code": "BUSINESS_TYPE_REALTOR_BIZ",
+        "label": "Управление статистики/бизнесы",
+        "evidence": {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            2948
+          ]
+        }
+      },
+      {
+        "type": 4,
+        "code": "BUSINESS_TYPE_REALTOR_HOME",
+        "label": "Риелторское агентство",
+        "evidence": {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            2949
+          ]
+        }
+      },
+      {
+        "type": 5,
+        "code": "BUSINESS_TYPE_CLOTHING_SHOP",
+        "label": "Магазин одежды",
+        "evidence": {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            2950
+          ]
+        }
+      },
+      {
+        "type": 6,
+        "code": "BUSINESS_TYPE_HOTEL",
+        "label": "Отель",
+        "evidence": {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            2951
+          ]
+        }
+      },
+      {
+        "type": 7,
+        "code": "BUSINESS_TYPE_CAR_MARKET",
+        "label": "Авторынок",
+        "evidence": {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            2952
+          ]
+        }
+      },
+      {
+        "type": 8,
+        "code": "BUSINESS_TYPE_CASINO",
+        "label": "Казино",
+        "evidence": {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            2953
+          ]
+        }
+      },
+      {
+        "type": 9,
+        "code": "BUSINESS_TYPE_CELL_SALON",
+        "label": "Сотовый салон",
+        "evidence": {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            2954
+          ]
+        }
+      },
+      {
+        "type": 10,
+        "code": "BUSINESS_TYPE_CAR_TUNING",
+        "label": "СТО/тюнинг",
+        "evidence": {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            2955
+          ]
+        }
+      },
+      {
+        "type": 11,
+        "code": "BUSINESS_TYPE_SHOP_GUN",
+        "label": "Оружейный магазин",
+        "evidence": {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            2956
+          ]
+        }
+      },
+      {
+        "type": 12,
+        "code": "BUSINESS_TYPE_ACCESSORY_SHOP",
+        "label": "Магазин аксессуаров",
+        "evidence": {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            2957
+          ]
+        }
+      }
+    ],
+    "type": "Unknown codes retain raw value and null typeName; no universal business class field",
+    "businessClassDBField": null,
+    "addressDBField": null,
+    "coordinates": [
+      "x",
+      "y",
+      "z"
+    ],
+    "prices": {
+      "statePurchase": "price, game rubles",
+      "dailyRent": "rent_price, game rubles",
+      "notAssetValue": {
+        "enter_price": "customer entrance fee",
+        "prod_price": "product unit setting",
+        "balance": "operating cash balance"
+      },
+      "marketAskingPriceDBField": null,
+      "actualAcquisitionDBField": null,
+      "receiptHistory": "kind2/object_id/cost/wallet in dx_property_receipts, not universal market value",
+      "evidence": [
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            2916,
+            2920,
+            2921,
+            2923,
+            2924,
+            38613,
+            38614
+          ]
+        },
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/dx_property.inc",
+          "lines": [
+            326,
+            333
+          ]
+        }
+      ]
+    },
+    "state": {
+      "owner": "owner_id>0 owned",
+      "lock": "lock<>0 closed door",
+      "eviction": "separate eviction/debt marker",
+      "transaction": "dxp_receipt>0 pending transfer/reservation",
+      "rent_time": "paid-until timestamp"
+    },
+    "specialObjects": {
+      "unbuyableBusinessSQLIDs": [
+        31,
+        32,
+        33
+      ],
+      "hotelGroupMapping": "hotels.hotel_id = hotel business.id -31 (only0..2); rental rooms remain hotels rows, not an owned business",
+      "dealerDefaultsByBusinessSQLID": {
+        "36": 0,
+        "37": 1,
+        "35": 2,
+        "34": 3,
+        "67": 4
+      },
+      "dealerOverride": "russia_markers_v1.db marker_showrooms.biz is SQL business.id; catalog may override defaults",
+      "unknownNoEnterType": 20,
+      "evidence": [
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            12418,
+            12419,
+            12420,
+            12421,
+            12422,
+            42544,
+            63826,
+            63838,
+            63842
+          ]
+        },
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/world_editor.inc",
+          "lines": [
+            227,
+            229
+          ]
+        }
+      ]
+    },
+    "ownershipQueryTemplate": "SELECT id,owner_id,name,type,price,rent_price,`lock`,eviction,rent_time,dxp_receipt,x,y,z FROM business WHERE owner_id=:validated_account_id ORDER BY id;",
+    "queryExecuted": false,
+    "evidence": [
+      {
+        "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "lines": [
+          38592,
+          38602,
+          38603
+        ]
+      },
+      {
+        "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/dx_property.inc",
+        "lines": [
+          42,
+          53,
+          106
+        ]
+      }
+    ]
+  },
+  "otherOwnershipModes": {
+    "houseRenters": {
+      "table": "houses_renters",
+      "persistentPK": "id",
+      "renter": "owner_id→accounts.id, tenant NOT home owner",
+      "homeFK": "house_id→houses.id",
+      "room": "room_id",
+      "expiry": "rent_time",
+      "evidence": [
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            38149,
+            38156,
+            38157,
+            38175
+          ]
+        }
+      ]
+    },
+    "hotels": {
+      "table": "hotels",
+      "tenant": "owner_id→accounts.id",
+      "persistentRoomPK": "id",
+      "group": "hotel_id0..2",
+      "status": "room lock boolean",
+      "roomIndex": "Derived in RAM from sorted hotel_id/id, not a persistent flat number",
+      "evidence": [
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            37827,
+            37838,
+            37841,
+            37844,
+            37845,
+            37847,
+            42544
+          ]
+        }
+      ]
+    },
+    "fuelStations": {
+      "table": "fuel_stations",
+      "persistentPK": "id",
+      "owner": "owner_id→accounts.id",
+      "name": "name",
+      "stateValue": "price",
+      "dailyRent": "rent_price",
+      "notAssetValue": [
+        "fuel_price",
+        "buy_fuel_price",
+        "balance"
+      ],
+      "classOrTypeDBField": null,
+      "evidence": [
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "lines": [
+            38997,
+            39008,
+            39009,
+            39015,
+            39016,
+            39020
+          ]
+        }
+      ]
+    },
+    "familyVehicles": {
+      "table": "family_cars",
+      "persistentPK": "id",
+      "owner": "family_owner→family.id, NOT accounts.id",
+      "familyLeader": "family.owner→accounts.id; leader is not personal car owner",
+      "model": "model_id uses same212-config mapping",
+      "plate": "number",
+      "evidence": [
+        {
+          "path": "work/full-donor-20261207/server/expansion-v2/stage/include/system/family.pwn",
+          "lines": [
+            260,
+            261,
+            306,
+            539,
+            558
+          ]
+        }
+      ]
+    }
+  },
+  "accountSelections": {
+    "house_type": {
+      "-1": "no housing",
+      "0": "owned home",
+      "1": "rented room in home",
+      "2": "hotel room"
+    },
+    "house": "active RAM house/hotel group index; not a reliable SQL FK",
+    "business": "active RAM business index; not a reliable SQL FK",
+    "stableOwnedSelections": [
+      "dxp_home_focus→houses.id",
+      "dxp_biz_focus→business.id"
+    ],
+    "authoritativeList": "object.owner_id. A player may own multiple objects; do not use active selected index as complete ownership list.",
+    "evidence": [
+      {
+        "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "lines": [
+          1836,
+          1837,
+          1838,
+          1839
+        ]
+      },
+      {
+        "path": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/dx_property.inc",
+        "lines": [
+          28,
+          41,
+          42,
+          52,
+          53,
+          69,
+          105,
+          106
+        ]
+      }
+    ]
+  },
+  "apiProjectionGaps": [
+    "No universal actual acquisition/current market-listing price on ownable_cars/houses/business. Keep nullable and label configured state values accurately.",
+    "No stored vehicle model name or trustworthy universal vehicle class; exact model config212 provided, raw codes/catalog ambiguity retained.",
+    "No MySQL street/address text: apartment address from rp_entry/rp_slot. Marker numbers, custom public aliases and dealer overrides are SQLite russia_markers_v1.db state, not the fresh71-table MySQL schema. SQLite rows not read.",
+    "No reliable stored loaded/garage VehicleID state or live receipt/interior lock. Need a server projection for current gameplay state, not direct DB assumptions.",
+    "Primary object IDs are AUTO_INCREMENT persistent keys. MAX_HOUSES4000/MAX_BUSINESS200/MAX_OWNABLE_CARS1500 cap RAM slots/counts, NOT maximum permissible SQL id.",
+    "Selected personal object tables have no declared SQL FOREIGN KEY and no owner_id lookup index in fresh metadata. Any additional index is a separate migration; none performed."
+  ],
+  "evidenceFiles": {
+    "gamemodes/reBR.pwn": "d898d951f6622ca8b3736d60f7be8e7e2c91d5905483b6b2e4db4e9965be32b2",
+    "include/system/vehicle.pwn": "7cd01e8b6438970057b535a8055d353c300117506a78932d71f7a838ac2548ec",
+    "gamemodes/housing.inc": "3da0983b2dfcdb5752307eaf44e26214c8ead0339648792e44d9ad4bd95c0c9a",
+    "gamemodes/dx_property.inc": "9c510bbd5b8277d12a8a62190451eeb7a1216c7d02510fce34e16476b50cbdb2",
+    "gamemodes/dx_property_data.inc": "0eb32d4cca75c81f2b4e5e3f6ae5adb8ab5a342d685a3ba6e08f2613bbc0a24c",
+    "gamemodes/marker_state.inc": "89c918c2af258c7c29487db6ad762945b85af393539f35b89090286a6165c168",
+    "gamemodes/marker_editor.inc": "9e0401266aa24be795cfd15cec6f758e475aef26c3f3f291c6d32958e978ab09",
+    "gamemodes/world_editor.inc": "8aa93e026a032cb4889abfccc226c0f66456336bb20d87701ee4d707fbf506ab",
+    "include/system/family.pwn": "42802d93e5782f4dca7e30b903c80b7fb9eae619ecaecf0461745df80f892550"
+  }
+}

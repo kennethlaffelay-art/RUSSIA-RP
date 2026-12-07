@@ -1,0 +1,18 @@
+-- REVIEW TEMPLATE ONLY. Not executed; does not create a user.
+-- Replace __GAME_DATABASE__ after creating a dedicated role with a private password.
+-- No writes, schema changes, GRANT OPTION, secret columns or existing game credentials.
+-- Runtime API must still enforce verified Telegram-to-account ownership.
+-- DB password belongs only in the backend .env, never in this file.
+
+GRANT SELECT (`id`, `name`, `level`, `exp`, `money`, `bank`, `rub`, `donate_current`, `donate_total`, `premium`, `premium_date`, `dx_vip_floor`, `car_slots`, `vip_slots`, `x2_exp_until`, `rp_admin_rank`, `rp_admin_bits`, `rp_core`, `rp_grade`, `admin_warn`, `dx_admin_style`, `dx_admin_color`, `dx_admin_tag`, `rp_duty_sec`) ON `__GAME_DATABASE__`.`accounts` TO 'rrp_miniapp_ro'@'72.56.109.163';
+GRANT SELECT (`id`, `uid`, `name`, `balance`, `reg_time`) ON `__GAME_DATABASE__`.`bank_accounts` TO 'rrp_miniapp_ro'@'72.56.109.163';
+GRANT SELECT (`id`, `owner_id`, `model_id`, `number`, `platetype`, `status`, `mileage`, `health`, `fuel_litres`, `create_time`, `expire_time`) ON `__GAME_DATABASE__`.`ownable_cars` TO 'rrp_miniapp_ro'@'72.56.109.163';
+GRANT SELECT (`id`, `owner_id`, `name`, `type`, `price`, `rent_price`, `rp_buy`, `rp_buy_p`, `rp_rent`, `rp_rent_p`, `improvements`, `rp_entry`, `rp_slot`, `lock`, `rent_time`, `eviction`, `dxp_receipt`) ON `__GAME_DATABASE__`.`houses` TO 'rrp_miniapp_ro'@'72.56.109.163';
+GRANT SELECT (`id`, `owner_id`, `name`, `type`, `price`, `rent_price`, `lock`, `rent_time`, `eviction`, `dxp_receipt`) ON `__GAME_DATABASE__`.`business` TO 'rrp_miniapp_ro'@'72.56.109.163';
+GRANT SELECT (`id`, `owner_id`, `name`, `price`, `rent_price`, `lock`, `rent_time`, `eviction`) ON `__GAME_DATABASE__`.`fuel_stations` TO 'rrp_miniapp_ro'@'72.56.109.163';
+GRANT SELECT (`id`, `owner_id`, `house_id`, `room_id`, `rent_time`, `time`) ON `__GAME_DATABASE__`.`houses_renters` TO 'rrp_miniapp_ro'@'72.56.109.163';
+GRANT SELECT (`id`, `owner_id`, `hotel_id`, `rent_time`, `status`) ON `__GAME_DATABASE__`.`hotels` TO 'rrp_miniapp_ro'@'72.56.109.163';
+GRANT SELECT (`id`, `floors`) ON `__GAME_DATABASE__`.`entrances` TO 'rrp_miniapp_ro'@'72.56.109.163';
+GRANT SELECT (`account_id`, `season`, `level`, `exp`, `premium`, `claimed_std`, `claimed_prem`, `marathon_day`, `marathon_claimed`, `marathon_time`, `tasks_time`) ON `__GAME_DATABASE__`.`blackpass` TO 'rrp_miniapp_ro'@'72.56.109.163';
+GRANT SELECT (`id`, `account_id`, `season`, `task_id`, `weekly`, `progress`, `done`, `claimed`, `issued_at`, `slot`) ON `__GAME_DATABASE__`.`blackpass_tasks` TO 'rrp_miniapp_ro'@'72.56.109.163';
+GRANT SELECT (`slot`, `account_id`) ON `__GAME_DATABASE__`.`mirage_owner_binding` TO 'rrp_miniapp_ro'@'72.56.109.163';

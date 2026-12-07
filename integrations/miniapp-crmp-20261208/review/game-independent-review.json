@@ -1,0 +1,108 @@
+{
+  "schema": "rrp-miniapp-game-independent-review-v1",
+  "status": "passed",
+  "reviewedAtUTC": "2026-12-07T22:03:24.550327+00:00",
+  "scope": "Independent static game/security/protocol review and actual Node in-memory boot probe; not production deployment or MySQL transport certification.",
+  "candidateAMX_SHA256": "2d6596c3295aeb92dc4d864f9931f782626e3df09943b30719e6f18c474c674e",
+  "baselineAMX_SHA256": "07d9974528dd02aefed5482340b5df504631f38c975dd5affd2ff11f69a98dc4",
+  "authoringSourceSHA256": {
+    "build_game.py": "8e52e753ef012b85f6d5b1f61fc598e5063497ba734c115f622d42550baf59f3",
+    "telegram_bridge.inc": "59c600997a789456c41ceb0d1be2d54fee7908b3e00dc9dfb58b9a81defd39db",
+    "tgl_sha256.inc": "0be80dbb754d5ecd51543106b6469eed59b061c1198194bac2855f8df37275dd"
+  },
+  "compiledSourceSHA256": {
+    "gamemodes/reBR.pwn": "403c18ebd1f666259a296270ad43b416c69aeda7f00966d54e2da2fb74228d75",
+    "gamemodes/telegram_bridge.inc": "fc6b28d3ac35d07471b8547922c44531579b3e4134947d565a9e0c8ccd561522",
+    "gamemodes/tgl_sha256.inc": "0be80dbb754d5ecd51543106b6469eed59b061c1198194bac2855f8df37275dd"
+  },
+  "backendSourceSHA256": {
+    "queue-protocol.mjs": "08cad5d5f6337b4f71dd180bc113064242e755663d0a5890c955788ea2312ae4",
+    "store.mjs": "aa9671f18c2ad0c2c70d394c0138f8e7bc9099c6e4b0bf12b593307d753d2348",
+    "auth.mjs": "b65b824413efa3d009be56a66cbb0e514c9bb179f210586e6214f5747e81063e",
+    "queue-worker.mjs": "874315df22a99311c438a372636728f34d3affce2db5feb71147bd0439426163",
+    "bridge-schema.sql": "54a72fae9702008605511210d3394b20b169fc01ec6a19b1bbfb63753b8847ef"
+  },
+  "evidence": {
+    "game-build-verification.json": "36fe0b714810281aa3b1d25960f08ce38e30fe6e2e4b3efb6d7ee4e563335c04",
+    "crypto-vector-verification.json": "973de75d772afe84624692735fb94a4cca1403c0d9444a17470abc1bd6921290",
+    "game-state-verification.json": "8dbbf5a52cb8414aceae3b12c32016dcfb9ae71c42fe3f452fadce63112e0a08",
+    "backend-cross-language-verification.json": "303e270bb335334770afe0fa20bddf186a6f35633ae39270789bc7a9f8bf61f8"
+  },
+  "independentlyVerified": {
+    "all195BaselineSourcePins": true,
+    "legacyPinsUnchanged": 193,
+    "knownFinalServicesOverridesVerified": 2,
+    "changedExistingStageFiles": [
+      "gamemodes/reBR.pwn"
+    ],
+    "nativeImports": 388,
+    "nativeImportSetUnchanged": true,
+    "compiledCP1251MatchesUTF8Authoring": true,
+    "maxRenderedResponseQueryBytes": 387,
+    "responseQueryBufferCells": 420,
+    "actualNodeMemoryBootStatus": "OK",
+    "actualNodeMemoryHeartbeatStatus": "OK",
+    "actualNodeMemoryResponseMACAndPawnFreshnessBoundsCompatible": true,
+    "HTTPResumeAdditionDoesNotChangeBridgeBehavior": true,
+    "HTTPResumeRemovedTextSHA256": "f1b41ef5e8bb7c243b657c145a13a4351be690263cd40c364c618838e4104e86"
+  },
+  "reviewedSecurityProperties": [
+    "Only connected, logged-in, positive permanent account IDs can initiate linking; UID loaded before login is insufficient.",
+    "Connection/disconnection and logged-state transitions invalidate epoch; callbacks also bind current UID, slot sequence and request ID.",
+    "Response MAC covers request/server/boot/epoch/account/action/status/claim/Telegram/nonce/expiry/issue fields; freshness bounds and pending request/sequence checks precede state transitions.",
+    "Six-digit code is HMACed with distinct lookup key before any SQL insertion; command-performed logging has a case-insensitive early bypass. No raw code is added to game SQL/logging.",
+    "Game dialogue acceptance binds actual session, phase, assigned rotating dialogue ID and current P_LAST_DIALOG.",
+    "Backend requires both game approval and Telegram-owner confirmation; a further one-time final nonce is validated by a fresh authenticated game operation before committing the link.",
+    "ALREADY_LINKED is a separate idempotent claim outcome and does not report a newly completed binding.",
+    "Request/response canonical records and 64 ASCII lowercase-hex key interpretation agree between Pawn and Node. No Telegram bot token belongs in game/client configuration.",
+    "Game queue connection is separate and initialized after the main connection; added SQL targets only dedicated bridge request/response tables.",
+    "Missing/disabled/invalid config or missing queue access cannot make TGLReady true; template remains disabled and has no real password or keys.",
+    "Configuration rejects oversized values and identical service/lookup keys; builder verifies all inherited pins and copied source bytes."
+  ],
+  "resolvedFindings": [
+    {
+      "severity": "blocking-protocol",
+      "finding": "Backend boot returned BOOT_OK while Pawn accepted only OK.",
+      "resolution": "Backend now returns OK, independently executed in-memory, and actual Node/Pawn joint flow includes successful boot."
+    },
+    {
+      "severity": "hardening",
+      "finding": "Overlength config values were silently truncated and could mask an invalid key; distinct keys were not enforced in Pawn.",
+      "resolution": "Sticky invalid-configuration flag rejects oversized values; equal service and lookup keys rejected."
+    },
+    {
+      "severity": "build-integrity",
+      "finding": "Builder copied legacy inherited sources without checking each expected source pin.",
+      "resolution": "All inherited pins are now asserted before/after copy, with exactly two known final-services overrides; all195 independently verified."
+    },
+    {
+      "severity": "evidence-consistency",
+      "finding": "Backend HTTP-only resumeSession addition changed store source hash after the first joint receipt.",
+      "resolution": "Independent text removal exactly reproduces prior frozen store SHA; joint flow was then rerun against current aa9671 store with before/after source locks."
+    }
+  ],
+  "fixtureEvidenceReviewed": {
+    "actualPawnCryptoChecks": 42,
+    "actualPawnFSMChecks": 37,
+    "actualPawnNodeJointChecks": 12,
+    "jointFlowActions": [
+      "boot",
+      "claim",
+      "approve",
+      "status",
+      "validate"
+    ],
+    "linkOnlyCommittedAfterValidate": true,
+    "fixturesUseSyntheticIdentities": true,
+    "MySQLQueueTransportTested": false,
+    "sourceLocksVerifiedBeforeAndAfter": true
+  },
+  "remainingConcreteCodeBlockers": [],
+  "limitations": [
+    "No live game server, production database, firewall or VPS was changed by this review.",
+    "Production MySQL queue transport, dedicated roles and deployment remain unverified; read-only role/host provisioning is still required.",
+    "Actual complete production gamemode and player-to-Telegram linking were not executed here; native fixtures stub game identity/database boundaries."
+  ],
+  "remoteChanges": false,
+  "productionLinkingVerified": false
+}

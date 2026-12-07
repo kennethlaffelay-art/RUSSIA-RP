@@ -1,0 +1,2891 @@
+{
+  "schema": "rrp-miniapp-account-admin-source-mapping-v1",
+  "status": "read_only_handoff",
+  "scope": {
+    "stage": "work/full-donor-20261207/server/expansion-v2/stage",
+    "serverMainSHA256": "d898d951f6622ca8b3736d60f7be8e7e2c91d5905483b6b2e4db4e9965be32b2",
+    "serverAMX_SHA256": "73d29616377ab685c02e13b49e2c2221c50ce58edf4fd5e496c86aad63c0ed4f",
+    "schemaReceipt": "work/miniapp-crmp-20261207/live-schema.json",
+    "schemaReceiptSHA256": "56723e627a90f4ee83144e9035c6a0af4e336f523271224cfe4ae3e07f7e1338",
+    "schemaCapturedUTC": "2026-12-07T17:55:00.644261+00:00",
+    "activeUnprefixedTables": 71,
+    "ddlExportReportSHA256": "1c24a0a969041fbfd7c4ea21caec8e9a76a8a733c12a32e5aaa5c72c9494397d",
+    "inactiveRrp2NamespaceUsed": false,
+    "donorSourcesUsed": false,
+    "accountOrGameplayRowsRead": false,
+    "databaseConnectedByThisAudit": false,
+    "hostConfigDatabaseOrGameFilesChanged": false,
+    "apiAlreadyImplemented": false
+  },
+  "identity": {
+    "persistentKey": "accounts.id",
+    "autoIncrementPrimaryKey": true,
+    "sessionPlayerIDIsPersistent": false,
+    "nickIsMutable": true,
+    "databaseNameIndexIsUnique": false,
+    "explanationRU": "playerid — переиспользуемый слот подключения. Внешняя привязка хранит accounts.id. Ник служит отображением/поиском, а не ключом: индекс name не UNIQUE, смена имени идёт WHERE id.",
+    "evidence": [
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 2022,
+        "excerpt": "#define GetPlayerAccountID(%0)\tGetPlayerData(%0, P_ACCOUNT_ID) \t// ид аккаунта"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 40118,
+        "excerpt": "mysql_format(mysql, query, sizeof query, \"SELECT * FROM accounts WHERE `name`='%e' LIMIT 1\", GetPlayerNameEx(playerid));"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 40128,
+        "excerpt": "SetPlayerData(playerid, P_ACCOUNT_ID, cache_get_field_content_int(0, \"id\"));"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 45140,
+        "excerpt": "mysql_format(mysql, query, sizeof query, \"UPDATE accounts SET name='%e' WHERE id=%d LIMIT 1\", name, GetPlayerAccountID(playerid));"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 45145,
+        "excerpt": "mysql_format(mysql, query, sizeof query, \"INSERT INTO change_names (owner_id,name,time,ip) VALUES (%d,'%e',%d,'%e')\", GetPlayerAccountID(playerid), GetPlayerNameEx(playerid), gettime(), GetPlayerIpEx(playerid));"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 47204,
+        "excerpt": "SetPlayerData(playerid, P_ACCOUNT_ID, cache_insert_id());"
+      }
+    ]
+  },
+  "accountFields": [
+    {
+      "table": "accounts",
+      "column": "id",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_ACCOUNT_ID / GetPlayerAccountID",
+      "meaningRU": "Постоянный ID аккаунта; PRIMARY KEY AUTO_INCREMENT.",
+      "recommendedAPIName": "account.id",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40128,
+          "excerpt": "SetPlayerData(playerid, P_ACCOUNT_ID, cache_get_field_content_int(0, \"id\"));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "name",
+      "sqlType": "varchar(24)",
+      "nullable": false,
+      "pawnState": "P_NAME / GetPlayerNameEx",
+      "meaningRU": "Текущий ник; меняется по ID. Не использовать как постоянный внешний ключ.",
+      "recommendedAPIName": "account.nickname",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 45140,
+          "excerpt": "mysql_format(mysql, query, sizeof query, \"UPDATE accounts SET name='%e' WHERE id=%d LIMIT 1\", name, GetPlayerAccountID(playerid));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "level",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_LEVEL",
+      "meaningRU": "Игровой уровень, не ранг администрации.",
+      "recommendedAPIName": "progress.level",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40189,
+          "excerpt": "SetPlayerData(playerid, P_LEVEL, \tcache_get_field_content_int(0, \"level\"));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "exp",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_EXP",
+      "meaningRU": "Остаток игрового EXP текущего уровня; не суммарный опыт за всё время.",
+      "recommendedAPIName": "progress.experience",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40190,
+          "excerpt": "SetPlayerData(playerid, P_EXP, \t\tcache_get_field_content_int(0, \"exp\"));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "money",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_MONEY",
+      "meaningRU": "Наличные игровые рубли.",
+      "recommendedAPIName": "wallet.cash",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40195,
+          "excerpt": "SetPlayerData(playerid, P_MONEY, \tcache_get_field_content_int(0, \"money\"));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "bank",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_BANK",
+      "meaningRU": "Основной банковский баланс; дополнительные счета bank_accounts отдельно.",
+      "recommendedAPIName": "wallet.bankMain",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40196,
+          "excerpt": "SetPlayerData(playerid, P_BANK, \tcache_get_field_content_int(0, \"bank\"));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "rub",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_DONATE_RUB",
+      "meaningRU": "Донат-рубли; отдельный кошелёк, не наличные и не Black Coins.",
+      "recommendedAPIName": "wallet.donationRubles",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40328,
+          "excerpt": "SetPlayerData(playerid, P_DONATE_RUB, \t\t\tcache_get_field_content_int(0, \"rub\"));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "donate_current",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_DONATE_MONEY",
+      "meaningRU": "Баланс Black Coins в фактическом серверном контракте; допустимый явный alias RC в MiniApp.",
+      "recommendedAPIName": "wallet.rc",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40330,
+          "excerpt": "SetPlayerData(playerid, P_DONATE_MONEY, \t\tcache_get_field_content_int(0, \"donate_current\"));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "donate_total",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_DONATE_TOTAL",
+      "meaningRU": "Исторический накопительный счётчик начисленных донат-монет; не баланс и не подтверждённая сумма платежей в рублях.",
+      "recommendedAPIName": "wallet.coinsCreditedTotal",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40331,
+          "excerpt": "SetPlayerData(playerid, P_DONATE_TOTAL, \t\tcache_get_field_content_int(0, \"donate_total\"));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "acoins",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_ACOINS",
+      "meaningRU": "Отдельные Admin Coins / AC, используемые в старом магазине; не RC.",
+      "recommendedAPIName": "wallet.adminCoins",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40329,
+          "excerpt": "SetPlayerData(playerid, P_ACOINS, \t\t\tcache_get_field_content_int(0, \"acoins\"));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "coins",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_COINS",
+      "meaningRU": "Отдельный старый счётчик монет, в том числе выдача на PayDay; не donate_current.",
+      "recommendedAPIName": "wallet.legacyCoins",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40438,
+          "excerpt": "SetPlayerData(playerid, P_COINS, \t\t\tcache_get_field_content_int(0, \"coins\"));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "premium",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_PREMIUM",
+      "meaningRU": "Текущий сохранённый VIP: 0 нет, 1 Silver, 2 Gold, 3 Platinum.",
+      "recommendedAPIName": "vip.storedTier",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40348,
+          "excerpt": "SetPlayerData(playerid, P_PREMIUM,\t\t\t\tcache_get_field_content_int(0, \"premium\"));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "premium_date",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_PREMIUM_DATE",
+      "meaningRU": "Unix-время окончания временного VIP; 0 означает отсутствие таймера, а не конец подписки сейчас.",
+      "recommendedAPIName": "vip.expiresAt",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40349,
+          "excerpt": "SetPlayerData(playerid, P_PREMIUM_DATE,\t\t\t\tcache_get_field_content_int(0, \"premium_date\"));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "premium_time",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_PREMIUM_TIME",
+      "meaningRU": "Старое загружаемое поле; активная логика срока использует premium_date. Не выдавать за достоверную дату истечения.",
+      "recommendedAPIName": null,
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40352,
+          "excerpt": "SetPlayerData(playerid, P_PREMIUM_TIME,\t\t\tcache_get_field_content_int(0, \"premium_time\"));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "vip_slots",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_VIP_SLOTS",
+      "meaningRU": "Количество слотов автомобиля, выданных именно текущим VIP; не весь лимит авто.",
+      "recommendedAPIName": "vip.grantedVehicleSlots",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40242,
+          "excerpt": "SetPlayerData(playerid, P_VIP_SLOTS,\t\tcache_get_field_content_int(0, \"vip_slots\"));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "car_slots",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_CAR_SLOTS",
+      "meaningRU": "Итоговый лимит личного транспорта; при загрузке минимум 1.",
+      "recommendedAPIName": "account.vehicleSlots",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40344,
+          "excerpt": "SetPlayerData(playerid, P_CAR_SLOTS,\t\t\tmax(1,cache_get_field_content_int(0, \"car_slots\")));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "x2_exp_until",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_X2_EXP_UNTIL",
+      "meaningRU": "Unix-время личного купона x2 EXP.",
+      "recommendedAPIName": "progress.doubleExperienceUntil",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40241,
+          "excerpt": "SetPlayerData(playerid, P_X2_EXP_UNTIL,\t\tcache_get_field_content_int(0, \"x2_exp_until\"));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "admin_warn",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_ADMIN_WARN",
+      "meaningRU": "Предупреждения администрации; отдельны от игровых warn.",
+      "recommendedAPIName": "admin.reprimands",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40262,
+          "excerpt": "SetPlayerData(playerid, P_ADMIN_WARN,\t\tcache_get_field_content_int(0, \"admin_warn\"));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "warn",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_WARN",
+      "meaningRU": "Игровые предупреждения, не админские выговоры.",
+      "recommendedAPIName": "account.warnings",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40312,
+          "excerpt": "SetPlayerData(playerid, P_WARN, \t\t\t\tcache_get_field_content_int(0, \"warn\"));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "warn_time",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_WARN_TIME",
+      "meaningRU": "Unix-время снятия игровых предупреждений.",
+      "recommendedAPIName": "account.warningExpiresAt",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40313,
+          "excerpt": "SetPlayerData(playerid, P_WARN_TIME,\t\t\tcache_get_field_content_int(0, \"warn_time\"));"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "prefix",
+      "sqlType": "varchar(15)",
+      "nullable": false,
+      "pawnState": "P_PREFIX",
+      "meaningRU": "Старый текстовый префикс; современный Supreme-чат использует DXAdminPrefix.",
+      "recommendedAPIName": "admin.legacyPrefix",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40215,
+          "excerpt": "cache_get_field_content(0, \"prefix\", g_player[playerid][P_PREFIX], mysql, 16);"
+        }
+      ]
+    },
+    {
+      "table": "accounts",
+      "column": "helper",
+      "sqlType": "int(11)",
+      "nullable": false,
+      "pawnState": "P_HELPER",
+      "meaningRU": "Статус хелпера — отдельное право, не ранг Supreme.",
+      "recommendedAPIName": "admin.helperLevel",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 40392,
+          "excerpt": "SetPlayerData(playerid, P_HELPER, \tcache_get_field_content_int(0, \"helper\"));"
+        }
+      ]
+    }
+  ],
+  "ordinaryExperience": {
+    "fields": [
+      "accounts.level",
+      "accounts.exp",
+      "accounts.x2_exp_until"
+    ],
+    "displayThresholdFormula": "(level + 1) * 4",
+    "actualComparison": "exp > displayThreshold",
+    "minimumIntegerExpForUpgrade": "(level + 1) * 4 + 1",
+    "remainingRawExpFormula": "max(0, (level + 1) * 4 + 1 - exp)",
+    "overflowExpCarried": false,
+    "levelsPerGiveCallMaximum": 1,
+    "expAfterUpgrade": 0,
+    "personalCouponMultiplier": "x2_exp_until > serverNow ? 2 : 1",
+    "paydayMultiplier": "DOUBLING_EXP ? 2 : 1; затем личный x2, итого возможно x4",
+    "naturalMaximumLevelFound": null,
+    "purchaseLevelCeiling": 100,
+    "purchaseAvailableFromLevel": 2,
+    "purchasePreservesExp": true,
+    "scoreMeaning": "SetPlayerScore = P_LEVEL; accounts.score не подменяет уровень.",
+    "boundaryExamples": [
+      {
+        "level": 1,
+        "exp": 8,
+        "upgraded": false
+      },
+      {
+        "levelBefore": 1,
+        "expAfterAward": 9,
+        "levelAfter": 2,
+        "expAfter": 0
+      }
+    ],
+    "warningRU": "Не переносить формулу Battle Pass на игровой EXP. 100 — предел покупаемого +1 уровня, в функции обычного начисления общего cap=100 нет.",
+    "evidence": [
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 2030,
+        "excerpt": "#define GetExpToNextLevel(%0)\t((GetPlayerData(%0, P_LEVEL)+1)*4) \t// очков опыта к следуйщему уровню"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/pawno/include/brtemp.inc",
+        "line": 436,
+        "excerpt": "amount *= BR_TempExpMultiplier(playerid);"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/pawno/include/brtemp.inc",
+        "line": 441,
+        "excerpt": "if(GetPlayerExp(playerid) > GetExpToNextLevel(playerid))"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/pawno/include/brtemp.inc",
+        "line": 443,
+        "excerpt": "SetPlayerData(playerid, P_EXP, 0);"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/pawno/include/brtemp.inc",
+        "line": 444,
+        "excerpt": "AddPlayerData(playerid, P_LEVEL, +, 1);"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 39496,
+        "excerpt": "BR_GivePlayerExp(playerid, g_doubling[DOUBLING_EXP] ? 2 : 1);"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/dx_services.inc",
+        "line": 216,
+        "excerpt": "format(sql,sizeof sql,\"UPDATE accounts SET rub=rub-%d,level=level+1 WHERE id=%d AND rub=%d AND rub>=%d AND level=%d AND exp=%d AND level>=2 AND level<%d\",price,account,balance,price,a,b,DXS_MAX_LEVEL);why=\"Игровой уровень: +1\";"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/dx_services.inc",
+        "line": 233,
+        "excerpt": "case DXS_BUY_LEVEL:{SetPlayerData(p,P_LEVEL,a+1);SetPlayerLevelInit(p);}"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 46948,
+        "excerpt": "return SetPlayerScore(playerid, GetPlayerLevel(playerid));"
+      }
+    ]
+  },
+  "walletSemantics": {
+    "rcDatabaseColumnExists": false,
+    "recommendedRcAlias": "accounts.donate_current",
+    "existingServerLabelForAlias": "Black Coins",
+    "rcAliasIsMiniAppNamingDecision": true,
+    "keepDistinct": [
+      "money",
+      "bank",
+      "rub",
+      "donate_current",
+      "donate_total",
+      "acoins",
+      "coins"
+    ],
+    "extraBankAccounts": {
+      "table": "bank_accounts",
+      "ownerJoin": "bank_accounts.uid = accounts.id",
+      "allowedSelfColumns": [
+        "id",
+        "name",
+        "balance",
+        "reg_time"
+      ],
+      "exclude": [
+        "pin"
+      ],
+      "mainBankIncludedInExtraAccounts": false,
+      "maximumInGameExtraAccounts": 8
+    },
+    "donateTotalIsVerifiedPaymentTotal": false,
+    "evidence": [
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/pawno/include/brdonate.inc",
+        "line": 380,
+        "excerpt": "format(json, sizeof(json), \"{\\\"t\\\":%d,\\\"coins\\\":%d,\\\"rubles\\\":%d,\\\"gift\\\":%d,\\\"sales\\\":[\","
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/pawno/include/brdonate.inc",
+        "line": 381,
+        "excerpt": "DONATE_ACTION_STATE, GetPlayerDonateMoney(playerid), GetPlayerDonateRub(playerid),"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 51299,
+        "excerpt": "if(donate > 0) AddPlayerData(playerid, P_DONATE_TOTAL, +, donate);"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 49327,
+        "excerpt": "format(query, sizeof query, \"SELECT * FROM bank_accounts WHERE uid=%d LIMIT %d\", GetPlayerAccountID(playerid), MAX_BANK_ACCOUNTS);"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 49331,
+        "excerpt": "bank_accounts_list = \"{99CC00}Основной счет\\n\";"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 1707,
+        "excerpt": "#define MAX_BANK_ACCOUNTS \t\t(8)\t // максимальное кол счетов в банке"
+      }
+    ]
+  },
+  "vip": {
+    "tierNames": [
+      "Нет",
+      "Silver",
+      "Gold",
+      "Platinum"
+    ],
+    "columns": [
+      "accounts.premium",
+      "accounts.premium_date",
+      "accounts.dx_vip_floor",
+      "accounts.vip_slots",
+      "accounts.car_slots"
+    ],
+    "permanentFloorFormula": "max(clamp(dx_vip_floor,0,3), premium_date==0 ? clamp(premium,0,3) : 0)",
+    "effectiveTierForReadOnlyDisplay": "max(permanentFloor, premium_date > serverNow ? clamp(premium,0,3) : 0)",
+    "expirySeconds": "max(0,premium_date-serverNow), только если premium_date>0",
+    "afterTimedExpiry": "Возврат к бессрочному floor; без floor — 0. Сервер обновляет сохранённые поля при входе/минутной проверке.",
+    "premiumDateZeroMeaning": "Бессрочный tier, если premium>0; при premium=0 подписки нет.",
+    "premiumTimeAuthoritative": false,
+    "battlePassPremiumIsSameSubscription": false,
+    "telegramMiniAppSubscriptionIsSameSubscription": false,
+    "miniAppPaidSubscriptionInExistingSchemaFound": false,
+    "evidence": [
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/dx_services.inc",
+        "line": 19,
+        "excerpt": "dxs[p][dxsVipFloor]=clamp(cache_get_field_content_int(0,\"dx_vip_floor\"),0,3);"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/dx_services.inc",
+        "line": 28,
+        "excerpt": "if(tier>owned && GetPlayerData(p,P_PREMIUM_DATE)==0)owned=tier;"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/dx_services.inc",
+        "line": 45,
+        "excerpt": "if(tier>=floor && until==0)return 0;"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/dx_services.inc",
+        "line": 46,
+        "excerpt": "if(tier>floor && until>gettime())return 0;"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/dx_services.inc",
+        "line": 51,
+        "excerpt": "SetPlayerData(p,P_PREMIUM,floor);SetPlayerData(p,P_PREMIUM_DATE,0);SetPlayerData(p,P_CAR_SLOTS,slots);SetPlayerData(p,P_VIP_SLOTS,vipSlots);"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/dx_core.inc",
+        "line": 49,
+        "excerpt": "new sql[750];format(sql,sizeof sql,\"UPDATE accounts SET %s=%s-%d,premium=%d,premium_date=%d,dx_vip_floor=%d,car_slots=%d,vip_slots=%d WHERE id=%d AND %s=%d AND %s>=%d AND premium=%d AND premium_date=%d AND dx_vip_floor=%d AND car_slots=%d AND vip_slots=%d\",field,field,price,newTier,until,floor,slots,vipSlots,GetPlayerAccountID(p),field,balance,field,price,oldTier,oldUntil,rawFloor,oldSlots,oldVipSlots);"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/pawno/include/brdonate.inc",
+        "line": 655,
+        "excerpt": "if(!tier || !until || until>gettime())return 0;"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 39225,
+        "excerpt": "if(IsPlayerLogged(bp_player)) BR_TempCheckAll(bp_player);"
+      }
+    ]
+  },
+  "battlePass": {
+    "table": "blackpass",
+    "primaryKey": [
+      "account_id",
+      "season"
+    ],
+    "accountJoin": "blackpass.account_id = accounts.id",
+    "tasksTable": "blackpass_tasks",
+    "tasksJoin": "account_id + season; slot — позиция, task_id — ID задания",
+    "levelMinimum": 1,
+    "levelMaximum": 75,
+    "expPerLevel": 1500,
+    "comparison": "exp >= 1500",
+    "overflowCarried": true,
+    "upgradeLoop": true,
+    "level75StoredExpMaximumAfterAward": 1500,
+    "seasonLengthSeconds": 7776000,
+    "seasonEpochUnix": 1704067200,
+    "seasonFormula": "serverNow < 1704067200 ? 1 : floor((serverNow-1704067200)/7776000)+1",
+    "missingCurrentSeasonRow": "API читает как not_started (виртуально level1/exp0/premium0), не вызывает BR_BlackPassLoad: та INSERT-ит запись.",
+    "premiumSemantics": "Булево право премиум-наград текущего сезона. Deluxe даёт +10 уровней (до75), но сохраняет то же premium=1; отдельного persisted Deluxe tier нет.",
+    "claimedRepresentation": "claimed_std/claimed_prem — строки флагов длины75, marathon_claimed —14; парсить серверным 0/1-представлением, не как JSON.",
+    "vipIndependent": true,
+    "displayPremiumUntil": "Конец сезона, не accounts.premium_date.",
+    "evidence": [
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/pawno/include/brblackpass.inc",
+        "line": 22,
+        "excerpt": "#define BP_EXP_PER_LEVEL            1500"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/pawno/include/brblackpass.inc",
+        "line": 31,
+        "excerpt": "#define BP_SEASON_LENGTH            (90 * 86400)"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/pawno/include/brblackpass.inc",
+        "line": 32,
+        "excerpt": "#define BP_SEASON_EPOCH             1704067200"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/pawno/include/brblackpass.inc",
+        "line": 128,
+        "excerpt": "return elapsed / BP_SEASON_LENGTH + 1;"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/pawno/include/brblackpassdata.inc",
+        "line": 9,
+        "excerpt": "#define BP_MAX_LEVEL            75"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/pawno/include/brblackpass.inc",
+        "line": 547,
+        "excerpt": "\"SELECT * FROM blackpass WHERE account_id=%d AND season=%d LIMIT 1\", account, season);"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/pawno/include/brblackpass.inc",
+        "line": 581,
+        "excerpt": "\"INSERT INTO blackpass (account_id,season,level,exp,premium,claimed_std,claimed_prem,marathon_day,marathon_claimed,marathon_time,tasks_time) \\"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/pawno/include/brblackpass.inc",
+        "line": 976,
+        "excerpt": "while(g_bp_player[playerid][BP_EXP] >= BP_EXP_PER_LEVEL && g_bp_player[playerid][BP_LEVEL] < BP_MAX_LEVEL)"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/pawno/include/brblackpass.inc",
+        "line": 982,
+        "excerpt": "if(g_bp_player[playerid][BP_LEVEL] >= BP_MAX_LEVEL && g_bp_player[playerid][BP_EXP] > BP_EXP_PER_LEVEL)"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/pawno/include/brblackpass.inc",
+        "line": 1163,
+        "excerpt": "g_bp_player[playerid][BP_PREMIUM] = 1;"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/pawno/include/brblackpass.inc",
+        "line": 1167,
+        "excerpt": "g_bp_player[playerid][BP_LEVEL] += BP_DELUXE_LEVELS;"
+      }
+    ]
+  },
+  "admin": {
+    "oneDatabaseAdminColumnIsNotAuthority": true,
+    "systems": [
+      {
+        "name": "Supreme /ahelp",
+        "persistedRank": "accounts.rp_admin_rank",
+        "boughtRange": [
+          0,
+          12
+        ],
+        "effectiveRankFormula": "CareerOwner ? 13 : rp_core==17 ? 12 : rp_core==16 ? 6 : clamp(rp_admin_rank,0,12)",
+        "hierarchyFormula": "CareerOwner ? 100 : rp_core==17 ? 90 : rp_core==16 ? 80 : effectiveSupremeRank",
+        "rankNames": [
+          {
+            "rank": 0,
+            "nameRU": "Игрок",
+            "purchasable": false
+          },
+          {
+            "rank": 1,
+            "nameRU": "Стажёр",
+            "purchasable": true
+          },
+          {
+            "rank": 2,
+            "nameRU": "Модератор чата",
+            "purchasable": true
+          },
+          {
+            "rank": 3,
+            "nameRU": "Модератор порядка",
+            "purchasable": true
+          },
+          {
+            "rank": 4,
+            "nameRU": "Помощник",
+            "purchasable": true
+          },
+          {
+            "rank": 5,
+            "nameRU": "Координатор",
+            "purchasable": true
+          },
+          {
+            "rank": 6,
+            "nameRU": "Оператор",
+            "purchasable": true
+          },
+          {
+            "rank": 7,
+            "nameRU": "Инспектор",
+            "purchasable": true
+          },
+          {
+            "rank": 8,
+            "nameRU": "Куратор мира",
+            "purchasable": true
+          },
+          {
+            "rank": 9,
+            "nameRU": "Организатор",
+            "purchasable": true
+          },
+          {
+            "rank": 10,
+            "nameRU": "Техник",
+            "purchasable": true
+          },
+          {
+            "rank": 11,
+            "nameRU": "Старший инспектор",
+            "purchasable": true
+          },
+          {
+            "rank": 12,
+            "nameRU": "Администратор",
+            "purchasable": true
+          },
+          {
+            "rank": 13,
+            "nameRU": "Владелец",
+            "purchasable": false
+          }
+        ],
+        "packageBitsColumn": "accounts.rp_admin_bits",
+        "packageMask": 15,
+        "packages": [
+          {
+            "index": 0,
+            "bit": 1,
+            "commands": [
+              "/ban",
+              "/warn",
+              "/kick"
+            ]
+          },
+          {
+            "index": 1,
+            "bit": 2,
+            "commands": [
+              "/auninvite"
+            ]
+          },
+          {
+            "index": 2,
+            "bit": 4,
+            "commands": [
+              "/setleader",
+              "/lskin"
+            ]
+          },
+          {
+            "index": 3,
+            "bit": 8,
+            "commands": [
+              "/setsupport"
+            ]
+          }
+        ],
+        "commandGate": "logged && SupremeAuth && effectiveRank>=minimum && (noPackage || CareerTier>=17 || (bits & (1<<package)))",
+        "registryEntries": 55,
+        "registry": [
+          {
+            "command": "/mystats",
+            "descriptionRU": "/mystats — своё состояние администратора и активность",
+            "minimumSupremeRank": 1,
+            "packageIndex": null,
+            "action": "SA_RRPV2_MYSTATS",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 14,
+              "excerpt": "{\"mystats\",\"/mystats — своё состояние администратора и активность\",1,-1,SA_RRPV2_MYSTATS,0},"
+            }
+          },
+          {
+            "command": "/lstats",
+            "descriptionRU": "/lstats — руководители в сети (только владелец)",
+            "minimumSupremeRank": 13,
+            "packageIndex": null,
+            "action": "SA_RRPV2_LSTATS",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 15,
+              "excerpt": "{\"lstats\",\"/lstats — руководители в сети (только владелец)\",13,-1,SA_RRPV2_LSTATS,0},"
+            }
+          },
+          {
+            "command": "/myworld",
+            "descriptionRU": "/myworld — свой виртуальный мир и интерьер",
+            "minimumSupremeRank": 1,
+            "packageIndex": null,
+            "action": "SA_RRPV2_MYWORLD",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 16,
+              "excerpt": "{\"myworld\",\"/myworld — свой виртуальный мир и интерьер\",1,-1,SA_RRPV2_MYWORLD,0},"
+            }
+          },
+          {
+            "command": "/afk",
+            "descriptionRU": "/afk — список игроков в AFK от 5 секунд",
+            "minimumSupremeRank": 1,
+            "packageIndex": null,
+            "action": "SA_DONOR_AFK",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 17,
+              "excerpt": "{\"afk\",\"/afk — список игроков в AFK от 5 секунд\",1,-1,SA_DONOR_AFK,0},"
+            }
+          },
+          {
+            "command": "/jaillist",
+            "descriptionRU": "/jaillist — список заключённых и остаток срока",
+            "minimumSupremeRank": 3,
+            "packageIndex": null,
+            "action": "SA_DONOR_JAILLIST",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 18,
+              "excerpt": "{\"jaillist\",\"/jaillist — список заключённых и остаток срока\",3,-1,SA_DONOR_JAILLIST,0},"
+            }
+          },
+          {
+            "command": "/mutelist",
+            "descriptionRU": "/mutelist — действующие блокировки чата",
+            "minimumSupremeRank": 2,
+            "packageIndex": null,
+            "action": "SA_DONOR_MUTELIST",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 19,
+              "excerpt": "{\"mutelist\",\"/mutelist — действующие блокировки чата\",2,-1,SA_DONOR_MUTELIST,0},"
+            }
+          },
+          {
+            "command": "/arules",
+            "descriptionRU": "/arules — памятка и порядок работы администрации",
+            "minimumSupremeRank": 1,
+            "packageIndex": null,
+            "action": "SA_DONOR_ARULES",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 20,
+              "excerpt": "{\"arules\",\"/arules — памятка и порядок работы администрации\",1,-1,SA_DONOR_ARULES,0},"
+            }
+          },
+          {
+            "command": "/radius",
+            "descriptionRU": "/radius [1..100] — игроки рядом в том же мире",
+            "minimumSupremeRank": 2,
+            "packageIndex": null,
+            "action": "SA_DONOR_RADIUS",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 21,
+              "excerpt": "{\"radius\",\"/radius [1..100] — игроки рядом в том же мире\",2,-1,SA_DONOR_RADIUS,0},"
+            }
+          },
+          {
+            "command": "/astats",
+            "descriptionRU": "/astats ID — диагностика игровой сессии",
+            "minimumSupremeRank": 2,
+            "packageIndex": null,
+            "action": "SA_DONOR_ASTATS",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 22,
+              "excerpt": "{\"astats\",\"/astats ID — диагностика игровой сессии\",2,-1,SA_DONOR_ASTATS,0},"
+            }
+          },
+          {
+            "command": "/vehhp",
+            "descriptionRU": "/vehhp [ID транспорта] — состояние и скорость",
+            "minimumSupremeRank": 4,
+            "packageIndex": null,
+            "action": "SA_DONOR_VEHHP",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 23,
+              "excerpt": "{\"vehhp\",\"/vehhp [ID транспорта] — состояние и скорость\",4,-1,SA_DONOR_VEHHP,0},"
+            }
+          },
+          {
+            "command": "/netstats",
+            "descriptionRU": "/netstats — сетевая статистика сервера",
+            "minimumSupremeRank": 10,
+            "packageIndex": null,
+            "action": "SA_DONOR_NETSTATS",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 24,
+              "excerpt": "{\"netstats\",\"/netstats — сетевая статистика сервера\",10,-1,SA_DONOR_NETSTATS,0},"
+            }
+          },
+          {
+            "command": "/ame",
+            "descriptionRU": "/ame текст — локальное действие администратора",
+            "minimumSupremeRank": 1,
+            "packageIndex": null,
+            "action": "SA_DONOR_AME",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 25,
+              "excerpt": "{\"ame\",\"/ame текст — локальное действие администратора\",1,-1,SA_DONOR_AME,0},"
+            }
+          },
+          {
+            "command": "/asetskin",
+            "descriptionRU": "/asetskin ID скин — то же, что /setskin; ограничения сохранены",
+            "minimumSupremeRank": 7,
+            "packageIndex": null,
+            "action": "SA_SETSKIN",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 26,
+              "excerpt": "{\"asetskin\",\"/asetskin ID скин — то же, что /setskin; ограничения сохранены\",7,-1,SA_SETSKIN,1},"
+            }
+          },
+          {
+            "command": "/serverstats",
+            "descriptionRU": "/serverstats — то же, что /netstats",
+            "minimumSupremeRank": 10,
+            "packageIndex": null,
+            "action": "SA_DONOR_NETSTATS",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 27,
+              "excerpt": "{\"serverstats\",\"/serverstats — то же, что /netstats\",10,-1,SA_DONOR_NETSTATS,0},"
+            }
+          },
+          {
+            "command": "/a",
+            "descriptionRU": "/a текст — чат администрации",
+            "minimumSupremeRank": 1,
+            "packageIndex": null,
+            "action": "SA_CHAT",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 28,
+              "excerpt": "{\"a\",\"/a текст — чат администрации\",1,-1,SA_CHAT,0},"
+            }
+          },
+          {
+            "command": "/admins",
+            "descriptionRU": "/admins — авторизованная администрация в сети",
+            "minimumSupremeRank": 1,
+            "packageIndex": null,
+            "action": "SA_ADMINS",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 29,
+              "excerpt": "{\"admins\",\"/admins — авторизованная администрация в сети\",1,-1,SA_ADMINS,0},"
+            }
+          },
+          {
+            "command": "/pm",
+            "descriptionRU": "/pm ID текст — ответ игроку",
+            "minimumSupremeRank": 1,
+            "packageIndex": null,
+            "action": "SA_PM",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 30,
+              "excerpt": "{\"pm\",\"/pm ID текст — ответ игроку\",1,-1,SA_PM,1},"
+            }
+          },
+          {
+            "command": "/sp",
+            "descriptionRU": "/sp ID — наблюдение; /re — тот же вызов",
+            "minimumSupremeRank": 1,
+            "packageIndex": null,
+            "action": "SA_SP",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 31,
+              "excerpt": "{\"sp\",\"/sp ID — наблюдение; /re — тот же вызов\",1,-1,SA_SP,1},"
+            }
+          },
+          {
+            "command": "/spoff",
+            "descriptionRU": "/spoff — закончить наблюдение и вернуться",
+            "minimumSupremeRank": 1,
+            "packageIndex": null,
+            "action": "SA_SPOFF",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 32,
+              "excerpt": "{\"spoff\",\"/spoff — закончить наблюдение и вернуться\",1,-1,SA_SPOFF,0},"
+            }
+          },
+          {
+            "command": "/mute",
+            "descriptionRU": "/mute ID минуты причина — блокировка чата",
+            "minimumSupremeRank": 2,
+            "packageIndex": null,
+            "action": "SA_MUTE",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 33,
+              "excerpt": "{\"mute\",\"/mute ID минуты причина — блокировка чата\",2,-1,SA_MUTE,1},"
+            }
+          },
+          {
+            "command": "/unmute",
+            "descriptionRU": "/unmute ID — снять блокировку чата",
+            "minimumSupremeRank": 2,
+            "packageIndex": null,
+            "action": "SA_UNMUTE",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 34,
+              "excerpt": "{\"unmute\",\"/unmute ID — снять блокировку чата\",2,-1,SA_UNMUTE,1},"
+            }
+          },
+          {
+            "command": "/jail",
+            "descriptionRU": "/jail ID минуты причина — игровая тюрьма",
+            "minimumSupremeRank": 3,
+            "packageIndex": null,
+            "action": "SA_JAIL",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 35,
+              "excerpt": "{\"jail\",\"/jail ID минуты причина — игровая тюрьма\",3,-1,SA_JAIL,1},"
+            }
+          },
+          {
+            "command": "/unjail",
+            "descriptionRU": "/unjail ID — освободить из игровой тюрьмы",
+            "minimumSupremeRank": 3,
+            "packageIndex": null,
+            "action": "SA_UNJAIL",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 36,
+              "excerpt": "{\"unjail\",\"/unjail ID — освободить из игровой тюрьмы\",3,-1,SA_UNJAIL,1},"
+            }
+          },
+          {
+            "command": "/goto",
+            "descriptionRU": "/goto ID — телепортироваться к игроку",
+            "minimumSupremeRank": 4,
+            "packageIndex": null,
+            "action": "SA_GOTO",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 37,
+              "excerpt": "{\"goto\",\"/goto ID — телепортироваться к игроку\",4,-1,SA_GOTO,1},"
+            }
+          },
+          {
+            "command": "/hp",
+            "descriptionRU": "/hp ID здоровье — изменить здоровье (1–100)",
+            "minimumSupremeRank": 4,
+            "packageIndex": null,
+            "action": "SA_HP",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 38,
+              "excerpt": "{\"hp\",\"/hp ID здоровье — изменить здоровье (1–100)\",4,-1,SA_HP,1},"
+            }
+          },
+          {
+            "command": "/gethere",
+            "descriptionRU": "/gethere ID — переместить игрока к себе",
+            "minimumSupremeRank": 5,
+            "packageIndex": null,
+            "action": "SA_GETHERE",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 39,
+              "excerpt": "{\"gethere\",\"/gethere ID — переместить игрока к себе\",5,-1,SA_GETHERE,1},"
+            }
+          },
+          {
+            "command": "/mark",
+            "descriptionRU": "/mark — запомнить свою точку в этой сессии",
+            "minimumSupremeRank": 5,
+            "packageIndex": null,
+            "action": "SA_MARK",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 40,
+              "excerpt": "{\"mark\",\"/mark — запомнить свою точку в этой сессии\",5,-1,SA_MARK,0},"
+            }
+          },
+          {
+            "command": "/gotomark",
+            "descriptionRU": "/gotomark — вернуться к своей точке",
+            "minimumSupremeRank": 5,
+            "packageIndex": null,
+            "action": "SA_GOTOMARK",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 41,
+              "excerpt": "{\"gotomark\",\"/gotomark — вернуться к своей точке\",5,-1,SA_GOTOMARK,0},"
+            }
+          },
+          {
+            "command": "/tp",
+            "descriptionRU": "/tp X Y Z интерьер мир — точный телепорт",
+            "minimumSupremeRank": 6,
+            "packageIndex": null,
+            "action": "SA_TP",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 42,
+              "excerpt": "{\"tp\",\"/tp X Y Z интерьер мир — точный телепорт\",6,-1,SA_TP,0},"
+            }
+          },
+          {
+            "command": "/fixveh",
+            "descriptionRU": "/fixveh — починить текущий транспорт",
+            "minimumSupremeRank": 6,
+            "packageIndex": null,
+            "action": "SA_FIXVEH",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 43,
+              "excerpt": "{\"fixveh\",\"/fixveh — починить текущий транспорт\",6,-1,SA_FIXVEH,0},"
+            }
+          },
+          {
+            "command": "/upend",
+            "descriptionRU": "/upend — перевернуть текущий транспорт",
+            "minimumSupremeRank": 6,
+            "packageIndex": null,
+            "action": "SA_UPEND",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 44,
+              "excerpt": "{\"upend\",\"/upend — перевернуть текущий транспорт\",6,-1,SA_UPEND,0},"
+            }
+          },
+          {
+            "command": "/setskin",
+            "descriptionRU": "/setskin ID скин — изменить внешность игрока",
+            "minimumSupremeRank": 7,
+            "packageIndex": null,
+            "action": "SA_SETSKIN",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 45,
+              "excerpt": "{\"setskin\",\"/setskin ID скин — изменить внешность игрока\",7,-1,SA_SETSKIN,1},"
+            }
+          },
+          {
+            "command": "/inter",
+            "descriptionRU": "/inter ID интерьер — изменить интерьер игрока",
+            "minimumSupremeRank": 7,
+            "packageIndex": null,
+            "action": "SA_INTER",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 46,
+              "excerpt": "{\"inter\",\"/inter ID интерьер — изменить интерьер игрока\",7,-1,SA_INTER,1},"
+            }
+          },
+          {
+            "command": "/setvw",
+            "descriptionRU": "/setvw ID мир — изменить виртуальный мир",
+            "minimumSupremeRank": 7,
+            "packageIndex": null,
+            "action": "SA_SETVW",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 47,
+              "excerpt": "{\"setvw\",\"/setvw ID мир — изменить виртуальный мир\",7,-1,SA_SETVW,1},"
+            }
+          },
+          {
+            "command": "/house",
+            "descriptionRU": "/house номер — телепорт к дому",
+            "minimumSupremeRank": 8,
+            "packageIndex": null,
+            "action": "SA_HOUSE",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 48,
+              "excerpt": "{\"house\",\"/house номер — телепорт к дому\",8,-1,SA_HOUSE,0},"
+            }
+          },
+          {
+            "command": "/biz",
+            "descriptionRU": "/biz номер — телепорт к бизнесу",
+            "minimumSupremeRank": 8,
+            "packageIndex": null,
+            "action": "SA_BIZ",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 49,
+              "excerpt": "{\"biz\",\"/biz номер — телепорт к бизнесу\",8,-1,SA_BIZ,0},"
+            }
+          },
+          {
+            "command": "/alock",
+            "descriptionRU": "/alock — открыть/закрыть текущий транспорт",
+            "minimumSupremeRank": 8,
+            "packageIndex": null,
+            "action": "SA_ALOCK",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 50,
+              "excerpt": "{\"alock\",\"/alock — открыть/закрыть текущий транспорт\",8,-1,SA_ALOCK,0},"
+            }
+          },
+          {
+            "command": "/msg",
+            "descriptionRU": "/msg текст — общее объявление администрации",
+            "minimumSupremeRank": 9,
+            "packageIndex": null,
+            "action": "SA_MSG",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 51,
+              "excerpt": "{\"msg\",\"/msg текст — общее объявление администрации\",9,-1,SA_MSG,0},"
+            }
+          },
+          {
+            "command": "/givegun",
+            "descriptionRU": "/givegun ID оружие патроны — оружие для игрока",
+            "minimumSupremeRank": 9,
+            "packageIndex": null,
+            "action": "SA_GIVEGUN",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 52,
+              "excerpt": "{\"givegun\",\"/givegun ID оружие патроны — оружие для игрока\",9,-1,SA_GIVEGUN,1},"
+            }
+          },
+          {
+            "command": "/spawn",
+            "descriptionRU": "/spawn ID — отправить игрока на спавн",
+            "minimumSupremeRank": 9,
+            "packageIndex": null,
+            "action": "SA_SPAWN",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 53,
+              "excerpt": "{\"spawn\",\"/spawn ID — отправить игрока на спавн\",9,-1,SA_SPAWN,1},"
+            }
+          },
+          {
+            "command": "/veh",
+            "descriptionRU": "/veh модель цвет1 цвет2 — один служебный автомобиль",
+            "minimumSupremeRank": 10,
+            "packageIndex": null,
+            "action": "SA_VEH",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 54,
+              "excerpt": "{\"veh\",\"/veh модель цвет1 цвет2 — один служебный автомобиль\",10,-1,SA_VEH,0},"
+            }
+          },
+          {
+            "command": "/delveh",
+            "descriptionRU": "/delveh — удалить свой служебный автомобиль",
+            "minimumSupremeRank": 10,
+            "packageIndex": null,
+            "action": "SA_DELVEH",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 55,
+              "excerpt": "{\"delveh\",\"/delveh — удалить свой служебный автомобиль\",10,-1,SA_DELVEH,0},"
+            }
+          },
+          {
+            "command": "/jetpack",
+            "descriptionRU": "/jetpack — служебный джетпак",
+            "minimumSupremeRank": 10,
+            "packageIndex": null,
+            "action": "SA_JETPACK",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 56,
+              "excerpt": "{\"jetpack\",\"/jetpack — служебный джетпак\",10,-1,SA_JETPACK,0},"
+            }
+          },
+          {
+            "command": "/getcar",
+            "descriptionRU": "/getcar ID_транспорта — доставить пустой транспорт",
+            "minimumSupremeRank": 11,
+            "packageIndex": null,
+            "action": "SA_GETCAR",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 57,
+              "excerpt": "{\"getcar\",\"/getcar ID_транспорта — доставить пустой транспорт\",11,-1,SA_GETCAR,0},"
+            }
+          },
+          {
+            "command": "/agl",
+            "descriptionRU": "/agl ID — комплект водительской/оружейной лицензий",
+            "minimumSupremeRank": 11,
+            "packageIndex": null,
+            "action": "SA_AGL",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 58,
+              "excerpt": "{\"agl\",\"/agl ID — комплект водительской/оружейной лицензий\",11,-1,SA_AGL,1},"
+            }
+          },
+          {
+            "command": "/respv",
+            "descriptionRU": "/respv — вернуть свой служебный автомобиль на спавн",
+            "minimumSupremeRank": 11,
+            "packageIndex": null,
+            "action": "SA_RESPV",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 59,
+              "excerpt": "{\"respv\",\"/respv — вернуть свой служебный автомобиль на спавн\",11,-1,SA_RESPV,0},"
+            }
+          },
+          {
+            "command": "/getban",
+            "descriptionRU": "/getban имя — посмотреть блокировку аккаунта",
+            "minimumSupremeRank": 12,
+            "packageIndex": null,
+            "action": "SA_GETBAN",
+            "usesStandardTargetGuard": false,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 60,
+              "excerpt": "{\"getban\",\"/getban имя — посмотреть блокировку аккаунта\",12,-1,SA_GETBAN,0},"
+            }
+          },
+          {
+            "command": "/unwarn",
+            "descriptionRU": "/unwarn ID — снять предупреждения игрока",
+            "minimumSupremeRank": 12,
+            "packageIndex": null,
+            "action": "SA_UNWARN",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 61,
+              "excerpt": "{\"unwarn\",\"/unwarn ID — снять предупреждения игрока\",12,-1,SA_UNWARN,1},"
+            }
+          },
+          {
+            "command": "/kick",
+            "descriptionRU": "/kick ID причина — отключить игрока (пакет 300)",
+            "minimumSupremeRank": 12,
+            "packageIndex": 0,
+            "action": "SA_KICK",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 62,
+              "excerpt": "{\"kick\",\"/kick ID причина — отключить игрока (пакет 300)\",12,0,SA_KICK,1},"
+            }
+          },
+          {
+            "command": "/ban",
+            "descriptionRU": "/ban ID дни причина — блокировка (пакет 300)",
+            "minimumSupremeRank": 12,
+            "packageIndex": 0,
+            "action": "SA_BAN",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 63,
+              "excerpt": "{\"ban\",\"/ban ID дни причина — блокировка (пакет 300)\",12,0,SA_BAN,1},"
+            }
+          },
+          {
+            "command": "/warn",
+            "descriptionRU": "/warn ID причина — предупреждение (пакет 300)",
+            "minimumSupremeRank": 12,
+            "packageIndex": 0,
+            "action": "SA_WARN",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 64,
+              "excerpt": "{\"warn\",\"/warn ID причина — предупреждение (пакет 300)\",12,0,SA_WARN,1},"
+            }
+          },
+          {
+            "command": "/auninvite",
+            "descriptionRU": "/auninvite ID — уволить из организации (пакет 200)",
+            "minimumSupremeRank": 12,
+            "packageIndex": 1,
+            "action": "SA_AUNINVITE",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 65,
+              "excerpt": "{\"auninvite\",\"/auninvite ID — уволить из организации (пакет 200)\",12,1,SA_AUNINVITE,1},"
+            }
+          },
+          {
+            "command": "/setleader",
+            "descriptionRU": "/setleader ID организация — лидер (пакет 400)",
+            "minimumSupremeRank": 12,
+            "packageIndex": 2,
+            "action": "SA_SETLEADER",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 66,
+              "excerpt": "{\"setleader\",\"/setleader ID организация — лидер (пакет 400)\",12,2,SA_SETLEADER,1},"
+            }
+          },
+          {
+            "command": "/lskin",
+            "descriptionRU": "/lskin ID скин — форма лидера (пакет 400)",
+            "minimumSupremeRank": 12,
+            "packageIndex": 2,
+            "action": "SA_LSKIN",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 67,
+              "excerpt": "{\"lskin\",\"/lskin ID скин — форма лидера (пакет 400)\",12,2,SA_LSKIN,1},"
+            }
+          },
+          {
+            "command": "/setsupport",
+            "descriptionRU": "/setsupport ID 0/1 — снять/назначить хелпера (пакет 300)",
+            "minimumSupremeRank": 12,
+            "packageIndex": 3,
+            "action": "SA_SETSUPPORT",
+            "usesStandardTargetGuard": true,
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_data.inc",
+              "line": 68,
+              "excerpt": "{\"setsupport\",\"/setsupport ID 0/1 — снять/назначить хелпера (пакет 300)\",12,3,SA_SETSUPPORT,1}"
+            }
+          }
+        ],
+        "sessionAuth": "CareerTier>=16 ? crAuth : saAuth; оба только runtime, сбрасываются на загрузке, вход через /alogin и AdminPass.",
+        "catalogIsExecutionAuthorization": false,
+        "targetGuard": "Для стандартных target-команд: connected+logged, запрет владельца/равной/старшей hierarchy; self разрешён лишь для отдельных actions. Остальные handlers проверяют собственные условия.",
+        "evidence": [
+          {
+            "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin.inc",
+            "line": 20,
+            "excerpt": "sa[p][saBoughtRank]=clamp(cache_get_field_content_int(0,\"rp_admin_rank\"),0,12);"
+          },
+          {
+            "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin.inc",
+            "line": 21,
+            "excerpt": "sa[p][saBits]=cache_get_field_content_int(0,\"rp_admin_bits\") & 15;"
+          },
+          {
+            "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin.inc",
+            "line": 27,
+            "excerpt": "if(CareerOwner(p)) return 13;"
+          },
+          {
+            "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin.inc",
+            "line": 28,
+            "excerpt": "if(cr[p][crCore]==17) return 12;"
+          },
+          {
+            "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin.inc",
+            "line": 29,
+            "excerpt": "if(cr[p][crCore]==16) return 6;"
+          },
+          {
+            "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin.inc",
+            "line": 42,
+            "excerpt": "if(CareerTier(p)>=16) return cr[p][crAuth];"
+          },
+          {
+            "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin.inc",
+            "line": 55,
+            "excerpt": "if(index<0 || index>=sizeof saCommands || !SupremeAuth(p) || SupremeRank(p)<saCommands[index][saMinRank]) return 0;"
+          },
+          {
+            "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin.inc",
+            "line": 57,
+            "excerpt": "return pack<0 || CareerTier(p)>=17 || (sa[p][saBits] & (1<<pack))!=0;"
+          },
+          {
+            "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_commands.inc",
+            "line": 11,
+            "excerpt": "if(CareerOwner(t) || SupremeHierarchy(t)>=SupremeHierarchy(p))"
+          },
+          {
+            "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+            "line": 34834,
+            "excerpt": "if(!SupremeCommand(playerid,cmd,params)) return 0;"
+          }
+        ]
+      },
+      {
+        "name": "Клуб и основной состав Career",
+        "commercialRankColumn": "accounts.rp_grade",
+        "commercialRange": [
+          0,
+          15
+        ],
+        "appointedRoleColumn": "accounts.rp_core",
+        "validAppointedValues": [
+          0,
+          16,
+          17
+        ],
+        "effectiveTierFormula": "CareerOwner ? 18 : rp_core in (16,17) ? rp_core : clamp(rp_grade,0,15)",
+        "rankNames": [
+          {
+            "tier": 0,
+            "nameRU": "Игрок",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6758,
+              "excerpt": "{\"Игрок\",\"\",\"\",0},"
+            }
+          },
+          {
+            "tier": 1,
+            "nameRU": "Стажёр",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6759,
+              "excerpt": "{\"Стажёр\",\"/aclub\",\"Клубный чат с подписью ранга. /acard показывает личную карточку.\",49},"
+            }
+          },
+          {
+            "tier": 2,
+            "nameRU": "Дежурный",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6760,
+              "excerpt": "{\"Дежурный\",\"/ashift\",\"Начать и закончить смену. Время дежурств сохраняется.\",99},"
+            }
+          },
+          {
+            "tier": 3,
+            "nameRU": "Связной",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6761,
+              "excerpt": "{\"Связной\",\"/astaff\",\"Посмотреть, кто сейчас на смене, и как долго он дежурит.\",159},"
+            }
+          },
+          {
+            "tier": 4,
+            "nameRU": "Навигатор",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6762,
+              "excerpt": "{\"Навигатор\",\"/apin, /apoint\",\"Запомнить свои координаты и посмотреть расстояние до точки в этой сессии.\",229},"
+            }
+          },
+          {
+            "tier": 5,
+            "nameRU": "Наблюдатель",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6763,
+              "excerpt": "{\"Наблюдатель\",\"/anear\",\"Увидеть до 15 ближайших игроков в радиусе 50 м в том же мире.\",329},"
+            }
+          },
+          {
+            "tier": 6,
+            "nameRU": "Представитель",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6764,
+              "excerpt": "{\"Представитель\",\"/atag\",\"Выбрать цвет и подпись клубного префикса.\",449},"
+            }
+          },
+          {
+            "tier": 7,
+            "nameRU": "Инспектор",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6765,
+              "excerpt": "{\"Инспектор\",\"/ainspect ID\",\"Посмотреть позицию, интерьер и транспорт игрока.\",599},"
+            }
+          },
+          {
+            "tier": 8,
+            "nameRU": "Оператор",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6766,
+              "excerpt": "{\"Оператор\",\"/aqueue, /areply\",\"Посмотреть нагрузку и ответить на открытый вопрос клуба. Игрок задаёт его через /askclub.\",779},"
+            }
+          },
+          {
+            "tier": 9,
+            "nameRU": "Регистратор",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6767,
+              "excerpt": "{\"Регистратор\",\"/amylog\",\"Открыть личный журнал последних 15 служебных действий.\",999},"
+            }
+          },
+          {
+            "tier": 10,
+            "nameRU": "Патрульный",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6768,
+              "excerpt": "{\"Патрульный\",\"/acar\",\"Вызвать и вернуть личный дежурный седан.\",1349},"
+            }
+          },
+          {
+            "tier": 11,
+            "nameRU": "Инструктор",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6769,
+              "excerpt": "{\"Инструктор\",\"/abrief\",\"Отправить готовый инструктаж в канал дежурной смены.\",1849},"
+            }
+          },
+          {
+            "tier": 12,
+            "nameRU": "Аналитик",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6770,
+              "excerpt": "{\"Аналитик\",\"/acase\",\"Сохранить личную заметку по текущему разбору. Она останется после выхода.\",2500},"
+            }
+          },
+          {
+            "tier": 13,
+            "nameRU": "Наставник",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6771,
+              "excerpt": "{\"Наставник\",\"/ashifts\",\"Открыть десятку участников с наибольшим временем дежурства.\",3099},"
+            }
+          },
+          {
+            "tier": 14,
+            "nameRU": "Координатор",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6772,
+              "excerpt": "{\"Координатор\",\"/ateam\",\"Подать сигнал дежурным и передать им свою позицию.\",3749},"
+            }
+          },
+          {
+            "tier": 15,
+            "nameRU": "Диспетчер",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6773,
+              "excerpt": "{\"Диспетчер\",\"/adispatch\",\"Открыть список действующих вызовов смены с координатами, миром и временем.\",4499},"
+            }
+          },
+          {
+            "tier": 16,
+            "nameRU": "Модератор проекта",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6774,
+              "excerpt": "{\"Модератор проекта\",\"/kick, /mute, /jail\",\"Модерация игроков и работа с обращениями. Назначает владелец.\",0},"
+            }
+          },
+          {
+            "tier": 17,
+            "nameRU": "Главный администратор",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6775,
+              "excerpt": "{\"Главный администратор\",\"/ban, /markers, /setleader\",\"Блокировки, управление игровым миром и фракциями. Назначает владелец.\",0},"
+            }
+          },
+          {
+            "tier": 18,
+            "nameRU": "Руководитель проекта",
+            "evidence": {
+              "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+              "line": 6776,
+              "excerpt": "{\"Руководитель проекта\",\"/acore, /asales, /giverub\",\"Назначение основного состава, экономика и отчёт о продажах. Привязан к аккаунту владельца.\",0}"
+            }
+          }
+        ],
+        "commercialRanksGrantNativeModeration": false,
+        "legacyNativeLevelFormulaAfterSessionAuth": "CareerTier16=>2;17=>6;18=>13;иначе0",
+        "accountsAdminMeaning": "Старое поле и одноразовый источник миграции rp_first_admin/rp_grade; P_ADMIN заново выводится из CareerLegacy только после PIN. Не max(admin,rp_admin_rank,rp_grade).",
+        "evidence": [
+          {
+            "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+            "line": 73949,
+            "excerpt": "mysql_query(mysql,\"UPDATE accounts a LEFT JOIN mirage_owner_binding b ON b.slot=1 AND b.account_id=a.id SET a.rp_first_admin=a.admin,a.rp_grade=GREATEST(a.rp_grade,IF(b.account_id IS NULL,LEAST(15,GREATEST(0,a.admin)),0)) WHERE a.rp_first_admin=-1\",false);"
+          },
+          {
+            "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+            "line": 73960,
+            "excerpt": "if(CareerOwner(p)) return 18;"
+          },
+          {
+            "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+            "line": 73966,
+            "excerpt": "switch(CareerTier(p)){case 16:return 2;case 17:return 6;case 18:return MAX_ADMINS-1;}"
+          },
+          {
+            "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+            "line": 73984,
+            "excerpt": "SetPlayerData(p,P_ADMIN,0);SetPlayerData(p,P_ADMIN_LOGGED,0);cr[p][crAuth]=0;"
+          },
+          {
+            "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+            "line": 73998,
+            "excerpt": "SetPlayerData(p,P_ADMIN,lvl);SetPlayerData(p,P_ADMIN_LOGGED,lvl!=0);"
+          }
+        ]
+      }
+    ],
+    "ownerBinding": {
+      "table": "mirage_owner_binding",
+      "key": "slot=1",
+      "reference": "account_id=accounts.id",
+      "mustAlsoMatchCanonicalOwnerNickname": true,
+      "nicknameAloneGrantsOwner": false,
+      "purchasable": false,
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 73956,
+          "excerpt": "return g_mirage_owner_id>0 && GetPlayerAccountID(p)==g_mirage_owner_id && !strcmp(GetPlayerNameEx(p),\"Russia_Boss\");"
+        },
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/mirage_owner.inc",
+          "line": 10,
+          "excerpt": "&& GetPlayerAccountID(playerid) == g_mirage_owner_id"
+        },
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/mirage_owner.inc",
+          "line": 11,
+          "excerpt": "&& !strcmp(GetPlayerNameEx(playerid), \"Russia_Boss\");"
+        }
+      ]
+    },
+    "prefixes": {
+      "legacy": "accounts.prefix",
+      "club": [
+        "accounts.rp_tag",
+        "accounts.rp_emblems"
+      ],
+      "modernAdminChat": [
+        "accounts.dx_admin_style",
+        "accounts.dx_admin_color",
+        "accounts.dx_admin_tag"
+      ],
+      "world3DLabelIsSeparate": [
+        "accounts.dx_custom_text",
+        "accounts.dx_custom_color",
+        "accounts.dx_custom_enabled"
+      ],
+      "adminChatPrefixGate": "logged + SupremeAuth + dx_admin_style!=0; validated tag 3..14, color index0..5",
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/dx_services.inc",
+          "line": 56,
+          "excerpt": "new length=strlen(tag);if(length<3 || length>14 || tag[0]==' ' || tag[length-1]==' ')return 0;"
+        },
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/dx_services.inc",
+          "line": 72,
+          "excerpt": "if(!IsPlayerLogged(p) || !SupremeAuth(p) || !dxs[p][dxsStyleOwned])return 0;"
+        },
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/dx_services.inc",
+          "line": 75,
+          "excerpt": "format(dest,len,\"%s[%s]{FFFFFF}\",dxsStyleColors[clamp(dxs[p][dxsColor],0,sizeof dxsStyleColors-1)],tag);"
+        },
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/supreme_admin_commands.inc",
+          "line": 124,
+          "excerpt": "new personalPrefix[48];DXAdminPrefix(p,personalPrefix,sizeof personalPrefix);"
+        }
+      ]
+    },
+    "reprimands": {
+      "column": "accounts.admin_warn",
+      "playerWarningsAreSeparate": "accounts.warn",
+      "threeWarningsBehavior": "Старый /awarn на3 вызывает CareerSuspend (только rp_core16/17) и пишет admin_warn=0. Не означает автоматическое удаление купленного rp_admin_rank.",
+      "historyTableGuaranteedByThisAudit": false,
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 54773,
+          "excerpt": "if(warns >= 3)"
+        },
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 54779,
+          "excerpt": "CareerSuspend(to_player);"
+        },
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 54783,
+          "excerpt": "format(fmt_msg, sizeof fmt_msg, \"UPDATE accounts SET admin_warn=%d WHERE id=%d\", warns, uid);"
+        },
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 74371,
+          "excerpt": "new sql[160];format(sql,sizeof sql,\"UPDATE accounts SET rp_core=0 WHERE id=%d AND rp_core IN (16,17)\",GetPlayerAccountID(p));"
+        }
+      ]
+    },
+    "dutySeconds": {
+      "persisted": "accounts.rp_duty_sec",
+      "runningSessionStart": "crShift (не колонка)",
+      "persistEverySecondsWhileShift": 60,
+      "evidence": [
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 74089,
+          "excerpt": "format(q,sizeof q,\"UPDATE accounts SET rp_duty_sec=rp_duty_sec+%d WHERE id=%d\",dt,GetPlayerAccountID(p));"
+        },
+        {
+          "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+          "line": 74100,
+          "excerpt": "if(cr[p][crShift] && now-cr[p][crShift]>=60) CareerDutySave(p);"
+        }
+      ]
+    }
+  },
+  "freshnessAndAuthority": {
+    "onlineColumnIsDefinitive": false,
+    "reasonRU": "StepLogged пишет online=1 при входе. SavePlayerAccount всегда пишет online=0 и вызывается также в PayDay39534, а не только при disconnect9882. При падении сервера возможна и устаревшая единица.",
+    "liveSessionAuthority": "IsPlayerConnected + IsPlayerLogged + GetPlayerAccountID, с новым epoch/nonce на каждое подключение.",
+    "walletAuthorityWhileOnline": "Серверные g_player и журналы незавершённых оплат; DB — сохранённый снимок, не гарантированный realtime. GivePlayerMoneyEx имеет save=false; часть updates async.",
+    "crossTableTransactionalSnapshotGuaranteed": false,
+    "storageEngineReason": "accounts и bank_accounts — MyISAM; blackpass — InnoDB. Транзакция не делает общий снимок MyISAM/InnoDB согласованным.",
+    "miniAppReadOnlyPolicy": "Существующие balances/roles только SELECT проекция с lastObservedAt/source/snapshotStatus. Не писать accounts напрямую: сервер перезапишет кэш, а платежные guards/CAS будут обойдены.",
+    "noHeartbeatAvailableNow": "Для online и sessionAuth возвращать unknown/null, пока серверный bridge не даёт подписанный/защищённый свежий snapshot. Не создавать ложные timestamps из last_login.",
+    "evidence": [
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 72933,
+        "excerpt": "mysql_format(mysql, query, sizeof query, \"UPDATE accounts SET last_ip='%e',last_login=%d, online = 1 WHERE id=%d LIMIT 1\", GetPlayerIpEx(playerid), time, GetPlayerAccountID(playerid));"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 9914,
+        "excerpt": "exp=%d,health=%f,hospital=%d,mute=%d,jail=%d,fmute=%d, last_coords = '%s', last_exit = %d, online = 0 WHERE id=%d LIMIT 1\","
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 39534,
+        "excerpt": "SavePlayerAccount(playerid);"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 9882,
+        "excerpt": "SavePlayerAccount(playerid);"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 51267,
+        "excerpt": "stock GivePlayerMoneyEx(playerid, money, description[]=\"None\", bool:save=true, bool:game_text=true)"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 51280,
+        "excerpt": "if(save)"
+      },
+      {
+        "file": "work/full-donor-20261207/server/expansion-v2/stage/gamemodes/reBR.pwn",
+        "line": 47070,
+        "excerpt": "mysql_format(mysql, query, sizeof query, \"UPDATE accounts SET `%s`=%d WHERE `id`=%d LIMIT 1\", field, value, GetPlayerAccountID(playerid));"
+      }
+    ]
+  },
+  "apiProjectionRecommendations": {
+    "implementationExists": false,
+    "serviceDatabaseAccess": "Отдельный backend, SELECT-only user; браузер/Telegram JS не подключается к MySQL.",
+    "ownerFilter": "WHERE accounts.id=:verifiedLinkedAccountID; клиентский accountId/nickname не источник авторизации.",
+    "allowlistedAccountColumns": [
+      "id",
+      "name",
+      "level",
+      "exp",
+      "money",
+      "bank",
+      "rub",
+      "donate_current",
+      "donate_total",
+      "premium",
+      "premium_date",
+      "dx_vip_floor",
+      "car_slots",
+      "vip_slots",
+      "x2_exp_until",
+      "rp_admin_rank",
+      "rp_admin_bits",
+      "rp_core",
+      "rp_grade",
+      "admin_warn",
+      "dx_admin_style",
+      "dx_admin_color",
+      "dx_admin_tag",
+      "rp_duty_sec"
+    ],
+    "responseGroups": [
+      "account",
+      "progress",
+      "wallet",
+      "bankAccounts",
+      "vip",
+      "battlePass",
+      "adminEntitlements",
+      "snapshot"
+    ],
+    "derivedNotDatabaseColumns": [
+      "progress.nextLevelMinimumExp",
+      "progress.remainingRawExp",
+      "vip.permanentFloor",
+      "vip.effectiveTier",
+      "adminEntitlements.supremeRank",
+      "adminEntitlements.commandCatalog",
+      "snapshot.observedAt",
+      "snapshot.online",
+      "snapshot.sessionAuthorized"
+    ],
+    "readOnlyCommands": "Показывать55 строк каталога /ahelp и условия. Не предоставлять универсальный HTTP executeCommand/RCON endpoint.",
+    "offlineAdminCatalog": "Разделять entitledWhenAuthorized и availableNow; для availableNow необходим runtime PIN-auth и action/target guards, DB их не доказывает.",
+    "missingBlackpassRow": "not_started, без INSERT; действующий сезон вычисляет backend по серверным константам.",
+    "textRendering": "Таблицы имеют разные charset: accounts/bank_accounts utf8mb3, blackpass cp1251. Backend согласует Unicode/UTF8 соединение с DB-драйвером; не декодировать все строки повторно как CP1251. Только Pawn-исходники этого аудита читаются как CP1251. SQL параметризовать, строки HTML-escape, удалить игровые {RRGGBB} из plain text.",
+    "readOnlySQLExamplesNeverExecuted": [
+      "SELECT id,name,level,exp,money,bank,rub,donate_current,premium,premium_date,dx_vip_floor,rp_admin_rank,rp_admin_bits,rp_core,rp_grade,admin_warn FROM accounts WHERE id=:linkedAccountID LIMIT 1",
+      "SELECT id,name,balance,reg_time FROM bank_accounts WHERE uid=:linkedAccountID ORDER BY id LIMIT 8",
+      "SELECT level,exp,premium,claimed_std,claimed_prem,marathon_day,marathon_claimed FROM blackpass WHERE account_id=:linkedAccountID AND season=:currentSeason LIMIT 1"
+    ]
+  },
+  "excludedFieldsNamesOnly": {
+    "authenticationSecrets": [
+      "accounts.password",
+      "accounts.salt",
+      "accounts.AdminPass",
+      "accounts.setting_pin_code",
+      "bank_accounts.pin"
+    ],
+    "privateContactAndNetwork": [
+      "accounts.email",
+      "accounts.setting_phone",
+      "accounts.reg_ip",
+      "accounts.last_ip",
+      "bank_accounts_log.uip"
+    ],
+    "hiddenStaffAndInternalAuthorization": [
+      "accounts.a_secret",
+      "accounts.cmdaccess",
+      "accounts.rp_case"
+    ],
+    "telegramTokenOrLinkColumnInActiveSchemaFound": false,
+    "secretValuesOrHashesExported": false
+  },
+  "actualTableSchemasAllowlist": [
+    {
+      "table": "accounts",
+      "engine": "MyISAM",
+      "collation": "utf8mb3_uca1400_ai_ci",
+      "columns": [
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "id",
+          "ORDINAL_POSITION": "1",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "name",
+          "ORDINAL_POSITION": "2",
+          "COLUMN_TYPE": "varchar(24)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "level",
+          "ORDINAL_POSITION": "7",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "exp",
+          "ORDINAL_POSITION": "8",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "money",
+          "ORDINAL_POSITION": "12",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "bank",
+          "ORDINAL_POSITION": "14",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "admin",
+          "ORDINAL_POSITION": "15",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "prefix",
+          "ORDINAL_POSITION": "21",
+          "COLUMN_TYPE": "varchar(15)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "admin_warn",
+          "ORDINAL_POSITION": "23",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "last_login",
+          "ORDINAL_POSITION": "50",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "last_exit",
+          "ORDINAL_POSITION": "51",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "game_for_day",
+          "ORDINAL_POSITION": "53",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "warn",
+          "ORDINAL_POSITION": "64",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "warn_time",
+          "ORDINAL_POSITION": "65",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "donate_current",
+          "ORDINAL_POSITION": "78",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "donate_total",
+          "ORDINAL_POSITION": "79",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "car_slots",
+          "ORDINAL_POSITION": "84",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "premium",
+          "ORDINAL_POSITION": "86",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "premium_date",
+          "ORDINAL_POSITION": "87",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "rub",
+          "ORDINAL_POSITION": "88",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "online",
+          "ORDINAL_POSITION": "115",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "totalhour",
+          "ORDINAL_POSITION": "116",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "YES",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "helper",
+          "ORDINAL_POSITION": "122",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "coins",
+          "ORDINAL_POSITION": "148",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "premium_time",
+          "ORDINAL_POSITION": "152",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "x2_exp_until",
+          "ORDINAL_POSITION": "178",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "vip_slots",
+          "ORDINAL_POSITION": "179",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "acoins",
+          "ORDINAL_POSITION": "184",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "rp_grade",
+          "ORDINAL_POSITION": "213",
+          "COLUMN_TYPE": "tinyint(3) unsigned",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "rp_core",
+          "ORDINAL_POSITION": "214",
+          "COLUMN_TYPE": "tinyint(3) unsigned",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "rp_first_admin",
+          "ORDINAL_POSITION": "215",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "rp_tag",
+          "ORDINAL_POSITION": "216",
+          "COLUMN_TYPE": "tinyint(3) unsigned",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "rp_emblems",
+          "ORDINAL_POSITION": "217",
+          "COLUMN_TYPE": "tinyint(3) unsigned",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "rp_no_tips",
+          "ORDINAL_POSITION": "218",
+          "COLUMN_TYPE": "tinyint(3) unsigned",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "rp_duty_sec",
+          "ORDINAL_POSITION": "219",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "rp_case",
+          "ORDINAL_POSITION": "220",
+          "COLUMN_TYPE": "varchar(96)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "rp_admin_rank",
+          "ORDINAL_POSITION": "221",
+          "COLUMN_TYPE": "tinyint(3) unsigned",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "rp_admin_bits",
+          "ORDINAL_POSITION": "222",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "dx_vip_floor",
+          "ORDINAL_POSITION": "223",
+          "COLUMN_TYPE": "tinyint(3) unsigned",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "dx_admin_style",
+          "ORDINAL_POSITION": "224",
+          "COLUMN_TYPE": "tinyint(3) unsigned",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "dx_admin_color",
+          "ORDINAL_POSITION": "225",
+          "COLUMN_TYPE": "tinyint(3) unsigned",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "COLUMN_NAME": "dx_admin_tag",
+          "ORDINAL_POSITION": "226",
+          "COLUMN_TYPE": "varchar(15)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        }
+      ],
+      "indexes": [
+        {
+          "TABLE_NAME": "accounts",
+          "INDEX_NAME": "email",
+          "NON_UNIQUE": "1",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "email",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "INDEX_NAME": "house",
+          "NON_UNIQUE": "1",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "house",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "INDEX_NAME": "name",
+          "NON_UNIQUE": "1",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "name",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "INDEX_NAME": "phone",
+          "NON_UNIQUE": "1",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "phone",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "accounts",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        }
+      ]
+    },
+    {
+      "table": "bank_accounts",
+      "engine": "MyISAM",
+      "collation": "utf8mb3_uca1400_ai_ci",
+      "columns": [
+        {
+          "TABLE_NAME": "bank_accounts",
+          "COLUMN_NAME": "id",
+          "ORDINAL_POSITION": "1",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "bank_accounts",
+          "COLUMN_NAME": "uid",
+          "ORDINAL_POSITION": "2",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "bank_accounts",
+          "COLUMN_NAME": "name",
+          "ORDINAL_POSITION": "3",
+          "COLUMN_TYPE": "varchar(21)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "bank_accounts",
+          "COLUMN_NAME": "balance",
+          "ORDINAL_POSITION": "4",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "bank_accounts",
+          "COLUMN_NAME": "reg_time",
+          "ORDINAL_POSITION": "6",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        }
+      ],
+      "indexes": [
+        {
+          "TABLE_NAME": "bank_accounts",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        }
+      ]
+    },
+    {
+      "table": "blackpass",
+      "engine": "InnoDB",
+      "collation": "cp1251_general_ci",
+      "columns": [
+        {
+          "TABLE_NAME": "blackpass",
+          "COLUMN_NAME": "account_id",
+          "ORDINAL_POSITION": "1",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "blackpass",
+          "COLUMN_NAME": "season",
+          "ORDINAL_POSITION": "2",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "blackpass",
+          "COLUMN_NAME": "level",
+          "ORDINAL_POSITION": "3",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "blackpass",
+          "COLUMN_NAME": "exp",
+          "ORDINAL_POSITION": "4",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "blackpass",
+          "COLUMN_NAME": "premium",
+          "ORDINAL_POSITION": "5",
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "blackpass",
+          "COLUMN_NAME": "claimed_std",
+          "ORDINAL_POSITION": "6",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "blackpass",
+          "COLUMN_NAME": "claimed_prem",
+          "ORDINAL_POSITION": "7",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "blackpass",
+          "COLUMN_NAME": "marathon_day",
+          "ORDINAL_POSITION": "8",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "blackpass",
+          "COLUMN_NAME": "marathon_claimed",
+          "ORDINAL_POSITION": "9",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "blackpass",
+          "COLUMN_NAME": "marathon_time",
+          "ORDINAL_POSITION": "10",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "blackpass",
+          "COLUMN_NAME": "tasks_time",
+          "ORDINAL_POSITION": "11",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        }
+      ],
+      "indexes": [
+        {
+          "TABLE_NAME": "blackpass",
+          "INDEX_NAME": "bp_exp",
+          "NON_UNIQUE": "1",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "season",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "blackpass",
+          "INDEX_NAME": "bp_exp",
+          "NON_UNIQUE": "1",
+          "SEQ_IN_INDEX": "2",
+          "COLUMN_NAME": "exp",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "blackpass",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "account_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "blackpass",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "2",
+          "COLUMN_NAME": "season",
+          "INDEX_TYPE": "BTREE"
+        }
+      ]
+    },
+    {
+      "table": "blackpass_tasks",
+      "engine": "InnoDB",
+      "collation": "cp1251_general_ci",
+      "columns": [
+        {
+          "TABLE_NAME": "blackpass_tasks",
+          "COLUMN_NAME": "id",
+          "ORDINAL_POSITION": "1",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "blackpass_tasks",
+          "COLUMN_NAME": "account_id",
+          "ORDINAL_POSITION": "2",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "blackpass_tasks",
+          "COLUMN_NAME": "season",
+          "ORDINAL_POSITION": "3",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "blackpass_tasks",
+          "COLUMN_NAME": "task_id",
+          "ORDINAL_POSITION": "4",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "blackpass_tasks",
+          "COLUMN_NAME": "weekly",
+          "ORDINAL_POSITION": "5",
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "blackpass_tasks",
+          "COLUMN_NAME": "progress",
+          "ORDINAL_POSITION": "6",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "blackpass_tasks",
+          "COLUMN_NAME": "done",
+          "ORDINAL_POSITION": "7",
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "blackpass_tasks",
+          "COLUMN_NAME": "claimed",
+          "ORDINAL_POSITION": "8",
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "blackpass_tasks",
+          "COLUMN_NAME": "issued_at",
+          "ORDINAL_POSITION": "9",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "blackpass_tasks",
+          "COLUMN_NAME": "slot",
+          "ORDINAL_POSITION": "10",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        }
+      ],
+      "indexes": [
+        {
+          "TABLE_NAME": "blackpass_tasks",
+          "INDEX_NAME": "bt_account",
+          "NON_UNIQUE": "1",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "account_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "blackpass_tasks",
+          "INDEX_NAME": "bt_unique",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "account_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "blackpass_tasks",
+          "INDEX_NAME": "bt_unique",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "2",
+          "COLUMN_NAME": "season",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "blackpass_tasks",
+          "INDEX_NAME": "bt_unique",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "3",
+          "COLUMN_NAME": "task_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "blackpass_tasks",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        }
+      ]
+    },
+    {
+      "table": "mirage_owner_binding",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_uca1400_ai_ci",
+      "columns": [
+        {
+          "TABLE_NAME": "mirage_owner_binding",
+          "COLUMN_NAME": "slot",
+          "ORDINAL_POSITION": "1",
+          "COLUMN_TYPE": "tinyint(3) unsigned",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "mirage_owner_binding",
+          "COLUMN_NAME": "account_id",
+          "ORDINAL_POSITION": "2",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        }
+      ],
+      "indexes": [
+        {
+          "TABLE_NAME": "mirage_owner_binding",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "slot",
+          "INDEX_TYPE": "BTREE"
+        }
+      ]
+    },
+    {
+      "table": "rp_admin_purchases",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_uca1400_ai_ci",
+      "columns": [
+        {
+          "TABLE_NAME": "rp_admin_purchases",
+          "COLUMN_NAME": "id",
+          "ORDINAL_POSITION": "1",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "rp_admin_purchases",
+          "COLUMN_NAME": "account_id",
+          "ORDINAL_POSITION": "2",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "rp_admin_purchases",
+          "COLUMN_NAME": "kind",
+          "ORDINAL_POSITION": "3",
+          "COLUMN_TYPE": "tinyint(4)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "rp_admin_purchases",
+          "COLUMN_NAME": "item",
+          "ORDINAL_POSITION": "4",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "rp_admin_purchases",
+          "COLUMN_NAME": "old_rank",
+          "ORDINAL_POSITION": "5",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "rp_admin_purchases",
+          "COLUMN_NAME": "cost",
+          "ORDINAL_POSITION": "6",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "rp_admin_purchases",
+          "COLUMN_NAME": "balance_after",
+          "ORDINAL_POSITION": "7",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "rp_admin_purchases",
+          "COLUMN_NAME": "created_at",
+          "ORDINAL_POSITION": "8",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "EXTRA": ""
+        }
+      ],
+      "indexes": [
+        {
+          "TABLE_NAME": "rp_admin_purchases",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": "0",
+          "SEQ_IN_INDEX": "1",
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        }
+      ]
+    }
+  ],
+  "sourceHashes": {
+    "gamemodes/dx_core.inc": "da72d5179fe76f99bb6ad5a132f2aa54a990dcf718927fc60ce7e0595b53f616",
+    "gamemodes/dx_services.inc": "15031582a55b7619eddb151aa23557e6865d81af8aa7c321ed97a55a83be2eef",
+    "gamemodes/mirage_owner.inc": "ce08676811b229912b24096f67d1033bf39b534de838dffd191814142bcf39db",
+    "gamemodes/reBR.pwn": "d898d951f6622ca8b3736d60f7be8e7e2c91d5905483b6b2e4db4e9965be32b2",
+    "gamemodes/supreme_admin.inc": "ab85c989d8ff389f3173b2c8de0a3bd75352ae042c46920d4b08a5f1a3ffe655",
+    "gamemodes/supreme_admin_commands.inc": "19d58309b85f974664ed0304c92cea8a9e9b1cfc4c2c6f16ea36415b7c62dc86",
+    "gamemodes/supreme_admin_data.inc": "67a3ec69ab6cdcf55bd06f03463ae0e88e7938821e60a74cfaebf5ec3e9258e2",
+    "pawno/include/brblackpass.inc": "080fd8296813ead630822d3fc98ab299329d7d026e3fe2f0bfe159562294fe04",
+    "pawno/include/brblackpassdata.inc": "e5e072fadea6eebf8a4f0922d51bad0753f9c8324111f965db19b89c98cea9ff",
+    "pawno/include/brdonate.inc": "f77d6364198b7431bc1bb4a9ba4d9e67c06c0b5ae258dd8759da4b546007a63b",
+    "pawno/include/brtemp.inc": "e2ff3383ad7a9d73a1f911a443143b3dbe792c749306e4ed01090d88b5d1055d"
+  }
+}

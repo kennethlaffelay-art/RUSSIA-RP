@@ -1,0 +1,50 @@
+{
+  "schema": "rrp-miniapp-role-policy-independent-review-v1",
+  "status": "passed",
+  "reviewedAtUTC": "2026-12-07T22:45:55.108528+00:00",
+  "scope": "Final limited review of startup role verifier, integration ordering and documented limitations; earlier independent game/backend reviews remain historical and unchanged.",
+  "sourceAggregateSHA256": "e11ff86e3ecf35f571c595de393ece270f07a539c0bb4fa5d9979877d52bed58",
+  "rolePolicySHA256": "fdeabdfd73f459189bf56076e2dcbdc51e9f07a5f35ce6cdfb655a45a46062f7",
+  "integrationSHA256": "f5104bce02bd6333eeb97053be7cf881c3dad34a82f5c2c0e094610ad44f46c0",
+  "qualificationReceiptSHA256": "e415c3673994d0c44f593f0189e61a1c4165f2483e5daf263e58329ccb687d4c",
+  "localSQLReceiptSHA256": "f9b46ae96536e8a911bea07047a9d5aa464b5c47442962362ab6931704bad1c6",
+  "qualificationSourceMapMatchedCurrentFiles": true,
+  "completedReviewChecks": [
+    "Inspected exact12-table column SELECT allowlist matching the supplied read-only projection.",
+    "Inspected authenticated CURRENT_USER, CURRENT_ROLE and selected database validation on one leased connection.",
+    "Inspected rejection of visible global privileges other than nongrantable USAGE, schema/table grants, grantable/extra/missing/duplicate column grants and applicable roles.",
+    "Inspected metadata error sanitization and connection release; no SHOW GRANTS or mysql authentication tables are read.",
+    "Reviewed verified startup order: role guard, repository health, then queue start; standalone awaits successful start before opening its loopback HTTP listener.",
+    "Identified that a PUBLIC string filter alone does not establish visibility of inherited PUBLIC grants; root reproduced this with actual limited MariaDB credentials.",
+    "Inspected the bounded fix: SELECT password FROM accounts LIMIT0 must fail with1142/1143, successful access or a different error rejects startup; no password values or player rows are read.",
+    "Reviewed root final23/23 actual MariaDB qualification, including strict-role positive and root/queue/Game/broad/direct/inactive-role/PUBLIC-table-SELECT negatives.",
+    "Reviewed final52/52 Node qualification and current source hashes without repeating the full suite.",
+    "Confirmed README explicitly limits the verifier to visible metadata and a private-column denial canary, requiring a separate authoritative administrator audit."
+  ],
+  "resolvedFinding": {
+    "finding": "Limited information_schema hid PUBLIC table-wide SELECT, so the first metadata-only guard incorrectly accepted the overprivileged fixture.",
+    "resolution": "Explicit zero-row private-column denial probe now rejects that effective broad read, confirmed by root actual MariaDB fixture; broad effective-ACL claims removed."
+  },
+  "qualificationEvidence": {
+    "nodeChecks": 52,
+    "nodeFailures": 0,
+    "actualMariaDBChecks": 23,
+    "allPlayerRowsSynthetic": true,
+    "ownedSQLProcessStopped": true,
+    "productionDatabaseTouched": false
+  },
+  "remainingConcreteCodeBlockers": [],
+  "completeEffectiveDatabaseACLProven": false,
+  "limitations": [
+    "A limited database principal cannot authoritatively prove absence of all inherited PUBLIC writes, proxy/routine privileges or other effective rights through these metadata views. DBA audit remains required during provisioning.",
+    "The single accounts.password LIMIT0 canary does not certify every private column or every table.",
+    "Authenticated host is used to scope metadata; this verifier does not certify72.56.109.163 source restriction or firewall configuration.",
+    "Consumers mounting the exported handler must await successful integration.start as documented.",
+    "Production role creation, production TLS identity/trust, VPS integration and real Telegram/game linking remain unverified and undeployed."
+  ],
+  "earlierReviewsPreserved": true,
+  "additionalTestsStartedByThisFinalReview": false,
+  "reviewerTestProcessesRemaining": false,
+  "remoteChanges": false,
+  "productionDeploymentPerformed": false
+}

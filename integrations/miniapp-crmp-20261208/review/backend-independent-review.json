@@ -1,0 +1,125 @@
+{
+  "schema": "rrp-miniapp-backend-independent-review-v1",
+  "status": "passed",
+  "reviewedAtUTC": "2026-12-07T22:24:04.938901+00:00",
+  "scope": "Independent HTTP/client/auth/IDOR/CSRF/replay/TLS/permission/source review with additional actual localhost HTTP+client+SQLite-memory checks; not production deployment.",
+  "sourceAggregateSHA256": "4c5752ddc3b270364a1c6b95b16c3119b9049bb06f317e223ed9f7a71bc1965e",
+  "reviewedRuntimeSources": {
+    "auth.mjs": "b65b824413efa3d009be56a66cbb0e514c9bb179f210586e6214f5747e81063e",
+    "http-api.mjs": "172bb736a6e5e3a6edd1658205b445c48a5f0c0543d49b97179c171812bd4f0c",
+    "config.mjs": "c603412428a6c46204baf582e9025b5f0a99e68f84b48315eef30073e6a4a298",
+    "store.mjs": "aa9671f18c2ad0c2c70d394c0138f8e7bc9099c6e4b0bf12b593307d753d2348",
+    "queue-worker.mjs": "874315df22a99311c438a372636728f34d3affce2db5feb71147bd0439426163",
+    "queue-protocol.mjs": "08cad5d5f6337b4f71dd180bc113064242e755663d0a5890c955788ea2312ae4",
+    "game-repository.mjs": "f5f9b35581bbe5c6f34f820d4c919f2c3989ead5c9a0a54202d833f7558f21f0",
+    "client-api.js": "b1b9d3d88c649acfe3989aedbcf9d2ee74fe887c049e59efe06a35d543412c82",
+    "integration.mjs": "9159e195529042c0649277a97f9141c2b7c246bff7e575220ae0238fd68aceeb",
+    "standalone.mjs": "da7d1874c41af0990fb712336b06ab8816e42ab6d4ad6e1beb129aa0ac83f6c0",
+    "bridge-schema.sql": "54a72fae9702008605511210d3394b20b169fc01ec6a19b1bbfb63753b8847ef",
+    "miniapp.env.example": "24225db15b6ef1dc1e10bc1267b031114ba00c3babfb9e1745907065b2cdbdcf"
+  },
+  "qualificationReceiptSHA256": "21a32b32743b20bdd9b161d22f2f46362b5b36da39c84e9f2269a48bbbf17822",
+  "qualificationSourceMapMatchedCurrentFiles": true,
+  "qualificationTAP_SHA256": "a7eec640e6ff9de54c698759890403ca09f3c5da8bb200747d4c204336841087",
+  "reviewedAuthorChecks": 44,
+  "reviewedAuthorFailures": 0,
+  "independentCompositionProbe": {
+    "status": "passed",
+    "checks": 9,
+    "actualHTTPHandler": true,
+    "actualClientAdapter": true,
+    "actualSQLiteMemoryStore": true,
+    "allIdentitiesSynthetic": true,
+    "localhostOnly": true,
+    "productionNetworkUsed": false,
+    "names": [
+      "Linked fixture A can read its authenticated account.",
+      "Failed stale Telegram-B switch clears all prior client-A state.",
+      "A subsequent account read is rejected before fetch.",
+      "Failed same-origin identity verification expires the old cookie.",
+      "The old server-side session A is revoked.",
+      "An invalid foreign-origin request cannot clear or revoke a victim session.",
+      "The valid current session still reads after foreign-origin rejection.",
+      "The fixed session remains valid immediately before900seconds.",
+      "The exact900second TTL boundary fails closed and clears client state."
+    ]
+  },
+  "resolvedFindings": [
+    {
+      "severity": "privacy-fail-closed",
+      "finding": "A failed current-Telegram identity verification previously retained old client user/CSRF and cookie session; subsequent reads could show the prior shared-WebView identity.",
+      "resolution": "Client resets before connect and gates reads; same-origin session failure revokes/expires the prior session. Independently verified with actual client+HTTP handler."
+    },
+    {
+      "severity": "concurrent-identity-binding",
+      "finding": "Delayed responses or Set-Cookie from old identity/logout can race a newer identity.",
+      "resolution": "Auth-generation and AbortController guards suppress stale client results; all authenticated API reads as well as writes require the current CSRF binding. Old logout finalization cannot clear a new client generation. Author concurrency tests reviewed."
+    }
+  ],
+  "reviewedSecurityProperties": [
+    "Telegram initData HMAC/freshness/canonical replay validation precede login; malformed or duplicate query keys are rejected,52-bit IDs preserved.",
+    "Opaque256-bit session tokens are hashed in private SQLite and are absent from JSON responses. Cookies are HttpOnly/Secure/Host-only/SameSite Strict with fixed15minute expiry.",
+    "Current identity is validated on each client connect, failures clear prior state, and account switches do not fall back to localStorage ownership.",
+    "Exact HTTPS application Origin is enforced for mutations, foreign Origin rejected, no CORS wildcard or token/OTP URL transport.",
+    "All authenticated requests including GET require matching current X-Rrp-Csrf, preventing old-cookie/new-client read identity confusion.",
+    "Account reads and challenge read/confirm/cancel operations check server-side ownership before returning real game projections.",
+    "Bodies have content-type/size limits; unexpected fields, arbitrary IDs and query parameters are rejected. Errors return fixed codes rather than SQL/secrets/input echoes.",
+    "Frontend renders player text through textContent; API errors are exceptions with no demo or zero-balance substitution.",
+    "Game SQL is static allowlisted parameterized SELECT only; separate bridge pool writes only request/response transport, private SQLite owns link state.",
+    "Wallets and IDs use lossless integer/string handling; online/authentication fields remain unknown rather than trusting accounts.online.",
+    "Distinct64-ASCIIhex bridge/lookup/pepper keys are required, BOT_TOKEN stays backend-only, and public linking requires explicit flag plus healthy queue and fresh signed heartbeat.",
+    "TLS pool factory requires verified DNS identity independent of TCP endpoint, uses CA/system trust and TLS1.2+, rejects unauthenticated/insecure fallback and multiple SQL statements.",
+    "Pinned mysql2 implementation was inspected: credentials are sent after verified secure connection and unsupported TLS fails the handshake.",
+    "Standalone service binds only loopback, has bounded HTTP timeouts/headers and does not serve arbitrary files. Existing bot/static/Caddy source remains an external integration step."
+  ],
+  "dependencyInspection": {
+    "mysql2Version": "3.26.1",
+    "installedTLSCodeSHA256": {
+      "lib/base/connection.js": "3aff6aaa52c4c15aade421c94048c5f1acbe0e22bc547e2f4509335679110044",
+      "lib/commands/client_handshake.js": "ffb19dfcc0de1113df4705e1a373b79c82a5239a37ca041c06be7ce5e7a9f0b2",
+      "lib/tls_secure_context.js": "c7543995b0aa65c85b5fa5bd0f0b7ff02e10fce0e97d5cadaadf4f2b659e380b",
+      "lib/tls_session_cache.js": "c5332c9de378c2990c099d449f7e716b5c3ac8c79d61c42a3bf012b954c8b9a2"
+    },
+    "dependencyAuditReportedVulnerabilities": 0
+  },
+  "localSQLQualificationReviewed": {
+    "receiptSHA256": "2fca6f59b35680f80cd02db6f6e649b5aecfd9757908d21b6ecb871689de81c1",
+    "checks": 15,
+    "actualRestrictedSQLRoles": true,
+    "actualTLSIdentityFixture": true,
+    "actualQueueAndSQLite": true,
+    "allRowsSynthetic": true,
+    "productionDatabaseTouched": false
+  },
+  "privateProvisioningReview": {
+    "generatorSHA256": "eceb4a51937319003556215eeee7e56f62630a0750fa71b29cde12a5d2007393",
+    "reportSHA256": "6efa8e2f01f6379076c021cd7513841297d484b663fc203ee5f1cb3d927cf2ca",
+    "structuralInspectionDelegatedIndependentlyToGameAgent": true,
+    "actualGeneratedSQLAndINIParsedWithoutSecretOutput": true,
+    "columnLevelReadonlySELECTGrants": 12,
+    "bridgeRoleGrants": 4,
+    "totalGRANTStatements": 16,
+    "gameRole": "INSERT requests; SELECT responses, loopback only",
+    "apiQueueRole": "SELECT/DELETE requests; SELECT/INSERT/DELETE responses, VPS only and REQUIRE SSL",
+    "existingGameTableDMLOrALTER": false,
+    "GRANT_OPTIONOrGlobalWildcard": false,
+    "newBridgeDatabaseOnly": true,
+    "passwordsAndKeysDistinctGeneratedPrivately": true,
+    "gameEnabled": false,
+    "apiLinkingEnabled": false,
+    "botTokenAndProductionTLSIdentityStillMissing": true,
+    "liveSQLApplied": false
+  },
+  "remainingConcreteCodeBlockers": [],
+  "limitations": [
+    "Existing production server.mjs, static frontend, Caddy, SSH access and production TLS trust were not available to inspect or deploy.",
+    "Actual Telegram signed production initData, real browser/Telegram-frame cookie behavior and real phone/game linking were not tested.",
+    "Local SQL fixtures use synthetic rows; successful fixture qualification is not evidence that production RO/bridge roles or firewall have been provisioned.",
+    "UI integration must clear previously displayed cards on identity change and use textContent; this review certifies the adapter, not an unavailable existing UI."
+  ],
+  "productionDeploymentPerformed": false,
+  "productionRoleProvisioned": false,
+  "liveFirewallChanged": false,
+  "secretsPrintedOrUploadedByReviewer": false,
+  "remoteChanges": false
+}

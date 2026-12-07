@@ -1,0 +1,66 @@
+--- a/gamemodes/reBR.pwn
++++ b/gamemodes/reBR.pwn
+@@ -2081,7 +2081,7 @@
+ #define GetPlayerAdminWarn(%0)			GetPlayerData(%0, P_ADMIN_WARN)		// количество админ варнов
+ 
+ #define SetPlayerUseTrunk(%0,%1)			SetPlayerData(%0, P_USE_TRUNK,	%1)	// установить ид авто используемого багажника
+-#define SetPlayerLogged(%0,%1)				SetPlayerData(%0, P_LOGGED, %1) 	// установить статус авторизации
++#define SetPlayerLogged(%0,%1) TGLSetLogged(%0,%1)
+ #define SetPlayerChatType(%0,%1)			SetPlayerData(%0, P_CHAT_TYPE, %1) 	// установить тип чата
+ 
+ #define SetPlayerInBiz(%0,%1)				SetPlayerData(%0, P_IN_BUSINESS, %1)	// установить биз в котором находится
+@@ -8647,6 +8647,8 @@
+ #include "rrp_donor_social.inc"
+ #include "rrp_donor_admin.inc"
+ #include "rrp_readonly_v2.inc"
++#include "telegram_bridge.inc"
++public RRP_TelegramBridgeRevision() { return 20261208; }
+ #include "rrp_readonly_qol.inc"
+ 
+ public OnGameModeInit()
+@@ -8985,11 +8987,13 @@
+ 	CreateDynamicMapIcon(AUTORACE_ENTER_POS, 53, -1, 0, 0);
+ 	s_autorace_Main_CPID = CreateDynamicCP(AUTORACE_MAIN_POS-1.0, 1.5, AUTORACE_EXIT_WORLD, AUTORACE_EXIT_INTERIOR);
+     ME_InitWorld();
++    TGLInit(); // Main Game DB remains the first connection.
+ 	return 1;
+ }
+ 
+ public OnGameModeExit()
+ {
++    TGLShutdown();
+     foreach(new rrpPlayer:Player) { RRP_JobsReset(rrpPlayer); RRP_SocialReset(rrpPlayer); }
+     CIShutdown();
+     LIShutdown();
+@@ -9624,6 +9628,7 @@
+ 
+ public OnPlayerConnect(playerid)
+ {
++    TGLSessionChanged(playerid); TGLCooldownArmed[playerid]=false;
+     RRPV2_Reset(playerid,true);
+     RRP_JobsReset(playerid); RRP_SocialReset(playerid,true);
+     ISReset(playerid);
+@@ -9695,6 +9700,7 @@
+ 
+ public OnPlayerDisconnect(playerid, reason)
+ {
++    TGLSessionChanged(playerid);
+     RRPV2_Reset(playerid);
+     RRP_JobsReset(playerid); RRP_SocialReset(playerid);
+     ISReset(playerid);
+@@ -15050,6 +15056,7 @@
+ 
+ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
+ {
++    if(TGLDialog(playerid,dialogid,response))return 1;
+     if(RRPV2_Dialog(playerid,dialogid)) return 1;
+     if(RRP_JobsDialog(playerid,dialogid,response,listitem)) return 1;
+     if(RRP_SocialDialog(playerid,dialogid,response,listitem,inputtext)) return 1;
+@@ -34873,6 +34880,7 @@
+ */
+ public OnPlayerCommandPerformed(playerid, cmd[], params[], result, flags)
+ {
++    if(!strcmp(cmd,"telegram",true))return 1; // Never log a linking command.
+     if ( result == -1 )
+ 		return ShowNotification(playerid, 2, "Введенная вами команда не найдена", 4, " ", "");
+ 	if(result == -1)
