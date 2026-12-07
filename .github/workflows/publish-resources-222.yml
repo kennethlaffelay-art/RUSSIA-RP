@@ -31,6 +31,7 @@ jobs:
         run: |
           signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
           "$signer" verify --verbose --print-certs release-output/RUSSIA-RP-2.2.2.apk > release-output/ci-signature-check.txt
+          cat release-output/ci-signature-check.txt
           python release/2.2.2/verify_signature.py release-output/ci-signature-check.txt
       - name: Publish only after all assets pass readback
         run: python release/2.2.2/publish_assets.py release-output
