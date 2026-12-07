@@ -1,0 +1,85 @@
+name: Publish reviewed RUSSIA RP native graphics update
+on:
+  push:
+    branches: [codex/unified-wake-20261206]
+    paths: [release/2.3.0/**, .github/workflows/publish-render-230.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: russia-rp-render-230
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned decoder
+        run: python -m pip install zstandard==0.25.0
+      - name: Retrieve pinned signed baseline and official verifier
+        run: |
+          mkdir -p .reconstruct/tools .reconstruct/out
+          gh release download russia-rp-v2.2.2 --repo "$GITHUB_REPOSITORY" --pattern 'RUSSIA-RP-2.2.2.apk' --output .reconstruct/base.apk
+          echo '187970f1fec15c4814142d73aeffece8bc7b93abcce2ca7785632695aeec129b  .reconstruct/base.apk' | sha256sum --check
+          test "$(stat -c%s .reconstruct/base.apk)" = 374835940
+          curl --fail --location --retry 3 https://dl.google.com/android/repository/build-tools_r36_linux.zip --output .reconstruct/tools.zip
+          echo 'b0b6376977657e8ad9b969bacf4093601da2c6fb  .reconstruct/tools.zip' | sha1sum --check
+          test "$(stat -c%s .reconstruct/tools.zip)" = 63737259
+          unzip -q .reconstruct/tools.zip -d .reconstruct/tools
+      - name: Reconstruct and verify both exact reviewed signed APKs
+        run: |
+          SIGNER="$(find .reconstruct/tools -path '*/lib/apksigner.jar' -print -quit)"
+          test -n "$SIGNER"
+          python release/2.3.0/reconstruct.py .reconstruct/base.apk .reconstruct/out "$SIGNER"
+      - name: Stage reviewed draft and verify every uploaded asset
+        run: |
+          if gh release view russia-rp-v2.3.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Release already exists; refusing to overwrite artifacts.'
+            exit 1
+          fi
+          gh release create russia-rp-v2.3.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --latest=false --title 'RUSSIA RP 2.3.0 — техническое обновление графики' --notes-file release/2.3.0/notes.txt .reconstruct/out/RUSSIA-RP-2.3.0.apk .reconstruct/out/RUSSIA-RP-2.3.0-compat.apk .reconstruct/out/full-signature-verification.txt .reconstruct/out/compat-signature-verification.txt .reconstruct/out/verification.json release/2.3.0/metadata.json release/2.3.0/qa.json .reconstruct/out/source.zip.enc release/2.3.0/source-backup.json release/2.3.0/RENDER-REPORT.txt release/2.3.0/RECOVERY.txt release/2.3.0/decrypt_source_backup.cjs
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.tag_name == "russia-rp-v2.3.0")' > .reconstruct/draft-release.json
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          paths = [
+              '.reconstruct/out/RUSSIA-RP-2.3.0.apk',
+              '.reconstruct/out/RUSSIA-RP-2.3.0-compat.apk',
+              '.reconstruct/out/full-signature-verification.txt',
+              '.reconstruct/out/compat-signature-verification.txt',
+              '.reconstruct/out/verification.json',
+              'release/2.3.0/metadata.json',
+              'release/2.3.0/qa.json',
+              '.reconstruct/out/source.zip.enc',
+              'release/2.3.0/source-backup.json',
+              'release/2.3.0/RENDER-REPORT.txt',
+              'release/2.3.0/RECOVERY.txt',
+              'release/2.3.0/decrypt_source_backup.cjs',
+          ]
+          expected = {}
+          for name in paths:
+              path = pathlib.Path(name)
+              digest = hashlib.sha256()
+              with path.open('rb') as stream:
+                  for block in iter(lambda: stream.read(1048576), b''):
+                      digest.update(block)
+              expected[path.name] = (path.stat().st_size, 'sha256:' + digest.hexdigest())
+          release = json.loads(pathlib.Path('.reconstruct/draft-release.json').read_text())
+          assert release['draft'] is True and release['prerelease'] is True
+          assert release['tag_name'] == 'russia-rp-v2.3.0'
+          assert release['target_commitish'] == os.environ['GITHUB_SHA']
+          assets = release['assets']
+          assert len(expected) == len(paths) == len(assets) == 12
+          assert {asset['name'] for asset in assets} == set(expected)
+          for asset in assets:
+              assert asset['state'] == 'uploaded'
+              assert (asset['size'], asset.get('digest')) == expected[asset['name']], asset['name']
+          print('Verified all12 draft asset names, byte counts and GitHub SHA256 digests.')
+          PY
+      - name: Publish the completely verified prerelease
+        run: gh release edit russia-rp-v2.3.0 --repo "$GITHUB_REPOSITORY" --draft=false --prerelease --latest=false
