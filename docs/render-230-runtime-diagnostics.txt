@@ -1,0 +1,101 @@
+ОФЛАЙН-ДИАГНОСТИКА НАТИВНОЙ ГРАФИКИ RUSSIA RP
+
+Назначение
+
+diagnose_runtime_stats.py читает уже полученные локальные JSON-статистики.
+Он раздельно показывает установку маршрута, разрешение эффекта, счётчики
+обработки и причины пропуска/отката. Исходные файлы и приложение сохраняются.
+Для запуска достаточно Python3.9+ со стандартной библиотекой, сеть не нужна.
+
+Примеры:
+  python diagnose_runtime_stats.py --scene scene-renderer-status.json
+  python diagnose_runtime_stats.py --renderer renderer-stats.json --scene scene-renderer-status.json --output diagnosis.json
+  python diagnose_runtime_stats.py
+
+--output создаёт новый файл; существующий отчёт не перезаписывается.
+Без входных файлов результат остаётся UNKNOWN. Код0 означает завершённый
+разбор, а не исправную графику. Код2 означает недоступный/некорректный
+указанный JSON либо невозможность создать выходной файл.
+
+Откуда берутся существующие данные
+
+ShadowBridge.persistStatus(Context) сохраняет только сценовую статистику
+во внутреннем getFilesDir(): scene-renderer-status.json. Для обычного
+профиля Android это обычно /data/user/0/com.russiarp.client/files/,
+но путь зависит от профиля пользователя и среды. Сначала пишется временный
+файл, вызывается sync, затем rename. Размер ограничен16KiB.
+
+RenderGameActivity вызывает сохранение в двух точках: перед super.onCreate()
+донорского Activity и один раз после120 успешных swapBuffers(). Это не
+непрерывный журнал. В JSON нет времени снимка: его свежесть UNKNOWN.
+Начальный файл с нулевыми счётчиками может быть первым снимком запуска.
+
+Сценовый JSON получает stockResolution/materials/softShadows/
+softShadowInstallation через существующий ShadowBridge.getStatusJSON().
+Отдельные ранние снимки могут содержать javaInstallSkipped/libraryLoaded/
+failReason, например при недостатке доступной памяти.
+
+Renderer имеет существующие методы RenderGameActivity.getRendererStatsJSON()
+и NativeRenderer.getStatsJSON(session). Автоматического файла с этой
+статистикой в текущем Java-коде нет. --renderer принимает только уже
+сохранённый результат такого вызова. Если его нет, оставьте этот аргумент
+пустым: отсутствие JSON не доказывает неисправность рендера.
+
+Получение данных из внутреннего хранилища должно идти через разрешённый
+диагностический доступ приложения. Эта утилита работает только с локальными
+файлами: извлечение данных с устройства и новые функции APK сюда не входят.
+
+Как читать отчёт
+
+installation=true у stock/materials означает сообщённую установку модуля.
+softShadowHookInstallation.routeInstalled=true означает установленные
+маршруты; softShadows.installation означает только настроенный kernel.
+combined enabled в сценовом корне не заменяет проверку отдельных модулей.
+sceneAdapter отдельно сохраняет общий флаг установки и известную причину
+недоступности Java/native диагностики. При scene-module-unavailable или
+diagnostics-unavailable дочерние счётчики остаются UNKNOWN.
+
+currentPermission=true означает разрешение на момент снимка. Счётчик>0
+означает сообщённую ранее работу. Если enabled=false, а счётчик положителен,
+работа могла происходить до последующего отключения или отката.
+
+framesProcessed — число обработок финального изображения в native renderer.
+upgraded — число успешных выделений увеличенного растра тени.
+improvedPrograms — число принятых изменений программ материалов.
+filtered — число обновлений отфильтрованных карт теней.
+substitutions — число подстановок текстуры в проекцию тени.
+Эти величины имеют разные единицы. Их нельзя складывать как кадры.
+filtered>0 при substitutions=0 ещё не подтверждает использование карты
+в проекции. Установка модуля при всех нулях также не доказывает эффект.
+
+DISABLED_OR_SAFE_FALLBACK_REPORTED: сообщено отключение или защитный откат.
+UNSUPPORTED_OR_PIN_MISMATCH_REPORTED: неподдерживаемый ABI/бинарник/маршрут.
+LAST_REPORTED_CALL_SKIPPED: последняя операция пропущена; это не обязательно
+постоянное отключение. UNKNOWN: данных не хватает либо поле некорректно.
+OTHER_NATIVE_REASON: причина присутствует, но не известна этой версии
+анализатора. Её произвольный текст не копируется в выходной отчёт.
+
+Пределы вывода и конфиденциальность
+
+Инструмент разбирает неподтверждённые self-reported counters. Сам JSON,
+даже с положительными счётчиками, не доказывает физический ARM-кадр,
+видимое улучшение, FPS телефона или настоящий HDR. Число изменённых
+визуально кадров всегда UNKNOWN. Лабораторный JSON можно разобрать, но
+нельзя выдавать такой результат за запуск игры на телефоне.
+
+Читаются только два явно заданных файла, максимум64KiB каждый. Повторы
+ключей, NaN/Infinity, чрезмерная вложенность и неверные типы отвергаются.
+Неизвестные поля, произвольные строки, пути и возможные данные аккаунта
+в отчёт не копируются. Сохраняются только известные флаги/счётчики,
+распознанные коды причин и SHA256 входного JSON. Пароли, игровые аккаунты,
+база сервера и сетевые службы инструменту не требуются.
+
+Проверяемые источники поведения
+
+work/render-upgrade-20261207/native/render_core.cpp:getStatsJSON
+work/render-upgrade-20261207/integration/scene_dispatch.cpp:getStatsJSON
+work/render-upgrade-20261207/materials/material_bridge.cpp:statsJSON
+work/render-upgrade-20261207/shadows/shadow_filter.cpp:stats
+work/render-upgrade-20261207/shadows/shadow_v2.cpp:installationStats
+work/scene-upgrade-20261206/integration/Java/src/main/java/com/russiarp/scene/ShadowBridge.java:persistStatus
+work/scene-upgrade-20261206/integration/Java/src/main/java/com/russiarp/render/RenderGameActivity.java
