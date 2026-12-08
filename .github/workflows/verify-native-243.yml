@@ -1,0 +1,37 @@
+name: Independently rebuild exact RUSSIA RP 2.4.3 ARM libraries on Linux
+on:
+  push:
+    branches: [codex/engine-upgrade-20261208]
+    paths: [.github/workflows/verify-native-243.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rrp-native243-cross-host
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/codex/engine-upgrade-20261208'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Fetch and authenticate official Linux NDK r27d
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rrp-ndk243"
+          curl --fail --location --retry 2 --max-time 300 https://dl.google.com/android/repository/android-ndk-r27d-linux.zip --output "$RUNNER_TEMP/rrp-ndk243/ndk.zip"
+          test "$(stat -c%s "$RUNNER_TEMP/rrp-ndk243/ndk.zip")" = 663956036
+          echo "22105e410cf29afcf163760cc95522b9fb981121  $RUNNER_TEMP/rrp-ndk243/ndk.zip" | sha1sum --check
+          echo "601246087a682d1944e1e16dd85bc6e49560fe8b6d61255be2829178c8ed15d9  $RUNNER_TEMP/rrp-ndk243/ndk.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/rrp-ndk243/ndk.zip" -d "$RUNNER_TEMP/rrp-ndk243"
+      - name: Compile Git-object inputs and compare both exact ARM artifacts
+        run: |
+          set -euo pipefail
+          git show "$GITHUB_SHA:engine/2.4.3/research/cross-host/verify_native.py" > "$RUNNER_TEMP/rrp-ndk243/verify_native.py"
+          python "$RUNNER_TEMP/rrp-ndk243/verify_native.py" --ndk "$RUNNER_TEMP/rrp-ndk243/android-ndk-r27d" --archive "$RUNNER_TEMP/rrp-ndk243/ndk.zip"

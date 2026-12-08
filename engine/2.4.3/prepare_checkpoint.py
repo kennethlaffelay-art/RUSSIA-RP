@@ -21,6 +21,7 @@ def main():
  dep=R/'recovery-dependencies/manifest.json'
  if dep.exists():
   for row in json.loads(dep.read_text('utf8'))['files']:
+   if not row.get('publicText',True):continue
    p=R/row['bundledPath'];b=p.read_bytes();assert len(b)==row['bytes']and sha(b)==row['sha256'];files[row['bundledPath']]=b
  cfg=configparser.ConfigParser();cfg.read(W/'work/unified-launch-20261206/server/private/maze-db.cfg',encoding='utf-8-sig')
  secrets=[cfg['client']['password'].strip('"\'')]

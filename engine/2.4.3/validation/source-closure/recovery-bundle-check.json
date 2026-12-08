@@ -1,0 +1,88 @@
+{
+  "schema": "rrp-render243-small-recovery-bundle-check-v1",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "restore-source-and-historical-layout",
+      "passed": true,
+      "files": 5
+    },
+    {
+      "name": "empty-file-supported",
+      "passed": true
+    },
+    {
+      "name": "nonempty-workspace-refused",
+      "passed": true
+    },
+    {
+      "name": "unsafe-path-refused:../escape",
+      "passed": true
+    },
+    {
+      "name": "unsafe-path-refused:/absolute",
+      "passed": true
+    },
+    {
+      "name": "unsafe-path-refused:work\\bad",
+      "passed": true
+    },
+    {
+      "name": "unsafe-path-refused:C:/outside",
+      "passed": true
+    },
+    {
+      "name": "unsafe-path-refused:work/secret.key",
+      "passed": true
+    },
+    {
+      "name": "unsafe-path-refused:work/null\u0000bad",
+      "passed": true
+    },
+    {
+      "name": "unsafe-path-refused:work/NUL.txt",
+      "passed": true
+    },
+    {
+      "name": "unsafe-path-refused:work/trailing.",
+      "passed": true
+    },
+    {
+      "name": "unsafe-path-refused:work/bad?name",
+      "passed": true
+    },
+    {
+      "name": "unsafe-path-refused:work/line\nbreak",
+      "passed": true
+    },
+    {
+      "name": "corrupt-input-refused-before-write",
+      "passed": true
+    },
+    {
+      "name": "oversized-source-descriptor-refused-before-read",
+      "passed": true
+    },
+    {
+      "name": "NUL-origin-refused-during-plan",
+      "passed": true
+    },
+    {
+      "name": "file-parent-collision-refused-before-first-write",
+      "passed": true
+    }
+  ],
+  "bundledFiles": 22,
+  "newHistoricalFiles": 18,
+  "newHistoricalBytes": 3480406,
+  "allSevenBinaryOrLargeReplayInputsPublicText": false,
+  "manifestSHA256": "3cb236b7f09b826db15f761f828db630b06f3344de080d263e80c9dbcbd1f304",
+  "restoreHelperSHA256": "86a7dd16018b8e06e80b77b503bcda8b4b6b2fba4601b407cf9371c957c2b0a3",
+  "sourceSHA256": "99573068192d852a9dc1e819d1b22bea1d8d97d8c28f96797a9c66076eeb708c",
+  "actualArchiveExtractionPerformed": false,
+  "actualGame": false,
+  "limits": [
+    "Synthetic tiny output copy only under owned validation/source-closure fixtures. No production/source runtime files were restored, overwritten, deleted or executed.",
+    "Full archive layout is checked by manifest and dependency pins; SDK/NDK/JDK/ANGLE/Python packages remain external."
+  ]
+}

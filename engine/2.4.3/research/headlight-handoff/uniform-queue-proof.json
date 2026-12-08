@@ -1,0 +1,722 @@
+{
+  "schema": "rrp-native-produced-light-uniform-queue-handoff-v1",
+  "status": "passed",
+  "createdUTC": "2026-12-08T18:18:35.834927+00:00",
+  "scope": "Same produced native RW/Emu lights pass actual EmuShader::Select, native ES2Shader cache/Select, threaded RQ snapshot and actual native consumer into recorded GL uniform API boundaries.",
+  "sourceBinding": {
+    "work/engine-late-20261208/research/headlight-handoff/probe_uniform_queue.py": "65035b3d887cdae625c90b170d1d08851a3f5faf3e20900a30e63269aae526b8",
+    "work/engine-late-20261208/research/headlight-handoff/probe_handoff.py": "6fafa78db08f891723b5fb85cbf5eee26779edff2b3e8c57988b51133908ce42",
+    "work/engine-late-20261208/research/headlight-handoff/inspect_uniforms.py": "9f67d5dde4cd58391008646c20077a9aa2b6fdedcaeb5b1fc20ee55033582db7"
+  },
+  "artifactBinding": {
+    "frozenRWProof": {
+      "path": "work/engine-late-20261208/research/headlight-handoff/handoff-proof.json",
+      "sha256": "f0e9a4a19e0e9b7c0adb61a5b37ea7cc75b3304f1d5bcc6f0076ee09c2bf7740",
+      "bytes": 57505
+    },
+    "nativeUniformSlices": {
+      "path": "work/engine-late-20261208/research/headlight-handoff/uniform-native-slices.json",
+      "sha256": "5b95ff746a6336e22e5d47322b78d4599a343dd8dc651ceb7384c8de6943da87",
+      "bytes": 76869
+    }
+  },
+  "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+  "cases": [
+    {
+      "name": "initial-sun-three-Q3",
+      "nativeFlags": "0xe062",
+      "selectedEmuPointers": [
+        "0x890300",
+        "0x89036c",
+        "0x8903d8"
+      ],
+      "selectedUniformOracle": {
+        "1": [
+          0.6000000238418579,
+          0.45000001788139343,
+          0.30000001192092896
+        ],
+        "2": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "3": [
+          -0.0,
+          -0.0,
+          0.2
+        ],
+        "4": [
+          0.16875000298023224,
+          0.08437500149011612,
+          0.06749999523162842
+        ],
+        "5": [
+          0.6000000238418579,
+          0.800000011920929,
+          0.0
+        ],
+        "6": [
+          0.3375000059604645,
+          0.2109375,
+          0.08437500149011612
+        ],
+        "7": [
+          -0.800000011920929,
+          0.0,
+          0.6000000238418579
+        ]
+      },
+      "nativeGLBoundaryEvents": [
+        {
+          "API": "glUseProgram",
+          "args": [
+            1234,
+            23,
+            8980288,
+            4
+          ],
+          "nativeLR": "0x262ec8"
+        },
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1001,
+            1,
+            55574552,
+            4
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            0.6000000238418579,
+            0.45000001788139343,
+            0.30000001192092896
+          ],
+          "payloadAddress": "0x3500018"
+        },
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1002,
+            1,
+            55574576,
+            4
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "payloadAddress": "0x3500030"
+        },
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1003,
+            1,
+            55574600,
+            4
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            -0.0,
+            -0.0,
+            0.20000000298023224
+          ],
+          "payloadAddress": "0x3500048"
+        },
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1004,
+            1,
+            55574624,
+            4
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            0.16875000298023224,
+            0.08437500149011612,
+            0.06749999523162842
+          ],
+          "payloadAddress": "0x3500060"
+        },
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1005,
+            1,
+            55574648,
+            4
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            0.6000000238418579,
+            0.800000011920929,
+            0.0
+          ],
+          "payloadAddress": "0x3500078"
+        },
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1006,
+            1,
+            55574672,
+            4
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            0.3375000059604645,
+            0.2109375,
+            0.08437500149011612
+          ],
+          "payloadAddress": "0x3500090"
+        },
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1007,
+            1,
+            55574696,
+            4
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            -0.800000011920929,
+            0.0,
+            0.6000000238418579
+          ],
+          "payloadAddress": "0x35000a8"
+        },
+        {
+          "API": "glVertexAttrib4fv",
+          "args": [
+            3,
+            55574720,
+            55574696,
+            4
+          ],
+          "nativeLR": "0x262fb4",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "uniformIdsUpdated": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "queuedBytes": 212,
+      "queuedSHA256": "163c2c4319f60acabd42be3f646238f25dc5fb622f1e142f3b78f1647ca51962",
+      "sourceAndCachePoisonAfterEnqueue": true,
+      "previousUnusedUniformStateRetainedButFlagsExcludeIt": false,
+      "passed": true
+    },
+    {
+      "name": "unchanged-select",
+      "nativeFlags": "0xe062",
+      "selectedEmuPointers": [
+        "0x890300",
+        "0x89036c",
+        "0x8903d8"
+      ],
+      "selectedUniformOracle": {
+        "1": [
+          0.6000000238418579,
+          0.45000001788139343,
+          0.30000001192092896
+        ],
+        "2": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "3": [
+          -0.0,
+          -0.0,
+          0.2
+        ],
+        "4": [
+          0.16875000298023224,
+          0.08437500149011612,
+          0.06749999523162842
+        ],
+        "5": [
+          0.6000000238418579,
+          0.800000011920929,
+          0.0
+        ],
+        "6": [
+          0.3375000059604645,
+          0.2109375,
+          0.08437500149011612
+        ],
+        "7": [
+          -0.800000011920929,
+          0.0,
+          0.6000000238418579
+        ]
+      },
+      "nativeGLBoundaryEvents": [],
+      "uniformIdsUpdated": [],
+      "queuedBytes": 16,
+      "queuedSHA256": "cb99d21075fb2d27b3a120622830ef9935424d268f8a069a81003b899ea948a5",
+      "sourceAndCachePoisonAfterEnqueue": false,
+      "previousUnusedUniformStateRetainedButFlagsExcludeIt": false,
+      "passed": true
+    },
+    {
+      "name": "updated-attenuation",
+      "nativeFlags": "0xe062",
+      "selectedEmuPointers": [
+        "0x890300",
+        "0x89036c",
+        "0x8903d8"
+      ],
+      "selectedUniformOracle": {
+        "1": [
+          0.6000000238418579,
+          0.45000001788139343,
+          0.30000001192092896
+        ],
+        "2": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "3": [
+          -0.0,
+          -0.0,
+          0.2
+        ],
+        "4": [
+          0.07500000298023224,
+          0.03750000149011612,
+          0.029999999329447746
+        ],
+        "5": [
+          0.6000000238418579,
+          0.800000011920929,
+          0.0
+        ],
+        "6": [
+          0.3375000059604645,
+          0.2109375,
+          0.08437500149011612
+        ],
+        "7": [
+          -0.800000011920929,
+          0.0,
+          0.6000000238418579
+        ]
+      },
+      "nativeGLBoundaryEvents": [
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1004,
+            1,
+            55574776,
+            3
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            0.07500000298023224,
+            0.03750000149011612,
+            0.029999999329447746
+          ],
+          "payloadAddress": "0x35000f8"
+        }
+      ],
+      "uniformIdsUpdated": [
+        4
+      ],
+      "queuedBytes": 40,
+      "queuedSHA256": "471eb3a3b5d589d10a29996582215c89b47014898781422c04999bf16b8243ff",
+      "sourceAndCachePoisonAfterEnqueue": false,
+      "previousUnusedUniformStateRetainedButFlagsExcludeIt": false,
+      "passed": true
+    },
+    {
+      "name": "extras-removed",
+      "nativeFlags": "0x2062",
+      "selectedEmuPointers": [
+        "0x890300"
+      ],
+      "selectedUniformOracle": {
+        "1": [
+          0.6000000238418579,
+          0.45000001788139343,
+          0.30000001192092896
+        ],
+        "2": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "3": [
+          -0.0,
+          -0.0,
+          0.2
+        ]
+      },
+      "nativeGLBoundaryEvents": [],
+      "uniformIdsUpdated": [],
+      "queuedBytes": 16,
+      "queuedSHA256": "cb99d21075fb2d27b3a120622830ef9935424d268f8a069a81003b899ea948a5",
+      "sourceAndCachePoisonAfterEnqueue": false,
+      "previousUnusedUniformStateRetainedButFlagsExcludeIt": true,
+      "passed": true
+    },
+    {
+      "name": "sun-removed-three-extras",
+      "nativeFlags": "0xe062",
+      "selectedEmuPointers": [
+        "0x89036c",
+        "0x8903d8",
+        "0x890444"
+      ],
+      "selectedUniformOracle": {
+        "1": [
+          0.16875000298023224,
+          0.08437500149011612,
+          0.06749999523162842
+        ],
+        "2": [
+          0.6000000238418579,
+          0.800000011920929,
+          0.0
+        ],
+        "3": [
+          -0.12000000476837158,
+          -0.1600000023841858,
+          -0.0
+        ],
+        "4": [
+          0.3375000059604645,
+          0.2109375,
+          0.08437500149011612
+        ],
+        "5": [
+          -0.800000011920929,
+          0.0,
+          0.6000000238418579
+        ],
+        "6": [
+          0.7593749761581421,
+          0.5062500238418579,
+          0.25312501192092896
+        ],
+        "7": [
+          0.0,
+          0.6000000238418579,
+          0.800000011920929
+        ]
+      },
+      "nativeGLBoundaryEvents": [
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1001,
+            1,
+            55574832,
+            3
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            0.16875000298023224,
+            0.08437500149011612,
+            0.06749999523162842
+          ],
+          "payloadAddress": "0x3500130"
+        },
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1002,
+            1,
+            55574856,
+            3
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            0.6000000238418579,
+            0.800000011920929,
+            0.0
+          ],
+          "payloadAddress": "0x3500148"
+        },
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1003,
+            1,
+            55574880,
+            3
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            -0.12000000476837158,
+            -0.1600000113248825,
+            -0.0
+          ],
+          "payloadAddress": "0x3500160"
+        },
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1004,
+            1,
+            55574904,
+            3
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            0.3375000059604645,
+            0.2109375,
+            0.08437500149011612
+          ],
+          "payloadAddress": "0x3500178"
+        },
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1005,
+            1,
+            55574928,
+            3
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            -0.800000011920929,
+            0.0,
+            0.6000000238418579
+          ],
+          "payloadAddress": "0x3500190"
+        },
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1006,
+            1,
+            55574952,
+            3
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            0.7593749761581421,
+            0.5062500238418579,
+            0.25312501192092896
+          ],
+          "payloadAddress": "0x35001a8"
+        },
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1007,
+            1,
+            55574976,
+            3
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            0.0,
+            0.6000000238418579,
+            0.800000011920929
+          ],
+          "payloadAddress": "0x35001c0"
+        }
+      ],
+      "uniformIdsUpdated": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "queuedBytes": 184,
+      "queuedSHA256": "9e9d5b547cb7843ef9af978ee1248223622f98161f1c9480c83d8c8407fb26bf",
+      "sourceAndCachePoisonAfterEnqueue": false,
+      "previousUnusedUniformStateRetainedButFlagsExcludeIt": false,
+      "passed": true
+    },
+    {
+      "name": "quality0-truncation",
+      "nativeFlags": "0x6062",
+      "selectedEmuPointers": [
+        "0x890300",
+        "0x89036c"
+      ],
+      "selectedUniformOracle": {
+        "1": [
+          0.6000000238418579,
+          0.45000001788139343,
+          0.30000001192092896
+        ],
+        "2": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "3": [
+          -0.0,
+          -0.0,
+          0.2
+        ],
+        "4": [
+          0.16875000298023224,
+          0.08437500149011612,
+          0.06749999523162842
+        ],
+        "5": [
+          0.6000000238418579,
+          0.800000011920929,
+          0.0
+        ]
+      },
+      "nativeGLBoundaryEvents": [
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1001,
+            1,
+            55575016,
+            3
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            0.6000000238418579,
+            0.45000001788139343,
+            0.30000001192092896
+          ],
+          "payloadAddress": "0x35001e8"
+        },
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1002,
+            1,
+            55575040,
+            3
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "payloadAddress": "0x3500200"
+        },
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1003,
+            1,
+            55575064,
+            3
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            -0.0,
+            -0.0,
+            0.20000000298023224
+          ],
+          "payloadAddress": "0x3500218"
+        },
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1004,
+            1,
+            55575088,
+            3
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            0.16875000298023224,
+            0.08437500149011612,
+            0.06749999523162842
+          ],
+          "payloadAddress": "0x3500230"
+        },
+        {
+          "API": "glUniform3fv",
+          "args": [
+            1005,
+            1,
+            55575112,
+            3
+          ],
+          "nativeLR": "0x263020",
+          "values": [
+            0.6000000238418579,
+            0.800000011920929,
+            0.0
+          ],
+          "payloadAddress": "0x3500248"
+        }
+      ],
+      "uniformIdsUpdated": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "queuedBytes": 136,
+      "queuedSHA256": "3fb756e96cdfb65cb433a848a20913c60e9a09269f26392ac9601c93bff655a8",
+      "sourceAndCachePoisonAfterEnqueue": false,
+      "previousUnusedUniformStateRetainedButFlagsExcludeIt": true,
+      "passed": true
+    },
+    {
+      "name": "all-removed",
+      "nativeFlags": "0x62",
+      "selectedEmuPointers": [],
+      "selectedUniformOracle": {},
+      "nativeGLBoundaryEvents": [],
+      "uniformIdsUpdated": [],
+      "queuedBytes": 16,
+      "queuedSHA256": "cb99d21075fb2d27b3a120622830ef9935424d268f8a069a81003b899ea948a5",
+      "sourceAndCachePoisonAfterEnqueue": false,
+      "previousUnusedUniformStateRetainedButFlagsExcludeIt": true,
+      "passed": true
+    }
+  ],
+  "caseCount": 7,
+  "VMMapBytes": 67108864,
+  "singleVMReused": true,
+  "actualNativeUniformQueueTransportExecuted": true,
+  "actualGLDriverExecuted": false,
+  "actualGame": false,
+  "hooksInstalled": 0,
+  "explicitAdditionalStubs": [
+    "malloc returns one bounded1MiB queue ring",
+    "OS mutex create/obtain/release, low-spec setting and RQ_CheckThread controlled single-thread model",
+    "memcmp/memcpy/memmove/memset preserve bounded byte semantics, at most4096bytes per call",
+    "__cxa_guard acquire/release use controlled single-thread guard bytes",
+    "glUseProgram/glUniform*/glVertexAttrib API boundaries record arguments, never call a driver"
+  ],
+  "controlledMetadata": [
+    "Native ES2Shader constructor/vtable execute; shader program1234 and uniform locations1001..1007 are synthetic compile-result metadata.",
+    "EmuShader flags are set from actual native ReevaluateLightingFlags; AssignShader/program compilation/lifetime are not executed."
+  ],
+  "limits": [
+    "Extends, does not overwrite, frozen14case source proof. Its identity-root RW synchronization and quality-control stubs remain.",
+    "Native queued payload value copies and recorded consumer arguments are proved; no EGL/driver/Android/Game frame or concurrent ownership proof.",
+    "Removed/truncated light uniform values can remain cached; their current native flags exclude them. This is not a claim that the driver receives explicit zero/reset for every removed slot.",
+    "No live shader program selection/compilation, resource deletion, GL context reset, texture rendering, phone or FPS proof."
+  ]
+}

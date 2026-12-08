@@ -1,0 +1,112 @@
+{
+  "schema": "rrp-native-uniform-independent-energy-oracle-v1",
+  "status": "passed",
+  "createdUTC": "2026-12-08T18:20:12.032558+00:00",
+  "scope": "Separate read-only mathematical cross-check of frozen7stage native RQ uniform observations using input positions/radius/RGB, not VM-produced expected arrays.",
+  "sourceBinding": {
+    "work/engine-late-20261208/research/headlight-handoff/check_uniform_oracle.py": "7a13b000b289c669c3e3470dd775681ce4a93df1ad0ef07f130ea4f682049769",
+    "work/engine-late-20261208/research/headlight-handoff/probe_uniform_queue.py": "65035b3d887cdae625c90b170d1d08851a3f5faf3e20900a30e63269aae526b8"
+  },
+  "artifactBinding": {
+    "nativeQueueProof": {
+      "path": "work/engine-late-20261208/research/headlight-handoff/uniform-queue-proof.json",
+      "sha256": "e8624462c250d3c370a747e617f050b19a07c1b230e86e48ee60764efa171353",
+      "bytes": 18608
+    }
+  },
+  "checks": [
+    {
+      "name": "initial-sun-three-Q3",
+      "independentEnergyAndXYZDirectionMatch": true,
+      "recordedNativeConsumerMatch": true,
+      "selectedUniformIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "name": "unchanged-select",
+      "independentEnergyAndXYZDirectionMatch": true,
+      "recordedNativeConsumerMatch": true,
+      "selectedUniformIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "name": "updated-attenuation",
+      "independentEnergyAndXYZDirectionMatch": true,
+      "recordedNativeConsumerMatch": true,
+      "selectedUniformIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "name": "extras-removed",
+      "independentEnergyAndXYZDirectionMatch": true,
+      "recordedNativeConsumerMatch": true,
+      "selectedUniformIds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "sun-removed-three-extras",
+      "independentEnergyAndXYZDirectionMatch": true,
+      "recordedNativeConsumerMatch": true,
+      "selectedUniformIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "name": "quality0-truncation",
+      "independentEnergyAndXYZDirectionMatch": true,
+      "recordedNativeConsumerMatch": true,
+      "selectedUniformIds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "all-removed",
+      "independentEnergyAndXYZDirectionMatch": true,
+      "recordedNativeConsumerMatch": true,
+      "selectedUniformIds": []
+    }
+  ],
+  "scalarComponentsChecked": 108,
+  "passed": true,
+  "VMRerun": false,
+  "actualGLDriver": false,
+  "limits": [
+    "Single seeded sun-first list ordering and identity-root transforms only; actual world ordering is not established.",
+    "Removed or quality-truncated values can remain cached; only selected active uniforms are compared and current native flags bound their intended use.",
+    "Synthetic compiled-program metadata, named OS/libc/GL-recording stubs and noAssignShader/liveGame limits of the original queue proof remain."
+  ]
+}

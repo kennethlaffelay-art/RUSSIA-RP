@@ -1,0 +1,25 @@
+READ THIS WITH THE FROZEN14-CASE AND7-STAGE RECEIPTS
+
+Both fixtures compose native entry calls explicitly in the harness. They prove
+that data produced by one native stage is accepted and propagated by the next
+actual native stage in the same synthetic memory. They do NOT prove the live
+Game caller scheduling or that one native entry directly calls the next.
+
+In particular snapshot() calls native EmuShader::Select, followed by a separate
+native ES2Shader::Select call from the fixture. The EmuShader->ES2 queue-submission
+CALLER EDGE is not proved here. State-value propagation and the actual native
+queued-copy/consumer instructions are proved under this explicit sequencing.
+
+The shader object, program1234 and synthetic uniform-location table remain
+alive and stable. The poison control changes source EmuLight/cache float data,
+not metadata, resource lifetime or the raw shader pointer carried by the queue.
+
+Current native flags exclude removed/truncated light slots from the intended
+shader family. The one synthetic program may retain previous unused uniform
+values. Without AssignShader, actual program selection and a driver/image test,
+these receipts do NOT prove absence of ghost-light pixels in a live frame.
+
+The primary sun is deliberately first in the seeded RW list. Actual game-world
+list order, hierarchy, camera, concurrent lifetime and all Game/phone behavior
+remain outside scope. This clarification adds no runtime/test changes and
+preserves the original proof and source files.

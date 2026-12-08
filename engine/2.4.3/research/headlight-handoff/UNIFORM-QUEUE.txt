@@ -1,0 +1,35 @@
+NATIVE UNIFORM QUEUE EXTENSION — SEPARATE FROM FROZEN14-CASE RW PROOF
+
+uniform-queue-proof.json executes7 sequential stages in one64MiB ARM64 VM:
+actual native Generate/world-list/EmuLight -> EmuShader::Select -> native
+ES2Shader vector cache/Select -> threaded RQ opcode17 copy -> native
+rqSelectShader consumer -> recorded glUniform3fv API arguments.
+
+Native ES2Shader and RenderQueue constructors execute. Program1234 and
+uniform locations1001..1007 are controlled compile-result metadata; neither
+AssignShader, shader compilation, glGetUniformLocation nor a GL driver runs.
+Queue malloc, mutex, RQ_CheckThread and static C++ guards are explicit bounded
+single-thread stubs. Standard byte memory operations preserve their usual
+semantics within4096bytes. Prior identity-root RWsync/quality stubs remain.
+
+Native constants:1primaryRGB,2primaryDir,3primaryBackDir=-.2*primaryDir,
+4secondRGB,5secondDir,6thirdRGB,7thirdDir. The test uses three distinct XYZ
+directions and colors. check_uniform_oracle.py independently derives RGB from
+input distance/radius:1.5*(1-distance/radius)^2*RGB, then checks both native
+source cache values and recorded RQ consumer values. This supplements the
+axis-aligned14-case proof without editing it.
+
+Stages: initial sun+3extras quality3; unchanged; changed first attenuation;
+extras removed; sun removed; quality0 truncation; all removed. Initial command
+copies212bytes; unchanged and removal cases can emit16byte header/terminator
+only. Source EmuLights and ES2 cache are poisoned AFTER first enqueue; queued
+bytes and native consumer RGB/direction remain the previous copied values.
+
+Sun-first ordering is explicitly seeded. No actual game-world list ordering
+is claimed. Removing/truncating lights does not necessarily zero every old
+uniform cache: current native flags exclude those slots, while unchanged
+values can remain in the synthetic program/cache. No real shader-program
+switching, resource deletion, context reset or concurrency/lifetime is proved.
+
+These are research receipts. Shipped runtime, release assets,14-case proof,
+QA seals and APK files remain unchanged. No image/FPS/phone/Game-frame claim.

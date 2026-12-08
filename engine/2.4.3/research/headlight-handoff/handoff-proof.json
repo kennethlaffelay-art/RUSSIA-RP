@@ -1,0 +1,2217 @@
+{
+  "schema": "rrp-native-RW-world-to-EmuLight-handoff-v1",
+  "status": "passed",
+  "createdUTC": "2026-12-08T18:10:53.755194+00:00",
+  "scope": "Actual ARM64 native Generate/AddExtra -> synthetic RW world directional list traversal -> emu_glLightfv/GetLight -> ReevaluateLightingFlags/type indices in one bounded VM.",
+  "sourceBinding": {
+    "work/engine-late-20261208/research/headlight-handoff/probe_handoff.py": "6fafa78db08f891723b5fb85cbf5eee26779edff2b3e8c57988b51133908ce42",
+    "work/engine-upgrade-20261208/lighting/headlights/verify_native_abi.py": "d853847be4aabcc28a59e2eb4e938c67463c190a439b4dc41cbafae251cee41c",
+    "work/engine-upgrade-20261208/lighting/headlight-energy-research/verify_energy.py": "e21d06fe9c37e249913b60874f588a4a05645827373ea475f673eb1e9b3d099a"
+  },
+  "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+  "GameEntrySource": "outputs/RUSSIA-RP-2.4.3.apk!lib/arm64-v8a/libGame.so",
+  "artifactBinding": {
+    "priorNativeStaticProof": {
+      "path": "work/engine-upgrade-20261208/lighting/headlight-energy-research/energy-static-proof.json",
+      "sha256": "8460b0dba32e039c49d9ca630130e67fe73d906c62e8ddffb9eb9e3ce73b0215",
+      "bytes": 1238027
+    },
+    "nativeSliceInspection": {
+      "path": "work/engine-late-20261208/research/headlight-handoff/native-slices.json",
+      "sha256": "1e6eaa729453e46174b0761e27c296a4dc1ba76bea0e1f0d41b34072fa1ea5dd",
+      "bytes": 43449
+    }
+  },
+  "cases": [
+    {
+      "name": "zero",
+      "nativeGeneratedRWCount": 0,
+      "RW": [],
+      "activeEmuLights": [],
+      "flags": "0x62",
+      "directionalMask": "0x0",
+      "selectedNativeTypeIndexSlots": [],
+      "qualityControlled": 3,
+      "areaControlled": 0,
+      "lightMask": 1,
+      "nativeCalls": {
+        "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity": 1,
+        "_Z33_rwOpenGLLightsGlobalLightsEnable11RpLightFlag": 1,
+        "_Z8GetLightj": 16,
+        "_ZN9EmuShader23ReevaluateLightingFlagsEb": 1
+      },
+      "stubAndEmuInputEvents": [],
+      "removeAndRewalkKeptOnlySun": true,
+      "passed": true
+    },
+    {
+      "name": "point-quarter",
+      "nativeGeneratedRWCount": 1,
+      "RW": [
+        {
+          "slot": 0,
+          "rgb": [
+            0.5062499642372131,
+            0.3375000059604645,
+            0.16875000298023224
+          ],
+          "frameAt": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        }
+      ],
+      "activeEmuLights": [
+        {
+          "index": 1,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.7593749761581421,
+            0.5062500238418579,
+            0.25312501192092896,
+            0.0
+          ],
+          "position": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        }
+      ],
+      "flags": "0x2062",
+      "directionalMask": "0x2000",
+      "selectedNativeTypeIndexSlots": [
+        1
+      ],
+      "qualityControlled": 3,
+      "areaControlled": 0,
+      "lightMask": 1,
+      "nativeCalls": {
+        "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity": 1,
+        "_Z26AddAnExtraDirectionalLightP7RpWorldffffff": 1,
+        "_Z15RpLightSetColorP7RpLightPK10RwRGBAReal": 1,
+        "_Z33_rwOpenGLLightsGlobalLightsEnable11RpLightFlag": 1,
+        "_Z13RwFrameGetLTMP7RwFrame": 1,
+        "_Z13emu_glLightfvjjPKf": 4,
+        "_Z22GetCurrentObjectMatrixv": 1,
+        "_Z12emu_glEnablej": 1,
+        "_Z8GetLightj": 19,
+        "_ZN9EmuShader23ReevaluateLightingFlagsEb": 1
+      },
+      "stubAndEmuInputEvents": [
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1203",
+          "input": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1201",
+          "input": [
+            0.5062499642372131,
+            0.3375000059604645,
+            0.16875000298023224,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        }
+      ],
+      "removeAndRewalkKeptOnlySun": true,
+      "passed": true
+    },
+    {
+      "name": "point-half",
+      "nativeGeneratedRWCount": 1,
+      "RW": [
+        {
+          "slot": 0,
+          "rgb": [
+            0.22499999403953552,
+            0.15000000596046448,
+            0.07500000298023224
+          ],
+          "frameAt": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        }
+      ],
+      "activeEmuLights": [
+        {
+          "index": 1,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.3374999761581421,
+            0.22500000894069672,
+            0.11250000447034836,
+            0.0
+          ],
+          "position": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        }
+      ],
+      "flags": "0x2062",
+      "directionalMask": "0x2000",
+      "selectedNativeTypeIndexSlots": [
+        1
+      ],
+      "qualityControlled": 3,
+      "areaControlled": 0,
+      "lightMask": 1,
+      "nativeCalls": {
+        "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity": 1,
+        "_Z26AddAnExtraDirectionalLightP7RpWorldffffff": 1,
+        "_Z15RpLightSetColorP7RpLightPK10RwRGBAReal": 1,
+        "_Z33_rwOpenGLLightsGlobalLightsEnable11RpLightFlag": 1,
+        "_Z13RwFrameGetLTMP7RwFrame": 1,
+        "_Z13emu_glLightfvjjPKf": 4,
+        "_Z22GetCurrentObjectMatrixv": 1,
+        "_Z12emu_glEnablej": 1,
+        "_Z8GetLightj": 19,
+        "_ZN9EmuShader23ReevaluateLightingFlagsEb": 1
+      },
+      "stubAndEmuInputEvents": [
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1203",
+          "input": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1201",
+          "input": [
+            0.22499999403953552,
+            0.15000000596046448,
+            0.07500000298023224,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        }
+      ],
+      "removeAndRewalkKeptOnlySun": true,
+      "passed": true
+    },
+    {
+      "name": "point-threequarters",
+      "nativeGeneratedRWCount": 1,
+      "RW": [
+        {
+          "slot": 0,
+          "rgb": [
+            0.05624999850988388,
+            0.03750000149011612,
+            0.01875000074505806
+          ],
+          "frameAt": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        }
+      ],
+      "activeEmuLights": [
+        {
+          "index": 1,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.08437499403953552,
+            0.05625000223517418,
+            0.02812500111758709,
+            0.0
+          ],
+          "position": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        }
+      ],
+      "flags": "0x2062",
+      "directionalMask": "0x2000",
+      "selectedNativeTypeIndexSlots": [
+        1
+      ],
+      "qualityControlled": 3,
+      "areaControlled": 0,
+      "lightMask": 1,
+      "nativeCalls": {
+        "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity": 1,
+        "_Z26AddAnExtraDirectionalLightP7RpWorldffffff": 1,
+        "_Z15RpLightSetColorP7RpLightPK10RwRGBAReal": 1,
+        "_Z33_rwOpenGLLightsGlobalLightsEnable11RpLightFlag": 1,
+        "_Z13RwFrameGetLTMP7RwFrame": 1,
+        "_Z13emu_glLightfvjjPKf": 4,
+        "_Z22GetCurrentObjectMatrixv": 1,
+        "_Z12emu_glEnablej": 1,
+        "_Z8GetLightj": 19,
+        "_ZN9EmuShader23ReevaluateLightingFlagsEb": 1
+      },
+      "stubAndEmuInputEvents": [
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1203",
+          "input": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1201",
+          "input": [
+            0.05624999850988388,
+            0.03750000149011612,
+            0.01875000074505806,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        }
+      ],
+      "removeAndRewalkKeptOnlySun": true,
+      "passed": true
+    },
+    {
+      "name": "at-origin",
+      "nativeGeneratedRWCount": 0,
+      "RW": [],
+      "activeEmuLights": [],
+      "flags": "0x62",
+      "directionalMask": "0x0",
+      "selectedNativeTypeIndexSlots": [],
+      "qualityControlled": 3,
+      "areaControlled": 0,
+      "lightMask": 1,
+      "nativeCalls": {
+        "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity": 1,
+        "_Z33_rwOpenGLLightsGlobalLightsEnable11RpLightFlag": 1,
+        "_Z8GetLightj": 16,
+        "_ZN9EmuShader23ReevaluateLightingFlagsEb": 1
+      },
+      "stubAndEmuInputEvents": [],
+      "removeAndRewalkKeptOnlySun": true,
+      "passed": true
+    },
+    {
+      "name": "beam-center",
+      "nativeGeneratedRWCount": 1,
+      "RW": [
+        {
+          "slot": 0,
+          "rgb": [
+            0.22499999403953552,
+            0.15000000596046448,
+            0.07500000298023224
+          ],
+          "frameAt": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        }
+      ],
+      "activeEmuLights": [
+        {
+          "index": 1,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.3374999761581421,
+            0.22500000894069672,
+            0.11250000447034836,
+            0.0
+          ],
+          "position": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        }
+      ],
+      "flags": "0x2062",
+      "directionalMask": "0x2000",
+      "selectedNativeTypeIndexSlots": [
+        1
+      ],
+      "qualityControlled": 3,
+      "areaControlled": 0,
+      "lightMask": 1,
+      "nativeCalls": {
+        "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity": 1,
+        "_Z26AddAnExtraDirectionalLightP7RpWorldffffff": 1,
+        "_Z15RpLightSetColorP7RpLightPK10RwRGBAReal": 1,
+        "_Z33_rwOpenGLLightsGlobalLightsEnable11RpLightFlag": 1,
+        "_Z13RwFrameGetLTMP7RwFrame": 1,
+        "_Z13emu_glLightfvjjPKf": 4,
+        "_Z22GetCurrentObjectMatrixv": 1,
+        "_Z12emu_glEnablej": 1,
+        "_Z8GetLightj": 19,
+        "_ZN9EmuShader23ReevaluateLightingFlagsEb": 1
+      },
+      "stubAndEmuInputEvents": [
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1203",
+          "input": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1201",
+          "input": [
+            0.22499999403953552,
+            0.15000000596046448,
+            0.07500000298023224,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        }
+      ],
+      "removeAndRewalkKeptOnlySun": true,
+      "passed": true
+    },
+    {
+      "name": "beam-away",
+      "nativeGeneratedRWCount": 0,
+      "RW": [],
+      "activeEmuLights": [],
+      "flags": "0x62",
+      "directionalMask": "0x0",
+      "selectedNativeTypeIndexSlots": [],
+      "qualityControlled": 3,
+      "areaControlled": 0,
+      "lightMask": 1,
+      "nativeCalls": {
+        "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity": 1,
+        "_Z33_rwOpenGLLightsGlobalLightsEnable11RpLightFlag": 1,
+        "_Z8GetLightj": 16,
+        "_ZN9EmuShader23ReevaluateLightingFlagsEb": 1
+      },
+      "stubAndEmuInputEvents": [],
+      "removeAndRewalkKeptOnlySun": true,
+      "passed": true
+    },
+    {
+      "name": "beam-cone-boundary",
+      "nativeGeneratedRWCount": 0,
+      "RW": [],
+      "activeEmuLights": [],
+      "flags": "0x62",
+      "directionalMask": "0x0",
+      "selectedNativeTypeIndexSlots": [],
+      "qualityControlled": 3,
+      "areaControlled": 0,
+      "lightMask": 1,
+      "nativeCalls": {
+        "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity": 1,
+        "_Z33_rwOpenGLLightsGlobalLightsEnable11RpLightFlag": 1,
+        "_Z8GetLightj": 16,
+        "_ZN9EmuShader23ReevaluateLightingFlagsEb": 1
+      },
+      "stubAndEmuInputEvents": [],
+      "removeAndRewalkKeptOnlySun": true,
+      "passed": true
+    },
+    {
+      "name": "outdoor-two-slot-selection",
+      "nativeGeneratedRWCount": 2,
+      "RW": [
+        {
+          "slot": 0,
+          "rgb": [
+            0.22499999403953552,
+            0.15000000596046448,
+            0.07500000298023224
+          ],
+          "frameAt": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        },
+        {
+          "slot": 1,
+          "rgb": [
+            0.10000000149011612,
+            0.05000000074505806,
+            0.02500000037252903
+          ],
+          "frameAt": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        }
+      ],
+      "activeEmuLights": [
+        {
+          "index": 1,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.3374999761581421,
+            0.22500000894069672,
+            0.11250000447034836,
+            0.0
+          ],
+          "position": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        },
+        {
+          "index": 2,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.15000000596046448,
+            0.07500000298023224,
+            0.03750000149011612,
+            0.0
+          ],
+          "position": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        }
+      ],
+      "flags": "0x6062",
+      "directionalMask": "0x6000",
+      "selectedNativeTypeIndexSlots": [
+        1,
+        2
+      ],
+      "qualityControlled": 3,
+      "areaControlled": 0,
+      "lightMask": 1,
+      "nativeCalls": {
+        "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity": 1,
+        "_Z26AddAnExtraDirectionalLightP7RpWorldffffff": 3,
+        "_Z15RpLightSetColorP7RpLightPK10RwRGBAReal": 3,
+        "_Z33_rwOpenGLLightsGlobalLightsEnable11RpLightFlag": 1,
+        "_Z13RwFrameGetLTMP7RwFrame": 2,
+        "_Z13emu_glLightfvjjPKf": 8,
+        "_Z22GetCurrentObjectMatrixv": 2,
+        "_Z12emu_glEnablej": 2,
+        "_Z8GetLightj": 22,
+        "_ZN9EmuShader23ReevaluateLightingFlagsEb": 1
+      },
+      "stubAndEmuInputEvents": [
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        },
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        },
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1203",
+          "input": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1201",
+          "input": [
+            0.22499999403953552,
+            0.15000000596046448,
+            0.07500000298023224,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1203",
+          "input": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1201",
+          "input": [
+            0.10000000149011612,
+            0.05000000074505806,
+            0.02500000037252903,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        }
+      ],
+      "removeAndRewalkKeptOnlySun": true,
+      "passed": true
+    },
+    {
+      "name": "indoor-three-slot-selection",
+      "nativeGeneratedRWCount": 3,
+      "RW": [
+        {
+          "slot": 0,
+          "rgb": [
+            0.05000000074505806,
+            0.02500000037252903,
+            0.02500000037252903
+          ],
+          "frameAt": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        },
+        {
+          "slot": 1,
+          "rgb": [
+            0.10000000149011612,
+            0.05000000074505806,
+            0.02500000037252903
+          ],
+          "frameAt": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        },
+        {
+          "slot": 2,
+          "rgb": [
+            0.22499999403953552,
+            0.15000000596046448,
+            0.07500000298023224
+          ],
+          "frameAt": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        }
+      ],
+      "activeEmuLights": [
+        {
+          "index": 1,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.07500000298023224,
+            0.03750000149011612,
+            0.03750000149011612,
+            0.0
+          ],
+          "position": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        },
+        {
+          "index": 2,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.15000000596046448,
+            0.07500000298023224,
+            0.03750000149011612,
+            0.0
+          ],
+          "position": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        },
+        {
+          "index": 3,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.3374999761581421,
+            0.22500000894069672,
+            0.11250000447034836,
+            0.0
+          ],
+          "position": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        }
+      ],
+      "flags": "0xe062",
+      "directionalMask": "0xe000",
+      "selectedNativeTypeIndexSlots": [
+        1,
+        2,
+        3
+      ],
+      "qualityControlled": 3,
+      "areaControlled": 1,
+      "lightMask": 1,
+      "nativeCalls": {
+        "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity": 1,
+        "_Z26AddAnExtraDirectionalLightP7RpWorldffffff": 3,
+        "_Z15RpLightSetColorP7RpLightPK10RwRGBAReal": 3,
+        "_Z33_rwOpenGLLightsGlobalLightsEnable11RpLightFlag": 1,
+        "_Z13RwFrameGetLTMP7RwFrame": 3,
+        "_Z13emu_glLightfvjjPKf": 12,
+        "_Z22GetCurrentObjectMatrixv": 3,
+        "_Z12emu_glEnablej": 3,
+        "_Z8GetLightj": 25,
+        "_ZN9EmuShader23ReevaluateLightingFlagsEb": 1
+      },
+      "stubAndEmuInputEvents": [
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        },
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        },
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1203",
+          "input": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1201",
+          "input": [
+            0.05000000074505806,
+            0.02500000037252903,
+            0.02500000037252903,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1203",
+          "input": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1201",
+          "input": [
+            0.10000000149011612,
+            0.05000000074505806,
+            0.02500000037252903,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 3,
+          "parameter": "0x1203",
+          "input": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 3,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 3,
+          "parameter": "0x1201",
+          "input": [
+            0.22499999403953552,
+            0.15000000596046448,
+            0.07500000298023224,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 3,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        }
+      ],
+      "removeAndRewalkKeptOnlySun": true,
+      "passed": true
+    },
+    {
+      "name": "sun-plus-outdoor-two",
+      "nativeGeneratedRWCount": 2,
+      "RW": [
+        {
+          "slot": 0,
+          "rgb": [
+            0.07500000298023224,
+            0.05000000074505806,
+            0.02500000037252903
+          ],
+          "frameAt": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        },
+        {
+          "slot": 1,
+          "rgb": [
+            0.20000000298023224,
+            0.10000000149011612,
+            0.05000000074505806
+          ],
+          "frameAt": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        }
+      ],
+      "activeEmuLights": [
+        {
+          "index": 0,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.6000000238418579,
+            0.45000001788139343,
+            0.30000001192092896,
+            1.5
+          ],
+          "position": [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        },
+        {
+          "index": 1,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.11250000447034836,
+            0.07500000298023224,
+            0.03750000149011612,
+            0.0
+          ],
+          "position": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        },
+        {
+          "index": 2,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.30000001192092896,
+            0.15000000596046448,
+            0.07500000298023224,
+            0.0
+          ],
+          "position": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        }
+      ],
+      "flags": "0xe062",
+      "directionalMask": "0xe000",
+      "selectedNativeTypeIndexSlots": [
+        0,
+        1,
+        2
+      ],
+      "qualityControlled": 3,
+      "areaControlled": 0,
+      "lightMask": 1,
+      "nativeCalls": {
+        "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity": 1,
+        "_Z26AddAnExtraDirectionalLightP7RpWorldffffff": 2,
+        "_Z15RpLightSetColorP7RpLightPK10RwRGBAReal": 2,
+        "_Z33_rwOpenGLLightsGlobalLightsEnable11RpLightFlag": 1,
+        "_Z13RwFrameGetLTMP7RwFrame": 3,
+        "_Z13emu_glLightfvjjPKf": 12,
+        "_Z22GetCurrentObjectMatrixv": 3,
+        "_Z12emu_glEnablej": 3,
+        "_Z8GetLightj": 25,
+        "_ZN9EmuShader23ReevaluateLightingFlagsEb": 1
+      },
+      "stubAndEmuInputEvents": [
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        },
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 0,
+          "parameter": "0x1203",
+          "input": [
+            -0.0,
+            -0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 0,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 0,
+          "parameter": "0x1201",
+          "input": [
+            0.4000000059604645,
+            0.30000001192092896,
+            0.20000000298023224,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 0,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1203",
+          "input": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1201",
+          "input": [
+            0.07500000298023224,
+            0.05000000074505806,
+            0.02500000037252903,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1203",
+          "input": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1201",
+          "input": [
+            0.20000000298023224,
+            0.10000000149011612,
+            0.05000000074505806,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        }
+      ],
+      "removeAndRewalkKeptOnlySun": true,
+      "passed": true
+    },
+    {
+      "name": "sun-plus-indoor-three-quality3",
+      "nativeGeneratedRWCount": 3,
+      "RW": [
+        {
+          "slot": 0,
+          "rgb": [
+            0.05000000074505806,
+            0.02500000037252903,
+            0.02500000037252903
+          ],
+          "frameAt": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        },
+        {
+          "slot": 1,
+          "rgb": [
+            0.10000000149011612,
+            0.05000000074505806,
+            0.02500000037252903
+          ],
+          "frameAt": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        },
+        {
+          "slot": 2,
+          "rgb": [
+            0.22499999403953552,
+            0.15000000596046448,
+            0.07500000298023224
+          ],
+          "frameAt": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        }
+      ],
+      "activeEmuLights": [
+        {
+          "index": 0,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.6000000238418579,
+            0.45000001788139343,
+            0.30000001192092896,
+            1.5
+          ],
+          "position": [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        },
+        {
+          "index": 1,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.07500000298023224,
+            0.03750000149011612,
+            0.03750000149011612,
+            0.0
+          ],
+          "position": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        },
+        {
+          "index": 2,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.15000000596046448,
+            0.07500000298023224,
+            0.03750000149011612,
+            0.0
+          ],
+          "position": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        },
+        {
+          "index": 3,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.3374999761581421,
+            0.22500000894069672,
+            0.11250000447034836,
+            0.0
+          ],
+          "position": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        }
+      ],
+      "flags": "0xe062",
+      "directionalMask": "0xe000",
+      "selectedNativeTypeIndexSlots": [
+        0,
+        1,
+        2
+      ],
+      "qualityControlled": 3,
+      "areaControlled": 1,
+      "lightMask": 1,
+      "nativeCalls": {
+        "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity": 1,
+        "_Z26AddAnExtraDirectionalLightP7RpWorldffffff": 3,
+        "_Z15RpLightSetColorP7RpLightPK10RwRGBAReal": 3,
+        "_Z33_rwOpenGLLightsGlobalLightsEnable11RpLightFlag": 1,
+        "_Z13RwFrameGetLTMP7RwFrame": 4,
+        "_Z13emu_glLightfvjjPKf": 16,
+        "_Z22GetCurrentObjectMatrixv": 4,
+        "_Z12emu_glEnablej": 4,
+        "_Z8GetLightj": 28,
+        "_ZN9EmuShader23ReevaluateLightingFlagsEb": 1
+      },
+      "stubAndEmuInputEvents": [
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        },
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        },
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 0,
+          "parameter": "0x1203",
+          "input": [
+            -0.0,
+            -0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 0,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 0,
+          "parameter": "0x1201",
+          "input": [
+            0.4000000059604645,
+            0.30000001192092896,
+            0.20000000298023224,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 0,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1203",
+          "input": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1201",
+          "input": [
+            0.05000000074505806,
+            0.02500000037252903,
+            0.02500000037252903,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1203",
+          "input": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1201",
+          "input": [
+            0.10000000149011612,
+            0.05000000074505806,
+            0.02500000037252903,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 3,
+          "parameter": "0x1203",
+          "input": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 3,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 3,
+          "parameter": "0x1201",
+          "input": [
+            0.22499999403953552,
+            0.15000000596046448,
+            0.07500000298023224,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 3,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        }
+      ],
+      "removeAndRewalkKeptOnlySun": true,
+      "passed": true
+    },
+    {
+      "name": "sun-plus-indoor-three-quality0",
+      "nativeGeneratedRWCount": 3,
+      "RW": [
+        {
+          "slot": 0,
+          "rgb": [
+            0.05000000074505806,
+            0.02500000037252903,
+            0.02500000037252903
+          ],
+          "frameAt": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        },
+        {
+          "slot": 1,
+          "rgb": [
+            0.10000000149011612,
+            0.05000000074505806,
+            0.02500000037252903
+          ],
+          "frameAt": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        },
+        {
+          "slot": 2,
+          "rgb": [
+            0.22499999403953552,
+            0.15000000596046448,
+            0.07500000298023224
+          ],
+          "frameAt": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        }
+      ],
+      "activeEmuLights": [
+        {
+          "index": 0,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.6000000238418579,
+            0.45000001788139343,
+            0.30000001192092896,
+            1.5
+          ],
+          "position": [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        },
+        {
+          "index": 1,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.07500000298023224,
+            0.03750000149011612,
+            0.03750000149011612,
+            0.0
+          ],
+          "position": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        },
+        {
+          "index": 2,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.15000000596046448,
+            0.07500000298023224,
+            0.03750000149011612,
+            0.0
+          ],
+          "position": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        },
+        {
+          "index": 3,
+          "enabled": true,
+          "dirty": true,
+          "ambient": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "diffuse": [
+            0.3374999761581421,
+            0.22500000894069672,
+            0.11250000447034836,
+            0.0
+          ],
+          "position": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "spotCutoff": 180.0
+        }
+      ],
+      "flags": "0x6062",
+      "directionalMask": "0x6000",
+      "selectedNativeTypeIndexSlots": [
+        0,
+        1
+      ],
+      "qualityControlled": 0,
+      "areaControlled": 1,
+      "lightMask": 1,
+      "nativeCalls": {
+        "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity": 1,
+        "_Z26AddAnExtraDirectionalLightP7RpWorldffffff": 3,
+        "_Z15RpLightSetColorP7RpLightPK10RwRGBAReal": 3,
+        "_Z33_rwOpenGLLightsGlobalLightsEnable11RpLightFlag": 1,
+        "_Z13RwFrameGetLTMP7RwFrame": 4,
+        "_Z13emu_glLightfvjjPKf": 16,
+        "_Z22GetCurrentObjectMatrixv": 4,
+        "_Z12emu_glEnablej": 4,
+        "_Z8GetLightj": 28,
+        "_ZN9EmuShader23ReevaluateLightingFlagsEb": 1
+      },
+      "stubAndEmuInputEvents": [
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        },
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        },
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 0,
+          "parameter": "0x1203",
+          "input": [
+            -0.0,
+            -0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 0,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 0,
+          "parameter": "0x1201",
+          "input": [
+            0.4000000059604645,
+            0.30000001192092896,
+            0.20000000298023224,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 0,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1203",
+          "input": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1201",
+          "input": [
+            0.05000000074505806,
+            0.02500000037252903,
+            0.02500000037252903,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 1,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1203",
+          "input": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1201",
+          "input": [
+            0.10000000149011612,
+            0.05000000074505806,
+            0.02500000037252903,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 2,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 3,
+          "parameter": "0x1203",
+          "input": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 3,
+          "parameter": "0x1200",
+          "input": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 3,
+          "parameter": "0x1201",
+          "input": [
+            0.22499999403953552,
+            0.15000000596046448,
+            0.07500000298023224,
+            0.0
+          ]
+        },
+        {
+          "native": "emu_glLightfv",
+          "slot": 3,
+          "parameter": "0x1206",
+          "input": [
+            180.0,
+            7.523156670614503e-37,
+            0.0,
+            4.11338832776064e-39
+          ]
+        }
+      ],
+      "removeAndRewalkKeptOnlySun": true,
+      "passed": true
+    },
+    {
+      "name": "light-mask-zero",
+      "nativeGeneratedRWCount": 1,
+      "RW": [
+        {
+          "slot": 0,
+          "rgb": [
+            0.22499999403953552,
+            0.15000000596046448,
+            0.07500000298023224
+          ],
+          "frameAt": [
+            -0.0,
+            -1.0,
+            -0.0
+          ]
+        }
+      ],
+      "activeEmuLights": [],
+      "flags": "0x62",
+      "directionalMask": "0x0",
+      "selectedNativeTypeIndexSlots": [],
+      "qualityControlled": 3,
+      "areaControlled": 0,
+      "lightMask": 0,
+      "nativeCalls": {
+        "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity": 1,
+        "_Z26AddAnExtraDirectionalLightP7RpWorldffffff": 1,
+        "_Z15RpLightSetColorP7RpLightPK10RwRGBAReal": 1,
+        "_Z33_rwOpenGLLightsGlobalLightsEnable11RpLightFlag": 1,
+        "_Z8GetLightj": 16,
+        "_ZN9EmuShader23ReevaluateLightingFlagsEb": 1
+      },
+      "stubAndEmuInputEvents": [
+        {
+          "stub": "RwMatrixUpdate",
+          "semantics": "Identity-root matrix flags left finite; no matrix arithmetic replaced."
+        },
+        {
+          "stub": "RwFrameUpdateObjects",
+          "semantics": "Copy synthetic identity-root modelling matrix64bytes to LTM; no hierarchy/dirty-list/world execution."
+        }
+      ],
+      "removeAndRewalkKeptOnlySun": true,
+      "passed": true
+    }
+  ],
+  "caseCount": 14,
+  "VMMapBytes": 67108864,
+  "singleVMReused": true,
+  "instructionBudgetPerCall": 200000,
+  "nativeBoundaryObserved": [
+    "GenerateLightsAffectingObject",
+    "AddAnExtraDirectionalLight",
+    "RpLightSetColor",
+    "_rwOpenGLLightsGlobalLightsEnable",
+    "RwFrameGetLTM",
+    "GetCurrentObjectMatrix",
+    "emu_glLightfv",
+    "emu_glLightf",
+    "emu_glEnable/Disable",
+    "GetLight",
+    "ReevaluateLightingFlags",
+    "GetLightByType"
+  ],
+  "explicitStubs": {
+    "RwMatrixUpdate": "Finite identity-root update; native generated matrix components retained.",
+    "RwFrameUpdateObjects": "Synthetic identity-root model-to-LTM64byte copy; no hierarchy/sync scheduler.",
+    "GetMobileEffectSetting": "Controlled quality0 or3."
+  },
+  "observations": [
+    "Native world list propagates selected RW RGB into EmuLight diffuse RGB with existing1.5 multiplier; direction is negated from RW frame at-vector and retains directional w=0.",
+    "Outdoor2/indoor3 generated slots are distinct from final shader selection cap2/3; an enabled primary sun consumes one shader directional index.",
+    "Zero distance/cone rejection/zero list mask and native Remove+rewalk controls suppress the expected extra active light transport."
+  ],
+  "actualGame": false,
+  "hooksInstalled": 0,
+  "actualEGLGL": false,
+  "actualUniformQueueTransport": false,
+  "physicalPhone": false,
+  "limits": [
+    "Synthetic RW world/engine/light/frame structures and identity object matrix are seeded; no live camera, world, hierarchy, LOS, lifetime or concurrency execution.",
+    "One pinned ARM64 ABI only. Earlier isolated ARM32 proofs are not promoted to combined ARM32 coverage.",
+    "This closes only the RW-world-to-EmuLight/flags boundary. EmuShader::Select, RQ uniform payload and GL uniform consumer are not executed here.",
+    "No new light source, hook, APK/runtime change, physical driver behavior, image/FPS or true per-fragment positional cone claim."
+  ]
+}

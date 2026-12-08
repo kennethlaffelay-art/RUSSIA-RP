@@ -1,0 +1,164 @@
+{
+  "schema": "rrp-late-recovery-restorer-readonly-peer-review-v1",
+  "status": "passed",
+  "reviewedHelperSHA256": "96c7e71497dc71ce56002135fb45d7f671fe39debfa9daaff83ed13d571a07bf",
+  "manifestSHA256": "04ce61d2f03d9eeabfbd49879fe6e685fbf23ad1512ace35430cdd3057b7dd38",
+  "bundledInputsChecked": 20,
+  "bundledInputBytes": 2283194,
+  "independentReadOnlyChecks": [
+    {
+      "name": "pinned bundled input work/scene-upgrade-20261206/build_game.py",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/unified-launch-20261206/client/backend/axml.py",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/unified-launch-20261206/client/backend/dex.py",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/unified-launch-20261206/toolchain/toolchain.json",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/engine-upgrade-20261208/world/capture_immediate_queue.py",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/engine-upgrade-20261208/assets/capture_native_mips.py",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/engine-upgrade-20261208/assets/texture_mips.py",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/engine-upgrade-20261208/lighting/headlights/verify_native_abi.py",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/scene-upgrade-20261206/native-research/audit_shadows.py",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/render-upgrade-20261207/shadows/prove_consumer.py",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/engine-evening-20261208/lighting/gradient-next/gradient_transform.cpp",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/engine-evening-20261208/lighting/gradient-next/gradient_transform.h",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/engine-evening-20261208/lighting/gradient-next/known_gradient_profile.h",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/engine-evening-20261208/materials/material_transform.h",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/engine-late-20261208/sampler/sampler_test.dll",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/engine-late-20261208/sampler-bridge/arm64-v8a-probe_adapter.so",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/engine-late-20261208/sampler-bridge/armeabi-v7a-probe_adapter.so",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/engine-upgrade-20261208/assets/records-opaque/r7s_494b289f837eb7780001.record",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/engine-evening-20261208/build/scene/armeabi-v7a/librrpshadows.so",
+      "passed": true
+    },
+    {
+      "name": "pinned bundled input work/engine-evening-20261208/build/scene/arm64-v8a/librrpshadows.so",
+      "passed": true
+    },
+    {
+      "name": "unsafe target refused 'work/a\\x00b.py'",
+      "passed": true
+    },
+    {
+      "name": "unsafe target refused 'work/NUL.txt'",
+      "passed": true
+    },
+    {
+      "name": "unsafe target refused 'work/COM1.py'",
+      "passed": true
+    },
+    {
+      "name": "unsafe target refused 'work/a.'",
+      "passed": true
+    },
+    {
+      "name": "unsafe target refused 'work/a '",
+      "passed": true
+    },
+    {
+      "name": "unsafe target refused 'work/a?b'",
+      "passed": true
+    },
+    {
+      "name": "unsafe target refused '../escape'",
+      "passed": true
+    },
+    {
+      "name": "unsafe target refused 'C:/outside'",
+      "passed": true
+    },
+    {
+      "name": "unsafe target refused '/absolute'",
+      "passed": true
+    },
+    {
+      "name": "unsafe target refused 'work\\\\x'",
+      "passed": true
+    },
+    {
+      "name": "unsafe target refused 'work/x.key'",
+      "passed": true
+    }
+  ],
+  "ownerSyntheticTestCount": 15,
+  "ownerSyntheticTestReceiptSHA256": "ea942481c2b3fd2473d1ff66fbcfd02e79770b840335f8834e2e95cf0f563008",
+  "resolvedFindings": [
+    {
+      "id": "NUL-TARGET-PREFLIGHT",
+      "status": "resolved",
+      "description": "safe() now explicitly rejects embeddedNUL before target enters validatedplan."
+    },
+    {
+      "id": "FILE-LIMIT-BEFORE-READ",
+      "status": "resolved",
+      "description": "Descriptor type/count and actual statsize are bounded before a capped16MiB+1 read; hash/count equality follows."
+    }
+  ],
+  "additionalGuardsReviewed": [
+    "Windows device names, trailing dot/space and casefold aliases rejected.",
+    "4096 source rows/256 dependency rows,16MiB/file and128MiB total plannedbytes.",
+    "New or empty destination only, targets preflighted from validatedplan, xb writes and perfile SHA recheck, no deletion/overwrite.",
+    "Long-path prefix changes only OS access spelling, with resolved parent containment before filewrite."
+  ],
+  "unresolvedCodeBlockers": [],
+  "actualArchiveExtractionOrRestorePerformed": false,
+  "GameOrCodeFromRecoveredWorkspaceExecuted": false,
+  "privateKeyOpened": false,
+  "helperOrProductionFilesModified": false,
+  "limits": [
+    "Source/proof review plus path validation only; owner15 synthetic copy checks are separately bound, not rerun here.",
+    "Only authenticated extracted archive and validated build_plan output are supported; fresh unshared destination is assumed. The helper is not a concurrent hostile-filesystem sandbox or transactional rollback system.",
+    "SDK/NDK/JDK/ANGLE/Python packages remain external; immutable published candidate is not changed by this future recoverybundle."
+  ]
+}

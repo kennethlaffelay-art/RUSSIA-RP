@@ -1,0 +1,106 @@
+{
+  "schema": "rrp-late-headlight-data-transport-research-handoff-v1",
+  "status": "research-qualified-scoped",
+  "createdUTC": "2026-12-08T18:26:45.306553+00:00",
+  "scope": "Source-only finite ARM64 data/state propagation across native generated RW lights, world-list conversion, EmuLight/flags, explicitly composed native shader cache and queue-snapshot/recorded uniform-consumer stages.",
+  "sourceBinding": {
+    "work/engine-late-20261208/research/headlight-handoff/probe_handoff.py": "6fafa78db08f891723b5fb85cbf5eee26779edff2b3e8c57988b51133908ce42",
+    "work/engine-upgrade-20261208/lighting/headlights/verify_native_abi.py": "d853847be4aabcc28a59e2eb4e938c67463c190a439b4dc41cbafae251cee41c",
+    "work/engine-upgrade-20261208/lighting/headlight-energy-research/verify_energy.py": "e21d06fe9c37e249913b60874f588a4a05645827373ea475f673eb1e9b3d099a",
+    "work/engine-late-20261208/research/headlight-handoff/probe_uniform_queue.py": "65035b3d887cdae625c90b170d1d08851a3f5faf3e20900a30e63269aae526b8",
+    "work/engine-late-20261208/research/headlight-handoff/inspect_uniforms.py": "9f67d5dde4cd58391008646c20077a9aa2b6fdedcaeb5b1fc20ee55033582db7",
+    "work/engine-late-20261208/research/headlight-handoff/check_uniform_oracle.py": "7a13b000b289c669c3e3470dd775681ce4a93df1ad0ef07f130ea4f682049769",
+    "work/engine-late-20261208/research/headlight-handoff/inspect_native.py": "f3e08675dc82f01f66d3546335c1e3f1f9fd17a71e5723aa9750587549251fd7",
+    "work/engine-late-20261208/research/headlight-handoff/seal_research.py": "fb3b6fe4a8a3fb9932559608b9d76093628e2dfcce6dfd90cdb4110c0d0dea77",
+    "work/scene-upgrade-20261206/native-research/audit_shadows.py": "347d4ec205027016bf8f053141b93fbdf3813781de0cd7cf0ac3f631144a3584"
+  },
+  "artifactBinding": {
+    "handoff-proof.json": {
+      "path": "work/engine-late-20261208/research/headlight-handoff/handoff-proof.json",
+      "sha256": "f0e9a4a19e0e9b7c0adb61a5b37ea7cc75b3304f1d5bcc6f0076ee09c2bf7740",
+      "bytes": 57505
+    },
+    "native-slices.json": {
+      "path": "work/engine-late-20261208/research/headlight-handoff/native-slices.json",
+      "sha256": "1e6eaa729453e46174b0761e27c296a4dc1ba76bea0e1f0d41b34072fa1ea5dd",
+      "bytes": 43449
+    },
+    "uniform-native-slices.json": {
+      "path": "work/engine-late-20261208/research/headlight-handoff/uniform-native-slices.json",
+      "sha256": "5b95ff746a6336e22e5d47322b78d4599a343dd8dc651ceb7384c8de6943da87",
+      "bytes": 76869
+    },
+    "uniform-queue-proof.json": {
+      "path": "work/engine-late-20261208/research/headlight-handoff/uniform-queue-proof.json",
+      "sha256": "e8624462c250d3c370a747e617f050b19a07c1b230e86e48ee60764efa171353",
+      "bytes": 18608
+    },
+    "uniform-oracle-review.json": {
+      "path": "work/engine-late-20261208/research/headlight-handoff/uniform-oracle-review.json",
+      "sha256": "9c91f977b740cc2f73b1c4d54618310736042941a1173ca47e8a4452360ef153",
+      "bytes": 3234
+    },
+    "self-review.json": {
+      "path": "work/engine-late-20261208/research/headlight-handoff/self-review.json",
+      "sha256": "0184bffa9ed3c4430cc9f2e68b73c79725aa554fa9cda45b7553044e35c06c87",
+      "bytes": 1736
+    },
+    "README.txt": {
+      "path": "work/engine-late-20261208/research/headlight-handoff/README.txt",
+      "sha256": "91e232de38bf9f9fafc0a8995655c8cd42b7e3b1c775efb5e4d41eaf78530a07",
+      "bytes": 2791
+    },
+    "UNIFORM-QUEUE.txt": {
+      "path": "work/engine-late-20261208/research/headlight-handoff/UNIFORM-QUEUE.txt",
+      "sha256": "d875e30961811b701c23a56e109cc66ce0a56df8edcd140466787099a6f66d9d",
+      "bytes": 2152
+    },
+    "SCOPE-CLARIFICATION.txt": {
+      "path": "work/engine-late-20261208/research/headlight-handoff/SCOPE-CLARIFICATION.txt",
+      "sha256": "359fe25bf003f4c496c11de4f3a1f1c5ff914fa4517c275f557b83790013f092",
+      "bytes": 1505
+    },
+    "peer14": {
+      "path": "work/engine-late-20261208/validation/headlight-handoff-peer-review.json",
+      "sha256": "e40f9e4738ed8a15c1120321938ac1eda1d2a58f00f53dbcd5f6fedfc5510cc7",
+      "bytes": 1659
+    },
+    "peerUniform": {
+      "path": "work/engine-late-20261208/validation/uniform-queue-peer-review.json",
+      "sha256": "24ca801aed1abc1d187a601cd3f5b0c0c1bb7e796d3770fd0f8d0dd6ebb71de9",
+      "bytes": 1982
+    }
+  },
+  "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+  "RWBoundaryCases": 14,
+  "uniformSequentialStages": 7,
+  "independentlyRecomputedNumericComponents": 108,
+  "RWProofSourcePreserved": true,
+  "nativeMapBytesPerSuite": 67108864,
+  "independentPeerReviewCompleted": true,
+  "actualNativeUniformDataSnapshotExecuted": true,
+  "liveNativeCallerSequenceProven": false,
+  "shaderResourceLifetimeProven": false,
+  "actualGLDriverExecuted": false,
+  "GameFrameVerified": false,
+  "productionRuntimeOrAPKChanged": false,
+  "newHooksInstalled": 0,
+  "observations": [
+    "Existing native diffuse RGB reaches EmuLight with1.5 multiplier; an independent distance/radius/color/vector oracle matches108 source/recorded-consumer components.",
+    "Native selected-light ordering and2/3 shader cap are observed under seeded sun-first list and controlled quality.",
+    "A queued float snapshot survives subsequent source/cache-value poisoning; unchanged selection produces no light-uniform updates, and changed attenuation updates only the changed color constant.",
+    "Removing/truncating lights changes native flags/selection while unused previous uniform values may remain cached."
+  ],
+  "remainingBoundaries": [
+    "Actual Game caller scheduling between Generate, RW conversion, shader selection and draw/queue submission; the fixture explicitly invokes these entry points.",
+    "AssignShader/live program-family switching, shader/resource deletion, raw queued shader-pointer lifetime, context reset and concurrent queue ownership.",
+    "Actual nonidentity world hierarchy/LOS/camera, GL driver consumption, rendering pixels, physical ARM phone and FPS."
+  ],
+  "resolvedHarnessSetupFinding": "The first uniform extension stopped on an unmodeled native memcmp boundary before qualification. The final fixture adds bounded standard byte semantics without changing native instructions or numeric tolerances; frozen14case proof remains unchanged.",
+  "limits": [
+    "Research evidence is separate from the immutable4-seal2.4.3 component/static release QA. It neither activates a new light source nor changes a shipped hook.",
+    "Native instruction/data flow is executed in Unicorn with named RW/quality/OS/libc/GL-recording stubs; it is not Android native loading or a live Game process.",
+    "Sun precedence applies only to the fixture linked-list order. No universal actual-world sun/light precedence is claimed.",
+    "Flags exclude unused slots from the intended shader family; without real program selection and driver images, no absence-of-ghost-light-pixels guarantee is established."
+  ]
+}

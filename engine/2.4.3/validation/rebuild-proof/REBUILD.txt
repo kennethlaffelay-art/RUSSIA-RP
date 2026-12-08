@@ -1,0 +1,6 @@
+The authenticated source ZIP contains all 43 project input files for this ARM64 build.
+Use Android NDK r27d, target aarch64-linux-android26. Retain the original directory layout.
+Run rebuild_from_archive.py from this isolated directory with the existing private AES key stored locally; it never prints the key or runs the archived build_scene.py main.
+The report records the full compiler/strip arguments. -H is diagnostic-only; it proves project headers come only from the extracted input set, while Android/C++ headers come from NDK.
+For another machine, point the driver at the same NDK release, sysroot and official clang/strip tools. Change only local root paths. No original workspace source/header access is required.
+This is a native-library reproducibility check, not an APK, Android installation or live Game test.

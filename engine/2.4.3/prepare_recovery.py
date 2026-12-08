@@ -23,6 +23,7 @@ copy('prepare_checkpoint.py',[
  ("OLD=R.parent/'engine-upgrade-20261208'","OLD=R.parent/'engine-evening-20261208'"),
  ("preview=rel.parent.as_posix()=='research/host-preview'and p.suffix=='.png'","preview=rel.parts[0] in ('sampler','validation') and p.suffix=='.png'"),
  ('rrp-evening-source-checkpoint','rrp-late-source-checkpoint'),
+ ("for row in json.loads(dep.read_text('utf8'))['files']:\n   p=R/row['bundledPath']", "for row in json.loads(dep.read_text('utf8'))['files']:\n   if not row.get('publicText',True):continue\n   p=R/row['bundledPath']"),
  ("for n,b in files.items():assert not any(s.encode()in b for s in secrets if len(s)>=5),'Secret canary: '+n", "for n,b in files.items():\n  assert k not in b,'Raw master-key canary: '+n\n  assert not any(s.encode()in b for s in secrets if len(s)>=5),'Secret canary: '+n"),
  ("secrets.append(ftp['password'])","secrets.append(ftp['password'])\n profile=Path.home()/'.codex/private/russia-rp-unified'\n secrets.append((profile/'keystore.pass').read_text('utf8').strip())\n k=(profile/'renderer-source-aes256.key').read_bytes()\n secrets.extend([k.hex(),base64.b64encode(k).decode('ascii')])"),
  ('miniapp-connect-20261208','miniapp-connect-20261208')])
@@ -32,5 +33,11 @@ deps=OLD/'recovery-dependencies'
 if deps.exists():
  for p in deps.rglob('*'):
   if p.is_file():
-   target=R/'recovery-dependencies'/p.relative_to(deps);target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,target)
+   target=R/'recovery-dependencies'/p.relative_to(deps);target.parent.mkdir(parents=True,exist_ok=True)
+   if target.exists():
+    if p.name=='manifest.json':
+     have={x['bundledPath']:x for x in json.loads(target.read_text('utf8'))['files']}
+     assert all(have[x['bundledPath']]['sha256']==x['sha256'] for x in json.loads(p.read_text('utf8'))['files'])
+    else:assert target.read_bytes()==p.read_bytes(),'Existing recovery dependency changed: '+str(target)
+   else:shutil.copyfile(p,target)
 print(json.dumps({'status':'prepared','helpersOnly':True}))
