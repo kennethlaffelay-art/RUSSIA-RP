@@ -1,0 +1,56 @@
+// Finite owned EGL laboratory. No Game library, hooks, queue mutation or network.
+// Models the proven native GL_RGB/UNSIGNED_BYTE ALT color attachment and resolve.
+// This proves synthetic GPU order/encoding only, never actual Game HUD exclusion.
+#include <EGL/egl.h>
+#include <GLES2/gl2.h>
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+static constexpr unsigned W=96,H=64;
+static std::string quote(const std::string&s){std::string o="\"";for(char c:s){if(c=='"'||c=='\\')o+='\\';if(c=='\n')o+="\\n";else if(static_cast<unsigned char>(c)>=32)o+=c;}return o+'"';}
+static void check(const char* stage){GLenum e=glGetError();if(e)throw std::runtime_error(std::string(stage)+" GL error "+std::to_string(e));}
+static GLuint shader(GLenum type,const char* text){GLuint s=glCreateShader(type);glShaderSource(s,1,&text,nullptr);glCompileShader(s);GLint ok=0;glGetShaderiv(s,GL_COMPILE_STATUS,&ok);if(!ok){char log[2048]={0};glGetShaderInfoLog(s,sizeof(log),nullptr,log);throw std::runtime_error(std::string("shader ")+log);}return s;}
+static GLuint makeProgram(){const char*vs="attribute vec2 aPos;varying highp vec2 vUV;void main(){vUV=aPos*.5+.5;gl_Position=vec4(aPos,0.,1.);}";const char*fs="precision highp float;varying highp vec2 vUV;uniform sampler2D uTex;uniform float uProcess;void main(){vec4 c=texture2D(uTex,vUV);gl_FragColor=vec4(mix(c.rgb,c.rgb*.5+vec3(.1),uProcess),c.a);}";GLuint v=shader(GL_VERTEX_SHADER,vs),f=shader(GL_FRAGMENT_SHADER,fs),p=glCreateProgram();glAttachShader(p,v);glAttachShader(p,f);glBindAttribLocation(p,0,"aPos");glLinkProgram(p);GLint ok;glGetProgramiv(p,GL_LINK_STATUS,&ok);if(!ok)throw std::runtime_error("link failed");glDeleteShader(v);glDeleteShader(f);return p;}
+static std::vector<unsigned char> read(){std::vector<unsigned char>b(W*H*4);glReadPixels(0,0,W,H,GL_RGBA,GL_UNSIGNED_BYTE,b.data());check("read");return b;}
+static void image(const std::string& path,const std::vector<unsigned char>&rgba){std::ofstream raw(path+".rgba",std::ios::binary);raw.write(reinterpret_cast<const char*>(rgba.data()),rgba.size());std::ofstream ppm(path+".ppm",std::ios::binary);ppm<<"P6\n"<<W<<' '<<H<<"\n255\n";for(int y=H-1;y>=0;y--)for(unsigned x=0;x<W;x++)ppm.write(reinterpret_cast<const char*>(&rgba[(y*W+x)*4]),3);}
+static std::string pixelJSON(const std::vector<unsigned char>&b,unsigned x,unsigned y){std::ostringstream o;o<<'[';for(unsigned c=0;c<4;c++){if(c)o<<',';o<<unsigned(b[(y*W+x)*4+c]);}return o.str()+']';}
+static bool near(const std::vector<unsigned char>&b,unsigned x,unsigned y,int r,int g,int blue,int a=255){int want[]={r,g,blue,a};for(unsigned c=0;c<4;c++)if(std::abs(int(b[(y*W+x)*4+c])-want[c])>2)return false;return true;}
+static void textureParameters(){glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR);glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_LINEAR);glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,GL_CLAMP_TO_EDGE);glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,GL_CLAMP_TO_EDGE);}
+
+int main(int argc,char**argv){int api=3;std::string out;for(int i=1;i<argc;i++){std::string a=argv[i];if(a=="--gles"&&i+1<argc)api=std::stoi(argv[++i]);else if(a=="--out"&&i+1<argc)out=argv[++i];else return 2;}if(out.empty()||(api!=2&&api!=3))return 2;
+try{
+ EGLDisplay display=eglGetDisplay(EGL_DEFAULT_DISPLAY);EGLint em,ei;if(!eglInitialize(display,&em,&ei))throw std::runtime_error("EGL initialize");EGLint cfg[]={EGL_SURFACE_TYPE,EGL_PBUFFER_BIT,EGL_RENDERABLE_TYPE,api==3?0x0040:EGL_OPENGL_ES2_BIT,EGL_RED_SIZE,8,EGL_GREEN_SIZE,8,EGL_BLUE_SIZE,8,EGL_ALPHA_SIZE,8,EGL_NONE};EGLConfig config;EGLint count;if(!eglChooseConfig(display,cfg,&config,1,&count)||count!=1)throw std::runtime_error("EGL config");EGLint pa[]={EGL_WIDTH,W,EGL_HEIGHT,H,EGL_NONE},ca[]={EGL_CONTEXT_CLIENT_VERSION,api,EGL_NONE};EGLSurface surface=eglCreatePbufferSurface(display,config,pa);EGLContext context=eglCreateContext(display,config,EGL_NO_CONTEXT,ca);if(context==EGL_NO_CONTEXT||surface==EGL_NO_SURFACE||!eglMakeCurrent(display,surface,surface,context))throw std::runtime_error("owned EGL context");
+ const std::string version=reinterpret_cast<const char*>(glGetString(GL_VERSION)),vendor=reinterpret_cast<const char*>(glGetString(GL_VENDOR)),renderer=reinterpret_cast<const char*>(glGetString(GL_RENDERER)),extensions=reinterpret_cast<const char*>(glGetString(GL_EXTENSIONS));GLint defaultFBO=0;glGetIntegerv(GL_FRAMEBUFFER_BINDING,&defaultFBO);check("default FBO query");
+ GLuint program=makeProgram(),vbo;const GLfloat vertices[]={-1,-1,1,-1,-1,1,1,1};glUseProgram(program);glUniform1i(glGetUniformLocation(program,"uTex"),0);GLint process=glGetUniformLocation(program,"uProcess");glGenBuffers(1,&vbo);glBindBuffer(GL_ARRAY_BUFFER,vbo);glBufferData(GL_ARRAY_BUFFER,sizeof(vertices),vertices,GL_STATIC_DRAW);glEnableVertexAttribArray(0);glVertexAttribPointer(0,2,GL_FLOAT,GL_FALSE,0,nullptr);glDisable(GL_BLEND);glDisable(GL_DEPTH_TEST);glDisable(GL_DITHER);glDisable(GL_SCISSOR_TEST);glPixelStorei(GL_PACK_ALIGNMENT,1);glPixelStorei(GL_UNPACK_ALIGNMENT,1);check("pipeline setup");
+ std::ostringstream report;report<<"{\"schema\":\"rrp-owned-world-before-hud-lab-v1\",\"requestedGLES\":"<<api<<",\"actualGLVersion\":"<<quote(version)<<",\"GLVendor\":"<<quote(vendor)<<",\"GLRenderer\":"<<quote(renderer)<<",\"defaultFBO\":"<<defaultFBO<<",\"rootFBO0GateSupported\":"<<(defaultFBO==0?"true":"false")<<",\"surfaceWidth\":"<<W<<",\"surfaceHeight\":"<<H<<",\"nativeRQOrGameExecuted\":false,\"actualGameHUDExclusionProven\":false,\"cases\":[";
+ const unsigned dimensions[][2]={{66,38},{127,65},{96,64},{0,0}};bool all=true;
+ for(unsigned ci=0;ci<4;ci++){
+  unsigned aw=dimensions[ci][0],ah=dimensions[ci][1];bool alt=aw!=0;GLuint tex=0,fbo=0,depth=0,capture=0;GLint bits[4]={0},encoding=0;bool encodingQueried=false;GLenum fboStatus=GL_FRAMEBUFFER_COMPLETE;
+  if(alt){glGenTextures(1,&tex);glBindTexture(GL_TEXTURE_2D,tex);textureParameters();glTexImage2D(GL_TEXTURE_2D,0,GL_RGB,aw,ah,0,GL_RGB,GL_UNSIGNED_BYTE,nullptr);glGenFramebuffers(1,&fbo);glBindFramebuffer(GL_FRAMEBUFFER,fbo);glFramebufferTexture2D(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,tex,0);glGenRenderbuffers(1,&depth);glBindRenderbuffer(GL_RENDERBUFFER,depth);glRenderbufferStorage(GL_RENDERBUFFER,GL_DEPTH_COMPONENT16,aw,ah);glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_RENDERBUFFER,depth);fboStatus=glCheckFramebufferStatus(GL_FRAMEBUFFER);if(fboStatus!=GL_FRAMEBUFFER_COMPLETE)throw std::runtime_error("exact RGB/UB offscreen attachment incomplete");glViewport(0,0,aw,ah);
+   const GLenum pnames[]={GL_RED_BITS,GL_GREEN_BITS,GL_BLUE_BITS,GL_ALPHA_BITS};for(unsigned j=0;j<4;j++)glGetIntegerv(pnames[j],&bits[j]);if(api>=3||extensions.find("GL_EXT_sRGB")!=std::string::npos){glGetFramebufferAttachmentParameteriv(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,0x8210,&encoding);encodingQueried=glGetError()==GL_NO_ERROR;}check("native-like RGB FBO");
+  }else{glBindFramebuffer(GL_FRAMEBUFFER,defaultFBO);glViewport(0,0,W,H);}
+  glClearColor(.2f,.4f,.6f,1);glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);check("world clear");
+  // The actual native ALT producer queues this default-target select BEFORE
+  // its composite. Here the owned GL laboratory executes that sequence directly.
+  glBindFramebuffer(GL_FRAMEBUFFER,defaultFBO);glViewport(0,0,W,H);if(alt){glBindTexture(GL_TEXTURE_2D,tex);glUniform1f(process,0);glDrawArrays(GL_TRIANGLE_STRIP,0,4);}auto resolved=read();image(out+"-case"+std::to_string(ci)+"-resolved",resolved);
+  // Model an owned world-processing pass before any HUD commands are submitted.
+  glGenTextures(1,&capture);glBindTexture(GL_TEXTURE_2D,capture);textureParameters();glCopyTexImage2D(GL_TEXTURE_2D,0,GL_RGBA,0,0,W,H,0);glUniform1f(process,1);glDrawArrays(GL_TRIANGLE_STRIP,0,4);check("world processing");
+  glEnable(GL_SCISSOR_TEST);glScissor(4,4,20,10);glClearColor(1,1,1,1);glClear(GL_COLOR_BUFFER_BIT);glScissor(30,4,20,10);glClearColor(.5f,.5f,.5f,1);glClear(GL_COLOR_BUFFER_BIT);glDisable(GL_SCISSOR_TEST);auto correct=read();image(out+"-case"+std::to_string(ci)+"-world-before-hud",correct);
+  bool resolvedOK=near(resolved,80,40,51,102,153),backgroundOK=near(correct,80,40,51,77,102),hudOK=near(correct,10,8,255,255,255)&&near(correct,36,8,128,128,128);
+  // Negative control must visibly alter the HUD if processing is placed later.
+  glBindTexture(GL_TEXTURE_2D,capture);glCopyTexImage2D(GL_TEXTURE_2D,0,GL_RGBA,0,0,W,H,0);glUniform1f(process,1);glDrawArrays(GL_TRIANGLE_STRIP,0,4);auto late=read();image(out+"-case"+std::to_string(ci)+"-negative-late-process",late);bool negative=near(late,10,8,153,153,153)&&!near(late,10,8,255,255,255);
+  GLint viewport[4],bound;glGetIntegerv(GL_VIEWPORT,viewport);glGetIntegerv(GL_FRAMEBUFFER_BINDING,&bound);bool rootGate=bound==defaultFBO&&viewport[0]==0&&viewport[1]==0&&viewport[2]==int(W)&&viewport[3]==int(H);bool encodingOK=!encodingQueried||encoding==0x2601;bool ok=resolvedOK&&backgroundOK&&hudOK&&negative&&rootGate&&encodingOK;all&=ok;check("case end");
+  if(ci)report<<',';report<<"{\"ALTactive\":"<<(alt?"true":"false")<<",\"ALTwidth\":"<<aw<<",\"ALTheight\":"<<ah<<",\"nativeTextureFormat\":\"GL_RGB/GL_UNSIGNED_BYTE\",\"FBOStatus\":"<<fboStatus<<",\"attachmentColorBits\":["<<bits[0]<<','<<bits[1]<<','<<bits[2]<<','<<bits[3]<<"],\"colorEncodingQueried\":"<<(encodingQueried?"true":"false")<<",\"colorEncoding\":"<<encoding<<",\"resolveBackground\":"<<pixelJSON(resolved,80,40)<<",\"processedBackground\":"<<pixelJSON(correct,80,40)<<",\"untouchedWhiteHUD\":"<<pixelJSON(correct,10,8)<<",\"untouchedGrayHUD\":"<<pixelJSON(correct,36,8)<<",\"negativeLateWhiteHUD\":"<<pixelJSON(late,10,8)<<",\"passed\":"<<(ok?"true":"false")<<",\"images\":[";
+  const char*stages[]={"resolved","world-before-hud","negative-late-process"};for(unsigned j=0;j<3;j++){if(j)report<<',';report<<"{\"path\":"<<quote(out+"-case"+std::to_string(ci)+"-"+stages[j]+".ppm")<<",\"width\":"<<W<<",\"height\":"<<H<<",\"lowerLeftOrigin\":false}";}report<<"]}";
+  glDeleteTextures(1,&capture);if(alt){glDeleteRenderbuffers(1,&depth);glDeleteFramebuffers(1,&fbo);glDeleteTextures(1,&tex);}
+ }
+ report<<"],\"checks\":24,\"images\":[";bool firstImage=true;for(unsigned ci=0;ci<4;ci++){const char*stages[]={"resolved","world-before-hud","negative-late-process"};for(unsigned j=0;j<3;j++){if(!firstImage)report<<',';firstImage=false;report<<"{\"file\":"<<quote(out+"-case"+std::to_string(ci)+"-"+stages[j]+".rgba")<<",\"width\":"<<W<<",\"height\":"<<H<<",\"lowerLeftOrigin\":true}";}}
+ report<<"],\"passed\":"<<(all?"true":"false")<<",\"scope\":\"Synthetic owned EGL order only; no actual Game consumer hook or live HUD isolation claim.\"}\n";std::ofstream file(out+".json");file<<report.str();std::cout<<report.str();glDeleteBuffers(1,&vbo);glDeleteProgram(program);eglMakeCurrent(display,EGL_NO_SURFACE,EGL_NO_SURFACE,EGL_NO_CONTEXT);eglDestroyContext(display,context);eglDestroySurface(display,surface);eglTerminate(display);return all?0:1;
+}catch(const std::exception&e){std::string message="{\"passed\":false,\"fatal\":"+quote(e.what())+"}\n";std::ofstream file(out+".json");file<<message;std::cerr<<message;return 1;}}

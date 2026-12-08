@@ -1,0 +1,140 @@
+{
+  "schema": "rrp-release-helper-independent-review-v1",
+  "status": "scoped-review-passed-with-nonblocking-recommendations",
+  "checks": 17,
+  "checkNames": [
+    "full-real-pinned-apk-strict-member-dex-ui-cache-export-contract",
+    "compat-real-pinned-apk-strict-member-dex-ui-cache-export-contract",
+    "unfrozen-template-cannot-reconstruct-public-artifacts",
+    "synthetic-archive-excludes-keys-apks-backup-and-canaries",
+    "synthetic-known-password-canary-rejected-before-archive-write",
+    "actual-python-aesgcm-and-every-member-hash-positive-synthetic",
+    "actual-verifier-rejects-authentication-tag-tampering",
+    "actual-verifier-rejects-parent-traversal",
+    "actual-verifier-rejects-backslash-path",
+    "actual-verifier-rejects-unmanifested-member",
+    "actual-verifier-rejects-duplicate-zip-name",
+    "actual-verifier-rejects-drive-qualified-member",
+    "actual-verifier-rejects-absolute-posix-member",
+    "actual-verifier-rejects-noncanonical-dot-member",
+    "actual-verifier-rejects-noncanonical-empty-component",
+    "latest-preparation-and-reconstruct-use-matching384000-part-bound",
+    "static-workflow-reconstruct-draft-all-digests-then-publish-no-overwrite"
+  ],
+  "sourcePins": {
+    "archive_release.py": "1e24066d3497960bb612f5420b1e13de094a28cb1da3bf0da9bcccb9b59c7ed3",
+    "verify_encrypted_release.py": "dddad412004d37e5d16f474399e744c633816520a287eccf9ac09afb7e8b774b",
+    "release-tools/reconstruct_release.py": "2920541abd1831b938c0ee7c8a91e7d94e833a087b62db5e2011736e87df6b96",
+    "release-tools/prepare_publication.py": "3831877e9c37589e85e1f1e00695cd8409b190f4545c4bb4074423d1c113b559",
+    "release-tools/publish.template.yml": "14c12bf4e77c4aecf78d1094cd608552ffdbc4e9da82f8211fa64d850fb330e1"
+  },
+  "realSignedAPKScope": {
+    "full": {
+      "strictPreservedEntries": 3261,
+      "all14OtherDEXPreserved": true,
+      "cacheGateOnlyDEXChange": true,
+      "cacheGeneration": 23,
+      "allBaseUIPreserved": true,
+      "baseUIEntries": 192,
+      "baseDEXEntries": 15,
+      "GameAndMultiplayerPreserved": true,
+      "gameBridgeInstalled": false,
+      "ownLibraries": {
+        "lib/armeabi-v7a/librrprender.so": {
+          "sha256": "15cf5c6f90d283e1b7c306f554f51d2f6f951ccf60b6be4b5b50ca9068237a13",
+          "elfMachine": 40,
+          "jniExports": [
+            "Java_com_russiarp_render_NativeRenderer_getStatsJSON",
+            "Java_com_russiarp_render_NativeRenderer_onContextCreated",
+            "Java_com_russiarp_render_NativeRenderer_processFrame",
+            "Java_com_russiarp_render_NativeRenderer_requestShutdown",
+            "RRP_Renderer_BeforeHUD_v1",
+            "RRP_Renderer_WorldBoundarySession_v1"
+          ],
+          "loadAlignment": [
+            16384,
+            16384,
+            16384,
+            16384
+          ]
+        },
+        "lib/armeabi-v7a/librrpshadows.so": {
+          "sha256": "074df712499a79aab9f528d82e249047812f4ca86a3bbbdcfd8cd3a2e39d0b66",
+          "elfMachine": 40,
+          "jniExports": [
+            "Java_com_russiarp_scene_ShadowBridge_disable",
+            "Java_com_russiarp_scene_ShadowBridge_getStatsJSON",
+            "Java_com_russiarp_scene_ShadowBridge_install"
+          ],
+          "loadAlignment": [
+            16384,
+            16384,
+            16384,
+            16384
+          ]
+        },
+        "lib/arm64-v8a/librrprender.so": {
+          "sha256": "2fe2d201c3fcfe97273325c821e059feec7ea5adb65c9f68124e456fd8b6d282",
+          "elfMachine": 183,
+          "jniExports": [
+            "Java_com_russiarp_render_NativeRenderer_getStatsJSON",
+            "Java_com_russiarp_render_NativeRenderer_onContextCreated",
+            "Java_com_russiarp_render_NativeRenderer_processFrame",
+            "Java_com_russiarp_render_NativeRenderer_requestShutdown",
+            "RRP_Renderer_BeforeHUD_v1",
+            "RRP_Renderer_WorldBoundarySession_v1"
+          ],
+          "loadAlignment": [
+            16384,
+            16384,
+            16384,
+            16384
+          ]
+        },
+        "lib/arm64-v8a/librrpshadows.so": {
+          "sha256": "44d3e2325342444f10b004e3e847d64f40bcb795e8a5954075ec55a949d90b6e",
+          "elfMachine": 183,
+          "jniExports": [
+            "Java_com_russiarp_scene_ShadowBridge_disable",
+            "Java_com_russiarp_scene_ShadowBridge_getStatsJSON",
+            "Java_com_russiarp_scene_ShadowBridge_install"
+          ],
+          "loadAlignment": [
+            16384,
+            16384,
+            16384,
+            16384
+          ]
+        }
+      }
+    },
+    "compat": {
+      "strictPreservedEntries": 3265,
+      "all14OtherDEXPreserved": true,
+      "cacheGateOnlyDEXChange": true,
+      "cacheGeneration": 23,
+      "allBaseUIPreserved": true,
+      "baseUIEntries": 192,
+      "baseDEXEntries": 15,
+      "GameAndMultiplayerPreserved": true,
+      "gameBridgeInstalled": false,
+      "ownLibraries": {}
+    }
+  },
+  "productionFilesEdited": false,
+  "realSecretsReadBySyntheticTests": false,
+  "workflowRun": false,
+  "publicationPerformed": false,
+  "recommendations": [
+    "Final staged reconstruct.py must be locally executed after source/QA substitution; this review of the inactive template is not that complete recovery execution.",
+    "Nonempty QA sourceBinding/artifactBinding fields do not independently prove semantic correspondence; root must preserve exact frozen qualification scopes and pins."
+  ],
+  "resolvedDuringOwnerFreeze": [
+    "Preparation resource-part bound matches384000; verified in3831877e source pin.",
+    "Root independent verifier now rejects absolute/drive-qualified/noncanonical paths; actual synthetic negative probes pass."
+  ],
+  "authoritativeReferences": [
+    "https://docs.github.com/en/rest/releases/assets",
+    "https://cli.github.com/manual/gh_release_create"
+  ]
+}

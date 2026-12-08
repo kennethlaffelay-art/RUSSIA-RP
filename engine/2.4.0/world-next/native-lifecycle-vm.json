@@ -1,0 +1,3014 @@
+{
+  "schema": "rrp-world-next-native-lifecycle-vm-v1",
+  "installedHooks": 0,
+  "actualGameProcess": false,
+  "actualGLDriver": false,
+  "realThreadSynchronizationProven": false,
+  "ABIs": [
+    {
+      "abi": "arm64-v8a",
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "layout": {
+        "mode": 1000,
+        "mutex": 1001,
+        "base": 1016,
+        "end": 1024,
+        "read": 1032,
+        "flush": 1040,
+        "finish": 1041,
+        "head": 1048,
+        "write": 1056,
+        "last": 1064,
+        "size": 1072
+      },
+      "cases": [
+        {
+          "name": "Reset",
+          "before": {
+            "mode": 0,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331904,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331904,
+            "write": 50331904,
+            "last": 0
+          },
+          "after": {
+            "mode": 0,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331648,
+            "write": 50331648,
+            "last": 0
+          },
+          "queueWrites": [
+            {
+              "pc": "0x267768",
+              "offset": "0x418",
+              "bytes": 8,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x267788",
+              "offset": "0x420",
+              "bytes": 8,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x2677a8",
+              "offset": "0x408",
+              "bytes": 8,
+              "value": "0x3000000"
+            }
+          ],
+          "externalEvents": [],
+          "passed": true
+        },
+        {
+          "name": "ImmediateFlush",
+          "before": {
+            "mode": 0,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331904,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331904,
+            "write": 50331904,
+            "last": 0
+          },
+          "after": {
+            "mode": 0,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331648,
+            "write": 50331648,
+            "last": 0
+          },
+          "queueWrites": [
+            {
+              "pc": "0x2678d8",
+              "offset": "0x418",
+              "bytes": 8,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x2678f8",
+              "offset": "0x420",
+              "bytes": 8,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x267918",
+              "offset": "0x408",
+              "bytes": 8,
+              "value": "0x3000000"
+            }
+          ],
+          "externalEvents": [],
+          "passed": true
+        },
+        {
+          "name": "NativeWorkerFlushFinish(1, 0)",
+          "before": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331664,
+            "write": 50331664,
+            "last": 15
+          },
+          "after": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331648,
+            "write": 50331648,
+            "last": 15
+          },
+          "queueWrites": [
+            {
+              "pc": "0x267bac",
+              "offset": "0x408",
+              "bytes": 8,
+              "value": "0x3000010"
+            },
+            {
+              "pc": "0x267a5c",
+              "offset": "0x418",
+              "bytes": 8,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x267a7c",
+              "offset": "0x420",
+              "bytes": 8,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x267a9c",
+              "offset": "0x408",
+              "bytes": 8,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x267ab8",
+              "offset": "0x410",
+              "bytes": 1,
+              "value": "0x0"
+            }
+          ],
+          "externalEvents": [
+            {
+              "name": "_Z20OS_ThreadMakeCurrentv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x267984"
+            },
+            {
+              "name": "_Z17OS_ThreadSetValuePv",
+              "args": [
+                33554432
+              ],
+              "nativeLR": "0x267994"
+            },
+            {
+              "name": "_Z21ES2BindActiveTexturesv",
+              "args": [],
+              "nativeLR": "0x261024"
+            },
+            {
+              "name": "glDrawArrays",
+              "args": [
+                5,
+                0,
+                4
+              ],
+              "nativeLR": "0x267ba4"
+            },
+            {
+              "name": "_Z16OS_SemaphorePostPv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x267ac4"
+            },
+            {
+              "name": "_Z22OS_ThreadUnmakeCurrentv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x267c28"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "name": "NativeWorkerFlushFinish(0, 1)",
+          "before": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331664,
+            "write": 50331664,
+            "last": 15
+          },
+          "after": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331664,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331664,
+            "write": 50331664,
+            "last": 15
+          },
+          "queueWrites": [
+            {
+              "pc": "0x267bac",
+              "offset": "0x408",
+              "bytes": 8,
+              "value": "0x3000010"
+            },
+            {
+              "pc": "0x267b40",
+              "offset": "0x411",
+              "bytes": 1,
+              "value": "0x0"
+            }
+          ],
+          "externalEvents": [
+            {
+              "name": "_Z20OS_ThreadMakeCurrentv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x267984"
+            },
+            {
+              "name": "_Z17OS_ThreadSetValuePv",
+              "args": [
+                33554432
+              ],
+              "nativeLR": "0x267994"
+            },
+            {
+              "name": "_Z21ES2BindActiveTexturesv",
+              "args": [],
+              "nativeLR": "0x261024"
+            },
+            {
+              "name": "glDrawArrays",
+              "args": [
+                5,
+                0,
+                4
+              ],
+              "nativeLR": "0x267ba4"
+            },
+            {
+              "name": "_Z16OS_SemaphorePostPv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x267b4c"
+            },
+            {
+              "name": "_Z22OS_ThreadUnmakeCurrentv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x267c28"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "name": "NativeWorkerFlushFinish(1, 1)",
+          "before": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331664,
+            "write": 50331664,
+            "last": 15
+          },
+          "after": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331648,
+            "write": 50331648,
+            "last": 15
+          },
+          "queueWrites": [
+            {
+              "pc": "0x267bac",
+              "offset": "0x408",
+              "bytes": 8,
+              "value": "0x3000010"
+            },
+            {
+              "pc": "0x267a5c",
+              "offset": "0x418",
+              "bytes": 8,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x267a7c",
+              "offset": "0x420",
+              "bytes": 8,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x267a9c",
+              "offset": "0x408",
+              "bytes": 8,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x267ab8",
+              "offset": "0x410",
+              "bytes": 1,
+              "value": "0x0"
+            },
+            {
+              "pc": "0x267b40",
+              "offset": "0x411",
+              "bytes": 1,
+              "value": "0x0"
+            }
+          ],
+          "externalEvents": [
+            {
+              "name": "_Z20OS_ThreadMakeCurrentv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x267984"
+            },
+            {
+              "name": "_Z17OS_ThreadSetValuePv",
+              "args": [
+                33554432
+              ],
+              "nativeLR": "0x267994"
+            },
+            {
+              "name": "_Z21ES2BindActiveTexturesv",
+              "args": [],
+              "nativeLR": "0x261024"
+            },
+            {
+              "name": "glDrawArrays",
+              "args": [
+                5,
+                0,
+                4
+              ],
+              "nativeLR": "0x267ba4"
+            },
+            {
+              "name": "_Z16OS_SemaphorePostPv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x267ac4"
+            },
+            {
+              "name": "_Z16OS_SemaphorePostPv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x267b4c"
+            },
+            {
+              "name": "_Z22OS_ThreadUnmakeCurrentv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x267c28"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "name": "InternalProducerFlushAndAddressReuse",
+          "beforeWorker": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 51379200,
+            "flush": 1,
+            "finish": 0,
+            "head": 51379216,
+            "write": 51379216,
+            "last": 15
+          },
+          "afterWorkerBeforeResume": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331648,
+            "write": 50331648,
+            "last": 15
+          },
+          "afterProducerReturn": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331648,
+            "write": 50331648,
+            "last": 15
+          },
+          "nextProducer": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331664,
+            "write": 50331664,
+            "last": 15
+          },
+          "oldPayload": "0x30ffc04",
+          "newPayload": "0x3000004",
+          "queueWrites": [
+            {
+              "pc": "0x268eb4",
+              "offset": "0x428",
+              "bytes": 4,
+              "value": "0xf"
+            },
+            {
+              "pc": "0x268ec4",
+              "offset": "0x420",
+              "bytes": 8,
+              "value": "0x30ffc04"
+            },
+            {
+              "pc": "0x268edc",
+              "offset": "0x420",
+              "bytes": 8,
+              "value": "0x30ffc08"
+            },
+            {
+              "pc": "0x268ef4",
+              "offset": "0x420",
+              "bytes": 8,
+              "value": "0x30ffc0c"
+            },
+            {
+              "pc": "0x268f0c",
+              "offset": "0x420",
+              "bytes": 8,
+              "value": "0x30ffc10"
+            },
+            {
+              "pc": "0x268f3c",
+              "offset": "0x418",
+              "bytes": 8,
+              "value": "0x30ffc10"
+            },
+            {
+              "pc": "0x267894",
+              "offset": "0x410",
+              "bytes": 1,
+              "value": "0x1"
+            },
+            {
+              "pc": "0x267bac",
+              "offset": "0x408",
+              "bytes": 8,
+              "value": "0x30ffc10"
+            },
+            {
+              "pc": "0x267a5c",
+              "offset": "0x418",
+              "bytes": 8,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x267a7c",
+              "offset": "0x420",
+              "bytes": 8,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x267a9c",
+              "offset": "0x408",
+              "bytes": 8,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x267ab8",
+              "offset": "0x410",
+              "bytes": 1,
+              "value": "0x0"
+            },
+            {
+              "pc": "0x268eb4",
+              "offset": "0x428",
+              "bytes": 4,
+              "value": "0xf"
+            },
+            {
+              "pc": "0x268ec4",
+              "offset": "0x420",
+              "bytes": 8,
+              "value": "0x3000004"
+            },
+            {
+              "pc": "0x268edc",
+              "offset": "0x420",
+              "bytes": 8,
+              "value": "0x3000008"
+            },
+            {
+              "pc": "0x268ef4",
+              "offset": "0x420",
+              "bytes": 8,
+              "value": "0x300000c"
+            },
+            {
+              "pc": "0x268f0c",
+              "offset": "0x420",
+              "bytes": 8,
+              "value": "0x3000010"
+            },
+            {
+              "pc": "0x268f3c",
+              "offset": "0x418",
+              "bytes": 8,
+              "value": "0x3000010"
+            }
+          ],
+          "externalEvents": [
+            {
+              "name": "fixture_shader_apply",
+              "args": [
+                34603008
+              ],
+              "nativeLR": "0x268ea0"
+            },
+            {
+              "name": "_Z16OS_SemaphoreWaitPv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x7000000"
+            },
+            {
+              "name": "_Z20OS_ThreadMakeCurrentv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x267984"
+            },
+            {
+              "name": "_Z17OS_ThreadSetValuePv",
+              "args": [
+                33554432
+              ],
+              "nativeLR": "0x267994"
+            },
+            {
+              "name": "_Z21ES2BindActiveTexturesv",
+              "args": [],
+              "nativeLR": "0x261024"
+            },
+            {
+              "name": "glDrawArrays",
+              "args": [
+                5,
+                0,
+                4
+              ],
+              "nativeLR": "0x267ba4"
+            },
+            {
+              "name": "_Z16OS_SemaphorePostPv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x267ac4"
+            },
+            {
+              "name": "_Z22OS_ThreadUnmakeCurrentv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x267c28"
+            },
+            {
+              "name": "fixture_shader_apply",
+              "args": [
+                34603008
+              ],
+              "nativeLR": "0x268ea0"
+            }
+          ],
+          "passed": true,
+          "semaphoreContractIsModeled": true
+        },
+        {
+          "name": "StaticInitializeThenKillExternalOrdering",
+          "initialized": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331648,
+            "write": 50331648,
+            "last": 0
+          },
+          "externalEvents": [
+            {
+              "name": "_Znwm",
+              "args": [
+                1072
+              ],
+              "nativeLR": "0x267c58"
+            },
+            {
+              "name": "_Z22OS_ThreadUnmakeCurrentv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x267c78"
+            },
+            {
+              "name": "_Z18OS_SemaphoreCreatev",
+              "args": [],
+              "nativeLR": "0x267c7c"
+            },
+            {
+              "name": "_Z18OS_SemaphoreCreatev",
+              "args": [],
+              "nativeLR": "0x267c8c"
+            },
+            {
+              "name": "_Z15OS_ThreadLaunchPFjPvES_jPKci16OSThreadPriority",
+              "args": [
+                2521448,
+                0,
+                2,
+                7418569
+              ],
+              "nativeLR": "0x267cbc"
+            },
+            {
+              "name": "_Z13OS_ThreadWaitPv",
+              "args": [
+                40906752
+              ],
+              "nativeLR": "0x267d18"
+            },
+            {
+              "name": "_Z14OS_ThreadClosePv",
+              "args": [
+                40906752
+              ],
+              "nativeLR": "0x267d20"
+            },
+            {
+              "name": "free",
+              "args": [
+                50331648
+              ],
+              "nativeLR": "0x267d34"
+            },
+            {
+              "name": "_ZdlPv",
+              "args": [
+                33554432
+              ],
+              "nativeLR": "0x7000000"
+            }
+          ],
+          "queueWrites": [
+            {
+              "pc": "0x266fb4",
+              "offset": "0x3e8",
+              "bytes": 2,
+              "value": "0x101"
+            },
+            {
+              "pc": "0x266fbc",
+              "offset": "0x3f0",
+              "bytes": 8,
+              "value": "0x2700000"
+            },
+            {
+              "pc": "0x266fdc",
+              "offset": "0x3f8",
+              "bytes": 8,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x266fe4",
+              "offset": "0x410",
+              "bytes": 2,
+              "value": "0x0"
+            },
+            {
+              "pc": "0x266ff8",
+              "offset": "0x190",
+              "bytes": 8,
+              "value": "0x800000008"
+            },
+            {
+              "pc": "0x267040",
+              "offset": "0x0",
+              "bytes": 8,
+              "value": "0x260614"
+            },
+            {
+              "pc": "0x267040",
+              "offset": "0x8",
+              "bytes": 8,
+              "value": "0x2605dc"
+            },
+            {
+              "pc": "0x267044",
+              "offset": "0x400",
+              "bytes": 8,
+              "value": "0x3100000"
+            },
+            {
+              "pc": "0x267074",
+              "offset": "0x408",
+              "bytes": 8,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x267078",
+              "offset": "0x418",
+              "bytes": 8,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x26707c",
+              "offset": "0x420",
+              "bytes": 8,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x267080",
+              "offset": "0x258",
+              "bytes": 8,
+              "value": "0x712fbe"
+            },
+            {
+              "pc": "0x267080",
+              "offset": "0x260",
+              "bytes": 8,
+              "value": "0x712fd3"
+            },
+            {
+              "pc": "0x267084",
+              "offset": "0x10",
+              "bytes": 8,
+              "value": "0x260658"
+            },
+            {
+              "pc": "0x267084",
+              "offset": "0x18",
+              "bytes": 8,
+              "value": "0x2606b0"
+            },
+            {
+              "pc": "0x2670bc",
+              "offset": "0x268",
+              "bytes": 8,
+              "value": "0x712fe8"
+            },
+            {
+              "pc": "0x2670bc",
+              "offset": "0x270",
+              "bytes": 8,
+              "value": "0x712ffd"
+            },
+            {
+              "pc": "0x2670c0",
+              "offset": "0x20",
+              "bytes": 8,
+              "value": "0x2606f0"
+            },
+            {
+              "pc": "0x2670c0",
+              "offset": "0x28",
+              "bytes": 8,
+              "value": "0x260940"
+            },
+            {
+              "pc": "0x2670e4",
+              "offset": "0x198",
+              "bytes": 8,
+              "value": "-0x1"
+            },
+            {
+              "pc": "0x2670e4",
+              "offset": "0x1a0",
+              "bytes": 8,
+              "value": "0x800000008"
+            },
+            {
+              "pc": "0x2670f8",
+              "offset": "0x278",
+              "bytes": 8,
+              "value": "0x71300f"
+            },
+            {
+              "pc": "0x2670f8",
+              "offset": "0x280",
+              "bytes": 8,
+              "value": "0x713024"
+            },
+            {
+              "pc": "0x267118",
+              "offset": "0x290",
+              "bytes": 8,
+              "value": "0x71304c"
+            },
+            {
+              "pc": "0x267118",
+              "offset": "0x298",
+              "bytes": 8,
+              "value": "0x713060"
+            },
+            {
+              "pc": "0x267144",
+              "offset": "0x30",
+              "bytes": 8,
+              "value": "0x260908"
+            },
+            {
+              "pc": "0x267144",
+              "offset": "0x38",
+              "bytes": 8,
+              "value": "0x260984"
+            },
+            {
+              "pc": "0x267144",
+              "offset": "0x40",
+              "bytes": 8,
+              "value": "0x2609dc"
+            },
+            {
+              "pc": "0x267144",
+              "offset": "0x48",
+              "bytes": 8,
+              "value": "0x260a1c"
+            },
+            {
+              "pc": "0x267158",
+              "offset": "0x288",
+              "bytes": 8,
+              "value": "0x713038"
+            },
+            {
+              "pc": "0x26716c",
+              "offset": "0x1a8",
+              "bytes": 4,
+              "value": "0x8"
+            },
+            {
+              "pc": "0x267170",
+              "offset": "0x1ac",
+              "bytes": 8,
+              "value": "-0x1"
+            },
+            {
+              "pc": "0x267170",
+              "offset": "0x1b4",
+              "bytes": 8,
+              "value": "0x9800000008"
+            },
+            {
+              "pc": "0x26719c",
+              "offset": "0x2a0",
+              "bytes": 8,
+              "value": "0x713071"
+            },
+            {
+              "pc": "0x26719c",
+              "offset": "0x2a8",
+              "bytes": 8,
+              "value": "0x713085"
+            },
+            {
+              "pc": "0x2671a0",
+              "offset": "0x50",
+              "bytes": 8,
+              "value": "0x260bc4"
+            },
+            {
+              "pc": "0x2671a0",
+              "offset": "0x58",
+              "bytes": 8,
+              "value": "0x260bd4"
+            },
+            {
+              "pc": "0x2671a4",
+              "offset": "0x2b0",
+              "bytes": 8,
+              "value": "0x713099"
+            },
+            {
+              "pc": "0x2671b8",
+              "offset": "0x60",
+              "bytes": 8,
+              "value": "0x260be4"
+            },
+            {
+              "pc": "0x2671e4",
+              "offset": "0x1bc",
+              "bytes": 4,
+              "value": "0x8"
+            },
+            {
+              "pc": "0x2671e8",
+              "offset": "0x1c0",
+              "bytes": 4,
+              "value": "0x8"
+            },
+            {
+              "pc": "0x2671ec",
+              "offset": "0x2b8",
+              "bytes": 8,
+              "value": "0x7130ac"
+            },
+            {
+              "pc": "0x2671ec",
+              "offset": "0x2c0",
+              "bytes": 8,
+              "value": "0x7130c0"
+            },
+            {
+              "pc": "0x2671f0",
+              "offset": "0x68",
+              "bytes": 8,
+              "value": "0x260c08"
+            },
+            {
+              "pc": "0x2671f0",
+              "offset": "0x70",
+              "bytes": 8,
+              "value": "0x260d54"
+            },
+            {
+              "pc": "0x26721c",
+              "offset": "0x2c8",
+              "bytes": 8,
+              "value": "0x7130d7"
+            },
+            {
+              "pc": "0x26721c",
+              "offset": "0x2d0",
+              "bytes": 8,
+              "value": "0x7130e5"
+            },
+            {
+              "pc": "0x26723c",
+              "offset": "0x78",
+              "bytes": 8,
+              "value": "0x260fe8"
+            },
+            {
+              "pc": "0x26723c",
+              "offset": "0x80",
+              "bytes": 8,
+              "value": "0x262d08"
+            },
+            {
+              "pc": "0x267240",
+              "offset": "0x1c4",
+              "bytes": 8,
+              "value": "0x1000000090"
+            },
+            {
+              "pc": "0x267240",
+              "offset": "0x1cc",
+              "bytes": 8,
+              "value": "0x1c0000000c"
+            },
+            {
+              "pc": "0x26724c",
+              "offset": "0x88",
+              "bytes": 8,
+              "value": "0x262e78"
+            },
+            {
+              "pc": "0x267274",
+              "offset": "0x1d4",
+              "bytes": 4,
+              "value": "0xffffffff"
+            },
+            {
+              "pc": "0x267278",
+              "offset": "0x2d8",
+              "bytes": 8,
+              "value": "0x7130f6"
+            },
+            {
+              "pc": "0x267278",
+              "offset": "0x2e0",
+              "bytes": 8,
+              "value": "0x713104"
+            },
+            {
+              "pc": "0x267298",
+              "offset": "0x90",
+              "bytes": 8,
+              "value": "0x263120"
+            },
+            {
+              "pc": "0x267298",
+              "offset": "0x98",
+              "bytes": 8,
+              "value": "0x26567c"
+            },
+            {
+              "pc": "0x2672b4",
+              "offset": "0x2e8",
+              "bytes": 8,
+              "value": "0x713113"
+            },
+            {
+              "pc": "0x2672b4",
+              "offset": "0x2f0",
+              "bytes": 8,
+              "value": "0x713122"
+            },
+            {
+              "pc": "0x2672d4",
+              "offset": "0xa0",
+              "bytes": 8,
+              "value": "0x265860"
+            },
+            {
+              "pc": "0x2672d4",
+              "offset": "0xa8",
+              "bytes": 8,
+              "value": "0x2659e8"
+            },
+            {
+              "pc": "0x2672d8",
+              "offset": "0x1d8",
+              "bytes": 8,
+              "value": "0x800000008"
+            },
+            {
+              "pc": "0x2672d8",
+              "offset": "0x1e0",
+              "bytes": 8,
+              "value": "0x100000000c"
+            },
+            {
+              "pc": "0x2672f0",
+              "offset": "0x2f8",
+              "bytes": 8,
+              "value": "0x713130"
+            },
+            {
+              "pc": "0x2672f0",
+              "offset": "0x300",
+              "bytes": 8,
+              "value": "0x713141"
+            },
+            {
+              "pc": "0x26731c",
+              "offset": "0x310",
+              "bytes": 8,
+              "value": "0x71315c"
+            },
+            {
+              "pc": "0x26731c",
+              "offset": "0x318",
+              "bytes": 8,
+              "value": "0x71316b"
+            },
+            {
+              "pc": "0x26733c",
+              "offset": "0xb0",
+              "bytes": 8,
+              "value": "0x265ad4"
+            },
+            {
+              "pc": "0x26733c",
+              "offset": "0xb8",
+              "bytes": 8,
+              "value": "0x26593c"
+            },
+            {
+              "pc": "0x26733c",
+              "offset": "0xc0",
+              "bytes": 8,
+              "value": "0x265830"
+            },
+            {
+              "pc": "0x26733c",
+              "offset": "0xc8",
+              "bytes": 8,
+              "value": "0x26580c"
+            },
+            {
+              "pc": "0x267340",
+              "offset": "0x1e8",
+              "bytes": 4,
+              "value": "0xffffffff"
+            },
+            {
+              "pc": "0x267354",
+              "offset": "0x308",
+              "bytes": 8,
+              "value": "0x71314f"
+            },
+            {
+              "pc": "0x267374",
+              "offset": "0x1ec",
+              "bytes": 8,
+              "value": "0xc0000000c"
+            },
+            {
+              "pc": "0x267374",
+              "offset": "0x1f4",
+              "bytes": 8,
+              "value": "0x800000008"
+            },
+            {
+              "pc": "0x267388",
+              "offset": "0x320",
+              "bytes": 8,
+              "value": "0x71317b"
+            },
+            {
+              "pc": "0x267388",
+              "offset": "0x328",
+              "bytes": 8,
+              "value": "0x71318b"
+            },
+            {
+              "pc": "0x2673a8",
+              "offset": "0xd0",
+              "bytes": 8,
+              "value": "0x2663f8"
+            },
+            {
+              "pc": "0x2673a8",
+              "offset": "0xd8",
+              "bytes": 8,
+              "value": "0x26669c"
+            },
+            {
+              "pc": "0x2673b4",
+              "offset": "0x330",
+              "bytes": 8,
+              "value": "0x71319a"
+            },
+            {
+              "pc": "0x2673c8",
+              "offset": "0x1fc",
+              "bytes": 4,
+              "value": "0x8"
+            },
+            {
+              "pc": "0x2673cc",
+              "offset": "0x200",
+              "bytes": 4,
+              "value": "0x8"
+            },
+            {
+              "pc": "0x2673e0",
+              "offset": "0xe0",
+              "bytes": 8,
+              "value": "0x266744"
+            },
+            {
+              "pc": "0x2673e4",
+              "offset": "0x338",
+              "bytes": 8,
+              "value": "0x7131a9"
+            },
+            {
+              "pc": "0x2673e4",
+              "offset": "0x340",
+              "bytes": 8,
+              "value": "0x7131b8"
+            },
+            {
+              "pc": "0x26740c",
+              "offset": "0xe8",
+              "bytes": 8,
+              "value": "0x2667b4"
+            },
+            {
+              "pc": "0x26740c",
+              "offset": "0xf0",
+              "bytes": 8,
+              "value": "0x2668a0"
+            },
+            {
+              "pc": "0x26741c",
+              "offset": "0x348",
+              "bytes": 8,
+              "value": "0x7131c9"
+            },
+            {
+              "pc": "0x26741c",
+              "offset": "0x350",
+              "bytes": 8,
+              "value": "0x7131d7"
+            },
+            {
+              "pc": "0x26743c",
+              "offset": "0xf8",
+              "bytes": 8,
+              "value": "0x2667f0"
+            },
+            {
+              "pc": "0x26743c",
+              "offset": "0x100",
+              "bytes": 8,
+              "value": "0x264d4c"
+            },
+            {
+              "pc": "0x26744c",
+              "offset": "0x204",
+              "bytes": 8,
+              "value": "0x1c00000010"
+            },
+            {
+              "pc": "0x26744c",
+              "offset": "0x20c",
+              "bytes": 8,
+              "value": "0x400000010"
+            },
+            {
+              "pc": "0x267464",
+              "offset": "0x108",
+              "bytes": 8,
+              "value": "0x264d68"
+            },
+            {
+              "pc": "0x267468",
+              "offset": "0x214",
+              "bytes": 4,
+              "value": "0x4"
+            },
+            {
+              "pc": "0x26746c",
+              "offset": "0x358",
+              "bytes": 8,
+              "value": "0x7131e7"
+            },
+            {
+              "pc": "0x26746c",
+              "offset": "0x360",
+              "bytes": 8,
+              "value": "0x7131f9"
+            },
+            {
+              "pc": "0x26749c",
+              "offset": "0x110",
+              "bytes": 8,
+              "value": "0x264d30"
+            },
+            {
+              "pc": "0x26749c",
+              "offset": "0x118",
+              "bytes": 8,
+              "value": "0x264da4"
+            },
+            {
+              "pc": "0x2674b0",
+              "offset": "0x368",
+              "bytes": 8,
+              "value": "0x71320c"
+            },
+            {
+              "pc": "0x2674b0",
+              "offset": "0x370",
+              "bytes": 8,
+              "value": "0x71321a"
+            },
+            {
+              "pc": "0x2674cc",
+              "offset": "0x120",
+              "bytes": 8,
+              "value": "0x264e5c"
+            },
+            {
+              "pc": "0x2674cc",
+              "offset": "0x128",
+              "bytes": 8,
+              "value": "0x264f3c"
+            },
+            {
+              "pc": "0x2674f4",
+              "offset": "0x218",
+              "bytes": 8,
+              "value": "0x800000004"
+            },
+            {
+              "pc": "0x2674f4",
+              "offset": "0x220",
+              "bytes": 8,
+              "value": "0x400000004"
+            },
+            {
+              "pc": "0x267508",
+              "offset": "0x378",
+              "bytes": 8,
+              "value": "0x713226"
+            },
+            {
+              "pc": "0x267508",
+              "offset": "0x380",
+              "bytes": 8,
+              "value": "0x713232"
+            },
+            {
+              "pc": "0x267524",
+              "offset": "0x390",
+              "bytes": 8,
+              "value": "0x71324a"
+            },
+            {
+              "pc": "0x267524",
+              "offset": "0x398",
+              "bytes": 8,
+              "value": "0x713259"
+            },
+            {
+              "pc": "0x267544",
+              "offset": "0x228",
+              "bytes": 4,
+              "value": "0x4"
+            },
+            {
+              "pc": "0x26754c",
+              "offset": "0x130",
+              "bytes": 8,
+              "value": "0x264f50"
+            },
+            {
+              "pc": "0x26754c",
+              "offset": "0x138",
+              "bytes": 8,
+              "value": "0x264f9c"
+            },
+            {
+              "pc": "0x26754c",
+              "offset": "0x140",
+              "bytes": 8,
+              "value": "0x264d88"
+            },
+            {
+              "pc": "0x26754c",
+              "offset": "0x148",
+              "bytes": 8,
+              "value": "0x264d04"
+            },
+            {
+              "pc": "0x26756c",
+              "offset": "0x388",
+              "bytes": 8,
+              "value": "0x71323c"
+            },
+            {
+              "pc": "0x26757c",
+              "offset": "0x22c",
+              "bytes": 8,
+              "value": "0x400000008"
+            },
+            {
+              "pc": "0x26757c",
+              "offset": "0x234",
+              "bytes": 8,
+              "value": "0x400000004"
+            },
+            {
+              "pc": "0x267594",
+              "offset": "0x3a0",
+              "bytes": 8,
+              "value": "0x713264"
+            },
+            {
+              "pc": "0x267594",
+              "offset": "0x3a8",
+              "bytes": 8,
+              "value": "0x713276"
+            },
+            {
+              "pc": "0x2675ac",
+              "offset": "0x150",
+              "bytes": 8,
+              "value": "0x26768c"
+            },
+            {
+              "pc": "0x2675ac",
+              "offset": "0x158",
+              "bytes": 8,
+              "value": "0x2676a0"
+            },
+            {
+              "pc": "0x2675b0",
+              "offset": "0x23c",
+              "bytes": 4,
+              "value": "0xc"
+            },
+            {
+              "pc": "0x2675b4",
+              "offset": "0x3b0",
+              "bytes": 8,
+              "value": "0x71327d"
+            },
+            {
+              "pc": "0x2675c4",
+              "offset": "0x160",
+              "bytes": 8,
+              "value": "0x261154"
+            },
+            {
+              "pc": "0x2675e4",
+              "offset": "0x240",
+              "bytes": 4,
+              "value": "0x0"
+            },
+            {
+              "pc": "0x2675e8",
+              "offset": "0x3b8",
+              "bytes": 8,
+              "value": "0x713284"
+            },
+            {
+              "pc": "0x2675e8",
+              "offset": "0x3c0",
+              "bytes": 8,
+              "value": "0x71328b"
+            },
+            {
+              "pc": "0x267600",
+              "offset": "0x168",
+              "bytes": 8,
+              "value": "0x2614bc"
+            },
+            {
+              "pc": "0x267600",
+              "offset": "0x170",
+              "bytes": 8,
+              "value": "0x26150c"
+            },
+            {
+              "pc": "0x267628",
+              "offset": "0x3c8",
+              "bytes": 8,
+              "value": "0x713298"
+            },
+            {
+              "pc": "0x267628",
+              "offset": "0x3d0",
+              "bytes": 8,
+              "value": "0x7132a6"
+            },
+            {
+              "pc": "0x26763c",
+              "offset": "0x178",
+              "bytes": 8,
+              "value": "0x261510"
+            },
+            {
+              "pc": "0x26763c",
+              "offset": "0x180",
+              "bytes": 8,
+              "value": "0x261470"
+            },
+            {
+              "pc": "0x267660",
+              "offset": "0x244",
+              "bytes": 8,
+              "value": "0x14"
+            },
+            {
+              "pc": "0x267660",
+              "offset": "0x24c",
+              "bytes": 8,
+              "value": "0x0"
+            },
+            {
+              "pc": "0x267670",
+              "offset": "0x188",
+              "bytes": 8,
+              "value": "0x2653b4"
+            },
+            {
+              "pc": "0x267674",
+              "offset": "0x254",
+              "bytes": 4,
+              "value": "0x0"
+            },
+            {
+              "pc": "0x267678",
+              "offset": "0x3d8",
+              "bytes": 8,
+              "value": "0x7132b4"
+            },
+            {
+              "pc": "0x267678",
+              "offset": "0x3e0",
+              "bytes": 8,
+              "value": "0x7132bf"
+            }
+          ],
+          "renderQueueGlobalAfterKill": "0x2000000",
+          "passed": true,
+          "externalWaitIsStub": true
+        },
+        {
+          "name": "LegalAllocatorReuseABA",
+          "sameObjectAddress": "0x2000000",
+          "sameRingAddress": "0x3000000",
+          "oldState": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331664,
+            "write": 50331664,
+            "last": 15
+          },
+          "newState": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331664,
+            "write": 50331664,
+            "last": 15
+          },
+          "oldAndNewDrawPayloadEqual": true,
+          "KillLeavesGlobalDangling": true,
+          "passed": true,
+          "allocatorReuseIsControlledFiniteScenario": true,
+          "conclusion": "Identity/begin/end/payload fingerprint cannot distinguish lifetime without before-Kill/Initialize generation invalidation."
+        }
+      ]
+    },
+    {
+      "abi": "armeabi-v7a",
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "layout": {
+        "mode": 600,
+        "mutex": 601,
+        "base": 608,
+        "end": 612,
+        "read": 616,
+        "flush": 620,
+        "finish": 621,
+        "head": 624,
+        "write": 628,
+        "last": 632,
+        "size": 636
+      },
+      "cases": [
+        {
+          "name": "Reset",
+          "before": {
+            "mode": 0,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331904,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331904,
+            "write": 50331904,
+            "last": 0
+          },
+          "after": {
+            "mode": 0,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331648,
+            "write": 50331648,
+            "last": 0
+          },
+          "queueWrites": [
+            {
+              "pc": "0x1d1fc6",
+              "offset": "0x270",
+              "bytes": 4,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x1d1fea",
+              "offset": "0x274",
+              "bytes": 4,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x1d200e",
+              "offset": "0x268",
+              "bytes": 4,
+              "value": "0x3000000"
+            }
+          ],
+          "externalEvents": [],
+          "passed": true
+        },
+        {
+          "name": "ImmediateFlush",
+          "before": {
+            "mode": 0,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331904,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331904,
+            "write": 50331904,
+            "last": 0
+          },
+          "after": {
+            "mode": 0,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331648,
+            "write": 50331648,
+            "last": 0
+          },
+          "queueWrites": [
+            {
+              "pc": "0x1d20ee",
+              "offset": "0x270",
+              "bytes": 4,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x1d2112",
+              "offset": "0x274",
+              "bytes": 4,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x1d2136",
+              "offset": "0x268",
+              "bytes": 4,
+              "value": "0x3000000"
+            }
+          ],
+          "externalEvents": [],
+          "passed": true
+        },
+        {
+          "name": "NativeWorkerFlushFinish(1, 0)",
+          "before": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331664,
+            "write": 50331664,
+            "last": 15
+          },
+          "after": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331648,
+            "write": 50331648,
+            "last": 15
+          },
+          "queueWrites": [
+            {
+              "pc": "0x1d2246",
+              "offset": "0x268",
+              "bytes": 4,
+              "value": "0x3000010"
+            },
+            {
+              "pc": "0x1d2320",
+              "offset": "0x270",
+              "bytes": 4,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x1d2344",
+              "offset": "0x274",
+              "bytes": 4,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x1d2368",
+              "offset": "0x268",
+              "bytes": 4,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x1d238a",
+              "offset": "0x26c",
+              "bytes": 1,
+              "value": "0x0"
+            }
+          ],
+          "externalEvents": [
+            {
+              "name": "_Z20OS_ThreadMakeCurrentv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x1d218b"
+            },
+            {
+              "name": "_Z17OS_ThreadSetValuePv",
+              "args": [
+                33554432
+              ],
+              "nativeLR": "0x1d2197"
+            },
+            {
+              "name": "_Z21ES2BindActiveTexturesv",
+              "args": [],
+              "nativeLR": "0x1cc08d"
+            },
+            {
+              "name": "glDrawArrays",
+              "args": [
+                5,
+                0,
+                4
+              ],
+              "nativeLR": "0x1d2241"
+            },
+            {
+              "name": "_Z16OS_SemaphorePostPv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x1d2397"
+            },
+            {
+              "name": "_Z22OS_ThreadUnmakeCurrentv",
+              "args": [
+                1
+              ],
+              "nativeLR": "0x1d2423"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "name": "NativeWorkerFlushFinish(0, 1)",
+          "before": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331664,
+            "write": 50331664,
+            "last": 15
+          },
+          "after": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331664,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331664,
+            "write": 50331664,
+            "last": 15
+          },
+          "queueWrites": [
+            {
+              "pc": "0x1d2246",
+              "offset": "0x268",
+              "bytes": 4,
+              "value": "0x3000010"
+            },
+            {
+              "pc": "0x1d23fc",
+              "offset": "0x26d",
+              "bytes": 1,
+              "value": "0x0"
+            }
+          ],
+          "externalEvents": [
+            {
+              "name": "_Z20OS_ThreadMakeCurrentv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x1d218b"
+            },
+            {
+              "name": "_Z17OS_ThreadSetValuePv",
+              "args": [
+                33554432
+              ],
+              "nativeLR": "0x1d2197"
+            },
+            {
+              "name": "_Z21ES2BindActiveTexturesv",
+              "args": [],
+              "nativeLR": "0x1cc08d"
+            },
+            {
+              "name": "glDrawArrays",
+              "args": [
+                5,
+                0,
+                4
+              ],
+              "nativeLR": "0x1d2241"
+            },
+            {
+              "name": "_Z16OS_SemaphorePostPv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x1d2409"
+            },
+            {
+              "name": "_Z22OS_ThreadUnmakeCurrentv",
+              "args": [
+                1
+              ],
+              "nativeLR": "0x1d2423"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "name": "NativeWorkerFlushFinish(1, 1)",
+          "before": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331664,
+            "write": 50331664,
+            "last": 15
+          },
+          "after": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331648,
+            "write": 50331648,
+            "last": 15
+          },
+          "queueWrites": [
+            {
+              "pc": "0x1d2246",
+              "offset": "0x268",
+              "bytes": 4,
+              "value": "0x3000010"
+            },
+            {
+              "pc": "0x1d2320",
+              "offset": "0x270",
+              "bytes": 4,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x1d2344",
+              "offset": "0x274",
+              "bytes": 4,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x1d2368",
+              "offset": "0x268",
+              "bytes": 4,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x1d238a",
+              "offset": "0x26c",
+              "bytes": 1,
+              "value": "0x0"
+            },
+            {
+              "pc": "0x1d23fc",
+              "offset": "0x26d",
+              "bytes": 1,
+              "value": "0x0"
+            }
+          ],
+          "externalEvents": [
+            {
+              "name": "_Z20OS_ThreadMakeCurrentv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x1d218b"
+            },
+            {
+              "name": "_Z17OS_ThreadSetValuePv",
+              "args": [
+                33554432
+              ],
+              "nativeLR": "0x1d2197"
+            },
+            {
+              "name": "_Z21ES2BindActiveTexturesv",
+              "args": [],
+              "nativeLR": "0x1cc08d"
+            },
+            {
+              "name": "glDrawArrays",
+              "args": [
+                5,
+                0,
+                4
+              ],
+              "nativeLR": "0x1d2241"
+            },
+            {
+              "name": "_Z16OS_SemaphorePostPv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x1d2397"
+            },
+            {
+              "name": "_Z16OS_SemaphorePostPv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x1d2409"
+            },
+            {
+              "name": "_Z22OS_ThreadUnmakeCurrentv",
+              "args": [
+                1
+              ],
+              "nativeLR": "0x1d2423"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "name": "InternalProducerFlushAndAddressReuse",
+          "beforeWorker": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 51379200,
+            "flush": 1,
+            "finish": 0,
+            "head": 51379216,
+            "write": 51379216,
+            "last": 15
+          },
+          "afterWorkerBeforeResume": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331648,
+            "write": 50331648,
+            "last": 15
+          },
+          "afterProducerReturn": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331648,
+            "write": 50331648,
+            "last": 15
+          },
+          "nextProducer": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331664,
+            "write": 50331664,
+            "last": 15
+          },
+          "oldPayload": "0x30ffc04",
+          "newPayload": "0x3000004",
+          "queueWrites": [
+            {
+              "pc": "0x1d3412",
+              "offset": "0x278",
+              "bytes": 4,
+              "value": "0xf"
+            },
+            {
+              "pc": "0x1d341e",
+              "offset": "0x274",
+              "bytes": 4,
+              "value": "0x30ffc04"
+            },
+            {
+              "pc": "0x1d3430",
+              "offset": "0x274",
+              "bytes": 4,
+              "value": "0x30ffc08"
+            },
+            {
+              "pc": "0x1d3442",
+              "offset": "0x274",
+              "bytes": 4,
+              "value": "0x30ffc0c"
+            },
+            {
+              "pc": "0x1d3454",
+              "offset": "0x274",
+              "bytes": 4,
+              "value": "0x30ffc10"
+            },
+            {
+              "pc": "0x1d347e",
+              "offset": "0x270",
+              "bytes": 4,
+              "value": "0x30ffc10"
+            },
+            {
+              "pc": "0x1d20b4",
+              "offset": "0x26c",
+              "bytes": 1,
+              "value": "0x1"
+            },
+            {
+              "pc": "0x1d2246",
+              "offset": "0x268",
+              "bytes": 4,
+              "value": "0x30ffc10"
+            },
+            {
+              "pc": "0x1d2320",
+              "offset": "0x270",
+              "bytes": 4,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x1d2344",
+              "offset": "0x274",
+              "bytes": 4,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x1d2368",
+              "offset": "0x268",
+              "bytes": 4,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x1d238a",
+              "offset": "0x26c",
+              "bytes": 1,
+              "value": "0x0"
+            },
+            {
+              "pc": "0x1d3412",
+              "offset": "0x278",
+              "bytes": 4,
+              "value": "0xf"
+            },
+            {
+              "pc": "0x1d341e",
+              "offset": "0x274",
+              "bytes": 4,
+              "value": "0x3000004"
+            },
+            {
+              "pc": "0x1d3430",
+              "offset": "0x274",
+              "bytes": 4,
+              "value": "0x3000008"
+            },
+            {
+              "pc": "0x1d3442",
+              "offset": "0x274",
+              "bytes": 4,
+              "value": "0x300000c"
+            },
+            {
+              "pc": "0x1d3454",
+              "offset": "0x274",
+              "bytes": 4,
+              "value": "0x3000010"
+            },
+            {
+              "pc": "0x1d347e",
+              "offset": "0x270",
+              "bytes": 4,
+              "value": "0x3000010"
+            }
+          ],
+          "externalEvents": [
+            {
+              "name": "fixture_shader_apply",
+              "args": [
+                34603008
+              ],
+              "nativeLR": "0x1d3405"
+            },
+            {
+              "name": "_Z16OS_SemaphoreWaitPv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x7000000"
+            },
+            {
+              "name": "_Z20OS_ThreadMakeCurrentv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x1d218b"
+            },
+            {
+              "name": "_Z17OS_ThreadSetValuePv",
+              "args": [
+                33554432
+              ],
+              "nativeLR": "0x1d2197"
+            },
+            {
+              "name": "_Z21ES2BindActiveTexturesv",
+              "args": [],
+              "nativeLR": "0x1cc08d"
+            },
+            {
+              "name": "glDrawArrays",
+              "args": [
+                5,
+                0,
+                4
+              ],
+              "nativeLR": "0x1d2241"
+            },
+            {
+              "name": "_Z16OS_SemaphorePostPv",
+              "args": [
+                0
+              ],
+              "nativeLR": "0x1d2397"
+            },
+            {
+              "name": "_Z22OS_ThreadUnmakeCurrentv",
+              "args": [
+                1
+              ],
+              "nativeLR": "0x1d2423"
+            },
+            {
+              "name": "fixture_shader_apply",
+              "args": [
+                34603008
+              ],
+              "nativeLR": "0x1d3405"
+            }
+          ],
+          "passed": true,
+          "semaphoreContractIsModeled": true
+        },
+        {
+          "name": "StaticInitializeThenKillExternalOrdering",
+          "initialized": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331648,
+            "write": 50331648,
+            "last": 0
+          },
+          "externalEvents": [
+            {
+              "name": "_Znwj",
+              "args": [
+                636
+              ],
+              "nativeLR": "0x1d246f"
+            },
+            {
+              "name": "_Z22OS_ThreadUnmakeCurrentv",
+              "args": [
+                1
+              ],
+              "nativeLR": "0x1d2485"
+            },
+            {
+              "name": "_Z18OS_SemaphoreCreatev",
+              "args": [],
+              "nativeLR": "0x1d2495"
+            },
+            {
+              "name": "_Z18OS_SemaphoreCreatev",
+              "args": [],
+              "nativeLR": "0x1d249b"
+            },
+            {
+              "name": "_Z15OS_ThreadLaunchPFjPvES_jPKci16OSThreadPriority",
+              "args": [
+                1909117,
+                0,
+                2,
+                1909968
+              ],
+              "nativeLR": "0x1d24b5"
+            },
+            {
+              "name": "_Z13OS_ThreadWaitPv",
+              "args": [
+                40906752
+              ],
+              "nativeLR": "0x1d2509"
+            },
+            {
+              "name": "_Z14OS_ThreadClosePv",
+              "args": [
+                40906752
+              ],
+              "nativeLR": "0x1d250f"
+            },
+            {
+              "name": "free",
+              "args": [
+                50331648
+              ],
+              "nativeLR": "0x1d2529"
+            },
+            {
+              "name": "_ZdlPv",
+              "args": [
+                33554432
+              ],
+              "nativeLR": "0x7000000"
+            }
+          ],
+          "queueWrites": [
+            {
+              "pc": "0x1d16ce",
+              "offset": "0x258",
+              "bytes": 2,
+              "value": "0x101"
+            },
+            {
+              "pc": "0x1d16da",
+              "offset": "0x25c",
+              "bytes": 4,
+              "value": "0x2700000"
+            },
+            {
+              "pc": "0x1d1806",
+              "offset": "0x260",
+              "bytes": 4,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x1d182c",
+              "offset": "0xd0",
+              "bytes": 8,
+              "value": "-0x1"
+            },
+            {
+              "pc": "0x1d182c",
+              "offset": "0xd8",
+              "bytes": 8,
+              "value": "0x400000004"
+            },
+            {
+              "pc": "0x1d184a",
+              "offset": "0x8",
+              "bytes": 8,
+              "value": "0x1cb8e1001cb899"
+            },
+            {
+              "pc": "0x1d184a",
+              "offset": "0x10",
+              "bytes": 8,
+              "value": "0x1cbb09001cb929"
+            },
+            {
+              "pc": "0x1d1874",
+              "offset": "0x198",
+              "bytes": 8,
+              "value": "0x5ec597005ec582"
+            },
+            {
+              "pc": "0x1d1874",
+              "offset": "0x1a0",
+              "bytes": 8,
+              "value": "0x5ec5be005ec5a9"
+            },
+            {
+              "pc": "0x1d190a",
+              "offset": "0x0",
+              "bytes": 4,
+              "value": "0x1cb865"
+            },
+            {
+              "pc": "0x1d192c",
+              "offset": "0x190",
+              "bytes": 4,
+              "value": "0x5ec558"
+            },
+            {
+              "pc": "0x1d1930",
+              "offset": "0x4",
+              "bytes": 4,
+              "value": "0x1cb841"
+            },
+            {
+              "pc": "0x1d1932",
+              "offset": "0x194",
+              "bytes": 4,
+              "value": "0x5ec56d"
+            },
+            {
+              "pc": "0x1d1936",
+              "offset": "0x18",
+              "bytes": 4,
+              "value": "0x1cbae5"
+            },
+            {
+              "pc": "0x1d194a",
+              "offset": "0x26c",
+              "bytes": 2,
+              "value": "0x0"
+            },
+            {
+              "pc": "0x1d194e",
+              "offset": "0x264",
+              "bytes": 4,
+              "value": "0x3100000"
+            },
+            {
+              "pc": "0x1d194e",
+              "offset": "0x268",
+              "bytes": 4,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x1d1954",
+              "offset": "0x270",
+              "bytes": 4,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x1d1954",
+              "offset": "0x274",
+              "bytes": 4,
+              "value": "0x3000000"
+            },
+            {
+              "pc": "0x1d195a",
+              "offset": "0xc8",
+              "bytes": 4,
+              "value": "0x4"
+            },
+            {
+              "pc": "0x1d195a",
+              "offset": "0xcc",
+              "bytes": 4,
+              "value": "0x4"
+            },
+            {
+              "pc": "0x1d195e",
+              "offset": "0xe0",
+              "bytes": 4,
+              "value": "0x4"
+            },
+            {
+              "pc": "0x1d1962",
+              "offset": "0x1a8",
+              "bytes": 4,
+              "value": "0x5ec5d2"
+            },
+            {
+              "pc": "0x1d1972",
+              "offset": "0xe4",
+              "bytes": 8,
+              "value": "-0x1"
+            },
+            {
+              "pc": "0x1d1972",
+              "offset": "0xec",
+              "bytes": 8,
+              "value": "0x9800000004"
+            },
+            {
+              "pc": "0x1d198e",
+              "offset": "0x1c",
+              "bytes": 4,
+              "value": "0x1cbb39"
+            },
+            {
+              "pc": "0x1d1998",
+              "offset": "0x1ac",
+              "bytes": 8,
+              "value": "0x5ec5fa005ec5e6"
+            },
+            {
+              "pc": "0x1d1998",
+              "offset": "0x1b4",
+              "bytes": 8,
+              "value": "0x5ec61f005ec60b"
+            },
+            {
+              "pc": "0x1d19dc",
+              "offset": "0x20",
+              "bytes": 8,
+              "value": "0x1cbbc9001cbb81"
+            },
+            {
+              "pc": "0x1d19dc",
+              "offset": "0x28",
+              "bytes": 8,
+              "value": "0x1cbd05001cbcfd"
+            },
+            {
+              "pc": "0x1d19e0",
+              "offset": "0xf4",
+              "bytes": 4,
+              "value": "0x4"
+            },
+            {
+              "pc": "0x1d19e4",
+              "offset": "0x1bc",
+              "bytes": 4,
+              "value": "0x5ec633"
+            },
+            {
+              "pc": "0x1d19e8",
+              "offset": "0x30",
+              "bytes": 4,
+              "value": "0x1cbd0d"
+            },
+            {
+              "pc": "0x1d19ee",
+              "offset": "0xf8",
+              "bytes": 4,
+              "value": "0x4"
+            },
+            {
+              "pc": "0x1d19f2",
+              "offset": "0x1c0",
+              "bytes": 8,
+              "value": "0x5ec65a005ec646"
+            },
+            {
+              "pc": "0x1d19f2",
+              "offset": "0x1c8",
+              "bytes": 8,
+              "value": "0x5ec67f005ec671"
+            },
+            {
+              "pc": "0x1d1a04",
+              "offset": "0xfc",
+              "bytes": 8,
+              "value": "0xc00000090"
+            },
+            {
+              "pc": "0x1d1a04",
+              "offset": "0x104",
+              "bytes": 8,
+              "value": "0x100000000c"
+            },
+            {
+              "pc": "0x1d1a14",
+              "offset": "0x34",
+              "bytes": 8,
+              "value": "0x1cbe3d001cbd25"
+            },
+            {
+              "pc": "0x1d1a14",
+              "offset": "0x3c",
+              "bytes": 8,
+              "value": "0x1cd97d001cc069"
+            },
+            {
+              "pc": "0x1d1a28",
+              "offset": "0x10c",
+              "bytes": 4,
+              "value": "0xffffffff"
+            },
+            {
+              "pc": "0x1d1a2e",
+              "offset": "0x44",
+              "bytes": 4,
+              "value": "0x1cda99"
+            },
+            {
+              "pc": "0x1d1a38",
+              "offset": "0x1d0",
+              "bytes": 4,
+              "value": "0x1d1e08"
+            },
+            {
+              "pc": "0x1d1a38",
+              "offset": "0x1d4",
+              "bytes": 4,
+              "value": "0x1d1e18"
+            },
+            {
+              "pc": "0x1d1a52",
+              "offset": "0x110",
+              "bytes": 8,
+              "value": "0x400000004"
+            },
+            {
+              "pc": "0x1d1a52",
+              "offset": "0x118",
+              "bytes": 8,
+              "value": "0xc00000008"
+            },
+            {
+              "pc": "0x1d1a6a",
+              "offset": "0x48",
+              "bytes": 8,
+              "value": "0x1d01b5001cdc6d"
+            },
+            {
+              "pc": "0x1d1a6a",
+              "offset": "0x50",
+              "bytes": 8,
+              "value": "0x1d0475001d0351"
+            },
+            {
+              "pc": "0x1d1a88",
+              "offset": "0x1d8",
+              "bytes": 8,
+              "value": "0x5ec69f005ec690"
+            },
+            {
+              "pc": "0x1d1a88",
+              "offset": "0x1e0",
+              "bytes": 8,
+              "value": "0x5ec6be005ec6ad"
+            },
+            {
+              "pc": "0x1d1a96",
+              "offset": "0x120",
+              "bytes": 4,
+              "value": "0xffffffff"
+            },
+            {
+              "pc": "0x1d1aa4",
+              "offset": "0x58",
+              "bytes": 4,
+              "value": "0x1d052d"
+            },
+            {
+              "pc": "0x1d1ab0",
+              "offset": "0x1e8",
+              "bytes": 4,
+              "value": "0x1d1e4c"
+            },
+            {
+              "pc": "0x1d1ad6",
+              "offset": "0x124",
+              "bytes": 8,
+              "value": "0x800000008"
+            },
+            {
+              "pc": "0x1d1ad6",
+              "offset": "0x12c",
+              "bytes": 8,
+              "value": "0x400000004"
+            },
+            {
+              "pc": "0x1d1ade",
+              "offset": "0x5c",
+              "bytes": 4,
+              "value": "0x1d03f1"
+            },
+            {
+              "pc": "0x1d1aea",
+              "offset": "0x1ec",
+              "bytes": 8,
+              "value": "0x5ec6db005ec6cc"
+            },
+            {
+              "pc": "0x1d1aea",
+              "offset": "0x1f4",
+              "bytes": 8,
+              "value": "0x5ec6fb005ec6eb"
+            },
+            {
+              "pc": "0x1d1b12",
+              "offset": "0x60",
+              "bytes": 8,
+              "value": "0x1d030d001d0325"
+            },
+            {
+              "pc": "0x1d1b12",
+              "offset": "0x68",
+              "bytes": 8,
+              "value": "0x1d0ed1001d0c91"
+            },
+            {
+              "pc": "0x1d1b1a",
+              "offset": "0x134",
+              "bytes": 4,
+              "value": "0x4"
+            },
+            {
+              "pc": "0x1d1b26",
+              "offset": "0x1fc",
+              "bytes": 4,
+              "value": "0x1d1e7c"
+            },
+            {
+              "pc": "0x1d1b2a",
+              "offset": "0x138",
+              "bytes": 4,
+              "value": "0x4"
+            },
+            {
+              "pc": "0x1d1b32",
+              "offset": "0x70",
+              "bytes": 4,
+              "value": "0x1d0f55"
+            },
+            {
+              "pc": "0x1d1b3a",
+              "offset": "0x200",
+              "bytes": 8,
+              "value": "0x5ec719005ec70a"
+            },
+            {
+              "pc": "0x1d1b3a",
+              "offset": "0x208",
+              "bytes": 8,
+              "value": "0x5ec738005ec72a"
+            },
+            {
+              "pc": "0x1d1b5c",
+              "offset": "0x13c",
+              "bytes": 8,
+              "value": "0x1c00000010"
+            },
+            {
+              "pc": "0x1d1b5c",
+              "offset": "0x144",
+              "bytes": 8,
+              "value": "0x400000010"
+            },
+            {
+              "pc": "0x1d1bdc",
+              "offset": "0x74",
+              "bytes": 8,
+              "value": "0x1d1045001d0f9b"
+            },
+            {
+              "pc": "0x1d1bdc",
+              "offset": "0x7c",
+              "bytes": 8,
+              "value": "0x1cfa77001d0fcd"
+            },
+            {
+              "pc": "0x1d1be2",
+              "offset": "0x210",
+              "bytes": 4,
+              "value": "0x1d1ed4"
+            },
+            {
+              "pc": "0x1d1be8",
+              "offset": "0x14c",
+              "bytes": 4,
+              "value": "0x4"
+            },
+            {
+              "pc": "0x1d1bf0",
+              "offset": "0x84",
+              "bytes": 4,
+              "value": "0x1cfa8f"
+            },
+            {
+              "pc": "0x1d1bf6",
+              "offset": "0x214",
+              "bytes": 4,
+              "value": "0x1d1eec"
+            },
+            {
+              "pc": "0x1d1bfe",
+              "offset": "0x150",
+              "bytes": 8,
+              "value": "0x800000004"
+            },
+            {
+              "pc": "0x1d1bfe",
+              "offset": "0x158",
+              "bytes": 8,
+              "value": "0x400000004"
+            },
+            {
+              "pc": "0x1d1c06",
+              "offset": "0x88",
+              "bytes": 8,
+              "value": "0x1cfabd001cfa5f"
+            },
+            {
+              "pc": "0x1d1c06",
+              "offset": "0x90",
+              "bytes": 8,
+              "value": "0x1cfbf1001cfb51"
+            },
+            {
+              "pc": "0x1d1c0e",
+              "offset": "0x218",
+              "bytes": 8,
+              "value": "0x5ec756005ec748"
+            },
+            {
+              "pc": "0x1d1c0e",
+              "offset": "0x220",
+              "bytes": 8,
+              "value": "0x5ec76e005ec762"
+            },
+            {
+              "pc": "0x1d1c16",
+              "offset": "0x160",
+              "bytes": 4,
+              "value": "0x4"
+            },
+            {
+              "pc": "0x1d1c1e",
+              "offset": "0x228",
+              "bytes": 4,
+              "value": "0x1d1f00"
+            },
+            {
+              "pc": "0x1d1c26",
+              "offset": "0x164",
+              "bytes": 8,
+              "value": "0x400000008"
+            },
+            {
+              "pc": "0x1d1c26",
+              "offset": "0x16c",
+              "bytes": 8,
+              "value": "0x400000004"
+            },
+            {
+              "pc": "0x1d1c2e",
+              "offset": "0x98",
+              "bytes": 4,
+              "value": "0x1cfbfd"
+            },
+            {
+              "pc": "0x1d1c2e",
+              "offset": "0x9c",
+              "bytes": 4,
+              "value": "0x1cfc45"
+            },
+            {
+              "pc": "0x1d1c36",
+              "offset": "0x22c",
+              "bytes": 8,
+              "value": "0x5ec787005ec778"
+            },
+            {
+              "pc": "0x1d1c36",
+              "offset": "0x234",
+              "bytes": 8,
+              "value": "0x5ec7a4005ec792"
+            },
+            {
+              "pc": "0x1d1c3c",
+              "offset": "0xa0",
+              "bytes": 8,
+              "value": "0x1cfa3f001cfaa3"
+            },
+            {
+              "pc": "0x1d1c3c",
+              "offset": "0xa8",
+              "bytes": 8,
+              "value": "0x1d1f3f001d1f31"
+            },
+            {
+              "pc": "0x1d1c42",
+              "offset": "0x23c",
+              "bytes": 4,
+              "value": "0x1d1f10"
+            },
+            {
+              "pc": "0x1d1c46",
+              "offset": "0x174",
+              "bytes": 4,
+              "value": "0xc"
+            },
+            {
+              "pc": "0x1d1c46",
+              "offset": "0x178",
+              "bytes": 4,
+              "value": "0x0"
+            },
+            {
+              "pc": "0x1d1c4a",
+              "offset": "0xb0",
+              "bytes": 4,
+              "value": "0x1cc191"
+            },
+            {
+              "pc": "0x1d1c4e",
+              "offset": "0x240",
+              "bytes": 8,
+              "value": "0x5ec7b2005ec7ab"
+            },
+            {
+              "pc": "0x1d1c4e",
+              "offset": "0x248",
+              "bytes": 8,
+              "value": "0x5ec7cd005ec7bf"
+            },
+            {
+              "pc": "0x1d1c54",
+              "offset": "0x17c",
+              "bytes": 8,
+              "value": "0x14"
+            },
+            {
+              "pc": "0x1d1c54",
+              "offset": "0x184",
+              "bytes": 8,
+              "value": "0x0"
+            },
+            {
+              "pc": "0x1d1c5c",
+              "offset": "0xb4",
+              "bytes": 8,
+              "value": "0x1cc56b001cc519"
+            },
+            {
+              "pc": "0x1d1c5c",
+              "offset": "0xbc",
+              "bytes": 8,
+              "value": "0x1cc4d1001cc56f"
+            },
+            {
+              "pc": "0x1d1c62",
+              "offset": "0x18c",
+              "bytes": 4,
+              "value": "0x0"
+            },
+            {
+              "pc": "0x1d1c66",
+              "offset": "0xc4",
+              "bytes": 4,
+              "value": "0x1cff3d"
+            },
+            {
+              "pc": "0x1d1c6a",
+              "offset": "0x250",
+              "bytes": 4,
+              "value": "0x1d1f18"
+            },
+            {
+              "pc": "0x1d1c6a",
+              "offset": "0x254",
+              "bytes": 4,
+              "value": "0x1d1f24"
+            }
+          ],
+          "renderQueueGlobalAfterKill": "0x2000000",
+          "passed": true,
+          "externalWaitIsStub": true
+        },
+        {
+          "name": "LegalAllocatorReuseABA",
+          "sameObjectAddress": "0x2000000",
+          "sameRingAddress": "0x3000000",
+          "oldState": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331664,
+            "write": 50331664,
+            "last": 15
+          },
+          "newState": {
+            "mode": 1,
+            "mutex": 1,
+            "base": 50331648,
+            "end": 51380224,
+            "read": 50331648,
+            "flush": 0,
+            "finish": 0,
+            "head": 50331664,
+            "write": 50331664,
+            "last": 15
+          },
+          "oldAndNewDrawPayloadEqual": true,
+          "KillLeavesGlobalDangling": true,
+          "passed": true,
+          "allocatorReuseIsControlledFiniteScenario": true,
+          "conclusion": "Identity/begin/end/payload fingerprint cannot distinguish lifetime without before-Kill/Initialize generation invalidation."
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "cases": 16,
+  "sourceSHA256": "69f83a2fa76880cb0810e60c4005d40c00fda3bbcf1cdeb7ec2928fa56fe3dfa"
+}

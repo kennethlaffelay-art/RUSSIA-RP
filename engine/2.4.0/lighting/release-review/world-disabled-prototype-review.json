@@ -1,0 +1,31 @@
+{
+  "schema": "rrp-world-disabled-prototype-peer-review-v1",
+  "status": "research-only-no-enable-approval",
+  "sourcePins": {
+    "world/handoff.json": "d4e7b11bfe3d01e09832c8e95ba028abdbd01db33b2153b127b5ad6404625d8b",
+    "world/world_observer.cpp": "94a5f4984b2b62409f437cac912aed9233c885fbf14f1ad3782de4c143ed817c",
+    "world/world_observer.h": "4f1023cd5479e8e1c82b143d71f9c0f6c52c5ce4ac25fe35ffcb0b15528467c7"
+  },
+  "releaseImpact": "No release blocker while bridge remains OFF with zero installed hooks.",
+  "observedSafeguards": [
+    "Config gate requires pinnedNativeABIAndReuseObserversProven and all original function/provider pointers before enabling.",
+    "Each original ALT/draw producer/draw consumer/existingFlush/existingReset is forwarded once when present, outside the registry mutex.",
+    "Prototype does not locate symbols, install hooks, mutate native queue payloads or introduce a native Flush/semaphore wait.",
+    "TLS natural-ALT origin, session identity, exact opcode15/mode1/first0/count4 payload and128 bounded tags restrict associations.",
+    "Completed watermark rejects late publications; observed address regression/duplicates/capacity/session changes invalidate or skip.",
+    "Renderer callback runs after the original consumer and outside the registry mutex; current EGL/FBO/viewport gate belongs to root API."
+  ],
+  "unresolvedConditionsBeforeAnyFutureEnable": [
+    "Prove closure of every native/MP queue allocation, address reuse, reset, rewind, mode transition and Kill path; checking ring identity alone cannot detect reuse at the same address.",
+    "Snapshot plus packet memcpy relies on an externally proven native memory lifetime lease. Registry mutex protects metadata, not native queue allocation/readability.",
+    "A ready tag is removed under mutex then delivered after unlocking. An epoch reset between removal and beforeHUD can still deliver the old tag if renderer session is unchanged; native lifetime serialization or a generation-aware delivery lease must exclude this interleaving.",
+    "Threaded first-copy publication occurs before the complete ALT function returns. Exact-one-copy source proof must remain valid; an unexpected later second copy cannot retroactively retract an already delivered first tag.",
+    "Threaded and immediate associations are synthetic/proof-driven; live Game per-frame HUD exclusion, startup patch mode and platform GPU lifetime are not demonstrated.",
+    "No added native semaphore wait does not mean wait-free code: the metadata registry uses std::mutex. Installer must exclude lock inversion and teardown races."
+  ],
+  "recommendation": "Preserve the disabled handoff and source. Do not install hooks until lifetime/reuse closure and real ARM scene association have independent evidence.",
+  "productionFilesEdited": false,
+  "hooksInstalledByReviewer": 0,
+  "runtimeRaceReproducedOnNativeGame": false,
+  "reviewMethod": "Read-only source/proof/handoff review. Conditional interleavings identify required future proof, not a claim that the disabled release exercised these paths."
+}

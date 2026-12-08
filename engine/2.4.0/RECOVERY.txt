@@ -1,0 +1,50 @@
+RUSSIA RP 2.4.0 / versionCode94 — recovery inventory
+
+BASE: https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/tag/russia-rp-v2.3.0
+RUSSIA-RP-2.3.0.apk, 374172468 bytes
+SHA256 bdced6181d8dcc1b052ee2ce37a22cadf20acf56fd283f31891edfa6fe5fd7f5
+
+CANDIDATES: https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/tag/russia-rp-v2.4.0
+RUSSIA-RP-2.4.0.apk, 374443077 bytes
+SHA256 58f3e090c686e0fd5fd80a790dd8bb697be34209b4d1e9e94c898d1e6e3cfbe6
+RUSSIA-RP-2.4.0-compat.apk, 374225989 bytes
+SHA256 5270c6dd9a578e4b5060b51117d93aedf3edd0fd7a8b72bcfe91d35baf5c666c
+Both use certificate SHA256 464b211cf1e45291464d5cc8454a0e322e615b62744c47bf2a6cf533aa362939
+Package ID com.russiarp.client. Full and compat share generation23 and CacheGate.
+
+RESOURCE PACK: resources-bcdd5d09c4e4916665bb486023d5605b775815df85197e007df11b5461215854.zip
+33933648 bytes; SHA256 bcdd5d09c4e4916665bb486023d5605b775815df85197e007df11b5461215854
+Generation23 PIN 9a88fe5a5e0cf2b7e7d9bfe466b789a2f0265cbf7d671a86317e373cd6d9c784
+The APK source-plan binds the exact immutable release asset; no moving latest URL.
+
+Public source: branch codex/engine-upgrade-20261208, directory engine/2.4.0.
+Release recovery inputs: release/2.4.0 on the same branch.
+metadata.json binds all parts, proofs, archive and signed APKs by SHA256/length.
+reconstruct.py uses zstandard0.25.0, the pinned base APK and Android apksigner.jar.
+It reconstructs exact already-signed bytes; no keystore or signing operation is used.
+Run only in a NEW output directory. It rejects existing outputs, wrong base, malformed
+parts, changed payloads, unexpected APK member changes and a different certificate.
+The published workflow documents the pinned Android build-tools archive and actions.
+
+source.zip.enc is an AES-256-GCM authenticated recovery bundle. Its public receipt
+records independent Python decryption and verification of every ZIP member hash.
+The key is deliberately separate in the user's private profile:
+~/.codex/private/russia-rp-unified/renderer-source-aes256.key
+No AES key, signing keystore, password, live server configuration or database dump
+is included. Decrypt with the hash-pinned decrypt_source_backup.cjs helper and a
+private local copy of that 32-byte key. Do not publish the key.
+Original large Game/cache assets can be recovered from the pinned base release.
+The recovery bundle also vendors four small older packer dependencies under
+recovery-dependencies/original with a hash manifest. Run restore_recovery_dependencies.py
+without arguments to inspect; --apply restores only missing exact helper files into
+the workspace. Existing different files are never overwritten. SDK/NDK/JDK binaries
+remain external; toolchain/ndk.json and bundled SDK metadata pin the official archives.
+
+The encrypted bundle is additionally stored in Maze scriptfiles/rrp_backups; its
+upload receipt records complete RETR verification. This is a separate backup object:
+the running gamemode/config/database were not changed and the server was not restarted.
+
+Qualification is component-level GLES2/3 and Android ART/ARM-translation evidence.
+No physical-phone Game frame or FPS measurement is asserted. Game before-HUD bridge
+is OFF with zero installed hooks; unresolved native queue reuse/reset paths are
+preserved in world/handoff.json. See the release report and qa.json for exact scopes.

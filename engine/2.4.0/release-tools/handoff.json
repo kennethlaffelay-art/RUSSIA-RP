@@ -1,0 +1,85 @@
+{
+  "schema": "rrp-render240-release-tools-handoff-v1",
+  "status": "helpers-reviewed-capsules-byte-verified-awaiting-final-source-and-QA-freeze",
+  "version": "2.4.0",
+  "versionCode": 94,
+  "publicationPerformed": false,
+  "signingPerformed": false,
+  "finalBackupCreatedByThisAgent": false,
+  "productionNativeModified": false,
+  "gameWorldBridgeInstalled": false,
+  "installedHooks": 0,
+  "canonicalBuilder": "work/engine-upgrade-20261208/build_apk.py",
+  "base": {
+    "name": "RUSSIA-RP-2.3.0.apk",
+    "bytes": 374172468,
+    "sha256": "bdced6181d8dcc1b052ee2ce37a22cadf20acf56fd283f31891edfa6fe5fd7f5"
+  },
+  "profiles": {
+    "full": {
+      "apkSHA256": "58f3e090c686e0fd5fd80a790dd8bb697be34209b4d1e9e94c898d1e6e3cfbe6",
+      "apkBytes": 374443077,
+      "frameBytes": 989315,
+      "frameSHA256": "d12439c3f521139738bc6d2441c8556204656a8749a96cc48ee500e6ced01cef",
+      "frameFile": "release-tools/capsules/full/58f3e090c686e0fd/game.zst",
+      "signedByteRoundTripPassed": true
+    },
+    "compat": {
+      "apkSHA256": "5270c6dd9a578e4b5060b51117d93aedf3edd0fd7a8b72bcfe91d35baf5c666c",
+      "apkBytes": 374225989,
+      "frameBytes": 687257,
+      "frameSHA256": "7764a774c6e4c8aea94a2c29b1eed5810681fffa71c6f5317ddacbbcf6b40e23",
+      "frameFile": "release-tools/capsules/compat/5270c6dd9a578e4b/game.zst",
+      "signedByteRoundTripPassed": true
+    }
+  },
+  "resource": {
+    "generation": 23,
+    "bytes": 33933648,
+    "sha256": "bcdd5d09c4e4916665bb486023d5605b775815df85197e007df11b5461215854",
+    "existingParts": 89,
+    "existingGitBlobsReusable": true
+  },
+  "sourcePins": {
+    "create_capsules.py": "823881092926fe94c3c89f9366f4f8c7ac6a13ed4773705e6d8666bdade79eca",
+    "reconstruct_release.py": "2920541abd1831b938c0ee7c8a91e7d94e833a087b62db5e2011736e87df6b96",
+    "prepare_publication.py": "3831877e9c37589e85e1f1e00695cd8409b190f4545c4bb4074423d1c113b559",
+    "publish.template.yml": "14c12bf4e77c4aecf78d1094cd608552ffdbc4e9da82f8211fa64d850fb330e1"
+  },
+  "localVerification": {
+    "report": "release-tools/helper-verification.json",
+    "sha256": "ac9afb0ed4ea05cc2928e3ed7b2cd53dcff5e55f3fad60e685b76a674bf7a10e",
+    "passed": true,
+    "checks": 15,
+    "exactAPKEntryScope": true,
+    "all14OtherDEXPreserved": true,
+    "GameMPAndWinterUIPreserved": true,
+    "cacheGeneration23PinsChecked": true,
+    "rendererExports": "4 JNI + 2 private C ABI",
+    "sceneJNIExports": 3,
+    "transportReport": "release-tools/capsules/transport-report.json",
+    "transportReportSHA256": "21ad5e13fcf74a2b9cd1517b939511fac72a1cbf632413140ac58d754971bbac"
+  },
+  "independentReview": {
+    "report": "lighting/release-review/release-helper-independent-review.json",
+    "passedScopedChecks": 13,
+    "includesRootArchiveAndAESGCMVerifierChecks": true,
+    "mustReconstructActuallyFrozenPublication": true
+  },
+  "canonicalStaging": "work/engine-upgrade-20261208/release-tools/publication",
+  "canonicalPublicManifest": "work/engine-upgrade-20261208/release-tools/publication-manifest.json",
+  "publicFileDescriptorKeys": ["path", "localFile", "bytes", "sha256", "gitBlobSHA1"],
+  "maxPartBytes": 384000,
+  "requiredEvidenceSeals": 11,
+  "pendingOwnerSteps": [
+    "Supply independently verified final encrypted-source receipt and final QA with all11 frozen evidence seals.",
+    "Run prepare_publication.py; it writes new local staging and freezes source/QA/evidence pins into standalone reconstruct.py.",
+    "Run staged reconstruct.py against pinned 2.3.0 APK and official apksigner into a NEW output directory; verify exact signed APKs, all parts and resource ZIP.",
+    "Root reviews publication-manifest and workflow, then owns any later publication and encrypted hosting backup."
+  ],
+  "limits": [
+    "No final frozen-publication reconstruction was possible at this helper handoff because final source/QA are owner-produced inputs.",
+    "Game before-HUD bridge is OFF; world research seal and unresolved queue lifecycle/reuse gaps are preserved in world/handoff.json.",
+    "Component/emulator proofs do not establish a physical ARM Game frame, FPS, thermals or native BC1/3 driver compatibility."
+  ]
+}

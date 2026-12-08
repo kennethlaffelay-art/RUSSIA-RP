@@ -1,0 +1,53 @@
+{
+  "schema": "rrp-world-next-epoch-metadata-model-v1",
+  "passed": true,
+  "checks": 16,
+  "checkNames": [
+    "ordinary-publish",
+    "ordinary-selection-metadata",
+    "no-lease-default-is-fail-closed",
+    "late-producer-rejects-pre-flush-epoch",
+    "old-consumer-completion-rejects-new-generation",
+    "new-consumer-can-select-new-tag",
+    "nested-native-flush-remains-closed",
+    "last-real-native-return-opens-fresh-epoch",
+    "late-flush-return-cannot-reopen-after-Kill",
+    "late-Initialize-return-cannot-reopen",
+    "unobserved-address-regression-retires",
+    "fixed-capacity-exhaustion-retires",
+    "same-epoch-completed-watermark-rejects-late-tag",
+    "retire-after-selection-same-session",
+    "post-unlock-callback-fails-closed-without-lease",
+    "all-explored-orders-preserve-metadata-epoch"
+  ],
+  "eventSchedules": 630,
+  "metadataSelections": 60,
+  "defaultGPUAuthorizations": 0,
+  "actualNativeDeliveryLeaseProven": false,
+  "actualGameHooksInstalled": 0,
+  "productionBridgeEnabled": false,
+  "negativeSchedules": [
+    {
+      "schedule": "reserveA(G1) -> native existingFlush begins -> worker rewinds -> existingFlush returns(G2) -> late publishA at reused address",
+      "newModel": "rejects token G1",
+      "legacyRisk": "post-only publication could stamp a current-generation tag without carrying its pre-native epoch",
+      "liveScheduleProven": false
+    },
+    {
+      "schedule": "select ready under registry lock -> unlock -> epoch recheck returns true -> native/control retirement at same renderer session -> callback",
+      "sameRendererSession": true,
+      "whySecondRecheckIsInsufficient": "Retirement can occur after any finite unlocked recheck. Holding registry mutex across GL or adding waits is forbidden.",
+      "requiredProof": "Caller-owned native consumer serialization and physical frame/context lifetime through callback return.",
+      "actualNativeLeaseProven": false,
+      "defaultWithoutLease": "skip callback"
+    }
+  ],
+  "scope": "Abstract serialized registry events with exact native packet ownership supplied as a precondition. No actual mutex/native producer/consumer/GL execution.",
+  "remainingProofs": [
+    "All native queue rewind/lifetime entry paths observed before mutation.",
+    "Correct original ABI and exact caller/payload ownership.",
+    "Real native serialization/physical world-frame lifetime through unlocked renderer callback; no epoch recheck substitutes for this.",
+    "Bounded try-lock implementation must fail closed on contention rather than add waits."
+  ],
+  "sourceSHA256": "8d4f328c2d0d1cd898fadb2bd36f9db306071aa3884b48d8945b274d80b285f1"
+}

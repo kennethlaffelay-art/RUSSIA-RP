@@ -1,0 +1,7 @@
+import argparse,pathlib,json,hashlib,subprocess,datetime
+V=pathlib.Path(__file__).resolve().parent
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+p=argparse.ArgumentParser();p.add_argument('--native-root',type=pathlib.Path,required=True);p.add_argument('--label',required=True);a=p.parse_args();assert a.label.replace('-','').isalnum()
+native=a.native_root.resolve()/'native';inputs=[V/'postfx_fixture.cpp',native/'render_core.cpp',native/'render_core.h',native/'shaders.h'];pins={str(p):sha(p)for p in inputs};b=V/'focused-postfx'/a.label;b.mkdir(parents=True,exist_ok=False);exe=b/'postfx-fixture'
+c=pathlib.Path('C:/Users/vladi/Documents/Codex/rrp-ndk-r27d/toolchains/llvm/prebuilt/windows-x86_64/bin/clang++.exe');cmd=[str(c),'--target=x86_64-linux-android26','-std=c++17','-Wall','-Wextra','-Werror','-O2','-static-libstdc++','-I'+str(native),str(V/'postfx_fixture.cpp'),str(native/'render_core.cpp'),'-lEGL','-lGLESv2','-ldl','-o',str(exe)];r=subprocess.run(cmd,capture_output=True,creationflags=subprocess.CREATE_NO_WINDOW);(b/'build.log').write_bytes(r.stdout+r.stderr);assert r.returncode==0,(r.stdout+r.stderr).decode();assert pins=={str(p):sha(p)for p in inputs}
+report={'sourcePins':pins,'binarySHA256':sha(exe),'binaryBytes':exe.stat().st_size,'runtimeSourceModified':False,'createdUTC':datetime.datetime.now(datetime.timezone.utc).isoformat()};(b/'build-report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
