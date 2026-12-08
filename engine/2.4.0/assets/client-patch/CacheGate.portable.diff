@@ -1,0 +1,19 @@
+--- baseline-2.3.0/CacheGate.java
++++ candidate-2.4.0/CacheGate.java
+@@ -18,7 +18,7 @@
+ /** Hash-pinned cache gate. SAF is read-only; native RMLT access is handled by the launcher. */
+ public final class CacheGate {
+     public interface Progress { void onProgress(String stage, long done, long total); }
+-    private static final String PIN = "cdac921455f07901c5f51e73552b2fd1de2beac5421a12c5f5b55cd6ad99ae68";
++    private static final String PIN = "9a88fe5a5e0cf2b7e7d9bfe466b789a2f0265cbf7d671a86317e373cd6d9c784";
+     private static final String[] SIGNATURE = {"data/gta.dat", "SAMP/gta.dat", "texdb/gta3.img", "texdb/gta_int.img", "texdb/samp.img", "texdb/SAMPCOL.img"};
+     private static final Set<String> LOCAL = new HashSet<String>(Arrays.asList("Adjustable.cfg", "SAMP/settings.ini", "data/settings.ini", "gta_sa.set", "gtasatelem.set", "stream.ini", "wn_graphics.cfg", "SAMP/svlog.txt", "SAMP/wn/goodbye you.txt", "api.json", "reBRClientLog.txt"));
+     private static final class Entry {
+@@ -178,6 +178,7 @@
+             if("93fd078a5527c052fbd43f05f31e76fa45cb8b8fe0f72372674e2723f0ff87e2".equals(legacyPin))catalog="unified/legacy-target-manifest.json";
+             else if("45df4c8aea338d2ca42473d77be7325f372c08f1897588eeb5e7660a45a82de6".equals(legacyPin))catalog="unified/legacy-hd-target-manifest.json";
+             else if("c06540312d96ec7a20d670d746dd584ea84e683ea7b4799072ef465e17ba08c1".equals(legacyPin))catalog="unified/legacy-scene-target-manifest.json";
++            else if("cdac921455f07901c5f51e73552b2fd1de2beac5421a12c5f5b55cd6ad99ae68".equals(legacyPin))catalog="unified/legacy-resource-target-manifest.json";
+             else return;
+             byte[] raw=read(activity.getAssets().open(catalog),256*1024);
+             require(hex(digest().digest(raw)).equals(legacyPin),"Не совпадает прежний каталог кеша");

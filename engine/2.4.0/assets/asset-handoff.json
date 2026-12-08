@@ -1,0 +1,244 @@
+{
+  "schema": "rrp-engine-assets-final-handoff-v2",
+  "status": "frozen-candidate-qualified-for-root-integration",
+  "publishedOrInstalled": false,
+  "physicalARMGameTested": false,
+  "baselineVersion": "2.3.0/code93 with generation22 resources",
+  "proposedVersion": "2.4.0/code94 generation23",
+  "cachePIN": "9a88fe5a5e0cf2b7e7d9bfe466b789a2f0265cbf7d671a86317e373cd6d9c784",
+  "sourcePlanSHA256": "4f70e31f020594225f9b05e486ef04e076ebb24e639490dac8d7550dabffd522",
+  "scope": {
+    "uniqueOpaque": 243,
+    "modifiedRecordsIncludingDXTAndETC": 317,
+    "alphaQAOnlyNotActivated": 47,
+    "protectedHeadlightNotChanged": 2,
+    "totalNamespacedDonorTextures": 292
+  },
+  "resourcePack": {
+    "path": "work/engine-upgrade-20261208/assets/immutable-pack/resource-pack-generation23.zip",
+    "size": 33933648,
+    "sha256": "bcdd5d09c4e4916665bb486023d5605b775815df85197e007df11b5461215854",
+    "plannedImmutableURL": "https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/russia-rp-v2.4.0/resources-bcdd5d09c4e4916665bb486023d5605b775815df85197e007df11b5461215854.zip",
+    "published": false,
+    "recipes": 13,
+    "tiles": 106
+  },
+  "changes": [
+    "243 opaque color textures gain full lower mip chains; encoded original top preserved.",
+    "OpaqueBC1 minimum block is shared constant linear average, matching actual packaged ARM32/64 pointer reuse.",
+    "Six DAT/TOC outputs updated atomically; metadata/thumbnails/models/collision/skeleton/47alpha+2headlight textures unchanged.",
+    "Only classes15 CacheGate currentPIN and generation22 recovery branch changed;121 unrelated smali classes unchanged."
+  ],
+  "memory": {
+    "activeDXTExtraBytesIfAllModifiedTexturesResident": 4701966,
+    "allDXTandETCExtraBytes": 7821332,
+    "diskExtraBytes": 7821332
+  },
+  "validation": {
+    "CPUUnitChecks": 20,
+    "productionJavaHDR2Recipes": 13,
+    "hostMigrationChecks": 12,
+    "actualART": {
+      "path": "work/engine-upgrade-20261208/validation/results/art-cache-migration-eb7c858ba6b74c12953a2eda80b3e5f5/report.json",
+      "size": 3294,
+      "sha256": "2955ed82a250a3faa915c2b15e6d4de76045859078b897a2b1edbd9229f40433"
+    },
+    "actualARTMigrationChecks": 12,
+    "nativeInstructionConsumer": {
+      "ABIs": 2,
+      "texturesPerABI": 243,
+      "uploadsPerABI": 2094,
+      "allocationAndVirtualAPIsStubbed": true,
+      "report": {
+        "path": "work/engine-upgrade-20261208/assets/native-mip-consumer-report.json",
+        "size": 1812548,
+        "sha256": "904e23afde82e74a0325c0846509110ec32484ec89146aef4fe8eed2f21996bc"
+      }
+    },
+    "serializedMaterialBindings": {
+      "models": 94,
+      "opaqueTextures": 243,
+      "LINEARMIPLINEARRefs": 1748
+    },
+    "actualGLES": [
+      {
+        "api": 2,
+        "decodedContent": {
+          "path": "work/engine-upgrade-20261208/validation/results/rrp-engine-texture-final-v2-decoded-3ccf8579f670433984e80b0ebeda8c8f-gles2/report.json",
+          "size": 68414,
+          "sha256": "8040fa07e231bf035a3407c42eb60d6dbaac37f7298d75269278cc3e7f5c2b69"
+        },
+        "executedFixtures": 6,
+        "sampledMips": 49,
+        "GLVersion": "OpenGL ES 2.0 (4.5.0 NVIDIA 621.01)",
+        "GLRenderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+        "nativeCompressedDriverProof": false,
+        "nativeRGB565Report": {
+          "path": "work/engine-upgrade-20261208/validation/results/rrp-engine-texture-417a4d44f5e347f3b62c9032bf4be6b9-gles2/report.json",
+          "size": 26485,
+          "sha256": "5a2ec80bcb762a8114e07f579027390b78b96d9e11057968356408269ed632b8"
+        },
+        "nativeRGB565SampledMips": 17
+      },
+      {
+        "api": 3,
+        "decodedContent": {
+          "path": "work/engine-upgrade-20261208/validation/results/rrp-engine-texture-final-v2-decoded-a98369956bcd40e6ba16d0a1271dfe7a-gles3/report.json",
+          "size": 68589,
+          "sha256": "6864873d77cff408ed3668ad99a39ea5a1fdf733ce601bf143dfe70b6d114e71"
+        },
+        "executedFixtures": 6,
+        "sampledMips": 49,
+        "GLVersion": "OpenGL ES 3.1 (4.5.0 NVIDIA 621.01)",
+        "GLRenderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+        "nativeCompressedDriverProof": false,
+        "nativeRGB565Report": {
+          "path": "work/engine-upgrade-20261208/validation/results/rrp-engine-texture-d42c00033977470289680636b9132a2b-gles3/report.json",
+          "size": 26660,
+          "sha256": "a4990e6f30a94655f31922db2b1b3ddce8aa49abebaacdb5c1de44a5c8d6c7cc"
+        },
+        "nativeRGB565SampledMips": 17
+      }
+    ]
+  },
+  "remainingRuntimeLimits": [
+    "QAGLES translator does not expose native BC1/BC3 upload; native compressed-driver results stay unsupported.",
+    "Decoded-content GPU sampling is distinct from native compressed format support.",
+    "Actual phone Game/MP runtime force-no-mips flag, format fallback and real scene remain unverified.",
+    "Full app313-file cache migration on physical phone is not represented by12 bounded journal/ART checks."
+  ],
+  "rootIntegration": {
+    "plan": {
+      "path": "work/engine-upgrade-20261208/assets/apk-overlay-plan.json",
+      "size": 38387,
+      "sha256": "e9fc6213592cb6007b93e93e3177bb044d61aff61e3b69daa06cad601080ae40"
+    },
+    "singleResourceLayer": true,
+    "mustUseNewContentAddressedGitHubAsset": true,
+    "preserveOther14DEX_GameMP_UI": true,
+    "compatibilityAPKUsesSameGeneration23CacheAndCacheGate": true
+  },
+  "historicalFinding": "history/r1-before-native-tail-adaptation retains generic chain, original VM min-block reuse finding and old hashes; these are not final inputs.",
+  "sourceAndArtifactPins": [
+    {
+      "path": "work/engine-upgrade-20261208/assets/texture_mips.py",
+      "size": 14098,
+      "sha256": "0945ff49edd0f5bb5e44f3f792b6ade622aae983cdbaf8a617eeb068a71402cb"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/build_candidate.py",
+      "size": 9426,
+      "sha256": "c9f7074e5942b9907b759f7e919e55de2c970b6f29ee5770dfaa1acc2edd4ac4"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/prepare_overlay_plan.py",
+      "size": 17097,
+      "sha256": "4effc73d890fce5db6fdccc92967c9c595f862d0e407ad7c957b4a15926aebfe"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/build_cachegate_patch.py",
+      "size": 8300,
+      "sha256": "7cf6e906b458aaf92de13d9dd2c926f798058e6fb91b9b3b34950196bfb388d3"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/capture_native_mips.py",
+      "size": 11575,
+      "sha256": "075a9bc35a79d7ceaf025e7ff4fda085634a733b5c13e92c9b42415a3cce5e5b"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/audit_material_bindings.py",
+      "size": 3745,
+      "sha256": "9b94010de014c5c31e14cdeedc919807a73053e81b599ac7d723de133302c929"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/test_texture_mips.py",
+      "size": 6776,
+      "sha256": "3edd59d9f3c2820d3d6174e5ca336fa849a6e0a2af174e1c27ae0077396606b7"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/test_cachegate_host.py",
+      "size": 9274,
+      "sha256": "01d07812790a9c4942711e03c3f7793d81ae2df6b781ff7b22cfb6f2167250f3"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/candidate-report.json",
+      "size": 1569525,
+      "sha256": "682ee72bd273f32d04b84effdd96f4d9d1dac3db5f7957db1bcbe8be70d972b8"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/audit.json",
+      "size": 226089,
+      "sha256": "c240b9affb16d84b2fd3d5f4e7cc5e2b358bde555b9c4c4f48afb34b8d685481"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/unit-test-report.json",
+      "size": 447,
+      "sha256": "067742356f797a1f0d20eed72eb7d0465099b14ce15e07b2dcab2088b85bd133"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/native-mip-consumer-report.json",
+      "size": 1812548,
+      "sha256": "904e23afde82e74a0325c0846509110ec32484ec89146aef4fe8eed2f21996bc"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/material-bindings-report.json",
+      "size": 257939,
+      "sha256": "cb8093150768146630f38a3a4dc529975014e401c258bb4228edfc2a78facf89"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/apk-overlay-plan.json",
+      "size": 38387,
+      "sha256": "e9fc6213592cb6007b93e93e3177bb044d61aff61e3b69daa06cad601080ae40"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/client-patch/cachegate-patch-report.json",
+      "size": 9476,
+      "sha256": "1684de413ced0c3dd3fb01148c7c374db4a521fdc5322a9900be2b103fdd4bb3"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/client-patch/host-fixtures/report.json",
+      "size": 4833,
+      "sha256": "2cc2f4cc8cc71671c18ab4aaa2aada4293168518a88eaa01f49ab88a12b018b1"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/client-patch/CacheGateMigrationProbe.java",
+      "size": 10300,
+      "sha256": "0e10d1e5fc42e42a5961e2500a44c12033b4d67b59c4871a99d950ec17a0d6c8"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/gpu-fixture/final-v2/manifest.json",
+      "size": 20029,
+      "sha256": "f6211a86784d5c28e72ce6c6f997c91b6569ed3570cdeb4ec0ca955fc071e3e2"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/client-patch/src/main/assets/unified/source-plan.json",
+      "size": 212383,
+      "sha256": "4f70e31f020594225f9b05e486ef04e076ebb24e639490dac8d7550dabffd522"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/client-patch/src/main/assets/unified/target-manifest.json",
+      "size": 51074,
+      "sha256": "9a88fe5a5e0cf2b7e7d9bfe466b789a2f0265cbf7d671a86317e373cd6d9c784"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/client-patch/src/main/assets/unified/legacy-resource-target-manifest.json",
+      "size": 50780,
+      "sha256": "cdac921455f07901c5f51e73552b2fd1de2beac5421a12c5f5b55cd6ad99ae68"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/client-patch/candidate-dex/classes.dex",
+      "size": 190848,
+      "sha256": "72e0f1ae335cdac104090bc21e4975cde5f12d084fa84f209fc24c1171a645d7"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/immutable-pack/resource-pack-generation23.zip",
+      "size": 33933648,
+      "sha256": "bcdd5d09c4e4916665bb486023d5605b775815df85197e007df11b5461215854"
+    }
+  ],
+  "sealer": {
+    "path": "work/engine-upgrade-20261208/assets/seal_assets.py",
+    "size": 10643,
+    "sha256": "6e49055bd437e605fff5ed82a695a408a5a272052387854956f3aceab6c052d7"
+  }
+}
