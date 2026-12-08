@@ -1,0 +1,103 @@
+{
+  "schema": "rrp-private-world-boundary-independent-qualification-v1",
+  "status": "passed",
+  "scope": "Private renderer boundary CAPI and JavaJNI presentation behavior on isolated actual GLES; not a Game-installed hook or actual Game HUD claim.",
+  "createdUTC": "2026-12-08T01:28:20.761100+00:00",
+  "nativeSO_SHA256": "e3ef78ea5d3ad16f22cb794fc0f5fade2eb023c2dfa5e1f1561971db86535b41",
+  "nativeSourceSHA256": {
+    "render_core.cpp": "8bae6506e19cec5dcd1518cb3706fa1447f95295fbbe6142955f4ad139c80bea",
+    "render_core.h": "d3e3c91600a3afd3a5521b9d0ebec6247aecd1e00e72baf4ea42f4abd0dc184a",
+    "shaders.h": "cbd06bdd23327fe8d40966ac7bfc095fe7c71b527777b236a7accfa87da8bfbb",
+    "world_boundary_api.h": "46a7fa3d4e34f1979d9647c0e9fa2e623a06ee6ce7394b388bd02d35e5f43bb3"
+  },
+  "worldAPK": {
+    "file": "validation\\build\\boundary-v1\\build-report.json",
+    "sha256": "484afe0606501320798605bc9ef7bfeaba21be915e855944f065d8aa94bc43ad",
+    "APK_SHA256": "24a854b30c2087c1f5983e02edf7d0bc49ea390e3da922287af713ffffb154a7",
+    "package": "com.russiarp.engineworldqa",
+    "shim": {
+      "sha256": "fa8efa8adc327a9ce176cc8cd03be50da9ade4c224ff5c732788410a924c96a2",
+      "buildReportSHA256": "646c889435145d734531aef09fd3187932fdd09679b270445c14bb9739971ce1",
+      "privateExportsResolvedVia": "RTLD_NOLOAD+dlsym; real Java JNI calls"
+    }
+  },
+  "privateCExportsAndUnchangedJNI": {
+    "file": "validation\\world\\export-verification.json",
+    "sha256": "340feaf463baa269eab79492f327ee583151df9e5694dc1f2b5591faa6b986a9"
+  },
+  "actualBoundaryTests": [
+    {
+      "file": "validation\\results\\wld-ndary-v1-d879698e-es2\\report.json",
+      "sha256": "abcbf8d69c65223988394acdb8da2cf53d336e009974af0a353bec15c4b62ff7",
+      "GLES": 2,
+      "assertions": 59,
+      "actualGLVersion": "OpenGL ES 2.0 (4.5.0 NVIDIA 621.01)",
+      "skips": [
+        "ES2 new boundary query/TF core tests unavailable; separate legacy extension suite remains explicit evidence."
+      ],
+      "HUDAndProcessedWorldBytesExact": true,
+      "HUDPresentRawSHA256": "213926510814cc1743124c36adabfadc815d66b82727530cb808a8a791267024",
+      "worldPasses": 6,
+      "worldAcks": 4
+    },
+    {
+      "file": "validation\\results\\wld-ndary-v1-55d3c7d5-es3\\report.json",
+      "sha256": "4043cbb471643df855da424c9d955b562ad820074b11906ed7794c19d04135a7",
+      "GLES": 3,
+      "assertions": 67,
+      "actualGLVersion": "OpenGL ES 3.1 (4.5.0 NVIDIA 621.01)",
+      "skips": [],
+      "HUDAndProcessedWorldBytesExact": true,
+      "HUDPresentRawSHA256": "213926510814cc1743124c36adabfadc815d66b82727530cb808a8a791267024",
+      "worldPasses": 6,
+      "worldAcks": 4
+    }
+  ],
+  "legacyAPIRegression": [
+    {
+      "file": "validation\\results\\boundary-strict-v1-eb97e619-gles2-strict\\report.json",
+      "sha256": "3d6ebda768f736941ec3999227d28e78d33faaffbbda679cd2a422c7436dbeb1",
+      "GLES": 2,
+      "assertions": 343,
+      "actualGLVersion": "OpenGL ES 2.0 (4.5.0 NVIDIA 621.01)"
+    },
+    {
+      "file": "validation\\results\\boundary-strict-v1-fef0aac1-gles3-strict\\report.json",
+      "sha256": "0ec4111d98f2592deacd871c16c7f4bf20874ad86e4c7e4022e1f2d6a7eb9c90",
+      "GLES": 3,
+      "assertions": 378,
+      "actualGLVersion": "OpenGL ES 3.1 (4.5.0 NVIDIA 621.01)"
+    }
+  ],
+  "photometricOracleReused": {
+    "qualification": {
+      "file": "validation\\postprocess-independent-qualification.json",
+      "sha256": "91bb6190771a4d6689970778f9fe5a809556faa8eb2e943896c5736e669c2042"
+    },
+    "unchangedShaderSHA256": "cbd06bdd23327fe8d40966ac7bfc095fe7c71b527777b236a7accfa87da8bfbb",
+    "GPUSuiteRepeatedForUnchangedShaders": false
+  },
+  "sourceAudit": [
+    "CPU-only lookup returns unique active ready session or0; no arbitrary context selection.",
+    "BeforeHUD checks exact session/context/display/ownerthread, monotonic ticket and default read/drawFBO plus full EGL viewport.",
+    "Newticket invalidates stale pending; duplicate/older rejects preserve valid current pending.",
+    "Successful composite commits pending before diagnostic publication; presentation acknowledges without draw.",
+    "Once worldMode is entered UI-only/missedworld presentations never process HUD, shutdown follows guarded cleanup.",
+    "Pending-program/query/TF/context/resource guards stay in actual processing path."
+  ],
+  "limits": [
+    "No Game hook installed or Game process started; actual Game producer/consumer lifetime and boundary mapping remain separate requirements.",
+    "Android30 x86_64 NVIDIA host translator, not physical ARM driver/Game frame or phone FPS.",
+    "ES2 new boundary query/TF core cases unavailable; ES3 cases tested, separate old extension strict suite is explicit evidence.",
+    "QA-only shim resolves after NativeRenderer.load by design; production bridge must define loader retry/lease policy independently.",
+    "Synthetic own RGBA clear HUD masks/alpha do not prove real Game HUD ordering/material semantics."
+  ],
+  "historicalHarnessIssue": {
+    "cause": "Windows MAX_PATH during first host image export",
+    "resolution": "Short host paths; retrieved the SAME completed unique Android run and verified image SHA, no GPU rerun/assertion weakening."
+  },
+  "GameHookInstalled": false,
+  "GameStarted": false,
+  "productionModified": false,
+  "userDevicesTouched": false
+}

@@ -1,0 +1,664 @@
+{
+  "schema": "rrp-postprocess-independent-qualification-v1",
+  "status": "passed",
+  "createdUTC": "2026-12-08T00:49:30.398276+00:00",
+  "scope": "Actual isolated Android30 x86_64 GLES2/3 postprocess JNI lifecycle + synthetic scene and exact pinned shader/native focused tests",
+  "candidateNativeSO_SHA256": "ab479f9f3875278a1906f5d41c56d84c9e1489c65ced4b4b023f6d856537e905",
+  "candidateLabAPK_SHA256": "06162444a2e1a17facb4c77f1b7c956cda8c113ab451477e1b9057f7980710d2",
+  "sourcePins": {
+    "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-upgrade-20261208\\validation\\postfx_fixture.cpp": "19ac241b7e175741c24b8cced13432e4f87a55ba6b04c4fca54ebe7b117b37d2",
+    "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-upgrade-20261208\\native\\render_core.cpp": "60dcca7bff32f97ba1050e0fe44bce3b5e6fd9e68030ef1968cdf1a44c1b635f",
+    "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-upgrade-20261208\\native\\render_core.h": "d3e3c91600a3afd3a5521b9d0ebec6247aecd1e00e72baf4ea42f4abd0dc184a",
+    "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-upgrade-20261208\\native\\shaders.h": "cbd06bdd23327fe8d40966ac7bfc095fe7c71b527777b236a7accfa87da8bfbb"
+  },
+  "labBuildReport": {
+    "file": "validation\\build\\postfx-v3\\build-report.json",
+    "sha256": "f7974c8f373e46348ed672f73b17105697bed5ccf7960fcfed6189915374cede"
+  },
+  "strict": {
+    "2": {
+      "baseline230": {
+        "file": "validation\\results\\baseline230-321e636a-gles2-strict\\report.json",
+        "sha256": "ff4b8d88d51a0661ac0efcf703256490c54a9993aee132f90d8c46c9e53c5844",
+        "assertions": 346,
+        "actualGLVersion": "OpenGL ES 2.0 (4.5.0 NVIDIA 621.01)"
+      },
+      "candidateV2": {
+        "file": "validation\\results\\postfx-v3-3f4ba18c-gles2-strict\\report.json",
+        "sha256": "dc07d1c1f456e2497d6e411f1616e5a315944b698a7a6ffad7e75be9589f7d7e",
+        "assertions": 346,
+        "actualGLVersion": "OpenGL ES 2.0 (4.5.0 NVIDIA 621.01)"
+      }
+    },
+    "3": {
+      "baseline230": {
+        "file": "validation\\results\\baseline230-3952a938-gles3-strict\\report.json",
+        "sha256": "2b3aebad0ad75b9777bc7bfe7c18983e1e776ff58de48e45102d60a5d3b31c35",
+        "assertions": 378,
+        "actualGLVersion": "OpenGL ES 3.1 (4.5.0 NVIDIA 621.01)"
+      },
+      "candidateV2": {
+        "file": "validation\\results\\postfx-v3-5b33d91c-gles3-strict\\report.json",
+        "sha256": "cfd5980827773ac0ce7f9d36616661e42e4ad8e38609788ca7ddb18b99f456d3",
+        "assertions": 381,
+        "actualGLVersion": "OpenGL ES 3.1 (4.5.0 NVIDIA 621.01)"
+      }
+    }
+  },
+  "scenes": {
+    "2": {
+      "baseline230": {
+        "file": "validation\\results\\baseline230-cd3ed50a-gles2-scene\\report.json",
+        "sha256": "c6287d6561e22fe56a8fa3f252a9f107208de729a41c30bed8ffbf00ce31721b",
+        "actualGLVersion": "OpenGL ES 2.0 (4.5.0 NVIDIA 621.01)",
+        "cases": [
+          {
+            "name": "day",
+            "metrics": {
+              "meanBefore": 93.43140315488388,
+              "meanAfter": 95.17095660433743,
+              "meanAbsDelta": 3.4073103440915298,
+              "changedPixels": 430412,
+              "pixels": 624640,
+              "blackFraction": 0,
+              "saturatedFraction": 0,
+              "alphaNot255": 0,
+              "lumaCorrelation": 0.9915447532655923,
+              "edgeEnergyBefore": 1.9884765625,
+              "edgeEnergyAfter": 2.2149718237704916,
+              "beforeSHA256": "441225fb68faebc4443a707fc5fc985b5d8b2687d5404188fb6d3e5fd6ba97e5",
+              "afterSHA256": "f207db39a2a5a8f8b5eed4d3690b43d8e4ff80be998299608d806d3537177abc",
+              "reasonable": true
+            },
+            "syntheticHUDExact": true
+          },
+          {
+            "name": "night",
+            "metrics": {
+              "meanBefore": 27.98012188353825,
+              "meanAfter": 27.746112427424862,
+              "meanAbsDelta": 1.0713018698770491,
+              "changedPixels": 79375,
+              "pixels": 624640,
+              "blackFraction": 6.563780737704918e-05,
+              "saturatedFraction": 0.0007860527663934426,
+              "alphaNot255": 0,
+              "lumaCorrelation": 0.9960905356524201,
+              "edgeEnergyBefore": 1.0433577740778688,
+              "edgeEnergyAfter": 1.2723985015368853,
+              "beforeSHA256": "e22aa14c8e8d1518c1f319b6e215e1af10a3a3d10778ac9bb14546cef250d253",
+              "afterSHA256": "4c41051b66a172bc78f1411197b2f40594c40e60a314ab200db4780f81204c67",
+              "reasonable": true
+            },
+            "syntheticHUDExact": true
+          }
+        ],
+        "CPUDispatchMs": {
+          "samples": 30,
+          "mean": 46.63136816666667,
+          "median": 40.863864,
+          "p95": 53.340261
+        },
+        "synchronizedWallMs": null,
+        "nativeFinal": {
+          "session": 4,
+          "enabled": true,
+          "shutdownRequested": false,
+          "failReason": "",
+          "esMajor": 2,
+          "surfaceWidth": 1280,
+          "surfaceHeight": 648,
+          "framesSeen": 30,
+          "framesProcessed": 30,
+          "framesSkipped": 0,
+          "preexistingErrorsConsumed": 0,
+          "bloomLevels": 2,
+          "aaEnabled": true,
+          "detailEnabled": true,
+          "workingFormat": "RGBA8-linear",
+          "textureResourceBytes": 3861760,
+          "qualityReductions": 1,
+          "elapsedMsEWMA": 43.0763,
+          "cpuMsEWMA": 43.0763,
+          "gpuMsEWMA": 0,
+          "frameIntervalMsEWMA": 0,
+          "timingSource": "CPU-enqueue-and-frame-cadence",
+          "gpuSamples": 0,
+          "glVersion": "OpenGL ES 2.0 (4.5.0 NVIDIA 621.01)",
+          "renderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+          "captureFormat": "RGBA8-LDR",
+          "bloomSpace": "linear-light",
+          "antialiasing": "directional-FXAA",
+          "nativeHUDSeparated": false,
+          "trueHDR": false,
+          "maxResourceBytes": 50331648
+        }
+      },
+      "candidateV2": {
+        "file": "validation\\results\\postfx-v3-12e92372-gles2-scene\\report.json",
+        "sha256": "f37c3a0544183a61304c37e2c6edd44179253fa22decd33bd8e93112b6283ce7",
+        "actualGLVersion": "OpenGL ES 2.0 (4.5.0 NVIDIA 621.01)",
+        "cases": [
+          {
+            "name": "day",
+            "metrics": {
+              "meanBefore": 93.43140315488388,
+              "meanAfter": 95.08172600751367,
+              "meanAbsDelta": 3.2143597378756827,
+              "changedPixels": 432226,
+              "pixels": 624640,
+              "blackFraction": 0,
+              "saturatedFraction": 0,
+              "alphaNot255": 0,
+              "lumaCorrelation": 0.9936738594461236,
+              "edgeEnergyBefore": 1.9884765625,
+              "edgeEnergyAfter": 2.290940381659836,
+              "beforeSHA256": "441225fb68faebc4443a707fc5fc985b5d8b2687d5404188fb6d3e5fd6ba97e5",
+              "afterSHA256": "03b88135b0cb70089012e39655318922d0a5b40949a3b5ac138d14cdbe8de87b",
+              "reasonable": true
+            },
+            "syntheticHUDExact": true
+          },
+          {
+            "name": "night",
+            "metrics": {
+              "meanBefore": 27.98012188353825,
+              "meanAfter": 27.833390432889345,
+              "meanAbsDelta": 1.0765534281079234,
+              "changedPixels": 85034,
+              "pixels": 624640,
+              "blackFraction": 1.1206454918032786e-05,
+              "saturatedFraction": 0.0007860527663934426,
+              "alphaNot255": 0,
+              "lumaCorrelation": 0.9963469736153346,
+              "edgeEnergyBefore": 1.0433577740778688,
+              "edgeEnergyAfter": 1.2716924948770492,
+              "beforeSHA256": "e22aa14c8e8d1518c1f319b6e215e1af10a3a3d10778ac9bb14546cef250d253",
+              "afterSHA256": "57580e962063da335a1b78a36560f8ec986596d02432088b947b72d895bd1614",
+              "reasonable": true
+            },
+            "syntheticHUDExact": true
+          }
+        ],
+        "CPUDispatchMs": {
+          "samples": 30,
+          "mean": 46.79702323333333,
+          "median": 40.67686,
+          "p95": 50.234064
+        },
+        "synchronizedWallMs": null,
+        "nativeFinal": {
+          "session": 4,
+          "enabled": true,
+          "shutdownRequested": false,
+          "failReason": "",
+          "esMajor": 2,
+          "surfaceWidth": 1280,
+          "surfaceHeight": 648,
+          "framesSeen": 30,
+          "framesProcessed": 30,
+          "framesSkipped": 0,
+          "preexistingErrorsConsumed": 0,
+          "bloomLevels": 2,
+          "aaEnabled": true,
+          "detailEnabled": true,
+          "workingFormat": "RGBA8-linear",
+          "textureResourceBytes": 3861760,
+          "qualityReductions": 1,
+          "elapsedMsEWMA": 44.748,
+          "cpuMsEWMA": 44.748,
+          "gpuMsEWMA": 0,
+          "frameIntervalMsEWMA": 0,
+          "timingSource": "CPU-enqueue-and-frame-cadence",
+          "gpuSamples": 0,
+          "glVersion": "OpenGL ES 2.0 (4.5.0 NVIDIA 621.01)",
+          "renderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+          "captureFormat": "RGBA8-LDR",
+          "bloomSpace": "linear-light",
+          "bloomKernel": "exact-area-extraction-13tap-pyramid",
+          "detailAlgorithm": "bounded-linear-CAS-weight",
+          "postprocessVersion": 240,
+          "antialiasing": "directional-FXAA",
+          "nativeHUDSeparated": false,
+          "trueHDR": false,
+          "maxResourceBytes": 50331648
+        }
+      }
+    },
+    "3": {
+      "baseline230": {
+        "file": "validation\\results\\baseline230-0f887bd8-gles3-scene\\report.json",
+        "sha256": "01dbecaac3c77ff852109c8a5d0b49513a775af50c8dc9a8e826ece7b211b91d",
+        "actualGLVersion": "OpenGL ES 3.1 (4.5.0 NVIDIA 621.01)",
+        "cases": [
+          {
+            "name": "day",
+            "metrics": {
+              "meanBefore": 93.43140315488388,
+              "meanAfter": 95.17374754525274,
+              "meanAbsDelta": 3.4058449667008195,
+              "changedPixels": 430153,
+              "pixels": 624640,
+              "blackFraction": 0,
+              "saturatedFraction": 0,
+              "alphaNot255": 0,
+              "lumaCorrelation": 0.9915449171274094,
+              "edgeEnergyBefore": 1.9884765625,
+              "edgeEnergyAfter": 2.215061475409836,
+              "beforeSHA256": "441225fb68faebc4443a707fc5fc985b5d8b2687d5404188fb6d3e5fd6ba97e5",
+              "afterSHA256": "9d7f2856c4ea641ce7a5688a13272890f0f3068b7d3dbaeddbff6f070b18a415",
+              "reasonable": true
+            },
+            "syntheticHUDExact": true
+          },
+          {
+            "name": "night",
+            "metrics": {
+              "meanBefore": 27.98012188353825,
+              "meanAfter": 27.785332351434423,
+              "meanAbsDelta": 1.0515187414617486,
+              "changedPixels": 77820,
+              "pixels": 624640,
+              "blackFraction": 6.403688524590164e-05,
+              "saturatedFraction": 0.0007860527663934426,
+              "alphaNot255": 0,
+              "lumaCorrelation": 0.9960663789373777,
+              "edgeEnergyBefore": 1.0433577740778688,
+              "edgeEnergyAfter": 1.2760165855532788,
+              "beforeSHA256": "e22aa14c8e8d1518c1f319b6e215e1af10a3a3d10778ac9bb14546cef250d253",
+              "afterSHA256": "e3e2fca2e8cb2a9125637fc847eefaab919fe00080cff3131540aa2a52d858f6",
+              "reasonable": true
+            },
+            "syntheticHUDExact": true
+          }
+        ],
+        "CPUDispatchMs": {
+          "samples": 30,
+          "mean": 75.41737883333334,
+          "median": 71.865603,
+          "p95": 76.424913
+        },
+        "synchronizedWallMs": null,
+        "nativeFinal": {
+          "session": 4,
+          "enabled": true,
+          "shutdownRequested": false,
+          "failReason": "",
+          "esMajor": 3,
+          "surfaceWidth": 1280,
+          "surfaceHeight": 648,
+          "framesSeen": 30,
+          "framesProcessed": 30,
+          "framesSkipped": 0,
+          "preexistingErrorsConsumed": 0,
+          "bloomLevels": 2,
+          "aaEnabled": true,
+          "detailEnabled": true,
+          "workingFormat": "RGBA16F-linear",
+          "textureResourceBytes": 4405760,
+          "qualityReductions": 1,
+          "elapsedMsEWMA": 67.4087,
+          "cpuMsEWMA": 67.4087,
+          "gpuMsEWMA": 0,
+          "frameIntervalMsEWMA": 0,
+          "timingSource": "CPU-enqueue-and-frame-cadence",
+          "gpuSamples": 0,
+          "glVersion": "OpenGL ES 3.1 (4.5.0 NVIDIA 621.01)",
+          "renderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+          "captureFormat": "RGBA8-LDR",
+          "bloomSpace": "linear-light",
+          "antialiasing": "directional-FXAA",
+          "nativeHUDSeparated": false,
+          "trueHDR": false,
+          "maxResourceBytes": 50331648
+        }
+      },
+      "candidateV2": {
+        "file": "validation\\results\\postfx-v3-9f4a7710-gles3-scene\\report.json",
+        "sha256": "75c4e72368bc0cc2cb068b4872b250e962df08a4ddfab445f9a23d12dddbaa09",
+        "actualGLVersion": "OpenGL ES 3.1 (4.5.0 NVIDIA 621.01)",
+        "cases": [
+          {
+            "name": "day",
+            "metrics": {
+              "meanBefore": 93.43140315488388,
+              "meanAfter": 95.08856781506148,
+              "meanAbsDelta": 3.2117395619877045,
+              "changedPixels": 431695,
+              "pixels": 624640,
+              "blackFraction": 0,
+              "saturatedFraction": 0,
+              "alphaNot255": 0,
+              "lumaCorrelation": 0.9936742159954399,
+              "edgeEnergyBefore": 1.9884765625,
+              "edgeEnergyAfter": 2.291170914446721,
+              "beforeSHA256": "441225fb68faebc4443a707fc5fc985b5d8b2687d5404188fb6d3e5fd6ba97e5",
+              "afterSHA256": "7c43a01948f068bdd0e0d5f627108b6acaa204c51df9420501d12534b0fbe643",
+              "reasonable": true
+            },
+            "syntheticHUDExact": true
+          },
+          {
+            "name": "night",
+            "metrics": {
+              "meanBefore": 27.98012188353825,
+              "meanAfter": 27.87527589224727,
+              "meanAbsDelta": 1.0568391393442622,
+              "changedPixels": 82779,
+              "pixels": 624640,
+              "blackFraction": 6.403688524590164e-06,
+              "saturatedFraction": 0.0007860527663934426,
+              "alphaNot255": 0,
+              "lumaCorrelation": 0.9963225372850657,
+              "edgeEnergyBefore": 1.0433577740778688,
+              "edgeEnergyAfter": 1.276399205942623,
+              "beforeSHA256": "e22aa14c8e8d1518c1f319b6e215e1af10a3a3d10778ac9bb14546cef250d253",
+              "afterSHA256": "1b7fd2d0be1fca3a6d19e1e8054d23fe8011b418d70a1b9205cda6865bf48ede",
+              "reasonable": true
+            },
+            "syntheticHUDExact": true
+          }
+        ],
+        "CPUDispatchMs": {
+          "samples": 30,
+          "mean": 78.94400076666668,
+          "median": 73.430638,
+          "p95": 98.277942
+        },
+        "synchronizedWallMs": null,
+        "nativeFinal": {
+          "session": 4,
+          "enabled": true,
+          "shutdownRequested": false,
+          "failReason": "",
+          "esMajor": 3,
+          "surfaceWidth": 1280,
+          "surfaceHeight": 648,
+          "framesSeen": 30,
+          "framesProcessed": 30,
+          "framesSkipped": 0,
+          "preexistingErrorsConsumed": 0,
+          "bloomLevels": 2,
+          "aaEnabled": true,
+          "detailEnabled": true,
+          "workingFormat": "RGBA16F-linear",
+          "textureResourceBytes": 4405760,
+          "qualityReductions": 1,
+          "elapsedMsEWMA": 73.1124,
+          "cpuMsEWMA": 73.1124,
+          "gpuMsEWMA": 0,
+          "frameIntervalMsEWMA": 0,
+          "timingSource": "CPU-enqueue-and-frame-cadence",
+          "gpuSamples": 0,
+          "glVersion": "OpenGL ES 3.1 (4.5.0 NVIDIA 621.01)",
+          "renderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2)",
+          "captureFormat": "RGBA8-LDR",
+          "bloomSpace": "linear-light",
+          "bloomKernel": "exact-area-extraction-13tap-pyramid",
+          "detailAlgorithm": "bounded-linear-CAS-weight",
+          "postprocessVersion": 240,
+          "antialiasing": "directional-FXAA",
+          "nativeHUDSeparated": false,
+          "trueHDR": false,
+          "maxResourceBytes": 50331648
+        }
+      }
+    }
+  },
+  "focused": [
+    {
+      "file": "validation\\results\\rrp-render-upgrade-postfx-v2-hd-mediump-bbd83faedc3e-00de257d-gles2\\report.json",
+      "sha256": "fd209d77350c0821038209fae983c5a4399785af3f9f5b4e7cff1ac68dde1434",
+      "GLES": 2,
+      "dimensions": [
+        1279,
+        719
+      ],
+      "forcedMediumpDeclarations": true,
+      "checks": 131,
+      "pixelOracleMaxRGBA8Error": 0.347186,
+      "constantMaxRGBA8Error": 0.3,
+      "singlePixelPhaseEnergyRGBA8": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7,
+        8,
+        7,
+        7,
+        7,
+        8,
+        7,
+        7,
+        7
+      ],
+      "alphaMismatches": 0,
+      "edgeMaxExcursion": 0
+    },
+    {
+      "file": "validation\\results\\rrp-render-upgrade-postfx-v2-hd-prime-bbd83faedc3e-428d4e3a-gles2\\report.json",
+      "sha256": "876d588f7c3937baea197ed73c595c07fa74b587a6ec83d70512b7a4f5e0ad98",
+      "GLES": 2,
+      "dimensions": [
+        1279,
+        719
+      ],
+      "forcedMediumpDeclarations": false,
+      "checks": 131,
+      "pixelOracleMaxRGBA8Error": 0.347186,
+      "constantMaxRGBA8Error": 0.3,
+      "singlePixelPhaseEnergyRGBA8": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7,
+        8,
+        7,
+        7,
+        7,
+        8,
+        7,
+        7,
+        7
+      ],
+      "alphaMismatches": 0,
+      "edgeMaxExcursion": 0
+    },
+    {
+      "file": "validation\\results\\rrp-render-upgrade-postfx-v2-hd-prime-bbd83faedc3e-f556a6b0-gles3\\report.json",
+      "sha256": "81632ee8a4a76a3d11831620cb56c595a27bcb70e628ed1f0b18a95bb6e42580",
+      "GLES": 3,
+      "dimensions": [
+        1279,
+        719
+      ],
+      "forcedMediumpDeclarations": false,
+      "checks": 131,
+      "pixelOracleMaxRGBA8Error": 0.347186,
+      "constantMaxRGBA8Error": 0.3,
+      "singlePixelPhaseEnergyRGBA8": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7,
+        8,
+        7,
+        7,
+        7,
+        8,
+        7,
+        7,
+        7
+      ],
+      "alphaMismatches": 0,
+      "edgeMaxExcursion": 0
+    },
+    {
+      "file": "validation\\results\\rrp-render-upgrade-postfx-v2-mediump-oracle-bbd83faedc3e-6331999c-gles2\\report.json",
+      "sha256": "7e2029d78c57da17db318bb45b4a846375d552442744b74b3c181135a9adc70b",
+      "GLES": 2,
+      "dimensions": [
+        127,
+        131
+      ],
+      "forcedMediumpDeclarations": true,
+      "checks": 131,
+      "pixelOracleMaxRGBA8Error": 0.445381,
+      "constantMaxRGBA8Error": 0.3,
+      "singlePixelPhaseEnergyRGBA8": [
+        8,
+        7,
+        7,
+        7,
+        8,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7
+      ],
+      "alphaMismatches": 0,
+      "edgeMaxExcursion": 0
+    },
+    {
+      "file": "validation\\results\\rrp-render-upgrade-postfx-v2-mediump-oracle-bbd83faedc3e-6c72194b-gles3\\report.json",
+      "sha256": "0a111418ef74db526f1150d8dce3ca1731e5d08697d8c785aa8f49fcb60c4502",
+      "GLES": 3,
+      "dimensions": [
+        127,
+        131
+      ],
+      "forcedMediumpDeclarations": true,
+      "checks": 131,
+      "pixelOracleMaxRGBA8Error": 0.445381,
+      "constantMaxRGBA8Error": 0.3,
+      "singlePixelPhaseEnergyRGBA8": [
+        8,
+        7,
+        7,
+        7,
+        8,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7
+      ],
+      "alphaMismatches": 0,
+      "edgeMaxExcursion": 0
+    },
+    {
+      "file": "validation\\results\\rrp-render-upgrade-postfx-v2-prime-oracle-bbd83faedc3e-3bad4b72-gles2\\report.json",
+      "sha256": "00c8e9d92f868fb06ea89f72ed992d98eb93143e7500c3bc7959ff51ea62b4d2",
+      "GLES": 2,
+      "dimensions": [
+        127,
+        131
+      ],
+      "forcedMediumpDeclarations": false,
+      "checks": 131,
+      "pixelOracleMaxRGBA8Error": 0.445381,
+      "constantMaxRGBA8Error": 0.3,
+      "singlePixelPhaseEnergyRGBA8": [
+        8,
+        7,
+        7,
+        7,
+        8,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7
+      ],
+      "alphaMismatches": 0,
+      "edgeMaxExcursion": 0
+    },
+    {
+      "file": "validation\\results\\rrp-render-upgrade-postfx-v2-prime-oracle-bbd83faedc3e-5b46b536-gles3\\report.json",
+      "sha256": "369a06e00ebc180bfd5fecb1b24822fcb51409bf6e3cb482b84725d4699cb5d3",
+      "GLES": 3,
+      "dimensions": [
+        127,
+        131
+      ],
+      "forcedMediumpDeclarations": false,
+      "checks": 131,
+      "pixelOracleMaxRGBA8Error": 0.445381,
+      "constantMaxRGBA8Error": 0.3,
+      "singlePixelPhaseEnergyRGBA8": [
+        8,
+        7,
+        7,
+        7,
+        8,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7
+      ],
+      "alphaMismatches": 0,
+      "edgeMaxExcursion": 0
+    }
+  ],
+  "noNativeControl": {
+    "file": "validation\\results\\postfx-v3-control-f8106230-gles3-scene\\report.json",
+    "sha256": "9f1d1f97df270a9654be07d16a594b5c1f601740a99a5dbd1014561d306f37a7",
+    "actualGLES": 3,
+    "allSourcePixelsByteExact": true
+  },
+  "historicalFailureFixed": {
+    "file": "validation\\results\\rrp-render-upgrade-postfx-focused-v1-7ed6432229e2-7699472b-gles3\\report.json",
+    "sha256": "3e9a9848b5bfa6e9f8eb88b78ca3c24607484a0abe20b68dbf0063b641d3c2f9",
+    "nativeSO_SHA256": "39da43bacaa2e4269871591cc760cf6f507073d2ae341fc8ed4f9e4f8d1bb408",
+    "firstVersionSinglePixelNonzeroPhases": 0,
+    "fix": "First bright reduction now samples weighted source texel centres before extraction; ceil(source/4) targets +matching resource budget"
+  },
+  "limits": [
+    "Emulator host GPU translator NVIDIA621.01; not physical ARM driver or Game frame.",
+    "Mediump declarations compiled/rendered on highp-capable driver; does not establish exact minimum-precision hardware behavior.",
+    "Input is captured RGBA8 LDR; no true HDR claim or internal float NaN proof from readback.",
+    "Synthetic HUD is drawn after pass; Game HUD separation/order remains unverified.",
+    "Benchmark measures host CPU/driver dispatch +synchronized queue wall time; no phone FPS or pure GPU timer claim.",
+    "This qualification covers exact postprocess source/SO pins; assets, material hooks and final production APK require separate receipts."
+  ],
+  "userDevicesTouched": false,
+  "productionModified": false
+}

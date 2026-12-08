@@ -1,0 +1,171 @@
+{
+  "schema": "rrp-world-resolve-independent-qualification-v1",
+  "status": "passed",
+  "createdUTC": "2026-12-08T01:34:00.726844+00:00",
+  "source": {
+    "file": "world\\world_boundary_fixture.cpp",
+    "sha256": "10bc65ef808b80a73f882cdc1e035029ede6237917e4a2f102c762fcaac6c501"
+  },
+  "binary": {
+    "file": "world\\world-boundary-fixture-x86_64",
+    "sha256": "385a66eb03fc14ddaddea349317f77e0637d40781b9bcfcd2eb6f469a8780d41"
+  },
+  "actualGLES": [
+    {
+      "file": "validation\\results\\fx-world-resolve-v1-385a66eb-4e424575-es2\\report.json",
+      "sha256": "a7c74c0bbf49a64aa050f71f89a174f9aa3ad3a766030e728192a5d0b42afc25",
+      "GLES": 2,
+      "checks": 24,
+      "actualGLVersion": "OpenGL ES 2.0 (4.5.0 NVIDIA 621.01)",
+      "cases": [
+        {
+          "ALT": true,
+          "size": [
+            66,
+            38
+          ],
+          "colorBits": [
+            8,
+            8,
+            8,
+            0
+          ],
+          "colorEncodingQueried": false,
+          "colorEncoding": 0,
+          "passed": true
+        },
+        {
+          "ALT": true,
+          "size": [
+            127,
+            65
+          ],
+          "colorBits": [
+            8,
+            8,
+            8,
+            0
+          ],
+          "colorEncodingQueried": false,
+          "colorEncoding": 0,
+          "passed": true
+        },
+        {
+          "ALT": true,
+          "size": [
+            96,
+            64
+          ],
+          "colorBits": [
+            8,
+            8,
+            8,
+            0
+          ],
+          "colorEncodingQueried": false,
+          "colorEncoding": 0,
+          "passed": true
+        },
+        {
+          "ALT": false,
+          "size": [
+            0,
+            0
+          ],
+          "colorBits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "colorEncodingQueried": false,
+          "colorEncoding": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "file": "validation\\results\\fx-world-resolve-v1-385a66eb-e29f8eb1-es3\\report.json",
+      "sha256": "8517cc9e41a24dd94ede20f1284afb048adc0e256864cf63571a223c66260458",
+      "GLES": 3,
+      "checks": 24,
+      "actualGLVersion": "OpenGL ES 3.1 (4.5.0 NVIDIA 621.01)",
+      "cases": [
+        {
+          "ALT": true,
+          "size": [
+            66,
+            38
+          ],
+          "colorBits": [
+            8,
+            8,
+            8,
+            0
+          ],
+          "colorEncodingQueried": true,
+          "colorEncoding": 9729,
+          "passed": true
+        },
+        {
+          "ALT": true,
+          "size": [
+            127,
+            65
+          ],
+          "colorBits": [
+            8,
+            8,
+            8,
+            0
+          ],
+          "colorEncodingQueried": true,
+          "colorEncoding": 9729,
+          "passed": true
+        },
+        {
+          "ALT": true,
+          "size": [
+            96,
+            64
+          ],
+          "colorBits": [
+            8,
+            8,
+            8,
+            0
+          ],
+          "colorEncodingQueried": true,
+          "colorEncoding": 9729,
+          "passed": true
+        },
+        {
+          "ALT": false,
+          "size": [
+            0,
+            0
+          ],
+          "colorBits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "colorEncodingQueried": false,
+          "colorEncoding": 0,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "scope": "Owned synthetic EGL RGB/UNSIGNED_BYTE ALT-like FBO resolve into default before a synthetic world effect and white/gray HUD; controlled late-effect negative proves detector sensitivity.",
+  "limits": [
+    "No native Game/RQ function invoked, no production hook installed, no actual Game HUD exclusion proof.",
+    "ES2 attachment color-encoding query unavailable/notclaimed; ES3 reportsGL_LINEAR.",
+    "Synthetic world effect is not the native postprocessor; private CAPI behavior has its own actualJNI qualification.",
+    "No physicalARM/Game frame/FPS proof."
+  ],
+  "actualGameHUDExclusionProven": false,
+  "productionModified": false,
+  "userDevicesTouched": false
+}
