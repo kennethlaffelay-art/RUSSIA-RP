@@ -1,0 +1,55 @@
+Исследование native RenderQueue — только отдельные исходники и offline proofs.
+В RUSSIA RP 2.4.0 связка Game → before-HUD по-прежнему ВЫКЛЮЧЕНА.
+installedHooks=0. Production APK, native runtime, frozen world/, assets/ и
+release-tools/ этим исследованием не менялись.
+
+Новые проверяемые результаты:
+- 48 конечных native CPU VM cases ARM32/ARM64: lifecycle16, join6,
+  producer+реальный Select4, event dispatch4, workerTLS6, rewind-before-Post12.
+  OS allocator/thread/semaphore/EGL/GL boundaries явно являются fixtures/stubs.
+- 4 выбранные MP patch routines доходят до оригинального return; constructor
+  writes в них0. Остальной MP startup/live code этим не закрыт.
+- Whole-.text atomic scan обеихABI:9 register-delta subtract loops совпадают
+  с3 известными rewind sites;76 прочих subtract loops — immediate counters.
+  Это закрывает конкретное семейство кодировок, не все возможные stores.
+- Найден пропущенный dynsym writer: anonymous raster helper241e10/1b053c,
+  выведенный из3 точных экспортных tail branches. Все6 прежних Thumb callsite
+  gaps находятся в нём;104/105 Flush calls идут через общий PLT/GOT.
+- Intraprocedural ALT CFG: begin/end/4vertex sites вне циклов, begin и4vertices
+  доминируютend. Callee reentrancy/live drawcount не доказаны.
+- Metadata model:17 safety checks/630 event orders. Это НЕ рабочий world pass:
+  normal Flush drain теряет тег в консервативной single-epoch схеме, а без
+  доказанного native delivery lease разрешённых GPU callbacks0.
+
+Блокеры перед любым будущим подключением:
+1. Реальная JavaSession принадлежит thread/context из onContextCreated.
+   NativeGraphicsThread после EGL transfer может иметь другого owner.
+   Activity → onContextCreated → native EGL transfer → RQ worker →
+   processFrame/present acknowledgement целиком НЕ проверены.
+   AutoSession/автоматический перенос owner не добавлять.
+2. Ready tag после registry unlock может пережить retirement при том же
+   renderer session. Повторный epoch recheck не закрывает TOCTOU. Требуется
+   доказанный native physical-frame/context/lifetime lease до конца callback.
+   Registry mutex через GL/native вызовы и новые waits запрещены.
+3. Native Kill игнорирует pthread_join result и продолжает frees даже при
+   ошибке. Успешный join реального valid/joinable graphics pthread ещё не
+   подтверждён в настоящем приложении; VM error controls это не исправляют.
+4. Не закрыты arbitrary foreign/TLS/indirect writes, standalone exported
+   Reset/destructor callers и все post-load MP patches/callbacks. Pointer
+   fingerprint при allocator reuse не различает lifetime; нужен BEFORE
+   Initialize/Kill/Reset epoch, точное packet ownership и fail-closed paths.
+5. Single-epoch beforeFlush retirement безопасно подавляет и нужный normal
+   drain. Возможный drainingEpoch только исследовать при доказанных rewind
+   boundary и worker lease. Не считать текущую модель функциональной.
+6. MP UI использует RenderWare function variables и indirect callbacks;
+   отсутствие прямого glDraw import не доказывает физический HUD ordering.
+
+Полезная граница для следующего исследования: PRE original native
+GraphicsFlushSemaphore Post (LR267ac4/1d2397) идёт после native rewind и до
+пробуждения producer. Finish Post267b4c/1d2409 отдельно не rewinds. Никакого
+дополнительного Flush/wait для получения этой границы не требуется.
+Original Post всегда должен вызываться ровно один раз; registry lock до него
+нужно отпустить. Эти инструкции и конечные VM traces не заменяют live lease.
+
+Все факты и ограничения связаны хешами в research-handoff.json. Реального
+Game кадра, before-HUD эффекта, FPS или работы на физическом телефоне нет.

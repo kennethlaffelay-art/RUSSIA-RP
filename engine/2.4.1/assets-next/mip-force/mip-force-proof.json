@@ -1,0 +1,724 @@
+{
+  "schema": "rrp-packaged-multiplayer-mip-force-research-v1",
+  "productionChanged": false,
+  "nativeCodeLoadedInOS": false,
+  "boundedInstructionEmulation": true,
+  "scope": "Execute exact packaged MP GetMipCount with legitimate false/true force flags and real sealed opaque texture headers; compare false branch to separately verified Game mip counts.",
+  "ABIs": {
+    "arm64-v8a": {
+      "multiplayerSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+      "flag": {
+        "name": "_ZN14TextureListing20disableMipChainForceE",
+        "address": 20411912,
+        "size": 1,
+        "type": 1,
+        "section": 25
+      },
+      "flagSection": ".bss",
+      "ELFInitialValue": 0,
+      "predicate": {
+        "symbol": {
+          "name": "_ZNK14TextureListing11GetMipCountEv",
+          "address": 1890376,
+          "size": 112,
+          "type": 2,
+          "section": 14
+        },
+        "disassembly": [
+          {
+            "address": "0x1cd848",
+            "op": "adrp",
+            "args": "x8, #0x3a5000"
+          },
+          {
+            "address": "0x1cd84c",
+            "op": "ldr",
+            "args": "x8, [x8, #0xfd0]"
+          },
+          {
+            "address": "0x1cd850",
+            "op": "ldrb",
+            "args": "w8, [x8]"
+          },
+          {
+            "address": "0x1cd854",
+            "op": "tbz",
+            "args": "w8, #0, #0x1cd860"
+          },
+          {
+            "address": "0x1cd858",
+            "op": "mov",
+            "args": "w0, #1"
+          },
+          {
+            "address": "0x1cd85c",
+            "op": "ret",
+            "args": ""
+          },
+          {
+            "address": "0x1cd860",
+            "op": "ldrsh",
+            "args": "w8, [x0, #6]"
+          },
+          {
+            "address": "0x1cd864",
+            "op": "tbnz",
+            "args": "w8, #0x1f, #0x1cd870"
+          },
+          {
+            "address": "0x1cd868",
+            "op": "mov",
+            "args": "w0, #1"
+          },
+          {
+            "address": "0x1cd86c",
+            "op": "ret",
+            "args": ""
+          },
+          {
+            "address": "0x1cd870",
+            "op": "and",
+            "args": "w8, w8, #0xffff"
+          },
+          {
+            "address": "0x1cd874",
+            "op": "ldrh",
+            "args": "w9, [x0, #4]"
+          },
+          {
+            "address": "0x1cd878",
+            "op": "mov",
+            "args": "w0, #1"
+          },
+          {
+            "address": "0x1cd87c",
+            "op": "and",
+            "args": "w8, w8, #0x7fff"
+          },
+          {
+            "address": "0x1cd880",
+            "op": "add",
+            "args": "w10, w9, w8"
+          },
+          {
+            "address": "0x1cd884",
+            "op": "cmp",
+            "args": "w10, #3"
+          },
+          {
+            "address": "0x1cd888",
+            "op": "b.lo",
+            "args": "#0x1cd8b4"
+          },
+          {
+            "address": "0x1cd88c",
+            "op": "lsr",
+            "args": "w9, w9, #1"
+          },
+          {
+            "address": "0x1cd890",
+            "op": "lsr",
+            "args": "w8, w8, #1"
+          },
+          {
+            "address": "0x1cd894",
+            "op": "add",
+            "args": "w0, w0, #1"
+          },
+          {
+            "address": "0x1cd898",
+            "op": "cmp",
+            "args": "w9, #1"
+          },
+          {
+            "address": "0x1cd89c",
+            "op": "csinc",
+            "args": "w9, w9, wzr, hi"
+          },
+          {
+            "address": "0x1cd8a0",
+            "op": "cmp",
+            "args": "w8, #1"
+          },
+          {
+            "address": "0x1cd8a4",
+            "op": "csinc",
+            "args": "w8, w8, wzr, hi"
+          },
+          {
+            "address": "0x1cd8a8",
+            "op": "add",
+            "args": "w10, w8, w9"
+          },
+          {
+            "address": "0x1cd8ac",
+            "op": "cmp",
+            "args": "w10, #2"
+          },
+          {
+            "address": "0x1cd8b0",
+            "op": "b.hi",
+            "args": "#0x1cd88c"
+          },
+          {
+            "address": "0x1cd8b4",
+            "op": "ret",
+            "args": ""
+          }
+        ]
+      },
+      "cases": [
+        {
+          "texture": "r7c_6b7e014f23c09c96c101",
+          "recordSHA256": "7e607cee0fd0c0b11342d4b1054f75fd8c74df3fe813c72c5cae1dc9029babf0",
+          "forceBool": 0,
+          "expected": 9,
+          "actual": 9
+        },
+        {
+          "texture": "r7c_6b7e014f23c09c96c101",
+          "recordSHA256": "7e607cee0fd0c0b11342d4b1054f75fd8c74df3fe813c72c5cae1dc9029babf0",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_9b1e2a984773996fcbbf",
+          "recordSHA256": "c6b43e3b190091aee427c8ef5fbb37f9197f33851c66f00bf9965d076506d446",
+          "forceBool": 0,
+          "expected": 8,
+          "actual": 8
+        },
+        {
+          "texture": "r7c_9b1e2a984773996fcbbf",
+          "recordSHA256": "c6b43e3b190091aee427c8ef5fbb37f9197f33851c66f00bf9965d076506d446",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_21ac2a8d4f420a630001",
+          "recordSHA256": "4df3803fd18ca9d65a23248231cfdfe430ea71cbbf158ee31b3cd0eda746f12b",
+          "forceBool": 0,
+          "expected": 7,
+          "actual": 7
+        },
+        {
+          "texture": "r7c_21ac2a8d4f420a630001",
+          "recordSHA256": "4df3803fd18ca9d65a23248231cfdfe430ea71cbbf158ee31b3cd0eda746f12b",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_d6c86652f0e279490001",
+          "recordSHA256": "2d8f6f7ce35c06a93e72269a24afbe787d948bece4f68f2c0c61b008b1c9850c",
+          "forceBool": 0,
+          "expected": 8,
+          "actual": 8
+        },
+        {
+          "texture": "r7c_d6c86652f0e279490001",
+          "recordSHA256": "2d8f6f7ce35c06a93e72269a24afbe787d948bece4f68f2c0c61b008b1c9850c",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_3608d0d442cbd42f0001",
+          "recordSHA256": "774f61f2055846eacc38c418354b5dc6d1f59e81c4acbcdec16ab2d0f27cd9dd",
+          "forceBool": 0,
+          "expected": 6,
+          "actual": 6
+        },
+        {
+          "texture": "r7c_3608d0d442cbd42f0001",
+          "recordSHA256": "774f61f2055846eacc38c418354b5dc6d1f59e81c4acbcdec16ab2d0f27cd9dd",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_11deaafc2532590912a3",
+          "recordSHA256": "137475944a3c578a4a2084b4a81eb7bcd54934fb2f48dc985187be06e226e856",
+          "forceBool": 0,
+          "expected": 8,
+          "actual": 8
+        },
+        {
+          "texture": "r7c_11deaafc2532590912a3",
+          "recordSHA256": "137475944a3c578a4a2084b4a81eb7bcd54934fb2f48dc985187be06e226e856",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_5db435b0f33258482ae3",
+          "recordSHA256": "fe50e0090dbf5799c24de4290c5a7ac95e02f8a9f9a73f1fac46d45c6b2e21bc",
+          "forceBool": 0,
+          "expected": 9,
+          "actual": 9
+        },
+        {
+          "texture": "r7c_5db435b0f33258482ae3",
+          "recordSHA256": "fe50e0090dbf5799c24de4290c5a7ac95e02f8a9f9a73f1fac46d45c6b2e21bc",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_8859e56d18a9878e699b",
+          "recordSHA256": "a3074d7f175c638c7246fca903d73247c55dd9f42ef2cdb76347f8b83f949b7d",
+          "forceBool": 0,
+          "expected": 5,
+          "actual": 5
+        },
+        {
+          "texture": "r7c_8859e56d18a9878e699b",
+          "recordSHA256": "a3074d7f175c638c7246fca903d73247c55dd9f42ef2cdb76347f8b83f949b7d",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_9e7781d82a59f2ba0001",
+          "recordSHA256": "4fb5707cf6667c969688cb76933412adba6f4f81928bce137773503518f6b7a1",
+          "forceBool": 0,
+          "expected": 7,
+          "actual": 7
+        },
+        {
+          "texture": "r7c_9e7781d82a59f2ba0001",
+          "recordSHA256": "4fb5707cf6667c969688cb76933412adba6f4f81928bce137773503518f6b7a1",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_8119021d2ccbb4de0001",
+          "recordSHA256": "70a02957c7611a4b4ad9ffcf1fb1011855919e40f69c0cf7700ef128fbcaee9c",
+          "forceBool": 0,
+          "expected": 7,
+          "actual": 7
+        },
+        {
+          "texture": "r7c_8119021d2ccbb4de0001",
+          "recordSHA256": "70a02957c7611a4b4ad9ffcf1fb1011855919e40f69c0cf7700ef128fbcaee9c",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_52b62557d804338c7054",
+          "recordSHA256": "97b6bfc6e27c0b87ad450ef275676b5dcf89f3acf3c7f1ace1c469cee2bbe9a5",
+          "forceBool": 0,
+          "expected": 11,
+          "actual": 11
+        },
+        {
+          "texture": "r7c_52b62557d804338c7054",
+          "recordSHA256": "97b6bfc6e27c0b87ad450ef275676b5dcf89f3acf3c7f1ace1c469cee2bbe9a5",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_17c7b49a7b5c07e1bde7",
+          "recordSHA256": "2969cda859c5071ee48befc026bb37ae476723881d690a95649bea2597a41a1f",
+          "forceBool": 0,
+          "expected": 10,
+          "actual": 10
+        },
+        {
+          "texture": "r7c_17c7b49a7b5c07e1bde7",
+          "recordSHA256": "2969cda859c5071ee48befc026bb37ae476723881d690a95649bea2597a41a1f",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        }
+      ],
+      "passed": true
+    },
+    "armeabi-v7a": {
+      "multiplayerSHA256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907",
+      "flag": {
+        "name": "_ZN14TextureListing20disableMipChainForceE",
+        "address": 18150288,
+        "size": 1,
+        "type": 1,
+        "section": 25
+      },
+      "flagSection": ".bss",
+      "ELFInitialValue": 0,
+      "predicate": {
+        "symbol": {
+          "name": "_ZNK14TextureListing11GetMipCountEv",
+          "address": 1284793,
+          "size": 88,
+          "type": 2,
+          "section": 14
+        },
+        "disassembly": [
+          {
+            "address": "0x139ab8",
+            "op": "ldr",
+            "args": "r1, [pc, #0x50]"
+          },
+          {
+            "address": "0x139aba",
+            "op": "add",
+            "args": "r1, pc"
+          },
+          {
+            "address": "0x139abc",
+            "op": "ldr",
+            "args": "r1, [r1]"
+          },
+          {
+            "address": "0x139abe",
+            "op": "ldrb",
+            "args": "r1, [r1]"
+          },
+          {
+            "address": "0x139ac0",
+            "op": "cbnz",
+            "args": "r1, #0x139acc"
+          },
+          {
+            "address": "0x139ac2",
+            "op": "ldrsh.w",
+            "args": "ip, [r0, #6]"
+          },
+          {
+            "address": "0x139ac6",
+            "op": "cmp.w",
+            "args": "ip, #-1"
+          },
+          {
+            "address": "0x139aca",
+            "op": "ble",
+            "args": "#0x139ad0"
+          },
+          {
+            "address": "0x139acc",
+            "op": "movs",
+            "args": "r0, #1"
+          },
+          {
+            "address": "0x139ace",
+            "op": "bx",
+            "args": "lr"
+          },
+          {
+            "address": "0x139ad0",
+            "op": "ldrh",
+            "args": "r2, [r0, #4]"
+          },
+          {
+            "address": "0x139ad2",
+            "op": "bfc",
+            "args": "ip, #0xf, #0x11"
+          },
+          {
+            "address": "0x139ad6",
+            "op": "add.w",
+            "args": "r3, r2, ip"
+          },
+          {
+            "address": "0x139ada",
+            "op": "movs",
+            "args": "r0, #1"
+          },
+          {
+            "address": "0x139adc",
+            "op": "cmp",
+            "args": "r3, #3"
+          },
+          {
+            "address": "0x139ade",
+            "op": "it",
+            "args": "lo"
+          },
+          {
+            "address": "0x139ae0",
+            "op": "bxlo",
+            "args": "lr"
+          },
+          {
+            "address": "0x139ae2",
+            "op": "lsrs",
+            "args": "r3, r2, #1"
+          },
+          {
+            "address": "0x139ae4",
+            "op": "cmp",
+            "args": "r3, #1"
+          },
+          {
+            "address": "0x139ae6",
+            "op": "mov.w",
+            "args": "r3, #1"
+          },
+          {
+            "address": "0x139aea",
+            "op": "it",
+            "args": "hi"
+          },
+          {
+            "address": "0x139aec",
+            "op": "lsrhi",
+            "args": "r3, r2, #1"
+          },
+          {
+            "address": "0x139aee",
+            "op": "lsr.w",
+            "args": "r2, ip, #1"
+          },
+          {
+            "address": "0x139af2",
+            "op": "cmp",
+            "args": "r2, #1"
+          },
+          {
+            "address": "0x139af4",
+            "op": "mov.w",
+            "args": "r1, #1"
+          },
+          {
+            "address": "0x139af8",
+            "op": "it",
+            "args": "hi"
+          },
+          {
+            "address": "0x139afa",
+            "op": "lsrhi.w",
+            "args": "r1, ip, #1"
+          },
+          {
+            "address": "0x139afe",
+            "op": "adds",
+            "args": "r2, r1, r3"
+          },
+          {
+            "address": "0x139b00",
+            "op": "adds",
+            "args": "r0, #1"
+          },
+          {
+            "address": "0x139b02",
+            "op": "cmp",
+            "args": "r2, #2"
+          },
+          {
+            "address": "0x139b04",
+            "op": "mov",
+            "args": "r2, r3"
+          },
+          {
+            "address": "0x139b06",
+            "op": "mov",
+            "args": "ip, r1"
+          },
+          {
+            "address": "0x139b08",
+            "op": "bhi",
+            "args": "#0x139ae2"
+          },
+          {
+            "address": "0x139b0a",
+            "op": "bx",
+            "args": "lr"
+          },
+          {
+            "address": "0x139b0c",
+            "op": "ldr",
+            "args": "r5, [sp, #0x238]"
+          },
+          {
+            "address": "0x139b0e",
+            "op": "movs",
+            "args": "r5, r2"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "texture": "r7c_6b7e014f23c09c96c101",
+          "recordSHA256": "7e607cee0fd0c0b11342d4b1054f75fd8c74df3fe813c72c5cae1dc9029babf0",
+          "forceBool": 0,
+          "expected": 9,
+          "actual": 9
+        },
+        {
+          "texture": "r7c_6b7e014f23c09c96c101",
+          "recordSHA256": "7e607cee0fd0c0b11342d4b1054f75fd8c74df3fe813c72c5cae1dc9029babf0",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_9b1e2a984773996fcbbf",
+          "recordSHA256": "c6b43e3b190091aee427c8ef5fbb37f9197f33851c66f00bf9965d076506d446",
+          "forceBool": 0,
+          "expected": 8,
+          "actual": 8
+        },
+        {
+          "texture": "r7c_9b1e2a984773996fcbbf",
+          "recordSHA256": "c6b43e3b190091aee427c8ef5fbb37f9197f33851c66f00bf9965d076506d446",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_21ac2a8d4f420a630001",
+          "recordSHA256": "4df3803fd18ca9d65a23248231cfdfe430ea71cbbf158ee31b3cd0eda746f12b",
+          "forceBool": 0,
+          "expected": 7,
+          "actual": 7
+        },
+        {
+          "texture": "r7c_21ac2a8d4f420a630001",
+          "recordSHA256": "4df3803fd18ca9d65a23248231cfdfe430ea71cbbf158ee31b3cd0eda746f12b",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_d6c86652f0e279490001",
+          "recordSHA256": "2d8f6f7ce35c06a93e72269a24afbe787d948bece4f68f2c0c61b008b1c9850c",
+          "forceBool": 0,
+          "expected": 8,
+          "actual": 8
+        },
+        {
+          "texture": "r7c_d6c86652f0e279490001",
+          "recordSHA256": "2d8f6f7ce35c06a93e72269a24afbe787d948bece4f68f2c0c61b008b1c9850c",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_3608d0d442cbd42f0001",
+          "recordSHA256": "774f61f2055846eacc38c418354b5dc6d1f59e81c4acbcdec16ab2d0f27cd9dd",
+          "forceBool": 0,
+          "expected": 6,
+          "actual": 6
+        },
+        {
+          "texture": "r7c_3608d0d442cbd42f0001",
+          "recordSHA256": "774f61f2055846eacc38c418354b5dc6d1f59e81c4acbcdec16ab2d0f27cd9dd",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_11deaafc2532590912a3",
+          "recordSHA256": "137475944a3c578a4a2084b4a81eb7bcd54934fb2f48dc985187be06e226e856",
+          "forceBool": 0,
+          "expected": 8,
+          "actual": 8
+        },
+        {
+          "texture": "r7c_11deaafc2532590912a3",
+          "recordSHA256": "137475944a3c578a4a2084b4a81eb7bcd54934fb2f48dc985187be06e226e856",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_5db435b0f33258482ae3",
+          "recordSHA256": "fe50e0090dbf5799c24de4290c5a7ac95e02f8a9f9a73f1fac46d45c6b2e21bc",
+          "forceBool": 0,
+          "expected": 9,
+          "actual": 9
+        },
+        {
+          "texture": "r7c_5db435b0f33258482ae3",
+          "recordSHA256": "fe50e0090dbf5799c24de4290c5a7ac95e02f8a9f9a73f1fac46d45c6b2e21bc",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_8859e56d18a9878e699b",
+          "recordSHA256": "a3074d7f175c638c7246fca903d73247c55dd9f42ef2cdb76347f8b83f949b7d",
+          "forceBool": 0,
+          "expected": 5,
+          "actual": 5
+        },
+        {
+          "texture": "r7c_8859e56d18a9878e699b",
+          "recordSHA256": "a3074d7f175c638c7246fca903d73247c55dd9f42ef2cdb76347f8b83f949b7d",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_9e7781d82a59f2ba0001",
+          "recordSHA256": "4fb5707cf6667c969688cb76933412adba6f4f81928bce137773503518f6b7a1",
+          "forceBool": 0,
+          "expected": 7,
+          "actual": 7
+        },
+        {
+          "texture": "r7c_9e7781d82a59f2ba0001",
+          "recordSHA256": "4fb5707cf6667c969688cb76933412adba6f4f81928bce137773503518f6b7a1",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_8119021d2ccbb4de0001",
+          "recordSHA256": "70a02957c7611a4b4ad9ffcf1fb1011855919e40f69c0cf7700ef128fbcaee9c",
+          "forceBool": 0,
+          "expected": 7,
+          "actual": 7
+        },
+        {
+          "texture": "r7c_8119021d2ccbb4de0001",
+          "recordSHA256": "70a02957c7611a4b4ad9ffcf1fb1011855919e40f69c0cf7700ef128fbcaee9c",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_52b62557d804338c7054",
+          "recordSHA256": "97b6bfc6e27c0b87ad450ef275676b5dcf89f3acf3c7f1ace1c469cee2bbe9a5",
+          "forceBool": 0,
+          "expected": 11,
+          "actual": 11
+        },
+        {
+          "texture": "r7c_52b62557d804338c7054",
+          "recordSHA256": "97b6bfc6e27c0b87ad450ef275676b5dcf89f3acf3c7f1ace1c469cee2bbe9a5",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "texture": "r7c_17c7b49a7b5c07e1bde7",
+          "recordSHA256": "2969cda859c5071ee48befc026bb37ae476723881d690a95649bea2597a41a1f",
+          "forceBool": 0,
+          "expected": 10,
+          "actual": 10
+        },
+        {
+          "texture": "r7c_17c7b49a7b5c07e1bde7",
+          "recordSHA256": "2969cda859c5071ee48befc026bb37ae476723881d690a95649bea2597a41a1f",
+          "forceBool": 1,
+          "expected": 1,
+          "actual": 1
+        }
+      ],
+      "passed": true
+    }
+  },
+  "limits": [
+    "ELF BSS initialization is not a proof of the flag after multiplayer startup or settings writes.",
+    "No Android Game scene, dynamic-symbol interposition order, driver fallback or runtime mip use proof.",
+    "Only the documented boolean states0/1 and selected real headers are exercised."
+  ],
+  "sourceSHA256": "956e70cd84ebef44f3eea1574c13aba238a3560fa95a4d6e5dec694709326990",
+  "passed": true
+}

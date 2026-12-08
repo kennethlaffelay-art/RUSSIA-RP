@@ -1,0 +1,54 @@
+Exact packaged Game; addresses are ELF-relative, never live ASLR guesses.
+ARM64 SHA89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942
+ARM32 SHAf0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17
+
+Proven entry/argument shapes used in finite fixtures:
+RenderQueue::Initialize: STATIC void(), 267c44 / Thumb1d2461.
+RenderQueue::Kill: STATIC void(), 267cd4 / Thumb1d24e1.
+RenderQueue::Flush: void(queue*), 267878 / Thumb1d20a5.
+RenderQueue::Reset: void(queue*), 267730 / Thumb1d1f99.
+RenderQueue::Process: boolean work result, queue* argument.
+RQDrawNonIndexed: void(shader*, intRQMode, unsignedFirst, unsignedCount),
+268e78 / Thumb1d33f1. Virtual Select is called BEFORE final draw packet,
+at268e9c /1d3402, and can call an existing Flush itself.
+RQ_Command_rqDrawNonIndexed: void(char*& cursor), constructor dispatch slot15;
+payload12 bytes (u32 mode/first/count), original advances cursor12.
+OS_SemaphorePost: void(semaphore*), no invented timeout or added call.
+OS_ThreadWait: void(handle*); it loads pthread_t at0x28/0x24 and tailcalls
+pthread_join. Native Kill does not inspect that result.
+OS_ThreadGetValue: void*(); native getter reads its own pthread TLS block at
+0x10/0x8. This is not a license to read arbitrary Game heap or assume live lease.
+
+Do not install constructor/destructor hooks by guessing a generic void ABI.
+ARM32 C1 explicitly returns this inR0 and Initialize consumes it; ARM64
+Initialize retains its allocated pointer inX19. Observe static Initialize
+where possible; exact return/register semantics must remain unchanged.
+Allocated queue sizes from native Initialize:0x430 /0x27c. Legacy synthetic
+fixtures allocated0x280 bytes onARM32 as extra mapped capacity, not object size.
+
+Ring metadata offsets derived from actual ctor/producers/reset/consumer:
+64: mode3e8, mutex3e9, base3f8,end400,read408,flush410,finish411,head418,
+write420,lastOpcode428.
+32: mode258, mutex259, base260,end264,read268,flush26c,finish26d,head270,
+write274,lastOpcode278.
+
+Atomic pointer rewinds (head/write/read exclusive-load PCs):
+64 Reset267760/267780/2677a0; immediateFlush2678d0/2678f0/267910;
+worker267a54/267a74/267a94.
+32 Reset1d1fc0/1d1fe4/1d2008; immediateFlush1d20e8/1d210c/1d2130;
+worker1d231a/1d233e/1d2362.
+Worker PRE original flushPost rawLR267ac4 /1d2397, both mutex variants.
+Worker finishPost rawLR267b4c /1d2409 is not a rewind by itself.
+
+Actual finite native worker draw dispatch rawLRs (Thumb bit preserved):
+64 main267ba4, flushDrain2679d4, finishDrain267ae8.
+32 main1d2241, flushDrain1d22a7, finishDrain1d23b1.
+Current EGL/context/FBO/viewport must still be verified by renderer CAPI;
+CPU caller PC or TLS identity alone does not establish its JavaSession owner.
+
+Existing private renderer ABI remains untouched:
+uint64_t RRP_Renderer_WorldBoundarySession_v1() noexcept;
+bool RRP_Renderer_BeforeHUD_v1(uint64_t expectedSession,
+                             uint64_t monotonicTicket) noexcept;
+No Game bridge calls these APIs in2.4.0. No automatic session bootstrap or
+context/thread owner transfer was implemented in this research.

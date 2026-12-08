@@ -1,0 +1,74 @@
+{
+  "schema": "rrp-scene241-abi-independent-qualification-v1",
+  "status": "passed",
+  "createdUTC": "2026-12-08T03:25:14.277053+00:00",
+  "scope": "Actual Android System.loadLibrary relocation and Java JNI missing-Game install/stats/disable lifecycle of exact ARM32/ARM64 scene-next binaries present in signed241fullAPK, through native translation.",
+  "matrix": [
+    {
+      "ABI": "armeabi-v7a",
+      "package": "com.russiarp.sceneabiqa32",
+      "reportFile": "validation\\multi-directional-next\\scene241\\result-armeabi-v7a-cb82b4d8\\report.json",
+      "reportSHA256": "dc80450e263728de3ec80851d83395dce8e719946ee9a4c5de716b09c09859f5",
+      "checks": 63,
+      "buildReportFile": "validation\\multi-directional-next\\scene241\\build-armeabi-v7a\\build-report.json",
+      "buildReportSHA256": "b6405edab2ed8720ede45452c69819cc090761d151f2bb324831562692ff78d8",
+      "APK_SHA256": "bfd3af435a2c315fe2e4c687c5d11c71323a09b2835aa740bd445d2f867fbb8d",
+      "nativeSHA256": "ce4da3517996b64c9f1c4f3b2d6e9bc1f69a838e98958011562556038fd66154",
+      "primaryABIInfo": [
+        "primaryCpuAbi=armeabi-v7a",
+        "secondaryCpuAbi=null"
+      ],
+      "process64Bit": false,
+      "forcedABI": "armeabi-v7a"
+    },
+    {
+      "ABI": "arm64-v8a",
+      "package": "com.russiarp.sceneabiqa64",
+      "reportFile": "validation\\multi-directional-next\\scene241\\result-arm64-v8a-3c4f4782\\report.json",
+      "reportSHA256": "4a4e520b509c37630ea28ff6ec1dd7c0969b7a20b63ee2a661e960286b35fe7a",
+      "checks": 63,
+      "buildReportFile": "validation\\multi-directional-next\\scene241\\build-arm64-v8a\\build-report.json",
+      "buildReportSHA256": "b3040088425921e9366153c57ab8ed0b58c4cea8886fc83334412d990e5c77d5",
+      "APK_SHA256": "518a3ed2709d2d113e836aca69ad10e927aa8787ba2518cb0df8b3c6c99909d1",
+      "nativeSHA256": "65d5633404a3856404e1a57a15f828ea8b694813e1fc226e468d744ddcbd66d8",
+      "primaryABIInfo": [
+        "primaryCpuAbi=arm64-v8a",
+        "secondaryCpuAbi=null"
+      ],
+      "process64Bit": true,
+      "forcedABI": "arm64-v8a"
+    }
+  ],
+  "matrixReceipt": {
+    "file": "validation\\multi-directional-next\\scene241\\matrix-report.json",
+    "sha256": "bc5bef4d6ac407b1e3a7ce37585c777412fd8c00fded46d967afde995ccb68ca"
+  },
+  "sourceBinding": {
+    "sceneNextBuildReport": {
+      "file": "next-integration\\scene-next-build-report.json",
+      "sha256": "19a4fc67618da2e6696d4606d256bc6daaed3144b684f45f664a319e1475fbd6"
+    },
+    "QA": {
+      "validation\\multi-directional-next\\scene241\\ShadowBridge.java": "67c499fc6507eafaf287a11782f1cde8ef5893f83cb1381fd5ea714537ea4bbe",
+      "validation\\multi-directional-next\\scene241\\SceneABIActivity.java": "0a941eaadebfc0b8f19c1b8db9409dde4370da42c8513c0c0abeb7822caa5343",
+      "validation\\multi-directional-next\\scene241\\build_probe.py": "5c79dbf98c53289e841c16b7991e3288cb065ad73de7179c5834e4e2490245bb",
+      "validation\\multi-directional-next\\scene241\\run_probe.py": "03afe5418b26d7c1b4b0f911fd029c62b628464b73ebd0407abdc232b944915f"
+    }
+  },
+  "artifactBinding": {
+    "armeabi-v7a": "ce4da3517996b64c9f1c4f3b2d6e9bc1f69a838e98958011562556038fd66154",
+    "arm64-v8a": "65d5633404a3856404e1a57a15f828ea8b694813e1fc226e468d744ddcbd66d8"
+  },
+  "APK_SHA256": "471fbe86c84b62900803c6c08592abeecb887a3cee6c06c6222172b3764cec66",
+  "assertionsPerABI": 63,
+  "AndroidNativeBridge": "libndk_translation.so",
+  "missingGameInstallReturnsFalse": true,
+  "GameStarted": false,
+  "productionConnectionsAttempted": false,
+  "installedHooks": 0,
+  "physicalARMGameVerified": false,
+  "limits": [
+    "ActualARM code executes through Androidnative translation onx86_64; not physicalARMdriver/phone proof.",
+    "Game/MP absent inside QAprocess: validates relocation/JNI and fail-closed missing-Game fallback only. Actualnativehook installation/Game rendering remain untested."
+  ]
+}

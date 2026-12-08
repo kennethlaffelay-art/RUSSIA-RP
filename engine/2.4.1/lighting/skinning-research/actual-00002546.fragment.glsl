@@ -1,0 +1,2 @@
+#version 100
+precision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying mediump float Out_FogAmt;uniform lowp vec3 FogColor;varying lowp vec4 Out_Color;varying lowp vec3 Out_Spec;uniform lowp float AlphaModulate;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   fcolor.xyz += Out_Spec;fcolor.rgb=mix(fcolor.rgb,FogColor,Out_FogAmt*.92);gl_FragColor = fcolor;gl_FragColor.a *= AlphaModulate;}

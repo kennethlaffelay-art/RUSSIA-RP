@@ -1,0 +1,92 @@
+{
+  "schema": "rrp-render241-release-helper-qa-v1",
+  "passed": true,
+  "checks": 10,
+  "checkNames": [
+    "full-actual-pinned-APK-allowlist-all15DEX-cache-renderer-GameMP-UI",
+    "full-rejects-DEX-addition-to-allowlist",
+    "full-rejects-cache-manifest-addition",
+    "compat-actual-pinned-APK-allowlist-all15DEX-cache-renderer-GameMP-UI",
+    "compat-rejects-DEX-addition-to-allowlist",
+    "compat-rejects-cache-manifest-addition",
+    "armeabi-v7a-rejects-wrong-scene-ABI",
+    "arm64-v8a-rejects-wrong-scene-ABI",
+    "template-inactive-before-final-APK-source-QA-evidence-freeze",
+    "resource-reference-stays-immutable-existing24-no-new-parts"
+  ],
+  "profiles": {
+    "full": {
+      "strictPreservedEntries": 3269,
+      "all15DEXPreserved": true,
+      "allCachePreserved": true,
+      "cacheGeneration": 23,
+      "allBaseUIPreserved": true,
+      "baseUIEntries": 192,
+      "baseDEXEntries": 15,
+      "GameAndMultiplayerPreserved": true,
+      "rendererByteExact24": true,
+      "gameBridgeInstalled": false,
+      "ownLibraries": {
+        "lib/armeabi-v7a/librrpshadows.so": {
+          "sha256": "ce4da3517996b64c9f1c4f3b2d6e9bc1f69a838e98958011562556038fd66154",
+          "elfMachine": 40,
+          "jniExports": [
+            "Java_com_russiarp_scene_ShadowBridge_disable",
+            "Java_com_russiarp_scene_ShadowBridge_getStatsJSON",
+            "Java_com_russiarp_scene_ShadowBridge_install"
+          ],
+          "loadAlignment": [
+            16384,
+            16384,
+            16384,
+            16384
+          ]
+        },
+        "lib/arm64-v8a/librrpshadows.so": {
+          "sha256": "65d5633404a3856404e1a57a15f828ea8b694813e1fc226e468d744ddcbd66d8",
+          "elfMachine": 183,
+          "jniExports": [
+            "Java_com_russiarp_scene_ShadowBridge_disable",
+            "Java_com_russiarp_scene_ShadowBridge_getStatsJSON",
+            "Java_com_russiarp_scene_ShadowBridge_install"
+          ],
+          "loadAlignment": [
+            16384,
+            16384,
+            16384,
+            16384
+          ]
+        }
+      }
+    },
+    "compat": {
+      "strictPreservedEntries": 3271,
+      "all15DEXPreserved": true,
+      "allCachePreserved": true,
+      "cacheGeneration": 23,
+      "allBaseUIPreserved": true,
+      "baseUIEntries": 192,
+      "baseDEXEntries": 15,
+      "GameAndMultiplayerPreserved": true,
+      "rendererByteExact24": true,
+      "gameBridgeInstalled": false,
+      "ownLibraries": {}
+    }
+  },
+  "profileAPKSHA256": {
+    "full": "471fbe86c84b62900803c6c08592abeecb887a3cee6c06c6222172b3764cec66",
+    "compat": "769e394e627b5228071bca1f509084e3e3801906ded6312697ac7c8b399d3c76"
+  },
+  "signingPerformed": false,
+  "publicationPerformed": false,
+  "sourceBackupAccessed": false,
+  "physicalARMGameVerified": false,
+  "gameBridgeInstalled": false,
+  "sourcePins": {
+    "create_capsules.py": "7279611d7f0f1248870042290f631a824eb22daad257ac5532b23eebcea41f57",
+    "make_templates.py": "b37785c7e18b23a0e33e0610238b42f70e50cd808ad92f3439f6b877fe707ec2",
+    "prepare_publication.py": "a6f299e5dbebb15859a75370759492779a664bb64fae2640146db6d56aeee7cc",
+    "reconstruct_release.py": "f1d2547d369ab5a6a18b70d056ffe2e08002a3d91f40f1f8a07c1c867880ffaa",
+    "verify_helpers.py": "fadb8e14589a59ec777bcdcc4df47d17c7d798ffb995ced58de1ee4a228f49be"
+  }
+}

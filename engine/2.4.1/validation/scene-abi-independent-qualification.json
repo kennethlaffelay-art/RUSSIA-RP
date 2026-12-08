@@ -1,0 +1,100 @@
+{
+  "schema": "rrp-scene-abi-independent-qualification-v1",
+  "status": "passed",
+  "createdUTC": "2026-12-08T02:25:20.471663+00:00",
+  "scope": "Actual Android System.loadLibrary relocation, Java JNI and missing-Game fail-closed install/stats/disable lifecycle of exact production ARM32 and ARM64 scene libraries through Android native translation.",
+  "matrix": [
+    {
+      "ABI": "armeabi-v7a",
+      "package": "com.russiarp.sceneabiqa32",
+      "reportFile": "validation\\scene-abi\\result-armeabi-v7a-de2b3ee4\\report.json",
+      "reportSHA256": "dc80450e263728de3ec80851d83395dce8e719946ee9a4c5de716b09c09859f5",
+      "checks": 63,
+      "buildReportFile": "validation\\scene-abi\\build-armeabi-v7a\\build-report.json",
+      "buildReportSHA256": "6cf5152a9b8b199965c8f1400bf4dd8f317c0d01f1a9fa87d4611e17882ca744",
+      "APK_SHA256": "60ddb9b483269689013c633148362234c9119ce774ba441c2343aa1f9a167b69",
+      "nativeSHA256": "074df712499a79aab9f528d82e249047812f4ca86a3bbbdcfd8cd3a2e39d0b66",
+      "primaryABIInfo": [
+        "primaryCpuAbi=armeabi-v7a",
+        "secondaryCpuAbi=null"
+      ],
+      "process64Bit": false,
+      "forcedABI": "armeabi-v7a"
+    },
+    {
+      "ABI": "arm64-v8a",
+      "package": "com.russiarp.sceneabiqa64",
+      "reportFile": "validation\\scene-abi\\result-arm64-v8a-2e69cd19\\report.json",
+      "reportSHA256": "4a4e520b509c37630ea28ff6ec1dd7c0969b7a20b63ee2a661e960286b35fe7a",
+      "checks": 63,
+      "buildReportFile": "validation\\scene-abi\\build-arm64-v8a\\build-report.json",
+      "buildReportSHA256": "33791b0d50f63ea6f57838bbf4d8643c5ea2d851eaf56b4a5f714fc205b00d24",
+      "APK_SHA256": "f8e86c40541540d2de18a7b97f5c355ac4be9306263f609ce055fe3938158e79",
+      "nativeSHA256": "44d3e2325342444f10b004e3e847d64f40bcb795e8a5954075ec55a949d90b6e",
+      "primaryABIInfo": [
+        "primaryCpuAbi=arm64-v8a",
+        "secondaryCpuAbi=null"
+      ],
+      "process64Bit": true,
+      "forcedABI": "arm64-v8a"
+    }
+  ],
+  "assertionsTotal": 126,
+  "sourceBinding": {
+    "sceneBuildReport": {
+      "file": "build\\scene-build-report.json",
+      "sha256": "d2457c8b456db6d0713be36cf11e92c6f0b818095a2b6494a06bbfd759a284d3"
+    },
+    "runtimeSourceSHA256": {
+      "integration/scene_dispatch.cpp": "df7519609dc531eb8bdf3a3bf32c17acbac07cd4720b713fbb96d4ee9b00ce2a",
+      "materials/material_bridge.cpp": "94bc2de4e1e0b197feb2f56d4903e68ba14870e75bfa7d7e94c4b60374e63ce7",
+      "materials/material_link.cpp": "8810cae0e42c8c3fd238ed8923f7a484ee45605c8a13f846443365c7e0435af5",
+      "materials/material_transform.cpp": "d4013bb2be35479e8ce7c07d56f0e7d20267bb2e497b274438cb7f310327f5eb",
+      "lighting/lighting_transform.cpp": "66ec3195cd7730bdb2a581deedfdf811229427c1b16880c0cbaeef56f6be6d40",
+      "lighting/skin_transform.cpp": "103507640f2065f415fd9d054bf060b3cf2f86ff400b06a206d6c8b9b9d5119f",
+      "normal_math/normal_adapter.cpp": "17bc773370769c38ec486ebb68a9c75c81ee5354f32ef880bce23d34a9206fc4",
+      "shadows/shadow_filter.cpp": "21e2971bbcf628272278074d0611b9f1ce9612eed738192ae291f9787a80760a",
+      "shadows/shadow_v2.cpp": "99e6a40822f468422b404ce13faa63bcd08d3d59defe5b9985f4063a8a6e4e42",
+      "integration/legacy/scene_shadow_bridge.cpp": "b90aa93112ee396008e5968bb7844097b9bc7219eee66a00e58e712859b3c9ce",
+      "integration/legacy/sha256.h": "56627c1c0e8bca74970821d32643b621da5b1856be32fde48da821e6a90d31f4",
+      "materials/material_bridge.h": "5004e14da4b81b96c4ff751aff6d4a34094a355c576955c72b30ec75f5639631",
+      "materials/material_link.h": "d07978520159e7f746ac9ae7366534d99b19af616f427c17dc4813c49408be85",
+      "materials/material_transform.h": "b1ae3ee3d897d2da6c81cb99d46b4c8faf457ceafd27b2f9382f85f532123f53",
+      "materials/sha256.h": "f5d86970246c8cb28bf82c1b9de1733e7a5c7e571d983c34ef8bede841eb0873",
+      "lighting/known_profiles.h": "8398e4253b04de1dcd1ddaec00f5cd89dcb1032cf1fa3b3eb47286b1ffc667ff",
+      "lighting/known_skin_profiles.h": "19007578680f256431c4237bf624fccec7fdaa27e98a3e7303aa8b38111c4e67",
+      "lighting/lighting_transform.h": "7bb5f49ec6bc6d4054ea0fcc8f538158993819caa695a97a65450ec68d5bc781",
+      "lighting/skin_transform.h": "276afd75de8a7bddfb1d48cda592bcc1fea5368f0fdf81f2e2a2702e1a7d55dd",
+      "normal_math/normal_adapter.h": "43925ee95fd2972cfc1b0bc37eb85ceda240ff79afbcbec4f2e2889e2e77d6d5",
+      "shadows/sha256.h": "56627c1c0e8bca74970821d32643b621da5b1856be32fde48da821e6a90d31f4",
+      "shadows/shadow_filter.h": "105cbb2c37f13ca6c2319e5e020b7c002d7f54a1554876a54ad6ff39b301b401",
+      "shadows/shadow_platform.h": "2e2434e54501f7645c1e4942443f4badbcc41bdaa182297e370aa42ee60aa8ce",
+      "integration/scene-exports.map": "f14f920ed583a62d775c052483f7c87eea4a21d60957d2dd1dd67cfa2460f41a"
+    },
+    "QA": {
+      "validation\\scene-abi\\ShadowBridge.java": "67c499fc6507eafaf287a11782f1cde8ef5893f83cb1381fd5ea714537ea4bbe",
+      "validation\\scene-abi\\SceneABIActivity.java": "0a941eaadebfc0b8f19c1b8db9409dde4370da42c8513c0c0abeb7822caa5343",
+      "validation\\scene-abi\\build_probe.py": "c2d63e9b9f37cc7b629d200666a3066603009fa01a340eea2bedbdea33056ca1",
+      "validation\\scene-abi\\run_probe.py": "94f3dfcc1d1c44b8f473e766714d93cc90f1869e1d89140cfe380338f805d948"
+    }
+  },
+  "artifactBinding": {
+    "armeabi-v7a": "074df712499a79aab9f528d82e249047812f4ca86a3bbbdcfd8cd3a2e39d0b66",
+    "arm64-v8a": "44d3e2325342444f10b004e3e847d64f40bcb795e8a5954075ec55a949d90b6e"
+  },
+  "matrixReceipt": {
+    "file": "validation\\scene-abi\\matrix-report.json",
+    "sha256": "10b7cefda01c85baa74e1511ec0c1826129896814bd033537baf550dd2546a07"
+  },
+  "AndroidNativeBridge": "libndk_translation.so",
+  "missingGameInstallReturnsFalse": true,
+  "threeRepeatedInstallDisableCyclesPerABI": true,
+  "GameStarted": false,
+  "productionConnectionsAttempted": false,
+  "installedHooks": 0,
+  "physicalARMGameVerified": false,
+  "limits": [
+    "ARM code executes through Android libndk_translation on x86_64 emulator; physical ARM GPU/phone compatibility not established.",
+    "Game/MP absent by design: validates native relocation/JNI and safe missing-Game fallback only. Actual native hook installation, game shaders/frame rendering and real shadow quality remain separate unproven axes."
+  ]
+}

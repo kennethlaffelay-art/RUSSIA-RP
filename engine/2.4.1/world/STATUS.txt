@@ -1,0 +1,7 @@
+Исследование границы мира и HUD сохранено. Игровой мост в2.4.0 отключён. Установленных Game-хуков:0.
+
+Подтверждены nativeABI32/64, штатный режим RenderQueue поумолчанию threaded, адреса naturalALTcaller, slot15/RQdraw payload12B,2copyshaderprofile наABI иsyntheticEGL resolve RGB8 доHUD наGLES2/3. Это component/source/instruction proofs, а не проверка живой ARM Game-сцены.
+
+Прототип не добавляет Flush, semaphore wait, GLвызовов из producer илиизменений nativequeue. Включение запрещено до полного доказательства epoch/reuse/reset/Initialize/Kill ифактической связи CPUorigin→GPUconsumer. Не закрытая граница не подменена таймаутом илидогадкой.
+
+Проверенные243miptextures/CacheGate/immutablepack иproductionnative остались заморожены.

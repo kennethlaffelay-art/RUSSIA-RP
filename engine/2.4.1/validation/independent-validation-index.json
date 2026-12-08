@@ -1,0 +1,124 @@
+{
+  "schema": "rrp-independent-validation-index-v1",
+  "createdUTC": "2026-12-08T02:25:20.471663+00:00",
+  "currentEvidence": {
+    "rendererCoreX86_SHA256": "e3ef78ea5d3ad16f22cb794fc0f5fade2eb023c2dfa5e1f1561971db86535b41",
+    "rendererWorldAPIQualification": "validation/private-world-api-independent-qualification.json",
+    "photometricShaderQualification": "validation/postprocess-independent-qualification.json",
+    "materialLinkSHA256": "8810cae0e42c8c3fd238ed8923f7a484ee45605c8a13f846443365c7e0435af5",
+    "normalAdapterSHA256": "17bc773370769c38ec486ebb68a9c75c81ee5354f32ef880bce23d34a9206fc4",
+    "finalNormalAwareWrapperQualification": "validation/normal-independent-qualification.json",
+    "directionalSkinHistory": "validation/lighting-material-independent-qualification.json is exactpre-normal2cb535 wrapper history; standalone66ec/103507 data remains relevant unchanged.",
+    "assetsPIN": "9a88fe5a5e0cf2b7e7d9bfe466b789a2f0265cbf7d671a86317e373cd6d9c784",
+    "assetQualification": "validation/asset-independent-qualification.json",
+    "sceneABIQualification": "validation/scene-abi-independent-qualification.json",
+    "APKUpdateQualification": "validation/apk-update-independent-qualification.json"
+  },
+  "qualifications": [
+    {
+      "file": "validation\\postprocess-independent-qualification.json",
+      "sha256": "91bb6190771a4d6689970778f9fe5a809556faa8eb2e943896c5736e669c2042",
+      "schema": "rrp-postprocess-independent-qualification-v1",
+      "status": "passed"
+    },
+    {
+      "file": "validation\\asset-independent-qualification.json",
+      "sha256": "f5e68e5f59697598481b891aa05f56069ea2c70c1d53294efd76f59d2e851ae1",
+      "schema": "rrp-asset-independent-qualification-v1",
+      "status": "passed"
+    },
+    {
+      "file": "validation\\lighting-material-independent-qualification.json",
+      "sha256": "5b67581e83e1b34ba33ec3870c14831a10245dc8b1ba645c51e0b091b129a74e",
+      "schema": "rrp-lighting-material-independent-qualification-v1",
+      "status": "passed"
+    },
+    {
+      "file": "validation\\normal-independent-qualification.json",
+      "sha256": "54cff64d64c844dac24b878ae94dd665a10f1666d8e4ed91b8937361b417d3ab",
+      "schema": "rrp-normal-matrix-independent-qualification-v1",
+      "status": "passed"
+    },
+    {
+      "file": "validation\\private-world-api-independent-qualification.json",
+      "sha256": "c87da79a7d5cd2373b504fd4eb066214039403a0673a0fa6e88fcba07f7b8323",
+      "schema": "rrp-private-world-boundary-independent-qualification-v1",
+      "status": "passed"
+    },
+    {
+      "file": "validation\\world-resolve-independent-qualification.json",
+      "sha256": "54364146043bbe055957b240d67df9b2ff18f3619c2065b461b5abb350fefd54",
+      "schema": "rrp-world-resolve-independent-qualification-v1",
+      "status": "passed"
+    },
+    {
+      "file": "validation\\vehicle-preview-independent-qualification.json",
+      "sha256": "15049f20ae4ad56e2906333df0f2922d6a1032011263333e8ec2bdb9c32cc9ab",
+      "schema": "rrp-vehicle-resource-preview-independent-qualification-v1",
+      "status": "passed"
+    },
+    {
+      "file": "validation\\arm-translation-independent-qualification.json",
+      "sha256": "b2232e3770210642c15e1744c47f732121d43a699509a096be59ef3b1e026dd2",
+      "schema": "rrp-arm-nativebridge-independent-qualification-v1",
+      "status": "passed"
+    },
+    {
+      "file": "validation\\colorspace-independent-qualification.json",
+      "sha256": "1700706461b6029e4886ee3b81384d27faf66e8fbfedab7ef4ced4e7e1ad5561",
+      "schema": "rrp-color-space-independent-qualification-v1",
+      "status": "passed"
+    },
+    {
+      "file": "validation\\apk-update-independent-qualification.json",
+      "sha256": "e624b91fc8c030a08e378bebcb9c4d729058f4bd3095dc79065d974baccc5687",
+      "schema": "rrp-apk-update-independent-qualification-v1",
+      "status": "passed"
+    },
+    {
+      "file": "validation\\scene-abi-independent-qualification.json",
+      "sha256": "cdd934bf45597327fbcc91dc7e9dd6b6663f363fb717c1c28d45421c4e703f26",
+      "schema": "rrp-scene-abi-independent-qualification-v1",
+      "status": "passed"
+    }
+  ],
+  "explicitlyUnproven": [
+    "Physical ARM GPU/phone FPS and actual Android Game world/HUD frame.",
+    "Native Game render-queue/consumer hook installation/lifetime; synthetic world/API proofs are not this.",
+    "Native BC1/BC3 driver sampling (emulatorformatsunsupported); pinned decodedcontent path separately tested.",
+    "Complete runtime vehicle assembly/paintremap/wheelcloning/materialplugins or dramatic visualqualitygain onhighpolyDB11."
+  ],
+  "ownedLab": {
+    "AVD": "RussiaEngineUpgrade20261208",
+    "serial": "emulator-5610",
+    "consolePorts": [
+      5610,
+      5611
+    ],
+    "adbPort": 5062,
+    "requestedGLES": 2,
+    "userAVDsOrGlobalADBUsed": false,
+    "cleanupHelper": "validation/setup_owned.py shutdown (only this verified AVD/ADB +generated ownlabkeys, profile outside workspace)",
+    "cleanupByUTC": "2026-12-08T03:50:00Z"
+  },
+  "scope": "Component engineering qualification; each record is bounded to its exact source/binary/dataset pins. No combined Game deployment/readiness assertion.",
+  "upcomingRequiredQA": [],
+  "builtAPK": {
+    "full": {
+      "file": "outputs/RUSSIA-RP-2.4.0.apk",
+      "sha256": "58f3e090c686e0fd5fd80a790dd8bb697be34209b4d1e9e94c898d1e6e3cfbe6"
+    },
+    "compat": {
+      "file": "outputs/RUSSIA-RP-2.4.0-compat.apk",
+      "sha256": "5270c6dd9a578e4b5060b51117d93aedf3edd0fd7a8b72bcfe91d35baf5c666c"
+    }
+  },
+  "appUpdate": {
+    "passed": true,
+    "sameAppUID": true,
+    "preferencesPreserved": true,
+    "forcedGameStart": false,
+    "clientActivityStarted": false,
+    "productionConnectionsAttempted": false
+  }
+}

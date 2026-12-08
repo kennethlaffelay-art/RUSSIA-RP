@@ -1,0 +1,63 @@
+{
+  "schema": "rrp-render241-release-tools-handoff-v1",
+  "status": "helpers-ready-exact-capsules-verified-final-source-QA-freeze-required",
+  "baseline": {
+    "name": "RUSSIA-RP-2.4.0.apk",
+    "bytes": 374443077,
+    "sha256": "58f3e090c686e0fd5fd80a790dd8bb697be34209b4d1e9e94c898d1e6e3cfbe6"
+  },
+  "version": "2.4.1",
+  "versionCode": 95,
+  "profiles": {
+    "full": {
+      "apkSHA256": "471fbe86c84b62900803c6c08592abeecb887a3cee6c06c6222172b3764cec66",
+      "apkBytes": 374549657,
+      "frameBytes": 860231,
+      "frameSHA256": "cdeaaa70a93cb9f9b7c2eb16e34a0a88a14d973c052b1463b1c68b5bbfad5c9b",
+      "exactSignedRoundTrip": true
+    },
+    "compat": {
+      "apkSHA256": "769e394e627b5228071bca1f509084e3e3801906ded6312697ac7c8b399d3c76",
+      "apkBytes": 374443161,
+      "frameBytes": 654855,
+      "frameSHA256": "1c44268ef70b6992d796202413c305dfb88e4191da04ab6b06cfba64b206b516",
+      "exactSignedRoundTrip": true
+    }
+  },
+  "scope": {
+    "fullReplaced": ["AndroidManifest.xml", "lib/armeabi-v7a/librrpshadows.so", "lib/arm64-v8a/librrpshadows.so"],
+    "compatReplaced": ["AndroidManifest.xml"],
+    "added": ["assets/render-upgrade-241/feature.json"],
+    "all15DEXCacheUIRendererGameMPByteExact24": true,
+    "newResourceParts": 0,
+    "resourceReferenceRelease": "russia-rp-v2.4.0",
+    "gameBridgeInstalled": false
+  },
+  "sourcePins": {
+    "reconstruct_release.py": "f1d2547d369ab5a6a18b70d056ffe2e08002a3d91f40f1f8a07c1c867880ffaa",
+    "prepare_publication.py": "a6f299e5dbebb15859a75370759492779a664bb64fae2640146db6d56aeee7cc",
+    "publish.template.yml": "9f12470c18c9f0ee57172aee2533d2c97ca6fbeaa31096f780f10b6c9fe4c3c2"
+  },
+  "actualAPKScopeAndNegativeChecksPassed": 10,
+  "requiredQASeals": [
+    "prototype-independent-qualification.json",
+    "integration-independent-qualification.json",
+    "apk241-update-independent-qualification.json",
+    "scene241-abi-independent-qualification.json"
+  ],
+  "canonicalPublicationDirectory": "work/engine-upgrade-20261208/release241-tools/publication",
+  "canonicalPublicationManifest": "work/engine-upgrade-20261208/release241-tools/publication-manifest.json",
+  "maxPartBytes": 384000,
+  "workflowTimeoutMinutes": 15,
+  "publicationPerformedByThisAgent": false,
+  "signingPerformedByThisAgent": false,
+  "finalSourceBackupCreatedByThisAgent": false,
+  "actualFrozenPublicationReconstructionPerformed": false,
+  "physicalGameFrameVerified": false,
+  "pendingOwnerSteps": [
+    "Aggregate all four current seals into qa241 and independently verify encrypted source backup bound to both APKs.",
+    "Run prepare_publication.py with the exact README CLI; it freezes APK/source/QA/evidence constants into standalone reconstruct.py.",
+    "Run actual staged reconstruct.py with pinned2.4 baseline and official apksigner into a new output directory.",
+    "Publish only after all gates pass; otherwise preserve candidate and leave existing2.4 release immutable."
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schema": "rrp-world-research-disabled-handoff-v1",
+  "status": "research-only-disabled-in-2.4.0",
+  "installedHooks": 0,
+  "productionGameBridgeEnabled": false,
+  "productionNativeModifiedByThisWork": false,
+  "actualGameHUDExclusionProven": false,
+  "rootDecision": "Keep bridge OFF in2.4.0; ship already-qualified engine/assets/CAPI and preserve research.",
+  "proven": {
+    "nativeABIs": [
+      "arm64-v8a",
+      "armeabi-v7a"
+    ],
+    "naturalALTCallerCanonical": {
+      "arm64-v8a": "0x4d89a8",
+      "armeabi-v7a": "0x3f647c"
+    },
+    "nativeCtorDefaultThreadedAndMutex": [
+      1,
+      1
+    ],
+    "controlledImmediateModeVMcases": 6,
+    "drawNonIndexedDispatchSlot": 15,
+    "drawPayloadBytes": 12,
+    "copyShape": "Native ALT emu_glBegin5 triangle-strip, four vertices; typed RQdraw mode1; original consumer advances cursor12 and calls GL_TRIANGLE_STRIP.",
+    "shaderProfilesPerABI": 2,
+    "RGBorRGBA_UB_OffscreenGPU": [
+      66,
+      38,
+      127,
+      65,
+      96,
+      64
+    ],
+    "syntheticGPUResolveBeforeHUD": {
+      "path": "work/engine-upgrade-20261208/validation/world-resolve-independent-qualification.json",
+      "size": 4361,
+      "sha256": "54364146043bbe055957b240d67df9b2ff18f3619c2065b461b5abb350fefd54"
+    }
+  },
+  "notProven": [
+    "Complete native queue address reuse/Reset/Initialize/Kill observer closure, including all internal/native and MP trampoline paths.",
+    "Live immediate/threaded mode after all MP startup patches. MP patch-write VM stops on secondary BTI/interworking thunks; incomplete is not evidence of absence.",
+    "Nonblocking observer full runtime association correctness for every native Game buffer-generation path.",
+    "Actual Game CPU origin correlation reaches the actual GL consumer in a live ARM scene.",
+    "Actual Game HUD exclusion, renderer hookup and device GPU format/lifetime behavior."
+  ],
+  "prototype": {
+    "source": "world_observer.{h,cpp}",
+    "installation": false,
+    "noAddedFlushOrWait": true,
+    "mechanism": "Exact natural ALT producerTLS + post-original RQproducer payload tag; post-original slot15 consumer completed-watermark; bounded128tags; existing nativeFlush/Reset observers only. Unknown reuse must disable pass-through.",
+    "requiredConfigGate": "pinnedNativeABIAndReuseObserversProven=false until proof gaps closed; root must not install Game hooks.",
+    "nativeCPUStressPendingAtSeal": true
+  },
+  "rejectedApproaches": [
+    "Direct GLES at MotionBlur CPU callback in threaded queue.",
+    "New blocking nativeFlush without a queue lifetime lease.",
+    "Timeout/early return from native Flush semaphore wait.",
+    "Game heap texture/program guessing across producer/consumer lifetime.",
+    "Assuming draw consumer return PC survives its tail-call to glDrawArrays."
+  ],
+  "sources": [
+    {
+      "path": "work/engine-upgrade-20261208/world/audit_copy_draw.py",
+      "size": 8191,
+      "sha256": "27e9976edad4e01ce0389fed65a14c0ea62ce6bc384588d8c35173e9a9c04ba1"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world/audit_queue.py",
+      "size": 8970,
+      "sha256": "ec8ecdeb24dd3ec3655bf9fe5fb9785e7ce7c20c017762a2589ceab94513bed1"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world/capture_immediate_queue.py",
+      "size": 7624,
+      "sha256": "a78791024f11e450069a4da6f8eb8392ce380d55375f4b8b22b0379ee5bb4767"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world/capture_mp_mode_patches.py",
+      "size": 7144,
+      "sha256": "ba88845fa85d6df9276aff949910a2993cdea0ee20446ede1adfbd8a16d8e482"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world/copy-draw-proof.json",
+      "size": 7436,
+      "sha256": "00ee72672adafe6e485fd7d84dabacfca1ce20730a62b3684eb9218e3bec79f9"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world/immediate-native-proof.json",
+      "size": 11643,
+      "sha256": "23253db11897de536cb2b930182d945362103335abb719394c65b509ea73ea0b"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world/mp-mode-write-audit.json",
+      "size": 1456,
+      "sha256": "5656aaf1101a4a330bf1b65cba3894e4754b5f732f19995f606a540e85630462"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world/queue-interface-proof.json",
+      "size": 1270234,
+      "sha256": "c1ba9eee218c4d7720a781743c249d0d579029687617db4ee8012afb5b189aac"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world/world_boundary_fixture.cpp",
+      "size": 11244,
+      "sha256": "10bc65ef808b80a73f882cdc1e035029ede6237917e4a2f102c762fcaac6c501"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world/world_observer.cpp",
+      "size": 8395,
+      "sha256": "94a5f4984b2b62409f437cac912aed9233c885fbf14f1ad3782de4c143ed817c"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world/world_observer.h",
+      "size": 2974,
+      "sha256": "4f1023cd5479e8e1c82b143d71f9c0f6c52c5ce4ac25fe35ffcb0b15528467c7"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world/world_observer_fixture.cpp",
+      "size": 10062,
+      "sha256": "7971e919784753a294e0b1c50aaa482916e2b9d04261347e6c2cb66204e742d1"
+    }
+  ],
+  "frozenAssetsUnaffected": {
+    "handoff": "assets/asset-handoff.json",
+    "sha256": "520b5f0c992af7b7089c6907c99a8492c6f0830dc116b2c33e13d726d870d66d",
+    "cachePIN": "9a88fe5a5e0cf2b7e7d9bfe466b789a2f0265cbf7d671a86317e373cd6d9c784"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "schema": "rrp-mp-mip-force-static-reference-research-v1",
+  "scope": "Inventory exact static ADRP/LDR and Thumb literal/add-PC references to the exported MP force flag GOT. No hooks or executable changes.",
+  "completeRuntimeWriteClosureProven": false,
+  "limits": [
+    "Conservative straight-line address recognizer; aliases, indirect lookup, private trampolines, unusual address construction and runtime patches can evade it.",
+    "This inventory does not establish flag value after startup/settings, dynamic interposition order or actual Game mip sampling."
+  ],
+  "ABIs": {
+    "arm64-v8a": {
+      "multiplayerSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+      "flagAddress": "0x1377608",
+      "GOTslots": [
+        "0x3a5fd0"
+      ],
+      "recognizedReferences": [
+        {
+          "symbols": [
+            "_ZNK14TextureListing11GetMipCountEv"
+          ],
+          "addressOrigin": "0x1cd848",
+          "GOTload": "0x1cd84c",
+          "slot": "0x3a5fd0",
+          "instructions": [
+            {
+              "address": "0x1cd848",
+              "op": "adrp",
+              "args": "x8, #0x3a5000"
+            },
+            {
+              "address": "0x1cd84c",
+              "op": "ldr",
+              "args": "x8, [x8, #0xfd0]"
+            },
+            {
+              "address": "0x1cd850",
+              "op": "ldrb",
+              "args": "w8, [x8]"
+            },
+            {
+              "address": "0x1cd854",
+              "op": "tbz",
+              "args": "w8, #0, #0x1cd860"
+            },
+            {
+              "address": "0x1cd858",
+              "op": "mov",
+              "args": "w0, #1"
+            },
+            {
+              "address": "0x1cd85c",
+              "op": "ret",
+              "args": ""
+            },
+            {
+              "address": "0x1cd860",
+              "op": "ldrsh",
+              "args": "w8, [x0, #6]"
+            },
+            {
+              "address": "0x1cd864",
+              "op": "tbnz",
+              "args": "w8, #0x1f, #0x1cd870"
+            },
+            {
+              "address": "0x1cd868",
+              "op": "mov",
+              "args": "w0, #1"
+            },
+            {
+              "address": "0x1cd86c",
+              "op": "ret",
+              "args": ""
+            },
+            {
+              "address": "0x1cd870",
+              "op": "and",
+              "args": "w8, w8, #0xffff"
+            }
+          ]
+        }
+      ],
+      "candidateCount": 1
+    },
+    "armeabi-v7a": {
+      "multiplayerSHA256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907",
+      "flagAddress": "0x114f390",
+      "GOTslots": [
+        "0x29384c"
+      ],
+      "recognizedReferences": [
+        {
+          "symbols": [
+            "_ZNK14TextureListing11GetMipCountEv"
+          ],
+          "addressOrigin": "0x139ab8",
+          "literalAddress": "0x139b0c",
+          "GOTaddress": "0x139aba",
+          "slot": "0x29384c",
+          "instructions": [
+            {
+              "address": "0x139ab8",
+              "op": "ldr",
+              "args": "r1, [pc, #0x50]"
+            },
+            {
+              "address": "0x139aba",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x139abc",
+              "op": "ldr",
+              "args": "r1, [r1]"
+            },
+            {
+              "address": "0x139abe",
+              "op": "ldrb",
+              "args": "r1, [r1]"
+            },
+            {
+              "address": "0x139ac0",
+              "op": "cbnz",
+              "args": "r1, #0x139acc"
+            },
+            {
+              "address": "0x139ac2",
+              "op": "ldrsh.w",
+              "args": "ip, [r0, #6]"
+            },
+            {
+              "address": "0x139ac6",
+              "op": "cmp.w",
+              "args": "ip, #-1"
+            },
+            {
+              "address": "0x139aca",
+              "op": "ble",
+              "args": "#0x139ad0"
+            },
+            {
+              "address": "0x139acc",
+              "op": "movs",
+              "args": "r0, #1"
+            },
+            {
+              "address": "0x139ace",
+              "op": "bx",
+              "args": "lr"
+            },
+            {
+              "address": "0x139ad0",
+              "op": "ldrh",
+              "args": "r2, [r0, #4]"
+            }
+          ]
+        }
+      ],
+      "candidateCount": 1
+    }
+  },
+  "sourceSHA256": "577a3babbd31cd9c8830367c61f674315325bec4f487786e28998131973c6597"
+}

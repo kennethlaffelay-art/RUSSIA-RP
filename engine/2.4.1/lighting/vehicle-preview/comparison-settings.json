@@ -1,0 +1,181 @@
+{
+  "schema": "rrp-real-vehicle-comparison-settings-v1",
+  "model": "Aston Martin DB11",
+  "modelFile": "infernus.dff",
+  "existingGameID": 411,
+  "datasetSHA256": "12fef16d3cf45b8dd3714fe862c98a2753662fbf84953604899b980d035dadfc",
+  "binarySHA256": "fa5c76b4ed1586a00325f5d357c42e635b177ab112ac654505b4700e7547c46e",
+  "DFF_SHA256": "34687d1153cf96a774c4b45a9db5e424ee61648050fdfe07f47137910fd78771",
+  "before": "Exact captured Game/MP flags0x2062 quality3 shader, vertex directional/specular/environment math.",
+  "after": "Same captured family transformed by qualified owned makeLightingCandidate then root improveNormalMatrix.",
+  "sameGeometryTexturesMatricesCameraAndLightsInBoth": true,
+  "viewport": [
+    640,
+    480
+  ],
+  "projection": {
+    "type": "perspective",
+    "verticalFOVDegrees": 40,
+    "near": 0.1,
+    "far": 100
+  },
+  "cameraTarget": [
+    0,
+    -0.027,
+    0.54
+  ],
+  "cameraUp": [
+    0,
+    0,
+    1
+  ],
+  "views": [
+    {
+      "index": 0,
+      "eye": [
+        6,
+        -8,
+        3.8
+      ]
+    },
+    {
+      "index": 1,
+      "eye": [
+        -6,
+        8,
+        3.8
+      ]
+    },
+    {
+      "index": 2,
+      "eye": [
+        9,
+        -12,
+        5.7
+      ]
+    }
+  ],
+  "daylight": {
+    "ambient": [
+      0.38,
+      0.4,
+      0.46
+    ],
+    "directionalColor": [
+      0.8,
+      0.77,
+      0.7
+    ],
+    "direction": [
+      -0.29104275004359953,
+      -0.48507125007266594,
+      0.824621125123532
+    ],
+    "materialEmissive": [
+      0,
+      0,
+      0
+    ],
+    "GlobalColor": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "materialMapping": {
+    "MaterialAmbientRGB": "authored RGBA.rgb/255 * authored surface ambient",
+    "MaterialAmbientAlpha": "authored RGBA.a/255",
+    "MaterialDiffuseRGB": "authored RGBA.rgb/255 * authored surface diffuse",
+    "EnvMapCoefficient": 0.15,
+    "envCoefficientIsControlledLaboratoryValueNotClaimedNativePluginReconstruction": true,
+    "paintRemapMarkers": "Original authored material RGBA retained; runtime vehicle palette replacement not emulated."
+  },
+  "environment": {
+    "type": "procedural neutral studio fallback",
+    "width": 128,
+    "height": 128,
+    "sameInBoth": true,
+    "actualGameEnvironmentCapture": false,
+    "definition": "Exact deterministic integer RGBA formula in pinned vehicle_fixture.cpp; gradient plus one soft bright strip."
+  },
+  "textureSampling": {
+    "source": "Exact original TEXDB encoded level0, CPU decoded via Pillow",
+    "minification": "GL_LINEAR",
+    "magnification": "GL_LINEAR",
+    "UVAddressing": "Serialized DFF U/V mode; WRAP/MIRROR/CLAMP mapped to GLES; border4 approximated by clamp",
+    "rowFlipApplied": false,
+    "mipComparisonIncluded": false
+  },
+  "rasterState": {
+    "culling": "disabled explicit two-sided resource preview",
+    "opaqueDepthWrite": true,
+    "transparentDepthWrite": false,
+    "transparentSort": "batch centroid back-to-front",
+    "blend": "SRC_ALPHA / ONE_MINUS_SRC_ALPHA RGB, ONE / ONE_MINUS_SRC_ALPHA A",
+    "nativeAlphaTestThresholdClaimed": false
+  },
+  "runtimeWheelCloningEmulated": false,
+  "encodedWheelFrames": [
+    {
+      "frame": 3,
+      "frameName": "wheel",
+      "geometry": 0,
+      "atomicFlags": 5
+    }
+  ],
+  "omittedLowDetailAtomics": [
+    {
+      "frame": 38,
+      "frameName": "chassis_vlo",
+      "geometry": 15,
+      "atomicFlags": 5,
+      "reason": "explicit-low-detail-variant"
+    }
+  ],
+  "omittedProtectedLampBatches": [
+    {
+      "geometry": 2,
+      "frameName": "lights",
+      "materialIndex": 5,
+      "triangles": 127,
+      "texture": "vehiclelights128",
+      "reason": "missing protected runtime lamp atlas"
+    },
+    {
+      "geometry": 2,
+      "frameName": "lights",
+      "materialIndex": 6,
+      "triangles": 39,
+      "texture": "vehiclelights128",
+      "reason": "missing protected runtime lamp atlas"
+    },
+    {
+      "geometry": 2,
+      "frameName": "lights",
+      "materialIndex": 7,
+      "triangles": 28,
+      "texture": "vehiclelights128",
+      "reason": "missing protected runtime lamp atlas"
+    },
+    {
+      "geometry": 2,
+      "frameName": "lights",
+      "materialIndex": 8,
+      "triangles": 28,
+      "texture": "vehiclelights128",
+      "reason": "missing protected runtime lamp atlas"
+    },
+    {
+      "geometry": 7,
+      "frameName": "boot_stock",
+      "materialIndex": 5,
+      "triangles": 16,
+      "texture": "vehiclelights128",
+      "reason": "missing protected runtime lamp atlas"
+    }
+  ],
+  "completeGameCarRenderingClaimed": false,
+  "standaloneResourcePreviewOnly": true,
+  "physicalPhoneTested": false
+}

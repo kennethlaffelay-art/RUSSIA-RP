@@ -1,0 +1,171 @@
+{
+  "schema": "rrp-isolated-next-scene-producer-qualification-v1",
+  "status": "integration-and-update-gates-qualified-publication-not-performed-by-owner",
+  "buildReport": {
+    "file": "next-integration/scene-next-build-report.json",
+    "sha256": "19a4fc67618da2e6696d4606d256bc6daaed3144b684f45f664a319e1475fbd6"
+  },
+  "artifacts": {
+    "armeabi-v7a": {
+      "file": "build/scene-next/armeabi-v7a/librrpshadows.so",
+      "bytes": 682756,
+      "sha256": "ce4da3517996b64c9f1c4f3b2d6e9bc1f69a838e98958011562556038fd66154",
+      "elfMachine": 40,
+      "jniExports": [
+        "Java_com_russiarp_scene_ShadowBridge_disable",
+        "Java_com_russiarp_scene_ShadowBridge_getStatsJSON",
+        "Java_com_russiarp_scene_ShadowBridge_install"
+      ],
+      "loadAlignment": [
+        "0x4000",
+        "0x4000",
+        "0x4000",
+        "0x4000"
+      ],
+      "needed": [
+        "libGLESv2.so",
+        "libEGL.so",
+        "liblog.so",
+        "libdl.so",
+        "libm.so",
+        "libc.so"
+      ]
+    },
+    "arm64-v8a": {
+      "file": "build/scene-next/arm64-v8a/librrpshadows.so",
+      "bytes": 1024768,
+      "sha256": "65d5633404a3856404e1a57a15f828ea8b694813e1fc226e468d744ddcbd66d8",
+      "elfMachine": 183,
+      "jniExports": [
+        "Java_com_russiarp_scene_ShadowBridge_disable",
+        "Java_com_russiarp_scene_ShadowBridge_getStatsJSON",
+        "Java_com_russiarp_scene_ShadowBridge_install"
+      ],
+      "loadAlignment": [
+        "0x4000",
+        "0x4000",
+        "0x4000",
+        "0x4000"
+      ],
+      "needed": [
+        "libGLESv2.so",
+        "libEGL.so",
+        "liblog.so",
+        "libdl.so",
+        "libm.so",
+        "libc.so"
+      ]
+    },
+    "x86_64": {
+      "file": "build/scene-next/x86_64/librrpshadows.so",
+      "bytes": 956264,
+      "sha256": "e2acaf0f1ad411d1edfab73cffd5a4d2e6e7f54a4c9252b04d42c1d6bac15ef5",
+      "elfMachine": 62,
+      "jniExports": [
+        "Java_com_russiarp_scene_ShadowBridge_disable",
+        "Java_com_russiarp_scene_ShadowBridge_getStatsJSON",
+        "Java_com_russiarp_scene_ShadowBridge_install"
+      ],
+      "loadAlignment": [
+        "0x4000",
+        "0x4000",
+        "0x4000",
+        "0x4000"
+      ],
+      "needed": [
+        "libGLESv2.so",
+        "libEGL.so",
+        "liblog.so",
+        "libdl.so",
+        "libm.so",
+        "libc.so"
+      ]
+    }
+  },
+  "independentQualification": {
+    "prototype-independent-qualification.json": {
+      "file": "validation/multi-directional-next/prototype-independent-qualification.json",
+      "sha256": "2b05ff2234ad3ade325f9c0931b9fcb7663a9f45cb8f61e031492b9ec5ae8deb",
+      "scope": "Isolated future static2/3directional candidate20exact profiles/8flagfamilies; actualGLES2/3 prototype and independent matrix/zero-normal pixel oracle."
+    },
+    "integration-independent-qualification.json": {
+      "file": "validation/multi-directional-next/integration-independent-qualification.json",
+      "sha256": "2b53c72612d0caf50a4f06c17c34d95367371ea68a713d159f443abbdeea3741",
+      "scope": "Exact isolated NEXT material_link64daf source actualGLES2/3 link-wrapper regression old82+new20profile selection,5intentionally invalid originals, ownership/rollback/metadata/budget/unknown fallback."
+    },
+    "scene241-abi-independent-qualification.json": {
+      "file": "validation/multi-directional-next/scene241-abi-independent-qualification.json",
+      "sha256": "a724062a05e069be246f89a6ce95bbd03ddea680317605d246ec0b18b121413b",
+      "scope": "Actual Android System.loadLibrary relocation and Java JNI missing-Game install/stats/disable lifecycle of exact ARM32/ARM64 scene-next binaries present in signed241fullAPK, through native translation."
+    },
+    "apk241-update-independent-qualification.json": {
+      "file": "validation/multi-directional-next/apk241-update-independent-qualification.json",
+      "sha256": "faeadf8c3c1bddc15e67ec297fa9af3674857e5ff6cdee072008327cf7528721",
+      "scope": "Actual signed2.4 to241full to241compat to241full Android update chain preserving targetUID and real frameworkSharedPreferences sentinel, without target Application/Game Activity startup."
+    }
+  },
+  "sourcePinsVerified": {
+    "integration/scene_dispatch.cpp": "df7519609dc531eb8bdf3a3bf32c17acbac07cd4720b713fbb96d4ee9b00ce2a",
+    "materials/material_bridge.cpp": "94bc2de4e1e0b197feb2f56d4903e68ba14870e75bfa7d7e94c4b60374e63ce7",
+    "next-integration/material_link.cpp": "64daf1ecea9d88fe8a3e6404d0a00bc1bf0de106c3b682ba616f5880e51e7d33",
+    "materials/material_transform.cpp": "d4013bb2be35479e8ce7c07d56f0e7d20267bb2e497b274438cb7f310327f5eb",
+    "lighting/multi-directional-next/multi_transform.cpp": "7a30c34ebd96a7839d3f5a5d135ab38f21a7057decbe8d5e8426716effd475bd",
+    "lighting/lighting_transform.cpp": "66ec3195cd7730bdb2a581deedfdf811229427c1b16880c0cbaeef56f6be6d40",
+    "lighting/skin_transform.cpp": "103507640f2065f415fd9d054bf060b3cf2f86ff400b06a206d6c8b9b9d5119f",
+    "normal_math/normal_adapter.cpp": "17bc773370769c38ec486ebb68a9c75c81ee5354f32ef880bce23d34a9206fc4",
+    "shadows/shadow_filter.cpp": "21e2971bbcf628272278074d0611b9f1ce9612eed738192ae291f9787a80760a",
+    "shadows/shadow_v2.cpp": "99e6a40822f468422b404ce13faa63bcd08d3d59defe5b9985f4063a8a6e4e42",
+    "integration/legacy/sha256.h": "56627c1c0e8bca74970821d32643b621da5b1856be32fde48da821e6a90d31f4",
+    "materials/material_bridge.h": "5004e14da4b81b96c4ff751aff6d4a34094a355c576955c72b30ec75f5639631",
+    "materials/material_link.h": "d07978520159e7f746ac9ae7366534d99b19af616f427c17dc4813c49408be85",
+    "materials/material_transform.h": "b1ae3ee3d897d2da6c81cb99d46b4c8faf457ceafd27b2f9382f85f532123f53",
+    "materials/sha256.h": "f5d86970246c8cb28bf82c1b9de1733e7a5c7e571d983c34ef8bede841eb0873",
+    "lighting/known_profiles.h": "8398e4253b04de1dcd1ddaec00f5cd89dcb1032cf1fa3b3eb47286b1ffc667ff",
+    "lighting/known_skin_profiles.h": "19007578680f256431c4237bf624fccec7fdaa27e98a3e7303aa8b38111c4e67",
+    "lighting/lighting_transform.h": "7bb5f49ec6bc6d4054ea0fcc8f538158993819caa695a97a65450ec68d5bc781",
+    "lighting/skin_transform.h": "276afd75de8a7bddfb1d48cda592bcc1fea5368f0fdf81f2e2a2702e1a7d55dd",
+    "lighting/multi-directional-next/known_multi_profiles.h": "78cbdfb8e56cdf947109f1618bd7e86bc8c380b6c52d346abfb870ab099a9da9",
+    "lighting/multi-directional-next/multi_transform.h": "393887b39a704e837e947e2450749ecd8db5288f7f54314c5678e3fe7e73fdcc",
+    "normal_math/normal_adapter.h": "43925ee95fd2972cfc1b0bc37eb85ceda240ff79afbcbec4f2e2889e2e77d6d5",
+    "shadows/sha256.h": "56627c1c0e8bca74970821d32643b621da5b1856be32fde48da821e6a90d31f4",
+    "shadows/shadow_filter.h": "105cbb2c37f13ca6c2319e5e020b7c002d7f54a1554876a54ad6ff39b301b401",
+    "shadows/shadow_platform.h": "2e2434e54501f7645c1e4942443f4badbcc41bdaa182297e370aa42ee60aa8ce",
+    "integration/legacy/scene_shadow_bridge.cpp": "b90aa93112ee396008e5968bb7844097b9bc7219eee66a00e58e712859b3c9ce",
+    "integration/scene-exports.map": "f14f920ed583a62d775c052483f7c87eea4a21d60957d2dd1dd67cfa2460f41a",
+    "next-integration/prepare_wrapper.py": "3cea82d13fb5c786c9cfbd888e0b8ab38e096541f88a1e2e0a8ff58e7fe6ef0e",
+    "next-integration/wrapper-proof.json": "9a33d32912b0840d42fc06f6c8de878b1c076518c1fe22b5b59f2ceb4ef93a75",
+    "next-integration/build_scene_next.py": "7d90b8bdc14d733893f96ab901960f1dfccbec6642574665438844d1818b63a5"
+  },
+  "wrapperProfiles": {
+    "old": 82,
+    "new": 20,
+    "invalidOriginal": 5
+  },
+  "actualWrapperChecksPerAPI": 1311,
+  "actualGPUAPIs": [
+    2,
+    3
+  ],
+  "ARMJNILifecycleChecksPerABI": 63,
+  "signedAPKIdentityFromIndependentQA": {
+    "RUSSIA-RP-2.4.0.apk": "58f3e090c686e0fd5fd80a790dd8bb697be34209b4d1e9e94c898d1e6e3cfbe6",
+    "RUSSIA-RP-2.4.1.apk": "471fbe86c84b62900803c6c08592abeecb887a3cee6c06c6222172b3764cec66",
+    "RUSSIA-RP-2.4.1-compat.apk": "769e394e627b5228071bca1f509084e3e3801906ded6312697ac7c8b399d3c76"
+  },
+  "original2_4RuntimeSourcesAndAPKsModifiedByThisOwner": false,
+  "publicationOrSigningPerformedByThisOwner": false,
+  "newNativeWorldHooksOrLampSources": false,
+  "truePositionalSpotlightImplemented": false,
+  "physicalARMGameSceneVerified": false,
+  "limits": [
+    "Manual actualGL link-wrapper calls; Game native hook installation/real scene not executed.",
+    "ActualGPU driver is ownedAndroidx86_64/hostNVIDIA, not physicalARM.",
+    "Budget capability is deliberately injected only during flagged tests; other GL queries forward to real driver.",
+    "Saved wrapper before/after images are inherited oldenvironment case, not a2.4vs2.4.1multi-light gameplay comparison.",
+    "ActualARM code executes through Androidnative translation onx86_64; not physicalARMdriver/phone proof.",
+    "Game/MP absent inside QAprocess: validates relocation/JNI and fail-closed missing-Game fallback only. Actualnativehook installation/Game rendering remain untested.",
+    "Preference proof is a newly seeded framework sentinel under targetUID with resources-only Context flags0, not player settings/startup migration.",
+    "forcedGameStart/clientActivityStarted/productionConnectionsAttempted are explicit harness actions; no complete syscall/background-receiver trace was taken. Offline networking rules and process/stopped/socket snapshots are recorded.",
+    "Owned emulator ARMv7 translation, not a physical phone/Game scene or crash-free gameplay guarantee."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "rrp-multi-next-owned-lab-cleanup-v1",
+  "completedUTC": "2026-12-08T03:28:14.864692+00:00",
+  "owner": "engine-upgrade-20261208-validation",
+  "closedPIDs": [
+    35400,
+    12264
+  ],
+  "retainedProcessHandleExitConfirmed": true,
+  "backendImageAndParentAndCommandLineVerified": true,
+  "closureMethod": "Terminated verified own emulator frontend and its exact owned headlessQEMU child after all fixtures/exported receipts completed, avoiding optional rawmerge storage spike. First step correctly stopped before image deletion when child listeners remained; second step verified+closed child then all ports closed.",
+  "noPendingFixtureProcesses": true,
+  "closedPorts": [
+    5610,
+    5611,
+    5062
+  ],
+  "deletedExactNewSyntheticImages": [
+    {
+      "literalFile": "avd\\RussiaEngineUpgrade20261208.avd\\userdata-qemu.img.qcow2",
+      "bytes": 1185808384,
+      "mtime": 1796700485.2715306,
+      "first4096SHA256": "20b1eddbc911b1f1a73df35d84b36d9c3b3c3f4e48a380089a248e9fc94d0b89",
+      "fullFileHashComputed": false
+    },
+    {
+      "literalFile": "avd\\RussiaEngineUpgrade20261208.avd\\userdata-qemu.img",
+      "bytes": 2146435072,
+      "mtime": 1796699071.3263204,
+      "first4096SHA256": "1b3648a34e4bfafa1b10cd1608e804d49c4b11d455b3a64daf0c640141e0e333",
+      "fullFileHashComputed": false
+    },
+    {
+      "literalFile": "avd\\RussiaEngineUpgrade20261208.avd\\encryptionkey.img.qcow2",
+      "bytes": 1900544,
+      "mtime": 1796700056.2145143,
+      "first4096SHA256": "9cd04ebbad5578c3566e3c30fc1ad50b19650adecfda7f1a5f866179e5c780fa",
+      "fullFileHashComputed": false
+    },
+    {
+      "literalFile": "avd\\RussiaEngineUpgrade20261208.avd\\encryptionkey.img",
+      "bytes": 18874368,
+      "mtime": 1796551211.0069003,
+      "first4096SHA256": "04d0f3c10a8113d08a28022f2e7711e5a60bcfb09781b3e482120f7ffc2fa236",
+      "fullFileHashComputed": false
+    },
+    {
+      "literalFile": "avd\\RussiaEngineUpgrade20261208.avd\\cache.img.qcow2",
+      "bytes": 197120,
+      "mtime": 1796699078.4483666,
+      "first4096SHA256": "a4a515bac3b1e142f107f9057320de5cafb18a03e72b41bc1a3d37cf017765db",
+      "fullFileHashComputed": false
+    },
+    {
+      "literalFile": "avd\\RussiaEngineUpgrade20261208.avd\\cache.img",
+      "bytes": 69206016,
+      "mtime": 1796699077.990034,
+      "first4096SHA256": "e4da623fab77ba2877d641e6089b49e33511ef346fe776ca582a38e66e8b54b3",
+      "fullFileHashComputed": false
+    }
+  ],
+  "generatedPrivateLabKeysRemoved": [
+    "adbkey",
+    "adbkey.pub",
+    "lab-sign.p12",
+    "lab-sign.pass"
+  ],
+  "productionKeyOrOldAVDOrSDKTouched": false,
+  "allSourceReportsAndRawWitnessesPreserved": true,
+  "hostFreeBeforeBytes": 2025693184,
+  "hostFreeAfterBytes": 3329773568,
+  "regenerationHelper": "validation/setup_owned.py start --gles2|3 (new bounded2047MiB, QuickbootFileBackedOFF)"
+}

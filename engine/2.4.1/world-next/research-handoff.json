@@ -1,0 +1,297 @@
+{
+  "schema": "rrp-world-next-disabled-research-handoff-v1",
+  "createdUTC": "2026-12-08T03:15:40.298404+00:00",
+  "status": "frozen-research-only-production-disabled",
+  "finalFrozen": true,
+  "productionVersion": "2.4.0",
+  "installedHooks": 0,
+  "productionBridgeEnabled": false,
+  "productionNativeModifiedByThisResearch": false,
+  "APKOrCacheModifiedByThisResearch": false,
+  "physicalGameFrameProven": false,
+  "javaSessionToGameWorkerIntegrationProven": false,
+  "nativeDeliveryLeaseProven": false,
+  "functionalWorldPassProven": false,
+  "GamePins": {
+    "arm64-v8a": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+    "armeabi-v7a": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17"
+  },
+  "newEvidence": {
+    "nativeCPUVMcases": 48,
+    "nativeCPUVMGroups": {
+      "lifecycle": 16,
+      "joinBoundary": 6,
+      "producerPayload": 4,
+      "eventRoute": 4,
+      "workerTLSDispatch": 6,
+      "rewindBeforePost": 12
+    },
+    "selectedMPRoutineExecutions": 4,
+    "metadataModelSafetyChecks": 17,
+    "metadataInterleavings": 630,
+    "metadataSelections": 60,
+    "GPUAuthorizationsWithoutLease": 0,
+    "note": "Counts are separate evidence classes; neither VM cases nor abstract model checks are real Game/GPU/phone frames."
+  },
+  "concreteClosedSubpaths": [
+    "All three known native atomic rewind sites (standaloneReset, immediateFlush, threadedworker), bothABIs, exact encoding family scanned across entire .text including dynsym gaps.",
+    "Anonymous raster queue writer derived from three exported tail branches; ARM64entry241e10/1460B and ARM32entry1b053c/1212B, resolving all six unowned lifecycle callsites perABI.",
+    "104 ARM64 /105 ARM32 directFlush callsites route through common PLT/GOT in this pinned Game. Zero direct standaloneReset/destructor calls; one Initialize and one Kill native caller each.",
+    "Actual finite worker main/flushDrain/finishDrain dispatch rawLRs and native OS TLS set/get paths, with explicit fake pthread/GL boundaries.",
+    "Exact PRE GraphicsFlushSemaphore Post after rewind and consumer return for mutex0/1 and flush/finish/both; finish-only Post is not a rewind.",
+    "Fresh legal allocator-address-reuse fixture after peer correction: Initialize ->draw ->Kill ->Initialize ->draw; raw object/ring/payload fingerprint equal. This is not a proof of actual worker restart.",
+    "Actual native OS_ThreadWait routes to pthread_join; failed-join controls show nativeKill still frees. Live valid joinability/success remains unproven.",
+    "Native draw producer virtualSelect can itself call existingFlush before final draw packet; a pre-native epoch must span it.",
+    "Native CPU path MainGameFunc ->DoGameState ->RsEventHandler ->AppEventHandler ->Idle plus finite event26 dispatch; not exclusive live thread ownership.",
+    "ALT begin/end/4vertex callsites are outside intraprocedural cycles; callee/MP/live draw counts are not proved."
+  ],
+  "blockingProofGaps": [
+    {
+      "name": "Java session owner versus native worker",
+      "detail": "Activity ->onContextCreated ->native EGL transfer ->RQ worker ->processFrame/present acknowledgement is not end-to-end verified. BeforeHUD requires the existing Java session ownerthread/context. Native TLS/dispatch identity does not prove that match. No autobootstrap or owner transfer was implemented."
+    },
+    {
+      "name": "Unlocked ready selection TOCTOU",
+      "detail": "ready selection ->unlock ->successful epoch recheck ->retire at same renderer session ->callback remains a counterexample without a genuine native physical-frame/context/lifetime lease. No finite recheck, boolean assertion, registry lock across GL or added wait closes it."
+    },
+    {
+      "name": "Normal Flush availability",
+      "detail": "The conservative single-epoch model clears published world tags before native worker drains them. Safety checks and zero callbacks do not establish a functional pass. A draining consumer epoch is only a future design contingent on actual rewind+serialization ownership."
+    },
+    {
+      "name": "Lifecycle and pointer-path closure",
+      "detail": "Exact native patterns and canonical GOT references are enumerated, but alternate plain/TLS/foreign writes, all post-load MP patches/callbacks, standalone exportedReset/destructor and lifecycle concurrency are not universally excluded. Unknown paths must remain failclosed."
+    },
+    {
+      "name": "Native join is conditional",
+      "detail": "NativeKill ignores pthread_join result. Need the actual valid/joinable graphics pthread, correct identity, successful join and no self-join/detach/concurrent kill/close; fixture stubs do not supply this."
+    },
+    {
+      "name": "Live mode and exact packet ownership",
+      "detail": "Ctor mode/mutex defaults1/1 and selected MP routines have no ctor writes; this is not all-MP runtime mode proof. Shader vtable callbacks and unknown writers invalidate inference of ownership from an after-return write pointer."
+    },
+    {
+      "name": "Physical ALT/HUD and MP callbacks",
+      "detail": "No actual Game world frame or source/destination FBO proof. MP RenderWare variables, draw-command callbacks, virtual methods and dynamic GLES resolution prevent inferring complete HUD order from an import list or CPU call name."
+    }
+  ],
+  "futureNonblockingBoundaryOnly": {
+    "producer": "Observe existingFlush before original to close new publications, but preserve an explicitly draining consumer epoch only when native lease is proved.",
+    "consumerRewind": "Observe exact PRE originalGraphicsFlushSemaphore Post after rewind; invalidate old consumer generation before producerwake. OriginalPost always once, no lock across native calls.",
+    "lifecycle": "Before staticInitialize/Kill and standaloneReset/destructor paths, retire safely. Do not guess constructor/destructor ABI; ARM32 ctor returns this and caller consumesR0.",
+    "delivery": "Only a genuine worker physical-frame/context lifetime lease may authorize callback outside registry mutex, with existing expectedSession+monotonicTicket ABI. Keep disabled otherwise.",
+    "runtimeInstallationPermitted": false
+  },
+  "historicalObserverCPUOnly": {
+    "path": "work/engine-upgrade-20261208/validation/world/observer-cpu-owned/report.json",
+    "bytes": 2261,
+    "sha256": "4550e2049b9c9e3f4d3137230e1fb4ec8eeff6fac9ccc0c88ed219f1af4af998",
+    "checks": 17,
+    "frames": 100000,
+    "commands": 200000,
+    "scope": "Frozen old world prototype on owned Android x86_64 CPU/stdthread only. Not current native reset/integration/lease qualification."
+  },
+  "reportedPeerSummaryReview": {
+    "reviewer": "miniapp_backend",
+    "reviewedProvisionalHandoffSHA256": "15563b032ff03bba891a3da429f88a50b0c1331e397b6d07bf0dd40e61bdebb4",
+    "mode": "Read-only source/report summary review; not execution or certification of all48 VM cases or630 model orders.",
+    "result": "No remaining concrete overclaim blocker in reviewed summary. Corrected fresh-VM ABA composition confirmed.",
+    "correctedABASourceSHA256": "69f83a2fa76880cb0810e60c4005d40c00fda3bbcf1cdeb7ec2928fa56fe3dfa"
+  },
+  "unchangedFrozenWorldHandoff": {
+    "path": "work/engine-upgrade-20261208/world/handoff.json",
+    "bytes": 5502,
+    "sha256": "d4e7b11bfe3d01e09832c8e95ba028abdbd01db33b2153b127b5ad6404625d8b"
+  },
+  "ABIAndStatusDocuments": [
+    "ABI-NOTES.txt",
+    "STATUS.txt"
+  ],
+  "members": [
+    {
+      "path": "work/engine-upgrade-20261208/world-next/ABI-NOTES.txt",
+      "bytes": 3085,
+      "sha256": "177253f0d5a35d9bc67c2a55badc8f153cef48314625a2c5fdbfcf1ba5262306"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/alt-copy-cfg-proof.json",
+      "bytes": 1720,
+      "sha256": "13a02dc2f98a32ee1afe84a90485d3a61e112e442553c770ac12b8bed8e7ad02"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/anonymous-raster-helper-proof.json",
+      "bytes": 157081,
+      "sha256": "5dfdb603c7becfcaa1fb62be9d16edfbf14fa723353c5a588c8d2b1233161c9e"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/atomic-subtract-scan.json",
+      "bytes": 379219,
+      "sha256": "f8b6c51a40bd4c4f3d1ef455d029ccaa20a349964b25e1e99fd0e5f2d54a43f6"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/audit_mp_ui.py",
+      "bytes": 2951,
+      "sha256": "957391d2f37a6920b4c2b7f3f9772afd381365826ba52dc4408dc8a03a06da52"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/audit_reuse.py",
+      "bytes": 2295,
+      "sha256": "ba5bf152abe12315ae754da88438d03b619a699da3f3a70dc552932ec9ea9c3a"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/canonical-queue-refs.json",
+      "bytes": 565919,
+      "sha256": "9ddca47c5f22a3beca543fd9f7278bb15647fb2c32c608d31626a7515e5f9d9a"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/classify_writers.py",
+      "bytes": 5840,
+      "sha256": "2053ba55c75c5e15f4c01ddc62a0e8b514b005b97c9183069f97111c9760d1fd"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/cpu-event-route-proof.json",
+      "bytes": 432662,
+      "sha256": "c7cbf5f636ac2856b23b31821f13dc594fec26acd055b477f814f8947eeb7ea9"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/epoch-model-report.json",
+      "bytes": 3699,
+      "sha256": "6007d70af8c2e68a33d3c88122515245c1577683cc63393715e98aceae1fef31"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/epoch_model.py",
+      "bytes": 10659,
+      "sha256": "6ea9986223e6ec4d71db7dcf3befaa4f094ca724c59c9af93a11f1024b7ee2a8"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/field-writer-candidates.json",
+      "bytes": 2964697,
+      "sha256": "ff7a4badf692378e8841f9eb7347d6e8a35b2d96050500aab07b3d574f8a8fd8"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/lifecycle-direct-calls.json",
+      "bytes": 148365,
+      "sha256": "a77dddd65102089cc7e445c634bc3bacb5cb46f0560d155989838e3b3b679ca1"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/local-writer-chains.json",
+      "bytes": 2107470,
+      "sha256": "713fe9ae12376bd1ffe9742d5a2a0729d7b84f1e2434a62b2ed08346d7a26118"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/mp-startup-refinement.json",
+      "bytes": 21163,
+      "sha256": "b87744cdefbc7d4b3c157f9389a289eac9ee453ccf6a5d001b46632e9fc2e724"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/mp-ui-paths.json",
+      "bytes": 272443,
+      "sha256": "54b8e3c18a43efadf4343948b5458809e4e792a55904f8605fd626854acf9002"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/native-join-boundary.json",
+      "bytes": 135222,
+      "sha256": "5f174f29ff76be6df2a78d42f9a5c5fb079613a5053b88a583b6982473efbea1"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/native-lifecycle-vm.json",
+      "bytes": 80297,
+      "sha256": "cd11b5cedbd8ec8b3e786ba97dfea88028e038ba103490f2fb52389cde4e7447"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/probe_event_route.py",
+      "bytes": 3561,
+      "sha256": "8928eb52964aa3c031721c02d05a60917664520793db6de8ad8e5e84860d4bb8"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/probe_join_boundary.py",
+      "bytes": 4426,
+      "sha256": "597e99069571046dff7a96cd13b5a7f1c863f33e17a6b976c99d4729ed31d956"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/probe_lifecycle.py",
+      "bytes": 9815,
+      "sha256": "69f83a2fa76880cb0810e60c4005d40c00fda3bbcf1cdeb7ec2928fa56fe3dfa"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/probe_producer_payload.py",
+      "bytes": 3170,
+      "sha256": "eee0e3a726fa8b9cfba6807caffc66bf4d6e306eda179b1dfa4ac262db0ac1cb"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/probe_rewind_boundary.py",
+      "bytes": 3384,
+      "sha256": "9597949c488fba7259db5748ce8363eb1ad3eb7345d146164c4b8d1838cfafd3"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/probe_worker_tls.py",
+      "bytes": 5224,
+      "sha256": "8a27eab58e9d47fde2d7bfa28bd93e04b159b07237cd4f352d9fc62095ceae94"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/producer-payload-vm.json",
+      "bytes": 17106,
+      "sha256": "4687dd9c61f6c1b1b9659d7e77f0263adcc644aa407e1f830fd0c4e8cecaf200"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/prove_anonymous_writer.py",
+      "bytes": 3308,
+      "sha256": "9ec4206689d83fdef3a1ae09c959a31b32b573ad8db479aad5166968e7fa27db"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/prove_quad_cfg.py",
+      "bytes": 3823,
+      "sha256": "8b6b5b9a4389a7a9c8825567c20a8ca779f4650454c4ad0c245e286ee59747ef"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/refine_mp_patches.py",
+      "bytes": 4384,
+      "sha256": "280cd42e69897ba105a881a77c1e4c375950e7cbe6c6a1f041e91d4538a3e842"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/reuse-inventory.json",
+      "bytes": 2398771,
+      "sha256": "f72b34013e443b60b162cf9183f81a690905e03f6319850b7bda9f2cb037bf08"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/rewind-before-post-vm.json",
+      "bytes": 12129,
+      "sha256": "e8efd118fd4fc7abbe9ad17caa5152dc1c1658d86ed8d786ca1cd76827a46fc9"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/scan_atomic_rewinds.py",
+      "bytes": 3488,
+      "sha256": "3fd6e8e977b7df8c4cf28082f7d2381cc44afa566a7ab99a1a1d7ad0633f4234"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/scan_field_writers.py",
+      "bytes": 3284,
+      "sha256": "6892f4720574c022bf5c065a91caf34016388a3256acfc3334bfee600fd99b29"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/scan_lifecycle_calls.py",
+      "bytes": 4800,
+      "sha256": "f14f6fc64185d8174b7c64d1d150b463ce3e1d8afa0211027a0fb1fda167c334"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/scan_queue_refs.py",
+      "bytes": 4845,
+      "sha256": "96cc7d43d61653eb69c88abe2a1001f91ae12a0a9701ab343e657df752cbf50b"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/seal_research.py",
+      "bytes": 10493,
+      "sha256": "bb2ef61cb1b49b4c5ce45876c6a00ab029f038ec141955d40359348558dfc047"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/STATUS.txt",
+      "bytes": 4917,
+      "sha256": "81d74673dd320f4f5a21d6ec04b55381f9284cb5bc9b00afdb8a613ea858e3d3"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/world-next/worker-tls-dispatch-vm.json",
+      "bytes": 12520,
+      "sha256": "c203546ac81ab89c6bdd7ee5d13e8ebe9571ca969d5cfc6e417a7de0521afef6"
+    }
+  ]
+}

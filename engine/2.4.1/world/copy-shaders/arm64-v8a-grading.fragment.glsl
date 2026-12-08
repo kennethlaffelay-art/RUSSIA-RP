@@ -1,0 +1,1 @@
+precision mediump float;uniform sampler2D Diffuse;varying mediump vec2 Out_Tex0;uniform mediump vec4 RedGrade,GreenGrade,BlueGrade;void main(){vec4 color = texture2D(Diffuse, Out_Tex0);vec3 c=vec3(dot(color,RedGrade),dot(color,GreenGrade),dot(color,BlueGrade));gl_FragColor=vec4(c*(.93+.14*c),color.a);}                                              

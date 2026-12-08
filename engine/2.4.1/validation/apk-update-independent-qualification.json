@@ -1,0 +1,95 @@
+{
+  "schema": "rrp-apk-update-independent-qualification-v1",
+  "status": "passed",
+  "createdUTC": "2026-12-08T02:25:20.471663+00:00",
+  "scope": "Signed production APK static identity and real Android offline same-UID update chain2.3 to2.4full to2.4compat to2.4full; framework SharedPreferences sentinel under target UID, resources-only Context.",
+  "appUpdate": {
+    "passed": true,
+    "sameAppUID": true,
+    "preferencesPreserved": true,
+    "forcedGameStart": false,
+    "clientActivityStarted": false,
+    "productionConnectionsAttempted": false
+  },
+  "chain": [
+    "2.3.0",
+    "2.4.0",
+    "2.4.0-compat",
+    "2.4.0"
+  ],
+  "UID": 10167,
+  "sameBootAcrossAllFourStages": true,
+  "preferencesWitnessSHA256": "a1514d8c350af7152c8373a7a529011558da87066953c4010ae5cce8a4f2f24b",
+  "artifacts": [
+    {
+      "file": "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\outputs\\RUSSIA-RP-2.3.0.apk",
+      "sha256": "bdced6181d8dcc1b052ee2ce37a22cadf20acf56fd283f31891edfa6fe5fd7f5",
+      "package": "com.russiarp.client",
+      "versionCode": 93,
+      "versionName": "2.3.0",
+      "certificateSHA256": "464b211cf1e45291464d5cc8454a0e322e615b62744c47bf2a6cf533aa362939",
+      "signatureV2": true
+    },
+    {
+      "file": "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\outputs\\RUSSIA-RP-2.4.0.apk",
+      "sha256": "58f3e090c686e0fd5fd80a790dd8bb697be34209b4d1e9e94c898d1e6e3cfbe6",
+      "package": "com.russiarp.client",
+      "versionCode": 94,
+      "versionName": "2.4.0",
+      "certificateSHA256": "464b211cf1e45291464d5cc8454a0e322e615b62744c47bf2a6cf533aa362939",
+      "signatureV2": true
+    },
+    {
+      "file": "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\outputs\\RUSSIA-RP-2.4.0-compat.apk",
+      "sha256": "5270c6dd9a578e4b5060b51117d93aedf3edd0fd7a8b72bcfe91d35baf5c666c",
+      "package": "com.russiarp.client",
+      "versionCode": 94,
+      "versionName": "2.4.0-compat",
+      "certificateSHA256": "464b211cf1e45291464d5cc8454a0e322e615b62744c47bf2a6cf533aa362939",
+      "signatureV2": true
+    }
+  ],
+  "receipt": {
+    "file": "validation\\apk-chain\\run-496ddfc3\\final-resume\\report.json",
+    "sha256": "f63c44a244e17ce1d2e76da60e27b673fb918a80d1481eb997369e12f5f51798"
+  },
+  "staticReview": {
+    "file": "validation\\apk-chain\\static-review.json",
+    "sha256": "ce889549ae90b1684b4bf321254f4fe5c802da68a154ccf42939c30b369ece36"
+  },
+  "sourceBinding": {
+    "validation\\apk-chain\\PrefsProbe.java": "1144f36c4672abf9c17298c55e281dd64a53479e98a3fa9114974027fff436d4",
+    "validation\\apk-chain\\build_probe.py": "4849679b851918ec297df7ccddfff17f08b3507e99746937bfaebb6a8b7ef2fe",
+    "validation\\apk-chain\\run_chain.py": "9da9d11002c6e8795c0d32a460e3a3b1abe95c4bdc5fcb694b8f71120d9a5c72",
+    "validation\\apk-chain\\resume_last.py": "c5d37e6b889441d40bf7b6c3e483bd8b3244b2ff1b247885e0cd0c40df9c241a"
+  },
+  "artifactBinding": {
+    "full": "58f3e090c686e0fd5fd80a790dd8bb697be34209b4d1e9e94c898d1e6e3cfbe6",
+    "compat": "5270c6dd9a578e4b5060b51117d93aedf3edd0fd7a8b72bcfe91d35baf5c666c",
+    "baseline": "bdced6181d8dcc1b052ee2ce37a22cadf20acf56fd283f31891edfa6fe5fd7f5",
+    "frameworkProbe": {
+      "file": "validation\\apk-chain\\probe-build-v2\\build-report.json",
+      "sha256": "376073d32f7c245f011d422d8769c44c1978b4826ee44cf77123865593dfb8d2"
+    }
+  },
+  "observations": {
+    "noTargetPIDAtPostInstallAndPostProbeSnapshots": true,
+    "packageStoppedAtAllFourSnapshots": true,
+    "targetUIDTCPTCP6UDPUDP6SocketsAtFourSnapshots": 0,
+    "noActiveDefaultNetworkAtFourSnapshots": true,
+    "exactTargetUIDIPv4IPv6RejectRulesDuringProbe": true
+  },
+  "storageFindings": [
+    "Historical1.5GiB owned userdata exhausted storage; exact NEW synthetic images reset under parent authorization to2047MiB, then this completed chain started from2.3 with a fresh witness.",
+    "During the valid same-boot chain, launcher/GMS held unlinked old APK FDs; their owned-emulator processes stopped before final successful update. No target data reset or sentinel reseed between four successful stages.",
+    "Historical harness fixes: toybox ip route filter, app_process option ordering, explicit Looper initialization. No production APK bytes changed to pass QA."
+  ],
+  "limits": [
+    "Framework preferences sentinel under target UID and resources-only Context flags0; target Application.onCreate startup/migrations not executed.",
+    "Owned emulator ARMv7 translation, not a physical phone/Game world/server test.",
+    "Only a newly created framework sentinel preferences file is checked; player settings and target Application startup migrations were not exercised.",
+    "forcedGameStart/clientActivityStarted/productionConnectionsAttempted describe explicit harness actions. Process/stopped/network-socket snapshots and offline firewall are recorded, but no full syscall or background-receiver trace was taken; absolute absence of every possible target network syscall is not claimed."
+  ],
+  "physicalARMGameVerified": false,
+  "productionConnectionsAttempted": false
+}

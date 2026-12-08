@@ -1,0 +1,49 @@
+{
+  "schema": "rrp-color-space-independent-qualification-v1",
+  "status": "passed",
+  "createdUTC": "2026-12-08T01:58:43.510083+00:00",
+  "scope": "Independent linear-light/display-transfer CPU oracle for six constant encoded RGB inputs and alpha on actual AndroidGLES2/3 default linear pbuffers.",
+  "sourcePins": {
+    "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-upgrade-20261208\\validation\\colorspace_fixture.cpp": "bbe5c5ffec7094778d55d4b6c25b9ec33a4dbacfe899a2223cb3309240db51be",
+    "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-upgrade-20261208\\native\\render_core.cpp": "8bae6506e19cec5dcd1518cb3706fa1447f95295fbbe6142955f4ad139c80bea",
+    "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-upgrade-20261208\\native\\render_core.h": "d3e3c91600a3afd3a5521b9d0ebec6247aecd1e00e72baf4ea42f4abd0dc184a",
+    "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-upgrade-20261208\\native\\shaders.h": "cbd06bdd23327fe8d40966ac7bfc095fe7c71b527777b236a7accfa87da8bfbb",
+    "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-upgrade-20261208\\native\\world_boundary_api.h": "46a7fa3d4e34f1979d9647c0e9fa2e623a06ee6ce7394b388bd02d35e5f43bb3"
+  },
+  "buildReport": {
+    "file": "validation\\colorspace\\v2\\build-report.json",
+    "sha256": "438939d324ceb165e99810aa84b958c646455954b8ec1852866db3632e57de15"
+  },
+  "binarySHA256": "a3173ff5f25179b763cd1c247c338bd8da110163d92dd5b82f5b32fd2216dbe9",
+  "receipts": [
+    {
+      "file": "validation\\results\\fx-colorspace-v2-a3173ff5-7f7fcc11-es2\\report.json",
+      "sha256": "79c672e58817a1bb0a1456c43535ca1a73230176b5bb2daae1611dc10322090c",
+      "GLES": 2,
+      "checks": 32,
+      "linearColorCases": 6,
+      "maxCPUOracleRGBA8Error": 0.344074,
+      "sRGBSurfaceUnavailable": true,
+      "sRGBCases": 0
+    },
+    {
+      "file": "validation\\results\\fx-colorspace-v2-a3173ff5-689f7438-es3\\report.json",
+      "sha256": "230094d920978faf1ccf9d22966c67c4c1745732be9b12033d086fbbf3e14a30",
+      "GLES": 3,
+      "checks": 32,
+      "linearColorCases": 6,
+      "maxCPUOracleRGBA8Error": 0.344074,
+      "sRGBSurfaceUnavailable": true,
+      "sRGBCases": 0
+    }
+  ],
+  "sRGBOutputPathQualified": false,
+  "limits": [
+    "EGLsRGBsurface is unavailable in this owned emulator; there is no sRGB-surface output/copy branch proof.",
+    "CrossColorspaceDifference0 in raw JSON is unevaluated when sRGBCases0, not proof of equivalence.",
+    "Initial v1 QA harness requested unsupported explicitlinearcolorspace attributes and stopped before renderer; v2 uses default linear attrs and honest sRGBskip.",
+    "No physical ARM/Game-frame/performance claim."
+  ],
+  "productionModified": false,
+  "userDevicesTouched": false
+}

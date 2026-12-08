@@ -1,0 +1,127 @@
+{
+  "schema": "rrp-render240-release-helper-qa-v1",
+  "passed": true,
+  "checks": 15,
+  "checkNames": [
+    "full-exact-entry-scope-and-cache-pins",
+    "full-rejects-incomplete-entry-allowlist",
+    "compat-exact-entry-scope-and-cache-pins",
+    "compat-rejects-incomplete-entry-allowlist",
+    "armeabi-v7a-renderer-rejects-wrong-ABI",
+    "armeabi-v7a-scene-rejects-wrong-ABI",
+    "arm64-v8a-renderer-rejects-wrong-ABI",
+    "arm64-v8a-scene-rejects-wrong-ABI",
+    "armeabi-v7a-rejects-renderer-as-scene-export-contract",
+    "arm64-v8a-rejects-renderer-as-scene-export-contract",
+    "unfrozen-template-remains-inactive",
+    "unsafe-leaf-rejection",
+    "strict-integer-bounds",
+    "rejects-unbound-or-out-of-order-part",
+    "rejects-unbound-or-out-of-order-part"
+  ],
+  "profiles": {
+    "full": {
+      "strictPreservedEntries": 3261,
+      "all14OtherDEXPreserved": true,
+      "cacheGateOnlyDEXChange": true,
+      "cacheGeneration": 23,
+      "allBaseUIPreserved": true,
+      "baseUIEntries": 192,
+      "baseDEXEntries": 15,
+      "GameAndMultiplayerPreserved": true,
+      "gameBridgeInstalled": false,
+      "ownLibraries": {
+        "lib/armeabi-v7a/librrprender.so": {
+          "sha256": "15cf5c6f90d283e1b7c306f554f51d2f6f951ccf60b6be4b5b50ca9068237a13",
+          "elfMachine": 40,
+          "jniExports": [
+            "Java_com_russiarp_render_NativeRenderer_getStatsJSON",
+            "Java_com_russiarp_render_NativeRenderer_onContextCreated",
+            "Java_com_russiarp_render_NativeRenderer_processFrame",
+            "Java_com_russiarp_render_NativeRenderer_requestShutdown",
+            "RRP_Renderer_BeforeHUD_v1",
+            "RRP_Renderer_WorldBoundarySession_v1"
+          ],
+          "loadAlignment": [
+            16384,
+            16384,
+            16384,
+            16384
+          ]
+        },
+        "lib/armeabi-v7a/librrpshadows.so": {
+          "sha256": "074df712499a79aab9f528d82e249047812f4ca86a3bbbdcfd8cd3a2e39d0b66",
+          "elfMachine": 40,
+          "jniExports": [
+            "Java_com_russiarp_scene_ShadowBridge_disable",
+            "Java_com_russiarp_scene_ShadowBridge_getStatsJSON",
+            "Java_com_russiarp_scene_ShadowBridge_install"
+          ],
+          "loadAlignment": [
+            16384,
+            16384,
+            16384,
+            16384
+          ]
+        },
+        "lib/arm64-v8a/librrprender.so": {
+          "sha256": "2fe2d201c3fcfe97273325c821e059feec7ea5adb65c9f68124e456fd8b6d282",
+          "elfMachine": 183,
+          "jniExports": [
+            "Java_com_russiarp_render_NativeRenderer_getStatsJSON",
+            "Java_com_russiarp_render_NativeRenderer_onContextCreated",
+            "Java_com_russiarp_render_NativeRenderer_processFrame",
+            "Java_com_russiarp_render_NativeRenderer_requestShutdown",
+            "RRP_Renderer_BeforeHUD_v1",
+            "RRP_Renderer_WorldBoundarySession_v1"
+          ],
+          "loadAlignment": [
+            16384,
+            16384,
+            16384,
+            16384
+          ]
+        },
+        "lib/arm64-v8a/librrpshadows.so": {
+          "sha256": "44d3e2325342444f10b004e3e847d64f40bcb795e8a5954075ec55a949d90b6e",
+          "elfMachine": 183,
+          "jniExports": [
+            "Java_com_russiarp_scene_ShadowBridge_disable",
+            "Java_com_russiarp_scene_ShadowBridge_getStatsJSON",
+            "Java_com_russiarp_scene_ShadowBridge_install"
+          ],
+          "loadAlignment": [
+            16384,
+            16384,
+            16384,
+            16384
+          ]
+        }
+      }
+    },
+    "compat": {
+      "strictPreservedEntries": 3265,
+      "all14OtherDEXPreserved": true,
+      "cacheGateOnlyDEXChange": true,
+      "cacheGeneration": 23,
+      "allBaseUIPreserved": true,
+      "baseUIEntries": 192,
+      "baseDEXEntries": 15,
+      "GameAndMultiplayerPreserved": true,
+      "gameBridgeInstalled": false,
+      "ownLibraries": {}
+    }
+  },
+  "physicalARMGameVerified": false,
+  "gameBridgeInstalled": false,
+  "publicationPerformed": false,
+  "signingPerformed": false,
+  "sourceBackupAccessed": false,
+  "sourcePins": {
+    "adapt_validator.py": "0e0c64e1af24b7b7bcba3138d5da5a81559bb6573853f5db44bb1d3175b02f90",
+    "create_capsules.py": "823881092926fe94c3c89f9366f4f8c7ac6a13ed4773705e6d8666bdade79eca",
+    "prepare_publication.py": "3831877e9c37589e85e1f1e00695cd8409b190f4545c4bb4074423d1c113b559",
+    "reconstruct_release.py": "2920541abd1831b938c0ee7c8a91e7d94e833a087b62db5e2011736e87df6b96",
+    "verify_helpers.py": "1805e461c448ab1f1dedd1c2ec9c510ae4d6c90ecb508bb6b541bbcc1933e1ef"
+  }
+}
