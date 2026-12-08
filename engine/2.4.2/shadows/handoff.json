@@ -1,0 +1,135 @@
+{
+  "schema": "rrp-evening-shadow-batch-handoff-v1",
+  "status": "component-qualified-pending-root-integration",
+  "baseline": "2.4.1",
+  "runtimeSource": [
+    {
+      "path": "work/engine-evening-20261208/shadows/shadow_filter.cpp",
+      "sha256": "c67cd9af78ebd14e1818e746ba6a1ce7fe4ad7b1fdf1de190f928b92f3d58333",
+      "bytes": 12474
+    },
+    {
+      "path": "work/engine-evening-20261208/shadows/shadow_v2.cpp",
+      "sha256": "d462b77a6991a3f17dca23240c4ed42bf454df4d99355aaa6ea8ed38ea30dc74",
+      "bytes": 13153
+    },
+    {
+      "path": "work/engine-evening-20261208/shadows/draw_callback_guard.h",
+      "sha256": "ed1fee5fd01c829dd6a95d7ceb6c483fac505a0c519aad817a0277cef02ab50a",
+      "bytes": 987
+    },
+    {
+      "path": "work/engine-evening-20261208/shadows/shadow_filter.h",
+      "sha256": "105cbb2c37f13ca6c2319e5e020b7c002d7f54a1554876a54ad6ff39b301b401",
+      "bytes": 1393
+    },
+    {
+      "path": "work/engine-evening-20261208/shadows/shadow_platform.h",
+      "sha256": "2e2434e54501f7645c1e4942443f4badbcc41bdaa182297e370aa42ee60aa8ce",
+      "bytes": 10898
+    },
+    {
+      "path": "work/engine-evening-20261208/shadows/sha256.h",
+      "sha256": "56627c1c0e8bca74970821d32643b621da5b1856be32fde48da821e6a90d31f4",
+      "bytes": 2725
+    }
+  ],
+  "fixture": {
+    "path": "work/engine-evening-20261208/shadows/shadow_batch_fixture",
+    "sha256": "10fb7bc05c9bdb4d914e03cbf41d55293b1574986049f3285159d426b1aa4d34",
+    "bytes": 1181296
+  },
+  "proofs": [
+    {
+      "path": "work/engine-evening-20261208/shadows/fixture-build.json",
+      "sha256": "dcf219365e8c51300b26327fea1275308b7eb36a2171f72737cbcee57211678d",
+      "bytes": 2595
+    },
+    {
+      "path": "work/engine-evening-20261208/shadows/native-batch-probe.json",
+      "sha256": "79ca9d0453f9e1fc48cde96e57e5a983c43a1e23147e63dc17b192aa0248eab5",
+      "bytes": 186333
+    },
+    {
+      "path": "work/engine-evening-20261208/shadows/native-batch-inventory.json",
+      "sha256": "b0f9a8aebeaefeef3997a88f81f5f90d921b5c8f6372fa7bc210c1788c9ee7b3",
+      "bytes": 605517
+    },
+    {
+      "path": "work/engine-evening-20261208/shadows/draw-callback-writers.json",
+      "sha256": "0932bc065841b4d336596f53f186207a57c62afa062b57e22d1b49c33e5dcec0",
+      "bytes": 2495
+    },
+    {
+      "path": "work/engine-evening-20261208/shadows/precision-geometry-oracle.json",
+      "sha256": "8dbfb993e35c98cdfe939a1a966c48e6c69b4deb0f77456696326489235e323d",
+      "bytes": 1903
+    }
+  ],
+  "GLES": {
+    "2": {
+      "path": "work/engine-evening-20261208/validation/results/fx-shadow-batch-final-10fb7bc0-6a705928-es2/report.json",
+      "sha256": "8406d323e29f5ca943b70eb06c13046da2d419f3111e239e410a27414764b6c5",
+      "bytes": 3195,
+      "checks": 465,
+      "actualGLVersion": "OpenGL ES 2.0 (4.5.0 NVIDIA 621.01)",
+      "byteExactABCases": 10,
+      "maximumABPixelError": 0
+    },
+    "3": {
+      "path": "work/engine-evening-20261208/validation/results/fx-shadow-batch-final-10fb7bc0-7b5b0c51-es3/report.json",
+      "sha256": "b27a1ec500c2bcd7c5caee80b27703d3ab3af32fe547a6e1749fa910fd415d0e",
+      "bytes": 3195,
+      "checks": 465,
+      "actualGLVersion": "OpenGL ES 3.1 (4.5.0 NVIDIA 621.01)",
+      "byteExactABCases": 10,
+      "maximumABPixelError": 0
+    }
+  },
+  "deterministicChange": {
+    "nativeDrawsPerFilteredMapBefore": 10,
+    "nativeDrawsPerFilteredMapAfter": 2,
+    "nativeDrawSubmissionReductionPercent": 80,
+    "weights": [
+      16,
+      64,
+      95,
+      64,
+      16
+    ],
+    "offsetsTexels": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "passes": 2,
+    "mapSize": 1024,
+    "maximumFilteredMaps": 2,
+    "maximumExtraBaseRGBA8Bytes": 16777216,
+    "enqueueCpuBudgetMs": 2,
+    "vertexBytesPerMapBefore": 1120,
+    "vertexBytesPerMapAfter": 1680
+  },
+  "safety": {
+    "rawGLProducerCommandsAdded": false,
+    "worldHUDHooksAdded": false,
+    "ownNativeFlushOrWaitAdded": false,
+    "originalPixelsModified": false,
+    "newShadowCastersAdded": false,
+    "pairingEnabled": false,
+    "oldSourcesModified": false,
+    "APKModifiedByAgent": false
+  },
+  "limits": [
+    "Actual captured-shader/queued-RW GPU component fixtures, not a live Game frame or physical phone.",
+    "No framebuffer-fragment work reduction, GPU-time or phone FPS improvement is claimed.",
+    "Native VM uses explicit finite GL/OS/shader/matrix/description stubs; it is not a GPU execution.",
+    "Native queue synchronization/capacity rewind/lifecycle is inherited, not replaced.",
+    "Pointer/full-code callback guard requires a stable known driver under the existing owner-thread/native lifecycle contract. It does not lock arbitrary concurrent or reentrant foreign mutations after the check.",
+    "Named writer/direct-call scan is not proof of absence of hardcoded/indirect foreign writers.",
+    "Final ARM native integration, ABI loading and APK qualification belong to the root build/QA."
+  ],
+  "sourceSHA256": "3fc764781e73d1b1d073fe3c37dc1b363c2044982884991389695e2801b09c7e"
+}

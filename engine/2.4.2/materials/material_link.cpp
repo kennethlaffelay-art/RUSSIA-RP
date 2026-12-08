@@ -1,5 +1,6 @@
 #include "material_link.h"
 #include "material_transform.h"
+#include "../lighting/skinned-multi/skinned_multi_transform.h"
 #include "../lighting/multi-directional-next/multi_transform.h"
 #include "../lighting/lighting_transform.h"
 #include "../lighting/skin_transform.h"
@@ -74,14 +75,16 @@ LinkResult linkWithMaterialCandidate(GLuint program,LinkProgramFn original) noex
         if(precision<16||range[0]<62||range[1]<62){original(program);return LinkResult::PrecisionUnavailable;}
         std::string vs,fs;if(!shaderSource(vertex,vs)||!shaderSource(fragment,fs)){original(program);return LinkResult::Unknown;}
         GLint maximum=0;glGetIntegerv(GL_MAX_VARYING_VECTORS,&maximum);
-        Candidate candidate;const char* multiReason=nullptr;const char* skinReason=nullptr;const char* lightingReason=nullptr;const char* environmentReason=nullptr;
+        Candidate candidate;const char* skinnedMultiReason=nullptr;const char* multiReason=nullptr;const char* skinReason=nullptr;const char* lightingReason=nullptr;const char* environmentReason=nullptr;
         const bool ready=maximum>0&&(
+            makeSkinnedMultiDirectionalCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,skinnedMultiReason)||
             makeMultiDirectionalCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,multiReason)||
             makeSkinLightingCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,skinReason)||
             makeLightingCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,lightingReason)||
             makeCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,environmentReason));
         if(!ready) {
-            const bool varyingBudget=(multiReason&&std::string(multiReason)=="varying-budget")||
+            const bool varyingBudget=(skinnedMultiReason&&std::string(skinnedMultiReason)=="varying-budget")||
+                                     (multiReason&&std::string(multiReason)=="varying-budget")||
                                      (skinReason&&std::string(skinReason)=="varying-budget")||
                                      (lightingReason&&std::string(lightingReason)=="varying-budget")||
                                      (environmentReason&&std::string(environmentReason)=="varying-budget");

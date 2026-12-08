@@ -7,13 +7,17 @@ def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest
 
 def main():
  files={};excluded={'__pycache__','avd','toolchain','emulator-home','publication','capsules','backup','results','staging'}
- ext={'.cpp','.h','.glsl','.py','.json','.txt','.md','.map','.cjs','.java','.yml','.yaml','.diff'}
+ ext={'.cpp','.h','.glsl','.vert','.frag','.py','.json','.txt','.md','.map','.cjs','.java','.yml','.yaml','.diff'}
  for p in R.rglob('*'):
   rel=p.relative_to(R)
   if not p.is_file()or p.is_symlink()or any(n in excluded for n in rel.parts):continue
   if p.suffix not in ext or p.stat().st_size>=500000 or p.name in('source-checkpoint-public.json','SOURCE-CHECKPOINT.json'):continue
   b=p.read_bytes();b.decode('utf8');files[rel.as_posix()]=b
  files['toolchain/ndk.json']=(R/'toolchain/ndk.json').read_bytes()
+ dep=R/'recovery-dependencies/manifest.json'
+ if dep.exists():
+  for row in json.loads(dep.read_text('utf8'))['files']:
+   p=R/row['bundledPath'];b=p.read_bytes();assert len(b)==row['bytes']and sha(b)==row['sha256'];files[row['bundledPath']]=b
  cfg=configparser.ConfigParser();cfg.read(W/'work/unified-launch-20261206/server/private/maze-db.cfg',encoding='utf-8-sig')
  secrets=[cfg['client']['password'].strip('"\'')]
  ftp=json.loads((W/'work/unified-launch-20261206/server/private/maze-ftp.json').read_text('utf-8-sig'));secrets.append(ftp['password'])

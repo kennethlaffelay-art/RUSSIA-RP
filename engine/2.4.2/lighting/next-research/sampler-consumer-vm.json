@@ -1,0 +1,283 @@
+{
+  "schema": "rrp-evening-native-aniso-consumer-vm-v1",
+  "installedHooks": 0,
+  "physicalGameFrameVerified": false,
+  "GLDriverExecuted": false,
+  "GLCallsAreExplicitStubs": true,
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "checkAniso": [
+        {
+          "before": 0,
+          "after": 0,
+          "GLCalls": [],
+          "passed": true
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "GLCalls": [],
+          "passed": true
+        },
+        {
+          "before": 255,
+          "after": 0,
+          "GLCalls": [],
+          "passed": true
+        }
+      ],
+      "consumerCases": [
+        {
+          "modeUnsigned": 0,
+          "nativePayloadBytesConsumed": 12,
+          "textureHandleIsSynthetic": true,
+          "GLCalls": [
+            {
+              "name": "glActiveTexture",
+              "args": [
+                33989
+              ]
+            },
+            {
+              "name": "glBindTexture",
+              "args": [
+                3553,
+                12345
+              ]
+            },
+            {
+              "name": "glTexParameterf",
+              "args": [
+                3553,
+                34046,
+                2.0
+              ]
+            }
+          ],
+          "expectedAnisoValue": 2.0,
+          "passed": true
+        },
+        {
+          "modeUnsigned": 1,
+          "nativePayloadBytesConsumed": 12,
+          "textureHandleIsSynthetic": true,
+          "GLCalls": [
+            {
+              "name": "glBindTexture",
+              "args": [
+                3553,
+                12345
+              ]
+            },
+            {
+              "name": "glTexParameterf",
+              "args": [
+                3553,
+                34046,
+                4.0
+              ]
+            }
+          ],
+          "expectedAnisoValue": 4.0,
+          "passed": true
+        },
+        {
+          "modeUnsigned": 2,
+          "nativePayloadBytesConsumed": 12,
+          "textureHandleIsSynthetic": true,
+          "GLCalls": [
+            {
+              "name": "glBindTexture",
+              "args": [
+                3553,
+                12345
+              ]
+            }
+          ],
+          "expectedAnisoValue": null,
+          "passed": true
+        },
+        {
+          "modeUnsigned": 4294967295,
+          "nativePayloadBytesConsumed": 12,
+          "textureHandleIsSynthetic": true,
+          "GLCalls": [
+            {
+              "name": "glBindTexture",
+              "args": [
+                3553,
+                12345
+              ]
+            }
+          ],
+          "expectedAnisoValue": null,
+          "passed": true
+        }
+      ],
+      "relevantGOTSymbols": {
+        "0x84be58": "RQCaps",
+        "0x84ccc0": "_ZN9RQTexture8selectedE",
+        "0x8511a0": "AnisoAvailable"
+      },
+      "functions": {
+        "_Z10CheckAnisov": {
+          "name": "_Z10CheckAnisov",
+          "address": 7383960,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        "_Z25RQ_Command_rqTextureAnisoRPc": {
+          "name": "_Z25RQ_Command_rqTextureAnisoRPc",
+          "address": 2513212,
+          "size": 172,
+          "type": 2,
+          "section": 9
+        }
+      },
+      "passed": true
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "checkAniso": [
+        {
+          "before": 0,
+          "after": 0,
+          "GLCalls": [],
+          "passed": true
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "GLCalls": [],
+          "passed": true
+        },
+        {
+          "before": 255,
+          "after": 0,
+          "GLCalls": [],
+          "passed": true
+        }
+      ],
+      "consumerCases": [
+        {
+          "modeUnsigned": 0,
+          "nativePayloadBytesConsumed": 8,
+          "textureHandleIsSynthetic": true,
+          "GLCalls": [
+            {
+              "name": "glActiveTexture",
+              "args": [
+                33989
+              ]
+            },
+            {
+              "name": "glBindTexture",
+              "args": [
+                3553,
+                12345
+              ]
+            },
+            {
+              "name": "glTexParameterf",
+              "args": [
+                3553,
+                34046,
+                2.0
+              ]
+            }
+          ],
+          "expectedAnisoValue": 2.0,
+          "passed": true
+        },
+        {
+          "modeUnsigned": 1,
+          "nativePayloadBytesConsumed": 8,
+          "textureHandleIsSynthetic": true,
+          "GLCalls": [
+            {
+              "name": "glBindTexture",
+              "args": [
+                3553,
+                12345
+              ]
+            },
+            {
+              "name": "glTexParameterf",
+              "args": [
+                3553,
+                34046,
+                4.0
+              ]
+            }
+          ],
+          "expectedAnisoValue": 4.0,
+          "passed": true
+        },
+        {
+          "modeUnsigned": 2,
+          "nativePayloadBytesConsumed": 8,
+          "textureHandleIsSynthetic": true,
+          "GLCalls": [
+            {
+              "name": "glBindTexture",
+              "args": [
+                3553,
+                12345
+              ]
+            }
+          ],
+          "expectedAnisoValue": null,
+          "passed": true
+        },
+        {
+          "modeUnsigned": 4294967295,
+          "nativePayloadBytesConsumed": 8,
+          "textureHandleIsSynthetic": true,
+          "GLCalls": [
+            {
+              "name": "glBindTexture",
+              "args": [
+                3553,
+                12345
+              ]
+            }
+          ],
+          "expectedAnisoValue": null,
+          "passed": true
+        }
+      ],
+      "relevantGOTSymbols": {
+        "0x676f00": "RQCaps",
+        "0x677640": "_ZN9RQTexture8selectedE",
+        "0x6798bc": "AnisoAvailable"
+      },
+      "functions": {
+        "_Z10CheckAnisov": {
+          "name": "_Z10CheckAnisov",
+          "address": 6181021,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        "_Z25RQ_Command_rqTextureAnisoRPc": {
+          "name": "_Z25RQ_Command_rqTextureAnisoRPc",
+          "address": 1901553,
+          "size": 132,
+          "type": 2,
+          "section": 9
+        }
+      },
+      "passed": true
+    }
+  },
+  "passed": true,
+  "cases": 14,
+  "sourceSHA256": "cb602c3b2519ec4c52917165049d3c23950a48ef713b3b573ff52194d05df77d",
+  "limits": [
+    "GL functions are finite record-only stubs; no actual extension availability, GL errors, sampling, output quality or GPU owner verification.",
+    "Only the documented synthetic texture object fields read by this consumer are initialized; no lifetime, classification, allocation or concurrent queue proof.",
+    "CheckAniso stores false, but full startup/write closure and RQCaps derivation remain separate static research."
+  ]
+}

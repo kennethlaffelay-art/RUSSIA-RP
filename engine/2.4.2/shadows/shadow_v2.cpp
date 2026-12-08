@@ -1,4 +1,5 @@
 #include "shadow_filter.h"
+#include "draw_callback_guard.h"
 #include "shadow_platform.h"
 #include <type_traits>
 
@@ -22,6 +23,8 @@ struct Range {uintptr_t begin{},end{};bool has(uintptr_t p)const{return p>=begin
 Range updateClump,updateAtomic,project,managerCaller;
 uintptr_t* engineInstance{};
 uintptr_t driverGet{},driverSet{};
+uintptr_t driverDraw{};
+std::vector<uint8_t> driverDrawCode;
 const uint32_t* shaderFlags{};
 float (*alphaModulate)(){};
 bool shaderStateSafe() {
@@ -44,13 +47,14 @@ bool driverReady() {
     if(!globals)return false;
     uintptr_t set=0,get=0;
 #if __SIZEOF_POINTER__==8
-    constexpr size_t setOffset=0x30,getOffset=0x38;
+    constexpr size_t setOffset=0x30,getOffset=0x38,drawOffset=0x50;
 #else
-    constexpr size_t setOffset=0x20,getOffset=0x24;
+    constexpr size_t setOffset=0x20,getOffset=0x24,drawOffset=0x30;
 #endif
     std::memcpy(&set,reinterpret_cast<void*>(globals+setOffset),sizeof(set));
     std::memcpy(&get,reinterpret_cast<void*>(globals+getOffset),sizeof(get));
-    return set==driverSet&&get==driverGet;
+    return set==driverSet&&get==driverGet&&drawCallbackMatches(globals,drawOffset,
+        driverDraw,reinterpret_cast<const void*>(codePointer(driverDraw)),driverDrawCode.data(),driverDrawCode.size());
 }
 bool dimensions(void* raster,int& width,int& height) {
     if(!raster)return false;
@@ -141,6 +145,24 @@ bool install() {
     std::vector<uint8_t> file,peer;
     if(!backingELF(game.path,file)||!backingELF(mp.path,peer)||rrp::shadow::sha256(file)!=gameSHA||rrp::shadow::sha256(peer)!=mpSHA){installReason="native-binary-pin-mismatch";return false;}
     FileELF elf(file);ElfW(Sym) manager{},engine{},flags{};
+#if defined(__aarch64__)
+    constexpr uintptr_t drawRVA=0x23e9c0;
+    constexpr size_t drawCodeBytes=0xcc;
+#else
+    constexpr uintptr_t drawRVA=0x1ad771;
+    constexpr size_t drawCodeBytes=0x9c;
+#endif
+    // Exact local submission target is derived from executing both pinned
+    // Im2DOpen/SetSubmitFuncs writers, and its field from the exported dispatch
+    // wrapper. Pin the full bounded callback body, not an untrusted foreign
+    // function reached through the public wrapper.
+    const auto drawAddress=codePointer(game.bias+drawRVA);
+    const auto drawFile=elf.atVirtual(codePointer(drawRVA),drawCodeBytes);
+    if(!drawFile||!game.contains(drawAddress,drawCodeBytes,PF_R|PF_X)||
+       std::memcmp(drawFile,reinterpret_cast<const void*>(drawAddress),drawCodeBytes)){
+        installReason="native-draw-callback-code-mismatch";return false;
+    }
+    driverDraw=game.bias+drawRVA;driverDrawCode.assign(drawFile,drawFile+drawCodeBytes);
     if(!elf.symbol("g_realTimeShadowMan",manager)||manager.st_size!=managerBytes||!game.contains(game.bias+manager.st_value,managerBytes)||
        *reinterpret_cast<const volatile uint8_t*>(game.bias+manager.st_value)!=0){installReason="manager-already-initialized-or-ABI-mismatch";return false;}
     if(!elf.symbol("RwEngineInstance",engine)||engine.st_size!=sizeof(uintptr_t)||!game.contains(game.bias+engine.st_value,sizeof(uintptr_t))){installReason="engine-instance-symbol-mismatch";return false;}

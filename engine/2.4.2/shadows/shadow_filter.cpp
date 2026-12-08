@@ -12,6 +12,8 @@ namespace {
 constexpr unsigned states[]={1,2,6,8,9,10,11,12,14,20};
 constexpr unsigned kMaps=2,kSize=1024,kTaps=5;
 constexpr uint8_t weights[]={16,64,95,64,16};
+constexpr unsigned kVerticesPerTap=6;
+static_assert(sizeof(Vertex)==28,"Pinned native Im2D vertex layout changed");
 constexpr double kEpochCpuBudgetMs=2.0;
 struct Entry {
     void* original{};
@@ -82,14 +84,24 @@ bool pass(CameraStorage& target,void* source,bool vertical,const Snapshot& saved
     if(ok)ok=api.set(1,source)!=0;
     const float z=api.nearZ();
     if(!std::isfinite(z))ok=false;
+    // Keep every original integer-offset tap and its 8-bit weight. Combining
+    // them into one ordered triangle list avoids fractional bilinear offsets
+    // (the pinned native shader has mediump UVs) and reduces native submissions
+    // from five to one per pass. The native producer copies count*28 bytes
+    // synchronously; this bounded stack array is not retained by our adapter.
+    std::array<Vertex,kTaps*kVerticesPerTap> vertices{};
     for(unsigned tap=0;ok&&tap<kTaps;tap++){
         const float delta=(static_cast<float>(tap)-2.0f)/kSize;
         const float u=vertical?0.0f:delta,v=vertical?delta:0.0f;
         const Color color{weights[tap],weights[tap],weights[tap],weights[tap]};
         Vertex quad[4]={{0,0,z,1,color,u,v},{0,kSize,z,1,color,u,1+v},
                         {kSize,0,z,1,color,1+u,v},{kSize,kSize,z,1,color,1+u,1+v}};
-        ok=api.draw(4,quad,4)!=0;
+        // Match GL_TRIANGLE_STRIP winding, including its alternating second
+        // triangle, and retain tap/primitive order for additive UNORM blending.
+        constexpr unsigned order[]={0,1,2,2,1,3};
+        for(unsigned n=0;n<kVerticesPerTap;n++)vertices[tap*kVerticesPerTap+n]=quad[order[n]];
     }
+    if(ok)ok=api.draw(3,vertices.data(),static_cast<int>(vertices.size()))!=0;
     // RwRenderStateSet requires a begun camera. Restore before EndUpdate,
     // rather than attempting an invalid setter call after camera closure.
     const bool restored=saved.restore();
@@ -213,7 +225,8 @@ std::string stats() {
       <<",\"substitutions\":"<<c.substitutions<<",\"failures\":"<<c.failures<<",\"skipped\":"<<c.skipped<<",\"liveMaps\":"<<c.liveMaps
       <<",\"destroyed\":"<<c.destroyed<<",\"budgetDisabled\":"<<c.budgetDisabled<<",\"restoreFailures\":"<<c.stateRestoreFailures
       <<",\"maximumMaps\":2,\"maximumExtraBaseRGBA8Bytes\":16777216,\"enqueueCpuNs\":"<<c.enqueueNs<<",\"maximumEpochCpuNs\":"<<c.maximumEpochNs
-      <<",\"epochCpuBudgetMs\":2,\"gpuTimingMeasured\":false,\"originalPixelsModified\":false,\"rawGLCommandsIssued\":false"
+      <<",\"epochCpuBudgetMs\":2,\"tapsPerPass\":5,\"nativeDrawsPerFilteredMap\":2,\"verticesPerPass\":30"
+      <<",\"gpuTimingMeasured\":false,\"originalPixelsModified\":false,\"rawGLCommandsIssued\":false"
       <<",\"unsupportedRWStatesModified\":false,\"newShadowCastersAdded\":false,\"actualGameFrameVerified\":false,\"physicalPhoneVerified\":false}";
     return s.str();
 }

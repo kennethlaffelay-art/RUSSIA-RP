@@ -1,0 +1,75 @@
+{
+  "schema": "rrp-evening-shadow-precision-geometry-oracle-v1",
+  "passed": true,
+  "checks": 9,
+  "pairingEnabled": false,
+  "pairingDecision": "Rejected: permitted binary16 mediump interpolation can visibly change the 1.2-texel paired filter. One high-precision GPU does not close this gate.",
+  "binary16IsConservativePrecisionModel": true,
+  "actualMobileDriverExecuted": false,
+  "cases": [
+    {
+      "pattern": "checker",
+      "float64PairingMaximumError": 7.275957614183426e-12,
+      "binary16PairingMaximumError": 32.0,
+      "witnessPixelX": 513,
+      "originalValue": 127.0,
+      "pairedValue": 95.0
+    },
+    {
+      "pattern": "impulse",
+      "float64PairingMaximumError": 3.637978807091713e-12,
+      "binary16PairingMaximumError": 16.0,
+      "witnessPixelX": 766,
+      "originalValue": 16.0,
+      "pairedValue": 0.0
+    },
+    {
+      "pattern": "step",
+      "float64PairingMaximumError": 3.637978807091713e-12,
+      "binary16PairingMaximumError": 16.0,
+      "witnessPixelX": 766,
+      "originalValue": 16.0,
+      "pairedValue": 0.0
+    }
+  ],
+  "batching": {
+    "originalKernelWeights": [
+      16,
+      64,
+      95,
+      64,
+      16
+    ],
+    "weightSum": 255,
+    "originalOffsetsTexels": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "candidateOffsetsTexels": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "candidateTrianglesExactlyMatchStripExpansion": true,
+    "triangleIndices": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      3
+    ],
+    "nativeDrawsPerMapBefore": 10,
+    "nativeDrawsPerMapAfter": 2,
+    "vertexBytesPerMapBefore": 1120,
+    "vertexBytesPerMapAfter": 1680,
+    "fragmentWorkReductionClaimed": false,
+    "phoneFPSImprovementClaimed": false
+  },
+  "sourceSHA256": "babdb86baed2b45dbc284812df396c66e823608418b9eb36ca4a91f7d71db233"
+}

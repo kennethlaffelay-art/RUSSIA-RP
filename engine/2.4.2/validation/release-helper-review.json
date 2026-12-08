@@ -1,0 +1,192 @@
+{
+  "schema": "rrp-evening-release-helper-independent-review-v1",
+  "status": "pending-full-artifact-and-final-staging",
+  "reviewChecksPassed": 29,
+  "checks": [
+    {
+      "check": "actualSignedCompatStrictPreservation",
+      "passed": true
+    },
+    {
+      "check": "independentActualManifestIdentity",
+      "passed": true
+    },
+    {
+      "check": "compatByteExact241:lib/armeabi-v7a/libGame.so",
+      "passed": true
+    },
+    {
+      "check": "compatByteExact241:lib/armeabi-v7a/libmultiplayer.so",
+      "passed": true
+    },
+    {
+      "check": "compatByteExact241:lib/armeabi-v7a/librrprender.so",
+      "passed": true
+    },
+    {
+      "check": "compatByteExact241:lib/armeabi-v7a/librrpshadows.so",
+      "passed": true
+    },
+    {
+      "check": "compatByteExact241:lib/arm64-v8a/libGame.so",
+      "passed": true
+    },
+    {
+      "check": "compatByteExact241:lib/arm64-v8a/libmultiplayer.so",
+      "passed": true
+    },
+    {
+      "check": "compatByteExact241:lib/arm64-v8a/librrprender.so",
+      "passed": true
+    },
+    {
+      "check": "compatByteExact241:lib/arm64-v8a/librrpshadows.so",
+      "passed": true
+    },
+    {
+      "check": "compatFeatureFallbackNoGameBridge",
+      "passed": true
+    },
+    {
+      "check": "unapprovedReplacement:classes15.dex",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "unapprovedReplacement:lib/arm64-v8a/libGame.so",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "unapprovedReplacement:lib/armeabi-v7a/librrprender.so",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "missingManifestReplacement",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "cacheManifestAdditionRejected",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "wrongReviewedManifestDigest",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "validBoundedMultipartDescriptor",
+      "passed": true
+    },
+    {
+      "check": "pathTraversal",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "wrongSequence",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "absolutePath",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "oversizeTransportPart",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "partNotBoundToPayloadInventory",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "reservedWindowsAndTraversalLeavesRejected",
+      "passed": true
+    },
+    {
+      "check": "inactiveUnfrozenTemplateFailsClosed",
+      "passed": true
+    },
+    {
+      "check": "fiveRequiredCurrentSeals",
+      "passed": true
+    },
+    {
+      "check": "workflowPinnedBaselineAndActions",
+      "passed": true
+    },
+    {
+      "check": "draftVerifyAllAssetDigestsThenPublish",
+      "passed": true
+    },
+    {
+      "check": "noResourceRepublish",
+      "passed": true
+    }
+  ],
+  "sources": {
+    "work/engine-evening-20261208/release-tools/reconstruct_release.py": "c665c10f17d8ce264f49d18a9260c2358437b15c7e6afbc60ff445c281acd154",
+    "work/engine-evening-20261208/release-tools/prepare_publication.py": "f9812dd330e180ae9c747b3537453cc73a83a1e968873bd84901e9d2b0ab81b9",
+    "work/engine-evening-20261208/release-tools/create_capsules.py": "478256f87bbc33f3b8ddaaf3df564247b93d330d906b697d923c408b9c663f5c",
+    "work/engine-evening-20261208/release-tools/publish.template.yml": "beea18016ae6bf96f5f85faaa8d98ef1f7f88ea529aa09ae15c0ff1f0d5f1c19",
+    "work/engine-evening-20261208/prepare_release_tools.py": "894034778313d0f3bfc3bd390dadbda61b341f2fe8a35924ccd59fdd941e9f99",
+    "work/engine-evening-20261208/build_apk.py": "22f00ed77e258b02dc9e8bebee4cae0671989bcb5954c17bd2a841cdba823f9a",
+    "work/engine-evening-20261208/build/game/242-compat-build-report.json": "53ce07f4409f3dd29fd411ddf10f6f91d0ae16cee3d13012294efd99f932e4d4",
+    "work/engine-evening-20261208/validation/release-helper-review.py": "802b7e326800e5a5ef1976244e1fa9b2cadd7c4c3e94216d13506fd75020b8b9"
+  },
+  "actualCompat": {
+    "sha256": "d0d14738698147343513e7f7f7183db6df292034d0b0a0711bbe9abfe64fb3c3",
+    "bytes": 374566125,
+    "strictResult": {
+      "strictPreservedEntries": 3272,
+      "all15DEXPreserved": true,
+      "allCachePreserved": true,
+      "cacheGeneration": 23,
+      "allBaseUIPreserved": true,
+      "baseUIEntries": 192,
+      "baseDEXEntries": 15,
+      "GameAndMultiplayerPreserved": true,
+      "rendererByteExact24": true,
+      "gameBridgeInstalled": false,
+      "ownLibraries": {}
+    }
+  },
+  "baseline": {
+    "sha256": "471fbe86c84b62900803c6c08592abeecb887a3cee6c06c6222172b3764cec66",
+    "bytes": 374549657,
+    "versionCode": 95
+  },
+  "targetVersionCode": 96,
+  "requiredSeals": [
+    "apk242-update-independent-qualification.json",
+    "integration-independent-qualification.json",
+    "prototype-independent-qualification.json",
+    "scene242-abi-independent-qualification.json",
+    "shadow-batch-independent-qualification.json"
+  ],
+  "findings": [],
+  "nonblockingNotes": [
+    {
+      "severity": "low",
+      "detail": "Build receipt field all14OtherDEXPreserved is inherited wording; actual validator and byte comparison prove all15 DEX preserved. No DEX changed."
+    }
+  ],
+  "scope": "Read-only source/workflow/capsule contracts and actual signed compatibility APK validation with synthetic descriptor rejection cases. No helper/runtime/APK edits, publication, signing, production calls, or secret reads.",
+  "remaining": [
+    "Actual final full APK and exact signed hash/signature review.",
+    "Exact zstd full/compat capsule roundtrip and actual staged reconstruction after source/QA freeze.",
+    "All five final current source/artifact-bound seals, APK update and ABI tests."
+  ],
+  "limits": [
+    "No live Game or physical phone verification.",
+    "Template source/QA/full pins intentionally remain PENDING until owner freezes final evidence.",
+    "Cipher authentication requires the separately bound independent-decryption receipt; reconstruction does not contain a key."
+  ]
+}
