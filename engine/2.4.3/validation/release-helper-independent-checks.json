@@ -1,0 +1,339 @@
+{
+  "schema": "rrp-late-release-helper-independent-checks-v1",
+  "passed": true,
+  "checks": 71,
+  "assertions": [
+    {
+      "name": "exact deterministic derivation reconstruct_release.py",
+      "passed": true
+    },
+    {
+      "name": "exact deterministic derivation prepare_publication.py",
+      "passed": true
+    },
+    {
+      "name": "exact deterministic derivation create_capsules.py",
+      "passed": true
+    },
+    {
+      "name": "exact deterministic derivation publish.template.yml",
+      "passed": true
+    },
+    {
+      "name": "base242 bytes/hash",
+      "passed": true
+    },
+    {
+      "name": "immutable resources240",
+      "passed": true
+    },
+    {
+      "name": "unfrozen main before any APK read",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "unsafe leaf rejected '../x'",
+      "passed": true
+    },
+    {
+      "name": "unsafe leaf rejected 'a/b'",
+      "passed": true
+    },
+    {
+      "name": "unsafe leaf rejected 'a\\\\b'",
+      "passed": true
+    },
+    {
+      "name": "unsafe leaf rejected 'C:bad'",
+      "passed": true
+    },
+    {
+      "name": "unsafe leaf rejected '/abs'",
+      "passed": true
+    },
+    {
+      "name": "unsafe leaf rejected 'NUL'",
+      "passed": true
+    },
+    {
+      "name": "unsafe leaf rejected 'nul.txt'",
+      "passed": true
+    },
+    {
+      "name": "unsafe leaf rejected 'CON'",
+      "passed": true
+    },
+    {
+      "name": "unsafe leaf rejected 'com1.exe'",
+      "passed": true
+    },
+    {
+      "name": "unsafe leaf rejected 'LPT9'",
+      "passed": true
+    },
+    {
+      "name": "unsafe leaf rejected 'x\\x00y'",
+      "passed": true
+    },
+    {
+      "name": "unsafe leaf rejected 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'",
+      "passed": true
+    },
+    {
+      "name": "unsafe leaf rejected '\u00e9.txt'",
+      "passed": true
+    },
+    {
+      "name": "unsafe leaf rejected ''",
+      "passed": true
+    },
+    {
+      "name": "safe leaf qa.json",
+      "passed": true
+    },
+    {
+      "name": "safe leaf full.part-000",
+      "passed": true
+    },
+    {
+      "name": "safe leaf source.zip.enc",
+      "passed": true
+    },
+    {
+      "name": "safe leaf sampler-component-independent-qualification.json",
+      "passed": true
+    },
+    {
+      "name": "valid bounded parts",
+      "passed": true
+    },
+    {
+      "name": "part descriptor out-of-order",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "part descriptor traversal",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "part descriptor zero-byte",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "part descriptor boolean-byte",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "part descriptor bad-digest",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "part descriptor extra-key",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "part descriptor part-hash-not-bound",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "384001-byte part refused",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "frame byte bound",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "part count bound",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "payload inventory real validator positive",
+      "passed": true
+    },
+    {
+      "name": "payload missing-required",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "payload unsafe-name",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "payload wrong-hash",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "source backup private-key",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "source backup key-upload",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "source backup no-roundtrip",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "source backup no-independent-decrypt",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "source backup missing-member-verification",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "eight exact freeze markers resolved",
+      "passed": true
+    },
+    {
+      "name": "duplicate freeze marker refuses",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "tag direct reviewed commit",
+      "passed": true
+    },
+    {
+      "name": "bounded annotated tag resolves",
+      "passed": true
+    },
+    {
+      "name": "tag foreign commit",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "tag invalid sha",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "tag cycle",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "tag unexpected object type",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "tag chain depth bound",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "every draft asset name size digest positive",
+      "passed": true
+    },
+    {
+      "name": "uploaded asset wrong-digest",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "uploaded asset no-digest",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "uploaded asset wrong-size",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "uploaded asset not-uploaded",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "uploaded asset duplicate-name",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "uploaded asset missing",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "uploaded asset extra",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "workflow reconstruct before any tag POST",
+      "passed": true
+    },
+    {
+      "name": "workflow POST before verify-tag draft before digest before publish",
+      "passed": true
+    },
+    {
+      "name": "non404 errors fail closed",
+      "passed": true
+    },
+    {
+      "name": "no overwrite CLI",
+      "passed": true
+    },
+    {
+      "name": "source digest flags/private key gate preserved",
+      "passed": true
+    },
+    {
+      "name": "actual pinned CLI streaming helper positive tiny fixture",
+      "passed": true
+    },
+    {
+      "name": "actual pinned CLI streaming helper wrong count",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "actual pinned CLI streaming helper wrong digest",
+      "passed": true,
+      "refused": true
+    },
+    {
+      "name": "reviewed helper files unchanged throughout",
+      "passed": true
+    }
+  ],
+  "reviewedPins": {
+    "work/engine-late-20261208/prepare_release_tools.py": "536a771136a475bfe89fa263723d29e917c39b081f2eb7537d7f844e42907c81",
+    "work/engine-late-20261208/release-tools/reconstruct_release.py": "12bd054d1276f42767f6ed72ffdd12fcffe17b3b274c589253f0214098bf142d",
+    "work/engine-late-20261208/release-tools/prepare_publication.py": "7380663fe34dfcfcf6dd1378204ef38219fd3a18e8fda0f8469c573534b4ec4c",
+    "work/engine-late-20261208/release-tools/create_capsules.py": "a1291d8940127e824b3c4748494ae7b8ee844dba652238303664b1448a829081",
+    "work/engine-late-20261208/release-tools/publish.template.yml": "186e7903379fcc42cb72b8a88bc74309df7767ecc01c445266e64ef9bc099f36"
+  },
+  "testSourceSHA256": "0a438f20aba442c9b4e8f936dd684d295023eb391f26c1ac6ad16f31bd9bd540",
+  "APKFilesOpened": 0,
+  "wholeAPKBuffers": 0,
+  "helperFilesModified": false,
+  "publicationPerformed": false,
+  "actualStagedReconstructionPerformed": false,
+  "scope": "pure deterministic derivation, actual validator/AST/snippet descriptor models and structural review; no cryptographic APK recovery or GitHub mutation"
+}

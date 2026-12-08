@@ -1,0 +1,66 @@
+{
+  "schema": "rrp-sampler-final-linked-abi-v1",
+  "sceneBuildReportSHA256": "704cdb997ec940ece2498737b41caf15ae46d0f7cad2105a09f56478a4684b1e",
+  "sourceBridgeSHA256": "1d53952b1d4e5af4a4c43237263d8810005ad4b3b783f7c357d72e6f2ba2091d",
+  "ABIs": {
+    "armeabi-v7a": {
+      "baselineSceneSHA256": "c103836bdb9c8fd79fc185aa3cf064aff005246ff632e4fef86652a9b2b956e2",
+      "candidateSceneSHA256": "0cd592661468b0830176f404b3b37b00dc7fdae4d7a08f323db0977d25bd48fc",
+      "candidateBytes": 806140,
+      "undefinedSymbolsBefore": 140,
+      "undefinedSymbolsAfter": 141,
+      "newUndefinedSymbols": [
+        "dlopen"
+      ],
+      "newImportProvider": "existing libdl.so; dlopen is an API26 platform entry",
+      "removedUndefinedSymbols": [],
+      "additionalTLSImports": [],
+      "DT_NEEDED": [
+        "libGLESv2.so",
+        "libEGL.so",
+        "liblog.so",
+        "libdl.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "exports": [
+        "Java_com_russiarp_scene_ShadowBridge_disable",
+        "Java_com_russiarp_scene_ShadowBridge_getStatsJSON",
+        "Java_com_russiarp_scene_ShadowBridge_install"
+      ],
+      "passed": true
+    },
+    "arm64-v8a": {
+      "baselineSceneSHA256": "c5f569fa39f5a4788c5e1eefa8f653147828e76ca637571c7a313917c77bbff0",
+      "candidateSceneSHA256": "164efab5dceac513c5220213ee0e67dc899eb82c4b8b3a4f5eeb9aef23f86c40",
+      "candidateBytes": 1151712,
+      "undefinedSymbolsBefore": 147,
+      "undefinedSymbolsAfter": 148,
+      "newUndefinedSymbols": [
+        "dlopen"
+      ],
+      "newImportProvider": "existing libdl.so; dlopen is an API26 platform entry",
+      "removedUndefinedSymbols": [],
+      "additionalTLSImports": [],
+      "DT_NEEDED": [
+        "libGLESv2.so",
+        "libEGL.so",
+        "liblog.so",
+        "libdl.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "exports": [
+        "Java_com_russiarp_scene_ShadowBridge_disable",
+        "Java_com_russiarp_scene_ShadowBridge_getStatsJSON",
+        "Java_com_russiarp_scene_ShadowBridge_install"
+      ],
+      "passed": true
+    }
+  },
+  "passed": true,
+  "limits": [
+    "Read-only final ELF import/export/source bindings; no dynamic loader execution, Game startup, physical phone installation or live hook installation.",
+    "Stripped private emutls symbol names need not remain in dynsym; the final undefined-symbol set proves no additional TLS import and the existing --no-undefined link is separate build evidence."
+  ]
+}

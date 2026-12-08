@@ -1,0 +1,140 @@
+{
+  "schema": "rrp-late-release-helper-independent-review-v1",
+  "status": "pending_staging",
+  "sourceReviewPassed": true,
+  "unresolvedCodeBlockers": [],
+  "reviewedPins": {
+    "work/engine-late-20261208/prepare_release_tools.py": "536a771136a475bfe89fa263723d29e917c39b081f2eb7537d7f844e42907c81",
+    "work/engine-late-20261208/release-tools/reconstruct_release.py": "12bd054d1276f42767f6ed72ffdd12fcffe17b3b274c589253f0214098bf142d",
+    "work/engine-late-20261208/release-tools/prepare_publication.py": "7380663fe34dfcfcf6dd1378204ef38219fd3a18e8fda0f8469c573534b4ec4c",
+    "work/engine-late-20261208/release-tools/create_capsules.py": "a1291d8940127e824b3c4748494ae7b8ee844dba652238303664b1448a829081",
+    "work/engine-late-20261208/release-tools/publish.template.yml": "186e7903379fcc42cb72b8a88bc74309df7767ecc01c445266e64ef9bc099f36"
+  },
+  "independentChecks": {
+    "reportSHA256": "a76894b53766752c6db6cdb7fcc6b4604c253798df1f0b09c0bc6b2be627ca99",
+    "testSourceSHA256": "0a438f20aba442c9b4e8f936dd684d295023eb391f26c1ac6ad16f31bd9bd540",
+    "passed": true,
+    "checks": 71
+  },
+  "ownerTemplateChecksSHA256": "a32d73700366a9d856baa9923cc46d4a8a731f32103c05592cf7c7f92392473d",
+  "derivationReportSHA256": "b9075f7732894b7764844120dfcc1e06bc9e2cacf399cbf0880806f776d4292e",
+  "baseVersion": "2.4.2",
+  "baseAPK_SHA256": "bfa73b587658a8cba06c7b3a04941eb5733e013d3c426555ac14fe9a4ff7770f",
+  "baseAPKBytes": 374783213,
+  "releaseVersion": "2.4.3",
+  "versionCode": 97,
+  "expectedAPKs": {
+    "full": {
+      "reportSHA256": "2198c13abae82e40a385cccc0aeaf63d9e801ff805fe189b3b8552b10425c40a",
+      "APK_SHA256": "b5c6f4ab04ee4e341cadcdb9c397a53315a3acdc10baf9f705470b56af1086ae",
+      "APKBytes": 374865217,
+      "identitySource": "parent supplied expected values crosschecked with small build report; APK body not read by this review"
+    },
+    "compat": {
+      "reportSHA256": "66a773d60de6eb5167792ace67d426538593c57ec065a433848f60a287e45d28",
+      "APK_SHA256": "34b1b59168d76be4f69ec1e708392e5935757f7452abbe5c6d58e0861401d066",
+      "APKBytes": 374799681,
+      "identitySource": "parent supplied expected values crosschecked with small build report; APK body not read by this review"
+    }
+  },
+  "entryPolicy": {
+    "fullModified": [
+      "AndroidManifest.xml",
+      "lib/arm64-v8a/librrpshadows.so",
+      "lib/armeabi-v7a/librrpshadows.so"
+    ],
+    "compatModified": [
+      "AndroidManifest.xml"
+    ],
+    "added": [
+      "assets/render-upgrade-243/feature.json"
+    ],
+    "allOtherBaseEntriesBytePreservedByValidator": true,
+    "all15DEXPreservedByValidator": true,
+    "CacheGatePreservedByAllDEXEquality": true,
+    "cacheGeneration": 23,
+    "immutableResourceRelease": "russia-rp-v2.4.0",
+    "resourceSHA256": "bcdd5d09c4e4916665bb486023d5605b775815df85197e007df11b5461215854",
+    "UI_Game_MP_RendererPreservedByValidator": true,
+    "compatRetains242NativeLibraries": true,
+    "ownELFExportPolicy": "renderer6 exact exports, scene3 exact JNI exports; bothABIs LOAD >=16KiB"
+  },
+  "requiredCanonicalEvidence": [
+    "apk243-static-independent-qualification.json",
+    "gradient-version-independent-qualification.json",
+    "sampler-bridge-independent-qualification.json",
+    "sampler-component-independent-qualification.json"
+  ],
+  "publicationPolicy": {
+    "freezeSubstitutionCount": 8,
+    "perPartMaximumBytes": 384000,
+    "zstdFrameMaximumBytes": 33554432,
+    "APKOutputMaximumBytes": 536870912,
+    "decoderWindowMaximumBytes": 536870912,
+    "sameCertificateSHA256": "464b211cf1e45291464d5cc8454a0e322e615b62744c47bf2a6cf533aa362939",
+    "officialV2SignatureVerificationRequired": true,
+    "sourceEncryptedAndExactHashRequired": true,
+    "sourcePrivateKeyIncludedRequired": false,
+    "sourceKeyUploadedRequired": false,
+    "resourceReuploadAllowed": false,
+    "workflowOrder": [
+      "reconstruct exact signed APKs + source metadata verification",
+      "explicit tag POST bound to GITHUB_SHA",
+      "create verify-tag draft prerelease",
+      "bounded tag resolution to GITHUB_SHA",
+      "verify all16 draft asset names sizes SHA256 digests",
+      "publish draft=false"
+    ],
+    "expectedReleaseAssetCount": 16,
+    "tagResolverMaximumObjectSteps": 5,
+    "overwriteFlagsPresent": false,
+    "capsulePythonReadChunkBytes": 1048576,
+    "capsuleDecodedAPKMaterialized": false,
+    "capsuleDecodeMemoryArgument": "--memory=512MB"
+  },
+  "findings": [
+    {
+      "id": "R243-DERIVE-NUMERIC-LIMIT",
+      "severity": "low",
+      "status": "resolved_in_reviewed_pins",
+      "description": "Broad242\u2192243 substitution incidentally changed decoderKiB524288\u2192524388. Owner restored524288 and made deterministic derivation protect it. Explicit frame512MiB check had already prevented oversized frames.",
+      "resolvedGeneratorSHA256": "536a771136a475bfe89fa263723d29e917c39b081f2eb7537d7f844e42907c81",
+      "resolvedCapsuleSHA256": "a1291d8940127e824b3c4748494ae7b8ee844dba652238303664b1448a829081"
+    },
+    {
+      "id": "R243-QA-TOP-SCOPE",
+      "severity": "medium",
+      "status": "resolved_in_reviewed_pins",
+      "description": "Immutable aggregate uses qualificationScope while derived helpers initially expected scope. Both prepare and reconstruction now read qualificationScope; per-evidence row scope remains unchanged.",
+      "reconstructSHA256": "12bd054d1276f42767f6ed72ffdd12fcffe17b3b274c589253f0214098bf142d",
+      "prepareSHA256": "7380663fe34dfcfcf6dd1378204ef38219fd3a18e8fda0f8469c573534b4ec4c"
+    },
+    {
+      "id": "R243-CLI-MEMORY-UNITS",
+      "severity": "medium",
+      "status": "resolved_in_reviewed_pins",
+      "description": "PinnedCLI bare-M512 parses512bytes despite misleading short help. Patch-mode raised limit only to baseline dictionary size, smaller than full output frame window. Explicit--memory=512MB now supplies the intended512MiB limit. Real tiny-fixture positive and wrong-count/digest negatives pass on the final helper.",
+      "capsuleSHA256": "a1291d8940127e824b3c4748494ae7b8ee844dba652238303664b1448a829081",
+      "primarySource": "https://github.com/facebook/zstd/blob/v1.5.7/programs/zstdcli.c#L319-L355"
+    }
+  ],
+  "actualStagedReconstructionPerformed": false,
+  "actualGitHubWorkflowRunVerified": false,
+  "publicationPerformed": false,
+  "APKFilesOpenedByThisReview": 0,
+  "wholeAPKBuffers": 0,
+  "helperFilesModifiedByReviewer": false,
+  "sourceArchiveDecryptedByThisReview": false,
+  "appInstallationVerified": false,
+  "actualGameCallerVerified": false,
+  "physicalGameFrameVerified": false,
+  "physicalPhoneFPSMeasured": false,
+  "limits": [
+    "Source/template review,68 finite descriptor/AST/workflow checks and3 actual pinnedCLI streaming calls using only a32KiB synthetic base/46KiB target.",
+    "APK official CLI/static artifact verification belongs to its separate canonical seal.",
+    "Actual staged reconstruction must separately pass before publication; final substitutions must bind both explicit APK hashes, encrypted source, aggregateQA and exactly four canonical seals.",
+    "Encrypted-source content/decryption/secret exclusion are verified by publisher and independent backup workflow, not repeated here.",
+    "No physical Game, phone, package installation, native GL call-site activation or FPS claim."
+  ],
+  "reviewSealScriptSHA256": "366e8f00c15570dd131745cf1d2ca685b96ee192be9322b7e863ef486ed62f58"
+}

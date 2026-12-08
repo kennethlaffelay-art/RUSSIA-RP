@@ -1,0 +1,114 @@
+{
+  "schema": "rrp-late-sampler-core-build-v1",
+  "passed": true,
+  "sourcePins": {
+    "sampler_core.h": "75746da6c059e7d1376d31a3dcd61bd3c4a91932f50905fb82766b5cf24a6ee8",
+    "sampler_core.cpp": "245b3b0e4a2eeb19c19a32f9e1ae9443354f33fbfa660da19de03c26ae21123f",
+    "test_exports.cpp": "d9e107ada4edb2eb479e88b5d298ca1683817f5f1d8c55cf7ba1c9536cccddfa",
+    "build_core.py": "b311ed73634a90c847cc3b9a046acb7c24084dbaa7b1bedd019d0c01196146f0"
+  },
+  "artifacts": {
+    "sampler_core-arm64-v8a.o": {
+      "sha256": "9d08261111a8d782c16c5a261bf673e1f121691523d37700e7586002feeb81b7",
+      "bytes": 3080
+    },
+    "sampler_core-armeabi-v7a.o": {
+      "sha256": "a65d2583a282b36b9ae96b16a09834d9e3812593e98f75e34f275a8314f3472f",
+      "bytes": 2836
+    },
+    "sampler_core.obj": {
+      "sha256": "426a8002eec433392fed57a4f4621ba08584a48d27a908c1612030114207ff29",
+      "bytes": 2756
+    },
+    "sampler_test.dll": {
+      "sha256": "ac47ac17c9d9ce314295db95116154d158a4aa2487eec5d3fe23f91de79e639c",
+      "bytes": 3584
+    },
+    "test_exports.obj": {
+      "sha256": "afba53dc3a5ea4d8507d68bb28746eb308d67a53028084dc5ef52531459770ab",
+      "bytes": 912
+    }
+  },
+  "commands": [
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe",
+      "--target=x86_64-pc-windows-msvc",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-fno-stack-protector",
+      "-c",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-late-20261208\\sampler\\sampler_core.cpp",
+      "-o",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-late-20261208\\sampler\\sampler_core.obj"
+    ],
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe",
+      "--target=x86_64-pc-windows-msvc",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-fno-stack-protector",
+      "-c",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-late-20261208\\sampler\\test_exports.cpp",
+      "-o",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-late-20261208\\sampler\\test_exports.obj"
+    ],
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\ld.lld.exe",
+      "-flavor",
+      "link",
+      "/dll",
+      "/noentry",
+      "/nodefaultlib",
+      "/machine:x64",
+      "/out:C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-late-20261208\\sampler\\sampler_test.dll",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-late-20261208\\sampler\\sampler_core.obj",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-late-20261208\\sampler\\test_exports.obj"
+    ],
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe",
+      "--target=aarch64-linux-android21",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-fno-stack-protector",
+      "-fPIC",
+      "-fvisibility=hidden",
+      "-c",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-late-20261208\\sampler\\sampler_core.cpp",
+      "-o",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-late-20261208\\sampler\\sampler_core-arm64-v8a.o"
+    ],
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe",
+      "--target=armv7a-linux-androideabi21",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-fno-stack-protector",
+      "-fPIC",
+      "-fvisibility=hidden",
+      "-c",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-late-20261208\\sampler\\sampler_core.cpp",
+      "-o",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-late-20261208\\sampler\\sampler_core-armeabi-v7a.o"
+    ]
+  ],
+  "compilerSHA256": "b6845879b76d45704bb805178b358f41c1d8562f1f8603256700e752869bceab",
+  "linkerSHA256": "f6ac5b7aabb1798955fefe126b1604c949c0d8c135741e3a7cbf06e1b37cfb51",
+  "AndroidProof": "compile-only portable core; no installed hook/nativeGame execution",
+  "hostDLLUsesCRT": false
+}

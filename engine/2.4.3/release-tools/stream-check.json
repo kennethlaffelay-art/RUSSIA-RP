@@ -1,0 +1,27 @@
+{
+  "schema": "rrp-capsule-streaming-fixture-v1",
+  "helperSHA256": "7f43002681ed43fdec9bade8e1c6d34554fb232419b02ff272c80c639a2d4199",
+  "CLI_SHA256": "8076aae03feac7c66b319579e82172eed168deed2a3f25e5e2d3c60f55e84111",
+  "baseBytes": 32768,
+  "targetBytes": 46784,
+  "frameBytes": 47,
+  "cases": [
+    {
+      "name": "actual-pinned-cli-bounded-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "wrong-byte-bound",
+      "refused": true
+    },
+    {
+      "name": "wrong-digest",
+      "refused": true
+    }
+  ],
+  "passed": true,
+  "largeAPKMaterialized": false,
+  "limits": [
+    "Synthetic small data exercises actual pinned CLI streaming arguments and hash/count failure. Full signedAPK roundtrip is performed separately by parent."
+  ]
+}

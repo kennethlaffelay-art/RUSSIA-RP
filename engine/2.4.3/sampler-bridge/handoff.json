@@ -1,0 +1,91 @@
+{
+  "schema": "rrp-late-sampler-bridge-handoff-v1",
+  "state": "source-frozen-awaiting-parent-integration-and-independent-review",
+  "baseVersion": "2.4.2",
+  "productionHooksInstalledByThisAgent": 0,
+  "files": {
+    "sampler_bridge.cpp": {
+      "sha256": "1d53952b1d4e5af4a4c43237263d8810005ad4b3b783f7c357d72e6f2ba2091d",
+      "bytes": 10804
+    },
+    "sampler_bridge.h": {
+      "sha256": "cd9deac1f5ce801c6d4645825df2d9dd007c4d9f41d84c7fd557d1731bb1663b",
+      "bytes": 513
+    },
+    "sampler_dispatch.h": {
+      "sha256": "ef9371e8195254880d30c74d19dd3f97b7bc7f7e47a1af9807411a03042aa32e",
+      "bytes": 795
+    },
+    "publish_guard.h": {
+      "sha256": "2dfb6ac784248d6d2ef630c87f8bae75538d7663f2e01f96f057c7d093afad13",
+      "bytes": 1841
+    },
+    "bridge_platform.h": {
+      "sha256": "342152d5f3d5a090719c7c78be5dc188a5a72d407bc8a7c525fca0c320635d01",
+      "bytes": 10903
+    },
+    "sha256.h": {
+      "sha256": "559a1513ddbb580e6f5c0452147cb339e9a43ff156aef26c9336140e1ec6118d",
+      "bytes": 2793
+    },
+    "transport-vm.json": {
+      "sha256": "a388d9960c49b06affb09a01b57067bd88a6ab14577c9c75620ccf51a7506d89",
+      "bytes": 22528
+    },
+    "adapter-vm.json": {
+      "sha256": "1064746c08101c43ff267e01b198e1e41272a4fef2faff113e20026428b07ab1",
+      "bytes": 18008
+    },
+    "compile-check.json": {
+      "sha256": "0b948391b7c7227e50dc8ac69fd11589162dd59482d29ba5e051a4d00c9ad29f",
+      "bytes": 2562
+    },
+    "native-inventory.json": {
+      "sha256": "f6582a5166003050ebc3b02ac91a05cdd588d34540fc51f0fcd3823fd2dfa298",
+      "bytes": 237709
+    },
+    "sampler-direct-calls.json": {
+      "sha256": "f7764bcbb28a890d4e0d26eb1cbb6d7038e7dc171a86f5164e700ed8612547ae",
+      "bytes": 10060
+    },
+    "CONTRACT.ru.txt": {
+      "sha256": "16c1a56a0a8151d8e359219794050dc28b7920e327467e1de0093b63e3b61346",
+      "bytes": 7415
+    }
+  },
+  "coreSource": {
+    "sampler_core.h": "75746da6c059e7d1376d31a3dcd61bd3c4a91932f50905fb82766b5cf24a6ee8",
+    "sampler_core.cpp": "245b3b0e4a2eeb19c19a32f9e1ae9443354f33fbfa660da19de03c26ae21123f"
+  },
+  "API": [
+    "bool rrp_sampler_bridge::install()",
+    "void rrp_sampler_bridge::disable() noexcept",
+    "std::string rrp_sampler_bridge::installationStats()"
+  ],
+  "productionSources": [
+    "sampler_bridge.cpp",
+    "../sampler/sampler_core.cpp"
+  ],
+  "newGOTSlots": 1,
+  "newJNI": 0,
+  "newPublicExports": 0,
+  "forbiddenClaims": [
+    "UI/HUD exclusion",
+    "state resets after nonmip or disable",
+    "global native-aniso-cache coherence",
+    "Game/physical-phone runtime activation",
+    "performance/FPS improvement",
+    "arbitrary concurrent foreign patch safety"
+  ],
+  "qualification": {
+    "nativeTransportCases": 26,
+    "compiledAdapterCases": 44,
+    "actualGLDriverByThisAgent": false
+  },
+  "remainingParentGates": [
+    "Independent source/ownership review",
+    "Final linked ARM DT_NEEDED/new undefined imports and baseline native regression",
+    "Host EGL core and image-quality qualification receipt",
+    "Packaging and publication owned by parent only"
+  ]
+}

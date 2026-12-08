@@ -1,0 +1,74 @@
+Адаптивная анизотропия: отдельный кандидат поверх опубликованной 2.4.2
+
+Транспорт доказан по фактическим libGame.so обеих ABI. RQTexture::SetMipMode
+пишет opcode20; исходный RenderQueue::Process выбирает rqTextureMipMode.
+Потребитель сам выбирает scratch-unit5, связывает GL_TEXTURE_2D с именем
+текстуры и только затем вызывает MIN glTexParameteri. Применяется точный
+returnPC этого вызова: ARM64 0x265910; ARM32 canonical 0x1d03d0.
+Потребитель MIN: ARM64 RVA0x265860/220байт; ARM32 Thumb0x1d0351/160байт.
+
+Новый код не читает RQTexture или игровые объекты. Его единственная новая
+GOT-запись — Game glTexParameteri: ARM64 0x845ac8; ARM32 0x6735a4.
+MP GOT не меняется. Никаких новых команд очереди, Flush, ожиданий, world/HUD
+хуков, GL bind, потребления glGetError, texture/context ID registry или capcache.
+
+Установка: rrp_sampler_bridge::install() после загрузки Game/MP/EGL/GLES.
+Подключить sampler_bridge.cpp и ../sampler/sampler_core.cpp, C++17, EGL/GLESv2/dl.
+Новых JNI или публичных C-экспортов нет. Stats: installationStats(); disable()
+останавливает следующие дополнительные записи; resident forwarding hook остаётся.
+Старую опубликованную 2.4.2 этот изолированный каталог не изменяет.
+
+Файлы Game и MP проверяются целиком по SHA256 исходного опубликованного APK.
+Адрес, размер и все байты consumer сверяются с этим файлом и живой памятью.
+Отдельно проверяются точные GOT RVAs и владельцы всех EGL/GLES callback.
+Displaced original обязан совпасть с настоящим export загруженного libGLESv2.
+Связанные Game glTexParameterf/glBindTexture/glActiveTexture должны также
+указывать на исходные libGLESv2 exports. Preexisting foreign hook — отказ.
+RTLD_NOLOAD не загружает новые модули. Library handles сохраняются до выхода.
+
+Original вызывается первым и ровно один раз. Inactive/foreign/reentrant passthrough
+читает только atomic original; immutable API доступен после acquire active=true. Неизвестный caller, рекурсия,
+disable, другой target/pname/не-mip параметр — только original. Для доказанного
+MIN caller guarded getCurrentContext уже после original повторно проверяет
+consumer bytes, собственный GOT slot и связанные callback slots. Нарушение
+останавливает новые extra GL queries/writes. Это проверка стабильного native
+модуля, а не исключающая lease против произвольного конкурентного code patch.
+Registry mutex не удерживается ни в original, ни в EGL/GL callbacks.
+
+Core проверяет текущий EGL context, GLES version, точный extension token,
+конечный max>=2, фактическое ненулевое GL_TEXTURE_BINDING_2D; на ES3 требует
+GL_SAMPLER_BINDING==0 на текущем unit. Никаких выводов о будущих draw units
+или чужих sampler objects. Новое значение min(4,max). Если текущее aniso уже
+не меньше цели (например8), параметр не понижается и новая запись не делается.
+Недопустимое/неопределённое текущее значение приводит к пропуску.
+
+Это mip-TRIGGER policy: изменённое per-texture состояние сохраняется после
+перехода MIN в nonmip и после disable. Обратная запись1 не делается без доказанного
+владения. UI-текстуры специально не исключены; игровых категорий feature не знает.
+Нативные MIN/wrap/bind caches остаются нетронутыми; native requested-aniso cache
+отдельный. Поздняя штатная Aniso-команда может перезаписать нашу настройку.
+Унаследованный Game содержит также sectionless executable aniso rewrite thunk;
+его существующие8x/16x режимы не являются новым результатом этого кандидата.
+Новый direct system glTexParameterf не проходит через тот private native thunk.
+
+SetMipMode сравнивает effective mode с native cache. При mipflagtrue он всегда
+выбираетmode2. В контрольных1000 вызовах на одной текстуре отправлена1команда,
+а не1000. Создание текстуры реально устанавливает modecache0. Изменения mode,
+новые текстуры или сторонние команды могут увеличить частоту. Capability queries
+делаются заново на каждом подходящем MIN событии; FPS/живую стоимость не измеряли.
+
+Публикация указателя ограничена одной неисполняемой GOT страницей. CAS не
+заменяет чужой callback. При ошибке восстановления защиты предпринимаются
+CAS-откат только своего hook и повторное восстановление. Если ОС снова отказала,
+stats явно сообщают finalRestored:false; полный откат не заявляется. Ранее
+опубликованный forwarding wrapper и captured original остаются резидентными.
+
+Проверки: finite original-CPU transport26 cases; real compiled adapter44 cases
+(26 caller/TLS/typed forwarding/ownership +18 injected publication faults), обе
+ABI. EGL/GL/OS в этих VM — явные stubs. Фактический драйвер/качество sampler_core
+квалифицируются отдельным host-EGL отчётом. Никакого запущенного Game кадра,
+установки hook на телефоне, FPS или всеобщей совместимости это не доказывает.
+
+Спецификация EXT: https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_filter_anisotropic.txt
+Параметр независим от MIN/MAG и может влиять на nonmip sampling. Sampler object
+при наличии имеет приоритет; большая анизотропия может уменьшить скорость фильтрации.

@@ -1,0 +1,61 @@
+{
+  "schema": "rrp-render243-template-checks-v1",
+  "pythonSyntaxFiles": 4,
+  "checks": [
+    {
+      "name": "unfrozen-main",
+      "refused": true,
+      "reason": "Final reviewed APK/source pins are not frozen; reconstruction refused"
+    },
+    {
+      "name": "invalid-profile-allowlist",
+      "refused": true,
+      "reason": "243 profile entry allowlist differs"
+    },
+    {
+      "name": "component-static-qa-without-install-claims",
+      "accepted": true
+    },
+    {
+      "name": "unverified-install-claim",
+      "refused": true,
+      "reason": "243 component/static-only QA scope differs"
+    },
+    {
+      "name": "false-app-update-claim",
+      "refused": true,
+      "reason": "Unverified243 installation cannot claim a passed app update"
+    },
+    {
+      "name": "missing-seal",
+      "refused": true,
+      "reason": "QA evidence count differs"
+    },
+    {
+      "name": "foreign-native-binding",
+      "refused": true,
+      "reason": "QA/scene artifact binding differs"
+    },
+    {
+      "name": "empty-scope",
+      "refused": true,
+      "reason": "243 component/static-only QA scope differs"
+    },
+    {
+      "name": "wrong-base",
+      "refused": true,
+      "reason": "243QA identity/scope differs"
+    }
+  ],
+  "sourceSHA256": {
+    "reconstruct_release.py": "12bd054d1276f42767f6ed72ffdd12fcffe17b3b274c589253f0214098bf142d",
+    "prepare_publication.py": "7380663fe34dfcfcf6dd1378204ef38219fd3a18e8fda0f8469c573534b4ec4c",
+    "create_capsules.py": "a1291d8940127e824b3c4748494ae7b8ee844dba652238303664b1448a829081",
+    "publish.template.yml": "186e7903379fcc42cb72b8a88bc74309df7767ecc01c445266e64ef9bc099f36"
+  },
+  "testSourceSHA256": "8839b9cc9646449079d785f82cce8b0a4a123df8cbedcc9fd1b5c0b37f475a75",
+  "passed": true,
+  "limits": [
+    "Inactive templates and synthetic in-memory descriptors only. No signed243 APK recovery, source encryption, device installation, Git write or publication was performed."
+  ]
+}

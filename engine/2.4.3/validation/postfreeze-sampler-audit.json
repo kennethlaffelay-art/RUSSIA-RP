@@ -1,0 +1,171 @@
+{
+  "schema": "rrp-243-postfreeze-sampler-audit-v1",
+  "status": "passed-with-diagnostic-limitation",
+  "createdUTC": "2026-12-08T17:51:56.611353+00:00",
+  "scope": "Read-only exact frozen source and existing native CPU transport/adapter evidence audit of sampler hotpath costs, ARM calling convention and publication; no repeated VM/GL/installation tests.",
+  "sourceBinding": {
+    "work/engine-late-20261208/sampler/sampler_core.h": "75746da6c059e7d1376d31a3dcd61bd3c4a91932f50905fb82766b5cf24a6ee8",
+    "work/engine-late-20261208/sampler/sampler_core.cpp": "245b3b0e4a2eeb19c19a32f9e1ae9443354f33fbfa660da19de03c26ae21123f",
+    "work/engine-late-20261208/sampler-bridge/sampler_bridge.cpp": "1d53952b1d4e5af4a4c43237263d8810005ad4b3b783f7c357d72e6f2ba2091d",
+    "work/engine-late-20261208/sampler-bridge/sampler_bridge.h": "cd9deac1f5ce801c6d4645825df2d9dd007c4d9f41d84c7fd557d1731bb1663b",
+    "work/engine-late-20261208/sampler-bridge/publish_guard.h": "2dfb6ac784248d6d2ef630c87f8bae75538d7663f2e01f96f057c7d093afad13",
+    "work/engine-late-20261208/sampler-bridge/bridge_platform.h": "342152d5f3d5a090719c7c78be5dc188a5a72d407bc8a7c525fca0c320635d01",
+    "work/engine-late-20261208/sampler-bridge/sampler_dispatch.h": "ef9371e8195254880d30c74d19dd3f97b7bc7f7e47a1af9807411a03042aa32e",
+    "work/engine-late-20261208/sampler-bridge/probe_transport.py": "f4b0225ae8c47efe04fdb10d103897301d699cc3c7184761d3f4a051e9bd9bc5",
+    "work/engine-late-20261208/integration/scene_dispatch.cpp": "e2b672924adec8e1d8f37eee56dc122f348af639633bf9df3bc33223c0a94f1e",
+    "work/engine-late-20261208/build_scene.py": "ad63cd8ef706e394d168f5dc40e65c6cf8d42ca7cd9124c193224db7539b7b02",
+    "work/engine-late-20261208/validation/write_postfreeze_sampler_audit.py": "f3bf384086ee8228f3318ab16ddafe7abd30df5747ab830964419d4bdf5287df"
+  },
+  "artifactBinding": {
+    "sampler-bridge/transport-vm.json": {
+      "path": "work/engine-late-20261208/sampler-bridge/transport-vm.json",
+      "sha256": "a388d9960c49b06affb09a01b57067bd88a6ab14577c9c75620ccf51a7506d89",
+      "bytes": 22528
+    },
+    "sampler-bridge/adapter-vm.json": {
+      "path": "work/engine-late-20261208/sampler-bridge/adapter-vm.json",
+      "sha256": "1064746c08101c43ff267e01b198e1e41272a4fef2faff113e20026428b07ab1",
+      "bytes": 18008
+    },
+    "sampler-bridge/native-inventory.json": {
+      "path": "work/engine-late-20261208/sampler-bridge/native-inventory.json",
+      "sha256": "f6582a5166003050ebc3b02ac91a05cdd588d34540fc51f0fcd3823fd2dfa298",
+      "bytes": 237709
+    },
+    "build/scene-build-report.json": {
+      "path": "work/engine-late-20261208/build/scene-build-report.json",
+      "sha256": "704cdb997ec940ece2498737b41caf15ae46d0f7cad2105a09f56478a4684b1e",
+      "bytes": 7063
+    },
+    "validation/qualification/sampler-bridge-independent-qualification.json": {
+      "path": "work/engine-late-20261208/validation/qualification/sampler-bridge-independent-qualification.json",
+      "sha256": "38b39d35f82b36de12b2f27497331eb214803629dae434ec25239de3af07e01c",
+      "bytes": 16391
+    }
+  },
+  "novelFunctionalBlockerFound": false,
+  "runtimeModified": false,
+  "qaOrSealsModified": false,
+  "diagnosticFinding": {
+    "severity": "diagnostic-nonblocking",
+    "field": "lastCoreReason",
+    "behavior": "The native consumer follows its qualified MIN call with MAG=LINEAR through the same Game glTexParameteri slot at a different caller PC. Passthrough writes Ineligible into lastCoreReason, usually hiding the immediately preceding Applied/MissingExtension/etc result.",
+    "evidence": {
+      "arm64-v8a": {
+        "canonicalMinimumReturnPC": "0x265910",
+        "minimumThenForeignMAGExamples": 7,
+        "cachedFrequencyEvidence": [
+          {
+            "mipFlag": 0,
+            "producerCalls": 1000,
+            "requestedModes": "constant2",
+            "commandsEnqueued": 1,
+            "bytesEnqueued": 16,
+            "passed": true
+          },
+          {
+            "mipFlag": 1,
+            "producerCalls": 1000,
+            "requestedModes": "0,1,2 cycling",
+            "commandsEnqueued": 1,
+            "bytesEnqueued": 16,
+            "passed": true
+          }
+        ],
+        "initialTextureModeCache": [
+          {
+            "nativeBoolArgument": 0,
+            "storedMipFlag": 0,
+            "initialModeCache": 0,
+            "passed": true
+          },
+          {
+            "nativeBoolArgument": 1,
+            "storedMipFlag": 1,
+            "initialModeCache": 0,
+            "passed": true
+          }
+        ]
+      },
+      "armeabi-v7a": {
+        "canonicalMinimumReturnPC": "0x1d03d0",
+        "minimumThenForeignMAGExamples": 7,
+        "cachedFrequencyEvidence": [
+          {
+            "mipFlag": 0,
+            "producerCalls": 1000,
+            "requestedModes": "constant2",
+            "commandsEnqueued": 1,
+            "bytesEnqueued": 12,
+            "passed": true
+          },
+          {
+            "mipFlag": 1,
+            "producerCalls": 1000,
+            "requestedModes": "0,1,2 cycling",
+            "commandsEnqueued": 1,
+            "bytesEnqueued": 12,
+            "passed": true
+          }
+        ],
+        "initialTextureModeCache": [
+          {
+            "nativeBoolArgument": 0,
+            "storedMipFlag": 0,
+            "initialModeCache": 0,
+            "passed": true
+          },
+          {
+            "nativeBoolArgument": 1,
+            "storedMipFlag": 1,
+            "initialModeCache": 0,
+            "passed": true
+          }
+        ]
+      }
+    },
+    "effect": "Filtering and original forwarding remain unchanged. Applied/skipped/ownershipFailures counters remain primary; lastCoreReason describes the latest hook entry, not the latest qualified MIN attempt.",
+    "decision": "Parent accepted as documented limitation; no frozen runtime edit."
+  },
+  "hotpathCostModel": {
+    "method": "Source path enumeration, consistent with existing compiled adapter extraQueries=7 on eligible ES3; not timing measurements.",
+    "eligibleES3": {
+      "originalParameteriCalls": 1,
+      "eglCurrentContextCalls": 1,
+      "additionalGLReadQueries": 6,
+      "additionalGLWritesWhenBelowTarget": 1,
+      "additionalGLWritesWhenAlreadySufficient": 0
+    },
+    "eligibleES2SyntheticOnly": {
+      "originalParameteriCalls": 1,
+      "eglCurrentContextCalls": 1,
+      "additionalGLReadQueries": 5,
+      "additionalGLWritesAtMost": 1
+    },
+    "ownedMetadataChecksPerEligibleAttempt": {
+      "fullConsumerBytesCompared": {
+        "armeabi-v7a": 160,
+        "arm64-v8a": 220
+      },
+      "ownedAndRelatedGOTAtomicReads": 4
+    },
+    "perEventCPUWork": "Version parsing and up to two bounded passes over the extension string, plus atomic counters and TLS lookup. No capability/texture-ID cache, registry lock, file I/O, module hashing, explicit bind, or glGetError in the qualified hook path.",
+    "costRisk": "Driver queries may have nontrivial vendor-dependent cost; native same-object mode cache suppresses controlled repeated commands, but no actual material distribution/frame frequency or CPU/GPU timing is measured.",
+    "disabledForeignPath": "Original still runs once, with metadata/counter/TLS overhead. Resident forwarding after disable is deliberately not zero-cost. First thread-local access may require runtime TLS allocation, which the VM explicitly stubs."
+  },
+  "ABIAndPublicationReview": [
+    "ARM32 canonical return-PC removes Thumb bit; ARM64 return-PC is exact. Existing actual compiled-hook VM tests execute typed integer forwarding and TLS recursion on both ABIs.",
+    "Static ARM32 core disassembly passes glTexParameterf float bits in r2 under Android base AAPCS; ARM64 uses s0 with target/pname w0/w1. Same typed C++ function-pointer signature is retained in the final build.",
+    "Inactive entry reads neither minimumReturn nor immutable API; passthrough uses atomic-acquired original. Active release/acquire publishes immutable metadata before qualified reads.",
+    "GOT compare-exchange only publishes or rolls back its own pointer; original is prepared before publication. A failed restoration remains explicit and a once-observed wrapper is never reinitialized.",
+    "The native ELF/PLT boundary is not a formal arbitrary weak-memory or foreign-writer exclusion proof; module lifetime and conforming resident driver assumptions remain explicit."
+  ],
+  "functionalLimits": [
+    "Texture state is changed only on eligible native MIN events; creation/cache suppression or later native anisotropy commands can prevent or overwrite a requested value. This is not a per-frame universal 4x enforcement.",
+    "Texture anisotropy persists through nonmip filters and disable. Scratch-unit sampler guard says nothing about sampler objects subsequently bound on draw units; no UI/HUD role exclusion is claimed."
+  ],
+  "limits": [
+    "No VM rerun, actual Android/ES2 driver, Game hook activation, physical phone, FPS, latency or live production workload was tested in this audit.",
+    "Static disassembly observation is ABI evidence, not execution against an Android driver; existing driver and native VM receipts retain their separate scopes."
+  ]
+}

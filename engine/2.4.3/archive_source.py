@@ -1,0 +1,61 @@
+"""Append-only recovery archive of this stage, excluding credentials and VMs."""
+from pathlib import Path
+import argparse,base64,configparser,datetime,hashlib,json,zipfile
+R=Path(__file__).resolve().parent;W=R.parents[1]
+def sha(b):return hashlib.sha256(b).hexdigest()
+def sha_file(p):
+ h=hashlib.sha256()
+ with p.open('rb')as f:
+  for b in iter(lambda:f.read(1048576),b''):h.update(b)
+ return h.hexdigest()
+
+def main():
+ ap=argparse.ArgumentParser();ap.add_argument('--label',choices=('wip','candidate','final'),required=True);a=ap.parse_args()
+ stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+ private=Path.home()/'.codex/private/russia-rp-unified/engine-late-20261208';private.mkdir(parents=True,exist_ok=True)
+ target=private/('engine-243-'+a.label+'-'+stamp+'.zip');files={}
+ excluded={'avd','toolchain','__pycache__','emulator-home','backup','publication','capsules','staging'}
+ ext={'.py','.cpp','.h','.glsl','.vert','.frag','.java','.json','.txt','.diff','.map','.md','.toml','.yml','.yaml','.cjs'}
+ for p in R.rglob('*'):
+  rel=p.relative_to(R)
+  if not p.is_file()or p.is_symlink()or any(n in excluded for n in rel.parts):continue
+  if 'results'in rel.parts and(p.suffix not in('.json','.txt')or p.stat().st_size>1024**2):continue
+  if p.name in('source-checkpoint-public.json','SOURCE-CHECKPOINT.json'):continue
+  own_preview=rel.parts[0] in ('sampler','validation')
+  binary=p.suffix in('.so','.dex','.class')and(rel.parts[0]in('build','validation')or own_preview)
+  rendered=own_preview and p.suffix=='.png'
+  if p.suffix not in ext and not binary and not rendered:continue
+  b=p.read_bytes();assert len(b)<=16*1024**2,'Oversized recovery input: '+str(rel);files[rel.as_posix()]=b
+ files['toolchain/ndk.json']=(R/'toolchain/ndk.json').read_bytes()
+ assert sum(len(b)for n,b in files.items()if n.startswith(('sampler/','validation/'))and n.endswith('.png'))<=10*1024**2,'Preview image budget exceeded'
+ dep=R/'recovery-dependencies/manifest.json'
+ if dep.exists():
+  for row in json.loads(dep.read_text('utf8'))['files']:
+   p=R/row['bundledPath'];b=p.read_bytes();assert len(b)==row['bytes']and sha(b)==row['sha256'];files[row['bundledPath']]=b
+ cfg=configparser.ConfigParser();cfg.read(W/'work/unified-launch-20261206/server/private/maze-db.cfg',encoding='utf-8-sig')
+ ftp=json.loads((W/'work/unified-launch-20261206/server/private/maze-ftp.json').read_text('utf-8-sig'))
+ secrets=[cfg['client']['password'].strip('"\'').encode(),ftp['password'].encode()]
+ profile=Path.home()/'.codex/private/russia-rp-unified'
+ if (profile/'keystore.pass').exists():secrets.append((profile/'keystore.pass').read_bytes().strip())
+ if (profile/'renderer-source-aes256.key').exists():
+  k=(profile/'renderer-source-aes256.key').read_bytes();secrets += [k,k.hex().encode(),base64.b64encode(k)]
+ creds=profile/'miniapp-connect-20261208/pending-credentials.private.json'
+ if creds.exists():
+  d=json.loads(creds.read_text('utf8'));secrets += [s.encode()for s in list(d['keys'].values())+list(d['passwords'].values())]
+ for n,b in files.items():assert not any(s in b for s in secrets if len(s)>=5),'Secret canary: '+n
+ builds={}
+ for p in('full','compat'):
+  report=R/'build/game'/('243-'+p+'-build-report.json')
+  if not report.exists():assert a.label=='wip';continue
+  d=json.loads(report.read_text('utf8'));apk=Path(d['candidate']);assert sha_file(apk)==d['apkSHA256']and d['versionCode']==97
+  builds[p]={'name':apk.name,'bytes':apk.stat().st_size,'sha256':d['apkSHA256']}
+ if a.label!='wip':assert set(builds)=={'full','compat'}
+ manifest={'schema':'rrp-late-recovery-v1','createdUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':a.label+'_not_physical_Game_qualified','baseAPK_SHA256':'bfa73b587658a8cba06c7b3a04941eb5733e013d3c426555ac14fe9a4ff7770f','baseRecoveryURL':'https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/tag/russia-rp-v2.4.2','candidateAPKs':builds,'noSigningKeyOrMasterAESKeyIncluded':True,'secretCanaryPassed':True,'gameBridgeInstalled':False,'members':[{'path':n,'bytes':len(b),'sha256':sha(b)}for n,b in sorted(files.items())]}
+ with zipfile.ZipFile(target,'x',zipfile.ZIP_DEFLATED,compresslevel=6)as z:
+  for n,b in sorted(files.items()):z.writestr('work/engine-late-20261208/'+n,b)
+  z.writestr('RECOVERY-MANIFEST.json',json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+ for n,b in files.items():assert (R/n).read_bytes()==b,'Recovery input raced: '+n
+ with zipfile.ZipFile(target)as z:assert z.testzip()is None
+ report={'schema':'rrp-late-recovery-input-v1','privateZIP':str(target),'bytes':target.stat().st_size,'sha256':sha(target.read_bytes()),'members':len(files)+1,'allMembersVerified':True,'secretCanaryPassed':True,'keyIncluded':False,'plaintextUploaded':False}
+ out=R/'backup';out.mkdir(exist_ok=True);(out/('release-input-'+stamp+'.json')).write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report),flush=True)
+if __name__=='__main__':main()
