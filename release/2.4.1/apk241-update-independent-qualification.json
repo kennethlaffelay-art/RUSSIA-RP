@@ -1,0 +1,57 @@
+{
+  "schema": "rrp-apk241-update-independent-qualification-v1",
+  "status": "passed",
+  "createdUTC": "2026-12-08T03:25:14.277053+00:00",
+  "scope": "Actual signed2.4 to241full to241compat to241full Android update chain preserving targetUID and real frameworkSharedPreferences sentinel, without target Application/Game Activity startup.",
+  "appUpdate": {
+    "passed": true,
+    "sameAppUID": true,
+    "preferencesPreserved": true,
+    "forcedGameStart": false,
+    "clientActivityStarted": false,
+    "productionConnectionsAttempted": false
+  },
+  "chain": [
+    "2.4.0",
+    "2.4.1",
+    "2.4.1-compat",
+    "2.4.1"
+  ],
+  "UID": 10167,
+  "preferenceWitnessSHA256": "ac9397fc3e8c5168b9e6f003a76af3359235de9de40183992366fc77168a81b6",
+  "receipt": {
+    "file": "validation\\multi-directional-next\\apk241\\run-86cd3d4c\\report.json",
+    "sha256": "ca97df809f168523bbb6290cfee936ad554d431b623b031f9493e7fcc656658a"
+  },
+  "staticAPKIdentityReview": {
+    "file": "validation\\multi-directional-next\\apk241\\static-review.json",
+    "sha256": "78b80cdbd914c29a25a50e79c977963af2284500a4c3d0ba17535ad612cbd5e0"
+  },
+  "actualZIPByteAllowlistReview": {
+    "file": "validation\\multi-directional-next\\apk241\\byte-allowlist-review.json",
+    "sha256": "13ec320716df6decdc0033c9406a9d6c2795250c4ca0a62ae2146403c6601f7d"
+  },
+  "sourcePins": {
+    "validation\\multi-directional-next\\apk241\\run_chain.py": "37cc98e9424872b8aef93476dabdd95a2495ae1f1f92ed7c03675da904e1f17d",
+    "validation\\apk-chain\\PrefsProbe.java": "1144f36c4672abf9c17298c55e281dd64a53479e98a3fa9114974027fff436d4"
+  },
+  "artifactBinding": {
+    "RUSSIA-RP-2.4.0.apk": "58f3e090c686e0fd5fd80a790dd8bb697be34209b4d1e9e94c898d1e6e3cfbe6",
+    "RUSSIA-RP-2.4.1.apk": "471fbe86c84b62900803c6c08592abeecb887a3cee6c06c6222172b3764cec66",
+    "RUSSIA-RP-2.4.1-compat.apk": "769e394e627b5228071bca1f509084e3e3801906ded6312697ac7c8b399d3c76"
+  },
+  "observations": {
+    "noTargetPIDAtPostInstallAndPostProbeSnapshots": true,
+    "packageStoppedAtAllFourSnapshots": true,
+    "targetUIDNetworkSocketsAtFourSnapshots": 0,
+    "noActiveDefaultNetworkAtFourSnapshots": true,
+    "targetUIDIPv4IPv6RejectRulesDuringProbe": true
+  },
+  "all15DEXCacheUIGameMPRendererPreserved": true,
+  "physicalARMGameVerified": false,
+  "limits": [
+    "Preference proof is a newly seeded framework sentinel under targetUID with resources-only Context flags0, not player settings/startup migration.",
+    "forcedGameStart/clientActivityStarted/productionConnectionsAttempted are explicit harness actions; no complete syscall/background-receiver trace was taken. Offline networking rules and process/stopped/socket snapshots are recorded.",
+    "Owned emulator ARMv7 translation, not a physical phone/Game scene or crash-free gameplay guarantee."
+  ]
+}

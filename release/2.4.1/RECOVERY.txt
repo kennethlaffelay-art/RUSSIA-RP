@@ -1,0 +1,33 @@
+RUSSIA RP 2.4.1 / code95 — narrow recovery
+
+Baseline: public russia-rp-v2.4.0 / RUSSIA-RP-2.4.0.apk
+374443077 bytes / SHA25658f3e090c686e0fd5fd80a790dd8bb697be34209b4d1e9e94c898d1e6e3cfbe6.
+New full:374549657 bytes / SHA256471fbe86c84b62900803c6c08592abeecb887a3cee6c06c6222172b3764cec66.
+New compat:374443161 bytes / SHA256769e394e627b5228071bca1f509084e3e3801906ded6312697ac7c8b399d3c76.
+Same certificate464b211cf1e45291464d5cc8454a0e322e615b62744c47bf2a6cf533aa362939.
+
+The exact signed APKs are recovered from pinned2.4.0 plus bounded zstd parts.
+Reconstruction never signs, starts Game or changes the server. metadata.json
+binds all payload bytes, APK changes, QA evidence and encrypted source.
+Use the published reconstruct.py, pinned zstandard0.25.0 and official verifier
+in a NEW output directory. It rejects wrong base, existing outputs and any
+unexpected member change. All15DEX/cache/Game/MP/renderer/UI remain byte exact.
+
+Generation23 resource ZIP is unchanged and intentionally not duplicated:
+https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/russia-rp-v2.4.0/resources-bcdd5d09c4e4916665bb486023d5605b775815df85197e007df11b5461215854.zip
+33933648 bytes / SHAbcdd5d09c4e4916665bb486023d5605b775815df85197e007df11b5461215854.
+
+source.zip.enc is authenticated AES-256-GCM. Independent Python verification
+checks decryption, ZIP integrity and every member hash before publication.
+AES/signing keys and passwords are not included. The separate AES key remains
+in ~/.codex/private/russia-rp-unified/renderer-source-aes256.key.
+The source bundle includes hash-bound small build dependencies; SDK/NDK/JDK
+installations remain external, with pinned archive metadata.
+
+Full2.4.0 source/cache recovery remains independently available in release2.4.0.
+The2.4.1 source bundle references that immutable resource pack instead of copying
+33MB of unchanged data. GitHub source branch: codex/engine-upgrade-20261208.
+Final encrypted checkpoints and complete read-back receipts are also on Maze
+scriptfiles/rrp_backups. Running gamemode/config/database were not changed.
+
+No physical-phone Game frame/performance proof; before-HUD Game bridge OFF.
