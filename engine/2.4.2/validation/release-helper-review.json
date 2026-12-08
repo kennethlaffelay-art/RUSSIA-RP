@@ -1,6 +1,6 @@
 {
   "schema": "rrp-evening-release-helper-independent-review-v1",
-  "status": "passed-bounded-staged-review",
+  "status": "passed-published-release-closed",
   "reviewHistory": [
     {
       "sha256": "349fc1d4f5661c5517460e47d2ed923466b967822189e42a6981319efaecbbc4",
@@ -13,6 +13,14 @@
     {
       "sha256": "7072d13ebb36b5a8e68f95a7b7f317b142b82f768d3b61c2e9b9f7f7ca0935cb",
       "stage": "Final full+compat actual APK/signature/alignment review61checks before staged transport preparation."
+    },
+    {
+      "sha256": "0e43f9c1680874abf317032ad8f7c5edf975771f01f4ca98c1169dbf7a258ec5",
+      "stage": "Passed bounded staged review with actual GHA reconstruction still pending."
+    },
+    {
+      "sha256": "6fa6a46c8f4554211f25fbc05371b84de5f859dc6c4820c6c3dba65e461957aa",
+      "stage": "First successful published-source closure; following update makes historical pending wording explicit."
     }
   ],
   "resolvedFindings": [
@@ -344,14 +352,12 @@
       "detail": "Build receipt field all14OtherDEXPreserved is inherited wording; actual validator and byte comparison prove all15 DEX preserved. No DEX changed."
     }
   ],
-  "scope": "Read-only source/workflow/capsule contracts and actual signed compatibility APK validation with synthetic descriptor rejection cases. No helper/runtime/APK edits, publication, signing, production calls, or secret reads.",
-  "remaining": [
-    "Actual end-to-end reconstruction and final Git source-head/tag/uploaded asset checks on GitHub Actions before publication."
-  ],
+  "scope": "Independent local helper/APK/negative/staged review followed by actual successful GitHub Actions reconstruction, draft digest/tag verification and publication, plus exact release-commit Git/source/archive/native closure.",
+  "remaining": [],
   "limits": [
-    "No live Game or physical phone verification.",
-    "Template source/QA/full pins intentionally remain PENDING until owner freezes final evidence.",
-    "Cipher authentication requires the separately bound independent-decryption receipt; reconstruction does not contain a key."
+    "No live Game frame, physical phone/mobile GPU, FPS or temperature verification.",
+    "Compatibility installation remains unverified; actual installation/data-preservation coverage is2.4.1 to2.4.2 full only.",
+    "Remote publication and immutable-source identity were checked at the observed release commit; future availability is not promised."
   ],
   "actualFull": {
     "sha256": "bfa73b587658a8cba06c7b3a04941eb5733e013d3c426555ac14fe9a4ff7770f",
@@ -401,13 +407,6 @@
       }
     }
   },
-  "stagedReview": {
-    "path": "work/engine-evening-20261208/validation/staged-release-independent-review.json",
-    "bytes": 17725,
-    "sha256": "e19611c653fdf4780855a45dd339d22c0a96752c98b57792ecd9eb4887f0025c",
-    "checks": 196,
-    "actualEndToEndReconstructionOnGHAPending": true
-  },
   "currentReleaseHelperSHA256": {
     "work/engine-evening-20261208/validation/staged-release-review.py": "9f2ebd9ce6e3e5eee9a811362c96075e1d905897d17fc7c5c0a7fee49a374ed2",
     "work/engine-evening-20261208/release-tools/publication-manifest.json": "90206a5392e42d0765b364a29521efbb935801e514ae5b0318837a3e6333ca8a",
@@ -416,5 +415,123 @@
     "work/engine-evening-20261208/release-tools/reconstruct_release.py": "0eec7edbf8a08a56dacd904060e7890434d94e1d1f092a64c7bafdfed2d4d694",
     "work/engine-evening-20261208/release-tools/publish.template.yml": "7978c96d9c738fccbc2d3a063e3d19496e499cadee4d126d21f6af7684864e8b",
     "work/engine-evening-20261208/prepare_release_tools.py": "f5b304e755f6ccc82f3fb1ddaec842eb96d3dcede3d04cfb4c27eefeec3895a4"
+  },
+  "actualEndToEndReconstructionOnGHAPending": false,
+  "releaseSourceClosure": {
+    "path": "work/engine-evening-20261208/validation/release-source-closure.json",
+    "bytes": 21328,
+    "sha256": "be07d6334054522be615baf87c8e853a5c8002635557e3e034c2ec34fb2024e7"
+  },
+  "actualGHA": {
+    "runID": 48101849828,
+    "jobID": 147602987147,
+    "headCommit": "39805899e135743141d53a7f87a3a80d71cfdeb3",
+    "conclusion": "success",
+    "URL": "https://github.com/kennethlaffelay-art/RUSSIA-RP/actions/runs/48101849828",
+    "reconstructionStepPassed": true,
+    "draftDigestAndTagVerificationPassed": true,
+    "publishStepPassed": true,
+    "decodedJobLogSHA256": "14337e8b2586272a0ef96fe456ef6aeab4db99b5c45226a9311588588002b06d",
+    "reconstructionResult": {
+      "version": "2.4.2",
+      "versionCode": 96,
+      "profiles": {
+        "full": {
+          "strictPreservedEntries": 3270,
+          "all15DEXPreserved": true,
+          "allCachePreserved": true,
+          "cacheGeneration": 23,
+          "allBaseUIPreserved": true,
+          "baseUIEntries": 192,
+          "baseDEXEntries": 15,
+          "GameAndMultiplayerPreserved": true,
+          "rendererByteExact24": true,
+          "gameBridgeInstalled": false,
+          "ownLibraries": {
+            "lib/armeabi-v7a/librrpshadows.so": {
+              "sha256": "c103836bdb9c8fd79fc185aa3cf064aff005246ff632e4fef86652a9b2b956e2",
+              "elfMachine": 40,
+              "jniExports": [
+                "Java_com_russiarp_scene_ShadowBridge_disable",
+                "Java_com_russiarp_scene_ShadowBridge_getStatsJSON",
+                "Java_com_russiarp_scene_ShadowBridge_install"
+              ],
+              "loadAlignment": [
+                16384,
+                16384,
+                16384,
+                16384
+              ]
+            },
+            "lib/arm64-v8a/librrpshadows.so": {
+              "sha256": "c5f569fa39f5a4788c5e1eefa8f653147828e76ca637571c7a313917c77bbff0",
+              "elfMachine": 183,
+              "jniExports": [
+                "Java_com_russiarp_scene_ShadowBridge_disable",
+                "Java_com_russiarp_scene_ShadowBridge_getStatsJSON",
+                "Java_com_russiarp_scene_ShadowBridge_install"
+              ],
+              "loadAlignment": [
+                16384,
+                16384,
+                16384,
+                16384
+              ]
+            }
+          },
+          "apkSHA256": "bfa73b587658a8cba06c7b3a04941eb5733e013d3c426555ac14fe9a4ff7770f",
+          "apkBytes": 374783213,
+          "signatureV2Verified": true,
+          "certificateSHA256": "464b211cf1e45291464d5cc8454a0e322e615b62744c47bf2a6cf533aa362939"
+        },
+        "compat": {
+          "strictPreservedEntries": 3272,
+          "all15DEXPreserved": true,
+          "allCachePreserved": true,
+          "cacheGeneration": 23,
+          "allBaseUIPreserved": true,
+          "baseUIEntries": 192,
+          "baseDEXEntries": 15,
+          "GameAndMultiplayerPreserved": true,
+          "rendererByteExact24": true,
+          "gameBridgeInstalled": false,
+          "ownLibraries": {},
+          "apkSHA256": "d0d14738698147343513e7f7f7183db6df292034d0b0a0711bbe9abfe64fb3c3",
+          "apkBytes": 374566125,
+          "signatureV2Verified": true,
+          "certificateSHA256": "464b211cf1e45291464d5cc8454a0e322e615b62744c47bf2a6cf533aa362939"
+        }
+      },
+      "sourceBackup": {
+        "sha256": "33c10c9060eee317bddeaa888260ab29f34ca892d397d6aa1832e18b215ed76d",
+        "bytes": 2545296,
+        "authenticatedByPublisherRoundTrip": true,
+        "privateKeyIncluded": false
+      },
+      "resourceReference": {
+        "release": "russia-rp-v2.4.0",
+        "url": "https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/russia-rp-v2.4.0/resources-bcdd5d09c4e4916665bb486023d5605b775815df85197e007df11b5461215854.zip",
+        "bytes": 33933648,
+        "sha256": "bcdd5d09c4e4916665bb486023d5605b775815df85197e007df11b5461215854"
+      },
+      "gameBridgeInstalled": false,
+      "physicalARMGameVerified": false,
+      "resigned": false
+    }
+  },
+  "publishedRelease": {
+    "id": 473988575,
+    "url": "https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/tag/russia-rp-v2.4.2",
+    "draft": false,
+    "assets": 18,
+    "actualTagCommit": "39805899e135743141d53a7f87a3a80d71cfdeb3"
+  },
+  "historicalStagedReview": {
+    "path": "work/engine-evening-20261208/validation/staged-release-independent-review.json",
+    "bytes": 17725,
+    "sha256": "e19611c653fdf4780855a45dd339d22c0a96752c98b57792ecd9eb4887f0025c",
+    "checks": 196,
+    "actualEndToEndReconstructionOnGHAPending": true,
+    "scopeAtTime": "Historical pre-publication report; its pending flag was resolved by the actual successful GitHub Actions run recorded below."
   }
 }

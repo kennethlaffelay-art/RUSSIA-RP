@@ -21,10 +21,13 @@ def main():
   if not p.is_file()or p.is_symlink()or any(n in excluded for n in rel.parts):continue
   if 'results'in rel.parts and(p.suffix not in('.json','.txt')or p.stat().st_size>1024**2):continue
   if p.name in('source-checkpoint-public.json','SOURCE-CHECKPOINT.json'):continue
-  binary=p.suffix in('.so','.dex','.class')and rel.parts[0]in('build','validation')
-  if p.suffix not in ext and not binary:continue
+  own_preview=rel.parts[:2]==('research','host-preview')
+  binary=p.suffix in('.so','.dex','.class')and(rel.parts[0]in('build','validation')or own_preview)
+  rendered=own_preview and p.suffix=='.png'
+  if p.suffix not in ext and not binary and not rendered:continue
   b=p.read_bytes();assert len(b)<=16*1024**2,'Oversized recovery input: '+str(rel);files[rel.as_posix()]=b
  files['toolchain/ndk.json']=(R/'toolchain/ndk.json').read_bytes()
+ assert sum(len(b)for n,b in files.items()if n.startswith('research/host-preview/')and n.endswith('.png'))<=10*1024**2,'Preview image budget exceeded'
  dep=R/'recovery-dependencies/manifest.json'
  if dep.exists():
   for row in json.loads(dep.read_text('utf8'))['files']:
