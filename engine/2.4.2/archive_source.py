@@ -3,17 +3,23 @@ from pathlib import Path
 import argparse,base64,configparser,datetime,hashlib,json,zipfile
 R=Path(__file__).resolve().parent;W=R.parents[1]
 def sha(b):return hashlib.sha256(b).hexdigest()
+def sha_file(p):
+ h=hashlib.sha256()
+ with p.open('rb')as f:
+  for b in iter(lambda:f.read(1048576),b''):h.update(b)
+ return h.hexdigest()
 
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--label',choices=('wip','candidate','final'),required=True);a=ap.parse_args()
  stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
  private=Path.home()/'.codex/private/russia-rp-unified/engine-evening-20261208';private.mkdir(parents=True,exist_ok=True)
  target=private/('engine-242-'+a.label+'-'+stamp+'.zip');files={}
- excluded={'avd','toolchain','__pycache__','emulator-home','backup','publication','capsules','staging','results'}
+ excluded={'avd','toolchain','__pycache__','emulator-home','backup','publication','capsules','staging'}
  ext={'.py','.cpp','.h','.glsl','.vert','.frag','.java','.json','.txt','.diff','.map','.md','.toml','.yml','.yaml','.cjs'}
  for p in R.rglob('*'):
   rel=p.relative_to(R)
   if not p.is_file()or p.is_symlink()or any(n in excluded for n in rel.parts):continue
+  if 'results'in rel.parts and(p.suffix not in('.json','.txt')or p.stat().st_size>1024**2):continue
   if p.name in('source-checkpoint-public.json','SOURCE-CHECKPOINT.json'):continue
   binary=p.suffix in('.so','.dex','.class')and rel.parts[0]in('build','validation')
   if p.suffix not in ext and not binary:continue
@@ -38,7 +44,7 @@ def main():
  for p in('full','compat'):
   report=R/'build/game'/('242-'+p+'-build-report.json')
   if not report.exists():assert a.label=='wip';continue
-  d=json.loads(report.read_text('utf8'));apk=Path(d['candidate']);assert sha(apk.read_bytes())==d['apkSHA256']and d['versionCode']==96
+  d=json.loads(report.read_text('utf8'));apk=Path(d['candidate']);assert sha_file(apk)==d['apkSHA256']and d['versionCode']==96
   builds[p]={'name':apk.name,'bytes':apk.stat().st_size,'sha256':d['apkSHA256']}
  if a.label!='wip':assert set(builds)=={'full','compat'}
  manifest={'schema':'rrp-evening-recovery-v1','createdUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':a.label+'_not_physical_Game_qualified','baseAPK_SHA256':'471fbe86c84b62900803c6c08592abeecb887a3cee6c06c6222172b3764cec66','baseRecoveryURL':'https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/tag/russia-rp-v2.4.1','candidateAPKs':builds,'noSigningKeyOrMasterAESKeyIncluded':True,'secretCanaryPassed':True,'gameBridgeInstalled':False,'members':[{'path':n,'bytes':len(b),'sha256':sha(b)}for n,b in sorted(files.items())]}

@@ -114,7 +114,7 @@ def validate_qa(m,native):
  q=read(HERE/'qa.json');expected={k:m['profiles'][k]['sha256']for k in('full','compat')}
  require(q['schema']=='rrp-render242-qa-v1'and q['status']=='passed'and q['baseAPK_SHA256']==BASE_SHA256 and q['profileAPKSHA256']==expected and q['physicalARMGameVerified']is False and q['gameBridgeInstalled']is False,'242QA identity/scope differs')
  require(q['nativeLibrarySHA256']=={n:r['sha256']for n,r in native.items()},'QA/scene artifact binding differs')
- rows=q['validations'];require(isinstance(rows,list)and len(rows)==len(EXPECTED_EVIDENCE)==5,'QA evidence count differs')
+ rows=q['validations'];require(isinstance(rows,list)and len(rows)==len(EXPECTED_EVIDENCE)==6,'QA evidence count differs')
  require({r['name']for r in rows}==set(EXPECTED_EVIDENCE),'Required current242 seals absent/duplicated')
  for r in rows:
   name=r['name'];require(leaf(name)and r['passed']is True and r['reportSHA256']==EXPECTED_EVIDENCE[name]and name in m['payloads']and sha(HERE/name)==r['reportSHA256'],'Frozen242 evidence differs')
@@ -142,7 +142,7 @@ def source_backup(m,outdir):
 def main():
  require(len(sys.argv)==4,'Usage: reconstruct.py base.apk NEW_OUTPUT_DIRECTORY apksigner.jar')
  require(zstandard.__version__=='0.25.0','Pinned zstandard0.25.0 decoder required')
- require(digest(EXPECTED_FULL_SHA256)and size(EXPECTED_FULL_BYTES,512*1024**2)and digest(EXPECTED_COMPAT_SHA256)and size(EXPECTED_COMPAT_BYTES,512*1024**2)and digest(EXPECTED_SOURCE_SHA256)and size(EXPECTED_SOURCE_BYTES,MAX_SOURCE_BYTES)and digest(EXPECTED_QA_SHA256)and len(EXPECTED_EVIDENCE)==5,'Final reviewed APK/source pins are not frozen; reconstruction refused')
+ require(digest(EXPECTED_FULL_SHA256)and size(EXPECTED_FULL_BYTES,512*1024**2)and digest(EXPECTED_COMPAT_SHA256)and size(EXPECTED_COMPAT_BYTES,512*1024**2)and digest(EXPECTED_SOURCE_SHA256)and size(EXPECTED_SOURCE_BYTES,MAX_SOURCE_BYTES)and digest(EXPECTED_QA_SHA256)and len(EXPECTED_EVIDENCE)==6,'Final reviewed APK/source pins are not frozen; reconstruction refused')
  m=read(HERE/'metadata.json');require(m['schema']=='rrp-render242-release-v1'and m['version']=='2.4.2'and m['versionCode']==96 and m['certificateSHA256']==CERT,'Release identity differs')
  require(m['base']['name']=='RUSSIA-RP-2.4.1.apk'and m['base']['sha256']==BASE_SHA256 and m['base']['bytes']==BASE_BYTES,'Base descriptor differs');require(set(m['profiles'])=={'full','compat'},'Profile set differs');payloads(m)
  base=pathlib.Path(sys.argv[1]).resolve();outdir=pathlib.Path(sys.argv[2]).resolve();outdir.mkdir(parents=True,exist_ok=True);require(not outdir.is_symlink(),'Unsafe output directory')

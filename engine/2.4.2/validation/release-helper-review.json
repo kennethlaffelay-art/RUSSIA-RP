@@ -1,14 +1,55 @@
 {
   "schema": "rrp-evening-release-helper-independent-review-v1",
-  "status": "pending-full-artifact-and-final-staging",
-  "reviewChecksPassed": 29,
+  "status": "passed-bounded-staged-review",
+  "reviewHistory": [
+    {
+      "sha256": "349fc1d4f5661c5517460e47d2ed923466b967822189e42a6981319efaecbbc4",
+      "stage": "Initial real compatibility APK/template review:29 checks; before tag binding finding."
+    },
+    {
+      "sha256": "6bd90184473c41c08915d4c62afd2403a04d302025542039fb216e7f54d6d111",
+      "stage": "Same compatibility checks; tag-source-binding finding open."
+    },
+    {
+      "sha256": "7072d13ebb36b5a8e68f95a7b7f317b142b82f768d3b61c2e9b9f7f7ca0935cb",
+      "stage": "Final full+compat actual APK/signature/alignment review61checks before staged transport preparation."
+    }
+  ],
+  "resolvedFindings": [
+    {
+      "id": "tag-source-binding",
+      "resolution": "Owner added fail-closed authenticated preflight, POST-only new lightweight tag, --verify-tag and bounded post-draft commit resolution. Exact workflow code passes mocked HTTP failure/identity/cycle tests.",
+      "workflowSHA256": "7978c96d9c738fccbc2d3a063e3d19496e499cadee4d126d21f6af7684864e8b"
+    }
+  ],
+  "reviewChecksPassed": 61,
   "checks": [
     {
       "check": "actualSignedCompatStrictPreservation",
       "passed": true
     },
     {
+      "check": "independentOfficialV2SignatureAndSingleCertificate:baseline241",
+      "passed": true
+    },
+    {
+      "check": "independentOfficialZIPAlignment16KiB:baseline241",
+      "passed": true
+    },
+    {
+      "check": "independentOfficialV2SignatureAndSingleCertificate:compat242",
+      "passed": true
+    },
+    {
+      "check": "independentOfficialZIPAlignment16KiB:compat242",
+      "passed": true
+    },
+    {
       "check": "independentActualManifestIdentity",
+      "passed": true
+    },
+    {
+      "check": "independentManifestComponentsPermissionsUnchanged",
       "passed": true
     },
     {
@@ -115,7 +156,23 @@
       "passed": true
     },
     {
-      "check": "fiveRequiredCurrentSeals",
+      "check": "sixRequiredCurrentSeals",
+      "passed": true
+    },
+    {
+      "check": "readOnlyGeneratorIdempotence:reconstruct_release.py",
+      "passed": true
+    },
+    {
+      "check": "readOnlyGeneratorIdempotence:prepare_publication.py",
+      "passed": true
+    },
+    {
+      "check": "readOnlyGeneratorIdempotence:create_capsules.py",
+      "passed": true
+    },
+    {
+      "check": "readOnlyGeneratorIdempotence:publish.template.yml",
       "passed": true
     },
     {
@@ -127,19 +184,127 @@
       "passed": true
     },
     {
+      "check": "tagPreflightOnly404AllowsNewTag",
+      "passed": true
+    },
+    {
+      "check": "tagPreflightRejectsHTTP200",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "tagPreflightRejectsHTTP403",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "tagPreflightRejectsHTTP500",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "tagPreflightRejectsNetworkFailure",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "tagResolveAcceptsExactLightweightCommit",
+      "passed": true
+    },
+    {
+      "check": "tagResolveAcceptsBoundedAnnotation",
+      "passed": true
+    },
+    {
+      "check": "tagResolveRejectsWrongCommit",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "tagResolveRejectsCycle",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "tagResolveRejectsUnsupportedType",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "tagPOSTNeverOverwritesAndVerifyTagRequired",
+      "passed": true
+    },
+    {
       "check": "noResourceRepublish",
       "passed": true
+    },
+    {
+      "check": "reviewedFullHashIsExplicitDigest",
+      "passed": true
+    },
+    {
+      "check": "actualFullMatchesExplicitReviewedHash",
+      "passed": true
+    },
+    {
+      "check": "actualFullStrictPreservationAndOnlyTwoSceneLibraries",
+      "passed": true
+    },
+    {
+      "check": "fullRejectsUnapprovedReplacement:classes15.dex",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "fullRejectsUnapprovedReplacement:lib/arm64-v8a/librrprender.so",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "fullRejectsMissingSceneABI",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "independentOfficialFullV2SignatureAndSingleCertificate",
+      "passed": true
+    },
+    {
+      "check": "independentOfficialFullZIPAlignment16KiB",
+      "passed": true
+    },
+    {
+      "check": "actualFullManifestVersionCode96",
+      "passed": true
+    },
+    {
+      "check": "independentFullManifestComponentsPermissionsUnchanged",
+      "passed": true
+    },
+    {
+      "check": "wrongSceneABIRejectedWithoutAPKMutation",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "check": "sceneCannotReplaceSixExportRendererContract",
+      "passed": true,
+      "rejected": true
     }
   ],
   "sources": {
-    "work/engine-evening-20261208/release-tools/reconstruct_release.py": "c665c10f17d8ce264f49d18a9260c2358437b15c7e6afbc60ff445c281acd154",
-    "work/engine-evening-20261208/release-tools/prepare_publication.py": "f9812dd330e180ae9c747b3537453cc73a83a1e968873bd84901e9d2b0ab81b9",
+    "work/engine-evening-20261208/release-tools/reconstruct_release.py": "0eec7edbf8a08a56dacd904060e7890434d94e1d1f092a64c7bafdfed2d4d694",
+    "work/engine-evening-20261208/release-tools/prepare_publication.py": "0b87cd4b61d6144c3984a2de71799303b8d7b215a9df97f7f955164456177065",
     "work/engine-evening-20261208/release-tools/create_capsules.py": "478256f87bbc33f3b8ddaaf3df564247b93d330d906b697d923c408b9c663f5c",
-    "work/engine-evening-20261208/release-tools/publish.template.yml": "beea18016ae6bf96f5f85faaa8d98ef1f7f88ea529aa09ae15c0ff1f0d5f1c19",
-    "work/engine-evening-20261208/prepare_release_tools.py": "894034778313d0f3bfc3bd390dadbda61b341f2fe8a35924ccd59fdd941e9f99",
+    "work/engine-evening-20261208/release-tools/publish.template.yml": "7978c96d9c738fccbc2d3a063e3d19496e499cadee4d126d21f6af7684864e8b",
+    "work/engine-evening-20261208/prepare_release_tools.py": "1cab526c9a5c4ac7542bf064cd88f30af37596d47d94a7daa67e09b6f69eac7f",
     "work/engine-evening-20261208/build_apk.py": "22f00ed77e258b02dc9e8bebee4cae0671989bcb5954c17bd2a841cdba823f9a",
     "work/engine-evening-20261208/build/game/242-compat-build-report.json": "53ce07f4409f3dd29fd411ddf10f6f91d0ae16cee3d13012294efd99f932e4d4",
-    "work/engine-evening-20261208/validation/release-helper-review.py": "802b7e326800e5a5ef1976244e1fa9b2cadd7c4c3e94216d13506fd75020b8b9"
+    "work/engine-evening-20261208/backup-tools/decrypt_source_backup.cjs": "033cc292d067cf159668aed94be6919f115c905108e898742cac69bd13c09fdd",
+    "work/engine-evening-20261208/backup-tools/encrypt_source_backup.cjs": "43e7eae4b89662efa236915d7a5a151b6ab0d4483ee5840b821151d3bd7b6910",
+    "work/engine-evening-20261208/validation/release-helper-review.py": "56095b934bb7b72c6c2a34885bc693d510f12d38df6763306bc8d47afe537c5b",
+    "work/engine-evening-20261208/build/game/242-full-build-report.json": "94069e7717bbe9db3700aec6bd7fb0d9b37303fa42ad2a96650ac6ed20d80c7b",
+    "work/engine-evening-20261208/build/scene-build-report.json": "7cdcdb481533a3d7bb227be24d501acb0c1762f3b35fc94d713bfb26dc6b0c82"
   },
   "actualCompat": {
     "sha256": "d0d14738698147343513e7f7f7183db6df292034d0b0a0711bbe9abfe64fb3c3",
@@ -166,6 +331,7 @@
   "targetVersionCode": 96,
   "requiredSeals": [
     "apk242-update-independent-qualification.json",
+    "gradient-independent-qualification.json",
     "integration-independent-qualification.json",
     "prototype-independent-qualification.json",
     "scene242-abi-independent-qualification.json",
@@ -180,13 +346,75 @@
   ],
   "scope": "Read-only source/workflow/capsule contracts and actual signed compatibility APK validation with synthetic descriptor rejection cases. No helper/runtime/APK edits, publication, signing, production calls, or secret reads.",
   "remaining": [
-    "Actual final full APK and exact signed hash/signature review.",
-    "Exact zstd full/compat capsule roundtrip and actual staged reconstruction after source/QA freeze.",
-    "All five final current source/artifact-bound seals, APK update and ABI tests."
+    "Actual end-to-end reconstruction and final Git source-head/tag/uploaded asset checks on GitHub Actions before publication."
   ],
   "limits": [
     "No live Game or physical phone verification.",
     "Template source/QA/full pins intentionally remain PENDING until owner freezes final evidence.",
     "Cipher authentication requires the separately bound independent-decryption receipt; reconstruction does not contain a key."
-  ]
+  ],
+  "actualFull": {
+    "sha256": "bfa73b587658a8cba06c7b3a04941eb5733e013d3c426555ac14fe9a4ff7770f",
+    "bytes": 374783213,
+    "strictResult": {
+      "strictPreservedEntries": 3270,
+      "all15DEXPreserved": true,
+      "allCachePreserved": true,
+      "cacheGeneration": 23,
+      "allBaseUIPreserved": true,
+      "baseUIEntries": 192,
+      "baseDEXEntries": 15,
+      "GameAndMultiplayerPreserved": true,
+      "rendererByteExact24": true,
+      "gameBridgeInstalled": false,
+      "ownLibraries": {
+        "lib/armeabi-v7a/librrpshadows.so": {
+          "sha256": "c103836bdb9c8fd79fc185aa3cf064aff005246ff632e4fef86652a9b2b956e2",
+          "elfMachine": 40,
+          "jniExports": [
+            "Java_com_russiarp_scene_ShadowBridge_disable",
+            "Java_com_russiarp_scene_ShadowBridge_getStatsJSON",
+            "Java_com_russiarp_scene_ShadowBridge_install"
+          ],
+          "loadAlignment": [
+            16384,
+            16384,
+            16384,
+            16384
+          ]
+        },
+        "lib/arm64-v8a/librrpshadows.so": {
+          "sha256": "c5f569fa39f5a4788c5e1eefa8f653147828e76ca637571c7a313917c77bbff0",
+          "elfMachine": 183,
+          "jniExports": [
+            "Java_com_russiarp_scene_ShadowBridge_disable",
+            "Java_com_russiarp_scene_ShadowBridge_getStatsJSON",
+            "Java_com_russiarp_scene_ShadowBridge_install"
+          ],
+          "loadAlignment": [
+            16384,
+            16384,
+            16384,
+            16384
+          ]
+        }
+      }
+    }
+  },
+  "stagedReview": {
+    "path": "work/engine-evening-20261208/validation/staged-release-independent-review.json",
+    "bytes": 17725,
+    "sha256": "e19611c653fdf4780855a45dd339d22c0a96752c98b57792ecd9eb4887f0025c",
+    "checks": 196,
+    "actualEndToEndReconstructionOnGHAPending": true
+  },
+  "currentReleaseHelperSHA256": {
+    "work/engine-evening-20261208/validation/staged-release-review.py": "9f2ebd9ce6e3e5eee9a811362c96075e1d905897d17fc7c5c0a7fee49a374ed2",
+    "work/engine-evening-20261208/release-tools/publication-manifest.json": "90206a5392e42d0765b364a29521efbb935801e514ae5b0318837a3e6333ca8a",
+    "work/engine-evening-20261208/release-tools/prepare_publication.py": "7555baa39c542f1bfdf37ae656851de661ef41ec7b86afe125f468e48a0957f5",
+    "work/engine-evening-20261208/release-tools/create_capsules.py": "478256f87bbc33f3b8ddaaf3df564247b93d330d906b697d923c408b9c663f5c",
+    "work/engine-evening-20261208/release-tools/reconstruct_release.py": "0eec7edbf8a08a56dacd904060e7890434d94e1d1f092a64c7bafdfed2d4d694",
+    "work/engine-evening-20261208/release-tools/publish.template.yml": "7978c96d9c738fccbc2d3a063e3d19496e499cadee4d126d21f6af7684864e8b",
+    "work/engine-evening-20261208/prepare_release_tools.py": "f5b304e755f6ccc82f3fb1ddaec842eb96d3dcede3d04cfb4c27eefeec3895a4"
+  }
 }

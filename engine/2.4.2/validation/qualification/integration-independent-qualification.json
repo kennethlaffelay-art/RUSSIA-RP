@@ -1,22 +1,25 @@
 {
-  "scope": "Actual new material link wrapper linked and rolled back against real GLES2/3: old102 plus56 new weighted multi-directional templates with168 new bone-bound variants.",
+  "scope": "Actual final material link wrapper with capability-gated untextured gradient plus old102 and56 new weighted multi-directional templates:159 templates total and168 weighted bone-bound variants on actual GLES2/3.",
   "limits": [
     "Actual EGL/GLES on isolated Android30 x86_64 emulator with host NVIDIA621.01; not a physical ARM GPU or running Game frame.",
     "Only synthetic laboratory poses/scenes and pinned native instructions under bounded explicit stubs were exercised; no production server connections, hooks or user devices were used.",
     "Minimum precision/performance of every mobile GPU is not established by this host driver; no FPS or GPU-time claim.",
     "Source-bound actual GLES wrapper fixture; final production scene ELF load/package binding is established separately by scene ABI and APK seals.",
     "Five untouched incompatible envmap+detail original shader combinations remain deliberately uncompiled and pass through; no fabricated repair.",
-    "QA-only linker glGetIntegerv override supplies low varying budget during explicit calls; all other GL queries reach actual driver."
+    "QA-only linker glGetIntegerv override supplies low varying budget during explicit calls; all other GL queries reach actual driver.",
+    "Actual host ES2 does not advertise derivatives and final wrapper correctly keeps its original shader; ES3 core selects gradient.",
+    "One untextured vertex-color family is shared by world and HUD uses. Flat colors and alpha remain exact in tests; gradients intentionally change by bounded sub-byte pre-quantization dither."
   ],
   "sourceBinding": {
-    "work/engine-upgrade-20261208/validation/multi-directional-next/wrapper/next_wrapper_fixture.cpp": "fbb3bfeeb1e6d9169fdf92c3ac522b767c1f48d5824ab56782a0946a4f62e414",
-    "work/engine-evening-20261208/materials/material_link.cpp": "73ecd1e9ff78599a0252cc11d856a994d0e9a503c40214f7248bcfb975c66601",
+    "work/engine-evening-20261208/validation/wrapper/evening_wrapper_fixture.cpp": "62061da31367b9c7c0f84eeaf62735352c7f9bf874e7dca286152e6b26bb6057",
+    "work/engine-evening-20261208/materials/material_link.cpp": "5c005a008893558e2fc5841825863162e69cdceec6fb80ac7bbeb87ed59de8cb",
     "work/engine-evening-20261208/materials/material_transform.cpp": "d4013bb2be35479e8ce7c07d56f0e7d20267bb2e497b274438cb7f310327f5eb",
     "work/engine-evening-20261208/lighting/lighting_transform.cpp": "66ec3195cd7730bdb2a581deedfdf811229427c1b16880c0cbaeef56f6be6d40",
     "work/engine-evening-20261208/lighting/skin_transform.cpp": "103507640f2065f415fd9d054bf060b3cf2f86ff400b06a206d6c8b9b9d5119f",
     "work/engine-evening-20261208/normal_math/normal_adapter.cpp": "17bc773370769c38ec486ebb68a9c75c81ee5354f32ef880bce23d34a9206fc4",
     "work/engine-evening-20261208/lighting/multi-directional-next/multi_transform.cpp": "7a30c34ebd96a7839d3f5a5d135ab38f21a7057decbe8d5e8426716effd475bd",
     "work/engine-evening-20261208/lighting/skinned-multi/skinned_multi_transform.cpp": "f7631e5f7bbb9fb094e92895c0dac69f6e6eda09270b8d91db2162fc5d705c07",
+    "work/engine-evening-20261208/lighting/gradient-next/gradient_transform.cpp": "8383bf60061627cd3c10e891ffa14e45bed568a245dcf2ccef27e0e42f384e7d",
     "work/engine-evening-20261208/lighting/known_profiles.h": "8398e4253b04de1dcd1ddaec00f5cd89dcb1032cf1fa3b3eb47286b1ffc667ff",
     "work/engine-evening-20261208/lighting/known_skin_profiles.h": "19007578680f256431c4237bf624fccec7fdaa27e98a3e7303aa8b38111c4e67",
     "work/engine-evening-20261208/lighting/lighting_transform.h": "7bb5f49ec6bc6d4054ea0fcc8f538158993819caa695a97a65450ec68d5bc781",
@@ -25,6 +28,8 @@
     "work/engine-evening-20261208/lighting/multi-directional-next/multi_transform.h": "393887b39a704e837e947e2450749ecd8db5288f7f54314c5678e3fe7e73fdcc",
     "work/engine-evening-20261208/lighting/skinned-multi/known_skinned_multi_profiles.h": "a27653f295666a35b7342288530fe0df369c7364cad0f3a4960f900e3d00cdae",
     "work/engine-evening-20261208/lighting/skinned-multi/skinned_multi_transform.h": "1318cfbc35e0f51b2842d2df95b296572a0a6fbf113103218bbf7d5e5a0cbb2f",
+    "work/engine-evening-20261208/lighting/gradient-next/gradient_transform.h": "a03f01c366d87705cb5a8fccb0fce9853dcd8053f99b75c2849c83b49b5e4859",
+    "work/engine-evening-20261208/lighting/gradient-next/known_gradient_profile.h": "1015d8053991d182167eb7e04bae576dadd1d9e81c39ffc169f91bacebc1de08",
     "work/engine-evening-20261208/materials/material_bridge.h": "5004e14da4b81b96c4ff751aff6d4a34094a355c576955c72b30ec75f5639631",
     "work/engine-evening-20261208/materials/material_link.h": "d07978520159e7f746ac9ae7366534d99b19af616f427c17dc4813c49408be85",
     "work/engine-evening-20261208/materials/material_transform.h": "b1ae3ee3d897d2da6c81cb99d46b4c8faf457ceafd27b2f9382f85f532123f53",
@@ -33,85 +38,79 @@
   },
   "artifactBinding": {
     "fixture": {
-      "path": "work/engine-evening-20261208/validation/wrapper/evening-wrapper-fixture",
-      "sha256": "14a87926eaf4f5c410170c864a427c8488aeb20ff68acb553a62f2df64ae52fa",
-      "bytes": 1532208
+      "path": "work/engine-evening-20261208/validation/gradient-wrapper/gradient-wrapper-fixture",
+      "sha256": "8c47c3a1524454a8f732f29ee1a2e9786ce2815110a50930e3eb4e90c1ab157a",
+      "bytes": 1554544
     },
     "build": {
-      "path": "work/engine-evening-20261208/validation/wrapper/build-report.json",
-      "sha256": "fbdd14e72a8f87b6dea35fff9df19b76447020d3c5871b2e66815656e10dabd2",
-      "bytes": 3630
+      "path": "work/engine-evening-20261208/validation/gradient-wrapper/build-report.json",
+      "sha256": "c3f3f11fbdff2343c2d2ee383897c5954306529009f7e1eb4f4addd9d10253a8",
+      "bytes": 4116
     },
     "fixtureSource": {
-      "path": "work/engine-evening-20261208/validation/wrapper/evening_wrapper_fixture.cpp",
-      "sha256": "62061da31367b9c7c0f84eeaf62735352c7f9bf874e7dca286152e6b26bb6057",
-      "bytes": 34755
+      "path": "work/engine-evening-20261208/validation/gradient-wrapper/gradient_wrapper_fixture.cpp",
+      "sha256": "d7dbecf7fee90221a8b74fbee0709df5ab95b35d310c6f3eb96df07b3ba3ab3e",
+      "bytes": 40999
     },
     "builder": {
-      "path": "work/engine-evening-20261208/validation/build_wrapper.py",
-      "sha256": "caa482d940cc526e964b75a5746ba2893ca6176e0483b4bc330eb13eb2645ca5",
-      "bytes": 7487
+      "path": "work/engine-evening-20261208/validation/build_gradient_wrapper.py",
+      "sha256": "8ed4a39dccf6e37edcd40cbcacffca042992b85c060e22372aa54da5090aca7f",
+      "bytes": 9269
     }
   },
   "evidence": [
     {
       "report": {
-        "path": "work/engine-evening-20261208/validation/results/fx-integrated-skin-mult-14a87926-571cf420-es2/report.json",
-        "sha256": "1229256e0aa16313010036d9c92a73ee3567bc12f401adcdd6464cc77dbd365c",
-        "bytes": 2277
+        "path": "work/engine-evening-20261208/validation/results/fx-integrated-gradient--8c47c3a1-a02dfcbc-es2/report.json",
+        "sha256": "0b69daad0a1e47c30b8c430d616caaefc24e8e1c554b97a26fd08e22ae0e6447",
+        "bytes": 2317
       },
-      "requestedGLES": 2,
+      "GLES": 2,
       "actualGLVersion": "OpenGL ES 2.0 (4.5.0 NVIDIA 621.01)",
-      "checks": 4865,
-      "binarySHA256": "14a87926eaf4f5c410170c864a427c8488aeb20ff68acb553a62f2df64ae52fa"
+      "checks": 4936,
+      "binarySHA256": "8c47c3a1524454a8f732f29ee1a2e9786ce2815110a50930e3eb4e90c1ab157a"
     },
     {
       "report": {
-        "path": "work/engine-evening-20261208/validation/results/fx-integrated-skin-mult-14a87926-f17876cc-es3/report.json",
-        "sha256": "84a9b737401251d63d7c6840b02d4c46c387431d92c72fadebb598e00e785cb8",
-        "bytes": 2277
+        "path": "work/engine-evening-20261208/validation/results/fx-integrated-gradient--8c47c3a1-e115d3b5-es3/report.json",
+        "sha256": "013ef8b58300f9d031a6c306c7b5d7068dbc94223a53b3af73f71780fb2aa92d",
+        "bytes": 2317
       },
-      "requestedGLES": 3,
+      "GLES": 3,
       "actualGLVersion": "OpenGL ES 3.1 (4.5.0 NVIDIA 621.01)",
-      "checks": 4865,
-      "binarySHA256": "14a87926eaf4f5c410170c864a427c8488aeb20ff68acb553a62f2df64ae52fa"
+      "checks": 4936,
+      "binarySHA256": "8c47c3a1524454a8f732f29ee1a2e9786ce2815110a50930e3eb4e90c1ab157a"
     }
   ],
   "checksCompleted": [
     "All158 templates selected through actual unchanged wrapper; all168 new bone-bound variants link.",
     "Active uniform and attribute names/types/array bounds preserved; explicit bone/normal/position/color bindings preserved.",
     "Original shader source and attachment ownership, current/pending-delete/shared shader fallback, actual clone-link failure and successful original relink.",
-    "Low varying budget fallback through actual wrapper on all new variants; mutated bone bounds/weights and old third-light sources remain valid untouched originals."
+    "Low varying budget fallback through actual wrapper on all new variants; mutated bone bounds/weights and old third-light sources remain valid untouched originals.",
+    "Gradient actual native capability query: ES3 core accepted without querying extensions; ES2 requires exact advertised token, unsupported and partial-token strings preserve original executable.",
+    "Gradient active uniform/attribute metadata, shared/current/pending-delete ownership, low-varying budget, altered source fallback and actual clone-link rollback.",
+    "QA-only glGetString query injection explicitly exercises supported branches on the actual compiler; no hardware capability is inferred from injected strings."
   ],
   "measurements": {
-    "checksPerGLES": 4865,
-    "templates": 158,
+    "checksPerGLES": 4936,
+    "templates": 159,
     "oldTemplates": 102,
-    "newTemplates": 56,
+    "newSkinnedTemplates": 56,
     "newBoneBoundVariants": 168,
+    "gradientTemplates": 1,
     "knownInvalidOriginalProfiles": 5
   },
   "schema": "rrp-evening-independent-qualification-v1",
   "status": "passed",
-  "createdUTC": "2026-12-08T15:26:25.137922+00:00",
+  "createdUTC": "2026-12-08T15:40:56.793197+00:00",
   "reviewer": "independent-native-gpu-QA",
   "sourceUnchangedAtSealing": true,
   "pinningDerivation": {
-    "reason": "Removed two unused gradient prototype header pins. They were never included or linked by this fixture. Actual runtime sources, generated C++ and resulting executable are byte-identical; original GPU results apply without retesting.",
-    "historicalSeal": {
-      "path": "work/engine-evening-20261208/validation/historical/integration-before-unused-pin-prune.json",
-      "sha256": "07bcb3742c7c2ec9938ad7430d47d0323be157c420a929d4909a90545eb10f46",
-      "bytes": 7314
+    "historicalSkinOnlySeal": {
+      "path": "work/engine-evening-20261208/validation/historical/integration-skin-only-final.json",
+      "sha256": "ddb285c298b0f6ca762d67973a906b1629162f5910d24530a4d424a96aacd7f1",
+      "bytes": 8055
     },
-    "historicalBuild": {
-      "path": "work/engine-evening-20261208/validation/historical/wrapper-before-unused-pin-prune-build-report.json",
-      "sha256": "98fecc9b4dd76eacbb5ccda69cf01c75a49f427daa1f6910d4e9192073d450bc",
-      "bytes": 3940
-    },
-    "removedUnusedHeaders": [
-      "work\\engine-evening-20261208\\lighting\\gradient-next\\gradient_transform.h",
-      "work\\engine-evening-20261208\\lighting\\gradient-next\\known_gradient_profile.h"
-    ],
-    "fixtureELFByteIdentical": true
+    "reason": "Integrated gradient capability gate changed actual wrapper; new wrapper was rebuilt and actually retested on both GL majors. Historical skin-only qualification is preserved unchanged."
   }
 }

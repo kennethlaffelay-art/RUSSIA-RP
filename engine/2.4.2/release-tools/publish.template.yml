@@ -40,6 +40,15 @@ jobs:
           python release/2.4.2/reconstruct.py .reconstruct/base.apk .reconstruct/out "$SIGNER"
       - name: Stage reviewed draft without overwriting existing releases
         run: |
+          python - <<'PY'
+          import os,urllib.request,urllib.error
+          req=urllib.request.Request('https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/git/ref/tags/russia-rp-v2.4.2',headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+          try:
+              with urllib.request.urlopen(req,timeout=30):pass
+          except urllib.error.HTTPError as e:
+              if e.code!=404:raise
+          else:raise RuntimeError('Release tag already exists; refusing to reuse or overwrite it.')
+          PY
           if gh release view russia-rp-v2.4.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo 'Release already exists; refusing to overwrite artifacts.'
             exit 1
@@ -56,7 +65,8 @@ jobs:
           pathlib.Path('.reconstruct/upload-paths.txt').write_text(''.join(str(p)+'\n'for p in names))
           PY
           mapfile -t ASSETS < .reconstruct/upload-paths.txt
-          gh release create russia-rp-v2.4.2 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --latest=false --title 'RUSSIA RP 2.4.2 — освещение персонажей и тени' --notes-file release/2.4.2/notes.txt "${ASSETS[@]}"
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/tags/russia-rp-v2.4.2 -f "sha=$GITHUB_SHA" > .reconstruct/created-tag.json
+          gh release create --verify-tag russia-rp-v2.4.2 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --latest=false --title 'RUSSIA RP 2.4.2 — освещение персонажей и тени' --notes-file release/2.4.2/notes.txt "${ASSETS[@]}"
           gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.tag_name == "russia-rp-v2.4.2")' > .reconstruct/draft-release.json
       - name: Verify every uploaded draft asset against local reconstructed bytes
         run: |
@@ -72,6 +82,18 @@ jobs:
           release=json.loads(pathlib.Path('.reconstruct/draft-release.json').read_text())
           assert release['draft']is True and release['prerelease']is True and release['tag_name']=='russia-rp-v2.4.2'
           assert release['target_commitish']==os.environ['GITHUB_SHA']
+          import re,urllib.request
+          def api(path):
+              req=urllib.request.Request('https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/'+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(req,timeout=30)as response:return json.load(response)
+          obj=api('git/ref/tags/russia-rp-v2.4.2')['object'];seen=set()
+          for depth in range(5):
+              assert re.fullmatch('[0-9a-f]{40}',obj['sha'])and obj['sha']not in seen
+              seen.add(obj['sha'])
+              if obj['type']=='commit':break
+              assert obj['type']=='tag';obj=api('git/tags/'+obj['sha'])['object']
+          else:raise RuntimeError('Tag chain exceeds bound.')
+          assert obj['type']=='commit'and obj['sha']==os.environ['GITHUB_SHA'],'Release tag does not bind the reviewed source commit.'
           assets=release['assets'];assert len(assets)==len(expected)==len(paths)
           assert {a['name']for a in assets}==set(expected)
           for a in assets:

@@ -6,11 +6,12 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
 
 def main():
- files={};excluded={'__pycache__','avd','toolchain','emulator-home','publication','capsules','backup','results','staging'}
+ files={};excluded={'__pycache__','avd','toolchain','emulator-home','publication','capsules','backup','staging'}
  ext={'.cpp','.h','.glsl','.vert','.frag','.py','.json','.txt','.md','.map','.cjs','.java','.yml','.yaml','.diff'}
  for p in R.rglob('*'):
   rel=p.relative_to(R)
   if not p.is_file()or p.is_symlink()or any(n in excluded for n in rel.parts):continue
+  if 'results'in rel.parts and p.suffix not in('.json','.txt'):continue
   if p.suffix not in ext or p.stat().st_size>=500000 or p.name in('source-checkpoint-public.json','SOURCE-CHECKPOINT.json'):continue
   b=p.read_bytes();b.decode('utf8');files[rel.as_posix()]=b
  files['toolchain/ndk.json']=(R/'toolchain/ndk.json').read_bytes()
@@ -29,6 +30,8 @@ def main():
  manifest={'schema':'rrp-evening-source-checkpoint-v1','createdUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'secretCanaryPassed':True,'binaryGameOrTextureAssetsIncluded':False,'members':[{'path':n,'sha256':sha(b),'bytes':len(b)}for n,b in sorted(files.items())]}
  files['SOURCE-CHECKPOINT.json']=(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode()
  known={f['gitBlobSHA1']for f in json.loads((OLD/'source-checkpoint-public.json').read_text('utf8'))['files']}
+ verified=R/'known-git-blobs.json'
+ if verified.exists():known.update(json.loads(verified.read_text('utf8'))['gitBlobSHA1'])
  payload={'files':[{'path':n,'gitBlobSHA1':blob(b),'bytes':len(b),'knownGitBlob':blob(b)in known,**({'content':b.decode('utf8')}if blob(b)not in known else{})}for n,b in sorted(files.items())]}
  out=R/'source-checkpoint-public.json';out.write_text(json.dumps(payload,ensure_ascii=False),encoding='utf8')
  print(json.dumps({'files':len(files),'newFiles':sum(not f['knownGitBlob']for f in payload['files']),'payloadBytes':out.stat().st_size,'secretCanaryPassed':True}))

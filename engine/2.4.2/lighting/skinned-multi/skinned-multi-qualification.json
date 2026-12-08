@@ -1,0 +1,75 @@
+{
+  "schema": "rrp-evening-skinned-multi-producer-qualification-v1",
+  "status": "qualified-isolated-candidate",
+  "sourceAndEvidenceSHA256": {
+    "capture_profiles.py": "eded9c8ed26e5aa100bf6243485ba2fb5671116490730790886be3fbff17dd0f",
+    "capture-proof.json": "5152fa7ab4ba65cb62cf373503cb001a9f542e842eefd9ad60ce684a6ae86334",
+    "generate_candidate.py": "44e8425dcae75b0c9536263a4f7aa905968f132405855be907cecd9524f7fe4c",
+    "generation-proof.json": "7b264d0d9c7fcb79cc062ea87bead49db2a81445e80fd06783f22b99c2340602",
+    "known_skinned_multi_profiles.h": "a27653f295666a35b7342288530fe0df369c7364cad0f3a4960f900e3d00cdae",
+    "skinned_multi_transform.cpp": "f7631e5f7bbb9fb094e92895c0dac69f6e6eda09270b8d91db2162fc5d705c07",
+    "skinned_multi_transform.h": "1318cfbc35e0f51b2842d2df95b296572a0a6fbf113103218bbf7d5e5a0cbb2f",
+    "generate_fixture.py": "274fc6f43bcc422f658b29d0f8f30f15af197941a058f8364fafcd4ae2c57824",
+    "fixture-generation-proof.json": "97403d9c2c5270fe0ee1a83d41cc33a6600819b0b0ec146f40b0bb6897acb7f6",
+    "skinned_multi_fixture.cpp": "f89bd8d1d5fb0dc6083d173dffccf958395f81becb3bb11d0666fe105a2240bc",
+    "build_candidate.py": "84dcdf8eada603b01634321baa98ea6bd031ad6f7460a742c61e76e1e5525eb5",
+    "build-report.json": "c115930fb81a78cd576646d944826a7e41d4a78f361ded0d9872f4feabeb488d",
+    "audit_baseline.py": "7487bc11e2e382bb96d15067f5d14de7e0d6441abf00f490161927cedcfd8d53",
+    "baseline-resource-audit.json": "7c1b3f6db56b02e6f047ac0347bf6a44f0a37dac634f8fb359282cb6f61a95ef",
+    "README.ru.txt": "a89367ae303268faa40152cd652779522ac0d2a65b9607813c89bd14ca25b6a4"
+  },
+  "independentQualifications": {
+    "prototype": {
+      "path": "work/engine-evening-20261208/validation/qualification/prototype-independent-qualification.json",
+      "sha256": "e0be17d86fa1181a2324bd5b0d27a535d8b200b295946dbff24d5b603f3e8ba2",
+      "bytes": 7666
+    },
+    "integration": {
+      "path": "work/engine-evening-20261208/validation/qualification/integration-independent-qualification.json",
+      "sha256": "ddb285c298b0f6ca762d67973a906b1629162f5910d24530a4d424a96aacd7f1",
+      "bytes": 8055
+    }
+  },
+  "measurements": {
+    "prototype": {
+      "independentChecksPerGLES": 35267,
+      "producerChecksPerGLES": 16114,
+      "maxIndependentRGBErrorOf255": 1,
+      "maxIndependentAlphaErrorOf255": 1,
+      "maxTangentOrthogonalityResidual": 1.11022e-16,
+      "worldCases": 4,
+      "templates": 56
+    },
+    "integration": {
+      "checksPerGLES": 4865,
+      "templates": 158,
+      "oldTemplates": 102,
+      "newTemplates": 56,
+      "newBoneBoundVariants": 168,
+      "knownInvalidOriginalProfiles": 5
+    }
+  },
+  "sourceCapturePairs": 240,
+  "canonicalProfiles": 56,
+  "varyingVectorsMaximum": 5,
+  "fragmentDeclaredUniformConservativeVec4SlotsMaximum": 16,
+  "nativeABICompilePassed": [
+    "armeabi-v7a",
+    "arm64-v8a"
+  ],
+  "actualGLESQualified": [
+    2,
+    3
+  ],
+  "historicalIntegrationQualifiedWrapperSHA256": "73ecd1e9ff78599a0252cc11d856a994d0e9a503c40214f7248bcfb975c66601",
+  "physicalARMGameFrameTested": false,
+  "newNativeLightSources": false,
+  "newHooksInstalledByThisModule": 0,
+  "productionAPKEditedByThisModule": false,
+  "scopeLimits": [
+    "Synthetic EGL scenes on Android x86_64 host GPU; no FPS or physical-phone benchmark.",
+    "Existing primary-only spec/wrap and primary-RGB backlight preserved, secondary/tertiary directions remain native Lambert.",
+    "Only world matrix inverse-transpose adapted; bone-normal convention unchanged.",
+    "Integration receipt binds the explicitly named historical wrapper; later wrapper changes require their own qualification."
+  ]
+}

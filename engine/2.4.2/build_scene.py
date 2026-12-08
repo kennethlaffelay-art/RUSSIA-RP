@@ -13,9 +13,10 @@ def main():
  ndk=json.loads((R/'toolchain/ndk.json').read_text('utf8'));compiler=Path(ndk['tools']['clang++.exe']);bin=compiler.parent
  files=[R/n for n in ('integration/scene_dispatch.cpp','materials/material_bridge.cpp','materials/material_link.cpp','materials/material_transform.cpp',
   'lighting/multi-directional-next/multi_transform.cpp','lighting/skinned-multi/skinned_multi_transform.cpp',
+  'lighting/gradient-next/gradient_transform.cpp',
   'lighting/lighting_transform.cpp','lighting/skin_transform.cpp','normal_math/normal_adapter.cpp','shadows/shadow_filter.cpp','shadows/shadow_v2.cpp')]
  assert all(p.is_file()and not p.is_symlink()for p in files),'Required candidate source absent'
- headers=[p for folder in('materials','lighting','lighting/multi-directional-next','lighting/skinned-multi','normal_math','shadows')for p in(R/folder).glob('*.h')]
+ headers=[p for folder in('materials','lighting','lighting/multi-directional-next','lighting/skinned-multi','lighting/gradient-next','normal_math','shadows')for p in(R/folder).glob('*.h')]
  inputs=files+headers+[R/'integration/legacy/scene_shadow_bridge.cpp',R/'integration/scene-exports.map',Path(__file__)]
  pins={p.relative_to(R).as_posix():sha(p)for p in inputs};artifacts={}
  expected={'Java_com_russiarp_scene_ShadowBridge_'+n for n in('install','getStatsJSON','disable')}

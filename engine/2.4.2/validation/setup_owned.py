@@ -4,7 +4,7 @@ ROOT=pathlib.Path(__file__).resolve().parent;WS=ROOT.parents[2]
 SDK=WS/'work/unified-launch-20261206/toolchain/sdk'
 PRIVATE=pathlib.Path(os.environ['USERPROFILE'])/'.codex/private/russia-rp-unified/engine-evening-20261208-validation'
 NAME='RussiaEngineEvening20261208';SERIAL='emulator-5610';PORT='5062';OWNER='engine-evening-20261208-validation'
-DATA_MIB=1536
+DATA_MIB=2047
 ADB=SDK/'platform-tools/adb.exe';EMULATOR=SDK/'emulator/emulator.exe'
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def write(name,obj):(ROOT/name).write_text(json.dumps(obj,indent=2)+'\n',encoding='utf8')

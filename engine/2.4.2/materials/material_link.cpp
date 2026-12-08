@@ -1,6 +1,7 @@
 #include "material_link.h"
 #include "material_transform.h"
 #include "../lighting/skinned-multi/skinned_multi_transform.h"
+#include "../lighting/gradient-next/gradient_transform.h"
 #include "../lighting/multi-directional-next/multi_transform.h"
 #include "../lighting/lighting_transform.h"
 #include "../lighting/skin_transform.h"
@@ -11,6 +12,16 @@
 
 namespace rrp::materials {
 namespace {
+bool gradientDerivativesInCurrentContext() {
+    const auto* raw=glGetString(GL_VERSION);
+    if(!raw)return false;
+    const std::string version(reinterpret_cast<const char*>(raw));
+    // ES3 has core derivatives. Only ES2 needs an extension-string query;
+    // never issue GL_MAJOR_VERSION on an ES2 context.
+    if(gradientDerivativesSupported(version,std::string()))return true;
+    const auto* extensions=glGetString(GL_EXTENSIONS);
+    return extensions&&gradientDerivativesSupported(version,reinterpret_cast<const char*>(extensions));
+}
 bool shaderSource(GLuint shader,std::string& source) {
     GLint length=0;glGetShaderiv(shader,GL_SHADER_SOURCE_LENGTH,&length);
     if(length<2||length>65537)return false;
@@ -75,15 +86,17 @@ LinkResult linkWithMaterialCandidate(GLuint program,LinkProgramFn original) noex
         if(precision<16||range[0]<62||range[1]<62){original(program);return LinkResult::PrecisionUnavailable;}
         std::string vs,fs;if(!shaderSource(vertex,vs)||!shaderSource(fragment,fs)){original(program);return LinkResult::Unknown;}
         GLint maximum=0;glGetIntegerv(GL_MAX_VARYING_VECTORS,&maximum);
-        Candidate candidate;const char* skinnedMultiReason=nullptr;const char* multiReason=nullptr;const char* skinReason=nullptr;const char* lightingReason=nullptr;const char* environmentReason=nullptr;
+        Candidate candidate;const char* gradientReason=nullptr;const char* skinnedMultiReason=nullptr;const char* multiReason=nullptr;const char* skinReason=nullptr;const char* lightingReason=nullptr;const char* environmentReason=nullptr;
         const bool ready=maximum>0&&(
+            (makeGradientCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,gradientReason)&&gradientDerivativesInCurrentContext())||
             makeSkinnedMultiDirectionalCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,skinnedMultiReason)||
             makeMultiDirectionalCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,multiReason)||
             makeSkinLightingCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,skinReason)||
             makeLightingCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,lightingReason)||
             makeCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,environmentReason));
         if(!ready) {
-            const bool varyingBudget=(skinnedMultiReason&&std::string(skinnedMultiReason)=="varying-budget")||
+            const bool varyingBudget=(gradientReason&&std::string(gradientReason)=="varying-budget")||
+                                     (skinnedMultiReason&&std::string(skinnedMultiReason)=="varying-budget")||
                                      (multiReason&&std::string(multiReason)=="varying-budget")||
                                      (skinReason&&std::string(skinReason)=="varying-budget")||
                                      (lightingReason&&std::string(lightingReason)=="varying-budget")||

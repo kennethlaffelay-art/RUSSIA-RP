@@ -9,8 +9,14 @@ sys.path.insert(0,str(WS/'work/unified-launch-20261206/toolchain/python'))
 BASE_SHA='471fbe86c84b62900803c6c08592abeecb887a3cee6c06c6222172b3764cec66'
 BASE_BYTES=374549657
 CERT='464b211cf1e45291464d5cc8454a0e322e615b62744c47bf2a6cf533aa362939'
-REQUIRED_EVIDENCE=set(['apk242-update-independent-qualification.json', 'integration-independent-qualification.json', 'prototype-independent-qualification.json', 'scene242-abi-independent-qualification.json', 'shadow-batch-independent-qualification.json'])
+REQUIRED_EVIDENCE=set(['apk242-update-independent-qualification.json', 'gradient-independent-qualification.json', 'integration-independent-qualification.json', 'prototype-independent-qualification.json', 'scene242-abi-independent-qualification.json', 'shadow-batch-independent-qualification.json'])
 def sha(b):return hashlib.sha256(b).hexdigest()
+def file_sha(p):
+ h=hashlib.sha256()
+ with p.open('rb')as f:
+  for b in iter(lambda:f.read(1048576),b''):h.update(b)
+ return h.hexdigest()
+
 def read(p):return json.loads(Path(p).read_text('utf8'))
 def need(ok,message):
  if not ok:raise ValueError(message)
@@ -43,7 +49,7 @@ def main():
  native_expected={n:r['sha256']for n,r in reports['full']['modifiedEntries'].items()if n.endswith('.so')}
  need(qa['nativeLibrarySHA256']==native_expected,'QA does not bind final native libraries')
  evidence={};required=set(args.required_evidence)
- need(required==REQUIRED_EVIDENCE,'Exactly the five current242 GPU/integration/ABI/update seals are required')
+ need(required==REQUIRED_EVIDENCE,'Exactly the six current242 GPU/integration/ABI/update seals are required')
  names=[r['name']for r in qa['validations']]
  need(len(names)==len(set(names))and set(names)==required,'QA required seal set differs')
  for row in qa['validations']:
@@ -58,9 +64,9 @@ def main():
  profiles={}
  for profile,report in reports.items():
   need(report['profile']==profile and report['versionCode']==96 and report['baseAPK_SHA256']==BASE_SHA and report['certificateSHA256']==CERT and report['signatureV2Verified']is True and report['zipAlignment16KiBVerified']is True,'Reviewed build report differs')
-  apk=Path(report['candidate']).resolve();data=apk.read_bytes()
+  apk=Path(report['candidate']).resolve();apk_sha=file_sha(apk);apk_bytes=apk.stat().st_size
   pinned=(transport[profile]['apkSHA256'],transport[profile]['apkBytes'])
-  need((sha(data),len(data))==pinned and report['apkSHA256']==pinned[0] and report['apkBytes']==pinned[1],'Frozen candidate APK differs')
+  need((apk_sha,apk_bytes)==pinned and report['apkSHA256']==pinned[0] and report['apkBytes']==pinned[1],'Frozen candidate APK differs')
   validator.validate_apk(WS/'outputs/RUSSIA-RP-2.4.1.apk',apk,{'profiles':{profile:report}},profile)
   t=transport[profile];need(t['baseSHA256']==BASE_SHA and t['apkSHA256']==report['apkSHA256']and t['roundTripByteIdentical']is True and t['resignedDuringRecovery']is False,'Transport receipt differs')
   frame=Path(t['frameFile']).resolve();need(frame.is_relative_to((R/'capsules').resolve())and not frame.is_symlink(),'Unsafe capsule path')
