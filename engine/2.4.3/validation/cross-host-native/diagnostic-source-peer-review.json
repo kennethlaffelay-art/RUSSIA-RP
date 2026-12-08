@@ -1,0 +1,44 @@
+{
+  "schema": "rrp-late-cross-host-diagnostic-source-peer-v1",
+  "status": "passed_pending_actual_diagnostic_CI",
+  "sourceReviewPassed": true,
+  "pins": {
+    "verify_native_diagnostic.py": "36984dff7acf0af9bafebfebd507baa6f55272bb2095259459061d9b3b189656",
+    "verify-native-diagnostic-243.yml": "9cb04782036d6eb95066c7ca89a10f42fce5ef76c26179fb393a6f3335e369ff",
+    "windows-sections.json": "8155872ec7a60e3b3970578c105684927de4bbbea2807e958708455149f20cbd"
+  },
+  "baselineWindowsSelfChecks": {
+    "armeabi-v7a": {
+      "sectionCount": 27,
+      "selfComparisonDifferences": 0,
+      "rawSHA256": "0cd592661468b0830176f404b3b37b00dc7fdae4d7a08f323db0977d25bd48fc"
+    },
+    "arm64-v8a": {
+      "sectionCount": 27,
+      "selfComparisonDifferences": 0,
+      "rawSHA256": "164efab5dceac513c5220213ee0e67dc899eb82c4b8b3a4f5eeb9aef23f86c40"
+    }
+  },
+  "originalStrictCIFilesUnchanged": true,
+  "fullSHAEqualityStillRequiredForPassed": true,
+  "reviewedPolicy": [
+    "Everysection is compared byname/index/type/flags/address/offset/size/hash, SHT_NOBITS hasnoinventedfilepayload.",
+    "Allocatedsection differences are retained separately; payload/address equality excludingcomment/buildID is not wholeELFidentity.",
+    "ProgramheaderSHA and boundedcomment strings are emitted for independentanalysis.",
+    "Actualexports/dependencies/alignment fields are saved before strictmismatchfailure.",
+    "Pinned43source inputs/compilerflags/NDKdownload authentication/read-onlyworkflow remain unchanged."
+  ],
+  "requiredResultObserverChecks": [
+    "ActualCI windowsSectionProfileSHA256 must equal this reviewed baseline pin; the diagnostic currently emits ratherthanhardasserts thatpin.",
+    "Compare actual allocateddifferences andprogramheader hash, ratherthaninferring semantic equivalence fromfilesize alone.",
+    "Keep byteIdentical=false and original failedCI receipt even ifonlymetadata differs."
+  ],
+  "unresolvedCodeBlockers": [],
+  "actualLinuxDiagnosticRerunPerformed": false,
+  "GameFrameOrAndroidLoadVerified": false,
+  "productionModified": false,
+  "limits": [
+    "Source/parser+Windows baseline selfcheck only; noLinux outputs orNDK downloaded locally.",
+    "No claim that differences are metadata-only until actualdiagnostic sectionrecord arrives."
+  ]
+}
