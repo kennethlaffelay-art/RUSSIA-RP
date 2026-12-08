@@ -10,6 +10,7 @@ def copy(name,replacements=()):
   s=s.replace(a,b)
  p=R/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s,encoding='utf8',newline='\n')
 copy('archive_source.py',[
+ ("'.toml','.yml'","'.toml','.log','.yml'"),
  ('engine-evening-20261208','engine-late-20261208'),('engine-242-','engine-243-'),("('242-'+p+","('243-'+p+"),('versionCode\']==96','versionCode\']==97'),
  ('rrp-evening-recovery','rrp-late-recovery'),
  ('471fbe86c84b62900803c6c08592abeecb887a3cee6c06c6222172b3764cec66','bfa73b587658a8cba06c7b3a04941eb5733e013d3c426555ac14fe9a4ff7770f'),('russia-rp-v2.4.1','russia-rp-v2.4.2'),
@@ -20,6 +21,7 @@ copy('upload_encrypted_backup.py')
 copy('export_source_chunk.py')
 copy('export_publication_chunk.py',[('rrp-render242-publication-v1','rrp-render243-publication-v1')])
 copy('prepare_checkpoint.py',[
+ ("'.yaml','.diff'","'.yaml','.diff','.log'"),
  ("OLD=R.parent/'engine-upgrade-20261208'","OLD=R.parent/'engine-evening-20261208'"),
  ("preview=rel.parent.as_posix()=='research/host-preview'and p.suffix=='.png'","preview=rel.parts[0] in ('sampler','validation') and p.suffix=='.png'"),
  ('rrp-evening-source-checkpoint','rrp-late-source-checkpoint'),

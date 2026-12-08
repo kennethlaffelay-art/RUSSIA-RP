@@ -7,7 +7,7 @@ def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest
 
 def main():
  files={};excluded={'__pycache__','avd','toolchain','emulator-home','publication','capsules','backup','staging'}
- ext={'.cpp','.h','.glsl','.vert','.frag','.py','.json','.txt','.md','.map','.cjs','.java','.yml','.yaml','.diff'}
+ ext={'.cpp','.h','.glsl','.vert','.frag','.py','.json','.txt','.md','.map','.cjs','.java','.yml','.yaml','.diff','.log'}
  for p in R.rglob('*'):
   rel=p.relative_to(R)
   if not p.is_file()or p.is_symlink()or any(n in excluded for n in rel.parts):continue

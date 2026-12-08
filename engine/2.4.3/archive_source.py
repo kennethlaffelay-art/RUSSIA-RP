@@ -15,7 +15,7 @@ def main():
  private=Path.home()/'.codex/private/russia-rp-unified/engine-late-20261208';private.mkdir(parents=True,exist_ok=True)
  target=private/('engine-243-'+a.label+'-'+stamp+'.zip');files={}
  excluded={'avd','toolchain','__pycache__','emulator-home','backup','publication','capsules','staging'}
- ext={'.py','.cpp','.h','.glsl','.vert','.frag','.java','.json','.txt','.diff','.map','.md','.toml','.yml','.yaml','.cjs'}
+ ext={'.py','.cpp','.h','.glsl','.vert','.frag','.java','.json','.txt','.diff','.map','.md','.toml','.log','.yml','.yaml','.cjs'}
  for p in R.rglob('*'):
   rel=p.relative_to(R)
   if not p.is_file()or p.is_symlink()or any(n in excluded for n in rel.parts):continue
