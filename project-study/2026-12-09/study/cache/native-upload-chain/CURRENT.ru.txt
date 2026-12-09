@@ -1,0 +1,95 @@
+NATIVE TEXTURE UPLOAD CHAIN — исследование 9 декабря 2026 года
+
+Канонический компактный итог: curated.json, около 34 KB.
+SHA256 a337f8d317df8c5b622a2e0008b6b518871c6bc54aa9c5e61e47751a9e390f4e.
+Производственные Game/MP, APK, кэш 23 и ранее sealed cache docs не изменялись.
+
+Исследованы точные libGame.so из outputs/RUSSIA-RP-2.4.3.apk:
+ARM64 SHA256 89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942;
+ARM32 SHA256 f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17.
+Исполнение — ограниченные ARM инструкции в Unicorn, без Android Game, AVD,
+GPU/GL driver, загрузки Game в native процесс или физических кадров.
+
+Что закрыто
+
+Actual CreateRaster → actual RQTexture::Create → действительная ES2 vtable
+→ actual ES2Texture::UploadMip → queue record 0x16 → actual constructor handler
+table → actual ProcessCommand → actual RQ_Command_rqTextureMip → граница GL.
+Для настоящих виртуальных вызовов потребовались ABS64/ABS32 ELF relocations:
+прежний harness с подставленной vtable их не использовал. Native код не патчился.
+
+По 4 pinned реальным records проверено 39 mip uploads нормальной ветки и 39
+forced-pointer uploads на каждом ABI;156 consumer/capability случаев на ABI.
+Реальный GetRQFormat сопоставляет g23 formats 83F0/83F3/8363 с RQ 7/10/2.
+Отдельно проверены 22 input enums и 3 actual handler-table dispatch на ABI.
+ETC2 enums 9274/9278 и ASTC 93B0 возвращают default RQ0; это не реализация codec.
+
+При нормальной достаточной очереди UploadMip копирует байты каждого mip
+в отдельную область. Повторный input pointer минимального BC блока не означает
+общий изменяемый output block: queue copies независимы и не пересекаются.
+
+Реальная развилка RQ consumer для compressed RQ 7..10:
+capsDXT=0,capsATC=0 → wrapped GL fallback;
+capsDXT=1,capsATC=0 → glCompressedTexImage2D с DXT bytes;
+capsATC=1 при любом DXT → native ATCConvertFromDXT1/1A/3/5 → compressed GL.
+При обоих flags consumer предпочитает ATC. Standalone GetNativeFormat/wrapper
+предпочитает DXT. Эти два пути нельзя объединять в один вывод по имени функции.
+RGB565 RQ 2 использует glTexImage2D во всех 4 tested capability combinations.
+
+Actual ATC1/ATC5 leaf bodies также исполнены:72 consumer calls на двух ABI,
+3 реальных records,3 минимальных mip levels,2 flags и 2 queue branches.
+Малые logical dimensions ниже 4 не пропускают конверсию. В normal copy cases
+все входы сохраняют исходные BC bytes,3 конечных ATC блока одинаковы,
+исходный decoded DAT payload не меняется. Зафиксированы w/h, до/после hex+SHA,
+GL enum, size и pointer. Это byte/branch proof, без driver sampling и без общего
+вывода о корректности всех alpha форматов.
+
+Почему forced-pointer alias не является найденным багом кэша
+
+Искусственно маленькая очередь и no-op Flush могут заставить 8/16-byte tails
+ссылаться на один input block. Последовательные ATC consumers тогда повторно
+конвертируют уже ATC bytes. Этот controlled witness сохранён, но fixture нарушает
+обычный queue slack contract и не доказывает такую ветку в нормальной игре.
+
+Actual constructor обоих ABI выделяет 512 KB(low-spec) либо 1 MB(normal).
+Actual copy predicate: N+71<=slack на ARM64, N+67<=slack на ARM32.
+После публикации команды producer делает Flush при published+1024>end.
+Actual mode1 Flush ставит flag и доходит до OS_SemaphoreWait→sem_wait.
+Actual GraphicsThread после drain под mutex сбрасывает published/pending/read
+к buffer base, очищает flag и лишь затем вызывает POST на тот же semaphore.
+Проверены 2 actual constructor cases и 42 boundary-size cases на каждом ABI,
+а также одна controlled empty-drain flush iteration до post boundary.
+
+Поэтому 8/16-byte tails копируются, если сохраняется штатный 1024-byte slack/ack
+contract. Нельзя на основании forcedtiny-ring эксперимента заявлять ATC tail bug.
+Whole-program single-producer/concurrency invariant, ошибки OS semaphore и любые
+непросмотренные writers этим исследованием не доказаны.
+
+Границы harness
+
+Allocators, memcpy, GL и OS boundaries — прозрачные finite stubs. В первом
+producer harness state-методы wrap/mip-mode подставлены, capacity заведомо
+достаточная. Actual queue capacities/slack/ack исследованы отдельно. В thread
+probe явно заданы non-paused/non-killed state и условные semaphore handles;
+настоящие потоки, mutex или semaphore не создавались. ProcessCommand probe
+использует сохранённые producer command bytes и свежую actual handler table,
+поэтому это дополнительный доказанный переход, а не работающая игровая сцена.
+
+Канонические результаты
+
+proof-v2.json —583b64d42725c2a03927c1b52d5b945afa9b22386adb40d966a454680dbe3fbb.
+atc-tail-proof-v1.json —ea7cb1e9c0c5495669ae2084335642e4122d7c0e4ad68602dad3415c3e8aad5f.
+queue-invariant-proof-v1.json —d5f0a0f4b01dfeee07e3378d35391c7dc2a6672845bd29cd23082e21ff7aba6b.
+format-dispatch-proof-v1.json —07768cefd3559a2e2e83327402db97e29164a63b71dbec2079133da45d06699f.
+queue-lifecycle-static-v2.json —36016dbde0f23e28d53cb7955f8094cfbefec150ce9af4a2f633e86e5742f44a.
+
+proof.json/proof-v1.json исторические, superseded. У v1 не был корректно прочитан
+девятый ARM64 stack argument glTexImage2D; v2 исправляет ABI и строго проверяет
+pointer+SHA. История сохранена честно, не использовать v1 как итоговую проверку.
+Raw proof-v2 имеет 947411 байт: оставить в зашифрованном архиве; public curated
+итог содержит его SHA и точные выводы. Остальные canonical JSON меньше 500 KB.
+Все 16 dependency pins перепроверены при формировании curated.json.
+
+Дальше полезны actual RQCaps discovery/readback и raster/RQ ownership/lifetime.
+Физические GPU upload/sample, телефонный Wake и установленный native hook state
+остаются отдельными проверками. Этот этап не заявляет готовность игрового запуска.

@@ -63,7 +63,7 @@ def main():
                         if index<len(e.symbols):rel[at]=e.symbols[index]['name']
                 byaddr={s['address']&~1:s['name']for s in e.symbols if s['section']}
                 names=[s['name']for s in e.symbols if s['section']and s['type']==2 and s['size']<=25000 and
-                       (any(t in s['name']for t in ('CGame10Initialise','CGame5Init2','CGame11InjectHooks','CFileLoader9LoadLevel','CFileLoader15LoadObjectTypes','CFileMgr8OpenFile','InitialiseGamev','InstallSpecialHooks','JNI_OnLoad','NvFOpen','OS_FileOpen','FindGameFile')))]
+                       (any(t in s['name']for t in ('CGame10Initialise','CGame5Init2','CGame11InjectHooks','CFileLoader9LoadLevel','CFileLoader15LoadObjectTypes','CFileMgr8OpenFile','InitialiseGamev','InstallSpecialHooks','JNI_OnLoad','NvFOpen','NvUtilInit','OS_FileOpen','FindGameFile')))]
                 functions={}
                 for name in names:
                     regs={};rows=[]

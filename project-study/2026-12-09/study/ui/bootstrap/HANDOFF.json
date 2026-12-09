@@ -1,0 +1,203 @@
+{
+  "schema": "rrp-bootstrap-sealed-handoff-v1",
+  "createdUTC": "2026-12-09T01:55:17.237834+00:00",
+  "status": "sealed-research-complete",
+  "scope": "work/project-study-20261209/study/ui/bootstrap",
+  "firstPassUIScopeUntouched": true,
+  "entrypoints": [
+    "ENTRYPOINT.ru.txt",
+    "bootstrap-contract.json",
+    "HANDOFF.json"
+  ],
+  "staticABIs": [
+    "arm64-v8a",
+    "armeabi-v7a"
+  ],
+  "finiteVM_ABI": "arm64-v8a",
+  "fixtures": {
+    "NvFOpen": 22,
+    "AddAtomicModelInvocations": 3,
+    "NvUtilInitHook": 1
+  },
+  "candidateIDECount": 37,
+  "selected94ExpectedNamesMissing": [],
+  "importantFindings": [
+    "Default.DAT core first, then SAMP/gta.dat via replacement hook.",
+    "Native root hardcoded /storage/emulated/0/RMLT/ independently of Java path.",
+    "Script IMG/SCM aliases resolve to actual SAMP target payloads.",
+    "Numeric atomic model ID slot uses later successful pointer assignment."
+  ],
+  "runtimeClaims": false,
+  "hooksInstalled": false,
+  "productModified": false,
+  "limits": [
+    "Static edges and finite VM are conditional contract evidence, not successful Android/Game initialization.",
+    "Finite VM tested ARM64 only; ARM32 has separately hashed static Thumb CFG/call/literal evidence and no VM execution.",
+    "VM maps≤151552bytes for NvFOpen,45056bytes for AddAtomicModel,57344bytes for NvUtilInit_hook; no whole Game or host guest filesystem.",
+    "Case-insensitive directory resolver is disassembled but its opendir/readdir behavior not run in this pass.",
+    "No DFF geometry, COL, IMG existence, renderer, phone Wake or live streaming visibility proof.",
+    "paths.IMG is absent from target/stock/APK header witnesses and remains a separate optionality/resolver/streaming question, not an asserted bug. SCRIPT.IMG has a proved static alias to present SAMP/script.img.",
+    "No product code/cache binaries changed; first-pass UI RULES/reports remain sealed."
+  ],
+  "rawArchivePolicy": "Keep full raw files in encrypted backup; public snapshot may retain this compact manifest and curated contract with raw SHA references.",
+  "largeRawFiles": [
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/bootstrap-annotated.json",
+      "bytes": 1618654,
+      "sha256": "3d16a15054238e5a4c0930dc3fd05cc40ba20adcfeb274c3dddccdfb8477e6aa",
+      "publicPolicy": "archive-only-large-raw"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/bootstrap-annotated.txt",
+      "bytes": 707361,
+      "sha256": "9e9af0e7ea85af1057e76101c1698e212c340340a034004540a91bd437931ab8",
+      "publicPolicy": "archive-only-large-raw"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/bootstrap-arm32.json",
+      "bytes": 756778,
+      "sha256": "3b9873fb8ff366b80de0c4b0f0e4b7f2795ade03bf37bd6437acd92421059976",
+      "publicPolicy": "archive-only-large-raw"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/bootstrap-inventory.json",
+      "bytes": 1990487,
+      "sha256": "08fb55a67184624ba9d1e3b625383b23fc460be7967b5e45c9ee73322f5d605d",
+      "publicPolicy": "archive-only-large-raw"
+    }
+  ],
+  "files": [
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/annotate_bootstrap.py",
+      "bytes": 5904,
+      "sha256": "0f47d326622d47f493803893a8c915b229877bade17678aca67d13e08559f963",
+      "publicPolicy": "curated-or-small-evidence"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/archive-header-witnesses.json",
+      "bytes": 3664,
+      "sha256": "d9907f451896c6a5c1836e84da7bf320cf7f289bfcca4d13fc1adffe551df38a",
+      "publicPolicy": "curated-or-small-evidence"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/bootstrap-annotated.json",
+      "bytes": 1618654,
+      "sha256": "3d16a15054238e5a4c0930dc3fd05cc40ba20adcfeb274c3dddccdfb8477e6aa",
+      "publicPolicy": "archive-only-large-raw"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/bootstrap-annotated.txt",
+      "bytes": 707361,
+      "sha256": "9e9af0e7ea85af1057e76101c1698e212c340340a034004540a91bd437931ab8",
+      "publicPolicy": "archive-only-large-raw"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/bootstrap-arm32.json",
+      "bytes": 756778,
+      "sha256": "3b9873fb8ff366b80de0c4b0f0e4b7f2795ade03bf37bd6437acd92421059976",
+      "publicPolicy": "archive-only-large-raw"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/bootstrap-arm32.txt",
+      "bytes": 293361,
+      "sha256": "108c2ba336f90211d002bc8abab883979d3ce7b3f603bcaa0e17dbcffe07612d",
+      "publicPolicy": "curated-or-small-evidence"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/bootstrap-contract.json",
+      "bytes": 51711,
+      "sha256": "c2418a8880d5f6e6d28b013d04c1b12139cb7351a4e551e38c73ff48a88c4b7a",
+      "publicPolicy": "curated-or-small-evidence"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/bootstrap-inventory.json",
+      "bytes": 1990487,
+      "sha256": "08fb55a67184624ba9d1e3b625383b23fc460be7967b5e45c9ee73322f5d605d",
+      "publicPolicy": "archive-only-large-raw"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/bootstrap-symbol-queries.json",
+      "bytes": 86732,
+      "sha256": "34dcf838b01a4e40f3eead079ab03eb477f309dbf2f87198e098b9d583eaa4ac",
+      "publicPolicy": "curated-or-small-evidence"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/curate_bootstrap.py",
+      "bytes": 10263,
+      "sha256": "aabbcea1812377a6b15ce851f0a7b70af7d32aa45309c796f1c8b70ff2753d43",
+      "publicPolicy": "curated-or-small-evidence"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/ENTRYPOINT.ru.txt",
+      "bytes": 6362,
+      "sha256": "befc8d8cd51b154f9ef6614f46688870542981b882e7eed49183a42525168008",
+      "publicPolicy": "curated-or-small-evidence"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/inspect_bootstrap.py",
+      "bytes": 3800,
+      "sha256": "f68329d1b699918004945274480f74c840d6b84f517c8ac2e2b5c8205cb04419",
+      "publicPolicy": "curated-or-small-evidence"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/inspect_bootstrap_archives.py",
+      "bytes": 2682,
+      "sha256": "32be44645d0687f4342f51a4d2cb02d2490da08c58bc17cb345eb3e66c95bdd9",
+      "publicPolicy": "curated-or-small-evidence"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/inspect_bootstrap_arm32.py",
+      "bytes": 8551,
+      "sha256": "0ef74a5553c6d6db29f531018e2bf2bee2ecec98b3d6dd93853325f4f52232e0",
+      "publicPolicy": "curated-or-small-evidence"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/model-slot-finite-vm.json",
+      "bytes": 1703,
+      "sha256": "10bb9168650325dfd9d290fb0d30f662a1769708339e2d252aab5b6559941659",
+      "publicPolicy": "curated-or-small-evidence"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/nvfopen-finite-vm.json",
+      "bytes": 65109,
+      "sha256": "e87e4e7e43742db9f1810070c1b9d28940b57cfec05c70da2e3882c2af4f561f",
+      "publicPolicy": "curated-or-small-evidence"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/probe_model_slot.py",
+      "bytes": 4620,
+      "sha256": "2d0ec06d08683227ba8b6c7c2d3dafd8dcee3fefb3b12c290cecdc84226d5400",
+      "publicPolicy": "curated-or-small-evidence"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/probe_nvfopen.py",
+      "bytes": 9888,
+      "sha256": "f43ef8578dc114bfa039593a6af015dbca306f02593d842ec882f0dbe5f34047",
+      "publicPolicy": "curated-or-small-evidence"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/probe_storage_root.py",
+      "bytes": 4501,
+      "sha256": "e7965a702bf3551407908ce163a96fa37c0221304592bfc2eab30540046a1f42",
+      "publicPolicy": "curated-or-small-evidence"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/query_bootstrap_symbols.py",
+      "bytes": 1687,
+      "sha256": "c5ddf1924311709ba8de6cf902b9915ee5a4d1d5ef6863c18da266c935d2a89b",
+      "publicPolicy": "curated-or-small-evidence"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/seal_bootstrap.py",
+      "bytes": 3068,
+      "sha256": "ab30d978f669cae4e89c56eebbb90689f54a6d05f37adfad396b75d12b3c1b87",
+      "publicPolicy": "curated-or-small-evidence"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/bootstrap/storage-root-finite-vm.json",
+      "bytes": 1054,
+      "sha256": "92f7dcf15b88f4a58fc36e24d3c05299d4f69c9ee48f716c13c8fabed17f7b9d",
+      "publicPolicy": "curated-or-small-evidence"
+    }
+  ]
+}

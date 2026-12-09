@@ -1,0 +1,92 @@
+Какой GLES реально запрашивает клиент: статический bootstrap2.4.3
+2026-12-09; драйвер/игра не запускались, runtime не менялся.
+
+Канонические доказательства читать вместе:
+context-contract-v1.json — первая частичная Java/native инвентаризация;
+methodID-binding-v1.json — последующее закрытие ARM64 base method-ID binding;
+selected-EGL-methods.txt —9выбранных методов exact classes3.dex.
+Первый отчёт честно сохраняет ещё открытый на момент снятия methodID вопрос;
+новый binding-report не переписывает его историю.
+
+1. Java умеет несколько веток, название метода не определяет версию
+
+NvEventQueueActivity.InitEGLAndGLES2(I)Z сначала проверяет SurfaceHolder.
+Если context уже есть, Java считает инициализацию готовой. Если context нет,
+ветка initEGL(3,24) доступна лишь при входном аргументе>=3; исключение или
+отказ ведёт к сбросу configAttrs и initEGL(2,16), затем ещё одной попытке2.
+Цифры24/16 здесь второй параметр; гарантия конкретной глубины/depth format
+по одному callsite не устанавливается — selector configs изучать отдельно.
+
+initEGL собирает context attributes [EGL_CONTEXT_CLIENT_VERSION(0x3098),
+version,EGL_NONE(0x3038)]. Для3 выставляет renderable-type bit0x40, иначе0x4.
+В eglCreateContext share_context=EGL_NO_CONTEXT. Локальный Java-тип GL11,
+имя GLES2 или Android targetSdk36 не измеряют API текущего context.
+
+Все15DEX просканированы: только базовая NvEventQueueActivity объявляет
+InitEGLAndGLES2 и initEGL; Java overrides этих методов не найдены. Reflection,
+dynamic/native hooks и другие EGL entrypoints этим не исключены.
+
+2. Что делает базовый native Game
+
+ARM64 Game NVEventEGLInit0x31e578 перед CallBooleanMethod по0x31e5a0
+явно задаёт w3=2 (PC0x31e59c). На ARM32 тот же аргумент r3=2 стоит по
+0x2690d8 перед call0x2690de. Эти инструкции исследованы из точных pinned
+Game двухABI, не из настольного reVC и не из файла названия настроек.
+
+ARM64 JNI_OnLoad вызывает FindClass для com/nvidia/devtech/NvEventQueueActivity,
+потом GetMethodID(slot33) с именем InitEGLAndGLES2 и сигнатурой(I)Z.
+Возвращённый methodID пишет в0x8b79b0, откуда его читает NVEventEGLInit.
+Эта статическая цепочка закрыта exact strings+инструкциями в отдельном
+methodID-binding report. ARM32 methodID chain пока отдельно не закрыта.
+
+Вывод ограничен: базовый Game путь запрашивает2. Это НЕ замер актуального
+GLES2 кадра на телефоне. Поздние hooks/замена globals/другие callers,
+поведение Android EGL implementation и уже существующий context здесь
+не прослежены полностью. Нельзя объявить «у всех сейчас только GLES2»
+или «всем включён GLES3» по одному этому материалу.
+
+3. Измерение версии и capability storage — отдельные источники
+
+Java GetGLExtensions читает vendor/extensions/renderer/GL_VERSION и кеширует
+их за HasGLExtensions. makeCurrent вызывает его после successful EGL bind.
+Нативный RQ initializer имеет отдельную логику flags, изученную в
+study/cache/native-caps-discovery. Не заменять native caps значением из
+Manifest, маркетинговым названием GPU или закешированной Java строкой
+без связи с фактическим current context/сеансом.
+
+cleanupEGL содержит destroy surface, unbind, destroy context, terminate
+и очистку ряда Java полей. Полный lifecycle всех вызывающих сторон не
+доказан. Нельзя без него переносить cache/GL object names или предполагать,
+что старые callbacks относятся к новому EGL context.
+
+4. Практическое следствие для технического улучшения
+
+Перед GLES3-only эффектами нужно проследить и согласовать native request,
+Java EGL config/context, реально созданную версию, native shader variants,
+entrypoints и fallback. Изменение одной цифры2→3 ещё не адаптирует renderer,
+пулы текстур, alpha/depth/stencil, context restoration или старые shaders.
+GLES3 device support не добавляет ETC2 parser в прежний texdb loader.
+
+Будущая диагностика должна фиксировать фактические current EGL context,
+версию/renderer/extension набор и generation/lifetime в месте draw. В этом
+исследовании ни один такой readback на телефоне не получен. Не менять
+производственный APK ради предположения о поддержке API.
+
+Инструменты: Google smali-baksmali3.0.10 читает один класс APK, не исполняет
+его. Перед командой повторно проверены12JAR по старому toolchain-lock.
+Native disassembly выполнен Capstone, Game не загружался в процесс.
+Bounded helpers, hashes15DEX и2Game есть в context-contract-v1.json.
+ARM32 linear disassembly может включать literal pool; неизвестные хвостовые
+инструкции нельзя считать достижимыми кодовыми ветками без CFG.
+
+Следующие незакрытые вопросы: callers/patches native request, ARM32 methodID,
+config depth/stencil scoring и current-context diagnostics. Их изучение
+продолжать отдельно; эти raw/static результаты не переименовывать в GamePASS.
+
+Первичные API-источники прочитаны2026-12-09:
+https://registry.khronos.org/EGL/specs/eglspec.1.5.pdf
+  Context creation/lifetime/binding; actual implementation отличается от запроса.
+https://source.android.com/docs/core/graphics/arch-egl-opengl
+  EGL context и surface живут на GLES thread/current binding.
+https://developer.android.com/develop/ui/views/graphics/opengl/about-opengl
+  Runtime API/capability проверять независимо от версии Android/Manifest.

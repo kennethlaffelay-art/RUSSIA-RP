@@ -1,0 +1,1283 @@
+{
+  "schema": "rrp-native-upload-chain-curated-v1",
+  "createdUTC": "2026-12-09T01:46:17.626638+00:00",
+  "status": "sealed-study-with-scoped-limits",
+  "GLDriverOrAndroidGameExecuted": false,
+  "productionModified": false,
+  "cache23Modified": false,
+  "sealedEarlierCacheStudyModified": false,
+  "toolVersions": {
+    "Python": "3.12.16",
+    "Unicorn": "2.1.4",
+    "Capstone": "5.0.7",
+    "NumPy": "2.3.5",
+    "Pillow": "13.0.0"
+  },
+  "factsAndLimits": [
+    {
+      "id": "actual-chain",
+      "status": "bounded-native-instruction-proof",
+      "finding": "Actual CreateRaster calls actual RQ factory; relocated ES2 vtable dispatches to actual UploadMip. Actual ctor registers command0x16; actual ProcessCommand selects the actual mip consumer. Consumer reaches GL/wrapper/ATC boundaries.",
+      "limits": "Explicit allocation, GL/OS APIs, two unrelated texture-state virtual methods and memcpy stubs; full GraphicsThread scheduling and driver not executed."
+    },
+    {
+      "id": "queue-copy",
+      "status": "bounded-native-instruction-proof",
+      "finding": "Normal producer fixture copies mip payloads to separate disjoint queue ranges before consumer conversion; reuse of a source minimum BC block is not aliasing of those queue copies.",
+      "limits": "The first producer fixture uses synthetic ample capacity. Actual capacities and branch boundaries are proved separately."
+    },
+    {
+      "id": "capability-priority",
+      "status": "bounded-native-instruction-proof",
+      "finding": "For RQ compressed enums7..10, caps(DXT,ATC)=00 uses wrapped GL fallback,10 direct compressed,01/11 native ATC conversion then compressed GL. Actual RQ consumer therefore prefers ATC when both flags are set.",
+      "limits": "Standalone GetNativeFormat wrapper uses DXT preference; these are distinct paths. Actual device capability population is not proved here."
+    },
+    {
+      "id": "ATC-tail",
+      "status": "bounded-native-instruction-proof",
+      "finding": "Actual ATC1/ATC5 bodies convert 3 real BC tail records on both ABIs including logical dimensions below4. Normal queue copies retain original BC input and yield equal tail output blocks; original DAT payload remains unchanged.",
+      "limits": "GL captures bytes and arguments; no driver sampling or complete alpha qualification."
+    },
+    {
+      "id": "forced-pointer-alias",
+      "status": "controlled-invalid-slack-witness-not-a-cache-defect",
+      "finding": "Artificial tiny-capacity/no-op-Flush fixture causes source-pointer reuse and successive ATC conversions of already converted tail bytes.",
+      "limits": "That fixture violates normal1024-byte slack/ack contract. It does not show real minimum tails taking the pointer branch."
+    },
+    {
+      "id": "actual-slack-contract",
+      "status": "bounded-native-instruction-proof-plus-scoped-inference",
+      "finding": "Actual ctor capacities512KB/1MB. Copy condition N+71<=slack on ARM64, N+67<=slack on ARM32; post-publication Flush margin1024. Actual mode1 Flush waits; controlled actual GraphicsThread reset clears3 pointers and flag before posting same semaphore. Thus8/16-byte tails copy when this contract holds.",
+      "limits": "No whole-program single-producer proof, real sem_wait error handling, actual scheduling or arbitrary external writers tested."
+    },
+    {
+      "id": "format-gate",
+      "status": "bounded-native-instruction-proof",
+      "finding": "Current g23 formats83F0/83F3/8363 map to RQ7/10/2. Tested ETC2 enums9274/9278 and ASTC93B0 map to defaultRQ0, not a new codec implementation.",
+      "limits": "Do not add unsupported compressed enums by suffix change or based only on GPU capability."
+    }
+  ],
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "realPinnedSamples": 4,
+      "actualProducerUploadsNormal": 39,
+      "actualProducerUploadsForcedPressure": 39,
+      "actualConsumerBoundaryCases": 156,
+      "actualATCMinimumTailCalls": 36,
+      "nativeFormatMap": [
+        {
+          "DAT_GLFormat": "0x0",
+          "RQFormat": 0
+        },
+        {
+          "DAT_GLFormat": "0x1401",
+          "RQFormat": 0
+        },
+        {
+          "DAT_GLFormat": "0x1907",
+          "RQFormat": 0
+        },
+        {
+          "DAT_GLFormat": "0x1908",
+          "RQFormat": 0
+        },
+        {
+          "DAT_GLFormat": "0x1909",
+          "RQFormat": 5
+        },
+        {
+          "DAT_GLFormat": "0x190a",
+          "RQFormat": 6
+        },
+        {
+          "DAT_GLFormat": "0x8033",
+          "RQFormat": 4
+        },
+        {
+          "DAT_GLFormat": "0x8034",
+          "RQFormat": 3
+        },
+        {
+          "DAT_GLFormat": "0x8363",
+          "RQFormat": 2
+        },
+        {
+          "DAT_GLFormat": "0x83f0",
+          "RQFormat": 7
+        },
+        {
+          "DAT_GLFormat": "0x83f1",
+          "RQFormat": 8
+        },
+        {
+          "DAT_GLFormat": "0x83f2",
+          "RQFormat": 9
+        },
+        {
+          "DAT_GLFormat": "0x83f3",
+          "RQFormat": 10
+        },
+        {
+          "DAT_GLFormat": "0x8c00",
+          "RQFormat": 16
+        },
+        {
+          "DAT_GLFormat": "0x8c01",
+          "RQFormat": 14
+        },
+        {
+          "DAT_GLFormat": "0x8c02",
+          "RQFormat": 17
+        },
+        {
+          "DAT_GLFormat": "0x8c03",
+          "RQFormat": 15
+        },
+        {
+          "DAT_GLFormat": "0x8d64",
+          "RQFormat": 18
+        },
+        {
+          "DAT_GLFormat": "0x9274",
+          "RQFormat": 0
+        },
+        {
+          "DAT_GLFormat": "0x9278",
+          "RQFormat": 0
+        },
+        {
+          "DAT_GLFormat": "0x93b0",
+          "RQFormat": 0
+        },
+        {
+          "DAT_GLFormat": "0xffff",
+          "RQFormat": 0
+        }
+      ],
+      "actualQueueCtorCapacities": [
+        1048576,
+        524288
+      ],
+      "boundarySizeCases": 42,
+      "all8And16ByteTailsCopyWith1024Slack": true,
+      "nativeFlushWaitAndNativeThreadResetBeforePost": true,
+      "actualCommandHandlerDispatchCases": 3,
+      "ATCTailCases": [
+        {
+          "sample": "new-0x83f0",
+          "forcedPointerBranch": false,
+          "capsDXT": 0,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              33989,
+              2
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            true,
+            true
+          ],
+          "sourceChangedDuringConsumer": [
+            false,
+            false,
+            false
+          ],
+          "all3GLPayloadsEqual": true,
+          "finalGLFormats": [
+            "0x8c92",
+            "0x8c92",
+            "0x8c92"
+          ]
+        },
+        {
+          "sample": "new-0x83f0",
+          "forcedPointerBranch": false,
+          "capsDXT": 1,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            true,
+            true
+          ],
+          "sourceChangedDuringConsumer": [
+            false,
+            false,
+            false
+          ],
+          "all3GLPayloadsEqual": true,
+          "finalGLFormats": [
+            "0x8c92",
+            "0x8c92",
+            "0x8c92"
+          ]
+        },
+        {
+          "sample": "new-0x83f0",
+          "forcedPointerBranch": true,
+          "capsDXT": 0,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            false,
+            false
+          ],
+          "sourceChangedDuringConsumer": [
+            true,
+            true,
+            true
+          ],
+          "all3GLPayloadsEqual": false,
+          "finalGLFormats": [
+            "0x8c92",
+            "0x8c92",
+            "0x8c92"
+          ]
+        },
+        {
+          "sample": "new-0x83f0",
+          "forcedPointerBranch": true,
+          "capsDXT": 1,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            false,
+            false
+          ],
+          "sourceChangedDuringConsumer": [
+            true,
+            true,
+            true
+          ],
+          "all3GLPayloadsEqual": false,
+          "finalGLFormats": [
+            "0x8c92",
+            "0x8c92",
+            "0x8c92"
+          ]
+        },
+        {
+          "sample": "baseline-0x83f0",
+          "forcedPointerBranch": false,
+          "capsDXT": 0,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            true,
+            true
+          ],
+          "sourceChangedDuringConsumer": [
+            false,
+            false,
+            false
+          ],
+          "all3GLPayloadsEqual": true,
+          "finalGLFormats": [
+            "0x8c92",
+            "0x8c92",
+            "0x8c92"
+          ]
+        },
+        {
+          "sample": "baseline-0x83f0",
+          "forcedPointerBranch": false,
+          "capsDXT": 1,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            true,
+            true
+          ],
+          "sourceChangedDuringConsumer": [
+            false,
+            false,
+            false
+          ],
+          "all3GLPayloadsEqual": true,
+          "finalGLFormats": [
+            "0x8c92",
+            "0x8c92",
+            "0x8c92"
+          ]
+        },
+        {
+          "sample": "baseline-0x83f0",
+          "forcedPointerBranch": true,
+          "capsDXT": 0,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            false,
+            false
+          ],
+          "sourceChangedDuringConsumer": [
+            true,
+            true,
+            true
+          ],
+          "all3GLPayloadsEqual": false,
+          "finalGLFormats": [
+            "0x8c92",
+            "0x8c92",
+            "0x8c92"
+          ]
+        },
+        {
+          "sample": "baseline-0x83f0",
+          "forcedPointerBranch": true,
+          "capsDXT": 1,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            false,
+            false
+          ],
+          "sourceChangedDuringConsumer": [
+            true,
+            true,
+            true
+          ],
+          "all3GLPayloadsEqual": false,
+          "finalGLFormats": [
+            "0x8c92",
+            "0x8c92",
+            "0x8c92"
+          ]
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "forcedPointerBranch": false,
+          "capsDXT": 0,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            true,
+            true
+          ],
+          "sourceChangedDuringConsumer": [
+            false,
+            false,
+            false
+          ],
+          "all3GLPayloadsEqual": true,
+          "finalGLFormats": [
+            "0x87ee",
+            "0x87ee",
+            "0x87ee"
+          ]
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "forcedPointerBranch": false,
+          "capsDXT": 1,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            true,
+            true
+          ],
+          "sourceChangedDuringConsumer": [
+            false,
+            false,
+            false
+          ],
+          "all3GLPayloadsEqual": true,
+          "finalGLFormats": [
+            "0x87ee",
+            "0x87ee",
+            "0x87ee"
+          ]
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "forcedPointerBranch": true,
+          "capsDXT": 0,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            false,
+            false
+          ],
+          "sourceChangedDuringConsumer": [
+            true,
+            true,
+            true
+          ],
+          "all3GLPayloadsEqual": false,
+          "finalGLFormats": [
+            "0x87ee",
+            "0x87ee",
+            "0x87ee"
+          ]
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "forcedPointerBranch": true,
+          "capsDXT": 1,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            false,
+            false
+          ],
+          "sourceChangedDuringConsumer": [
+            true,
+            true,
+            true
+          ],
+          "all3GLPayloadsEqual": false,
+          "finalGLFormats": [
+            "0x87ee",
+            "0x87ee",
+            "0x87ee"
+          ]
+        }
+      ]
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "realPinnedSamples": 4,
+      "actualProducerUploadsNormal": 39,
+      "actualProducerUploadsForcedPressure": 39,
+      "actualConsumerBoundaryCases": 156,
+      "actualATCMinimumTailCalls": 36,
+      "nativeFormatMap": [
+        {
+          "DAT_GLFormat": "0x0",
+          "RQFormat": 0
+        },
+        {
+          "DAT_GLFormat": "0x1401",
+          "RQFormat": 0
+        },
+        {
+          "DAT_GLFormat": "0x1907",
+          "RQFormat": 0
+        },
+        {
+          "DAT_GLFormat": "0x1908",
+          "RQFormat": 0
+        },
+        {
+          "DAT_GLFormat": "0x1909",
+          "RQFormat": 5
+        },
+        {
+          "DAT_GLFormat": "0x190a",
+          "RQFormat": 6
+        },
+        {
+          "DAT_GLFormat": "0x8033",
+          "RQFormat": 4
+        },
+        {
+          "DAT_GLFormat": "0x8034",
+          "RQFormat": 3
+        },
+        {
+          "DAT_GLFormat": "0x8363",
+          "RQFormat": 2
+        },
+        {
+          "DAT_GLFormat": "0x83f0",
+          "RQFormat": 7
+        },
+        {
+          "DAT_GLFormat": "0x83f1",
+          "RQFormat": 8
+        },
+        {
+          "DAT_GLFormat": "0x83f2",
+          "RQFormat": 9
+        },
+        {
+          "DAT_GLFormat": "0x83f3",
+          "RQFormat": 10
+        },
+        {
+          "DAT_GLFormat": "0x8c00",
+          "RQFormat": 16
+        },
+        {
+          "DAT_GLFormat": "0x8c01",
+          "RQFormat": 14
+        },
+        {
+          "DAT_GLFormat": "0x8c02",
+          "RQFormat": 17
+        },
+        {
+          "DAT_GLFormat": "0x8c03",
+          "RQFormat": 15
+        },
+        {
+          "DAT_GLFormat": "0x8d64",
+          "RQFormat": 18
+        },
+        {
+          "DAT_GLFormat": "0x9274",
+          "RQFormat": 0
+        },
+        {
+          "DAT_GLFormat": "0x9278",
+          "RQFormat": 0
+        },
+        {
+          "DAT_GLFormat": "0x93b0",
+          "RQFormat": 0
+        },
+        {
+          "DAT_GLFormat": "0xffff",
+          "RQFormat": 0
+        }
+      ],
+      "actualQueueCtorCapacities": [
+        1048576,
+        524288
+      ],
+      "boundarySizeCases": 42,
+      "all8And16ByteTailsCopyWith1024Slack": true,
+      "nativeFlushWaitAndNativeThreadResetBeforePost": true,
+      "actualCommandHandlerDispatchCases": 3,
+      "ATCTailCases": [
+        {
+          "sample": "new-0x83f0",
+          "forcedPointerBranch": false,
+          "capsDXT": 0,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              33989,
+              51555152
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            true,
+            true
+          ],
+          "sourceChangedDuringConsumer": [
+            false,
+            false,
+            false
+          ],
+          "all3GLPayloadsEqual": true,
+          "finalGLFormats": [
+            "0x8c92",
+            "0x8c92",
+            "0x8c92"
+          ]
+        },
+        {
+          "sample": "new-0x83f0",
+          "forcedPointerBranch": false,
+          "capsDXT": 1,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            true,
+            true
+          ],
+          "sourceChangedDuringConsumer": [
+            false,
+            false,
+            false
+          ],
+          "all3GLPayloadsEqual": true,
+          "finalGLFormats": [
+            "0x8c92",
+            "0x8c92",
+            "0x8c92"
+          ]
+        },
+        {
+          "sample": "new-0x83f0",
+          "forcedPointerBranch": true,
+          "capsDXT": 0,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            false,
+            false
+          ],
+          "sourceChangedDuringConsumer": [
+            true,
+            true,
+            true
+          ],
+          "all3GLPayloadsEqual": false,
+          "finalGLFormats": [
+            "0x8c92",
+            "0x8c92",
+            "0x8c92"
+          ]
+        },
+        {
+          "sample": "new-0x83f0",
+          "forcedPointerBranch": true,
+          "capsDXT": 1,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            false,
+            false
+          ],
+          "sourceChangedDuringConsumer": [
+            true,
+            true,
+            true
+          ],
+          "all3GLPayloadsEqual": false,
+          "finalGLFormats": [
+            "0x8c92",
+            "0x8c92",
+            "0x8c92"
+          ]
+        },
+        {
+          "sample": "baseline-0x83f0",
+          "forcedPointerBranch": false,
+          "capsDXT": 0,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            true,
+            true
+          ],
+          "sourceChangedDuringConsumer": [
+            false,
+            false,
+            false
+          ],
+          "all3GLPayloadsEqual": true,
+          "finalGLFormats": [
+            "0x8c92",
+            "0x8c92",
+            "0x8c92"
+          ]
+        },
+        {
+          "sample": "baseline-0x83f0",
+          "forcedPointerBranch": false,
+          "capsDXT": 1,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            true,
+            true
+          ],
+          "sourceChangedDuringConsumer": [
+            false,
+            false,
+            false
+          ],
+          "all3GLPayloadsEqual": true,
+          "finalGLFormats": [
+            "0x8c92",
+            "0x8c92",
+            "0x8c92"
+          ]
+        },
+        {
+          "sample": "baseline-0x83f0",
+          "forcedPointerBranch": true,
+          "capsDXT": 0,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            false,
+            false
+          ],
+          "sourceChangedDuringConsumer": [
+            true,
+            true,
+            true
+          ],
+          "all3GLPayloadsEqual": false,
+          "finalGLFormats": [
+            "0x8c92",
+            "0x8c92",
+            "0x8c92"
+          ]
+        },
+        {
+          "sample": "baseline-0x83f0",
+          "forcedPointerBranch": true,
+          "capsDXT": 1,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            false,
+            false
+          ],
+          "sourceChangedDuringConsumer": [
+            true,
+            true,
+            true
+          ],
+          "all3GLPayloadsEqual": false,
+          "finalGLFormats": [
+            "0x8c92",
+            "0x8c92",
+            "0x8c92"
+          ]
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "forcedPointerBranch": false,
+          "capsDXT": 0,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            true,
+            true
+          ],
+          "sourceChangedDuringConsumer": [
+            false,
+            false,
+            false
+          ],
+          "all3GLPayloadsEqual": true,
+          "finalGLFormats": [
+            "0x87ee",
+            "0x87ee",
+            "0x87ee"
+          ]
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "forcedPointerBranch": false,
+          "capsDXT": 1,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            true,
+            true
+          ],
+          "sourceChangedDuringConsumer": [
+            false,
+            false,
+            false
+          ],
+          "all3GLPayloadsEqual": true,
+          "finalGLFormats": [
+            "0x87ee",
+            "0x87ee",
+            "0x87ee"
+          ]
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "forcedPointerBranch": true,
+          "capsDXT": 0,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            false,
+            false
+          ],
+          "sourceChangedDuringConsumer": [
+            true,
+            true,
+            true
+          ],
+          "all3GLPayloadsEqual": false,
+          "finalGLFormats": [
+            "0x87ee",
+            "0x87ee",
+            "0x87ee"
+          ]
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "forcedPointerBranch": true,
+          "capsDXT": 1,
+          "capsATC": 1,
+          "logicalDimensions": [
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ],
+            [
+              3553,
+              0
+            ]
+          ],
+          "inputStillOriginalBC": [
+            true,
+            false,
+            false
+          ],
+          "sourceChangedDuringConsumer": [
+            true,
+            true,
+            true
+          ],
+          "all3GLPayloadsEqual": false,
+          "finalGLFormats": [
+            "0x87ee",
+            "0x87ee",
+            "0x87ee"
+          ]
+        }
+      ]
+    }
+  },
+  "canonicalEvidence": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/proof-v2.json",
+      "bytes": 947411,
+      "sha256": "583b64d42725c2a03927c1b52d5b945afa9b22386adb40d966a454680dbe3fbb"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/atc-tail-proof-v1.json",
+      "bytes": 224411,
+      "sha256": "ea7cb1e9c0c5495669ae2084335642e4122d7c0e4ad68602dad3415c3e8aad5f"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/queue-invariant-proof-v1.json",
+      "bytes": 35056,
+      "sha256": "d5f0a0f4b01dfeee07e3378d35391c7dc2a6672845bd29cd23082e21ff7aba6b"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/format-dispatch-proof-v1.json",
+      "bytes": 40029,
+      "sha256": "07768cefd3559a2e2e83327402db97e29164a63b71dbec2079133da45d06699f"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/queue-lifecycle-static-v2.json",
+      "bytes": 415672,
+      "sha256": "36016dbde0f23e28d53cb7955f8094cfbefec150ce9af4a2f633e86e5742f44a"
+    }
+  ],
+  "allDependencyPinsRechecked": true,
+  "rawArtifacts": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/atc-tail-proof-v1.json",
+      "bytes": 224411,
+      "sha256": "ea7cb1e9c0c5495669ae2084335642e4122d7c0e4ad68602dad3415c3e8aad5f",
+      "archiveOnlyRecommended": false,
+      "historicalSuperseded": false
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/format-dispatch-proof-v1.json",
+      "bytes": 40029,
+      "sha256": "07768cefd3559a2e2e83327402db97e29164a63b71dbec2079133da45d06699f",
+      "archiveOnlyRecommended": false,
+      "historicalSuperseded": false
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/inspect_queue_lifecycle-v1.py",
+      "bytes": 1701,
+      "sha256": "ff66703c79cdf65b9d71cdc28f28fe39f571260be56b09c3f8898f5a81356e16",
+      "archiveOnlyRecommended": false,
+      "historicalSuperseded": true
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/inspect_queue_lifecycle.py",
+      "bytes": 1782,
+      "sha256": "9dbf07962f0fbdbadcd0ff32b6e0f6d89ad4a8645f396654375d8e1921fcd70b",
+      "archiveOnlyRecommended": false,
+      "historicalSuperseded": false
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/probe_atc_tail.py",
+      "bytes": 7860,
+      "sha256": "80083fb8abd73ee2a94704680bbfcd5b20fc20b1ddd44f9294cf9629541ee6fb",
+      "archiveOnlyRecommended": false,
+      "historicalSuperseded": false
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/probe_chain-v1.py",
+      "bytes": 17704,
+      "sha256": "b0c0936715f0ed0e22ff449d4906395a68b39673950ec469306050b3b30ac5fb",
+      "archiveOnlyRecommended": false,
+      "historicalSuperseded": true
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/probe_chain.py",
+      "bytes": 18696,
+      "sha256": "ad7600f4c3b5cd357576afcaa91ec5d78dccb21f46658577e136721598bff397",
+      "archiveOnlyRecommended": false,
+      "historicalSuperseded": false
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/probe_format_dispatch.py",
+      "bytes": 4719,
+      "sha256": "43f59a16793dc66d0f23254fd75ede6c35a0f696245cf301fb06236df0328239",
+      "archiveOnlyRecommended": false,
+      "historicalSuperseded": false
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/probe_queue_invariant.py",
+      "bytes": 10086,
+      "sha256": "2335d5b036ca06d7ebd8a476a908ef7062e345b5404ea85393446f5def50d5b9",
+      "archiveOnlyRecommended": false,
+      "historicalSuperseded": false
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/proof-v1.json",
+      "bytes": 947047,
+      "sha256": "6bcbd555fa303dac9f946f4272a6119029a652d1c7dc9d684b60a20a4b7e0334",
+      "archiveOnlyRecommended": true,
+      "historicalSuperseded": true
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/proof-v2.json",
+      "bytes": 947411,
+      "sha256": "583b64d42725c2a03927c1b52d5b945afa9b22386adb40d966a454680dbe3fbb",
+      "archiveOnlyRecommended": true,
+      "historicalSuperseded": false
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/proof.json",
+      "bytes": 947047,
+      "sha256": "6bcbd555fa303dac9f946f4272a6119029a652d1c7dc9d684b60a20a4b7e0334",
+      "archiveOnlyRecommended": true,
+      "historicalSuperseded": true
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/queue-invariant-proof-v1.json",
+      "bytes": 35056,
+      "sha256": "d5f0a0f4b01dfeee07e3378d35391c7dc2a6672845bd29cd23082e21ff7aba6b",
+      "archiveOnlyRecommended": false,
+      "historicalSuperseded": false
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/queue-lifecycle-static-v2.json",
+      "bytes": 415672,
+      "sha256": "36016dbde0f23e28d53cb7955f8094cfbefec150ce9af4a2f633e86e5742f44a",
+      "archiveOnlyRecommended": false,
+      "historicalSuperseded": false
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/queue-lifecycle-static.json",
+      "bytes": 271255,
+      "sha256": "72be9e511831235f576c0a60fef1b7e236c140157de9dea443104badf5c0c099",
+      "archiveOnlyRecommended": false,
+      "historicalSuperseded": true
+    }
+  ],
+  "curatorSHA256": "fb084f946a2c7881e90dcef680355d56b3745b56f03cd4168c3d47a5a5e65f6a",
+  "nextUsefulEvidence": [
+    "Actual RQCaps initialization/readback on supported physical GPU modes.",
+    "Exact Game/RwRaster ownership and lifetime through queue drain, with caller/thread assumptions recorded.",
+    "Physical driver upload/sample evidence remains separate from CPU byte/branch proof."
+  ]
+}

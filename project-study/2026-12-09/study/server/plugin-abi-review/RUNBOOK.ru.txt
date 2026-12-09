@@ -1,0 +1,262 @@
+Как собирать и мигрировать весь мод без подмены его ABI
+Исследование09.12.2026. Чтение файлов и первичных документов; production не менялся.
+
+Главный результат: найденный локальный Linuxprofile не является готовой заменой
+комплекту server700/AMX07d. Его официальные Pawn.RakNet1.6.0 и Pawn.CMD3.4.0
+имеют другую версионную связку, чем наш скомпилированный мод. Наличие тех же
+названий natives и успешный hashcheck локального архива этого не исправляет.
+Фактические свежие бинарники плагинов Maze и память процесса здесь неизвестны.
+Это миграционная граница, а не утверждение, что действующий сервер не работает.
+
+Что исследовано заново
+
+Текущий точный AMX:
+work/resource-import-20261207/shop-restore/purchase-review/final-services-server/
+gamemodes/rrp-purchase-services-final.amx
+SHA256 07d9974528dd02aefed5482340b5df504631f38c975dd5affd2ff11f69a98dc4.
+Он совпадает по hash с configured FTP-файлом root-наблюдения01:02:55UTC.
+Статически прочитаны таблицы имён и поток22,495,842 compact cells; выполняемых
+инструкций не запускали, распакованный образ или данные игроков не сохраняли.
+Другие значения ячеек немедленно отбрасывались. Из data извлечены только:
+_pawncmd_version333, _pawncmd_is_gamemode1,
+_pawnraknet_version140, Streamer_IncludeFileVersion0x294(660).
+
+Сверены21локальные копии.so в трёх явно перечисленных корнях:
+work/crmp-mobile-rebase-20261206/server/linux-samp-profile/plugins;
+work/unified-launch-20261206/server/rrp2-profile/plugins;
+work/crmp-mobile-rebase-20261206/incoming/extracted/main_donor/plugins.
+Это11различных бинарников. Все измеренные ELF32 little-endian, e_machine3/x86.
+Два prepared-профиля содержат одинаковые7официальных файлов; все7хешей
+соответствуют старому profile-lock.json. Четыре бинарника main_donor отличаются
+от профиля. Ни один из этих статических фактов не привязывает.so к свежему Maze.
+Публичный profile-lock сам маркирован statically_prepared/tested_on_maze=false.
+
+Внешний ABI и Pawn ABI — разные проверки
+
+ELF динамические symbols, DT_NEEDED и требования версий библиотек извлечены
+без dlopen/ldd/загрузки.so. В abi-evidence.json сохранены все undefined
+global/weak symbols, отдельные экспортируемые plugin entrypoints, число и
+SHA256 отсортированных видимых экспортируемых имён. Имена C++exports не
+являются списком Pawn natives. Pawn natives обычно регистрируются при AmxLoad
+через имя и указатель функции; их нельзя проверять только поиском ELF symbol.
+
+Supports/Load/Unload/AmxLoad — наблюдённые имена входов, а не подтверждение
+успешного вызова или правильного Supports flag. AmxUnload и ProcessTick зависят
+от возможностей конкретного плагина; их отсутствие само по себе не доказывает
+поломку. Наличие entrypoints тоже не доказывает совместимость hooks с конкретным
+SA-MP/open.mp core, правильность указателей, callbacks или поведения нативов.
+
+Для коротких whole-function Supports stubs дополнительно распознаны только
+простые x86 MOV EAX,imm32/RET шаблоны, без выполнения. У preparedPR и MySQL
+результат0x30200, уCMD0x10200: low16 SDK0x0200 и соответствующие capabilitybits.
+Функции с вызовами/другой последовательностью, включая Streamer, не были
+интерпретированы как константные. Это узкое уточнение, не проверка Load/hook.
+
+Android ARM64 клиента и ELF32x86 сервера выполняются в разных процессах.
+Переход APK наARM64 не означает замену серверных.so наARM64 илиx86_64.
+Для текущего legacy профиля необходим совместимый32битный серверный процесс
+и его системные библиотеки. Архитектура CPU/ОС сама по себе этого не доказывает.
+
+Точные include, привязанные к действующему AMX
+
+1. include/a_mysql.inc: SHA256
+   cc203212af6f2a4ba95a96ca6953520209c4f3e47d81b2b19752228592c09efe.
+   Exact Gitblob44dda322... официальногоR39-6. В AMX21использованное имя
+   native из этого header. MySQL header не находится в pawno/include:
+   main подключает ../include/a_mysql.inc явно.
+
+2. include/Pawn.CMD.inc: SHA256
+   d2a676244e8f11a6daa60036a8f3b1e367d673f826e9d5a170aaad679137a358.
+   Exact release3.3.3, Gitblobfdb4bb632.... AMX использует3его native имени;
+   pc_cmd_* publics545 — другой показатель, не число native imports.
+
+3. pawno/include/Pawn.RakNet.inc: SHA256
+   dbb3d98b072a11d4eb9a1fbb46da744e6602fdc777ef5dc502ea4eb0e30dc845.
+   Exact release1.4.0, Gitblob9a58938a.... AMX использует10PR/BS имён из
+   этого header. _pawnraknet_version140 подтверждён прямо из AMX data.
+
+4. include/streamer.inc: SHA256
+   b57c3e1ff126f5d0ca055dcd87eb7134b8c81f09acc86d30b06c7542a5d5f529.
+   Exact releasev2.9.4, Gitblobf236083d.... AMX использует52native имени.
+
+5. include/sscanf2.inc: SHA256
+   c38a2f17d558ddabebd82e2c8e8404c1df7bd9ba9ded357c216a131486c5add4.
+   Проверен фактический исходный header,5AMX native имён. Его точная
+   upstream release identity этим проходом не установлена.
+
+Количество имён найдено лексически в пяти headers; это не полный compiler
+include closure. Имена AMX, которые не покрыты ими, не объявляются missing:
+среди них есть core/standard/другие include natives. Макросы, native aliases,
+conditional declarations и runtime registration рассматриваются отдельно.
+Исходник main/PWN, credentials и строки соединения в отчёт не включены.
+
+Почему нельзя поставить prepared-профиль целиком
+
+Prepared-профиль содержит Pawn.RakNet1.6.0 и Pawn.CMD3.4.0. Их версия в headers
+упакована битовыми полями:0x010600(67072) и0x030400(197632).
+В current AMX версии140 и333. Это разные числа и разные наборы контрактов.
+
+Для обеих новых releases подключён один submodule samp-ptl commit
+06b5e2b9c51879532368dd9e468b5e259ce5d7ce. Его DoAmxLoadImpl строки848–863
+сравнивает VarVersion до регистрации natives и прерывает обработку при !=.
+PR script.h:34 привязан к _pawnraknet_version; CMD script.h:38 — к
+_pawncmd_version. Точные исходники/commit/Gitblob сохранены в upstream/.
+По этому version-specific исходному контракту данные пары не следует
+повышать поверх существующего AMX. Сам бинарный runtime здесь не запускался.
+
+У PR есть и содержательные изменения: PR_Init(bool:is_gamemode) стал
+PR_Init(), у PR_SendPacket добавлен orderingchannel. Смена имени аргумента
+id→eventid в PR_RegHandler сама по себе не является изменением ABI.
+PR_EventType расширен новыми событиями; data-enums также сопоставлены вJSON.
+Совпадение общего подмножества имён не делает эти includes взаимозаменяемыми.
+Нельзя просто исправить public version number ради подавления диагностики.
+
+Разные плагины реагируют на mismatch по-разному
+
+Streamer v2.9.4 utility/amx.cpp:26–79 регистрирует natives перед проверкой
+Streamer_IncludeFileVersion и затем пишет version mismatch. Это не такой же
+ранний отказ, как PTL. Нельзя обобщать «любой warning значит все natives
+отсутствуют» или «warning всегда безопасно игнорировать».
+
+В профильном2.9.5 callbacks Streamer_OnItemStreamIn/Out имеют третий параметр
+forplayerid; в текущем2.9.4 они двухпараметрические. Ни одного из этих publics
+в точном AMX07d нет. Это обязательная проверка будущего donor import,
+а не найденная причина текущего краша. Из общих native signatures Streamer
+изменил два return tags GetPlayerVisibleDynamicCP/RaceCP, в этом AMX оба
+не используются. Tags/defaults/имена параметров нужно отличать от порядка
+аргументов и фактически упакованных значений.
+
+В новом sscanf2.13.8 header native sscanf находится только в закомментированной
+подсказке редактору; вызовы макросом идут через SSCANF__. Поэтому лексический
+сканер показывает отсутствие декларации sscanf. Но exact upstream sscanf.cpp:
+2079–2087 сохраняет legacy sscanfSAMPNatives entry. Это не доказанная ошибка
+«native sscanf отсутствует в плагине». Такие aliases требуют сверки реестра.
+
+R39-6 нельзя обновить одним a_mysql.inc
+
+R40 официально меняет порядок database/password в mysql_connect, cache API,
+аргументы connectionHandle, возврат значений через references и модель caches.
+На коде R39-6 это не взаимозаменяемая библиотека. Нужна согласованная миграция
+всех call sites/includes/плагина с изолированными fixtures и отдельным планом
+схемы. Перекомпиляция без ошибок не проверяет cache lifetime, очередь callback,
+account/session generation, права БД и корректность транзакций.
+
+mysql_static.so из exact R39-6 профиля всё ещё имеет6DT_NEEDED библиотек:
+librt.so.1,libstdc++.so.6,libm.so.6,libgcc_s.so.1,libpthread.so.0,libc.so.6.
+Суффикс static не означает полностью автономный бинарник без host dependencies.
+R39-6 release также описывает расширенный вывод SQL в диагностике; отдавать
+сырые query/error logs в публичные отчёты не следует. Нужна выборочная
+санитизация без player records, credentials и содержимого запросов.
+
+RAM: размер файла AMX не равен размеру развёрнутого образа
+
+Физический файл25,437,752B включает944,737B trailing debug.
+Declared compact image24,493,015B имеет cod32876,dat4032112,
+hea90016244,stp90256244. Его развёрнутый адресный диапазон существенно больше
+файла. Разность stp-hea240000B соответствует60000cells dynamic reserve,
+но это не весь memory footprint. Значения заголовка не равны измеренномуRSS:
+к ним добавляются server core, allocator, плагины, SQL/streamer caches и данные.
+Причина какого-либо рестарта по этим числам не установлена. Для capacity
+проверки нужно измерять стенд, а не оценивать RAM только по25MB на диске.
+
+Системные требования наблюдённого профиля
+
+Для семи официальных локальных.so общий набор наблюдённых требований включает
+GLIBC2.17,GLIBCXX3.4.21,CXXABI1.3. Высшая GLIBC2.17 относится к Streamer2.9.5;
+это требования этих конкретных файлов, а не измерение Maze. Наличие lib*.so
+по basename не удостоверяет нужные32bit ABI/versions. RPATH/RUNPATH,DT_NEEDED,
+version requirements и undefined symbols каждой distinct копии доступны вJSON.
+
+profiler.so указан в свежем конфиге root, но в трёх исследованных публичных
+plugin roots его нет. include/profiler.inc существует, его4native в текущем
+AMX не импортируются. Из этого нельзя заключить, что profiler не загружен или
+его можно удалить: plugin может работать через hooks/lifecycle без native calls.
+Pawn.Regex присутствует в старом профиле, но не указан в свежем plugin list.
+Наличие файла в donor-папке не делает его обязательным для нынешнего сервера.
+
+Практический порядок следующей сборки всего проекта
+
+1. Зафиксировать цель как source/include/compiler/AMX/core/plugins/config/schema/
+   scriptfiles/cache/UI набор. Пользоваться exact source700 и актуальным AMX,
+   а не первым reBR.pwn или Supreme README. Привязка195sourcePins и свежие
+   FTP-file evidence уже выполнены в первом study/server; заново не объявлять
+   их live-memory доказательством. Для новой ревизии получать новый lock.
+
+2. Отдельно получить санитизированный manifest фактических core/.so/config
+   файлов и host loader/libs/architecture. Проверять hashes и ELF metadata,
+   не публикуя тела PWN/server.cfg/SQL. Сравнить disk files с реально loaded
+   процессом отдельным наблюдением. Этот пункт здесь остаётся UNKNOWN.
+
+3. Разрешить полный include graph относительно рабочей директории компилятора
+   и порядка include paths. main явно берёт часть файлов из ../include,
+   а -i../pawno/include покрывает другие. Обнаружить duplicate basenames,
+   условные macros/ALS hooks, standard headers из compiler install, версии
+   FS и gamemode. Хеш всех .inc в папке не равен доказанному include closure.
+   Полный preprocessed listing может содержать secrets: хранить его только
+   защищённо; в публичный graph отдавать пути/хеши/условия без source bodies.
+
+4. Собирать изолированную копию всего разрешённого дерева. Историческая точная
+   команда находится в build_final_services.py:26–28: compiler3.10.10,
+   -i../pawno/include -S4096 -O1 -v2 -d2, cwd gamemodes. В этом исследовании
+   компилятор не запускался. Для нового результата фиксировать executable/
+   стандартные include hashes, аргументы,cwd,exit,warnings и новый AMX hash.
+   Уже известные7765warnings не превращать в утверждение «0warnings».
+
+5. Статически проверить AMX magic/cell/fileversion/header/image/debug boundaries,
+   native imports/publics/version pubvars и эффективные memory offsets.
+   Сверить набор реально необходимых native регистраций и прототипы, а не
+   только имена функций. Не маскировать несовпадение pubvars ручной правкой.
+   Все загружаемые filterscripts нуждаются в той же проверке пары include/plugin.
+
+6. Для обновления конкретного plugin выбрать точную пару его binary/header,
+   поддерживаемый core и host dependencies. Проверить callback arity,
+   enum numeric values,tags/defaults,ALS порядок,создание/освобождение handles.
+   Не заменять сразу весь donor plugins каталог. ОбновлениеPR/CMD требует
+   согласованной пересборки; обновление MySQL — отдельной миграции кода/данных.
+
+7. Перед запуском мода на стенде проверить его boot lifecycle: даже если
+   launcher/deploy script сам не исполняет SQL, OnGameModeInit может создать
+   таблицы/seed/update. Стенд не должен получать production credentials или
+   productionDB. Для migration эксперимента нужна disposable schema и явно
+   подготовленные non-player fixtures. В этом проходе AMX/БД не запускались.
+
+8. На изолированном совместимом стенде квалифицировать загрузку каждого plugin,
+   AmxLoad и отсутствующие natives; потом callback/init порядок, command
+   aliases/admin auth,connect/disconnect,reload/unload,timers и повторный boot.
+   Проверить world/interior/stream ownership иRPC/UI отдельно. Успех binary
+   load не проверяет сеть, геометрию, экономику или фактический мобильныйGame.
+
+9. Продвижение основывать на согласованном manifest с откатом и health evidence.
+   Положительный результат этого read-only аудита не является deployment
+   approval и не делает change автоматически активным. До production следует
+   разрешить unknown binary/core identity и конкретные migration blockers.
+
+Воспроизведение нынешнего статического аудита
+
+python work/project-study-20261209/study/server/plugin-abi-review/inspect_abi.py
+Программа пишет только abi-evidence.json в своей директории, не обращается
+к сети,не использует subprocess/ldd/ctypes,не загружает.so/AMX. Читает только
+известные AMX/includes/публичные plugin roots и закреплённые upstream files.
+Pinned source receipt:upstream/sources.json; все7Gitblob проверяются повторно.
+ELF parser pin64a405027097e4b10fc813abf37e2a488b21021f0485027a160d88ae544940f1.
+
+Первичные ссылки, прочитанные09.12.2026
+
+R39-6: https://github.com/pBlueG/SA-MP-MySQL/releases/tag/R39-6
+R39-6API: https://github.com/pBlueG/SA-MP-MySQL/blob/b89d115fefb465eaf6d1562ef6fa94596c0050e7/a_mysql.inc
+R40breaking changes: https://github.com/pBlueG/SA-MP-MySQL/releases/tag/R40
+PR1.4: https://github.com/katursis/Pawn.RakNet/releases/tag/1.4.0
+CMD3.3.3: https://github.com/katursis/Pawn.CMD/releases/tag/3.3.3
+Shared strict gate: https://github.com/katursis/samp-ptl/blob/06b5e2b9c51879532368dd9e468b5e259ce5d7ce/ptl.h#L848
+Streamer2.9.4: https://github.com/samp-incognito/samp-streamer-plugin/releases/tag/v2.9.4
+Streamer2.9.5: https://github.com/samp-incognito/samp-streamer-plugin/releases/tag/v2.9.5
+Streamer mismatch: https://github.com/samp-incognito/samp-streamer-plugin/blob/6dad0a121d60613b25bd1ec9aa6ca38701da3270/src/utility/amx.cpp#L26
+sscanf compatibility: https://github.com/Y-Less/sscanf/blob/v2.13.8/sscanf.cpp#L2079
+AMX header: https://github.com/katursis/Pawn.RakNet/blob/1.4.0/lib/SDK/amx/amx.h#L248
+Compiler3.10.10: https://github.com/pawn-lang/compiler/releases/tag/v3.10.10
+ELFheader: https://gabi.xinuos.com/elf/02-eheader.html
+ELFsymbols: https://gabi.xinuos.com/elf/05-symtab.html
+
+Старый LinuxFoundation ELF URL вернул AccessDenied; использована первичная
+Xinuos gABI публикация. Недоступные guessed raw paths не считаются источниками.
+Полные hashes/пары/списки имён/пределы доказательств:abi-evidence.json.

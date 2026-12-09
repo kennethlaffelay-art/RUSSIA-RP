@@ -1,0 +1,5163 @@
+{
+  "schema": "rrp-current-EGL-bootstrap-static-v1",
+  "createdUTC": "2026-12-09T01:59:37.366765+00:00",
+  "status": "partial-static-contract-methodID-and-hooks-open",
+  "APK": "outputs/RUSSIA-RP-2.4.3.apk",
+  "DEXHashes": {
+    "classes.dex": "59ac0914763bff3f90010895cba3bae793bc1629a5c8b18947dbdc848df26644",
+    "classes2.dex": "4db58d129bf9d676a14be9067b076fcd0995fd5800d76c71e5c2819f4c3d1f66",
+    "classes3.dex": "6bfe13c7b84750f2ede9c6586d380c051a360eac41a52e7c28db5ef168dfbfa1",
+    "classes4.dex": "dde7b385948919b4969c081105a671850e43669c04cfee6324d78cc97293bb7a",
+    "classes5.dex": "31365ed2169de05831be630534af109bb59b55d47484fd4e878cd40a9a0cee45",
+    "classes6.dex": "bf151e13246c357d8fed41e5f36ed80cd7f1e5c73072fca0eccd50495326c1a8",
+    "classes7.dex": "a19245abb0824211cb6f7c5e3de0d6dc1411b10b2761059f5507524da506293e",
+    "classes8.dex": "76e5173b839389df5757277d1623d564b61218eee7affbfd75233fa4dc5c776e",
+    "classes9.dex": "1909ecfb8158968ed1be0e84993e7b30cd94254aea6f6ff8f07a763951d80506",
+    "classes10.dex": "7078c14f90d3f39a6e2a13d491b09e90e6d1d3914bc7247076899e7b44d1a5e4",
+    "classes11.dex": "684280347f16d9dc2166ada580760b75b0fa18f495cd864c62a95c116607fd24",
+    "classes12.dex": "5e1fe04c1e5398f85f6ddb87ea90ff36c41d1f40daadcce7dee08fef819106fb",
+    "classes13.dex": "42398534897d955c24a239e69aa04556b52c711d07e53206a21588db94732890",
+    "classes14.dex": "890f9e6ff55ba3e8ff3e03c646dec431040cd7f81f360d0ea9eef7471ece519b",
+    "classes15.dex": "72e0f1ae335cdac104090bc21e4975cde5f12d084fa84f209fc24c1171a645d7"
+  },
+  "declaredInitMethodsAcrossAll15DEX": [
+    {
+      "dex": "classes3.dex",
+      "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+      "method": "InitEGLAndGLES2",
+      "prototype": "(I)Z"
+    },
+    {
+      "dex": "classes3.dex",
+      "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+      "method": "initEGL",
+      "prototype": "(II)Z"
+    }
+  ],
+  "javaMethods": {
+    "GetGLExtensions()V": {
+      "dex": "classes3.dex",
+      "wordCount": 142,
+      "codeWordsSHA256": "f45f25ca584dedd44af3dc5df26f923dcdcb128944f0e772aa4c18fcf9fa9f9a",
+      "references": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "HasGLExtensions",
+            "type": "Z"
+          }
+        },
+        {
+          "word_offset": 4,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "gl",
+            "type": "Ljavax/microedition/khronos/opengles/GL11;"
+          }
+        },
+        {
+          "word_offset": 8,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "cachedSurfaceHolder",
+            "type": "Landroid/view/SurfaceHolder;"
+          }
+        },
+        {
+          "word_offset": 14,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/opengles/GL11;",
+            "name": "glGetString",
+            "prototype": "(I)Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 18,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "glVendor",
+            "type": "Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 20,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "gl",
+            "type": "Ljavax/microedition/khronos/opengles/GL11;"
+          }
+        },
+        {
+          "word_offset": 24,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/opengles/GL11;",
+            "name": "glGetString",
+            "prototype": "(I)Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 28,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "glExtensions",
+            "type": "Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 30,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "gl",
+            "type": "Ljavax/microedition/khronos/opengles/GL11;"
+          }
+        },
+        {
+          "word_offset": 34,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/opengles/GL11;",
+            "name": "glGetString",
+            "prototype": "(I)Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 38,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "glRenderer",
+            "type": "Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 40,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "gl",
+            "type": "Ljavax/microedition/khronos/opengles/GL11;"
+          }
+        },
+        {
+          "word_offset": 44,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/opengles/GL11;",
+            "name": "glGetString",
+            "prototype": "(I)Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 48,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "glVersion",
+            "type": "Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 50,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 54,
+          "string": "Vendor: "
+        },
+        {
+          "word_offset": 56,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "<init>",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 59,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "glVendor",
+            "type": "Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 61,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 64,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "toString",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 68,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 71,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 75,
+          "string": "Extensions "
+        },
+        {
+          "word_offset": 77,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "<init>",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 80,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "glExtensions",
+            "type": "Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 82,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 85,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "toString",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 89,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 92,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 96,
+          "string": "Renderer: "
+        },
+        {
+          "word_offset": 98,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "<init>",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 101,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "glRenderer",
+            "type": "Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 103,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 106,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "toString",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 110,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 113,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 117,
+          "string": "GIVersion: "
+        },
+        {
+          "word_offset": 119,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "<init>",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 122,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "glVersion",
+            "type": "Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 124,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 127,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "toString",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 131,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 134,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "glVendor",
+            "type": "Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 139,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "HasGLExtensions",
+            "type": "Z"
+          }
+        }
+      ]
+    },
+    "InitEGLAndGLES2(I)Z": {
+      "dex": "classes3.dex",
+      "wordCount": 158,
+      "codeWordsSHA256": "ad5d45785d9dccfe87ba068310b62989ff6245eb994cadffbed6dfb98418474b",
+      "references": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 2,
+          "string": "InitEGLAndGLES2"
+        },
+        {
+          "word_offset": 4,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 7,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "cachedSurfaceHolder",
+            "type": "Landroid/view/SurfaceHolder;"
+          }
+        },
+        {
+          "word_offset": 12,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 14,
+          "string": "InitEGLAndGLES2 failed, cachedSurfaceHolder is null"
+        },
+        {
+          "word_offset": 16,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 20,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglContext",
+            "type": "Ljavax/microedition/khronos/egl/EGLContext;"
+          }
+        },
+        {
+          "word_offset": 30,
+          "invoke": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "initEGL",
+            "prototype": "(II)Z"
+          }
+        },
+        {
+          "word_offset": 36,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 40,
+          "string": "initEGL 3 "
+        },
+        {
+          "word_offset": 42,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "<init>",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 45,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(Z)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 48,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "toString",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 52,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 60,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "configAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 65,
+          "invoke": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "initEGL",
+            "prototype": "(II)Z"
+          }
+        },
+        {
+          "word_offset": 69,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 73,
+          "string": "initEGL 2 "
+        },
+        {
+          "word_offset": 75,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "<init>",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 78,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(Z)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 81,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "toString",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 85,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 90,
+          "invoke": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "initEGL",
+            "prototype": "(II)Z"
+          }
+        },
+        {
+          "word_offset": 94,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 98,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "<init>",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 101,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(Z)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 104,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "toString",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 108,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 115,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 117,
+          "string": "Should we create a surface?"
+        },
+        {
+          "word_offset": 119,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 122,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "viewIsActive",
+            "type": "Z"
+          }
+        },
+        {
+          "word_offset": 126,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 128,
+          "string": "Yes! Calling create surface"
+        },
+        {
+          "word_offset": 130,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 133,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "cachedSurfaceHolder",
+            "type": "Landroid/view/SurfaceHolder;"
+          }
+        },
+        {
+          "word_offset": 135,
+          "invoke": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "createEGLSurface",
+            "prototype": "(Landroid/view/SurfaceHolder;)Z"
+          }
+        },
+        {
+          "word_offset": 138,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 140,
+          "string": "Done creating surface"
+        },
+        {
+          "word_offset": 142,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 145,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "viewIsActive",
+            "type": "Z"
+          }
+        },
+        {
+          "word_offset": 147,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "SwapBufferSkip",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 150,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 152,
+          "string": "initEGLAndGLES2 failed, core EGL init failure"
+        },
+        {
+          "word_offset": 154,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        }
+      ]
+    },
+    "cleanupEGL()V": {
+      "dex": "classes3.dex",
+      "wordCount": 64,
+      "codeWordsSHA256": "eec675293cb3dba8b91edb3d7d1f9adefc33184369e1128dd55f0c382529c96e",
+      "references": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 2,
+          "string": "cleanupEGL"
+        },
+        {
+          "word_offset": 4,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 7,
+          "invoke": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "destroyEGLSurface",
+            "prototype": "()V"
+          }
+        },
+        {
+          "word_offset": 10,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 14,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 16,
+          "field": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "EGL_NO_SURFACE",
+            "type": "Ljavax/microedition/khronos/egl/EGLSurface;"
+          }
+        },
+        {
+          "word_offset": 18,
+          "field": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "EGL_NO_SURFACE",
+            "type": "Ljavax/microedition/khronos/egl/EGLSurface;"
+          }
+        },
+        {
+          "word_offset": 20,
+          "field": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "EGL_NO_CONTEXT",
+            "type": "Ljavax/microedition/khronos/egl/EGLContext;"
+          }
+        },
+        {
+          "word_offset": 22,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglMakeCurrent",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLSurface;Ljavax/microedition/khronos/egl/EGLSurface;Ljavax/microedition/khronos/egl/EGLContext;)Z"
+          }
+        },
+        {
+          "word_offset": 25,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglContext",
+            "type": "Ljavax/microedition/khronos/egl/EGLContext;"
+          }
+        },
+        {
+          "word_offset": 29,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 31,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 33,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglDestroyContext",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLContext;)Z"
+          }
+        },
+        {
+          "word_offset": 36,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 40,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 42,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglTerminate",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;)Z"
+          }
+        },
+        {
+          "word_offset": 46,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 48,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglContext",
+            "type": "Ljavax/microedition/khronos/egl/EGLContext;"
+          }
+        },
+        {
+          "word_offset": 50,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglSurface",
+            "type": "Ljavax/microedition/khronos/egl/EGLSurface;"
+          }
+        },
+        {
+          "word_offset": 53,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "ranInit",
+            "type": "Z"
+          }
+        },
+        {
+          "word_offset": 55,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglConfig",
+            "type": "Ljavax/microedition/khronos/egl/EGLConfig;"
+          }
+        },
+        {
+          "word_offset": 57,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "cachedSurfaceHolder",
+            "type": "Landroid/view/SurfaceHolder;"
+          }
+        },
+        {
+          "word_offset": 59,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "surfaceWidth",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 61,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "surfaceHeight",
+            "type": "I"
+          }
+        }
+      ]
+    },
+    "createEGLSurface(Landroid/view/SurfaceHolder;)Z": {
+      "dex": "classes3.dex",
+      "wordCount": 101,
+      "codeWordsSHA256": "f28e27d198216a7f44bc2d8aca508fae8548aca630103e9a77fa3eb17e2663fe",
+      "references": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 2,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 4,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglConfig",
+            "type": "Ljavax/microedition/khronos/egl/EGLConfig;"
+          }
+        },
+        {
+          "word_offset": 10,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglCreateWindowSurface",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLConfig;Ljava/lang/Object;[I)Ljavax/microedition/khronos/egl/EGLSurface;"
+          }
+        },
+        {
+          "word_offset": 14,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglSurface",
+            "type": "Ljavax/microedition/khronos/egl/EGLSurface;"
+          }
+        },
+        {
+          "word_offset": 18,
+          "string": "eglCreateWindowSurface err: "
+        },
+        {
+          "word_offset": 20,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "<init>",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 23,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 25,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglGetError",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 29,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(I)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 32,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "toString",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 36,
+          "string": "dfs"
+        },
+        {
+          "word_offset": 38,
+          "invoke": {
+            "class": "Landroid/util/Log;",
+            "name": "d",
+            "prototype": "(Ljava/lang/String;Ljava/lang/String;)I"
+          }
+        },
+        {
+          "word_offset": 44,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 46,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 48,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglSurface",
+            "type": "Ljavax/microedition/khronos/egl/EGLSurface;"
+          }
+        },
+        {
+          "word_offset": 52,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglQuerySurface",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLSurface;I[I)Z"
+          }
+        },
+        {
+          "word_offset": 58,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "surfaceWidth",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 60,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 62,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 64,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglSurface",
+            "type": "Ljavax/microedition/khronos/egl/EGLSurface;"
+          }
+        },
+        {
+          "word_offset": 68,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglQuerySurface",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLSurface;I[I)Z"
+          }
+        },
+        {
+          "word_offset": 73,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "surfaceHeight",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 75,
+          "string": "checking glVendor == null?"
+        },
+        {
+          "word_offset": 77,
+          "invoke": {
+            "class": "Landroid/util/Log;",
+            "name": "d",
+            "prototype": "(Ljava/lang/String;Ljava/lang/String;)I"
+          }
+        },
+        {
+          "word_offset": 80,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "glVendor",
+            "type": "Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 84,
+          "string": "Making current and back"
+        },
+        {
+          "word_offset": 86,
+          "invoke": {
+            "class": "Landroid/util/Log;",
+            "name": "d",
+            "prototype": "(Ljava/lang/String;Ljava/lang/String;)I"
+          }
+        },
+        {
+          "word_offset": 89,
+          "invoke": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "makeCurrent",
+            "prototype": "()Z"
+          }
+        },
+        {
+          "word_offset": 92,
+          "invoke": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "unMakeCurrent",
+            "prototype": "()Z"
+          }
+        },
+        {
+          "word_offset": 95,
+          "string": "Done create EGL surface"
+        },
+        {
+          "word_offset": 97,
+          "invoke": {
+            "class": "Landroid/util/Log;",
+            "name": "d",
+            "prototype": "(Ljava/lang/String;Ljava/lang/String;)I"
+          }
+        }
+      ]
+    },
+    "destroyEGLSurface()V": {
+      "dex": "classes3.dex",
+      "wordCount": 41,
+      "codeWordsSHA256": "cda0ab0ba535e30110fbe421fae75cb9fa2f2ceb52d2be0b9bbce8139eee4874",
+      "references": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 2,
+          "string": "*** destroyEGLSurface"
+        },
+        {
+          "word_offset": 4,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 7,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 11,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglSurface",
+            "type": "Ljavax/microedition/khronos/egl/EGLSurface;"
+          }
+        },
+        {
+          "word_offset": 15,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 17,
+          "field": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "EGL_NO_SURFACE",
+            "type": "Ljavax/microedition/khronos/egl/EGLSurface;"
+          }
+        },
+        {
+          "word_offset": 19,
+          "field": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "EGL_NO_SURFACE",
+            "type": "Ljavax/microedition/khronos/egl/EGLSurface;"
+          }
+        },
+        {
+          "word_offset": 21,
+          "field": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "EGL_NO_CONTEXT",
+            "type": "Ljavax/microedition/khronos/egl/EGLContext;"
+          }
+        },
+        {
+          "word_offset": 23,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglMakeCurrent",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLSurface;Ljavax/microedition/khronos/egl/EGLSurface;Ljavax/microedition/khronos/egl/EGLContext;)Z"
+          }
+        },
+        {
+          "word_offset": 26,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglSurface",
+            "type": "Ljavax/microedition/khronos/egl/EGLSurface;"
+          }
+        },
+        {
+          "word_offset": 30,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 32,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 34,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglDestroySurface",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLSurface;)Z"
+          }
+        },
+        {
+          "word_offset": 38,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglSurface",
+            "type": "Ljavax/microedition/khronos/egl/EGLSurface;"
+          }
+        }
+      ]
+    },
+    "initEGL(II)Z": {
+      "dex": "classes3.dex",
+      "wordCount": 661,
+      "codeWordsSHA256": "4d34f055bb1c0f9f118a3d6acb838fbab55caa810783baf0fec8ed23bf6d4615",
+      "references": [
+        {
+          "word_offset": 4,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "configAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 14,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "configAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 16,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "configAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 23,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "configAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 32,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "configAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 43,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "configAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 70,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "contextAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 78,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "configAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 80,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "configAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 87,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "configAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 94,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "configAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 105,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "configAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 113,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "redSize",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 125,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "greenSize",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 137,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "blueSize",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 149,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "alphaSize",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 161,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "stencilSize",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 177,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGLContext;",
+            "name": "getEGL",
+            "prototype": "()Ljavax/microedition/khronos/egl/EGL;"
+          }
+        },
+        {
+          "word_offset": 183,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 185,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglGetError",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 188,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 190,
+          "field": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "EGL_DEFAULT_DISPLAY",
+            "type": "Ljava/lang/Object;"
+          }
+        },
+        {
+          "word_offset": 192,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglGetDisplay",
+            "prototype": "(Ljava/lang/Object;)Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 196,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 198,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 202,
+          "string": "eglDisplay: "
+        },
+        {
+          "word_offset": 204,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "<init>",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 207,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 209,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(Ljava/lang/Object;)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 212,
+          "string": ", err: "
+        },
+        {
+          "word_offset": 214,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 217,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 219,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglGetError",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 223,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(I)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 226,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "toString",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 230,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 233,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 235,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 239,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglInitialize",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;[I)Z"
+          }
+        },
+        {
+          "word_offset": 243,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 247,
+          "string": "EglInitialize returned: "
+        },
+        {
+          "word_offset": 249,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "<init>",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 252,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(Z)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 255,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "toString",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 259,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 264,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 266,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglGetError",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 276,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 280,
+          "string": "eglInitialize err: "
+        },
+        {
+          "word_offset": 282,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "<init>",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 285,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(I)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 288,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "toString",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 292,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 301,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 303,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 305,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "configAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 319,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglChooseConfig",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;[I[Ljavax/microedition/khronos/egl/EGLConfig;I[I)Z"
+          }
+        },
+        {
+          "word_offset": 322,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 326,
+          "string": "eglChooseConfig err: "
+        },
+        {
+          "word_offset": 328,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "<init>",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 331,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 333,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglGetError",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 337,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(I)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 340,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "toString",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 344,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 347,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 351,
+          "string": "num_configs "
+        },
+        {
+          "word_offset": 353,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "<init>",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 358,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(I)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 361,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "toString",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 365,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 383,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 385,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 389,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglGetConfigAttrib",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLConfig;I[I)Z"
+          }
+        },
+        {
+          "word_offset": 394,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 396,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 402,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglGetConfigAttrib",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLConfig;I[I)Z"
+          }
+        },
+        {
+          "word_offset": 407,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 409,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 415,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglGetConfigAttrib",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLConfig;I[I)Z"
+          }
+        },
+        {
+          "word_offset": 420,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 422,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 426,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglGetConfigAttrib",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLConfig;I[I)Z"
+          }
+        },
+        {
+          "word_offset": 431,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 433,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 437,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglGetConfigAttrib",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLConfig;I[I)Z"
+          }
+        },
+        {
+          "word_offset": 442,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 444,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 448,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglGetConfigAttrib",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLConfig;I[I)Z"
+          }
+        },
+        {
+          "word_offset": 451,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "redSize",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 454,
+          "invoke": {
+            "class": "Ljava/lang/Math;",
+            "name": "abs",
+            "prototype": "(I)I"
+          }
+        },
+        {
+          "word_offset": 458,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "greenSize",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 461,
+          "invoke": {
+            "class": "Ljava/lang/Math;",
+            "name": "abs",
+            "prototype": "(I)I"
+          }
+        },
+        {
+          "word_offset": 466,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "blueSize",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 469,
+          "invoke": {
+            "class": "Ljava/lang/Math;",
+            "name": "abs",
+            "prototype": "(I)I"
+          }
+        },
+        {
+          "word_offset": 474,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "alphaSize",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 477,
+          "invoke": {
+            "class": "Ljava/lang/Math;",
+            "name": "abs",
+            "prototype": "(I)I"
+          }
+        },
+        {
+          "word_offset": 486,
+          "invoke": {
+            "class": "Ljava/lang/Math;",
+            "name": "abs",
+            "prototype": "(I)I"
+          }
+        },
+        {
+          "word_offset": 495,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "stencilSize",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 498,
+          "invoke": {
+            "class": "Ljava/lang/Math;",
+            "name": "abs",
+            "prototype": "(I)I"
+          }
+        },
+        {
+          "word_offset": 507,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "configAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 516,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 518,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 526,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglGetConfigAttrib",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLConfig;I[I)Z"
+          }
+        },
+        {
+          "word_offset": 534,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglConfig",
+            "type": "Ljavax/microedition/khronos/egl/EGLConfig;"
+          }
+        },
+        {
+          "word_offset": 542,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 544,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 548,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "configAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 554,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglGetConfigAttrib",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLConfig;I[I)Z"
+          }
+        },
+        {
+          "word_offset": 559,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "configAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 600,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglConfig",
+            "type": "Ljavax/microedition/khronos/egl/EGLConfig;"
+          }
+        },
+        {
+          "word_offset": 605,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "configAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 608,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 610,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 612,
+          "field": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "EGL_NO_CONTEXT",
+            "type": "Ljavax/microedition/khronos/egl/EGLContext;"
+          }
+        },
+        {
+          "word_offset": 614,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "contextAttrs",
+            "type": "[I"
+          }
+        },
+        {
+          "word_offset": 616,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglCreateContext",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLConfig;Ljavax/microedition/khronos/egl/EGLContext;[I)Ljavax/microedition/khronos/egl/EGLContext;"
+          }
+        },
+        {
+          "word_offset": 620,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglContext",
+            "type": "Ljavax/microedition/khronos/egl/EGLContext;"
+          }
+        },
+        {
+          "word_offset": 622,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 626,
+          "string": "eglCreateContext: "
+        },
+        {
+          "word_offset": 628,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "<init>",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 631,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 633,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglGetError",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 637,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(I)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 640,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "toString",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 644,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 647,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglContext",
+            "type": "Ljavax/microedition/khronos/egl/EGLContext;"
+          }
+        },
+        {
+          "word_offset": 649,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGLContext;",
+            "name": "getGL",
+            "prototype": "()Ljavax/microedition/khronos/opengles/GL;"
+          }
+        },
+        {
+          "word_offset": 655,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "gl",
+            "type": "Ljavax/microedition/khronos/opengles/GL11;"
+          }
+        }
+      ]
+    },
+    "makeCurrent()Z": {
+      "dex": "classes3.dex",
+      "wordCount": 80,
+      "codeWordsSHA256": "e8d247480ac013ff7d8487341621ef9c147d729fd0d82a9ab3974dc53c0ad775",
+      "references": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglContext",
+            "type": "Ljavax/microedition/khronos/egl/EGLContext;"
+          }
+        },
+        {
+          "word_offset": 5,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 7,
+          "string": "eglContext is NULL"
+        },
+        {
+          "word_offset": 9,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 13,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglSurface",
+            "type": "Ljavax/microedition/khronos/egl/EGLSurface;"
+          }
+        },
+        {
+          "word_offset": 17,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 19,
+          "string": "eglSurface is NULL"
+        },
+        {
+          "word_offset": 21,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 25,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 27,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 29,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglMakeCurrent",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLSurface;Ljavax/microedition/khronos/egl/EGLSurface;Ljavax/microedition/khronos/egl/EGLContext;)Z"
+          }
+        },
+        {
+          "word_offset": 35,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 37,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 39,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglSurface",
+            "type": "Ljavax/microedition/khronos/egl/EGLSurface;"
+          }
+        },
+        {
+          "word_offset": 41,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglContext",
+            "type": "Ljavax/microedition/khronos/egl/EGLContext;"
+          }
+        },
+        {
+          "word_offset": 43,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglMakeCurrent",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLSurface;Ljavax/microedition/khronos/egl/EGLSurface;Ljavax/microedition/khronos/egl/EGLContext;)Z"
+          }
+        },
+        {
+          "word_offset": 49,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 53,
+          "string": "eglMakeCurrent err: "
+        },
+        {
+          "word_offset": 55,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "<init>",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 58,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 60,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglGetError",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 64,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(I)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 67,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "toString",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 71,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 75,
+          "invoke": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "GetGLExtensions",
+            "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "swapBuffers()Z": {
+      "dex": "classes3.dex",
+      "wordCount": 66,
+      "codeWordsSHA256": "c92f820c6c8afd0576f83e04476e070c9f878cffa42e01287aca576349bb8229",
+      "references": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "SwapBufferSkip",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 6,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "SwapBufferSkip",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 8,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 10,
+          "string": "swapBuffer wait"
+        },
+        {
+          "word_offset": 12,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 16,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglSurface",
+            "type": "Ljavax/microedition/khronos/egl/EGLSurface;"
+          }
+        },
+        {
+          "word_offset": 21,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 23,
+          "string": "eglSurface is NULL"
+        },
+        {
+          "word_offset": 25,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 29,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 31,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 33,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglSwapBuffers",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLSurface;)Z"
+          }
+        },
+        {
+          "word_offset": 39,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 43,
+          "string": "eglSwapBufferrr: "
+        },
+        {
+          "word_offset": 45,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "<init>",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 48,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 50,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglGetError",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 54,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(I)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 57,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "toString",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 61,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        }
+      ]
+    },
+    "unMakeCurrent()Z": {
+      "dex": "classes3.dex",
+      "wordCount": 45,
+      "codeWordsSHA256": "0a93e290d3c70ce8cd0361e4766b5c39d17c4948cbf1d45160fe07d00a629f0c",
+      "references": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 2,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "eglDisplay",
+            "type": "Ljavax/microedition/khronos/egl/EGLDisplay;"
+          }
+        },
+        {
+          "word_offset": 4,
+          "field": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "EGL_NO_SURFACE",
+            "type": "Ljavax/microedition/khronos/egl/EGLSurface;"
+          }
+        },
+        {
+          "word_offset": 6,
+          "field": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "EGL_NO_SURFACE",
+            "type": "Ljavax/microedition/khronos/egl/EGLSurface;"
+          }
+        },
+        {
+          "word_offset": 8,
+          "field": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "EGL_NO_CONTEXT",
+            "type": "Ljavax/microedition/khronos/egl/EGLContext;"
+          }
+        },
+        {
+          "word_offset": 10,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglMakeCurrent",
+            "prototype": "(Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLSurface;Ljavax/microedition/khronos/egl/EGLSurface;Ljavax/microedition/khronos/egl/EGLContext;)Z"
+          }
+        },
+        {
+          "word_offset": 16,
+          "field": {
+            "class": "Ljava/lang/System;",
+            "name": "out",
+            "type": "Ljava/io/PrintStream;"
+          }
+        },
+        {
+          "word_offset": 20,
+          "string": "egl(Un)MakeCurrent err: "
+        },
+        {
+          "word_offset": 22,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "<init>",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 25,
+          "field": {
+            "class": "Lcom/nvidia/devtech/NvEventQueueActivity;",
+            "name": "egl",
+            "type": "Ljavax/microedition/khronos/egl/EGL10;"
+          }
+        },
+        {
+          "word_offset": 27,
+          "invoke": {
+            "class": "Ljavax/microedition/khronos/egl/EGL10;",
+            "name": "eglGetError",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 31,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "append",
+            "prototype": "(I)Ljava/lang/StringBuilder;"
+          }
+        },
+        {
+          "word_offset": 34,
+          "invoke": {
+            "class": "Ljava/lang/StringBuilder;",
+            "name": "toString",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 38,
+          "invoke": {
+            "class": "Ljava/io/PrintStream;",
+            "name": "println",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        }
+      ]
+    }
+  },
+  "selectedSmali": {
+    "path": "work/project-study-20261209/study/engine/context-bootstrap/selected-EGL-methods.txt",
+    "bytes": 52338,
+    "sha256": "0c92b9706c2913d82e74f9984a561644a538280154490d7131b168e963b308b6"
+  },
+  "fullClassDisassemblySHA256": "78496ddba8c59a319d72e0fd8d67e32274ff4781af5ff7a3265d8ca8897691a9",
+  "native": {
+    "arm64-v8a": {
+      "sha256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "motionBlurRelocations": [
+        {
+          "symbol": "_ZN7CCamera16RenderMotionBlurEv",
+          "gotSlot": "0x849a38",
+          "section": ".rela.plt",
+          "type": 1026
+        }
+      ],
+      "functions": {
+        "_Z14NVEventEGLInitv": {
+          "name": "_Z14NVEventEGLInitv",
+          "address": 3270008,
+          "size": 96,
+          "type": 2,
+          "section": 9,
+          "disassembly": [
+            {
+              "address": "0x31e578",
+              "op": "stp",
+              "args": "x29, x30, [sp, #-0x10]!"
+            },
+            {
+              "address": "0x31e57c",
+              "op": "mov",
+              "args": "x29, sp"
+            },
+            {
+              "address": "0x31e580",
+              "op": "bl",
+              "args": "#0x31df10"
+            },
+            {
+              "address": "0x31e584",
+              "op": "cbz",
+              "args": "x0, #0x31e5b4"
+            },
+            {
+              "address": "0x31e588",
+              "op": "adrp",
+              "args": "x8, #0x8b6000"
+            },
+            {
+              "address": "0x31e58c",
+              "op": "ldr",
+              "args": "x1, [x8, #0xc0]"
+            },
+            {
+              "address": "0x31e590",
+              "op": "cbz",
+              "args": "x1, #0x31e5b4"
+            },
+            {
+              "address": "0x31e594",
+              "op": "adrp",
+              "args": "x8, #0x8b7000"
+            },
+            {
+              "address": "0x31e598",
+              "op": "ldr",
+              "args": "x2, [x8, #0x9b0]"
+            },
+            {
+              "address": "0x31e59c",
+              "op": "mov",
+              "args": "w3, #2"
+            },
+            {
+              "address": "0x31e5a0",
+              "op": "bl",
+              "args": "#0x226a70"
+            },
+            {
+              "address": "0x31e5a4",
+              "op": "tst",
+              "args": "w0, #0xff"
+            },
+            {
+              "address": "0x31e5a8",
+              "op": "cset",
+              "args": "w0, ne"
+            },
+            {
+              "address": "0x31e5ac",
+              "op": "ldp",
+              "args": "x29, x30, [sp], #0x10"
+            },
+            {
+              "address": "0x31e5b0",
+              "op": "ret",
+              "args": ""
+            },
+            {
+              "address": "0x31e5b4",
+              "op": "adrp",
+              "args": "x1, #0x737000"
+            },
+            {
+              "address": "0x31e5b8",
+              "op": "adrp",
+              "args": "x2, #0x737000"
+            },
+            {
+              "address": "0x31e5bc",
+              "op": "add",
+              "args": "x1, x1, #0x40c"
+            },
+            {
+              "address": "0x31e5c0",
+              "op": "add",
+              "args": "x2, x2, #0x513"
+            },
+            {
+              "address": "0x31e5c4",
+              "op": "mov",
+              "args": "w0, #3"
+            },
+            {
+              "address": "0x31e5c8",
+              "op": "bl",
+              "args": "#0x21ef90"
+            },
+            {
+              "address": "0x31e5cc",
+              "op": "mov",
+              "args": "w0, wzr"
+            },
+            {
+              "address": "0x31e5d0",
+              "op": "ldp",
+              "args": "x29, x30, [sp], #0x10"
+            },
+            {
+              "address": "0x31e5d4",
+              "op": "ret",
+              "args": ""
+            }
+          ],
+          "calls": [
+            {
+              "pc": "0x31e580",
+              "symbol": "_Z24NVThreadGetCurrentJNIEnvv",
+              "direct": true,
+              "precedingInstructions": [
+                {
+                  "address": "0x31e578",
+                  "op": "stp",
+                  "args": "x29, x30, [sp, #-0x10]!"
+                },
+                {
+                  "address": "0x31e57c",
+                  "op": "mov",
+                  "args": "x29, sp"
+                }
+              ]
+            },
+            {
+              "pc": "0x31e5a0",
+              "symbol": "_ZN7_JNIEnv17CallBooleanMethodEP8_jobjectP10_jmethodIDz",
+              "slot": "0x8445e8",
+              "PLT": "0x226a70",
+              "precedingInstructions": [
+                {
+                  "address": "0x31e580",
+                  "op": "bl",
+                  "args": "#0x31df10"
+                },
+                {
+                  "address": "0x31e584",
+                  "op": "cbz",
+                  "args": "x0, #0x31e5b4"
+                },
+                {
+                  "address": "0x31e588",
+                  "op": "adrp",
+                  "args": "x8, #0x8b6000"
+                },
+                {
+                  "address": "0x31e58c",
+                  "op": "ldr",
+                  "args": "x1, [x8, #0xc0]"
+                },
+                {
+                  "address": "0x31e590",
+                  "op": "cbz",
+                  "args": "x1, #0x31e5b4"
+                },
+                {
+                  "address": "0x31e594",
+                  "op": "adrp",
+                  "args": "x8, #0x8b7000"
+                },
+                {
+                  "address": "0x31e598",
+                  "op": "ldr",
+                  "args": "x2, [x8, #0x9b0]"
+                },
+                {
+                  "address": "0x31e59c",
+                  "op": "mov",
+                  "args": "w3, #2"
+                }
+              ]
+            },
+            {
+              "pc": "0x31e5c8",
+              "symbol": "__android_log_print",
+              "slot": "0x840878",
+              "PLT": "0x21ef90",
+              "precedingInstructions": [
+                {
+                  "address": "0x31e5a8",
+                  "op": "cset",
+                  "args": "w0, ne"
+                },
+                {
+                  "address": "0x31e5ac",
+                  "op": "ldp",
+                  "args": "x29, x30, [sp], #0x10"
+                },
+                {
+                  "address": "0x31e5b0",
+                  "op": "ret",
+                  "args": ""
+                },
+                {
+                  "address": "0x31e5b4",
+                  "op": "adrp",
+                  "args": "x1, #0x737000"
+                },
+                {
+                  "address": "0x31e5b8",
+                  "op": "adrp",
+                  "args": "x2, #0x737000"
+                },
+                {
+                  "address": "0x31e5bc",
+                  "op": "add",
+                  "args": "x1, x1, #0x40c"
+                },
+                {
+                  "address": "0x31e5c0",
+                  "op": "add",
+                  "args": "x2, x2, #0x513"
+                },
+                {
+                  "address": "0x31e5c4",
+                  "op": "mov",
+                  "args": "w0, #3"
+                }
+              ]
+            }
+          ]
+        },
+        "_Z21NVEventEGLMakeCurrentv": {
+          "name": "_Z21NVEventEGLMakeCurrentv",
+          "address": 3268964,
+          "size": 104,
+          "type": 2,
+          "section": 9,
+          "disassembly": [
+            {
+              "address": "0x31e164",
+              "op": "stp",
+              "args": "x29, x30, [sp, #-0x10]!"
+            },
+            {
+              "address": "0x31e168",
+              "op": "mov",
+              "args": "x29, sp"
+            },
+            {
+              "address": "0x31e16c",
+              "op": "bl",
+              "args": "#0x31df10"
+            },
+            {
+              "address": "0x31e170",
+              "op": "cbz",
+              "args": "x0, #0x31e19c"
+            },
+            {
+              "address": "0x31e174",
+              "op": "adrp",
+              "args": "x8, #0x8b6000"
+            },
+            {
+              "address": "0x31e178",
+              "op": "ldr",
+              "args": "x1, [x8, #0xc0]"
+            },
+            {
+              "address": "0x31e17c",
+              "op": "cbz",
+              "args": "x1, #0x31e19c"
+            },
+            {
+              "address": "0x31e180",
+              "op": "adrp",
+              "args": "x8, #0x8b7000"
+            },
+            {
+              "address": "0x31e184",
+              "op": "ldr",
+              "args": "x2, [x8, #0x9b8]"
+            },
+            {
+              "address": "0x31e188",
+              "op": "bl",
+              "args": "#0x226a70"
+            },
+            {
+              "address": "0x31e18c",
+              "op": "and",
+              "args": "w8, w0, #0xff"
+            },
+            {
+              "address": "0x31e190",
+              "op": "cbz",
+              "args": "w8, #0x31e1b0"
+            },
+            {
+              "address": "0x31e194",
+              "op": "ldp",
+              "args": "x29, x30, [sp], #0x10"
+            },
+            {
+              "address": "0x31e198",
+              "op": "ret",
+              "args": ""
+            },
+            {
+              "address": "0x31e19c",
+              "op": "adrp",
+              "args": "x1, #0x737000"
+            },
+            {
+              "address": "0x31e1a0",
+              "op": "adrp",
+              "args": "x2, #0x737000"
+            },
+            {
+              "address": "0x31e1a4",
+              "op": "add",
+              "args": "x1, x1, #0x40c"
+            },
+            {
+              "address": "0x31e1a8",
+              "op": "add",
+              "args": "x2, x2, #0x513"
+            },
+            {
+              "address": "0x31e1ac",
+              "op": "b",
+              "args": "#0x31e1c0"
+            },
+            {
+              "address": "0x31e1b0",
+              "op": "adrp",
+              "args": "x1, #0x737000"
+            },
+            {
+              "address": "0x31e1b4",
+              "op": "adrp",
+              "args": "x2, #0x737000"
+            },
+            {
+              "address": "0x31e1b8",
+              "op": "add",
+              "args": "x1, x1, #0x40c"
+            },
+            {
+              "address": "0x31e1bc",
+              "op": "add",
+              "args": "x2, x2, #0x53a"
+            },
+            {
+              "address": "0x31e1c0",
+              "op": "mov",
+              "args": "w0, #3"
+            },
+            {
+              "address": "0x31e1c4",
+              "op": "ldp",
+              "args": "x29, x30, [sp], #0x10"
+            },
+            {
+              "address": "0x31e1c8",
+              "op": "b",
+              "args": "#0x21ef90"
+            }
+          ],
+          "calls": [
+            {
+              "pc": "0x31e16c",
+              "symbol": "_Z24NVThreadGetCurrentJNIEnvv",
+              "direct": true,
+              "precedingInstructions": [
+                {
+                  "address": "0x31e164",
+                  "op": "stp",
+                  "args": "x29, x30, [sp, #-0x10]!"
+                },
+                {
+                  "address": "0x31e168",
+                  "op": "mov",
+                  "args": "x29, sp"
+                }
+              ]
+            },
+            {
+              "pc": "0x31e188",
+              "symbol": "_ZN7_JNIEnv17CallBooleanMethodEP8_jobjectP10_jmethodIDz",
+              "slot": "0x8445e8",
+              "PLT": "0x226a70",
+              "precedingInstructions": [
+                {
+                  "address": "0x31e168",
+                  "op": "mov",
+                  "args": "x29, sp"
+                },
+                {
+                  "address": "0x31e16c",
+                  "op": "bl",
+                  "args": "#0x31df10"
+                },
+                {
+                  "address": "0x31e170",
+                  "op": "cbz",
+                  "args": "x0, #0x31e19c"
+                },
+                {
+                  "address": "0x31e174",
+                  "op": "adrp",
+                  "args": "x8, #0x8b6000"
+                },
+                {
+                  "address": "0x31e178",
+                  "op": "ldr",
+                  "args": "x1, [x8, #0xc0]"
+                },
+                {
+                  "address": "0x31e17c",
+                  "op": "cbz",
+                  "args": "x1, #0x31e19c"
+                },
+                {
+                  "address": "0x31e180",
+                  "op": "adrp",
+                  "args": "x8, #0x8b7000"
+                },
+                {
+                  "address": "0x31e184",
+                  "op": "ldr",
+                  "args": "x2, [x8, #0x9b8]"
+                }
+              ]
+            },
+            {
+              "pc": "0x31e1c8",
+              "symbol": "__android_log_print",
+              "slot": "0x840878",
+              "PLT": "0x21ef90",
+              "precedingInstructions": [
+                {
+                  "address": "0x31e1a8",
+                  "op": "add",
+                  "args": "x2, x2, #0x513"
+                },
+                {
+                  "address": "0x31e1ac",
+                  "op": "b",
+                  "args": "#0x31e1c0"
+                },
+                {
+                  "address": "0x31e1b0",
+                  "op": "adrp",
+                  "args": "x1, #0x737000"
+                },
+                {
+                  "address": "0x31e1b4",
+                  "op": "adrp",
+                  "args": "x2, #0x737000"
+                },
+                {
+                  "address": "0x31e1b8",
+                  "op": "add",
+                  "args": "x1, x1, #0x40c"
+                },
+                {
+                  "address": "0x31e1bc",
+                  "op": "add",
+                  "args": "x2, x2, #0x53a"
+                },
+                {
+                  "address": "0x31e1c0",
+                  "op": "mov",
+                  "args": "w0, #3"
+                },
+                {
+                  "address": "0x31e1c4",
+                  "op": "ldp",
+                  "args": "x29, x30, [sp], #0x10"
+                }
+              ]
+            }
+          ]
+        },
+        "_Z23NVEventEGLUnmakeCurrentv": {
+          "name": "_Z23NVEventEGLUnmakeCurrentv",
+          "address": 3269180,
+          "size": 104,
+          "type": 2,
+          "section": 9,
+          "disassembly": [
+            {
+              "address": "0x31e23c",
+              "op": "stp",
+              "args": "x29, x30, [sp, #-0x10]!"
+            },
+            {
+              "address": "0x31e240",
+              "op": "mov",
+              "args": "x29, sp"
+            },
+            {
+              "address": "0x31e244",
+              "op": "bl",
+              "args": "#0x31df10"
+            },
+            {
+              "address": "0x31e248",
+              "op": "cbz",
+              "args": "x0, #0x31e274"
+            },
+            {
+              "address": "0x31e24c",
+              "op": "adrp",
+              "args": "x8, #0x8b6000"
+            },
+            {
+              "address": "0x31e250",
+              "op": "ldr",
+              "args": "x1, [x8, #0xc0]"
+            },
+            {
+              "address": "0x31e254",
+              "op": "cbz",
+              "args": "x1, #0x31e274"
+            },
+            {
+              "address": "0x31e258",
+              "op": "adrp",
+              "args": "x8, #0x8b7000"
+            },
+            {
+              "address": "0x31e25c",
+              "op": "ldr",
+              "args": "x2, [x8, #0x9c0]"
+            },
+            {
+              "address": "0x31e260",
+              "op": "bl",
+              "args": "#0x226a70"
+            },
+            {
+              "address": "0x31e264",
+              "op": "and",
+              "args": "w8, w0, #0xff"
+            },
+            {
+              "address": "0x31e268",
+              "op": "cbz",
+              "args": "w8, #0x31e288"
+            },
+            {
+              "address": "0x31e26c",
+              "op": "ldp",
+              "args": "x29, x30, [sp], #0x10"
+            },
+            {
+              "address": "0x31e270",
+              "op": "ret",
+              "args": ""
+            },
+            {
+              "address": "0x31e274",
+              "op": "adrp",
+              "args": "x1, #0x737000"
+            },
+            {
+              "address": "0x31e278",
+              "op": "adrp",
+              "args": "x2, #0x737000"
+            },
+            {
+              "address": "0x31e27c",
+              "op": "add",
+              "args": "x1, x1, #0x40c"
+            },
+            {
+              "address": "0x31e280",
+              "op": "add",
+              "args": "x2, x2, #0x554"
+            },
+            {
+              "address": "0x31e284",
+              "op": "b",
+              "args": "#0x31e298"
+            },
+            {
+              "address": "0x31e288",
+              "op": "adrp",
+              "args": "x1, #0x737000"
+            },
+            {
+              "address": "0x31e28c",
+              "op": "adrp",
+              "args": "x2, #0x737000"
+            },
+            {
+              "address": "0x31e290",
+              "op": "add",
+              "args": "x1, x1, #0x40c"
+            },
+            {
+              "address": "0x31e294",
+              "op": "add",
+              "args": "x2, x2, #0x57d"
+            },
+            {
+              "address": "0x31e298",
+              "op": "mov",
+              "args": "w0, #3"
+            },
+            {
+              "address": "0x31e29c",
+              "op": "ldp",
+              "args": "x29, x30, [sp], #0x10"
+            },
+            {
+              "address": "0x31e2a0",
+              "op": "b",
+              "args": "#0x21ef90"
+            }
+          ],
+          "calls": [
+            {
+              "pc": "0x31e244",
+              "symbol": "_Z24NVThreadGetCurrentJNIEnvv",
+              "direct": true,
+              "precedingInstructions": [
+                {
+                  "address": "0x31e23c",
+                  "op": "stp",
+                  "args": "x29, x30, [sp, #-0x10]!"
+                },
+                {
+                  "address": "0x31e240",
+                  "op": "mov",
+                  "args": "x29, sp"
+                }
+              ]
+            },
+            {
+              "pc": "0x31e260",
+              "symbol": "_ZN7_JNIEnv17CallBooleanMethodEP8_jobjectP10_jmethodIDz",
+              "slot": "0x8445e8",
+              "PLT": "0x226a70",
+              "precedingInstructions": [
+                {
+                  "address": "0x31e240",
+                  "op": "mov",
+                  "args": "x29, sp"
+                },
+                {
+                  "address": "0x31e244",
+                  "op": "bl",
+                  "args": "#0x31df10"
+                },
+                {
+                  "address": "0x31e248",
+                  "op": "cbz",
+                  "args": "x0, #0x31e274"
+                },
+                {
+                  "address": "0x31e24c",
+                  "op": "adrp",
+                  "args": "x8, #0x8b6000"
+                },
+                {
+                  "address": "0x31e250",
+                  "op": "ldr",
+                  "args": "x1, [x8, #0xc0]"
+                },
+                {
+                  "address": "0x31e254",
+                  "op": "cbz",
+                  "args": "x1, #0x31e274"
+                },
+                {
+                  "address": "0x31e258",
+                  "op": "adrp",
+                  "args": "x8, #0x8b7000"
+                },
+                {
+                  "address": "0x31e25c",
+                  "op": "ldr",
+                  "args": "x2, [x8, #0x9c0]"
+                }
+              ]
+            },
+            {
+              "pc": "0x31e2a0",
+              "symbol": "__android_log_print",
+              "slot": "0x840878",
+              "PLT": "0x21ef90",
+              "precedingInstructions": [
+                {
+                  "address": "0x31e280",
+                  "op": "add",
+                  "args": "x2, x2, #0x554"
+                },
+                {
+                  "address": "0x31e284",
+                  "op": "b",
+                  "args": "#0x31e298"
+                },
+                {
+                  "address": "0x31e288",
+                  "op": "adrp",
+                  "args": "x1, #0x737000"
+                },
+                {
+                  "address": "0x31e28c",
+                  "op": "adrp",
+                  "args": "x2, #0x737000"
+                },
+                {
+                  "address": "0x31e290",
+                  "op": "add",
+                  "args": "x1, x1, #0x40c"
+                },
+                {
+                  "address": "0x31e294",
+                  "op": "add",
+                  "args": "x2, x2, #0x57d"
+                },
+                {
+                  "address": "0x31e298",
+                  "op": "mov",
+                  "args": "w0, #3"
+                },
+                {
+                  "address": "0x31e29c",
+                  "op": "ldp",
+                  "args": "x29, x30, [sp], #0x10"
+                }
+              ]
+            }
+          ]
+        },
+        "_Z21NVEventEGLSwapBuffersv": {
+          "name": "_Z21NVEventEGLSwapBuffersv",
+          "address": 3269408,
+          "size": 104,
+          "type": 2,
+          "section": 9,
+          "disassembly": [
+            {
+              "address": "0x31e320",
+              "op": "stp",
+              "args": "x29, x30, [sp, #-0x10]!"
+            },
+            {
+              "address": "0x31e324",
+              "op": "mov",
+              "args": "x29, sp"
+            },
+            {
+              "address": "0x31e328",
+              "op": "bl",
+              "args": "#0x31df10"
+            },
+            {
+              "address": "0x31e32c",
+              "op": "cbz",
+              "args": "x0, #0x31e358"
+            },
+            {
+              "address": "0x31e330",
+              "op": "adrp",
+              "args": "x8, #0x8b6000"
+            },
+            {
+              "address": "0x31e334",
+              "op": "ldr",
+              "args": "x1, [x8, #0xc0]"
+            },
+            {
+              "address": "0x31e338",
+              "op": "cbz",
+              "args": "x1, #0x31e358"
+            },
+            {
+              "address": "0x31e33c",
+              "op": "adrp",
+              "args": "x8, #0x8b7000"
+            },
+            {
+              "address": "0x31e340",
+              "op": "ldr",
+              "args": "x2, [x8, #0x9c8]"
+            },
+            {
+              "address": "0x31e344",
+              "op": "bl",
+              "args": "#0x226a70"
+            },
+            {
+              "address": "0x31e348",
+              "op": "and",
+              "args": "w8, w0, #0xff"
+            },
+            {
+              "address": "0x31e34c",
+              "op": "cbz",
+              "args": "w8, #0x31e36c"
+            },
+            {
+              "address": "0x31e350",
+              "op": "ldp",
+              "args": "x29, x30, [sp], #0x10"
+            },
+            {
+              "address": "0x31e354",
+              "op": "ret",
+              "args": ""
+            },
+            {
+              "address": "0x31e358",
+              "op": "adrp",
+              "args": "x1, #0x737000"
+            },
+            {
+              "address": "0x31e35c",
+              "op": "adrp",
+              "args": "x2, #0x737000"
+            },
+            {
+              "address": "0x31e360",
+              "op": "add",
+              "args": "x1, x1, #0x40c"
+            },
+            {
+              "address": "0x31e364",
+              "op": "add",
+              "args": "x2, x2, #0x599"
+            },
+            {
+              "address": "0x31e368",
+              "op": "b",
+              "args": "#0x31e37c"
+            },
+            {
+              "address": "0x31e36c",
+              "op": "adrp",
+              "args": "x1, #0x737000"
+            },
+            {
+              "address": "0x31e370",
+              "op": "adrp",
+              "args": "x2, #0x737000"
+            },
+            {
+              "address": "0x31e374",
+              "op": "add",
+              "args": "x1, x1, #0x40c"
+            },
+            {
+              "address": "0x31e378",
+              "op": "add",
+              "args": "x2, x2, #0x5c0"
+            },
+            {
+              "address": "0x31e37c",
+              "op": "mov",
+              "args": "w0, #3"
+            },
+            {
+              "address": "0x31e380",
+              "op": "ldp",
+              "args": "x29, x30, [sp], #0x10"
+            },
+            {
+              "address": "0x31e384",
+              "op": "b",
+              "args": "#0x21ef90"
+            }
+          ],
+          "calls": [
+            {
+              "pc": "0x31e328",
+              "symbol": "_Z24NVThreadGetCurrentJNIEnvv",
+              "direct": true,
+              "precedingInstructions": [
+                {
+                  "address": "0x31e320",
+                  "op": "stp",
+                  "args": "x29, x30, [sp, #-0x10]!"
+                },
+                {
+                  "address": "0x31e324",
+                  "op": "mov",
+                  "args": "x29, sp"
+                }
+              ]
+            },
+            {
+              "pc": "0x31e344",
+              "symbol": "_ZN7_JNIEnv17CallBooleanMethodEP8_jobjectP10_jmethodIDz",
+              "slot": "0x8445e8",
+              "PLT": "0x226a70",
+              "precedingInstructions": [
+                {
+                  "address": "0x31e324",
+                  "op": "mov",
+                  "args": "x29, sp"
+                },
+                {
+                  "address": "0x31e328",
+                  "op": "bl",
+                  "args": "#0x31df10"
+                },
+                {
+                  "address": "0x31e32c",
+                  "op": "cbz",
+                  "args": "x0, #0x31e358"
+                },
+                {
+                  "address": "0x31e330",
+                  "op": "adrp",
+                  "args": "x8, #0x8b6000"
+                },
+                {
+                  "address": "0x31e334",
+                  "op": "ldr",
+                  "args": "x1, [x8, #0xc0]"
+                },
+                {
+                  "address": "0x31e338",
+                  "op": "cbz",
+                  "args": "x1, #0x31e358"
+                },
+                {
+                  "address": "0x31e33c",
+                  "op": "adrp",
+                  "args": "x8, #0x8b7000"
+                },
+                {
+                  "address": "0x31e340",
+                  "op": "ldr",
+                  "args": "x2, [x8, #0x9c8]"
+                }
+              ]
+            },
+            {
+              "pc": "0x31e384",
+              "symbol": "__android_log_print",
+              "slot": "0x840878",
+              "PLT": "0x21ef90",
+              "precedingInstructions": [
+                {
+                  "address": "0x31e364",
+                  "op": "add",
+                  "args": "x2, x2, #0x599"
+                },
+                {
+                  "address": "0x31e368",
+                  "op": "b",
+                  "args": "#0x31e37c"
+                },
+                {
+                  "address": "0x31e36c",
+                  "op": "adrp",
+                  "args": "x1, #0x737000"
+                },
+                {
+                  "address": "0x31e370",
+                  "op": "adrp",
+                  "args": "x2, #0x737000"
+                },
+                {
+                  "address": "0x31e374",
+                  "op": "add",
+                  "args": "x1, x1, #0x40c"
+                },
+                {
+                  "address": "0x31e378",
+                  "op": "add",
+                  "args": "x2, x2, #0x5c0"
+                },
+                {
+                  "address": "0x31e37c",
+                  "op": "mov",
+                  "args": "w0, #3"
+                },
+                {
+                  "address": "0x31e380",
+                  "op": "ldp",
+                  "args": "x29, x30, [sp], #0x10"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "armeabi-v7a": {
+      "sha256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "motionBlurRelocations": [
+        {
+          "symbol": "_ZN7CCamera16RenderMotionBlurEv",
+          "gotSlot": "0x675c68",
+          "section": ".rel.plt",
+          "type": 22
+        }
+      ],
+      "functions": {
+        "_Z14NVEventEGLInitv": {
+          "name": "_Z14NVEventEGLInitv",
+          "address": 2527429,
+          "size": 72,
+          "type": 2,
+          "section": 9,
+          "disassembly": [
+            {
+              "address": "0x2690c4",
+              "op": "push",
+              "args": "{r7, lr}"
+            },
+            {
+              "address": "0x2690c6",
+              "op": "mov",
+              "args": "r7, sp"
+            },
+            {
+              "address": "0x2690c8",
+              "op": "blx",
+              "args": "#0x195d10"
+            },
+            {
+              "address": "0x2690cc",
+              "op": "cbz",
+              "args": "r0, #0x2690ea"
+            },
+            {
+              "address": "0x2690ce",
+              "op": "ldr",
+              "args": "r1, [pc, #0x2c]"
+            },
+            {
+              "address": "0x2690d0",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x2690d2",
+              "op": "ldr",
+              "args": "r1, [r1]"
+            },
+            {
+              "address": "0x2690d4",
+              "op": "cbz",
+              "args": "r1, #0x2690ea"
+            },
+            {
+              "address": "0x2690d6",
+              "op": "ldr",
+              "args": "r2, [pc, #0x30]"
+            },
+            {
+              "address": "0x2690d8",
+              "op": "movs",
+              "args": "r3, #2"
+            },
+            {
+              "address": "0x2690da",
+              "op": "add",
+              "args": "r2, pc"
+            },
+            {
+              "address": "0x2690dc",
+              "op": "ldr",
+              "args": "r2, [r2]"
+            },
+            {
+              "address": "0x2690de",
+              "op": "blx",
+              "args": "#0x196f84"
+            },
+            {
+              "address": "0x2690e2",
+              "op": "cmp",
+              "args": "r0, #0"
+            },
+            {
+              "address": "0x2690e4",
+              "op": "it",
+              "args": "ne"
+            },
+            {
+              "address": "0x2690e6",
+              "op": "movne",
+              "args": "r0, #1"
+            },
+            {
+              "address": "0x2690e8",
+              "op": "pop",
+              "args": "{r7, pc}"
+            },
+            {
+              "address": "0x2690ea",
+              "op": "ldr",
+              "args": "r1, [pc, #0x14]"
+            },
+            {
+              "address": "0x2690ec",
+              "op": "movs",
+              "args": "r0, #3"
+            },
+            {
+              "address": "0x2690ee",
+              "op": "ldr",
+              "args": "r2, [pc, #0x14]"
+            },
+            {
+              "address": "0x2690f0",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x2690f2",
+              "op": "add",
+              "args": "r2, pc"
+            },
+            {
+              "address": "0x2690f4",
+              "op": "blx",
+              "args": "#0x18f9cc"
+            },
+            {
+              "address": "0x2690f8",
+              "op": "movs",
+              "args": "r0, #0"
+            },
+            {
+              "address": "0x2690fa",
+              "op": "pop",
+              "args": "{r7, pc}"
+            },
+            {
+              "address": "0x2690fc",
+              "op": "add.w",
+              "args": "r0, r8, #0x46"
+            },
+            {
+              "address": "0x269100",
+              "op": "asrs",
+              "args": "r1, r0, #0x13"
+            },
+            {
+              "address": "0x269102",
+              "op": "movs",
+              "args": "r2, r7"
+            },
+            {
+              "address": "0x269104",
+              "op": "asrs",
+              "args": "r1, r5, #0x15"
+            },
+            {
+              "address": "0x269106",
+              "op": "movs",
+              "args": "r2, r7"
+            },
+            {
+              "address": "0x269108",
+              "op": "lsrs",
+              "args": "r2, r1, #5"
+            },
+            {
+              "address": "0x26910a",
+              "op": "lsls",
+              "args": "r7, r0, #1"
+            }
+          ],
+          "calls": [
+            {
+              "pc": "0x2690c8",
+              "symbol": "_Z24NVThreadGetCurrentJNIEnvv",
+              "slot": "0x6722c0",
+              "PLT": "0x195d10",
+              "precedingInstructions": [
+                {
+                  "address": "0x2690c4",
+                  "op": "push",
+                  "args": "{r7, lr}"
+                },
+                {
+                  "address": "0x2690c6",
+                  "op": "mov",
+                  "args": "r7, sp"
+                }
+              ]
+            },
+            {
+              "pc": "0x2690de",
+              "symbol": "_ZN7_JNIEnv17CallBooleanMethodEP8_jobjectP10_jmethodIDz",
+              "slot": "0x6728ac",
+              "PLT": "0x196f84",
+              "precedingInstructions": [
+                {
+                  "address": "0x2690ce",
+                  "op": "ldr",
+                  "args": "r1, [pc, #0x2c]"
+                },
+                {
+                  "address": "0x2690d0",
+                  "op": "add",
+                  "args": "r1, pc"
+                },
+                {
+                  "address": "0x2690d2",
+                  "op": "ldr",
+                  "args": "r1, [r1]"
+                },
+                {
+                  "address": "0x2690d4",
+                  "op": "cbz",
+                  "args": "r1, #0x2690ea"
+                },
+                {
+                  "address": "0x2690d6",
+                  "op": "ldr",
+                  "args": "r2, [pc, #0x30]"
+                },
+                {
+                  "address": "0x2690d8",
+                  "op": "movs",
+                  "args": "r3, #2"
+                },
+                {
+                  "address": "0x2690da",
+                  "op": "add",
+                  "args": "r2, pc"
+                },
+                {
+                  "address": "0x2690dc",
+                  "op": "ldr",
+                  "args": "r2, [r2]"
+                }
+              ]
+            },
+            {
+              "pc": "0x2690f4",
+              "symbol": "__android_log_print",
+              "slot": "0x6702c8",
+              "PLT": "0x18f9cc",
+              "precedingInstructions": [
+                {
+                  "address": "0x2690e4",
+                  "op": "it",
+                  "args": "ne"
+                },
+                {
+                  "address": "0x2690e6",
+                  "op": "movne",
+                  "args": "r0, #1"
+                },
+                {
+                  "address": "0x2690e8",
+                  "op": "pop",
+                  "args": "{r7, pc}"
+                },
+                {
+                  "address": "0x2690ea",
+                  "op": "ldr",
+                  "args": "r1, [pc, #0x14]"
+                },
+                {
+                  "address": "0x2690ec",
+                  "op": "movs",
+                  "args": "r0, #3"
+                },
+                {
+                  "address": "0x2690ee",
+                  "op": "ldr",
+                  "args": "r2, [pc, #0x14]"
+                },
+                {
+                  "address": "0x2690f0",
+                  "op": "add",
+                  "args": "r1, pc"
+                },
+                {
+                  "address": "0x2690f2",
+                  "op": "add",
+                  "args": "r2, pc"
+                }
+              ]
+            }
+          ]
+        },
+        "_Z21NVEventEGLMakeCurrentv": {
+          "name": "_Z21NVEventEGLMakeCurrentv",
+          "address": 2526545,
+          "size": 88,
+          "type": 2,
+          "section": 9,
+          "disassembly": [
+            {
+              "address": "0x268d50",
+              "op": "push",
+              "args": "{r7, lr}"
+            },
+            {
+              "address": "0x268d52",
+              "op": "mov",
+              "args": "r7, sp"
+            },
+            {
+              "address": "0x268d54",
+              "op": "blx",
+              "args": "#0x195d10"
+            },
+            {
+              "address": "0x268d58",
+              "op": "cbz",
+              "args": "r0, #0x268d7c"
+            },
+            {
+              "address": "0x268d5a",
+              "op": "ldr",
+              "args": "r1, [pc, #0x34]"
+            },
+            {
+              "address": "0x268d5c",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x268d5e",
+              "op": "ldr",
+              "args": "r1, [r1]"
+            },
+            {
+              "address": "0x268d60",
+              "op": "cbz",
+              "args": "r1, #0x268d7c"
+            },
+            {
+              "address": "0x268d62",
+              "op": "ldr",
+              "args": "r2, [pc, #0x38]"
+            },
+            {
+              "address": "0x268d64",
+              "op": "add",
+              "args": "r2, pc"
+            },
+            {
+              "address": "0x268d66",
+              "op": "ldr",
+              "args": "r2, [r2]"
+            },
+            {
+              "address": "0x268d68",
+              "op": "blx",
+              "args": "#0x196f84"
+            },
+            {
+              "address": "0x268d6c",
+              "op": "cmp",
+              "args": "r0, #0"
+            },
+            {
+              "address": "0x268d6e",
+              "op": "it",
+              "args": "ne"
+            },
+            {
+              "address": "0x268d70",
+              "op": "popne",
+              "args": "{r7, pc}"
+            },
+            {
+              "address": "0x268d72",
+              "op": "ldr",
+              "args": "r1, [pc, #0x2c]"
+            },
+            {
+              "address": "0x268d74",
+              "op": "ldr",
+              "args": "r2, [pc, #0x2c]"
+            },
+            {
+              "address": "0x268d76",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x268d78",
+              "op": "add",
+              "args": "r2, pc"
+            },
+            {
+              "address": "0x268d7a",
+              "op": "b",
+              "args": "#0x268d84"
+            },
+            {
+              "address": "0x268d7c",
+              "op": "ldr",
+              "args": "r1, [pc, #0x14]"
+            },
+            {
+              "address": "0x268d7e",
+              "op": "ldr",
+              "args": "r2, [pc, #0x18]"
+            },
+            {
+              "address": "0x268d80",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x268d82",
+              "op": "add",
+              "args": "r2, pc"
+            },
+            {
+              "address": "0x268d84",
+              "op": "movs",
+              "args": "r0, #3"
+            },
+            {
+              "address": "0x268d86",
+              "op": "pop.w",
+              "args": "{r7, lr}"
+            },
+            {
+              "address": "0x268d8a",
+              "op": "b.w",
+              "args": "#0x18f9c8"
+            },
+            {
+              "address": "0x268d8e",
+              "op": "nop",
+              "args": ""
+            },
+            {
+              "address": "0x268d90",
+              "op": "orns",
+              "args": "r0, ip, #0xc60000"
+            },
+            {
+              "address": "0x268d94",
+              "op": "adds",
+              "args": "r1, r6, r0"
+            },
+            {
+              "address": "0x268d96",
+              "op": "movs",
+              "args": "r2, r7"
+            },
+            {
+              "address": "0x268d98",
+              "op": "adds",
+              "args": "r1, r3, r3"
+            },
+            {
+              "address": "0x268d9a",
+              "op": "movs",
+              "args": "r2, r7"
+            },
+            {
+              "address": "0x268d9c",
+              "op": "lsrs",
+              "args": "r4, r0, #0x13"
+            },
+            {
+              "address": "0x268d9e",
+              "op": "lsls",
+              "args": "r7, r0, #1"
+            },
+            {
+              "address": "0x268da0",
+              "op": "adds",
+              "args": "r3, r7, r0"
+            },
+            {
+              "address": "0x268da2",
+              "op": "movs",
+              "args": "r2, r7"
+            },
+            {
+              "address": "0x268da4",
+              "op": "adds",
+              "args": "r2, r1, r4"
+            },
+            {
+              "address": "0x268da6",
+              "op": "movs",
+              "args": "r2, r7"
+            }
+          ],
+          "calls": [
+            {
+              "pc": "0x268d54",
+              "symbol": "_Z24NVThreadGetCurrentJNIEnvv",
+              "slot": "0x6722c0",
+              "PLT": "0x195d10",
+              "precedingInstructions": [
+                {
+                  "address": "0x268d50",
+                  "op": "push",
+                  "args": "{r7, lr}"
+                },
+                {
+                  "address": "0x268d52",
+                  "op": "mov",
+                  "args": "r7, sp"
+                }
+              ]
+            },
+            {
+              "pc": "0x268d68",
+              "symbol": "_ZN7_JNIEnv17CallBooleanMethodEP8_jobjectP10_jmethodIDz",
+              "slot": "0x6728ac",
+              "PLT": "0x196f84",
+              "precedingInstructions": [
+                {
+                  "address": "0x268d58",
+                  "op": "cbz",
+                  "args": "r0, #0x268d7c"
+                },
+                {
+                  "address": "0x268d5a",
+                  "op": "ldr",
+                  "args": "r1, [pc, #0x34]"
+                },
+                {
+                  "address": "0x268d5c",
+                  "op": "add",
+                  "args": "r1, pc"
+                },
+                {
+                  "address": "0x268d5e",
+                  "op": "ldr",
+                  "args": "r1, [r1]"
+                },
+                {
+                  "address": "0x268d60",
+                  "op": "cbz",
+                  "args": "r1, #0x268d7c"
+                },
+                {
+                  "address": "0x268d62",
+                  "op": "ldr",
+                  "args": "r2, [pc, #0x38]"
+                },
+                {
+                  "address": "0x268d64",
+                  "op": "add",
+                  "args": "r2, pc"
+                },
+                {
+                  "address": "0x268d66",
+                  "op": "ldr",
+                  "args": "r2, [r2]"
+                }
+              ]
+            },
+            {
+              "pc": "0x268d8a",
+              "symbol": "__android_log_print",
+              "slot": "0x6702c8",
+              "PLT": "0x18f9cc",
+              "thumbVeneer": "0x18f9c8",
+              "precedingInstructions": [
+                {
+                  "address": "0x268d78",
+                  "op": "add",
+                  "args": "r2, pc"
+                },
+                {
+                  "address": "0x268d7a",
+                  "op": "b",
+                  "args": "#0x268d84"
+                },
+                {
+                  "address": "0x268d7c",
+                  "op": "ldr",
+                  "args": "r1, [pc, #0x14]"
+                },
+                {
+                  "address": "0x268d7e",
+                  "op": "ldr",
+                  "args": "r2, [pc, #0x18]"
+                },
+                {
+                  "address": "0x268d80",
+                  "op": "add",
+                  "args": "r1, pc"
+                },
+                {
+                  "address": "0x268d82",
+                  "op": "add",
+                  "args": "r2, pc"
+                },
+                {
+                  "address": "0x268d84",
+                  "op": "movs",
+                  "args": "r0, #3"
+                },
+                {
+                  "address": "0x268d86",
+                  "op": "pop.w",
+                  "args": "{r7, lr}"
+                }
+              ]
+            }
+          ]
+        },
+        "_Z23NVEventEGLUnmakeCurrentv": {
+          "name": "_Z23NVEventEGLUnmakeCurrentv",
+          "address": 2526733,
+          "size": 88,
+          "type": 2,
+          "section": 9,
+          "disassembly": [
+            {
+              "address": "0x268e0c",
+              "op": "push",
+              "args": "{r7, lr}"
+            },
+            {
+              "address": "0x268e0e",
+              "op": "mov",
+              "args": "r7, sp"
+            },
+            {
+              "address": "0x268e10",
+              "op": "blx",
+              "args": "#0x195d10"
+            },
+            {
+              "address": "0x268e14",
+              "op": "cbz",
+              "args": "r0, #0x268e38"
+            },
+            {
+              "address": "0x268e16",
+              "op": "ldr",
+              "args": "r1, [pc, #0x34]"
+            },
+            {
+              "address": "0x268e18",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x268e1a",
+              "op": "ldr",
+              "args": "r1, [r1]"
+            },
+            {
+              "address": "0x268e1c",
+              "op": "cbz",
+              "args": "r1, #0x268e38"
+            },
+            {
+              "address": "0x268e1e",
+              "op": "ldr",
+              "args": "r2, [pc, #0x38]"
+            },
+            {
+              "address": "0x268e20",
+              "op": "add",
+              "args": "r2, pc"
+            },
+            {
+              "address": "0x268e22",
+              "op": "ldr",
+              "args": "r2, [r2]"
+            },
+            {
+              "address": "0x268e24",
+              "op": "blx",
+              "args": "#0x196f84"
+            },
+            {
+              "address": "0x268e28",
+              "op": "cmp",
+              "args": "r0, #0"
+            },
+            {
+              "address": "0x268e2a",
+              "op": "it",
+              "args": "ne"
+            },
+            {
+              "address": "0x268e2c",
+              "op": "popne",
+              "args": "{r7, pc}"
+            },
+            {
+              "address": "0x268e2e",
+              "op": "ldr",
+              "args": "r1, [pc, #0x2c]"
+            },
+            {
+              "address": "0x268e30",
+              "op": "ldr",
+              "args": "r2, [pc, #0x2c]"
+            },
+            {
+              "address": "0x268e32",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x268e34",
+              "op": "add",
+              "args": "r2, pc"
+            },
+            {
+              "address": "0x268e36",
+              "op": "b",
+              "args": "#0x268e40"
+            },
+            {
+              "address": "0x268e38",
+              "op": "ldr",
+              "args": "r1, [pc, #0x14]"
+            },
+            {
+              "address": "0x268e3a",
+              "op": "ldr",
+              "args": "r2, [pc, #0x18]"
+            },
+            {
+              "address": "0x268e3c",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x268e3e",
+              "op": "add",
+              "args": "r2, pc"
+            },
+            {
+              "address": "0x268e40",
+              "op": "movs",
+              "args": "r0, #3"
+            },
+            {
+              "address": "0x268e42",
+              "op": "pop.w",
+              "args": "{r7, lr}"
+            },
+            {
+              "address": "0x268e46",
+              "op": "b.w",
+              "args": "#0x18f9c8"
+            },
+            {
+              "address": "0x268e4a",
+              "op": "nop",
+              "args": ""
+            },
+            {
+              "address": "0x268e4c",
+              "op": "ubfx",
+              "args": "r0, r0, #1, #7"
+            },
+            {
+              "address": "0x268e50",
+              "op": "asrs",
+              "args": "r5, r6, #0x1d"
+            },
+            {
+              "address": "0x268e52",
+              "op": "movs",
+              "args": "r2, r7"
+            },
+            {
+              "address": "0x268e54",
+              "op": "adds",
+              "args": "r6, r3, r1"
+            },
+            {
+              "address": "0x268e56",
+              "op": "movs",
+              "args": "r2, r7"
+            },
+            {
+              "address": "0x268e58",
+              "op": "lsrs",
+              "args": "r4, r1, #0x10"
+            },
+            {
+              "address": "0x268e5a",
+              "op": "lsls",
+              "args": "r7, r0, #1"
+            },
+            {
+              "address": "0x268e5c",
+              "op": "asrs",
+              "args": "r7, r7, #0x1d"
+            },
+            {
+              "address": "0x268e5e",
+              "op": "movs",
+              "args": "r2, r7"
+            },
+            {
+              "address": "0x268e60",
+              "op": "adds",
+              "args": "r1, r2, r2"
+            },
+            {
+              "address": "0x268e62",
+              "op": "movs",
+              "args": "r2, r7"
+            }
+          ],
+          "calls": [
+            {
+              "pc": "0x268e10",
+              "symbol": "_Z24NVThreadGetCurrentJNIEnvv",
+              "slot": "0x6722c0",
+              "PLT": "0x195d10",
+              "precedingInstructions": [
+                {
+                  "address": "0x268e0c",
+                  "op": "push",
+                  "args": "{r7, lr}"
+                },
+                {
+                  "address": "0x268e0e",
+                  "op": "mov",
+                  "args": "r7, sp"
+                }
+              ]
+            },
+            {
+              "pc": "0x268e24",
+              "symbol": "_ZN7_JNIEnv17CallBooleanMethodEP8_jobjectP10_jmethodIDz",
+              "slot": "0x6728ac",
+              "PLT": "0x196f84",
+              "precedingInstructions": [
+                {
+                  "address": "0x268e14",
+                  "op": "cbz",
+                  "args": "r0, #0x268e38"
+                },
+                {
+                  "address": "0x268e16",
+                  "op": "ldr",
+                  "args": "r1, [pc, #0x34]"
+                },
+                {
+                  "address": "0x268e18",
+                  "op": "add",
+                  "args": "r1, pc"
+                },
+                {
+                  "address": "0x268e1a",
+                  "op": "ldr",
+                  "args": "r1, [r1]"
+                },
+                {
+                  "address": "0x268e1c",
+                  "op": "cbz",
+                  "args": "r1, #0x268e38"
+                },
+                {
+                  "address": "0x268e1e",
+                  "op": "ldr",
+                  "args": "r2, [pc, #0x38]"
+                },
+                {
+                  "address": "0x268e20",
+                  "op": "add",
+                  "args": "r2, pc"
+                },
+                {
+                  "address": "0x268e22",
+                  "op": "ldr",
+                  "args": "r2, [r2]"
+                }
+              ]
+            },
+            {
+              "pc": "0x268e46",
+              "symbol": "__android_log_print",
+              "slot": "0x6702c8",
+              "PLT": "0x18f9cc",
+              "thumbVeneer": "0x18f9c8",
+              "precedingInstructions": [
+                {
+                  "address": "0x268e34",
+                  "op": "add",
+                  "args": "r2, pc"
+                },
+                {
+                  "address": "0x268e36",
+                  "op": "b",
+                  "args": "#0x268e40"
+                },
+                {
+                  "address": "0x268e38",
+                  "op": "ldr",
+                  "args": "r1, [pc, #0x14]"
+                },
+                {
+                  "address": "0x268e3a",
+                  "op": "ldr",
+                  "args": "r2, [pc, #0x18]"
+                },
+                {
+                  "address": "0x268e3c",
+                  "op": "add",
+                  "args": "r1, pc"
+                },
+                {
+                  "address": "0x268e3e",
+                  "op": "add",
+                  "args": "r2, pc"
+                },
+                {
+                  "address": "0x268e40",
+                  "op": "movs",
+                  "args": "r0, #3"
+                },
+                {
+                  "address": "0x268e42",
+                  "op": "pop.w",
+                  "args": "{r7, lr}"
+                }
+              ]
+            }
+          ]
+        },
+        "_Z21NVEventEGLSwapBuffersv": {
+          "name": "_Z21NVEventEGLSwapBuffersv",
+          "address": 2526925,
+          "size": 88,
+          "type": 2,
+          "section": 9,
+          "disassembly": [
+            {
+              "address": "0x268ecc",
+              "op": "push",
+              "args": "{r7, lr}"
+            },
+            {
+              "address": "0x268ece",
+              "op": "mov",
+              "args": "r7, sp"
+            },
+            {
+              "address": "0x268ed0",
+              "op": "blx",
+              "args": "#0x195d10"
+            },
+            {
+              "address": "0x268ed4",
+              "op": "cbz",
+              "args": "r0, #0x268ef8"
+            },
+            {
+              "address": "0x268ed6",
+              "op": "ldr",
+              "args": "r1, [pc, #0x34]"
+            },
+            {
+              "address": "0x268ed8",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x268eda",
+              "op": "ldr",
+              "args": "r1, [r1]"
+            },
+            {
+              "address": "0x268edc",
+              "op": "cbz",
+              "args": "r1, #0x268ef8"
+            },
+            {
+              "address": "0x268ede",
+              "op": "ldr",
+              "args": "r2, [pc, #0x38]"
+            },
+            {
+              "address": "0x268ee0",
+              "op": "add",
+              "args": "r2, pc"
+            },
+            {
+              "address": "0x268ee2",
+              "op": "ldr",
+              "args": "r2, [r2]"
+            },
+            {
+              "address": "0x268ee4",
+              "op": "blx",
+              "args": "#0x196f84"
+            },
+            {
+              "address": "0x268ee8",
+              "op": "cmp",
+              "args": "r0, #0"
+            },
+            {
+              "address": "0x268eea",
+              "op": "it",
+              "args": "ne"
+            },
+            {
+              "address": "0x268eec",
+              "op": "popne",
+              "args": "{r7, pc}"
+            },
+            {
+              "address": "0x268eee",
+              "op": "ldr",
+              "args": "r1, [pc, #0x2c]"
+            },
+            {
+              "address": "0x268ef0",
+              "op": "ldr",
+              "args": "r2, [pc, #0x2c]"
+            },
+            {
+              "address": "0x268ef2",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x268ef4",
+              "op": "add",
+              "args": "r2, pc"
+            },
+            {
+              "address": "0x268ef6",
+              "op": "b",
+              "args": "#0x268f00"
+            },
+            {
+              "address": "0x268ef8",
+              "op": "ldr",
+              "args": "r1, [pc, #0x14]"
+            },
+            {
+              "address": "0x268efa",
+              "op": "ldr",
+              "args": "r2, [pc, #0x18]"
+            },
+            {
+              "address": "0x268efc",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x268efe",
+              "op": "add",
+              "args": "r2, pc"
+            },
+            {
+              "address": "0x268f00",
+              "op": "movs",
+              "args": "r0, #3"
+            },
+            {
+              "address": "0x268f02",
+              "op": "pop.w",
+              "args": "{r7, lr}"
+            },
+            {
+              "address": "0x268f06",
+              "op": "b.w",
+              "args": "#0x18f9c8"
+            },
+            {
+              "address": "0x268f0a",
+              "op": "nop",
+              "args": ""
+            },
+            {
+              "address": "0x268f0c",
+              "op": "ssat",
+              "args": "r0, #7, r0, lsl #1"
+            },
+            {
+              "address": "0x268f10",
+              "op": "asrs",
+              "args": "r5, r6, #0x1a"
+            },
+            {
+              "address": "0x268f12",
+              "op": "movs",
+              "args": "r2, r7"
+            },
+            {
+              "address": "0x268f14",
+              "op": "asrs",
+              "args": "r3, r4, #0x1f"
+            },
+            {
+              "address": "0x268f16",
+              "op": "movs",
+              "args": "r2, r7"
+            },
+            {
+              "address": "0x268f18",
+              "op": "lsrs",
+              "args": "r0, r2, #0xd"
+            },
+            {
+              "address": "0x268f1a",
+              "op": "lsls",
+              "args": "r7, r0, #1"
+            },
+            {
+              "address": "0x268f1c",
+              "op": "asrs",
+              "args": "r7, r7, #0x1a"
+            },
+            {
+              "address": "0x268f1e",
+              "op": "movs",
+              "args": "r2, r7"
+            },
+            {
+              "address": "0x268f20",
+              "op": "adds",
+              "args": "r4, r2, r0"
+            },
+            {
+              "address": "0x268f22",
+              "op": "movs",
+              "args": "r2, r7"
+            }
+          ],
+          "calls": [
+            {
+              "pc": "0x268ed0",
+              "symbol": "_Z24NVThreadGetCurrentJNIEnvv",
+              "slot": "0x6722c0",
+              "PLT": "0x195d10",
+              "precedingInstructions": [
+                {
+                  "address": "0x268ecc",
+                  "op": "push",
+                  "args": "{r7, lr}"
+                },
+                {
+                  "address": "0x268ece",
+                  "op": "mov",
+                  "args": "r7, sp"
+                }
+              ]
+            },
+            {
+              "pc": "0x268ee4",
+              "symbol": "_ZN7_JNIEnv17CallBooleanMethodEP8_jobjectP10_jmethodIDz",
+              "slot": "0x6728ac",
+              "PLT": "0x196f84",
+              "precedingInstructions": [
+                {
+                  "address": "0x268ed4",
+                  "op": "cbz",
+                  "args": "r0, #0x268ef8"
+                },
+                {
+                  "address": "0x268ed6",
+                  "op": "ldr",
+                  "args": "r1, [pc, #0x34]"
+                },
+                {
+                  "address": "0x268ed8",
+                  "op": "add",
+                  "args": "r1, pc"
+                },
+                {
+                  "address": "0x268eda",
+                  "op": "ldr",
+                  "args": "r1, [r1]"
+                },
+                {
+                  "address": "0x268edc",
+                  "op": "cbz",
+                  "args": "r1, #0x268ef8"
+                },
+                {
+                  "address": "0x268ede",
+                  "op": "ldr",
+                  "args": "r2, [pc, #0x38]"
+                },
+                {
+                  "address": "0x268ee0",
+                  "op": "add",
+                  "args": "r2, pc"
+                },
+                {
+                  "address": "0x268ee2",
+                  "op": "ldr",
+                  "args": "r2, [r2]"
+                }
+              ]
+            },
+            {
+              "pc": "0x268f06",
+              "symbol": "__android_log_print",
+              "slot": "0x6702c8",
+              "PLT": "0x18f9cc",
+              "thumbVeneer": "0x18f9c8",
+              "precedingInstructions": [
+                {
+                  "address": "0x268ef4",
+                  "op": "add",
+                  "args": "r2, pc"
+                },
+                {
+                  "address": "0x268ef6",
+                  "op": "b",
+                  "args": "#0x268f00"
+                },
+                {
+                  "address": "0x268ef8",
+                  "op": "ldr",
+                  "args": "r1, [pc, #0x14]"
+                },
+                {
+                  "address": "0x268efa",
+                  "op": "ldr",
+                  "args": "r2, [pc, #0x18]"
+                },
+                {
+                  "address": "0x268efc",
+                  "op": "add",
+                  "args": "r1, pc"
+                },
+                {
+                  "address": "0x268efe",
+                  "op": "add",
+                  "args": "r2, pc"
+                },
+                {
+                  "address": "0x268f00",
+                  "op": "movs",
+                  "args": "r0, #3"
+                },
+                {
+                  "address": "0x268f02",
+                  "op": "pop.w",
+                  "args": "{r7, lr}"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "disassemblerToolLock": {
+    "path": "work/resource-import-20261207/shop-restore/toolchain/toolchain-lock.json",
+    "bytes": 6871,
+    "sha256": "a758c4a28aa712b36b6b98ccb38e674269a04a63b343f6909beef3a89cadd407"
+  },
+  "verifiedJars": [
+    {
+      "path": "work/resource-import-20261207/shop-restore/toolchain/smali-3.0.10.jar",
+      "bytes": 313207,
+      "sha256": "b54c34f7a1b769b1e637f8a26909c68f399c273f3e5cde3e308e91107c135305"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/toolchain/smali-baksmali-3.0.10.jar",
+      "bytes": 132976,
+      "sha256": "7d6578dfe5c44f1984b64268e91834432b0942d49e08186a501039dd92b58213"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/toolchain/smali-dexlib2-3.0.10.jar",
+      "bytes": 1200356,
+      "sha256": "688dee6a46962a4dd1774b64be926534b0b6504bfd5d5c9f89c0f5af284f50c1"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/toolchain/smali-util-3.0.10.jar",
+      "bytes": 33389,
+      "sha256": "cc2ef8349765644e4b15371f2c9f77d69b5412a094a38fe5fd992a124b7322fe"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/toolchain/guava-31.1-android.jar",
+      "bytes": 2785359,
+      "sha256": "32ac2ed709d96d278b5d2e3e5cea178fa4939939c525fb647532f013308db309"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/toolchain/failureaccess-1.0.1.jar",
+      "bytes": 4617,
+      "sha256": "a171ee4c734dd2da837e4b16be9df4661afab72a41adaf31eb84dfdaf936ca26"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/toolchain/jsr305-3.0.2.jar",
+      "bytes": 19936,
+      "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/toolchain/jcommander-1.85.jar",
+      "bytes": 93826,
+      "sha256": "fa7552d2831a2b20778d86851d093edca68fbc0a77f792b6223110e4fae67a70"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/toolchain/antlr-3.5.2.jar",
+      "bytes": 1153819,
+      "sha256": "5ac36c2acfb0a0f3d37dafe20b5b570f2643e2d000c648d44503c2738be643df"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/toolchain/antlr-runtime-3.5.2.jar",
+      "bytes": 167761,
+      "sha256": "ce3fc8ecb10f39e9a3cddcbb2ce350d272d9cd3d0b1e18e6fe73c3b9389c8734"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/toolchain/stringtemplate-3.2.1.jar",
+      "bytes": 148627,
+      "sha256": "f66ce72e965e5301cb0f020e54d2ba6ad76feb91b3cbfc30dbbf00c06a6df6d7"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/toolchain/antlr-2.7.7.jar",
+      "bytes": 445288,
+      "sha256": "88fbda4b912596b9f56e8e12e580cc954bacfb51776ecfddd3e18fc1cf56dc4c"
+    }
+  ],
+  "nativeHelper": {
+    "path": "work/engine-upgrade-20261208/lighting/world-boundary-research/audit_boundary.py",
+    "bytes": 5827,
+    "sha256": "8f6e013201129837211a9cc2a2c84ae38e5a5129dda3ffe8c2b316b1185c3d36"
+  },
+  "scope": {
+    "DEXAndELFReadOnly": true,
+    "executedBaksmaliToolNotAPKClasses": true,
+    "actualJNIExecuted": false,
+    "actualEGLContextCreated": false,
+    "driverCurrentGLVersionKnown": false,
+    "nativeMethodIDBindingProven": false,
+    "allNativeHooksAndCallersExcluded": false,
+    "nativeARM32LinearDisassemblyMayIncludeLiteralPool": true,
+    "noRuntimeOrProductionChanges": true
+  },
+  "observations": [
+    {
+      "id": "java-policy",
+      "finding": "InitEGLAndGLES2 attempts initEGL(3,24) only if input>=3 and no existing context; otherwise/failure resets configAttrs then tries initEGL(2,16), with one further retry. Return success alone is not GL version measurement."
+    },
+    {
+      "id": "context-attribs",
+      "finding": "initEGL builds contextAttrs [0x3098,inputVersion,0x3038], renderable type0x40 for version3 and0x4 otherwise. EGL_NO_CONTEXT passed as share context."
+    },
+    {
+      "id": "native-base-request",
+      "finding": "Game NVEventEGLInit ARM64 sets w3=2 before CallBooleanMethod; methodID binding/caller/hook closure remains a separate next step. Do not equate this to measured currentGL."
+    },
+    {
+      "id": "java-extensions",
+      "finding": "GetGLExtensions reads vendor, extensions, renderer and GL_VERSION, guarded by HasGLExtensions/gl/cachedSurfaceHolder. NativeRQinit has a different capability producer."
+    },
+    {
+      "id": "init-overrides",
+      "finding": "Only these two method declarations exist across all15DEX; reflection/dynamic/native interception not excluded."
+    }
+  ]
+}

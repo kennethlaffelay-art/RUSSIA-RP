@@ -1,0 +1,121 @@
+Как подключать графику к реальному кадру нашего mobileGame
+База исследования: опубликованный2.4.3, 2026-12-09.
+
+1. Что повторно привязано к этой базе
+
+rebind_stage.py прочитал из текущего APK только Game/MP двух ARM ABI
+и сравнил4SHA с историческим boundary-proof. Все4совпали побайтно.
+Поэтому прежняя статическая расшифровка именно этих модулей применима
+к2.4.3; её исходный APK2.3.0 и provenance сохранены честно. Внешний полный
+SHA374MB APK на этом шаге не пересчитывался, указан закреплённый baseline.
+Новые собственные librrpshadows этим тождеством не покрываются.
+Компактный результат current-stage-contract.json отделяет эти утверждения.
+
+В Idle на ARM64 call RenderMotionBlur поPC0x4d9104 сразу сопровождается
+call Render2dStuff по0x4d9108. На ARM32 это0x3f6c34→0x3f6c38.
+Это статическая смежность CPU-инструкций. Перечень остальных callsites
+дан по адресам: он НЕ динамический порядок всех кадров и не доказательство
+выполнения каждой ветки при паузе, меню, отражении или загрузке.
+
+Видны отдельные участки RenderReflections, ConstructRenderList, PreRender,
+RealTimeShadowManager.Update, RenderScene, RenderWeaponPeds, motion/2D,
+fade/HUD/font. На ARM32 часть работы может быть inline/conditional и не
+попасть в простой список resolved bl/blx. Отсутствие имени в списке не
+доказывает отсутствие эффекта. Полный CFG/живой trace здесь не построены.
+
+2. Главная граница — CPU producer и GLES consumer
+
+RenderWare/mobileGame ставит команды в RenderQueue. CPU callback перед
+Render2dStuff сам по себе не гарантирует, что на этом потоке уже завершён
+world draw, привязан нужный framebuffer, доступны depth и правильная камера.
+Для места подключения нужны связка producer→queue command→consumer,
+принадлежность текущему сеансу/кадру и доказанное время жизни данных.
+
+В inspected RenderQueue::Flush/Finish видны semaphore waits; имя Finish
+не является доказательством glFinish или завершения всех GPU операций.
+Статический отчёт сохраняет только resolved непосредственные calls.
+Нельзя менять синхронизацию по совпадению имени или добавлять тяжёлое
+ожидание в каждый draw без доказанного контракта и измерения задержек.
+
+В отдельном study/cache/native-upload-chain actual queue record0x16
+прослежен до consumer и GL boundary на двух ABI. Там установлены capacities,
+copy/slack/ack для выбранного пути. Это не автоматически закрывает время
+жизни произвольной world command, reuse, reset, Kill, paused и другие writers.
+
+Исторический world bridge оставлен OFF. Peer review перечисляет незакрытые
+условия ownership/epoch/reuse и delivery после reset. Прототип и finiteVM
+не дают права назвать full world/HUD separation готовым. В этой study-ветке
+hooks не устанавливались и отключённые эффекты не включались.
+
+3. Правило GPU-интеграции
+
+GLES работает с current context вызывающего потока. Нужен фактический
+GLES consumer, совместимый draw target и известный EGL lifecycle. UI thread,
+Pawn callback или произвольный JNI вызов не заменяет этот контракт.
+При разрушении/пересоздании контекста учитывать ownership/share-group;
+хранить только GL name без сведений о lifetime недостаточно.
+
+Перед postprocessing отдельно фиксировать world FBO, color/depth attachments,
+viewport, scissor, active program/texture units, vertex attributes и depth/blend
+state, которые новый pass реально меняет. Состояние после pass должно быть
+совместимо со следующим native consumer. Это список требований к будущей
+интеграции, а не утверждение, что вся такая интеграция уже проверена.
+
+EGLSurface window не гарантирует, что каждый draw адресован финальному
+экрану: существуют offscreen buffers, render targets, mirror/reflection stages.
+Эффект в eglSwapBuffers может уже захватить HUD/меню; эффект в раннем CPU
+callback может ещё не видеть world. Выбор точки должен следовать данным.
+
+4. Как понимать диагностику2.4.3
+
+integration/scene_dispatch.cpp из frozen engine-late объединяет результаты
+четырёх install через OR: stockResolution, materials, softShadows, sampler.
+Возврат install=true/общий enabled=true означает успех хотя бы одной части,
+а не всех четырёх и не видимое изменение на телефоне. Нужны отдельные stats
+для каждого модуля и подтверждённый счётчик применения нужного профиля.
+physicalGameFrameVerified:false в этой реализации указан явно.
+
+Source SHA сцеплен с scene-build-report:
+integration/scene_dispatch.cpp e2b672924adec8e1d8f37eee56dc122f348af639633bf9df3bc33223c0a94f1e.
+Собственные ARM binaries2.4.3 и GameBridgeEnabled:false перечислены в том
+build-report; это provenance сборки, не запуск shader на физическом GPU.
+Другой параллельный graphics stage может иметь новые исходники: данный
+отчёт описывает только закреплённую2.4.3, не присваивает себе его изменения.
+
+5. Практический порядок дальнейшей работы
+
+Сначала определить конкретный эффект и его входы: материал/normal/skin
+или world color/depth/light/camera. Затем найти существующий shader/draw
+variant и ABI; проверить минимальный набор ресурсов и lifetime. Отдельно
+проверить renderer/caps, fallback и отключение при несовпадении профиля.
+После сборки проверять установку нужного модуля, применение на целевой
+сцене и восстановление после pause/resume/context changes. Сравнить кадр
+и frame-time на одинаковой сцене, а не только FPS счётчик/название пресета.
+
+Для новых текстур сначала изучать actual texdb record enum и native decoder.
+GLES3/драйверная ETC2 support не добавляет ETC2 parser в старый загрузчик:
+GetRQFormat этого Game возвращает defaultRQ0 для исследованных ETC2/ASTC
+enums. Само расширение файла .etc тоже не определяет формат записи.
+
+Для света/теней сначала доказать точки обновления камеры/кастера/приёмника,
+потом выбирать shadow pass и фильтр. Нельзя обещать динамические тени,
+PBR или новые фары по одному наличию класса, install=true или 16x sampler.
+
+Frame pacing — отдельная задача presentation/CPU/GPU scheduling. AGDK даёт
+свой integration workflow и требует проверки результата. Это не увеличение
+детализации объектов и не повод вслепую заменять системный swap hook.
+
+Источники, просмотренные2026-12-09; пересказ без длинных цитат:
+https://source.android.com/docs/core/graphics/arch-egl-opengl
+  EGL/GLES current context, GLES thread, EGLSurface и BufferQueue.
+https://registry.khronos.org/EGL/specs/eglspec.1.5.pdf
+  §3.7.2–3.7.3: context destruction и binding to thread/draw/read surfaces.
+https://developer.android.com/develop/ui/views/graphics/opengl/about-opengl
+  Android version не заменяет renderer capability; formats проверяются отдельно.
+https://developer.android.com/games/sdk/frame-pacing/opengl
+  Общий официальный путь интеграции и проверки Frame Pacing, без заявления
+  о фактической интеграции Swappy в этот закрытый Game.
+
+Границы: новых GPU/Game тестов нет, физических кадров нет, shaders/runtime
+не изменены, production не затронут. Следующий исследовательский вопрос:
+конкретные world-command lifetime/reuse/reset observers и полный call graph.

@@ -1,6 +1,6 @@
 {
   "schema": "rrp-bootstrap-contract-study-v1",
-  "createdUTC": "2026-12-09T01:41:56.148440+00:00",
+  "createdUTC": "2026-12-09T01:55:16.839403+00:00",
   "artifact": "outputs/RUSSIA-RP-2.4.3.apk",
   "APKWholeBodyRehashed": false,
   "nativePayloadSHA256FreshFromActualAPK": {
@@ -99,6 +99,53 @@
     "dlsym NvFOpen0x1def50 + shadowhook0x1def68",
     "OS_FileOpen dlsym0x1dee88 + shadowhook0x1deea0"
   ],
+  "storageRoot": {
+    "authority": "exact NvUtilInit_hook static write after original NvUtilInit",
+    "literal": "/storage/emulated/0/RMLT/",
+    "GameStorageRootBufferOffset": "0x8b46a8",
+    "writesMP_g_pszStorage": true,
+    "GameStorageRootBufferSymbol": {
+      "name": "StorageRootBuffer",
+      "address": 9127592,
+      "size": 512,
+      "type": 1,
+      "section": 19
+    },
+    "finiteVMSyntheticOriginalRootOverwritten": "/fixture/alternate-user/RMLT/",
+    "limit": "A Java GAME_PATH move alone does not move the native hardcoded root; runtime hook success remains untested."
+  },
+  "scriptAliases": {
+    "GameLoadLevel": "DATA\\SCRIPT\\SCRIPT.IMG→DATA\\SCRIPT\\SCRIPTV1.IMG",
+    "MP_NvFOpen": "normalized path suffix from offset12: SCRIPTV1.IMG→SAMP/script.img, mainV1.scm→SAMP/main.scm",
+    "payloads": [
+      {
+        "logicalPath": "SAMP/main.scm",
+        "member": "Weik/SAMP/main.scm",
+        "bytes": 18287,
+        "sha256": "30750bad07f1baf6e5345d52754dd13183cffc9f8388d2e5c3b0028b745f2b27",
+        "actualPayloadVerified": true
+      },
+      {
+        "logicalPath": "SAMP/script.img",
+        "member": "Weik/SAMP/script.img",
+        "bytes": 4096,
+        "sha256": "99053a8ebc73015ca554f20e74f46b910a356049c2ec624afbcae8607add211d",
+        "actualPayloadVerified": true,
+        "IMGHeader": {
+          "magic": "VER2",
+          "entryCount": 1
+        }
+      },
+      {
+        "logicalPath": "data/script/mainV1.scm",
+        "member": "Weik/data/script/mainV1.scm",
+        "bytes": 18353,
+        "sha256": "29218953b0d6dbb3bff981435fbe061552a5e35a10a795fa79ea213a6c4101af",
+        "actualPayloadVerified": true
+      }
+    ],
+    "limits": "APK assets are different consumer namespace; DATA/MAPS/paths.IMG remains no-alias fixture/unknown optional streaming dependency."
+  },
   "candidate37IDEProfile": {
     "condition": "Replacement hook installed successfully, this Game bootstrap reached, root/permissions/required files valid, no competing redirects.",
     "orderedCoreIDE": [
@@ -1491,328 +1538,376 @@
     },
     "nativeAnnotations": {
       "path": "work/project-study-20261209/study/ui/bootstrap/bootstrap-annotated.txt",
-      "bytes": 697364,
-      "sha256": "74dad00607b0156bc3eaeecb6f58fddcadaa1742987bf8a96014c27b21d3c5f1",
+      "bytes": 707361,
+      "sha256": "9e9af0e7ea85af1057e76101c1698e212c340340a034004540a91bd437931ab8",
       "anchors": [
         {
           "literal": "0x4d9404",
           "lines": [
-            2555
+            2654
           ]
         },
         {
           "literal": "0x4d9408",
           "lines": [
-            2556
+            2655
           ]
         },
         {
           "literal": "0x4d5a90",
           "lines": [
-            1079
+            1178
           ]
         },
         {
           "literal": "0x4d5a98",
           "lines": [
-            1081
+            1180
           ]
         },
         {
           "literal": "0x551d40",
           "lines": [
-            296
+            395
           ]
         },
         {
           "literal": "0x551de8",
           "lines": [
-            338
+            437
           ]
         },
         {
           "literal": "0x551fc0",
           "lines": [
-            456
+            555
           ]
         },
         {
           "literal": "0x5525e4",
           "lines": [
-            1401
+            1500
           ]
         },
         {
           "literal": "0x31ba14",
           "lines": [
-            2848
+            2947
           ]
         },
         {
           "literal": "0x31ba30",
           "lines": [
-            2855
+            2954
           ]
         },
         {
           "literal": "0x218ec8",
           "lines": [
-            6035
+            6134
           ]
         },
         {
           "literal": "0x1deda4",
           "lines": [
-            4613
+            4712
           ]
         },
         {
           "literal": "0x1dee88",
           "lines": [
-            4670
+            4769
           ]
         },
         {
           "literal": "0x1deea0",
           "lines": [
-            4676
+            4775
           ]
         },
         {
           "literal": "0x1def50",
           "lines": [
-            4720
+            4819
           ]
         },
         {
           "literal": "0x1def68",
           "lines": [
-            4726
+            4825
           ]
         },
         {
           "literal": "0x1dc9f4",
           "lines": [
-            9311
+            9450
           ]
         },
         {
           "literal": "0x1dc9fc",
           "lines": [
-            9313
+            9452
           ]
         },
         {
           "literal": "0x1dcc0c",
           "lines": [
-            9445
+            9584
           ]
         },
         {
           "literal": "0x1dcc44",
           "lines": [
-            9459
+            9598
           ]
         },
         {
           "literal": "0x1dcc7c",
           "lines": [
-            9473
+            9612
           ]
         },
         {
           "literal": "0x1dcc1c",
           "lines": [
-            9449
+            9588
           ]
         },
         {
           "literal": "0x1dcc54",
           "lines": [
-            9463
+            9602
           ]
         },
         {
           "literal": "0x1dcc8c",
           "lines": [
-            9477
+            9616
           ]
         },
         {
           "literal": "0x1dcf9c",
           "lines": [
-            9673
+            9812
           ]
         },
         {
           "literal": "0x1dcfd0",
           "lines": [
-            9686
+            9825
           ]
         },
         {
           "literal": "0x1dd014",
           "lines": [
-            9703
+            9842
           ]
         },
         {
           "literal": "0x1c7f70",
           "lines": [
-            7677
+            7776
           ]
         },
         {
           "literal": "0x1c7f88",
           "lines": [
-            7683
+            7782
           ]
         },
         {
           "literal": "0x1c7fa8",
           "lines": [
-            7691
+            7790
           ]
         },
         {
           "literal": "0x1c7fc0",
           "lines": [
-            7697
+            7796
           ]
         },
         {
           "literal": "0x1b6980",
           "lines": [
-            5082
+            5181
           ]
         },
         {
           "literal": "0x1b6ab4",
           "lines": [
-            4586
+            4685
           ]
         },
         {
           "literal": "0x1b6ac0",
           "lines": [
-            4589
+            4688
+          ]
+        },
+        {
+          "literal": "0x1dc534",
+          "lines": [
+            9013
+          ]
+        },
+        {
+          "literal": "0x1dc570",
+          "lines": [
+            9028
+          ]
+        },
+        {
+          "literal": "0x5521ac",
+          "lines": [
+            678
+          ]
+        },
+        {
+          "literal": "0x1dcbe4",
+          "lines": [
+            9574
+          ]
+        },
+        {
+          "literal": "0x1dcba8",
+          "lines": [
+            9559
           ]
         }
       ]
     },
+    "scriptAliasArchiveWitnesses": {
+      "path": "work/project-study-20261209/study/ui/bootstrap/archive-header-witnesses.json",
+      "bytes": 3664,
+      "sha256": "d9907f451896c6a5c1836e84da7bf320cf7f289bfcca4d13fc1adffe551df38a",
+      "anchors": []
+    },
     "ARM32Annotations": {
       "path": "work/project-study-20261209/study/ui/bootstrap/bootstrap-arm32.txt",
-      "bytes": 283032,
-      "sha256": "565498573328bec47ee38dcff3be0e4efa3f6177df15abcef88eddabbccf6dd9",
+      "bytes": 293361,
+      "sha256": "108c2ba336f90211d002bc8abab883979d3ce7b3f603bcaa0e17dbcffe07612d",
       "anchors": [
         {
           "literal": "0x3f37b6",
           "lines": [
-            667
+            764
           ]
         },
         {
           "literal": "0x3f37b8",
           "lines": [
-            668
+            765
           ]
         },
         {
           "literal": "0x3f37be",
           "lines": [
-            670
+            767
           ]
         },
         {
           "literal": "0x3f6ef4",
           "lines": [
-            1218
+            1315
           ]
         },
         {
           "literal": "0x17593e",
           "lines": [
-            2712
+            2809
           ]
         },
         {
           "literal": "0x1480b8",
           "lines": [
-            3502
+            3641
           ]
         },
         {
           "literal": "0x1480ca",
           "lines": [
-            3509
+            3648
           ]
         },
         {
           "literal": "0x1480cc",
           "lines": [
-            3510
+            3649
           ]
         },
         {
           "literal": "0x1480ce",
           "lines": [
-            3511
+            3650
           ]
         },
         {
           "literal": "0x146524",
           "lines": [
-            1844
+            1941
           ]
         },
         {
           "literal": "0x146548",
           "lines": [
-            1858
+            1955
           ]
         },
         {
           "literal": "0x14656c",
           "lines": [
-            1872
+            1969
           ]
         },
         {
           "literal": "0x1467be",
           "lines": [
-            2089
+            2186
           ]
         },
         {
           "literal": "0x135a8a",
           "lines": [
-            2455
+            2552
           ]
         },
         {
           "literal": "0x135a9e",
           "lines": [
-            2463
+            2560
           ]
         },
         {
           "literal": "0x135acc",
           "lines": [
-            2481
+            2578
           ]
         }
       ]
     },
     "NvFOpenVM": {
       "path": "work/project-study-20261209/study/ui/bootstrap/nvfopen-finite-vm.json",
-      "bytes": 49458,
-      "sha256": "766056f8ebb7da6ffdf406932c65ae0ab0dcf8cf7c3c562dbc54011957f60c7e",
+      "bytes": 65109,
+      "sha256": "e87e4e7e43742db9f1810070c1b9d28940b57cfec05c70da2e3882c2af4f561f",
       "anchors": []
     },
     "modelSlotVM": {
       "path": "work/project-study-20261209/study/ui/bootstrap/model-slot-finite-vm.json",
       "bytes": 1703,
       "sha256": "10bb9168650325dfd9d290fb0d30f662a1769708339e2d252aab5b6559941659",
+      "anchors": []
+    },
+    "storageRootVM": {
+      "path": "work/project-study-20261209/study/ui/bootstrap/storage-root-finite-vm.json",
+      "bytes": 1054,
+      "sha256": "92f7dcf15b88f4a58fc36e24d3c05299d4f69c9ee48f716c13c8fabed17f7b9d",
+      "anchors": []
+    },
+    "namedSymbols": {
+      "path": "work/project-study-20261209/study/ui/bootstrap/bootstrap-symbol-queries.json",
+      "bytes": 86732,
+      "sha256": "34dcf838b01a4e40f3eead079ab03eb477f309dbf2f87198e098b9d583eaa4ac",
       "anchors": []
     },
     "inventory": {
@@ -1824,14 +1919,14 @@
     "sourceScripts": [
       {
         "path": "work/project-study-20261209/study/ui/bootstrap/annotate_bootstrap.py",
-        "bytes": 5857,
-        "sha256": "a215bf525cd0abdf11f55efdf145786398b99e34de177f10f15a2ac943c01eca",
+        "bytes": 5904,
+        "sha256": "0f47d326622d47f493803893a8c915b229877bade17678aca67d13e08559f963",
         "anchors": []
       },
       {
         "path": "work/project-study-20261209/study/ui/bootstrap/curate_bootstrap.py",
-        "bytes": 8443,
-        "sha256": "8da2ecfa3eeec0b305995c585c0dc1a9241201457d527ded5fed0a28cdc1bd2c",
+        "bytes": 10263,
+        "sha256": "aabbcea1812377a6b15ce851f0a7b70af7d32aa45309c796f1c8b70ff2753d43",
         "anchors": []
       },
       {
@@ -1841,9 +1936,15 @@
         "anchors": []
       },
       {
+        "path": "work/project-study-20261209/study/ui/bootstrap/inspect_bootstrap_archives.py",
+        "bytes": 2682,
+        "sha256": "32be44645d0687f4342f51a4d2cb02d2490da08c58bc17cb345eb3e66c95bdd9",
+        "anchors": []
+      },
+      {
         "path": "work/project-study-20261209/study/ui/bootstrap/inspect_bootstrap_arm32.py",
-        "bytes": 8538,
-        "sha256": "fd4dc43c27790916634ff9e35c1f505e175fe3c3ca1350deb8ed0978dfae61d6",
+        "bytes": 8551,
+        "sha256": "0ef74a5553c6d6db29f531018e2bf2bee2ecec98b3d6dd93853325f4f52232e0",
         "anchors": []
       },
       {
@@ -1854,8 +1955,14 @@
       },
       {
         "path": "work/project-study-20261209/study/ui/bootstrap/probe_nvfopen.py",
-        "bytes": 9388,
-        "sha256": "9c45c151dc645fff64e20924bcea206319394e45d3768199250469ce69475b90",
+        "bytes": 9888,
+        "sha256": "f43ef8578dc114bfa039593a6af015dbca306f02593d842ec882f0dbe5f34047",
+        "anchors": []
+      },
+      {
+        "path": "work/project-study-20261209/study/ui/bootstrap/probe_storage_root.py",
+        "bytes": 4501,
+        "sha256": "e7965a702bf3551407908ce163a96fa37c0221304592bfc2eab30540046a1f42",
         "anchors": []
       },
       {
@@ -1863,16 +1970,22 @@
         "bytes": 1687,
         "sha256": "c5ddf1924311709ba8de6cf902b9915ee5a4d1d5ef6863c18da266c935d2a89b",
         "anchors": []
+      },
+      {
+        "path": "work/project-study-20261209/study/ui/bootstrap/seal_bootstrap.py",
+        "bytes": 3068,
+        "sha256": "ab30d978f669cae4e89c56eebbb90689f54a6d05f37adfad396b75d12b3c1b87",
+        "anchors": []
       }
     ]
   },
   "limits": [
     "Static edges and finite VM are conditional contract evidence, not successful Android/Game initialization.",
     "Finite VM tested ARM64 only; ARM32 has separately hashed static Thumb CFG/call/literal evidence and no VM execution.",
-    "VM maps≤151552bytes for NvFOpen,45056bytes for AddAtomicModel; no whole Game or host guest filesystem.",
+    "VM maps≤151552bytes for NvFOpen,45056bytes for AddAtomicModel,57344bytes for NvUtilInit_hook; no whole Game or host guest filesystem.",
     "Case-insensitive directory resolver is disassembled but its opendir/readdir behavior not run in this pass.",
     "No DFF geometry, COL, IMG existence, renderer, phone Wake or live streaming visibility proof.",
-    "SAMP extra IMG references missing from target-manifest are still a separate resolver/streaming question.",
+    "paths.IMG is absent from target/stock/APK header witnesses and remains a separate optionality/resolver/streaming question, not an asserted bug. SCRIPT.IMG has a proved static alias to present SAMP/script.img.",
     "No product code/cache binaries changed; first-pass UI RULES/reports remain sealed."
   ]
 }

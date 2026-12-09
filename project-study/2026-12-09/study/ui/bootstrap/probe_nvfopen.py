@@ -132,6 +132,10 @@ def main():
                   'resolvedFixture':'','expectedOpens':['/fixture/RMLT/SAMP/gta.dat'],'success':False})
     cases.append({'label':'absolute path rejected by replacement','input':'/fixture/RMLT/data/gta.dat',
                   'expectedOpens':[],'success':False})
+    for supplied,target in (('DATA\\SCRIPT\\SCRIPTV1.IMG','SAMP/script.img'),('data/script/scriptv1.img','SAMP/script.img'),('DATA\\SCRIPT\\mainV1.scm','SAMP/main.scm')):
+        cases.append({'label':'script alias '+supplied,'input':supplied,'expectedOpens':['/fixture/RMLT/'+target]})
+    for supplied in ('DATA\\MAPS\\paths.IMG','DATA\\SCRIPT\\SCRIPT.IMG'):
+        cases.append({'label':'no direct alias '+supplied,'input':supplied,'expectedOpens':['/fixture/RMLT/'+supplied.replace('\\','/')]})
     with p.open('rb') as f,mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ)as mm:
         e=b.m.ELF(mm);results=[run(e,c)for c in cases]
     report={'schema':'rrp-nvfopen-finite-vm-v1','createdUTC':datetime.now(timezone.utc).isoformat(),'ABI':'arm64-v8a',

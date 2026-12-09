@@ -21,7 +21,7 @@ data/default.ide, SAMP/vehicles.ide, SAMP/peds.ide и34 IDE из SAMP/gta.dat.
 его выводы не переписаны. Новый bootstrap-contract.json добавляет недостающее
 условное основание, не выдавая статический анализ за кадр на телефоне.
 
-17 конечных VM fixtures ARM64 исполнили пути исходной функции NvFOpen размером
+22 конечных VM fixtures ARM64 исполнили пути исходной функции NvFOpen размером
 2176байт при синтетических root/libc/file/format dependencies. Записанные fopen
 подтверждают три перенаправления с разным регистром букв/слешами, сохранение case неизвестного
 пути, вызов FindGameFile после отказа и повторное открытие controlled result.
@@ -31,6 +31,19 @@ strcasecmp/closedir. Его настоящий обход каталога в VM
 Сравнения известных имён используют длину префикса, а не проверку строки целиком:
 DATA/GTA.DAT.extra тоже даёт SAMP/gta.dat в VM. Отсутствие SAMP-файла не даёт
 основания предполагать автоматическое возвращение к data/gta.dat.
+
+NvUtilInit_hook после исходного initializer принудительно записывает native root
+/storage/emulated/0/RMLT/ в Game StorageRootBuffer и g_pszStorage. Отдельная VM
+fixture с другим synthetic original root подтвердила его перезапись. Поэтому
+изменение Java GAME_PATH или одного launcher не переносит native root.
+
+Script IMG тоже имеет цепочку: Game LoadLevel заменяет DATA\SCRIPT\SCRIPT.IMG
+на DATA\SCRIPT\SCRIPTV1.IMG; NvFOpen перенаправляет её в SAMP/script.img.
+mainV1.scm перенаправляется в SAMP/main.scm. Оба SAMP-файла есть в target313;
+малые исходные payloads проверены по SHA,22 path fixtures включают эти aliases.
+APK assets со скриптами размером около3.17MB относятся к другому consumer path.
+DATA/MAPS/paths.IMG остаётся без найденного alias; его обязательность/optional
+поведение не изучено, поэтому отсутствие в target/ZIP headers не объявляется bug.
 
 По duplicate ID установлено более узкое правило: AddAtomicModel записывает новый
 указатель в ms_modelInfoPtrs[ID]. Три VM-вызова (1377,1377,1378) с constructor/init
@@ -44,7 +57,8 @@ bootstrap-contract.json — claims, порядок, SHA payloads/default.dat,94 
 строковые якоря и явно указанные границы;
 bootstrap-annotated.txt — ARM64 disassembly/call/import/literal annotations;
 bootstrap-arm32.txt — отдельный ARM32 Thumb CFG через inline literal pools;
-nvfopen-finite-vm.json —17 synthetic path fixtures с записанными fopen/comparisons;
+nvfopen-finite-vm.json —22 synthetic path fixtures с записанными fopen/comparisons;
+storage-root-finite-vm.json — synthetic root overwrite, без Java/JNI/mounts;
 model-slot-finite-vm.json — bounded numeric lookup override fixture;
 HANDOFF.json — контрольный список файлов и SHA для передачи.
 

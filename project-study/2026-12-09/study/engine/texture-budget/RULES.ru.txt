@@ -1,0 +1,68 @@
+Бюджет текстур: байты банка, upload payload и память телефона — разные числа
+2026-12-09; exact loader_skin.etc variant поколения23.
+
+estimate.py повторно сверил SHA всех трёх TXT/TOC/DAT входов с закреплёнными
+данными. Прочитаны2467непустых record headers;139TOC slots помеченыmissing.
+Все offset2467уникальны. Это одна variant одного банка, не все texdb проекта.
+Для выбранных74новых opaque records дополнительно проверены record hashes
+и длина payload после RLE против полного заявленного mip chain. Другие
+payload не декодировались, картинки/GPU/игра не запускались.
+
+Для BC1/BC3 размер отдельного mip равен ceil(w/4)*ceil(h/4)*8/16. Для raw16
+— w*h*2. У каждого record здесь заявлена mip chain; размеры уменьшаются
+до1x1 с отдельными минимальными BC blocks в upload budget. Известная native
+переиспользуемая source-tail область не отменяет размеры разных GPU levels.
+Генератор, consumer/copy/ATC цепочка исследованы отдельно, не патчились.
+
+Главные числа (MiB=1048576байт; округление только в этом тексте):
+
+                              direct DXT / ATC      raw16 fallback
+74selected, полные mips       12474630 B ≈11.90MiB   45176100 B ≈43.08MiB
+74selected, только top        9355264 B ≈8.92MiB     33882112 B ≈32.31MiB
+Весь этот bank, полные mips   180045014 B ≈171.70MiB 713663806 B ≈680.60MiB
+
+В этих74:71BC1 и3RGB565;62текстуры512²,10текстур256²,2текстуры128².
+Данные их DAT records занимают12475814B вместе с заголовками. Всего DAT
+банка165312534B: RLE/record storage не равно upload payload180045014B.
+
+Числа означают сумму logical level payloads по указанным records. Они НЕ
+замер VRAM/RSS, не утверждение одновременной residency и не максимальная
+память устройства. Не учтены driver alignment/tiling/metadata, CPU buffers,
+очередь, streaming/deduplication, другие banks/variants, geometry/skins,
+framebuffer/depth/MSAA. Нельзя сравнивать эти суммы с3.75GB кэша как сRAM.
+
+Почему это важно при улучшении графики
+
+Форматный fallback сильно меняет бюджет ещё до замены картинок. Для этих
+74selected суммарный raw16 payload примерно3.62раза больше direct/ATC;
+для чистой BC1 large texture отношение близко4, но не ровно для малых tails.
+Например, native capabilities задаются отдельно от расширения файла .etc.
+Наличие одного DXT-related extension не следует называть поддержкой всех
+BC formats без разбора exact capability producer и consumer.
+
+Если только математически удвоить обе стороны всех74текстур, full-chain
+payload стал бы49895686B direct/ATC или180704548B raw16. Изображения не
+масштабировались; это не рекомендация, не проверка разрешённых GL limits
+и не обещание качества. Формула показывает, почему «всё в2раза крупнее»
+быстро расходует бюджет. Максимальную сторону выбирать по видимому texel
+coverage конкретного материала и точному decoder/device contract.
+
+Отказ от mips уменьшает storage levels, но может усилить мерцание/нагрузку
+при удалении камеры; одна только меньшая сумма байт не оценивает качество
+и скорость. Для normal/data maps нужен свой цветовой/фильтровый контракт,
+их нельзя обрабатывать как diffuse color. Существующий generator исключает
+такие semantic names; эта работа не меняла этот список и не активировала
+47alpha/2headlight texture candidates.
+
+Полный machine-readable результат payload-budget-v1.json хранит74records,
+источники, hashes, точные суммы и исключённые категории. Три inputSHA:
+TXT a9f4cc1aa6633b8a5824fe8ac52e12872eccbb7283ba28e09c370f6e10ae8c05
+TOC1300c8a46c678580d02cd81afd0a7041feadf61421aa9d29d89eeaaf1c28a62d
+DAT81e5babb12203469e761eb9a33cb0fc3595f7a9de88f1dc09836069e718c3563.
+
+Первичные источники просмотрены2026-12-09:
+https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_compression_s3tc.txt
+  AppendixC.2: размеры4x4compressed blocks и различиеBC1/BC3.
+https://developer.android.com/games/optimize/textures
+  Общие компромиссы размера, mip filtering и data-map color space. Точные
+  суммы здесь вычислены по нашимheaders, а не взяты из общей оценки33%.

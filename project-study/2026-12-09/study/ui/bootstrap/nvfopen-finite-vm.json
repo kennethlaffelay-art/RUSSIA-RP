@@ -1,6 +1,6 @@
 {
   "schema": "rrp-nvfopen-finite-vm-v1",
-  "createdUTC": "2026-12-09T01:34:08.139537+00:00",
+  "createdUTC": "2026-12-09T01:50:14.186758+00:00",
   "ABI": "arm64-v8a",
   "MP_SHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
   "symbol": "_Z7NvFOpenPKcS0_ii",
@@ -9,7 +9,7 @@
   "hooksInstalled": false,
   "guestFilesystemAccess": false,
   "scope": "Exact original NvFOpen instructions; string/libc/format/file/decrypt helpers stubbed. Last case controls FindGameFile output, not its real directory scan.",
-  "testCount": 17,
+  "testCount": 22,
   "cases": [
     {
       "case": {
@@ -1970,6 +1970,608 @@
         "0x37d120",
         "0x37d130",
         "0x37d2f0"
+      ]
+    },
+    {
+      "case": {
+        "label": "script alias DATA\\SCRIPT\\SCRIPTV1.IMG",
+        "input": "DATA\\SCRIPT\\SCRIPTV1.IMG",
+        "expectedOpens": [
+          "/fixture/RMLT/SAMP/script.img"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/SAMP/script.img",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": "SCRIPTV1.IMG",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": "SCRIPTV1.IMG",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPTV1.IMG",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPTV1.IMG",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPTV1.IMG",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPTV1.IMG",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPTV1.IMG",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPTV1.IMG",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPTV1.IMG",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPTV1.IMG",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPTV1.IMG",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPTV1.IMG",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPTV1.IMG",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPTV1.IMG",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPTV1.IMG",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPTV1.IMG",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPTV1.IMG",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 500,
+      "mappedBytes": 151552,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd2ac",
+        "0x1dd350",
+        "0x37d030",
+        "0x37d120",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "script alias data/script/scriptv1.img",
+        "input": "data/script/scriptv1.img",
+        "expectedOpens": [
+          "/fixture/RMLT/SAMP/script.img"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/SAMP/script.img",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": "scriptv1.img",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": "scriptv1.img",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "data/script/scriptv1.img",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "data/script/scriptv1.img",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "data/script/scriptv1.img",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "data/script/scriptv1.img",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "data/script/scriptv1.img",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "data/script/scriptv1.img",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "data/script/scriptv1.img",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "data/script/scriptv1.img",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "data/script/scriptv1.img",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/script/scriptv1.img",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/script/scriptv1.img",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/script/scriptv1.img",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/script/scriptv1.img",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/script/scriptv1.img",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "data/script/scriptv1.img",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 496,
+      "mappedBytes": 151552,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd2ac",
+        "0x1dd350",
+        "0x37d030",
+        "0x37d120",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "script alias DATA\\SCRIPT\\mainV1.scm",
+        "input": "DATA\\SCRIPT\\mainV1.scm",
+        "expectedOpens": [
+          "/fixture/RMLT/SAMP/main.scm"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/SAMP/main.scm",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": "mainV1.scm",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": "mainV1.scm",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "DATA/SCRIPT/mainV1.scm",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "DATA/SCRIPT/mainV1.scm",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "DATA/SCRIPT/mainV1.scm",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "DATA/SCRIPT/mainV1.scm",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "DATA/SCRIPT/mainV1.scm",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "DATA/SCRIPT/mainV1.scm",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/SCRIPT/mainV1.scm",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/SCRIPT/mainV1.scm",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "DATA/SCRIPT/mainV1.scm",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/SCRIPT/mainV1.scm",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/SCRIPT/mainV1.scm",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/SCRIPT/mainV1.scm",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/SCRIPT/mainV1.scm",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/SCRIPT/mainV1.scm",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "DATA/SCRIPT/mainV1.scm",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 477,
+      "mappedBytes": 147456,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd2ac",
+        "0x1dd350",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "no direct alias DATA\\MAPS\\paths.IMG",
+        "input": "DATA\\MAPS\\paths.IMG",
+        "expectedOpens": [
+          "/fixture/RMLT/DATA/MAPS/paths.IMG"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/DATA/MAPS/paths.IMG",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": "ths.IMG",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": "ths.IMG",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "DATA/MAPS/paths.IMG",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "DATA/MAPS/paths.IMG",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "DATA/MAPS/paths.IMG",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "DATA/MAPS/paths.IMG",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "DATA/MAPS/paths.IMG",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "DATA/MAPS/paths.IMG",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/MAPS/paths.IMG",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/MAPS/paths.IMG",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "DATA/MAPS/paths.IMG",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/MAPS/paths.IMG",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/MAPS/paths.IMG",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/MAPS/paths.IMG",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/MAPS/paths.IMG",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/MAPS/paths.IMG",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "DATA/MAPS/paths.IMG",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 448,
+      "mappedBytes": 147456,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd350",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "no direct alias DATA\\SCRIPT\\SCRIPT.IMG",
+        "input": "DATA\\SCRIPT\\SCRIPT.IMG",
+        "expectedOpens": [
+          "/fixture/RMLT/DATA/SCRIPT/SCRIPT.IMG"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/DATA/SCRIPT/SCRIPT.IMG",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": "SCRIPT.IMG",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": "SCRIPT.IMG",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPT.IMG",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPT.IMG",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPT.IMG",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPT.IMG",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPT.IMG",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPT.IMG",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPT.IMG",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPT.IMG",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPT.IMG",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPT.IMG",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPT.IMG",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPT.IMG",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPT.IMG",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPT.IMG",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "DATA/SCRIPT/SCRIPT.IMG",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 466,
+      "mappedBytes": 147456,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd350",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
       ]
     }
   ],

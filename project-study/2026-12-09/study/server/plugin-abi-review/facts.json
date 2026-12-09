@@ -1,0 +1,92 @@
+{
+  "schema": "rrp-plugin-abi-fact-matrix-v1",
+  "createdUTC": "2026-12-09T02:01:13.405273+00:00",
+  "status": "static_review_complete_migration_blockers_identified",
+  "facts": [
+    {
+      "id": "F1",
+      "level": "verified_local_static",
+      "claim": "AMX07d pubvars333/140/0x294/gamemode1 directly recovered from compact data without execution.",
+      "evidence": "abi-evidence.json/currentAMX",
+      "limit": "Not running process or live plugin identity."
+    },
+    {
+      "id": "F2",
+      "level": "verified_local_plus_pinned_upstream",
+      "claim": "Four current critical headers byte-identical to official tagged Git blobs.",
+      "evidence": "abi-evidence.json/currentHeadersExactUpstream",
+      "limit": "Does not identify deployed binary versions."
+    },
+    {
+      "id": "F3",
+      "level": "verified_local_static",
+      "claim": "21local.so copies /11distinct ELF32x86; seven prepared plugin hashes match historical profile lock.",
+      "evidence": "abi-evidence.json/localBinaries + distinctBinaryMetadata",
+      "limit": "Historical/candidate files; not fresh Maze receipt."
+    },
+    {
+      "id": "F4",
+      "level": "upstream_version_specific_expected_blocker",
+      "claim": "PreparedPR1.6/CMD3.4 strict PTL gate expects packed67072/197632 rather than AMX140/333, before native registration.",
+      "evidence": "upstream/ptl-raknet16.txt:848-863; raknet16-script.txt:34; cmd34-script.txt:38",
+      "limit": "Do not infer current live failure; no SO or AMX run."
+    },
+    {
+      "id": "F5",
+      "level": "version_specific_source_fact",
+      "claim": "Streamer2.9.4 mismatch handling logs after native registration; different from strict PTL refusal.",
+      "evidence": "https://github.com/samp-incognito/samp-streamer-plugin/blob/6dad0a121d60613b25bd1ec9aa6ca38701da3270/src/utility/amx.cpp#L26",
+      "limit": "Not a recommendation to ignore warning or a guarantee of matching schemas."
+    },
+    {
+      "id": "F6",
+      "level": "verified_current_absence_plus_version_specific_source",
+      "claim": "Streamer2.9.5 stream callbacks add third argument, but these callbacks absent in current AMX07d.",
+      "evidence": "abi-evidence.json/currentAMX/streamerCallbackPublics + current/profile streamer headers",
+      "limit": "Future import compatibility risk, not established current crash."
+    },
+    {
+      "id": "F7",
+      "level": "version_specific_source_fact",
+      "claim": "sscanf absent as lexical native in newer header is not missing-runtime-native proof;2.13.8 registry preserves legacy name.",
+      "evidence": "https://github.com/Y-Less/sscanf/blob/v2.13.8/sscanf.cpp#L2079",
+      "limit": "Aliases/macros and registration must be checked separately."
+    },
+    {
+      "id": "F8",
+      "level": "verified_local_static_with_runtime_limit",
+      "claim": "AMX physical25.4MB but hea90,016,244/stp90,256,244;240KB dynamic reserve is not total RAM.",
+      "evidence": "abi-evidence.json/currentAMX",
+      "limit": "Not measured RSS and not a diagnosed restart cause."
+    },
+    {
+      "id": "F9",
+      "level": "unknown",
+      "claim": "Fresh actual Maze.so hashes, core build/architecture, loader/libs and process memory not observed.",
+      "evidence": "Parent FTP witness only configured AMX/PWN/config fields; report freshPluginBinaryIdentityKnown=false.",
+      "limit": "Cannot promote local profile or certify current binary ABI."
+    },
+    {
+      "id": "F10",
+      "level": "verified_bounded_absence",
+      "claim": "Profiler header has4declared natives, none imported by current AMX; profiler.so absent from three examined public roots.",
+      "evidence": "abi-evidence.json/profiler + missingInExaminedRoots",
+      "limit": "Does not prove plugin unloaded, unnecessary or absent elsewhere."
+    },
+    {
+      "id": "F11",
+      "level": "verified_local_static",
+      "claim": "Selected simple Supports whole-function byte stubs return SDK/capability constants.",
+      "evidence": "abi-evidence.json/distinctBinaryMetadata/*/symbols/SupportsStub",
+      "limit": "Only recognized tiny x86 patterns. Does not execute functions or prove Load/hook success."
+    },
+    {
+      "id": "F12",
+      "level": "unknown",
+      "claim": "Full compiler include/preprocessor closure and host execution remain unqualified.",
+      "evidence": "RUNBOOK.ru.txt steps2-8",
+      "limit": "No source/PWN bodies/credentials/player records published."
+    }
+  ],
+  "unchangedEarlierEvidenceNotRepeated": "195sourcePins/current main source/protocol/UI tables already in separate sealed study/server and integration review; this pass targets ABI metadata only."
+}

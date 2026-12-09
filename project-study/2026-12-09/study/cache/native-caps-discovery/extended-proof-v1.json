@@ -1,0 +1,2284 @@
+{
+  "schema": "rrp-native-capability-extended-fixtures-v1",
+  "createdUTC": "2026-12-09T01:56:04.653148+00:00",
+  "status": "passed",
+  "GLDriverOrAndroidGameExecuted": false,
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "rendererQuirkCases": [
+        {
+          "label": "ATC225",
+          "fixture": {
+            "extensions": "GL_AMD_compressed_ATC_texture",
+            "renderer": "Adreno (TM) 225",
+            "vendor": "Synthetic Vendor",
+            "chipReturn": 3,
+            "maxVertexUniformVectors": 128,
+            "initialCapsByte": 0,
+            "lowSpecReturn": false
+          },
+          "finalRQCapsHex": "00000000010000000000000001000100",
+          "setOffsets": [
+            4,
+            12,
+            14
+          ],
+          "RQMaxBones": 32,
+          "capabilityWrites": [
+            {
+              "pc": "0x261298",
+              "byteOffset": 4,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x26129c",
+              "byteOffset": 12,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x2613b0",
+              "byteOffset": 14,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x2613e4",
+              "byteOffset": 9,
+              "bytes": 1,
+              "value": 0
+            }
+          ],
+          "calls": [
+            {
+              "API": "glGetError",
+              "returned": 0
+            },
+            {
+              "API": "glFrontFace",
+              "args": [
+                2305,
+                0
+              ]
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f00",
+              "fixture": "Synthetic Vendor"
+            },
+            {
+              "API": "strdup",
+              "bytes": 16
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f01",
+              "fixture": "Adreno (TM) 225"
+            },
+            {
+              "API": "strdup",
+              "bytes": 15
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f03",
+              "fixture": "GL_AMD_compressed_ATC_texture"
+            },
+            {
+              "API": "strcmp",
+              "needle": "Adreno (TM) 320",
+              "matched": false,
+              "callReturnPC": "0x2611c0"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_depth24",
+              "matched": false,
+              "callReturnPC": "0x2611e4"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_packed_depth_stencil",
+              "matched": false,
+              "callReturnPC": "0x261208"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_NV_depth_nonlinear",
+              "matched": false,
+              "callReturnPC": "0x26122c"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_dxt1",
+              "matched": false,
+              "callReturnPC": "0x261250"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_s3tc",
+              "matched": false,
+              "callReturnPC": "0x261264"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_AMD_compressed_ATC_texture",
+              "matched": true,
+              "callReturnPC": "0x261288"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_IMG_texture_compression_pvrtc",
+              "matched": false,
+              "callReturnPC": "0x2612b0"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_rgb8_rgba8",
+              "matched": false,
+              "callReturnPC": "0x26130c"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_filter_anisotropic",
+              "matched": false,
+              "callReturnPC": "0x261328"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_alpha_test",
+              "matched": false,
+              "callReturnPC": "0x261344"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_binning_control",
+              "matched": false,
+              "callReturnPC": "0x261360"
+            },
+            {
+              "stub": "_Z13OS_SystemChipv",
+              "returned": 3
+            },
+            {
+              "API": "strstr",
+              "needle": "225",
+              "matched": true,
+              "callReturnPC": "0x2613a8"
+            },
+            {
+              "API": "glGetIntegerv",
+              "enum": "0x8dfb",
+              "returned": 128
+            },
+            {
+              "API": "glPolygonOffset",
+              "args": "float-register state outside capability-byte scope"
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 0
+            }
+          ],
+          "GLVersionQueried": false
+        },
+        {
+          "label": "ATCother",
+          "fixture": {
+            "extensions": "GL_AMD_compressed_ATC_texture",
+            "renderer": "Adreno (TM) 220",
+            "vendor": "Synthetic Vendor",
+            "chipReturn": 3,
+            "maxVertexUniformVectors": 128,
+            "initialCapsByte": 0,
+            "lowSpecReturn": false
+          },
+          "finalRQCapsHex": "00000000010000000000000001000000",
+          "setOffsets": [
+            4,
+            12
+          ],
+          "RQMaxBones": 32,
+          "capabilityWrites": [
+            {
+              "pc": "0x261298",
+              "byteOffset": 4,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x26129c",
+              "byteOffset": 12,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x2613e4",
+              "byteOffset": 9,
+              "bytes": 1,
+              "value": 0
+            }
+          ],
+          "calls": [
+            {
+              "API": "glGetError",
+              "returned": 0
+            },
+            {
+              "API": "glFrontFace",
+              "args": [
+                2305,
+                67108828
+              ]
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f00",
+              "fixture": "Synthetic Vendor"
+            },
+            {
+              "API": "strdup",
+              "bytes": 16
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f01",
+              "fixture": "Adreno (TM) 220"
+            },
+            {
+              "API": "strdup",
+              "bytes": 15
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f03",
+              "fixture": "GL_AMD_compressed_ATC_texture"
+            },
+            {
+              "API": "strcmp",
+              "needle": "Adreno (TM) 320",
+              "matched": false,
+              "callReturnPC": "0x2611c0"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_depth24",
+              "matched": false,
+              "callReturnPC": "0x2611e4"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_packed_depth_stencil",
+              "matched": false,
+              "callReturnPC": "0x261208"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_NV_depth_nonlinear",
+              "matched": false,
+              "callReturnPC": "0x26122c"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_dxt1",
+              "matched": false,
+              "callReturnPC": "0x261250"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_s3tc",
+              "matched": false,
+              "callReturnPC": "0x261264"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_AMD_compressed_ATC_texture",
+              "matched": true,
+              "callReturnPC": "0x261288"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_IMG_texture_compression_pvrtc",
+              "matched": false,
+              "callReturnPC": "0x2612b0"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_rgb8_rgba8",
+              "matched": false,
+              "callReturnPC": "0x26130c"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_filter_anisotropic",
+              "matched": false,
+              "callReturnPC": "0x261328"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_alpha_test",
+              "matched": false,
+              "callReturnPC": "0x261344"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_binning_control",
+              "matched": false,
+              "callReturnPC": "0x261360"
+            },
+            {
+              "stub": "_Z13OS_SystemChipv",
+              "returned": 3
+            },
+            {
+              "API": "strstr",
+              "needle": "225",
+              "matched": false,
+              "callReturnPC": "0x2613a8"
+            },
+            {
+              "API": "glGetIntegerv",
+              "enum": "0x8dfb",
+              "returned": 128
+            },
+            {
+              "API": "glPolygonOffset",
+              "args": "float-register state outside capability-byte scope"
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 0
+            }
+          ],
+          "GLVersionQueried": false
+        },
+        {
+          "label": "PVRTC540",
+          "fixture": {
+            "extensions": "GL_IMG_texture_compression_pvrtc",
+            "renderer": "PowerVR SGX 540",
+            "vendor": "Synthetic Vendor",
+            "chipReturn": 3,
+            "maxVertexUniformVectors": 128,
+            "initialCapsByte": 0,
+            "lowSpecReturn": false
+          },
+          "finalRQCapsHex": "00000000000100000000000000000100",
+          "setOffsets": [
+            5,
+            14
+          ],
+          "RQMaxBones": 32,
+          "capabilityWrites": [
+            {
+              "pc": "0x2612c0",
+              "byteOffset": 5,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x2613d4",
+              "byteOffset": 14,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x2613e4",
+              "byteOffset": 9,
+              "bytes": 1,
+              "value": 0
+            }
+          ],
+          "calls": [
+            {
+              "API": "glGetError",
+              "returned": 0
+            },
+            {
+              "API": "glFrontFace",
+              "args": [
+                2305,
+                67108828
+              ]
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f00",
+              "fixture": "Synthetic Vendor"
+            },
+            {
+              "API": "strdup",
+              "bytes": 16
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f01",
+              "fixture": "PowerVR SGX 540"
+            },
+            {
+              "API": "strdup",
+              "bytes": 15
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f03",
+              "fixture": "GL_IMG_texture_compression_pvrtc"
+            },
+            {
+              "API": "strcmp",
+              "needle": "Adreno (TM) 320",
+              "matched": false,
+              "callReturnPC": "0x2611c0"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_depth24",
+              "matched": false,
+              "callReturnPC": "0x2611e4"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_packed_depth_stencil",
+              "matched": false,
+              "callReturnPC": "0x261208"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_NV_depth_nonlinear",
+              "matched": false,
+              "callReturnPC": "0x26122c"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_dxt1",
+              "matched": false,
+              "callReturnPC": "0x261250"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_s3tc",
+              "matched": false,
+              "callReturnPC": "0x261264"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_AMD_compressed_ATC_texture",
+              "matched": false,
+              "callReturnPC": "0x261288"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_IMG_texture_compression_pvrtc",
+              "matched": true,
+              "callReturnPC": "0x2612b0"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_rgb8_rgba8",
+              "matched": false,
+              "callReturnPC": "0x26130c"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_filter_anisotropic",
+              "matched": false,
+              "callReturnPC": "0x261328"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_alpha_test",
+              "matched": false,
+              "callReturnPC": "0x261344"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_binning_control",
+              "matched": false,
+              "callReturnPC": "0x261360"
+            },
+            {
+              "stub": "_Z13OS_SystemChipv",
+              "returned": 3
+            },
+            {
+              "API": "strstr",
+              "needle": "540",
+              "matched": true,
+              "callReturnPC": "0x2613cc"
+            },
+            {
+              "API": "glGetIntegerv",
+              "enum": "0x8dfb",
+              "returned": 128
+            },
+            {
+              "API": "glPolygonOffset",
+              "args": "float-register state outside capability-byte scope"
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 0
+            }
+          ],
+          "GLVersionQueried": false
+        },
+        {
+          "label": "PVRTCother",
+          "fixture": {
+            "extensions": "GL_IMG_texture_compression_pvrtc",
+            "renderer": "PowerVR SGX 530",
+            "vendor": "Synthetic Vendor",
+            "chipReturn": 3,
+            "maxVertexUniformVectors": 128,
+            "initialCapsByte": 0,
+            "lowSpecReturn": false
+          },
+          "finalRQCapsHex": "00000000000100000000000000000000",
+          "setOffsets": [
+            5
+          ],
+          "RQMaxBones": 32,
+          "capabilityWrites": [
+            {
+              "pc": "0x2612c0",
+              "byteOffset": 5,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x2613e4",
+              "byteOffset": 9,
+              "bytes": 1,
+              "value": 0
+            }
+          ],
+          "calls": [
+            {
+              "API": "glGetError",
+              "returned": 0
+            },
+            {
+              "API": "glFrontFace",
+              "args": [
+                2305,
+                67108828
+              ]
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f00",
+              "fixture": "Synthetic Vendor"
+            },
+            {
+              "API": "strdup",
+              "bytes": 16
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f01",
+              "fixture": "PowerVR SGX 530"
+            },
+            {
+              "API": "strdup",
+              "bytes": 15
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f03",
+              "fixture": "GL_IMG_texture_compression_pvrtc"
+            },
+            {
+              "API": "strcmp",
+              "needle": "Adreno (TM) 320",
+              "matched": false,
+              "callReturnPC": "0x2611c0"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_depth24",
+              "matched": false,
+              "callReturnPC": "0x2611e4"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_packed_depth_stencil",
+              "matched": false,
+              "callReturnPC": "0x261208"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_NV_depth_nonlinear",
+              "matched": false,
+              "callReturnPC": "0x26122c"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_dxt1",
+              "matched": false,
+              "callReturnPC": "0x261250"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_s3tc",
+              "matched": false,
+              "callReturnPC": "0x261264"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_AMD_compressed_ATC_texture",
+              "matched": false,
+              "callReturnPC": "0x261288"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_IMG_texture_compression_pvrtc",
+              "matched": true,
+              "callReturnPC": "0x2612b0"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_rgb8_rgba8",
+              "matched": false,
+              "callReturnPC": "0x26130c"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_filter_anisotropic",
+              "matched": false,
+              "callReturnPC": "0x261328"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_alpha_test",
+              "matched": false,
+              "callReturnPC": "0x261344"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_binning_control",
+              "matched": false,
+              "callReturnPC": "0x261360"
+            },
+            {
+              "stub": "_Z13OS_SystemChipv",
+              "returned": 3
+            },
+            {
+              "API": "strstr",
+              "needle": "540",
+              "matched": false,
+              "callReturnPC": "0x2613cc"
+            },
+            {
+              "API": "glGetIntegerv",
+              "enum": "0x8dfb",
+              "returned": 128
+            },
+            {
+              "API": "glPolygonOffset",
+              "args": "float-register state outside capability-byte scope"
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 0
+            }
+          ],
+          "GLVersionQueried": false
+        },
+        {
+          "label": "low-spec-budget",
+          "fixture": {
+            "extensions": "",
+            "renderer": "Synthetic Renderer",
+            "vendor": "Synthetic Vendor",
+            "chipReturn": 3,
+            "maxVertexUniformVectors": 128,
+            "initialCapsByte": 0,
+            "lowSpecReturn": true
+          },
+          "finalRQCapsHex": "00000000000000000000000000010000",
+          "setOffsets": [
+            13
+          ],
+          "RQMaxBones": 32,
+          "capabilityWrites": [
+            {
+              "pc": "0x2612f8",
+              "byteOffset": 13,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x2613e4",
+              "byteOffset": 9,
+              "bytes": 1,
+              "value": 0
+            }
+          ],
+          "calls": [
+            {
+              "API": "glGetError",
+              "returned": 0
+            },
+            {
+              "API": "glFrontFace",
+              "args": [
+                2305,
+                67108828
+              ]
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f00",
+              "fixture": "Synthetic Vendor"
+            },
+            {
+              "API": "strdup",
+              "bytes": 16
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f01",
+              "fixture": "Synthetic Renderer"
+            },
+            {
+              "API": "strdup",
+              "bytes": 18
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f03",
+              "fixture": ""
+            },
+            {
+              "API": "strcmp",
+              "needle": "Adreno (TM) 320",
+              "matched": false,
+              "callReturnPC": "0x2611c0"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_depth24",
+              "matched": false,
+              "callReturnPC": "0x2611e4"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_packed_depth_stencil",
+              "matched": false,
+              "callReturnPC": "0x261208"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_NV_depth_nonlinear",
+              "matched": false,
+              "callReturnPC": "0x26122c"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_dxt1",
+              "matched": false,
+              "callReturnPC": "0x261250"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_s3tc",
+              "matched": false,
+              "callReturnPC": "0x261264"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_AMD_compressed_ATC_texture",
+              "matched": false,
+              "callReturnPC": "0x261288"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_IMG_texture_compression_pvrtc",
+              "matched": false,
+              "callReturnPC": "0x2612b0"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_rgb8_rgba8",
+              "matched": false,
+              "callReturnPC": "0x26130c"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_filter_anisotropic",
+              "matched": false,
+              "callReturnPC": "0x261328"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_alpha_test",
+              "matched": false,
+              "callReturnPC": "0x261344"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_binning_control",
+              "matched": false,
+              "callReturnPC": "0x261360"
+            },
+            {
+              "stub": "_Z13OS_SystemChipv",
+              "returned": 3
+            },
+            {
+              "API": "glGetIntegerv",
+              "enum": "0x8dfb",
+              "returned": 128
+            },
+            {
+              "API": "glPolygonOffset",
+              "args": "float-register state outside capability-byte scope"
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 1
+            }
+          ],
+          "GLVersionQueried": false
+        },
+        {
+          "label": "normal-budget",
+          "fixture": {
+            "extensions": "",
+            "renderer": "Synthetic Renderer",
+            "vendor": "Synthetic Vendor",
+            "chipReturn": 3,
+            "maxVertexUniformVectors": 128,
+            "initialCapsByte": 0,
+            "lowSpecReturn": false
+          },
+          "finalRQCapsHex": "00000000000000000000000000010000",
+          "setOffsets": [
+            13
+          ],
+          "RQMaxBones": 32,
+          "capabilityWrites": [
+            {
+              "pc": "0x2612f8",
+              "byteOffset": 13,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x2613e4",
+              "byteOffset": 9,
+              "bytes": 1,
+              "value": 0
+            }
+          ],
+          "calls": [
+            {
+              "API": "glGetError",
+              "returned": 0
+            },
+            {
+              "API": "glFrontFace",
+              "args": [
+                2305,
+                67108828
+              ]
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f00",
+              "fixture": "Synthetic Vendor"
+            },
+            {
+              "API": "strdup",
+              "bytes": 16
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f01",
+              "fixture": "Synthetic Renderer"
+            },
+            {
+              "API": "strdup",
+              "bytes": 18
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f03",
+              "fixture": ""
+            },
+            {
+              "API": "strcmp",
+              "needle": "Adreno (TM) 320",
+              "matched": false,
+              "callReturnPC": "0x2611c0"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_depth24",
+              "matched": false,
+              "callReturnPC": "0x2611e4"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_packed_depth_stencil",
+              "matched": false,
+              "callReturnPC": "0x261208"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_NV_depth_nonlinear",
+              "matched": false,
+              "callReturnPC": "0x26122c"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_dxt1",
+              "matched": false,
+              "callReturnPC": "0x261250"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_s3tc",
+              "matched": false,
+              "callReturnPC": "0x261264"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_AMD_compressed_ATC_texture",
+              "matched": false,
+              "callReturnPC": "0x261288"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_IMG_texture_compression_pvrtc",
+              "matched": false,
+              "callReturnPC": "0x2612b0"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_rgb8_rgba8",
+              "matched": false,
+              "callReturnPC": "0x26130c"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_filter_anisotropic",
+              "matched": false,
+              "callReturnPC": "0x261328"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_alpha_test",
+              "matched": false,
+              "callReturnPC": "0x261344"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_binning_control",
+              "matched": false,
+              "callReturnPC": "0x261360"
+            },
+            {
+              "stub": "_Z13OS_SystemChipv",
+              "returned": 3
+            },
+            {
+              "API": "glGetIntegerv",
+              "enum": "0x8dfb",
+              "returned": 128
+            },
+            {
+              "API": "glPolygonOffset",
+              "args": "float-register state outside capability-byte scope"
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 0
+            }
+          ],
+          "GLVersionQueried": false
+        }
+      ],
+      "reinitialization": {
+        "initialExtensions": "GL_EXT_texture_compression_s3tc",
+        "nextExtensions": "",
+        "capsBeforeHex": "00000001000000000000000000000000",
+        "capsAfterHex": "00000001000000000000000000000000",
+        "S3TCBitRetainedWithinThisFunction": true,
+        "nativeWrites": [
+          {
+            "pc": "0x2613e4",
+            "byteOffset": 9,
+            "bytes": 1,
+            "value": 0
+          }
+        ],
+        "outsideInitializerResetNotTested": true
+      },
+      "initializerToBC3Consumer": [
+        {
+          "fixture": "DXT1-only",
+          "nativeInitCapsHex": "00000001000000000000000000000000",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "nativeRQFormat": 10,
+          "mipLevel": 9,
+          "consumerBoundary": {
+            "boundary": "glCompressedTexImage2D",
+            "args": [
+              3553,
+              9,
+              33779,
+              1,
+              1,
+              0,
+              16,
+              51424256
+            ],
+            "payloadPointer": 51424256,
+            "inputBytes": 16,
+            "payloadSHA256": "960a505e62fbb50fab370221ef8e9cfb29efe1300a212d2cf2aebcc212747ce9"
+          },
+          "consumerCapsNotOverwrittenByFixture": true,
+          "GLDriverNotCalled": true
+        },
+        {
+          "fixture": "S3TC",
+          "nativeInitCapsHex": "00000001000000000000000000000000",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "nativeRQFormat": 10,
+          "mipLevel": 9,
+          "consumerBoundary": {
+            "boundary": "glCompressedTexImage2D",
+            "args": [
+              3553,
+              9,
+              33779,
+              1,
+              1,
+              0,
+              16,
+              51424256
+            ],
+            "payloadPointer": 51424256,
+            "inputBytes": 16,
+            "payloadSHA256": "960a505e62fbb50fab370221ef8e9cfb29efe1300a212d2cf2aebcc212747ce9"
+          },
+          "consumerCapsNotOverwrittenByFixture": true,
+          "GLDriverNotCalled": true
+        },
+        {
+          "fixture": "ATC",
+          "nativeInitCapsHex": "00000000010000000000000001000000",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "nativeRQFormat": 10,
+          "mipLevel": 9,
+          "consumerBoundary": {
+            "boundary": "_Z18ATCConvertFromDXT5iiPv",
+            "args": [
+              1,
+              1,
+              51424256
+            ],
+            "payloadSHA256": "960a505e62fbb50fab370221ef8e9cfb29efe1300a212d2cf2aebcc212747ce9",
+            "conversionExecutedByThisProbe": false
+          },
+          "consumerCapsNotOverwrittenByFixture": true,
+          "GLDriverNotCalled": true
+        },
+        {
+          "fixture": "DXT1+ATC",
+          "nativeInitCapsHex": "00000001010000000000000001000000",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "nativeRQFormat": 10,
+          "mipLevel": 9,
+          "consumerBoundary": {
+            "boundary": "_Z18ATCConvertFromDXT5iiPv",
+            "args": [
+              1,
+              1,
+              51424256
+            ],
+            "payloadSHA256": "960a505e62fbb50fab370221ef8e9cfb29efe1300a212d2cf2aebcc212747ce9",
+            "conversionExecutedByThisProbe": false
+          },
+          "consumerCapsNotOverwrittenByFixture": true,
+          "GLDriverNotCalled": true
+        },
+        {
+          "fixture": "none",
+          "nativeInitCapsHex": "00000000000000000000000000010000",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "nativeRQFormat": 10,
+          "mipLevel": 9,
+          "consumerBoundary": {
+            "boundary": "_Z30wrapped_glCompressedTexImage2DjijiiiPKv",
+            "args": [
+              3553,
+              9,
+              33779,
+              1,
+              1,
+              16,
+              51424256
+            ],
+            "payloadSHA256": "960a505e62fbb50fab370221ef8e9cfb29efe1300a212d2cf2aebcc212747ce9",
+            "wrapperExecutedByThisProbe": false
+          },
+          "consumerCapsNotOverwrittenByFixture": true,
+          "GLDriverNotCalled": true
+        }
+      ]
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "rendererQuirkCases": [
+        {
+          "label": "ATC225",
+          "fixture": {
+            "extensions": "GL_AMD_compressed_ATC_texture",
+            "renderer": "Adreno (TM) 225",
+            "vendor": "Synthetic Vendor",
+            "chipReturn": 3,
+            "maxVertexUniformVectors": 128,
+            "initialCapsByte": 0,
+            "lowSpecReturn": false
+          },
+          "finalRQCapsHex": "00000000010000000000000001000100",
+          "setOffsets": [
+            4,
+            12,
+            14
+          ],
+          "RQMaxBones": 32,
+          "capabilityWrites": [
+            {
+              "pc": "0x1cc258",
+              "byteOffset": 12,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x1cc25a",
+              "byteOffset": 4,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x1cc32c",
+              "byteOffset": 14,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x1cc35a",
+              "byteOffset": 9,
+              "bytes": 1,
+              "value": 0
+            }
+          ],
+          "calls": [
+            {
+              "API": "glGetError",
+              "returned": 0
+            },
+            {
+              "API": "glFrontFace",
+              "args": [
+                2305,
+                0
+              ]
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f00",
+              "fixture": "Synthetic Vendor"
+            },
+            {
+              "API": "strdup",
+              "bytes": 16
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f01",
+              "fixture": "Adreno (TM) 225"
+            },
+            {
+              "API": "strdup",
+              "bytes": 15
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f03",
+              "fixture": "GL_AMD_compressed_ATC_texture"
+            },
+            {
+              "API": "strcmp",
+              "needle": "Adreno (TM) 320",
+              "matched": false,
+              "callReturnPC": "0x1cc1de"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_depth24",
+              "matched": false,
+              "callReturnPC": "0x1cc1f2"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_packed_depth_stencil",
+              "matched": false,
+              "callReturnPC": "0x1cc206"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_NV_depth_nonlinear",
+              "matched": false,
+              "callReturnPC": "0x1cc21a"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_dxt1",
+              "matched": false,
+              "callReturnPC": "0x1cc22e"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_s3tc",
+              "matched": false,
+              "callReturnPC": "0x1cc238"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_AMD_compressed_ATC_texture",
+              "matched": true,
+              "callReturnPC": "0x1cc24e"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_IMG_texture_compression_pvrtc",
+              "matched": false,
+              "callReturnPC": "0x1cc266"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_rgb8_rgba8",
+              "matched": false,
+              "callReturnPC": "0x1cc2a2"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_filter_anisotropic",
+              "matched": false,
+              "callReturnPC": "0x1cc2b8"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_alpha_test",
+              "matched": false,
+              "callReturnPC": "0x1cc2ce"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_binning_control",
+              "matched": false,
+              "callReturnPC": "0x1cc2e4"
+            },
+            {
+              "stub": "_Z13OS_SystemChipv",
+              "returned": 3
+            },
+            {
+              "API": "strstr",
+              "needle": "225",
+              "matched": true,
+              "callReturnPC": "0x1cc322"
+            },
+            {
+              "API": "glGetIntegerv",
+              "enum": "0x8dfb",
+              "returned": 128
+            },
+            {
+              "API": "glPolygonOffset",
+              "args": "float-register state outside capability-byte scope"
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 0
+            }
+          ],
+          "GLVersionQueried": false
+        },
+        {
+          "label": "ATCother",
+          "fixture": {
+            "extensions": "GL_AMD_compressed_ATC_texture",
+            "renderer": "Adreno (TM) 220",
+            "vendor": "Synthetic Vendor",
+            "chipReturn": 3,
+            "maxVertexUniformVectors": 128,
+            "initialCapsByte": 0,
+            "lowSpecReturn": false
+          },
+          "finalRQCapsHex": "00000000010000000000000001000000",
+          "setOffsets": [
+            4,
+            12
+          ],
+          "RQMaxBones": 32,
+          "capabilityWrites": [
+            {
+              "pc": "0x1cc258",
+              "byteOffset": 12,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x1cc25a",
+              "byteOffset": 4,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x1cc35a",
+              "byteOffset": 9,
+              "bytes": 1,
+              "value": 0
+            }
+          ],
+          "calls": [
+            {
+              "API": "glGetError",
+              "returned": 0
+            },
+            {
+              "API": "glFrontFace",
+              "args": [
+                2305,
+                4194304
+              ]
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f00",
+              "fixture": "Synthetic Vendor"
+            },
+            {
+              "API": "strdup",
+              "bytes": 16
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f01",
+              "fixture": "Adreno (TM) 220"
+            },
+            {
+              "API": "strdup",
+              "bytes": 15
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f03",
+              "fixture": "GL_AMD_compressed_ATC_texture"
+            },
+            {
+              "API": "strcmp",
+              "needle": "Adreno (TM) 320",
+              "matched": false,
+              "callReturnPC": "0x1cc1de"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_depth24",
+              "matched": false,
+              "callReturnPC": "0x1cc1f2"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_packed_depth_stencil",
+              "matched": false,
+              "callReturnPC": "0x1cc206"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_NV_depth_nonlinear",
+              "matched": false,
+              "callReturnPC": "0x1cc21a"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_dxt1",
+              "matched": false,
+              "callReturnPC": "0x1cc22e"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_s3tc",
+              "matched": false,
+              "callReturnPC": "0x1cc238"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_AMD_compressed_ATC_texture",
+              "matched": true,
+              "callReturnPC": "0x1cc24e"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_IMG_texture_compression_pvrtc",
+              "matched": false,
+              "callReturnPC": "0x1cc266"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_rgb8_rgba8",
+              "matched": false,
+              "callReturnPC": "0x1cc2a2"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_filter_anisotropic",
+              "matched": false,
+              "callReturnPC": "0x1cc2b8"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_alpha_test",
+              "matched": false,
+              "callReturnPC": "0x1cc2ce"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_binning_control",
+              "matched": false,
+              "callReturnPC": "0x1cc2e4"
+            },
+            {
+              "stub": "_Z13OS_SystemChipv",
+              "returned": 3
+            },
+            {
+              "API": "strstr",
+              "needle": "225",
+              "matched": false,
+              "callReturnPC": "0x1cc322"
+            },
+            {
+              "API": "glGetIntegerv",
+              "enum": "0x8dfb",
+              "returned": 128
+            },
+            {
+              "API": "glPolygonOffset",
+              "args": "float-register state outside capability-byte scope"
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 0
+            }
+          ],
+          "GLVersionQueried": false
+        },
+        {
+          "label": "PVRTC540",
+          "fixture": {
+            "extensions": "GL_IMG_texture_compression_pvrtc",
+            "renderer": "PowerVR SGX 540",
+            "vendor": "Synthetic Vendor",
+            "chipReturn": 3,
+            "maxVertexUniformVectors": 128,
+            "initialCapsByte": 0,
+            "lowSpecReturn": false
+          },
+          "finalRQCapsHex": "00000000000100000000000000000100",
+          "setOffsets": [
+            5,
+            14
+          ],
+          "RQMaxBones": 32,
+          "capabilityWrites": [
+            {
+              "pc": "0x1cc270",
+              "byteOffset": 5,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x1cc34a",
+              "byteOffset": 14,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x1cc35a",
+              "byteOffset": 9,
+              "bytes": 1,
+              "value": 0
+            }
+          ],
+          "calls": [
+            {
+              "API": "glGetError",
+              "returned": 0
+            },
+            {
+              "API": "glFrontFace",
+              "args": [
+                2305,
+                4194304
+              ]
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f00",
+              "fixture": "Synthetic Vendor"
+            },
+            {
+              "API": "strdup",
+              "bytes": 16
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f01",
+              "fixture": "PowerVR SGX 540"
+            },
+            {
+              "API": "strdup",
+              "bytes": 15
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f03",
+              "fixture": "GL_IMG_texture_compression_pvrtc"
+            },
+            {
+              "API": "strcmp",
+              "needle": "Adreno (TM) 320",
+              "matched": false,
+              "callReturnPC": "0x1cc1de"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_depth24",
+              "matched": false,
+              "callReturnPC": "0x1cc1f2"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_packed_depth_stencil",
+              "matched": false,
+              "callReturnPC": "0x1cc206"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_NV_depth_nonlinear",
+              "matched": false,
+              "callReturnPC": "0x1cc21a"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_dxt1",
+              "matched": false,
+              "callReturnPC": "0x1cc22e"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_s3tc",
+              "matched": false,
+              "callReturnPC": "0x1cc238"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_AMD_compressed_ATC_texture",
+              "matched": false,
+              "callReturnPC": "0x1cc24e"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_IMG_texture_compression_pvrtc",
+              "matched": true,
+              "callReturnPC": "0x1cc266"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_rgb8_rgba8",
+              "matched": false,
+              "callReturnPC": "0x1cc2a2"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_filter_anisotropic",
+              "matched": false,
+              "callReturnPC": "0x1cc2b8"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_alpha_test",
+              "matched": false,
+              "callReturnPC": "0x1cc2ce"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_binning_control",
+              "matched": false,
+              "callReturnPC": "0x1cc2e4"
+            },
+            {
+              "stub": "_Z13OS_SystemChipv",
+              "returned": 3
+            },
+            {
+              "API": "strstr",
+              "needle": "540",
+              "matched": true,
+              "callReturnPC": "0x1cc340"
+            },
+            {
+              "API": "glGetIntegerv",
+              "enum": "0x8dfb",
+              "returned": 128
+            },
+            {
+              "API": "glPolygonOffset",
+              "args": "float-register state outside capability-byte scope"
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 0
+            }
+          ],
+          "GLVersionQueried": false
+        },
+        {
+          "label": "PVRTCother",
+          "fixture": {
+            "extensions": "GL_IMG_texture_compression_pvrtc",
+            "renderer": "PowerVR SGX 530",
+            "vendor": "Synthetic Vendor",
+            "chipReturn": 3,
+            "maxVertexUniformVectors": 128,
+            "initialCapsByte": 0,
+            "lowSpecReturn": false
+          },
+          "finalRQCapsHex": "00000000000100000000000000000000",
+          "setOffsets": [
+            5
+          ],
+          "RQMaxBones": 32,
+          "capabilityWrites": [
+            {
+              "pc": "0x1cc270",
+              "byteOffset": 5,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x1cc35a",
+              "byteOffset": 9,
+              "bytes": 1,
+              "value": 0
+            }
+          ],
+          "calls": [
+            {
+              "API": "glGetError",
+              "returned": 0
+            },
+            {
+              "API": "glFrontFace",
+              "args": [
+                2305,
+                4194304
+              ]
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f00",
+              "fixture": "Synthetic Vendor"
+            },
+            {
+              "API": "strdup",
+              "bytes": 16
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f01",
+              "fixture": "PowerVR SGX 530"
+            },
+            {
+              "API": "strdup",
+              "bytes": 15
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f03",
+              "fixture": "GL_IMG_texture_compression_pvrtc"
+            },
+            {
+              "API": "strcmp",
+              "needle": "Adreno (TM) 320",
+              "matched": false,
+              "callReturnPC": "0x1cc1de"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_depth24",
+              "matched": false,
+              "callReturnPC": "0x1cc1f2"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_packed_depth_stencil",
+              "matched": false,
+              "callReturnPC": "0x1cc206"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_NV_depth_nonlinear",
+              "matched": false,
+              "callReturnPC": "0x1cc21a"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_dxt1",
+              "matched": false,
+              "callReturnPC": "0x1cc22e"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_s3tc",
+              "matched": false,
+              "callReturnPC": "0x1cc238"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_AMD_compressed_ATC_texture",
+              "matched": false,
+              "callReturnPC": "0x1cc24e"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_IMG_texture_compression_pvrtc",
+              "matched": true,
+              "callReturnPC": "0x1cc266"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_rgb8_rgba8",
+              "matched": false,
+              "callReturnPC": "0x1cc2a2"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_filter_anisotropic",
+              "matched": false,
+              "callReturnPC": "0x1cc2b8"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_alpha_test",
+              "matched": false,
+              "callReturnPC": "0x1cc2ce"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_binning_control",
+              "matched": false,
+              "callReturnPC": "0x1cc2e4"
+            },
+            {
+              "stub": "_Z13OS_SystemChipv",
+              "returned": 3
+            },
+            {
+              "API": "strstr",
+              "needle": "540",
+              "matched": false,
+              "callReturnPC": "0x1cc340"
+            },
+            {
+              "API": "glGetIntegerv",
+              "enum": "0x8dfb",
+              "returned": 128
+            },
+            {
+              "API": "glPolygonOffset",
+              "args": "float-register state outside capability-byte scope"
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 0
+            }
+          ],
+          "GLVersionQueried": false
+        },
+        {
+          "label": "low-spec-budget",
+          "fixture": {
+            "extensions": "",
+            "renderer": "Synthetic Renderer",
+            "vendor": "Synthetic Vendor",
+            "chipReturn": 3,
+            "maxVertexUniformVectors": 128,
+            "initialCapsByte": 0,
+            "lowSpecReturn": true
+          },
+          "finalRQCapsHex": "00000000000000000000000000010000",
+          "setOffsets": [
+            13
+          ],
+          "RQMaxBones": 32,
+          "capabilityWrites": [
+            {
+              "pc": "0x1cc296",
+              "byteOffset": 13,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x1cc35a",
+              "byteOffset": 9,
+              "bytes": 1,
+              "value": 0
+            }
+          ],
+          "calls": [
+            {
+              "API": "glGetError",
+              "returned": 0
+            },
+            {
+              "API": "glFrontFace",
+              "args": [
+                2305,
+                4194304
+              ]
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f00",
+              "fixture": "Synthetic Vendor"
+            },
+            {
+              "API": "strdup",
+              "bytes": 16
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f01",
+              "fixture": "Synthetic Renderer"
+            },
+            {
+              "API": "strdup",
+              "bytes": 18
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f03",
+              "fixture": ""
+            },
+            {
+              "API": "strcmp",
+              "needle": "Adreno (TM) 320",
+              "matched": false,
+              "callReturnPC": "0x1cc1de"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_depth24",
+              "matched": false,
+              "callReturnPC": "0x1cc1f2"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_packed_depth_stencil",
+              "matched": false,
+              "callReturnPC": "0x1cc206"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_NV_depth_nonlinear",
+              "matched": false,
+              "callReturnPC": "0x1cc21a"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_dxt1",
+              "matched": false,
+              "callReturnPC": "0x1cc22e"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_s3tc",
+              "matched": false,
+              "callReturnPC": "0x1cc238"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_AMD_compressed_ATC_texture",
+              "matched": false,
+              "callReturnPC": "0x1cc24e"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_IMG_texture_compression_pvrtc",
+              "matched": false,
+              "callReturnPC": "0x1cc266"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_rgb8_rgba8",
+              "matched": false,
+              "callReturnPC": "0x1cc2a2"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_filter_anisotropic",
+              "matched": false,
+              "callReturnPC": "0x1cc2b8"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_alpha_test",
+              "matched": false,
+              "callReturnPC": "0x1cc2ce"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_binning_control",
+              "matched": false,
+              "callReturnPC": "0x1cc2e4"
+            },
+            {
+              "stub": "_Z13OS_SystemChipv",
+              "returned": 3
+            },
+            {
+              "API": "glGetIntegerv",
+              "enum": "0x8dfb",
+              "returned": 128
+            },
+            {
+              "API": "glPolygonOffset",
+              "args": "float-register state outside capability-byte scope"
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 1
+            }
+          ],
+          "GLVersionQueried": false
+        },
+        {
+          "label": "normal-budget",
+          "fixture": {
+            "extensions": "",
+            "renderer": "Synthetic Renderer",
+            "vendor": "Synthetic Vendor",
+            "chipReturn": 3,
+            "maxVertexUniformVectors": 128,
+            "initialCapsByte": 0,
+            "lowSpecReturn": false
+          },
+          "finalRQCapsHex": "00000000000000000000000000010000",
+          "setOffsets": [
+            13
+          ],
+          "RQMaxBones": 32,
+          "capabilityWrites": [
+            {
+              "pc": "0x1cc296",
+              "byteOffset": 13,
+              "bytes": 1,
+              "value": 1
+            },
+            {
+              "pc": "0x1cc35a",
+              "byteOffset": 9,
+              "bytes": 1,
+              "value": 0
+            }
+          ],
+          "calls": [
+            {
+              "API": "glGetError",
+              "returned": 0
+            },
+            {
+              "API": "glFrontFace",
+              "args": [
+                2305,
+                1048576
+              ]
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f00",
+              "fixture": "Synthetic Vendor"
+            },
+            {
+              "API": "strdup",
+              "bytes": 16
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f01",
+              "fixture": "Synthetic Renderer"
+            },
+            {
+              "API": "strdup",
+              "bytes": 18
+            },
+            {
+              "API": "glGetString",
+              "enum": "0x1f03",
+              "fixture": ""
+            },
+            {
+              "API": "strcmp",
+              "needle": "Adreno (TM) 320",
+              "matched": false,
+              "callReturnPC": "0x1cc1de"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_depth24",
+              "matched": false,
+              "callReturnPC": "0x1cc1f2"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_packed_depth_stencil",
+              "matched": false,
+              "callReturnPC": "0x1cc206"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_NV_depth_nonlinear",
+              "matched": false,
+              "callReturnPC": "0x1cc21a"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_dxt1",
+              "matched": false,
+              "callReturnPC": "0x1cc22e"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_compression_s3tc",
+              "matched": false,
+              "callReturnPC": "0x1cc238"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_AMD_compressed_ATC_texture",
+              "matched": false,
+              "callReturnPC": "0x1cc24e"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_IMG_texture_compression_pvrtc",
+              "matched": false,
+              "callReturnPC": "0x1cc266"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_OES_rgb8_rgba8",
+              "matched": false,
+              "callReturnPC": "0x1cc2a2"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_EXT_texture_filter_anisotropic",
+              "matched": false,
+              "callReturnPC": "0x1cc2b8"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_alpha_test",
+              "matched": false,
+              "callReturnPC": "0x1cc2ce"
+            },
+            {
+              "API": "strstr",
+              "needle": "GL_QCOM_binning_control",
+              "matched": false,
+              "callReturnPC": "0x1cc2e4"
+            },
+            {
+              "stub": "_Z13OS_SystemChipv",
+              "returned": 3
+            },
+            {
+              "API": "glGetIntegerv",
+              "enum": "0x8dfb",
+              "returned": 128
+            },
+            {
+              "API": "glPolygonOffset",
+              "args": "float-register state outside capability-byte scope"
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 0
+            }
+          ],
+          "GLVersionQueried": false
+        }
+      ],
+      "reinitialization": {
+        "initialExtensions": "GL_EXT_texture_compression_s3tc",
+        "nextExtensions": "",
+        "capsBeforeHex": "00000001000000000000000000000000",
+        "capsAfterHex": "00000001000000000000000000000000",
+        "S3TCBitRetainedWithinThisFunction": true,
+        "nativeWrites": [
+          {
+            "pc": "0x1cc35a",
+            "byteOffset": 9,
+            "bytes": 1,
+            "value": 0
+          }
+        ],
+        "outsideInitializerResetNotTested": true
+      },
+      "initializerToBC3Consumer": [
+        {
+          "fixture": "DXT1-only",
+          "nativeInitCapsHex": "00000001000000000000000000000000",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "nativeRQFormat": 10,
+          "mipLevel": 9,
+          "consumerBoundary": {
+            "boundary": "glCompressedTexImage2D",
+            "args": [
+              3553,
+              9,
+              33779,
+              1,
+              1,
+              0,
+              16,
+              51424208
+            ],
+            "payloadPointer": 51424208,
+            "inputBytes": 16,
+            "payloadSHA256": "960a505e62fbb50fab370221ef8e9cfb29efe1300a212d2cf2aebcc212747ce9"
+          },
+          "consumerCapsNotOverwrittenByFixture": true,
+          "GLDriverNotCalled": true
+        },
+        {
+          "fixture": "S3TC",
+          "nativeInitCapsHex": "00000001000000000000000000000000",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "nativeRQFormat": 10,
+          "mipLevel": 9,
+          "consumerBoundary": {
+            "boundary": "glCompressedTexImage2D",
+            "args": [
+              3553,
+              9,
+              33779,
+              1,
+              1,
+              0,
+              16,
+              51424208
+            ],
+            "payloadPointer": 51424208,
+            "inputBytes": 16,
+            "payloadSHA256": "960a505e62fbb50fab370221ef8e9cfb29efe1300a212d2cf2aebcc212747ce9"
+          },
+          "consumerCapsNotOverwrittenByFixture": true,
+          "GLDriverNotCalled": true
+        },
+        {
+          "fixture": "ATC",
+          "nativeInitCapsHex": "00000000010000000000000001000000",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "nativeRQFormat": 10,
+          "mipLevel": 9,
+          "consumerBoundary": {
+            "boundary": "_Z18ATCConvertFromDXT5iiPv",
+            "args": [
+              1,
+              1,
+              51424208
+            ],
+            "payloadSHA256": "960a505e62fbb50fab370221ef8e9cfb29efe1300a212d2cf2aebcc212747ce9",
+            "conversionExecutedByThisProbe": false
+          },
+          "consumerCapsNotOverwrittenByFixture": true,
+          "GLDriverNotCalled": true
+        },
+        {
+          "fixture": "DXT1+ATC",
+          "nativeInitCapsHex": "00000001010000000000000001000000",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "nativeRQFormat": 10,
+          "mipLevel": 9,
+          "consumerBoundary": {
+            "boundary": "_Z18ATCConvertFromDXT5iiPv",
+            "args": [
+              1,
+              1,
+              51424208
+            ],
+            "payloadSHA256": "960a505e62fbb50fab370221ef8e9cfb29efe1300a212d2cf2aebcc212747ce9",
+            "conversionExecutedByThisProbe": false
+          },
+          "consumerCapsNotOverwrittenByFixture": true,
+          "GLDriverNotCalled": true
+        },
+        {
+          "fixture": "none",
+          "nativeInitCapsHex": "00000000000000000000000000010000",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "nativeRQFormat": 10,
+          "mipLevel": 9,
+          "consumerBoundary": {
+            "boundary": "_Z30wrapped_glCompressedTexImage2DjijiiiPKv",
+            "args": [
+              3553,
+              9,
+              33779,
+              1,
+              1,
+              16,
+              51424208
+            ],
+            "payloadSHA256": "960a505e62fbb50fab370221ef8e9cfb29efe1300a212d2cf2aebcc212747ce9",
+            "wrapperExecutedByThisProbe": false
+          },
+          "consumerCapsNotOverwrittenByFixture": true,
+          "GLDriverNotCalled": true
+        }
+      ]
+    }
+  },
+  "limits": [
+    "DXT1-only is a synthetic advertised-extension profile; real current hardware and installed hook behavior are not inspected.",
+    "BC3 consumer uses the actual RQCaps bytes produced by actual initializer, without replacing them with independent flags. GL and ATC-body entrypoints are recorded finite boundaries; separate sealed-chain probes qualify ATC bodies.",
+    "Reinitialization proves only this function retains positive old bits; caller/context-reset orchestration may reset RQCaps outside it.",
+    "Renderer substring quirks are observed exact conditions; unnamed bytes are not assigned unsupported semantic labels."
+  ],
+  "dependencies": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/probe_caps_extended.py",
+      "sha256": "8792c00813823806f5a085ef9881339016581c10ffef63e0505fec6f786928f1"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/probe_caps.py",
+      "sha256": "123b13b7e853e8a437b73722cb83d10133a829cb461a0e5922deb9cc9f9d5038"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-format-samples.json",
+      "sha256": "0a2c572eea71b3ed02ca01340854cf23a368698b2fea9baf3403836100fee8f0"
+    }
+  ]
+}
