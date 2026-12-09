@@ -2,11 +2,11 @@
 Срок: до10:00 МСК /07:00 UTC. Канонический root: work/project-study-20261209.
 
 Сначала читать status.json, ENTRYPOINT.ru.txt и текущие сообщения. WORKFLOW.ru.txt
-объясняет порядок изменений; CONTRACTS.json / CONTRACTS.ru.txt дают28 контрактов
-и36 guide refs. Последний реально проверенный source/backup: SAVEPOINTS.json,
+объясняет порядок изменений; CONTRACTS.json / CONTRACTS.ru.txt дают32 контракта
+и41 guide refs. Последний реально проверенный source/backup: SAVEPOINTS.json,
 status.json и source-publication-vN.json. Не повторять закрытые проверки.
 
-На04:29 UTC root завершил:
+На04:44 UTC root завершил:
 — skin-selector:82 native policy fixtures,6 palette groups,12 packing math.
 — palette-caller:actual unnamed native64→48-byte packing на synthetic inputs,
   6groups /140 point arithmetic checks. Actual hierarchy/inverse bind/draw/GPU неизвестны.
@@ -20,32 +20,38 @@ status.json и source-publication-vN.json. Не повторять закрыт�
 — native-file-mapping:4current ELF rehash,246 cross-table reads +32odd strings.
   PT_LOAD против SHDR; PF_X gaps не объявлены кодом. Helper FileMap.raw сохраняет
   data odd VA, читает только file-backed PT_LOAD. Никакого native исполнения.
+— color-space:2current librrprender members matched native build/full preserved
+  receipts;4source pins /6shader bodies/member. Source уже содержит linear
+  bloom, RGBA8-LDR capture иoptional RGBA16F intermediates; actual activation,
+  encoding иGPU pixels не квалифицированы. Session context policy отдельная.
 
-Текущие отдельные агенты:
-study_cache — study/engine/alpha-contract; его sampler-policy уже sealed,
-140newCPU fixtures +4transition groups. Canonical tail:policy-static-v2.json;
-exploratory wrong-mode ARM32 listing не использовать как финальный witness.
-study_server — study/integration/world-environment; обычные clock/weather/sky
-contracts, первичные docs, defensive typed output review без mismatch reproduction.
-study_ui — study/ui/snapshot-render; native-ui-thread уже sealed:
-22JNI fixtures обеABI +14snapshot queue cases ARM64. Attach != UI dispatch.
+На05:05 UTC color-space, alpha-contract, world-environment и snapshot-render
+запечатаны; читать их final manifests/guides. Новые отдельные агенты:
+study_cache — study/engine/depth-cull-contract, caller/queue/pass state ownership.
+study_server — study/integration/headlight-contract, server→native/source light.
+study_ui — study/cache/vehicle-frames, bounded FrameList/type/dummies inventory.
+Root — study/engine/skin-selector/selection-followup, attributes→conditional flags.
+Canonical sampler tail:policy-static-v2.json; exploratory wrong-mode ARM32 listing
+не использовать как финальный witness. Attach != UI dispatch.
 
-Следующий root участок: color-space / framebuffer source contract.
-Пока только orientation reads: full-build receipt имеет nativeReports иsourceSHA256,
+Следующий root участок: уточнить actual static skin influence selection вGame /
+RQVertexFormat, если это достижимо bounded чтением. Прежние UseSkinning и
+NeedsPreciseSkin leaf fixtures /published profiles уже закрыты, не повторять.
+Отсутствие direct xrefs не означает отсутствие active path: есть inlining,
+indirect callbacks иunsectioned PT_LOAD. Не угадывать whole-pipeline ABI.
+Техническая заметка: full-build receipt имеет nativeReports иsourceSHA256,
 поляnativeExtension нет. JSON содержит case-distinct res/-B.xml иres/-b.xml;
 читать Python json или PowerShell ConvertFrom-Json -AsHashtable.
-Frozen material stats явно hdr=false/pbr=false. Новый render source:
-work/engine-upgrade-20261208/native/render_core.cpp иshaders.h; сначала связать
-сactual2.4.3 nativeReports/sourceSHA, не объявлять текущими по имени папки.
 При поиске использовать word boundaries иограничение source dirs: простойhdr
 совпадаетсphdr, а source-checkpoint-public.json — огромная строка. Его не grep'ать.
 
 Publication policy:
 snapshot.py читает только наш root, secret scan иstrict JSON; большие raw/binaries
 и явные archive-only dispositions HANDOFF остаются в encrypted ZIP.
-world-environment prefix по умолчанию archive-only. Root просмотрел и разрешил
-только immutable PUBLIC-ALLOWLIST-v1.json (SHA126ba104...5833f) и11 его точных
-members; snapshot проверяет каждый hash. Будущие world files отдельно review.
+world-environment prefix по умолчанию archive-only. Root просмотрел final
+manifest ac145c4c...77f5f; publication-policies/world-environment-final-v2.json
+SHAe16bbd56...ae721 закрепляет33точных members. Snapshot проверяет каждый hash;
+будущие world files отдельно review. Прежние11 preseal bytes сохранены.
 Clock concern: никаких mismatch calls, повреждения соседней памяти или
 публичных trigger/offset/operand подробностей. Private details вне root.
 

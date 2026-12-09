@@ -1,0 +1,98 @@
+{
+  "schema": "rrp-alpha-contract-matrix-v1",
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "nativeMaterialBlendDepthAlphaCases": 30,
+      "pureBlendFactorMappings": 10,
+      "nativeFlagNormalizationCases": 32,
+      "newSpatialCodecAlphaCases": 12,
+      "originalGamePixelSourceControls": 8,
+      "additionalBit0Bit9SourceInteractions": 4,
+      "driverSamplingExecuted": false
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "nativeMaterialBlendDepthAlphaCases": 30,
+      "pureBlendFactorMappings": 10,
+      "nativeFlagNormalizationCases": 32,
+      "newSpatialCodecAlphaCases": 12,
+      "originalGamePixelSourceControls": 8,
+      "additionalBit0Bit9SourceInteractions": 4,
+      "driverSamplingExecuted": false
+    }
+  },
+  "contracts": {
+    "asset-fields": {
+      "status": "sealed-metadata-projection-not-new-DFF-parse",
+      "facts": {
+        "models": 94,
+        "vehicles": 73,
+        "skins": 21,
+        "materials": 3248,
+        "nonOpaqueMaterials": 417,
+        "modelsWithNonOpaqueMaterials": 62,
+        "allNonOpaqueInModulateGeometry": true,
+        "nonOpaqueTextured": 324,
+        "corePrelitGeometry": 0,
+        "actualVertexGlobalColorDefault": "UNKNOWN"
+      }
+    },
+    "texture-alpha": {
+      "status": "new-finite4x4-alpha-control",
+      "BC1RGB": "Alpha1 even for selector3; bytes alone do not imply punch-through.",
+      "BC1RGBA": "0/1 checker survives actual RQ direct/ATC1A/RAW5551 controls.",
+      "BC3": "Two alpha ramps preserved at compressed boundaries; RAW4444 alpha quantizes to4bits.",
+      "ATC1A": "Actual RQ path outputs explicit-alpha8C93; do not substitute standalone wrapper.",
+      "physicalSampling": "UNKNOWN"
+    },
+    "material-factor": {
+      "status": "new-native-material-property-leaf-to-recorded-emulation-boundary",
+      "modulateBit6": "alpha/255 reaches GL_AMBIENT and GL_DIFFUSE parameters",
+      "withoutBit6": "alpha1 on this path",
+      "prelitBit3": "Separate color-material behavior, not proof of actual GlobalColor"
+    },
+    "shader-alpha": {
+      "status": "frozen-known-profile-source-plus-new-generators",
+      "knownLiterals": {
+        "headers": 5,
+        "vertexLiterals": 115,
+        "fragmentLiterals": 114,
+        "discardLiterals": 0
+      },
+      "controlled0x43": "discard alpha<0.2; sampled output alpha retained",
+      "controlled0x243": "discard alpha<0.5; surviving output alpha replaced by Out_Color.a",
+      "currentGameRewrite": "ARM64 quality0..3 preserves these controlled paths",
+      "perModelActiveFlags": "UNKNOWN"
+    },
+    "flag-normalization": {
+      "status": "new-finite-native-conditional-proof",
+      "condition": "With baseline0x42, bit0 survives only if bit9 also set or controlled depthWrite && (!altTarget || altDrawing). Bit9 alone is cleared.",
+      "realPassQueries": "UNKNOWN; query callees were explicit stubs."
+    },
+    "blend-depth": {
+      "status": "new-native-leaf-GL-argument-recording",
+      "straightPair": "RQ4/5 -> SRC_ALPHA / ONE_MINUS_SRC_ALPHA",
+      "premultipliedPair": "RQ1/5 -> ONE / ONE_MINUS_SRC_ALPHA",
+      "depthWrite": "Native consumer -> glDepthMask0/1 independently",
+      "rawClass0": "With vertex override0: blend off, alpha-test off",
+      "rawClass1": "With vertex override0: blend off, alpha-test requested",
+      "rawClass2": "With vertex override0: blend on, alpha-test requested",
+      "realSortAndComposedState": "UNKNOWN"
+    },
+    "QCOM-alpha-test": {
+      "status": "new-native-consumer-with-valid-resolution-recorder",
+      "API": "eglGetProcAddress(glAlphaFuncQCOM), alpha-test cap0BC0, compare/reference; repeat cached",
+      "capability": "RQCaps11 population inherited from sealed caps study",
+      "physicalExtensionAndCallerGate": "UNKNOWN"
+    },
+    "owned-candidate": {
+      "status": "current-frozen-source-and-build-receipt-review",
+      "lighting": "Retains Out_Color.a while replacing bounded RGB/normal lighting expressions.",
+      "environment": "Known edits target fcolor.rgb.",
+      "gradient": "Final output retains fcolor.a.",
+      "normalAdapter": "Vertex normal expression only.",
+      "actualLinkedPerMaterialProgram": "UNKNOWN"
+    }
+  }
+}

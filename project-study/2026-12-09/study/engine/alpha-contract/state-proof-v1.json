@@ -1,0 +1,29 @@
+{
+  "schema": "rrp-alpha-material-state-leaf-fixtures-v1",
+  "status": "passed",
+  "nativeHostOrGameOrGLExecuted": false,
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "cases": 30,
+      "factorMappingCases": 10
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "cases": 30,
+      "factorMappingCases": 10
+    }
+  },
+  "limits": [
+    "Only selected unchanged native leaves execute in guest memory. Materialfv/Enable/Disable/ColorMaterial are emulation-boundary recorders for material and raster helper cases, not the complete pipeline.",
+    "GL blend, depth mask and QCOM alpha function are argument recorders. A valid nonnull QCOM function is explicitly supplied; real extension availability and caller capability gating are unproved.",
+    "Raster database alpha class and override are assigned controlled fields. No claim these are current values for a particular resource.",
+    "Blend function, blend enable, alpha test/discard, depth test and depth write are distinct stages; these leaves do not establish active pass sorting or composed draw state.",
+    "Material alpha normalization is proved only for this native material-property setter. Current vehicle/skin/object pipeline selection and GlobalColor/prelight defaults remain unknown."
+  ],
+  "source": {
+    "path": "work/project-study-20261209/study/engine/alpha-contract/probe_state.py",
+    "bytes": 8141,
+    "sha256": "6b184e4ffef689056e58e109440d8e82a95a2b84860dffa6b49e9a77ebbebad0"
+  }
+}

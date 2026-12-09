@@ -9,7 +9,7 @@ TEXT={'.py','.json','.txt','.md','.h','.cpp','.glsl','.vert','.frag','.java','.y
 SKIP={'backup','snapshots','publication','toolchain','__pycache__'}
 PUBLIC_EXCLUDE={'study/cache/native-caps-discovery/bank-selection/mp-selector-proof-v1.json'}
 PUBLIC_EXCLUDE_PREFIX=('study/ui/resource-resolution/platform/',
-                       'study/integration/world-environment/') # pending defensive/public review
+                       'study/integration/world-environment/') # explicit byte-pinned review below
 def sha(b):return hashlib.sha256(b).hexdigest()
 def gitsha(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
 def main():
@@ -21,7 +21,9 @@ def main():
   if p.name in('source-checkpoint-public.json','SOURCE-CHECKPOINT.json'):continue
   text=p.suffix in TEXT;picture=p.suffix=='.png';binary=p.suffix in('.so','.dll')
   if not(text or picture or binary):continue
-  assert p.stat().st_size<=4*1024**2,'Oversized study input: '+str(rel)
+  # One bounded FrameList trace is kept complete, private and compressed.
+  limit=8*1024**2 if rel.as_posix()=='study/cache/vehicle-frames/vehicle-frames-raw.json' else 4*1024**2
+  assert p.stat().st_size<=limit,'Oversized study input: '+str(rel)
   b=p.read_bytes();name=rel.as_posix();files[name]=b
   if text:b.decode('utf8')
   if p.suffix=='.json':
@@ -43,14 +45,14 @@ def main():
    for value in node:dispositions(value)
  for name,b in files.items():
   if Path(name).name=='HANDOFF.json':dispositions(json.loads(b.decode('utf8')))
- # Root-reviewed safe preseal subset. Future world files stay archive-only
- # until separately reviewed; this immutable allowlist cannot silently expand.
+ # Root-reviewed exact final subset. Future world files stay archive-only;
+ # the immutable allowlist cannot silently expand.
  world_prefix='study/integration/world-environment/'
- reviewed_name=world_prefix+'PUBLIC-ALLOWLIST-v1.json'
+ reviewed_name='publication-policies/world-environment-final-v2.json'
  reviewed_count=0
  if reviewed_name in files:
   reviewed=files[reviewed_name]
-  assert sha(reviewed)=='126ba104dc943c26eecf06507ae165f50fd23295c21326ad444db11e6bb5833f'
+  assert sha(reviewed)=='e16bbd567557fae456dd1e588bdd64f4f7e49a1004bd75facca5ac1f8f0ae721'
   allow=json.loads(reviewed.decode('utf8'))
   assert not allow['clockConcernCallerDetailIncluded']and not allow['mismatchFixtureIncluded']
   for row in allow['files']:

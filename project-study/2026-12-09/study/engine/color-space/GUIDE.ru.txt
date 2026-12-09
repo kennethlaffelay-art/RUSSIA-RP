@@ -1,0 +1,90 @@
+Цвет, точность и диапазон изображения текущего рендера
+
+Проверены оба librrprender.so из APK2.4.3. Их bytes/SHA совпали одновременно
+с native-build-report engine-upgrade и preservedEntries full-build receipt2.4.3.
+Четыре исходных файла совпали с native sourceSHA256; все шесть shader bodies
+найдены в обоих опубликованных members. Полный APK здесь заново не хешировался.
+Это связь source/member bytes, а не наблюдение вызовов Game или нового GPU test.
+
+1. В основе уже есть линейная обработка LDR
+
+Renderer захватывает default surface в RGBA8 texture. Для multisample source
+предусмотрен GLES3 resolve; обычный путь использует copy. Дальше bloom bright
+extraction декодирует display transfer до уменьшения изображения, затем
+работает в линейной пирамиде. Detail использует линейно декодированные соседние
+samples. FXAA edge/luma stage выполняется до composite displayToLinear,
+поэтому весь pipeline не следует описывать одним недифференцированным цветовым
+пространством.
+
+Composite содержит displayToLinear / linearToDisplay с piecewise sRGB-подобными
+константами, небольшой white-normalized filmic shoulder, насыщенность и noise.
+Он сохраняет captured center.a. Это не квалификация прозрачности отдельных
+материалов: она формируется раньше, в сцене, и изучается отдельным alpha scope.
+
+2. Half-float — точность промежуточного результата
+
+Capture создаётся с floating=false и описан stats как RGBA8-LDR. Пирамида может
+выбрать RGBA16F после capability/memory gates и FBO completeness probe1×1.
+Incomplete status без GL error оставляет RGBA8 intermediates; GL error в probe
+порождает Fault. Нельзя описывать любую ошибку half-float как гарантированный
+прозрачный retry на RGBA8.
+
+Дополнительная точность intermediates сохраняет вычисления после захвата.
+Она не возвращает диапазон и детали, уже отсутствующие в RGBA8 входе.
+Для настоящего scene HDR нужен квалифицированный upstream scene target,
+согласованные материалы/свет и передача диапазона до display conversion.
+Наличие одного filmic выражения или float target не закрывает эту цепочку.
+Internal postprocessVersion240 относится к этому module; это отдельный номер
+от APK version2.4.3.
+
+3. Encoding поверхности проверяется отдельно
+
+outputIsSRGB проверяет EGL_KHR_gl_colorspace, EGL surface colorspace attribute
+и, если доступен GL_EXT_sRGB_write_control, текущее FRAMEBUFFER_SRGB_EXT.
+При положительном результате composite перед выводом переводит уже подготовленный
+display-coded цвет обратно в linear, оставляя encoding поверхности backend.
+Это source recipe. Actual surface attributes, copy/resolve transfer semantics,
+current framebuffer и driver behavior на телефоне здесь не измерялись.
+
+EGL_KHR_gl_colorspace и EXT_sRGB_write_control описывают соответствующие
+surface/write правила. EXT_color_buffer_half_float описывает renderability
+float formats; собственный framebuffer status всё равно является отдельным
+условием. Старый EXT_sRGB registry text помечен Not complete, поэтому его статус
+сохранён и он не выдан за самостоятельное подтверждение текущего driver support.
+Exact URLs, версии, даты чтения и SHA — в SOURCES.json; полные тексты не копируются.
+
+4. В этом module есть собственная context/session политика
+
+Session хранит token, EGLContext, EGLDisplay и owner thread. ProcessFrame
+проверяет их соответствие и invalidation. Старые generation IDs оставляются
+без GL delete против нового/чужого контекста; shutdown помечает запрос для
+подходящего owner path. Это отличается от shadow managerEpoch/пула из отдельного
+resource-lifecycle guide. Source policy не является проверкой реального
+pause/resume, repeated initialization или context loss в Game.
+
+Вызов beforeHUD дополнительно требует доказанный default target, совпадение
+surface/viewport и свежий ticket. Поддержка такого API в library не показывает,
+что нынешний Game достигает этой стадии. Root render-stage отдельно сохраняет
+границу CPU producer / queue / actual framebuffer и default-off world bridge.
+HUD suppression в обычном FXAA пути также не устанавливает отдельный world pass.
+
+5. Как готовить дальнейший перенос графики
+
+Для каждого texture/material явно записывать назначение данных и transfer:
+цвет, normal, mask, coefficient и alpha имеют разные контракты. Затем связывать
+asset format, shader sampling, working target и encoding финальной поверхности.
+Сначала проверять уже существующий путь; этот обзор не создавал новый эффект
+и не исправлял renderer, в котором уже есть linear bloom и bounded detail.
+
+MagicHDR2 обозначает контейнер TEXDB. Диапазон и представление цветовых данных
+определяются конкретной записью и loader/upload/shader путём. Для новых codecs
+нужна согласованная поддержка всех этих частей, а не изменение суффикса банка.
+
+До утверждения о конечном качестве нужны actual color bits/encoding, active
+module/candidate, pixels и scene/frame qualification на supported GPU.
+Base EGL study содержит RGB565 preference; выбранный framebuffer неизвестен.
+Noise amplitude0.60/255 и logical texture memory estimate48MiB не являются
+измерением его точности или всей VRAM. Реальные FPS/температура здесь не проверялись.
+
+Артефакты: pipeline-source-v1.json, SOURCES.json и HANDOFF.json.
+APK, кэш, production и общие source files не изменены.

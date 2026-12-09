@@ -1,0 +1,100 @@
+{
+  "schema": "rrp-world-environment-passive-registration-reference-v1",
+  "createdUTC": "2026-12-09T04:33:05.825421+00:00",
+  "status": "static_selected_registration_arguments_not_live_registration",
+  "memberSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+  "functions": [
+    {
+      "symbol": "_Z12RegisterRPCsP18RakClientInterface",
+      "bodyBytes": 1652,
+      "bodySHA256": "8d2eb4c082e8035bc650e6cd46eb426c0fa31e82685d2d2934231d5b0c6fa66c",
+      "instructionsDecoded": 413,
+      "ordinaryRPCRegistrationPairs": [
+        {
+          "RPCIdentifierSymbol": "RPC_WorldTime",
+          "handler": "_Z9WorldTimeP13RPCParameters",
+          "argumentPairObservedAtIndirectCall": true
+        },
+        {
+          "RPCIdentifierSymbol": "RPC_Weather",
+          "handler": "_Z7WeatherP13RPCParameters",
+          "argumentPairObservedAtIndirectCall": true
+        },
+        {
+          "RPCIdentifierSymbol": "RPC_SetTimeEx",
+          "handler": "_Z9SetTimeExP13RPCParameters",
+          "argumentPairObservedAtIndirectCall": true
+        }
+      ],
+      "relevantSymbolReferences": [
+        "RPC_SetTimeEx",
+        "RPC_Weather",
+        "RPC_WorldTime",
+        "_Z7WeatherP13RPCParameters",
+        "_Z9SetTimeExP13RPCParameters",
+        "_Z9WorldTimeP13RPCParameters"
+      ],
+      "relevantExactNamedCalls": []
+    },
+    {
+      "symbol": "_Z18RegisterScriptRPCsP18RakClientInterface",
+      "bodyBytes": 2596,
+      "bodySHA256": "9acd6f415877d56cf530df33384e2a71e5abd4bea47c28a111ec41ae8c5c0de6",
+      "instructionsDecoded": 649,
+      "ordinaryRPCRegistrationPairs": [],
+      "relevantSymbolReferences": [],
+      "relevantExactNamedCalls": []
+    },
+    {
+      "symbol": "_Z8InitGameP13RPCParameters",
+      "bodyBytes": 6448,
+      "bodySHA256": "1d9f03a4a0b95cd9619c83b511275e81daed0bd985f12d3e385bb4102306f611",
+      "instructionsDecoded": 1612,
+      "ordinaryRPCRegistrationPairs": [],
+      "relevantSymbolReferences": [],
+      "relevantExactNamedCalls": [
+        {
+          "instruction": 944,
+          "kind": "direct_call",
+          "symbol": "_ZN5CGame15SetWorldWeatherEi@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        }
+      ]
+    },
+    {
+      "symbol": "_ZN8CNetGameC1EPKciS1_S1_",
+      "bodyBytes": 916,
+      "bodySHA256": "38615dc3ad0b5a467c68e3f41c94e885cb3c8231947902be5bdeb2d0d1bc95ff",
+      "instructionsDecoded": 229,
+      "ordinaryRPCRegistrationPairs": [],
+      "relevantSymbolReferences": [],
+      "relevantExactNamedCalls": [
+        {
+          "instruction": 112,
+          "kind": "direct_call",
+          "symbol": "_ZN5CGame11EnableClockEb@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        }
+      ]
+    },
+    {
+      "symbol": "_ZN5CGameC2Ev",
+      "bodyBytes": 208,
+      "bodySHA256": "e20d5063893d0d6777e28d6122b4af7a0fa9449bbb9bf89b245d3ef3e5eedc01",
+      "instructionsDecoded": 52,
+      "ordinaryRPCRegistrationPairs": [],
+      "relevantSymbolReferences": [],
+      "relevantExactNamedCalls": []
+    }
+  ],
+  "limits": [
+    "Only ordinary RPC94/29/152 arguments are exported; generic bootstrap consumers are bounded reference evidence.",
+    "Linear register provenance is not full CFG or end-to-end entrypoint/phone execution proof.",
+    "InitGame invocation, server serializer and rendered frame are not observed.",
+    "No raw instructions, code addresses, storage operands, clock-control caller body, Game/VM/network execution or edits."
+  ]
+}

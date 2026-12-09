@@ -1,0 +1,3141 @@
+{
+  "schema": "rrp-frozen-known-source-alpha-census-v1",
+  "headers": [
+    {
+      "input": {
+        "path": "work/engine-late-20261208/lighting/gradient-next/known_gradient_profile.h",
+        "bytes": 1157,
+        "sha256": "1015d8053991d182167eb7e04bae576dadd1d9e81c39ffc169f91bacebc1de08"
+      },
+      "rawStrings": 3,
+      "vertexSources": 2,
+      "fragmentSources": 1,
+      "sources": [
+        {
+          "index": 0,
+          "stage": "vertex",
+          "sourceSHA256": "a580dc219635d27d23545197b3f5c8a99017b850205db7c32119856eede79dd3",
+          "bytes": 374,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=GlobalColor;"
+          ]
+        },
+        {
+          "index": 1,
+          "stage": "fragment",
+          "sourceSHA256": "de6b9d044d821e8a3b2ce0ed6e2897256bb0cf2f07cc11be709b15eff51203ec",
+          "bytes": 137,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 2,
+          "stage": "vertex",
+          "sourceSHA256": "961fd993abbc83fe86f3ba6f0a73b55d2f86559203c57fdd003c8d2024c76613",
+          "bytes": 431,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=GlobalColor;"
+          ]
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "work/engine-late-20261208/lighting/known_profiles.h",
+        "bytes": 22676,
+        "sha256": "8398e4253b04de1dcd1ddaec00f5cd89dcb1032cf1fa3b3eb47286b1ffc667ff"
+      },
+      "rawStrings": 18,
+      "vertexSources": 9,
+      "fragmentSources": 9,
+      "sources": [
+        {
+          "index": 0,
+          "stage": "vertex",
+          "sourceSHA256": "4f2730beda566d5f3b6ef5ae80e1d4c5fa683acaeed86b20cd8f269d5a399551",
+          "bytes": 1480,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 1,
+          "stage": "fragment",
+          "sourceSHA256": "80e3dfefd9a7dfb109ddae6b915351a46dc06f67022f06e7ab3914c35df1292c",
+          "bytes": 360,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 2,
+          "stage": "vertex",
+          "sourceSHA256": "91b7ccaf2d20208de60fd6e770ac7c1cf10c8d30ba9cdf161c1f8553b1e0ab42",
+          "bytes": 1558,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 3,
+          "stage": "fragment",
+          "sourceSHA256": "07162807343534bf68372d6fb143029519b8386ce15f28462b8875484d374343",
+          "bytes": 499,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 4,
+          "stage": "vertex",
+          "sourceSHA256": "2da4e2df365165ad78c34bec03c96fc99677e2d8c5769ac31983d2c7f59563cc",
+          "bytes": 1726,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 5,
+          "stage": "fragment",
+          "sourceSHA256": "f8325a1d152f44682baec434aa22c07cdfb58e74901ff0902538a6826fd7e3dd",
+          "bytes": 579,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 6,
+          "stage": "vertex",
+          "sourceSHA256": "2da4e2df365165ad78c34bec03c96fc99677e2d8c5769ac31983d2c7f59563cc",
+          "bytes": 1726,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 7,
+          "stage": "fragment",
+          "sourceSHA256": "6ef9892c2fd1ab906c5e431b9095a581eb35fdf5bce2ce8ac58980e35022901e",
+          "bytes": 711,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 8,
+          "stage": "vertex",
+          "sourceSHA256": "2da4e2df365165ad78c34bec03c96fc99677e2d8c5769ac31983d2c7f59563cc",
+          "bytes": 1726,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 9,
+          "stage": "fragment",
+          "sourceSHA256": "7bf52294476bfc3c94e3682d0a11c48b5becc00efeea838c71b7e5ef01dd8901",
+          "bytes": 711,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 10,
+          "stage": "vertex",
+          "sourceSHA256": "0503386e77f073b95a3033f21a1d0ca9b535f4a35b9cb8022b5823285d34d606",
+          "bytes": 1866,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 11,
+          "stage": "fragment",
+          "sourceSHA256": "deb67405a48b65c04f7737a37f9faa9acb88ae6a8b60b0f20999bb4cde99cf8b",
+          "bytes": 610,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 12,
+          "stage": "vertex",
+          "sourceSHA256": "6e661438034fe1532ded25a62316d00c2d8a53590f8209a46aeebd913efff83d",
+          "bytes": 2034,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 13,
+          "stage": "fragment",
+          "sourceSHA256": "4820ec326ac0ea00f6753e54fc578da23cd81cadfef85494f13efcfb6a945f7d",
+          "bytes": 690,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 14,
+          "stage": "vertex",
+          "sourceSHA256": "6e661438034fe1532ded25a62316d00c2d8a53590f8209a46aeebd913efff83d",
+          "bytes": 2034,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 15,
+          "stage": "fragment",
+          "sourceSHA256": "274d85337b541c8ef1faae4e2fc7383c04c2f141ce5af1f8032635d277321b95",
+          "bytes": 822,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 16,
+          "stage": "vertex",
+          "sourceSHA256": "6e661438034fe1532ded25a62316d00c2d8a53590f8209a46aeebd913efff83d",
+          "bytes": 2034,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 17,
+          "stage": "fragment",
+          "sourceSHA256": "7ccad1be490ae41589f4340400345b9c9c3d47d754390f2f7b9f303da45d191b",
+          "bytes": 822,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "work/engine-late-20261208/lighting/known_skin_profiles.h",
+        "bytes": 98770,
+        "sha256": "19007578680f256431c4237bf624fccec7fdaa27e98a3e7303aa8b38111c4e67"
+      },
+      "rawStrings": 56,
+      "vertexSources": 28,
+      "fragmentSources": 28,
+      "sources": [
+        {
+          "index": 0,
+          "stage": "vertex",
+          "sourceSHA256": "b4ca3075ad5ab5e2b8c1a64f29805d51402417199ca1a1ab82e836dc125ab0e4",
+          "bytes": 2342,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 1,
+          "stage": "fragment",
+          "sourceSHA256": "80e3dfefd9a7dfb109ddae6b915351a46dc06f67022f06e7ab3914c35df1292c",
+          "bytes": 360,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 2,
+          "stage": "vertex",
+          "sourceSHA256": "0a0414f3248e81b787b1b13632cdee984f87d20dc3b6a8193273afb724c3ea18",
+          "bytes": 2529,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 3,
+          "stage": "fragment",
+          "sourceSHA256": "80e3dfefd9a7dfb109ddae6b915351a46dc06f67022f06e7ab3914c35df1292c",
+          "bytes": 360,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 4,
+          "stage": "vertex",
+          "sourceSHA256": "46096f8e9b8e00362916491d1f5194e6ec600fca8a0f66ca402fcf55fa57c262",
+          "bytes": 2420,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 5,
+          "stage": "fragment",
+          "sourceSHA256": "07162807343534bf68372d6fb143029519b8386ce15f28462b8875484d374343",
+          "bytes": 499,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 6,
+          "stage": "vertex",
+          "sourceSHA256": "c54776227f0e30fa523bd84bd7644302d386d1d04c672590e9bef7198f16cf84",
+          "bytes": 2588,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 7,
+          "stage": "fragment",
+          "sourceSHA256": "f8325a1d152f44682baec434aa22c07cdfb58e74901ff0902538a6826fd7e3dd",
+          "bytes": 579,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 8,
+          "stage": "vertex",
+          "sourceSHA256": "c54776227f0e30fa523bd84bd7644302d386d1d04c672590e9bef7198f16cf84",
+          "bytes": 2588,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 9,
+          "stage": "fragment",
+          "sourceSHA256": "6ef9892c2fd1ab906c5e431b9095a581eb35fdf5bce2ce8ac58980e35022901e",
+          "bytes": 711,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 10,
+          "stage": "vertex",
+          "sourceSHA256": "c54776227f0e30fa523bd84bd7644302d386d1d04c672590e9bef7198f16cf84",
+          "bytes": 2588,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 11,
+          "stage": "fragment",
+          "sourceSHA256": "7bf52294476bfc3c94e3682d0a11c48b5becc00efeea838c71b7e5ef01dd8901",
+          "bytes": 711,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 12,
+          "stage": "vertex",
+          "sourceSHA256": "42457c857cceda60f392c3d6e17361e8baef2a4f8e9e43bb048b81287689888b",
+          "bytes": 2607,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 13,
+          "stage": "fragment",
+          "sourceSHA256": "07162807343534bf68372d6fb143029519b8386ce15f28462b8875484d374343",
+          "bytes": 499,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 14,
+          "stage": "vertex",
+          "sourceSHA256": "77bfaa9f11485614f6f04dbdf33bee46f6debcaa1c05e3792feb40e9a8fb402d",
+          "bytes": 2775,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 15,
+          "stage": "fragment",
+          "sourceSHA256": "f8325a1d152f44682baec434aa22c07cdfb58e74901ff0902538a6826fd7e3dd",
+          "bytes": 579,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 16,
+          "stage": "vertex",
+          "sourceSHA256": "77bfaa9f11485614f6f04dbdf33bee46f6debcaa1c05e3792feb40e9a8fb402d",
+          "bytes": 2775,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 17,
+          "stage": "fragment",
+          "sourceSHA256": "6ef9892c2fd1ab906c5e431b9095a581eb35fdf5bce2ce8ac58980e35022901e",
+          "bytes": 711,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 18,
+          "stage": "vertex",
+          "sourceSHA256": "77bfaa9f11485614f6f04dbdf33bee46f6debcaa1c05e3792feb40e9a8fb402d",
+          "bytes": 2775,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 19,
+          "stage": "fragment",
+          "sourceSHA256": "7bf52294476bfc3c94e3682d0a11c48b5becc00efeea838c71b7e5ef01dd8901",
+          "bytes": 711,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 20,
+          "stage": "vertex",
+          "sourceSHA256": "36af9b15a593d0caffaf0958e92837144c8631f90899819d540a7dfb40e9473a",
+          "bytes": 2650,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 21,
+          "stage": "fragment",
+          "sourceSHA256": "57b92d3dbc71b235f747470abcf7dc4aef4162e4f3f8a73b05922d504511013b",
+          "bytes": 471,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 22,
+          "stage": "vertex",
+          "sourceSHA256": "e26375d75d0b8333c294ab9368e8a8e1cef7825e61e5346664815dc2f5df22d3",
+          "bytes": 2837,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 23,
+          "stage": "fragment",
+          "sourceSHA256": "57b92d3dbc71b235f747470abcf7dc4aef4162e4f3f8a73b05922d504511013b",
+          "bytes": 471,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 24,
+          "stage": "vertex",
+          "sourceSHA256": "727920efad8a07ef64bd9d6d9cd2c6330f4911f90134c149a7575373bc28724f",
+          "bytes": 2728,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 25,
+          "stage": "fragment",
+          "sourceSHA256": "deb67405a48b65c04f7737a37f9faa9acb88ae6a8b60b0f20999bb4cde99cf8b",
+          "bytes": 610,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 26,
+          "stage": "vertex",
+          "sourceSHA256": "5f4253128df66be8cc76c1f052c329bbe24187b1ce4042e74b89dcc80739b50b",
+          "bytes": 2896,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 27,
+          "stage": "fragment",
+          "sourceSHA256": "4820ec326ac0ea00f6753e54fc578da23cd81cadfef85494f13efcfb6a945f7d",
+          "bytes": 690,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 28,
+          "stage": "vertex",
+          "sourceSHA256": "5f4253128df66be8cc76c1f052c329bbe24187b1ce4042e74b89dcc80739b50b",
+          "bytes": 2896,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 29,
+          "stage": "fragment",
+          "sourceSHA256": "274d85337b541c8ef1faae4e2fc7383c04c2f141ce5af1f8032635d277321b95",
+          "bytes": 822,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 30,
+          "stage": "vertex",
+          "sourceSHA256": "5f4253128df66be8cc76c1f052c329bbe24187b1ce4042e74b89dcc80739b50b",
+          "bytes": 2896,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 31,
+          "stage": "fragment",
+          "sourceSHA256": "7ccad1be490ae41589f4340400345b9c9c3d47d754390f2f7b9f303da45d191b",
+          "bytes": 822,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 32,
+          "stage": "vertex",
+          "sourceSHA256": "89898e7401fda7fa5dc3fbdddf3a59ebe8f3bfe665c0e3e85cfafd2f56497a34",
+          "bytes": 2915,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 33,
+          "stage": "fragment",
+          "sourceSHA256": "deb67405a48b65c04f7737a37f9faa9acb88ae6a8b60b0f20999bb4cde99cf8b",
+          "bytes": 610,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 34,
+          "stage": "vertex",
+          "sourceSHA256": "0c240173cf9819a36893407118842ce7cc02ae41779132744821c8bab847c0ab",
+          "bytes": 3083,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 35,
+          "stage": "fragment",
+          "sourceSHA256": "4820ec326ac0ea00f6753e54fc578da23cd81cadfef85494f13efcfb6a945f7d",
+          "bytes": 690,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 36,
+          "stage": "vertex",
+          "sourceSHA256": "0c240173cf9819a36893407118842ce7cc02ae41779132744821c8bab847c0ab",
+          "bytes": 3083,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 37,
+          "stage": "fragment",
+          "sourceSHA256": "274d85337b541c8ef1faae4e2fc7383c04c2f141ce5af1f8032635d277321b95",
+          "bytes": 822,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 38,
+          "stage": "vertex",
+          "sourceSHA256": "0c240173cf9819a36893407118842ce7cc02ae41779132744821c8bab847c0ab",
+          "bytes": 3083,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 39,
+          "stage": "fragment",
+          "sourceSHA256": "7ccad1be490ae41589f4340400345b9c9c3d47d754390f2f7b9f303da45d191b",
+          "bytes": 822,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 40,
+          "stage": "vertex",
+          "sourceSHA256": "42457c857cceda60f392c3d6e17361e8baef2a4f8e9e43bb048b81287689888b",
+          "bytes": 2607,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 41,
+          "stage": "fragment",
+          "sourceSHA256": "3030708bae25d44182bee0b866b16e43686a173e1f97472716df5074d6a53636",
+          "bytes": 564,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 42,
+          "stage": "vertex",
+          "sourceSHA256": "77bfaa9f11485614f6f04dbdf33bee46f6debcaa1c05e3792feb40e9a8fb402d",
+          "bytes": 2775,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 43,
+          "stage": "fragment",
+          "sourceSHA256": "6c711b02c1bfd4723dfaeedf8203d3013e22c2b2c8b44abf2fd9428f099c81c9",
+          "bytes": 644,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 44,
+          "stage": "vertex",
+          "sourceSHA256": "77bfaa9f11485614f6f04dbdf33bee46f6debcaa1c05e3792feb40e9a8fb402d",
+          "bytes": 2775,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 45,
+          "stage": "fragment",
+          "sourceSHA256": "de6ea75373cadc8d02eda44832c8bb3c49effc968ca2d4264233f6973cdc9b52",
+          "bytes": 776,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 46,
+          "stage": "vertex",
+          "sourceSHA256": "77bfaa9f11485614f6f04dbdf33bee46f6debcaa1c05e3792feb40e9a8fb402d",
+          "bytes": 2775,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 47,
+          "stage": "fragment",
+          "sourceSHA256": "e9b9e1f0aad36b9de9383f5b74a5f8007cb51587165c301dd60485007bead401",
+          "bytes": 776,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 48,
+          "stage": "vertex",
+          "sourceSHA256": "89898e7401fda7fa5dc3fbdddf3a59ebe8f3bfe665c0e3e85cfafd2f56497a34",
+          "bytes": 2915,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 49,
+          "stage": "fragment",
+          "sourceSHA256": "4b982403408cf0413fefdb9352c8a6e0c41f1b3c624740eb02e2ddad15099067",
+          "bytes": 675,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 50,
+          "stage": "vertex",
+          "sourceSHA256": "0c240173cf9819a36893407118842ce7cc02ae41779132744821c8bab847c0ab",
+          "bytes": 3083,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 51,
+          "stage": "fragment",
+          "sourceSHA256": "fcecb4c97a4f6abc08b5301d93df85d290aeb373b9e628a5bf5eaf1637895022",
+          "bytes": 755,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 52,
+          "stage": "vertex",
+          "sourceSHA256": "0c240173cf9819a36893407118842ce7cc02ae41779132744821c8bab847c0ab",
+          "bytes": 3083,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 53,
+          "stage": "fragment",
+          "sourceSHA256": "51446679b7217ad37d58f06af710a3914d0edb2d5bbfd607084d17934b427b1a",
+          "bytes": 887,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 54,
+          "stage": "vertex",
+          "sourceSHA256": "0c240173cf9819a36893407118842ce7cc02ae41779132744821c8bab847c0ab",
+          "bytes": 3083,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 55,
+          "stage": "fragment",
+          "sourceSHA256": "0f3ebe2ae1a884b8fbeb455de5f660551a86e14d64a39a8786fa092702ab7f0a",
+          "bytes": 887,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "work/engine-late-20261208/lighting/multi-directional-next/known_multi_profiles.h",
+        "bytes": 54432,
+        "sha256": "78cbdfb8e56cdf947109f1618bd7e86bc8c380b6c52d346abfb870ab099a9da9"
+      },
+      "rawStrings": 40,
+      "vertexSources": 20,
+      "fragmentSources": 20,
+      "sources": [
+        {
+          "index": 0,
+          "stage": "vertex",
+          "sourceSHA256": "91235787ee38bfe80e06527ce252a09933453fe88ef2eebb450bbc18ab2ddecb",
+          "bytes": 1638,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 1,
+          "stage": "fragment",
+          "sourceSHA256": "80e3dfefd9a7dfb109ddae6b915351a46dc06f67022f06e7ab3914c35df1292c",
+          "bytes": 360,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 2,
+          "stage": "vertex",
+          "sourceSHA256": "385d7584fe7067509230352f62e48094292db10ca98a8770e6b4d2e5fcb77835",
+          "bytes": 1716,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 3,
+          "stage": "fragment",
+          "sourceSHA256": "07162807343534bf68372d6fb143029519b8386ce15f28462b8875484d374343",
+          "bytes": 499,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 4,
+          "stage": "vertex",
+          "sourceSHA256": "2c6d58cee0c65c920da8361dadc1140a38f110ab98c6f0751b83f5e01a479953",
+          "bytes": 1884,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 5,
+          "stage": "fragment",
+          "sourceSHA256": "f8325a1d152f44682baec434aa22c07cdfb58e74901ff0902538a6826fd7e3dd",
+          "bytes": 579,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 6,
+          "stage": "vertex",
+          "sourceSHA256": "2c6d58cee0c65c920da8361dadc1140a38f110ab98c6f0751b83f5e01a479953",
+          "bytes": 1884,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 7,
+          "stage": "fragment",
+          "sourceSHA256": "6ef9892c2fd1ab906c5e431b9095a581eb35fdf5bce2ce8ac58980e35022901e",
+          "bytes": 711,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 8,
+          "stage": "vertex",
+          "sourceSHA256": "2c6d58cee0c65c920da8361dadc1140a38f110ab98c6f0751b83f5e01a479953",
+          "bytes": 1884,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 9,
+          "stage": "fragment",
+          "sourceSHA256": "7bf52294476bfc3c94e3682d0a11c48b5becc00efeea838c71b7e5ef01dd8901",
+          "bytes": 711,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 10,
+          "stage": "vertex",
+          "sourceSHA256": "1d6ae4716d8a5e024b83a9376e6aa3d8c4ebf52b833584668cbaa4d04283f070",
+          "bytes": 1796,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 11,
+          "stage": "fragment",
+          "sourceSHA256": "80e3dfefd9a7dfb109ddae6b915351a46dc06f67022f06e7ab3914c35df1292c",
+          "bytes": 360,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 12,
+          "stage": "vertex",
+          "sourceSHA256": "7e7433a0a9f3ab4de68dc550074b0b71c765e242b8917ff348e1e8c2a9aee6f4",
+          "bytes": 1874,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 13,
+          "stage": "fragment",
+          "sourceSHA256": "07162807343534bf68372d6fb143029519b8386ce15f28462b8875484d374343",
+          "bytes": 499,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 14,
+          "stage": "vertex",
+          "sourceSHA256": "24eb78b120550bee52c5e530935153bb7c3fa19e602bdd39599780d9b26e9ea8",
+          "bytes": 2042,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 15,
+          "stage": "fragment",
+          "sourceSHA256": "f8325a1d152f44682baec434aa22c07cdfb58e74901ff0902538a6826fd7e3dd",
+          "bytes": 579,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 16,
+          "stage": "vertex",
+          "sourceSHA256": "24eb78b120550bee52c5e530935153bb7c3fa19e602bdd39599780d9b26e9ea8",
+          "bytes": 2042,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 17,
+          "stage": "fragment",
+          "sourceSHA256": "6ef9892c2fd1ab906c5e431b9095a581eb35fdf5bce2ce8ac58980e35022901e",
+          "bytes": 711,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 18,
+          "stage": "vertex",
+          "sourceSHA256": "24eb78b120550bee52c5e530935153bb7c3fa19e602bdd39599780d9b26e9ea8",
+          "bytes": 2042,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 19,
+          "stage": "fragment",
+          "sourceSHA256": "7bf52294476bfc3c94e3682d0a11c48b5becc00efeea838c71b7e5ef01dd8901",
+          "bytes": 711,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 20,
+          "stage": "vertex",
+          "sourceSHA256": "c4810fed208e617180390a01e3fdb822ad662b9a9321046bc123a0afa4eec48b",
+          "bytes": 1946,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 21,
+          "stage": "fragment",
+          "sourceSHA256": "57b92d3dbc71b235f747470abcf7dc4aef4162e4f3f8a73b05922d504511013b",
+          "bytes": 471,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 22,
+          "stage": "vertex",
+          "sourceSHA256": "dea5e7f37fc1f80d4e32d3e045417baee54330b633253a18b6fe34c2aa636d62",
+          "bytes": 2024,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 23,
+          "stage": "fragment",
+          "sourceSHA256": "deb67405a48b65c04f7737a37f9faa9acb88ae6a8b60b0f20999bb4cde99cf8b",
+          "bytes": 610,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 24,
+          "stage": "vertex",
+          "sourceSHA256": "653af187c729da7c3d5749c959aabbd57ec62baeb70560e2e38c9401f1299933",
+          "bytes": 2192,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 25,
+          "stage": "fragment",
+          "sourceSHA256": "4820ec326ac0ea00f6753e54fc578da23cd81cadfef85494f13efcfb6a945f7d",
+          "bytes": 690,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 26,
+          "stage": "vertex",
+          "sourceSHA256": "653af187c729da7c3d5749c959aabbd57ec62baeb70560e2e38c9401f1299933",
+          "bytes": 2192,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 27,
+          "stage": "fragment",
+          "sourceSHA256": "274d85337b541c8ef1faae4e2fc7383c04c2f141ce5af1f8032635d277321b95",
+          "bytes": 822,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 28,
+          "stage": "vertex",
+          "sourceSHA256": "653af187c729da7c3d5749c959aabbd57ec62baeb70560e2e38c9401f1299933",
+          "bytes": 2192,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 29,
+          "stage": "fragment",
+          "sourceSHA256": "7ccad1be490ae41589f4340400345b9c9c3d47d754390f2f7b9f303da45d191b",
+          "bytes": 822,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 30,
+          "stage": "vertex",
+          "sourceSHA256": "c331d8348a56e820ecc20cb9781d4f23a8163e8727015cb80a4a7d11d3206d6f",
+          "bytes": 2104,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 31,
+          "stage": "fragment",
+          "sourceSHA256": "57b92d3dbc71b235f747470abcf7dc4aef4162e4f3f8a73b05922d504511013b",
+          "bytes": 471,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 32,
+          "stage": "vertex",
+          "sourceSHA256": "5edcf5c86f1f074f1198a80a94875a4fd25219c377414fbdc20aaf713c759424",
+          "bytes": 2182,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 33,
+          "stage": "fragment",
+          "sourceSHA256": "deb67405a48b65c04f7737a37f9faa9acb88ae6a8b60b0f20999bb4cde99cf8b",
+          "bytes": 610,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 34,
+          "stage": "vertex",
+          "sourceSHA256": "654d48175f404ffecaa18021e28bc119c686d630804427376f251670a37e6ee9",
+          "bytes": 2350,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 35,
+          "stage": "fragment",
+          "sourceSHA256": "4820ec326ac0ea00f6753e54fc578da23cd81cadfef85494f13efcfb6a945f7d",
+          "bytes": 690,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 36,
+          "stage": "vertex",
+          "sourceSHA256": "654d48175f404ffecaa18021e28bc119c686d630804427376f251670a37e6ee9",
+          "bytes": 2350,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 37,
+          "stage": "fragment",
+          "sourceSHA256": "274d85337b541c8ef1faae4e2fc7383c04c2f141ce5af1f8032635d277321b95",
+          "bytes": 822,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 38,
+          "stage": "vertex",
+          "sourceSHA256": "654d48175f404ffecaa18021e28bc119c686d630804427376f251670a37e6ee9",
+          "bytes": 2350,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 39,
+          "stage": "fragment",
+          "sourceSHA256": "7ccad1be490ae41589f4340400345b9c9c3d47d754390f2f7b9f303da45d191b",
+          "bytes": 822,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "work/engine-late-20261208/lighting/skinned-multi/known_skinned_multi_profiles.h",
+        "bytes": 210584,
+        "sha256": "a27653f295666a35b7342288530fe0df369c7364cad0f3a4960f900e3d00cdae"
+      },
+      "rawStrings": 112,
+      "vertexSources": 56,
+      "fragmentSources": 56,
+      "sources": [
+        {
+          "index": 0,
+          "stage": "vertex",
+          "sourceSHA256": "df37df087a2c5831dd268148e844a18a6d873af2e132a958df2903405f099720",
+          "bytes": 2500,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 1,
+          "stage": "fragment",
+          "sourceSHA256": "80e3dfefd9a7dfb109ddae6b915351a46dc06f67022f06e7ab3914c35df1292c",
+          "bytes": 360,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 2,
+          "stage": "vertex",
+          "sourceSHA256": "7d247c83a91e8ba1e3ed7fe4e3fc7d3b1176ddacd91080903021c72a1dfe32f1",
+          "bytes": 2658,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 3,
+          "stage": "fragment",
+          "sourceSHA256": "80e3dfefd9a7dfb109ddae6b915351a46dc06f67022f06e7ab3914c35df1292c",
+          "bytes": 360,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 4,
+          "stage": "vertex",
+          "sourceSHA256": "9bc99d40106cf58ed226d0192960e96daa47892f5a9c1f43f606903c697b08db",
+          "bytes": 2687,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 5,
+          "stage": "fragment",
+          "sourceSHA256": "80e3dfefd9a7dfb109ddae6b915351a46dc06f67022f06e7ab3914c35df1292c",
+          "bytes": 360,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 6,
+          "stage": "vertex",
+          "sourceSHA256": "61df0bbf943407c9fc5bf2c338f07768ad9869e54901148bc5ae6c0c1b8f95e5",
+          "bytes": 2845,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 7,
+          "stage": "fragment",
+          "sourceSHA256": "80e3dfefd9a7dfb109ddae6b915351a46dc06f67022f06e7ab3914c35df1292c",
+          "bytes": 360,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 8,
+          "stage": "vertex",
+          "sourceSHA256": "beda6303e8fad8419ae1989a0d2541576841a3eebf433aff0da152373226a8d8",
+          "bytes": 2578,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 9,
+          "stage": "fragment",
+          "sourceSHA256": "07162807343534bf68372d6fb143029519b8386ce15f28462b8875484d374343",
+          "bytes": 499,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 10,
+          "stage": "vertex",
+          "sourceSHA256": "59ac4aacd85af7fbfb05588fb502642f3944f167ae980bdfceb6f80590fa2c72",
+          "bytes": 2746,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 11,
+          "stage": "fragment",
+          "sourceSHA256": "f8325a1d152f44682baec434aa22c07cdfb58e74901ff0902538a6826fd7e3dd",
+          "bytes": 579,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 12,
+          "stage": "vertex",
+          "sourceSHA256": "59ac4aacd85af7fbfb05588fb502642f3944f167ae980bdfceb6f80590fa2c72",
+          "bytes": 2746,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 13,
+          "stage": "fragment",
+          "sourceSHA256": "6ef9892c2fd1ab906c5e431b9095a581eb35fdf5bce2ce8ac58980e35022901e",
+          "bytes": 711,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 14,
+          "stage": "vertex",
+          "sourceSHA256": "59ac4aacd85af7fbfb05588fb502642f3944f167ae980bdfceb6f80590fa2c72",
+          "bytes": 2746,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 15,
+          "stage": "fragment",
+          "sourceSHA256": "7bf52294476bfc3c94e3682d0a11c48b5becc00efeea838c71b7e5ef01dd8901",
+          "bytes": 711,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 16,
+          "stage": "vertex",
+          "sourceSHA256": "cef634baffc08aef7ca8a4ae964c71db0eda2e8f3d535402e2ed49b8a9ebaa5f",
+          "bytes": 2736,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 17,
+          "stage": "fragment",
+          "sourceSHA256": "07162807343534bf68372d6fb143029519b8386ce15f28462b8875484d374343",
+          "bytes": 499,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 18,
+          "stage": "vertex",
+          "sourceSHA256": "13a35f2b448122965545109d4ca3f4faa3b9120344ac0c1d9f3c69d503c98ffd",
+          "bytes": 2904,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 19,
+          "stage": "fragment",
+          "sourceSHA256": "f8325a1d152f44682baec434aa22c07cdfb58e74901ff0902538a6826fd7e3dd",
+          "bytes": 579,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 20,
+          "stage": "vertex",
+          "sourceSHA256": "13a35f2b448122965545109d4ca3f4faa3b9120344ac0c1d9f3c69d503c98ffd",
+          "bytes": 2904,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 21,
+          "stage": "fragment",
+          "sourceSHA256": "6ef9892c2fd1ab906c5e431b9095a581eb35fdf5bce2ce8ac58980e35022901e",
+          "bytes": 711,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 22,
+          "stage": "vertex",
+          "sourceSHA256": "13a35f2b448122965545109d4ca3f4faa3b9120344ac0c1d9f3c69d503c98ffd",
+          "bytes": 2904,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 23,
+          "stage": "fragment",
+          "sourceSHA256": "7bf52294476bfc3c94e3682d0a11c48b5becc00efeea838c71b7e5ef01dd8901",
+          "bytes": 711,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 24,
+          "stage": "vertex",
+          "sourceSHA256": "e33c599365d193a795172c7452402df57eef87af11b8911141aeeef3be9fd8f9",
+          "bytes": 2765,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 25,
+          "stage": "fragment",
+          "sourceSHA256": "07162807343534bf68372d6fb143029519b8386ce15f28462b8875484d374343",
+          "bytes": 499,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 26,
+          "stage": "vertex",
+          "sourceSHA256": "4e910a7b7abf93db9794d165201fc6fb18f695947b19715e57e14aae77332aa8",
+          "bytes": 2933,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 27,
+          "stage": "fragment",
+          "sourceSHA256": "f8325a1d152f44682baec434aa22c07cdfb58e74901ff0902538a6826fd7e3dd",
+          "bytes": 579,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 28,
+          "stage": "vertex",
+          "sourceSHA256": "4e910a7b7abf93db9794d165201fc6fb18f695947b19715e57e14aae77332aa8",
+          "bytes": 2933,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 29,
+          "stage": "fragment",
+          "sourceSHA256": "6ef9892c2fd1ab906c5e431b9095a581eb35fdf5bce2ce8ac58980e35022901e",
+          "bytes": 711,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 30,
+          "stage": "vertex",
+          "sourceSHA256": "4e910a7b7abf93db9794d165201fc6fb18f695947b19715e57e14aae77332aa8",
+          "bytes": 2933,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 31,
+          "stage": "fragment",
+          "sourceSHA256": "7bf52294476bfc3c94e3682d0a11c48b5becc00efeea838c71b7e5ef01dd8901",
+          "bytes": 711,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 32,
+          "stage": "vertex",
+          "sourceSHA256": "172f6417a5ae628e8eb76fe46533236b1edaf95b0a3f5f2de4b476286c0a44ed",
+          "bytes": 2923,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 33,
+          "stage": "fragment",
+          "sourceSHA256": "07162807343534bf68372d6fb143029519b8386ce15f28462b8875484d374343",
+          "bytes": 499,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 34,
+          "stage": "vertex",
+          "sourceSHA256": "b38051956720ed0a590e26790d2d0feec5486c6cfdbbe1bade2d89ecfbea0a41",
+          "bytes": 3091,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 35,
+          "stage": "fragment",
+          "sourceSHA256": "f8325a1d152f44682baec434aa22c07cdfb58e74901ff0902538a6826fd7e3dd",
+          "bytes": 579,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 36,
+          "stage": "vertex",
+          "sourceSHA256": "b38051956720ed0a590e26790d2d0feec5486c6cfdbbe1bade2d89ecfbea0a41",
+          "bytes": 3091,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 37,
+          "stage": "fragment",
+          "sourceSHA256": "6ef9892c2fd1ab906c5e431b9095a581eb35fdf5bce2ce8ac58980e35022901e",
+          "bytes": 711,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 38,
+          "stage": "vertex",
+          "sourceSHA256": "b38051956720ed0a590e26790d2d0feec5486c6cfdbbe1bade2d89ecfbea0a41",
+          "bytes": 3091,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 39,
+          "stage": "fragment",
+          "sourceSHA256": "7bf52294476bfc3c94e3682d0a11c48b5becc00efeea838c71b7e5ef01dd8901",
+          "bytes": 711,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 40,
+          "stage": "vertex",
+          "sourceSHA256": "1666aa014d65b326ef8fbffc19e421d4542e3884f60a3980bb84c53d6444fe34",
+          "bytes": 2808,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 41,
+          "stage": "fragment",
+          "sourceSHA256": "57b92d3dbc71b235f747470abcf7dc4aef4162e4f3f8a73b05922d504511013b",
+          "bytes": 471,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 42,
+          "stage": "vertex",
+          "sourceSHA256": "27e9063b215b931ba4373759ada3e802ee730c0e7e45a45402f2de121f175e50",
+          "bytes": 2966,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 43,
+          "stage": "fragment",
+          "sourceSHA256": "57b92d3dbc71b235f747470abcf7dc4aef4162e4f3f8a73b05922d504511013b",
+          "bytes": 471,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 44,
+          "stage": "vertex",
+          "sourceSHA256": "fc45d2ce26130a6453cad9a0bd39a0843da7b23b79b5958f19526dece92ff626",
+          "bytes": 2995,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 45,
+          "stage": "fragment",
+          "sourceSHA256": "57b92d3dbc71b235f747470abcf7dc4aef4162e4f3f8a73b05922d504511013b",
+          "bytes": 471,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 46,
+          "stage": "vertex",
+          "sourceSHA256": "4f98c37be2d657cc4904f3859bd181b96517614181f43227c4a662bad4b91918",
+          "bytes": 3153,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 47,
+          "stage": "fragment",
+          "sourceSHA256": "57b92d3dbc71b235f747470abcf7dc4aef4162e4f3f8a73b05922d504511013b",
+          "bytes": 471,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 48,
+          "stage": "vertex",
+          "sourceSHA256": "635df0281de7d0e24163dfe209545896ed6b816270ba07d264633824bb622d9d",
+          "bytes": 2886,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 49,
+          "stage": "fragment",
+          "sourceSHA256": "deb67405a48b65c04f7737a37f9faa9acb88ae6a8b60b0f20999bb4cde99cf8b",
+          "bytes": 610,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 50,
+          "stage": "vertex",
+          "sourceSHA256": "94b59c00306c10c01221db2c2314169cc6925250c209f2939c8375797a2607b9",
+          "bytes": 3054,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 51,
+          "stage": "fragment",
+          "sourceSHA256": "4820ec326ac0ea00f6753e54fc578da23cd81cadfef85494f13efcfb6a945f7d",
+          "bytes": 690,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 52,
+          "stage": "vertex",
+          "sourceSHA256": "94b59c00306c10c01221db2c2314169cc6925250c209f2939c8375797a2607b9",
+          "bytes": 3054,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 53,
+          "stage": "fragment",
+          "sourceSHA256": "274d85337b541c8ef1faae4e2fc7383c04c2f141ce5af1f8032635d277321b95",
+          "bytes": 822,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 54,
+          "stage": "vertex",
+          "sourceSHA256": "94b59c00306c10c01221db2c2314169cc6925250c209f2939c8375797a2607b9",
+          "bytes": 3054,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 55,
+          "stage": "fragment",
+          "sourceSHA256": "7ccad1be490ae41589f4340400345b9c9c3d47d754390f2f7b9f303da45d191b",
+          "bytes": 822,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 56,
+          "stage": "vertex",
+          "sourceSHA256": "4c49a4763d2b48efff16c772b453d36e8a676e9270cf76457a3a5322d60d2fca",
+          "bytes": 3044,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 57,
+          "stage": "fragment",
+          "sourceSHA256": "deb67405a48b65c04f7737a37f9faa9acb88ae6a8b60b0f20999bb4cde99cf8b",
+          "bytes": 610,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 58,
+          "stage": "vertex",
+          "sourceSHA256": "219037af8f5c1880fb56bb94887b700cad28a4bbef7e12f4ab24bc8c4363491a",
+          "bytes": 3212,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 59,
+          "stage": "fragment",
+          "sourceSHA256": "4820ec326ac0ea00f6753e54fc578da23cd81cadfef85494f13efcfb6a945f7d",
+          "bytes": 690,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 60,
+          "stage": "vertex",
+          "sourceSHA256": "219037af8f5c1880fb56bb94887b700cad28a4bbef7e12f4ab24bc8c4363491a",
+          "bytes": 3212,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 61,
+          "stage": "fragment",
+          "sourceSHA256": "274d85337b541c8ef1faae4e2fc7383c04c2f141ce5af1f8032635d277321b95",
+          "bytes": 822,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 62,
+          "stage": "vertex",
+          "sourceSHA256": "219037af8f5c1880fb56bb94887b700cad28a4bbef7e12f4ab24bc8c4363491a",
+          "bytes": 3212,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 63,
+          "stage": "fragment",
+          "sourceSHA256": "7ccad1be490ae41589f4340400345b9c9c3d47d754390f2f7b9f303da45d191b",
+          "bytes": 822,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 64,
+          "stage": "vertex",
+          "sourceSHA256": "1ad1ff786199fe66db3f048ee7fa77335788f75a0897eb739c5af9da37ef97e8",
+          "bytes": 3073,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 65,
+          "stage": "fragment",
+          "sourceSHA256": "deb67405a48b65c04f7737a37f9faa9acb88ae6a8b60b0f20999bb4cde99cf8b",
+          "bytes": 610,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 66,
+          "stage": "vertex",
+          "sourceSHA256": "061ca2efc4ee3c8018c8e85f0064622a667f3421ab694ab3db5075939f9a2232",
+          "bytes": 3241,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 67,
+          "stage": "fragment",
+          "sourceSHA256": "4820ec326ac0ea00f6753e54fc578da23cd81cadfef85494f13efcfb6a945f7d",
+          "bytes": 690,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 68,
+          "stage": "vertex",
+          "sourceSHA256": "061ca2efc4ee3c8018c8e85f0064622a667f3421ab694ab3db5075939f9a2232",
+          "bytes": 3241,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 69,
+          "stage": "fragment",
+          "sourceSHA256": "274d85337b541c8ef1faae4e2fc7383c04c2f141ce5af1f8032635d277321b95",
+          "bytes": 822,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 70,
+          "stage": "vertex",
+          "sourceSHA256": "061ca2efc4ee3c8018c8e85f0064622a667f3421ab694ab3db5075939f9a2232",
+          "bytes": 3241,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 71,
+          "stage": "fragment",
+          "sourceSHA256": "7ccad1be490ae41589f4340400345b9c9c3d47d754390f2f7b9f303da45d191b",
+          "bytes": 822,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 72,
+          "stage": "vertex",
+          "sourceSHA256": "6dc64a4a79f985396fcf91bd76e82d4372e5c0c85ce55eeb4badfe56863c405c",
+          "bytes": 3231,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 73,
+          "stage": "fragment",
+          "sourceSHA256": "deb67405a48b65c04f7737a37f9faa9acb88ae6a8b60b0f20999bb4cde99cf8b",
+          "bytes": 610,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 74,
+          "stage": "vertex",
+          "sourceSHA256": "f1da553236c842c766bd542df5ce8cbf4f5e5730af923b12935a3dd395daa3a8",
+          "bytes": 3399,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 75,
+          "stage": "fragment",
+          "sourceSHA256": "4820ec326ac0ea00f6753e54fc578da23cd81cadfef85494f13efcfb6a945f7d",
+          "bytes": 690,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 76,
+          "stage": "vertex",
+          "sourceSHA256": "f1da553236c842c766bd542df5ce8cbf4f5e5730af923b12935a3dd395daa3a8",
+          "bytes": 3399,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 77,
+          "stage": "fragment",
+          "sourceSHA256": "274d85337b541c8ef1faae4e2fc7383c04c2f141ce5af1f8032635d277321b95",
+          "bytes": 822,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 78,
+          "stage": "vertex",
+          "sourceSHA256": "f1da553236c842c766bd542df5ce8cbf4f5e5730af923b12935a3dd395daa3a8",
+          "bytes": 3399,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 79,
+          "stage": "fragment",
+          "sourceSHA256": "7ccad1be490ae41589f4340400345b9c9c3d47d754390f2f7b9f303da45d191b",
+          "bytes": 822,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 80,
+          "stage": "vertex",
+          "sourceSHA256": "e33c599365d193a795172c7452402df57eef87af11b8911141aeeef3be9fd8f9",
+          "bytes": 2765,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 81,
+          "stage": "fragment",
+          "sourceSHA256": "3030708bae25d44182bee0b866b16e43686a173e1f97472716df5074d6a53636",
+          "bytes": 564,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 82,
+          "stage": "vertex",
+          "sourceSHA256": "4e910a7b7abf93db9794d165201fc6fb18f695947b19715e57e14aae77332aa8",
+          "bytes": 2933,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 83,
+          "stage": "fragment",
+          "sourceSHA256": "6c711b02c1bfd4723dfaeedf8203d3013e22c2b2c8b44abf2fd9428f099c81c9",
+          "bytes": 644,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 84,
+          "stage": "vertex",
+          "sourceSHA256": "4e910a7b7abf93db9794d165201fc6fb18f695947b19715e57e14aae77332aa8",
+          "bytes": 2933,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 85,
+          "stage": "fragment",
+          "sourceSHA256": "de6ea75373cadc8d02eda44832c8bb3c49effc968ca2d4264233f6973cdc9b52",
+          "bytes": 776,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 86,
+          "stage": "vertex",
+          "sourceSHA256": "4e910a7b7abf93db9794d165201fc6fb18f695947b19715e57e14aae77332aa8",
+          "bytes": 2933,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 87,
+          "stage": "fragment",
+          "sourceSHA256": "e9b9e1f0aad36b9de9383f5b74a5f8007cb51587165c301dd60485007bead401",
+          "bytes": 776,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 88,
+          "stage": "vertex",
+          "sourceSHA256": "172f6417a5ae628e8eb76fe46533236b1edaf95b0a3f5f2de4b476286c0a44ed",
+          "bytes": 2923,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 89,
+          "stage": "fragment",
+          "sourceSHA256": "3030708bae25d44182bee0b866b16e43686a173e1f97472716df5074d6a53636",
+          "bytes": 564,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 90,
+          "stage": "vertex",
+          "sourceSHA256": "b38051956720ed0a590e26790d2d0feec5486c6cfdbbe1bade2d89ecfbea0a41",
+          "bytes": 3091,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 91,
+          "stage": "fragment",
+          "sourceSHA256": "6c711b02c1bfd4723dfaeedf8203d3013e22c2b2c8b44abf2fd9428f099c81c9",
+          "bytes": 644,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 92,
+          "stage": "vertex",
+          "sourceSHA256": "b38051956720ed0a590e26790d2d0feec5486c6cfdbbe1bade2d89ecfbea0a41",
+          "bytes": 3091,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 93,
+          "stage": "fragment",
+          "sourceSHA256": "de6ea75373cadc8d02eda44832c8bb3c49effc968ca2d4264233f6973cdc9b52",
+          "bytes": 776,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 94,
+          "stage": "vertex",
+          "sourceSHA256": "b38051956720ed0a590e26790d2d0feec5486c6cfdbbe1bade2d89ecfbea0a41",
+          "bytes": 3091,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 95,
+          "stage": "fragment",
+          "sourceSHA256": "e9b9e1f0aad36b9de9383f5b74a5f8007cb51587165c301dd60485007bead401",
+          "bytes": 776,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 96,
+          "stage": "vertex",
+          "sourceSHA256": "1ad1ff786199fe66db3f048ee7fa77335788f75a0897eb739c5af9da37ef97e8",
+          "bytes": 3073,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 97,
+          "stage": "fragment",
+          "sourceSHA256": "4b982403408cf0413fefdb9352c8a6e0c41f1b3c624740eb02e2ddad15099067",
+          "bytes": 675,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 98,
+          "stage": "vertex",
+          "sourceSHA256": "061ca2efc4ee3c8018c8e85f0064622a667f3421ab694ab3db5075939f9a2232",
+          "bytes": 3241,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 99,
+          "stage": "fragment",
+          "sourceSHA256": "fcecb4c97a4f6abc08b5301d93df85d290aeb373b9e628a5bf5eaf1637895022",
+          "bytes": 755,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 100,
+          "stage": "vertex",
+          "sourceSHA256": "061ca2efc4ee3c8018c8e85f0064622a667f3421ab694ab3db5075939f9a2232",
+          "bytes": 3241,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 101,
+          "stage": "fragment",
+          "sourceSHA256": "51446679b7217ad37d58f06af710a3914d0edb2d5bbfd607084d17934b427b1a",
+          "bytes": 887,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 102,
+          "stage": "vertex",
+          "sourceSHA256": "061ca2efc4ee3c8018c8e85f0064622a667f3421ab694ab3db5075939f9a2232",
+          "bytes": 3241,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 103,
+          "stage": "fragment",
+          "sourceSHA256": "0f3ebe2ae1a884b8fbeb455de5f660551a86e14d64a39a8786fa092702ab7f0a",
+          "bytes": 887,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 104,
+          "stage": "vertex",
+          "sourceSHA256": "6dc64a4a79f985396fcf91bd76e82d4372e5c0c85ce55eeb4badfe56863c405c",
+          "bytes": 3231,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=clamp(Out_Color,0.0,1.0);"
+          ]
+        },
+        {
+          "index": 105,
+          "stage": "fragment",
+          "sourceSHA256": "4b982403408cf0413fefdb9352c8a6e0c41f1b3c624740eb02e2ddad15099067",
+          "bytes": 675,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 106,
+          "stage": "vertex",
+          "sourceSHA256": "f1da553236c842c766bd542df5ce8cbf4f5e5730af923b12935a3dd395daa3a8",
+          "bytes": 3399,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 107,
+          "stage": "fragment",
+          "sourceSHA256": "fcecb4c97a4f6abc08b5301d93df85d290aeb373b9e628a5bf5eaf1637895022",
+          "bytes": 755,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 108,
+          "stage": "vertex",
+          "sourceSHA256": "f1da553236c842c766bd542df5ce8cbf4f5e5730af923b12935a3dd395daa3a8",
+          "bytes": 3399,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 109,
+          "stage": "fragment",
+          "sourceSHA256": "51446679b7217ad37d58f06af710a3914d0edb2d5bbfd607084d17934b427b1a",
+          "bytes": 887,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        },
+        {
+          "index": 110,
+          "stage": "vertex",
+          "sourceSHA256": "f1da553236c842c766bd542df5ce8cbf4f5e5730af923b12935a3dd395daa3a8",
+          "bytes": 3399,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": true,
+          "hasAlphaModulate": false,
+          "alphaRelevantStatements": [
+            "Out_Color=vec4(ambEmissLight+diffColor,MaterialAmbient.w*GlobalColor.w);",
+            "Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));"
+          ]
+        },
+        {
+          "index": 111,
+          "stage": "fragment",
+          "sourceSHA256": "0f3ebe2ae1a884b8fbeb455de5f660551a86e14d64a39a8786fa092702ab7f0a",
+          "bytes": 887,
+          "hasDiscard": false,
+          "hasGlobalColorAttribute": false,
+          "hasAlphaModulate": true,
+          "alphaRelevantStatements": [
+            "fcolor=diffuseColor;",
+            "fcolor*=Out_Color;",
+            "gl_FragColor=fcolor;"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Text census of exact frozen profile literals, not final dynamic shader selection.",
+    "No discard in these profile literals does not prove that native/MP builders lack alpha-test variants; the separate alpha-only builder census covers a controlled case.",
+    "Alpha equations are reported only where explicitly present; GlobalColor attribute presence does not identify a real bound vertex array or default value."
+  ]
+}

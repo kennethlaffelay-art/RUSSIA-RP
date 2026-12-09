@@ -1,0 +1,63 @@
+{
+  "schema": "rrp-alpha-cutout-output-preservation-v1",
+  "status": "passed",
+  "ABI": "arm64-v8a",
+  "MPSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+  "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+  "cases": [
+    {
+      "flags": "0x243",
+      "fixtureGameQuality": 0,
+      "fragmentUnchanged": true,
+      "fragmentSHA256": "9ac3466ca1d19df838b90249f78df17f9c56b969ec79d1f5e1eda3aaf85905b6",
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;/*ATBEGIN*/if (gl_FragColor.a < 0.5) { discard; }gl_FragColor.a = Out_Color.a;/*ATEND*/}",
+      "allocations": []
+    },
+    {
+      "flags": "0x243",
+      "fixtureGameQuality": 1,
+      "fragmentUnchanged": true,
+      "fragmentSHA256": "9ac3466ca1d19df838b90249f78df17f9c56b969ec79d1f5e1eda3aaf85905b6",
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;/*ATBEGIN*/if (gl_FragColor.a < 0.5) { discard; }gl_FragColor.a = Out_Color.a;/*ATEND*/}",
+      "allocations": []
+    },
+    {
+      "flags": "0x243",
+      "fixtureGameQuality": 2,
+      "fragmentUnchanged": true,
+      "fragmentSHA256": "9ac3466ca1d19df838b90249f78df17f9c56b969ec79d1f5e1eda3aaf85905b6",
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;/*ATBEGIN*/if (gl_FragColor.a < 0.5) { discard; }gl_FragColor.a = Out_Color.a;/*ATEND*/}",
+      "allocations": []
+    },
+    {
+      "flags": "0x243",
+      "fixtureGameQuality": 3,
+      "fragmentUnchanged": true,
+      "fragmentSHA256": "9ac3466ca1d19df838b90249f78df17f9c56b969ec79d1f5e1eda3aaf85905b6",
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;/*ATBEGIN*/if (gl_FragColor.a < 0.5) { discard; }gl_FragColor.a = Out_Color.a;/*ATEND*/}",
+      "allocations": []
+    }
+  ],
+  "collectorOrigins": [
+    {
+      "path": "work/render-upgrade-20261207/materials/capture_builders.py",
+      "bytes": 6373,
+      "sha256": "4dba39aadd9d67adf646b8caf163403227bd8932dcbadf8072863e912f098bcc"
+    },
+    {
+      "path": "work/render-upgrade-20261207/materials/capture_final_sources.py",
+      "bytes": 4607,
+      "sha256": "cc73e40263630da3748fcb6e73cd6a1ca9bbfad40cb0663d6800a69889544484"
+    }
+  ],
+  "source": {
+    "path": "work/project-study-20261209/study/engine/alpha-contract/capture_bit9_final.py",
+    "bytes": 2061,
+    "sha256": "641e58ab2fc4b1a437b6e8d185358fcd91f0c67e06af2f1136da44a8e3fbf5a7"
+  },
+  "nativeHostOrGameOrGLExecuted": false,
+  "limits": [
+    "Original MP builder plus current Game pre-existing source rewriter only, before final compile/link and owned candidate.",
+    "Bounded collectors and allocations are explicit models; quality is a controlled input. Physical pipeline/material flag selection remains unknown."
+  ]
+}

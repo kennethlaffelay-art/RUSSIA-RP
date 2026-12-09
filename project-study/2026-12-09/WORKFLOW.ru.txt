@@ -93,6 +93,11 @@ consumer, текущий EGL context, render target и время жизни р�
 также ветку 3. Фактический игровой context на телефоне здесь не измерен.
 Выбор EGL-конфигурации и framebuffer тоже требует собственной проверки.
 Материалы: study/engine/context-bootstrap и study/engine/render-stage.
+В закреплённом librrprender уже есть source путь linear bloom/detail с RGBA8-LDR
+capture и optional half-float intermediates. Его Session отдельно хранит context,
+display и owner thread. Это не добавляет scene HDR диапазон к захваченному LDR
+и не подтверждает, что pipeline вызывается Game. Подробности и точная связь
+двух APK members с исходником: study/engine/color-space/GUIDE.ru.txt.
 Если планируется полная замена основы на reVC, сначала использовать карту
 study/engine/revc-compatibility: там разобраны различия bootstrap, данных
 и нативных связей. Улучшение рендера в нынешнем Game и перенос на другую
@@ -106,6 +111,24 @@ study/engine/revc-compatibility: там разобраны различия boot
 перед setter. Для освещения отдельно учитывать nonuniform scale, shear,
 отражение и нулевой масштаб: normal-contract показывает условия на CPU
 геометрии, сохраняя различие между математикой и конкретным draw в игре.
+
+Material alpha и alpha текстуры проверять отдельно от blending, cutout, depth
+и сортировки. В точных native генераторах paths0x43 и0x243 отличаются не только
+порогом0.2/0.5: второй заменяет surviving alpha на Out_Color.a. Это важно при
+переносе стекла и масок; выбранные runtime flags здесь неизвестны. Подробности:
+study/engine/alpha-contract/GUIDE.ru.txt. Эти fragment paths не описывают
+автоматически конечный candidate после существующих source adapters.
+
+Время и погоду нового эффекта связывать с серверным default, персональным
+override, клиентским cache и native состоянием кадра. Они имеют разных владельцев.
+Час0..23 не является timecycle slot0..7. Небо использует собственные anchor
+times и имена ресурсов. Начальные ELF flags не являются phone state:
+study/integration/world-environment/GUIDE.ru.txt.
+
+Для картинок моделей различать request/cache, snapshot camera, depth raster,
+RQ readback и Java bitmap. Проверенный width-only depth-cache contract не
+доказывает crash; реальная совместимость размеров/FBO и ориентация RGBA требуют
+игровой проверки. Источник: study/ui/snapshot-render/GUIDE.ru.txt.
 
 6. Разделять результаты проверок
 

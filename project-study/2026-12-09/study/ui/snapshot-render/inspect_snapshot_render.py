@@ -10,7 +10,7 @@ q=load('rrp_snapshot_native_reader',OUT.parent/'native-ui-thread/inspect_native_
 a=load('rrp_snapshot_native_annotations',OUT.parent/'bootstrap/annotate_bootstrap.py')
 def sha(b):return hashlib.sha256(b).hexdigest()
 EXACT=('_Z23ModelInfoCreateInstancei','_Z19RenderClumpOrAtomicm','_Z20DestroyAtomicOrClumpm','_Z12RenderEntityP10CEntityGTA','_Z10IsPedModelj','_ZN12CVehiclePool3NewEP12_NEW_VEHICLE','_ZN12CVehiclePool6DeleteEt','_ZN10CPlayerPedC1Eiiffff','_ZN10CPlayerPedC2Eiiffff','Java_com_wn_blackrussia_game_ui_util_EntitySnaps_nativeIsModelAvailable')
-GAME_EXACT=('_ZN18CVisibilityPlugins19SetRenderWareCameraEP8RwCamera','_Z12DefinedStatev','_Z14DefinedState2dv','_Z13RwCameraClearP8RwCameraP6RwRGBAi','_Z17RwCameraEndUpdateP8RwCamera','_Z19RwCameraBeginUpdateP8RwCamera','_Z15RwTextureCreateP8RwRaster','_Z16RwTextureSetNameP9RwTexturePKc','_ZN14RQRenderTarget6SelectEPS_b','_Z16emu_glReadPixelsiiiijjPv','_Z13RpClumpRenderP7RpClump','_ZN9CRenderer16RenderOneNonRoadEP7CEntity','_Z23RQ_Command_rqReadPixelsRPc','_ZN11RenderQueueC1Ev','_ZN11RenderQueue7ProcessEv')
+GAME_EXACT=('_ZN18CVisibilityPlugins19SetRenderWareCameraEP8RwCamera','_Z12DefinedStatev','_Z14DefinedState2dv','_Z13RwCameraClearP8RwCameraP6RwRGBAi','_Z17RwCameraEndUpdateP8RwCamera','_Z19RwCameraBeginUpdateP8RwCamera','_Z15RwTextureCreateP8RwRaster','_Z16RwTextureSetNameP9RwTexturePKc','_ZN14RQRenderTarget6SelectEPS_b','_Z16emu_glReadPixelsiiiijjPv','_Z13RpClumpRenderP7RpClump','_ZN9CRenderer16RenderOneNonRoadEP7CEntity','_Z23RQ_Command_rqReadPixelsRPc','_ZN11RenderQueueC1Ev','_ZN11RenderQueue7ProcessEv','_ZN7CEntity11GetColModelEv','_ZNK7CEntity14GetBoundCentreEv')
 def wanted(n):return any(v in n for v in('CSnapShotHelper','CRenderTarget','SnapShotsWrapper12IsModelReady','SnapShotsWrapper23ConvertTexToBitMapBytes'))or n in EXACT+GAME_EXACT+('_ZN10CModelInfo16ms_modelInfoPtrsE','_ZN10CStreaming16ms_aInfoForModelE','_ZTV13CPedModelInfo')
 def annotate64(e,body,rel,imports):
  regs={};out=[];byaddr={s['address']:s['name']for s in e.symbols if s['section']}
@@ -41,21 +41,21 @@ def annotate64(e,body,rel,imports):
   out.append(i)
  return out
 def annotate32(e,body,rel):
- regs={};out=[];byaddr={s['address']&~1:s['name']for s in e.symbols if s['section']}
+ regs={};out=[];byaddr={s['address']&~1:s['name']for s in e.symbols if s['section']};rr=r'(?:r\d+|sb|sl|fp|ip|lr)'
  for ins in body:
   i=dict(ins);op=i['op'];args=i['args'];pc=int(i['address'],16)
-  lit=re.fullmatch(r'(r\d+), \[pc, #(0x[0-9a-f]+)\]',args)
+  lit=re.fullmatch('('+rr+r'), \[pc, #(0x[0-9a-f]+)\]',args)
   if op.startswith('ldr')and lit:
    at=((pc+4)&~3)+int(lit[2],16);val=struct.unpack('<I',q.rawbytes(e,at,4))[0];regs[lit[1]]=val;i['PCPool']={'VA':hex(at),'rawValue':hex(val)}
-  ap=re.fullmatch(r'(r\d+), pc',args)
+  ap=re.fullmatch('('+rr+r'), pc',args)
   if op.startswith('add')and ap and ap[1]in regs:
    r=ap[1];regs[r]=(regs[r]+pc+4)&0xffffffff;text=q.a32.small_string(e,regs[r])
    if text:i['literal']={'VA':hex(regs[r]),'text':text}
-  got=re.fullmatch(r'(r\d+), \[(r\d+)\]',args)
+  got=re.fullmatch('('+rr+r'), \[('+rr+r')\]',args)
   if op.startswith('ldr')and got and got[2]in regs:
    at=regs[got[2]]
    if at in rel:i['GOT']={'slot':hex(at),'symbol':rel[at]}
-  lane=re.fullmatch(r'\{d(\d+)\[(\d+)\]\}, \[(r\d+)(?::0x20)?\]',args)
+  lane=re.fullmatch(r'\{d(\d+)\[(\d+)\]\}, \[('+rr+r')(?::0x20)?\]',args)
   if op=='vld1.32'and lane and lane[3]in regs and regs[lane[3]]in rel:
    at=regs[lane[3]];i['vectorGOT']={'slot':hex(at),'symbol':rel[at],'destinationLane':'d'+lane[1]+'['+lane[2]+']'}
   if op in('bl','blx','b','b.w')and args.startswith('#0x'):

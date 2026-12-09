@@ -1,0 +1,130 @@
+{
+  "schema": "rrp-current-sky-clock-static-recipe-v1",
+  "createdUTC": "2026-12-09T04:25:13.346534+00:00",
+  "status": "pinned_static_math_model_not_native_render",
+  "memberSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+  "symbol": "_ZN7CSkyBox19UpdateFromGameClockEv",
+  "bodyBytes": 208,
+  "bodySHA256": "91d0200856c53ee5a2febcfea6d2b1cdb162f3683b4cd0f74414a9e4b1ea749b",
+  "anchorMinutes": [
+    300,
+    540,
+    1080,
+    1320
+  ],
+  "anchorTimes": [
+    "05:00",
+    "09:00",
+    "18:00",
+    "22:00"
+  ],
+  "anchorTableSHA256": "41e965bdcd54b5b4c6f66ff1d1c6568bf80b86aeb5b8967ac55308ad2988e68b",
+  "recipe": {
+    "clockInput": "unsigned hour*60+unsigned minute",
+    "intervals": "four cyclic anchor intervals; previous night interval before first anchor",
+    "coefficient": "0 during first half; clamp(2*elapsed/duration-1,0,1) during second half; native float32 arithmetic",
+    "outputs": [
+      "m_iSkyType",
+      "m_fSkyMixCoef"
+    ],
+    "directWeatherInputObservedInThisHelper": false
+  },
+  "validTimeModelChecks": {
+    "cases": 1440,
+    "indexAlways0To3": true,
+    "coefficientAlways0To1": true,
+    "nativeFunctionExecuted": false
+  },
+  "boundaryModelSamples": [
+    {
+      "hour": 0,
+      "minute": 0,
+      "skyIndex": 3,
+      "mix": 0.0
+    },
+    {
+      "hour": 1,
+      "minute": 30,
+      "skyIndex": 3,
+      "mix": 0.0
+    },
+    {
+      "hour": 4,
+      "minute": 59,
+      "skyIndex": 3,
+      "mix": 0.9952380657196045
+    },
+    {
+      "hour": 5,
+      "minute": 0,
+      "skyIndex": 0,
+      "mix": 0.0
+    },
+    {
+      "hour": 7,
+      "minute": 0,
+      "skyIndex": 0,
+      "mix": 0.0
+    },
+    {
+      "hour": 8,
+      "minute": 59,
+      "skyIndex": 0,
+      "mix": 0.9916666746139526
+    },
+    {
+      "hour": 9,
+      "minute": 0,
+      "skyIndex": 1,
+      "mix": 0.0
+    },
+    {
+      "hour": 13,
+      "minute": 30,
+      "skyIndex": 1,
+      "mix": 0.0
+    },
+    {
+      "hour": 17,
+      "minute": 59,
+      "skyIndex": 1,
+      "mix": 0.9962962865829468
+    },
+    {
+      "hour": 18,
+      "minute": 0,
+      "skyIndex": 2,
+      "mix": 0.0
+    },
+    {
+      "hour": 20,
+      "minute": 0,
+      "skyIndex": 2,
+      "mix": 0.0
+    },
+    {
+      "hour": 21,
+      "minute": 59,
+      "skyIndex": 2,
+      "mix": 0.9916666746139526
+    },
+    {
+      "hour": 22,
+      "minute": 0,
+      "skyIndex": 3,
+      "mix": 0.0
+    },
+    {
+      "hour": 23,
+      "minute": 59,
+      "skyIndex": 3,
+      "mix": 0.0
+    }
+  ],
+  "limits": [
+    "This is a mathematical model tied to decoded constants/operators, not execution of native code or a captured sky frame.",
+    "Actual sky texture order, caller scheduling, loader/global alias binding and physical rendering remain unqualified.",
+    "No direct weather read in this helper does not establish that the entire sky renderer ignores weather.",
+    "Raw disassembly, numeric addresses and Game offsets are not published; no shared graphics or cache change."
+  ]
+}

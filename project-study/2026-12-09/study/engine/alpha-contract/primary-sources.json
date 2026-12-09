@@ -1,0 +1,159 @@
+{
+  "schema": "rrp-alpha-primary-reference-pins-v1",
+  "specifications": [
+    {
+      "URL": "https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_compression_s3tc.txt",
+      "version": "1.6, 2013-07-15",
+      "purpose": "RGB/RGBA BC1 distinction; BC3 alpha encoding, not a current GPU support proof.",
+      "readUTC": "2026-12-09T04:45:04.851392+00:00",
+      "bytes": 41723,
+      "sha256": "4b8064e3032ebef0f2afdef6c38f2d758d1911f759eeeceac904b0d81f301c4c",
+      "sourceSavedOrExecuted": false
+    },
+    {
+      "URL": "https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_compression_dxt1.txt",
+      "version": "1.0, 2008-08-12",
+      "purpose": "DXT1-only extension defines RGB83F0 and RGBA83F1, not BC3.",
+      "readUTC": "2026-12-09T04:45:05.278732+00:00",
+      "bytes": 12288,
+      "sha256": "bbc19d017dcfe52bc9c2eae91e91cf953c8d5888f4b44a90e75f2a429f691553",
+      "sourceSavedOrExecuted": false
+    },
+    {
+      "URL": "https://registry.khronos.org/OpenGL/extensions/AMD/AMD_compressed_ATC_texture.txt",
+      "version": "revision7, 2008-02-26",
+      "purpose": "ATC RGB8C92 versus explicit-alpha8C93 and interpolated-alpha87EE; full encoding is referred to Compressonator.",
+      "readUTC": "2026-12-09T04:45:05.642411+00:00",
+      "bytes": 4856,
+      "sha256": "de58d302d447d5549726500100474b899a907a76446b50220163c720d3c88fc8",
+      "sourceSavedOrExecuted": false
+    },
+    {
+      "URL": "https://registry.khronos.org/OpenGL/extensions/QCOM/QCOM_alpha_test.txt",
+      "version": "revision2, 2010-10-11",
+      "purpose": "Optional fixed-function alpha test, GLenum0BC0 and AlphaFuncQCOM; distinct from shader discard.",
+      "readUTC": "2026-12-09T04:45:06.048023+00:00",
+      "bytes": 3908,
+      "sha256": "fcbc35ae0e3032f655a748573098fc7693f79d08de1e9fa35a0e4e6585528872",
+      "sourceSavedOrExecuted": false
+    },
+    {
+      "URL": "https://registry.khronos.org/OpenGL/specs/es/2.0/es_full_spec_2.0.pdf",
+      "version": "OpenGL ES2.0.25, 2010-11-02",
+      "purpose": "Sections4.1/4.2: blending, depth test and write masks are independent operations.",
+      "readUTC": "2026-12-09T04:45:07.502887+00:00",
+      "bytes": 1360617,
+      "sha256": "b9decf02012558bed7779404d8645a02182133a19e828a6c48b524039bd583bc",
+      "sourceSavedOrExecuted": false
+    },
+    {
+      "URL": "https://registry.khronos.org/OpenGL/specs/es/2.0/GLSL_ES_Specification_1.00.pdf",
+      "version": "ESSL1.00, revision17, 2009-05-12",
+      "purpose": "Fragment discard abandons a fragment and buffer updates; output alpha alone does not define blend/depth state.",
+      "readUTC": "2026-12-09T04:45:08.521520+00:00",
+      "bytes": 634640,
+      "sha256": "8e07d5f58e4ec393413220967f586523c6534d76331044ba93da02c9477af56b",
+      "sourceSavedOrExecuted": false
+    },
+    {
+      "URL": "https://raw.githubusercontent.com/aap/librw/18532c2e13efbc1aa43f0b00b4459831f9414de0/src/geometry.cpp",
+      "version": "commit18532c2e13efbc1aa43f0b00b4459831f9414de0",
+      "purpose": "Primary stream reference for Material RGBA/color and Geometry PRELIT allocation; not the active mobile renderer.",
+      "readUTC": "2026-12-09T04:45:09.082648+00:00",
+      "bytes": 26032,
+      "sha256": "00d3671d747a873506f03134a7ffdaaf98257c350ee3989cfcc1cc2b6e4a850e",
+      "sourceSavedOrExecuted": false
+    }
+  ],
+  "AMDOfficialCompressonator": [
+    {
+      "URL": "https://raw.githubusercontent.com/GPUOpen-Tools/compressonator/095a143ad8cfbf9ed5afa4ea63c735bfd0fd04dd/cmp_compressonatorlib/atc/codec_atc.cpp",
+      "commit": "095a143ad8cfbf9ed5afa4ea63c735bfd0fd04dd",
+      "commitDate": "2026-10-19T14:01:50Z",
+      "readUTC": "2026-12-09T04:45:11.276849+00:00",
+      "bytes": 10345,
+      "sha256": "1964b7688568fa136c62b266c210edf05ea17ed3f0a3f4e7a839f3725d277e3e",
+      "sourceSavedOrExecuted": false,
+      "alphaRelatedFunctionLines": [
+        {
+          "line": 104,
+          "symbol": "DecompressRGBABlock_ExplicitAlpha"
+        },
+        {
+          "line": 108,
+          "symbol": "DecompressExplicitAlphaBlock"
+        },
+        {
+          "line": 128,
+          "symbol": "DecompressRGBABlock_InterpolatedAlpha"
+        },
+        {
+          "line": 158,
+          "symbol": "DecompressExplicitAlphaBlock"
+        }
+      ]
+    },
+    {
+      "URL": "https://raw.githubusercontent.com/GPUOpen-Tools/compressonator/095a143ad8cfbf9ed5afa4ea63c735bfd0fd04dd/cmp_compressonatorlib/atc/codec_atc_rgba_explicit.cpp",
+      "commit": "095a143ad8cfbf9ed5afa4ea63c735bfd0fd04dd",
+      "commitDate": "2026-10-19T14:01:50Z",
+      "readUTC": "2026-12-09T04:45:11.855143+00:00",
+      "bytes": 4958,
+      "sha256": "a24521099e4f032dfba20ae898dedd9985083866aa04e0d558703ea13477a73e",
+      "sourceSavedOrExecuted": false,
+      "alphaRelatedFunctionLines": [
+        {
+          "line": 107,
+          "symbol": "DecompressRGBABlock_ExplicitAlpha"
+        }
+      ]
+    },
+    {
+      "URL": "https://raw.githubusercontent.com/GPUOpen-Tools/compressonator/095a143ad8cfbf9ed5afa4ea63c735bfd0fd04dd/cmp_compressonatorlib/atc/codec_atc_rgba_interpolated.cpp",
+      "commit": "095a143ad8cfbf9ed5afa4ea63c735bfd0fd04dd",
+      "commitDate": "2026-10-19T14:01:50Z",
+      "readUTC": "2026-12-09T04:45:12.427602+00:00",
+      "bytes": 5030,
+      "sha256": "82afe308e01dc1a841aa2af5f087157b0efc1f35627a85b7f7588face6a3b7b7",
+      "sourceSavedOrExecuted": false,
+      "alphaRelatedFunctionLines": [
+        {
+          "line": 107,
+          "symbol": "DecompressRGBABlock_InterpolatedAlpha"
+        }
+      ]
+    },
+    {
+      "URL": "https://raw.githubusercontent.com/GPUOpen-Tools/compressonator/095a143ad8cfbf9ed5afa4ea63c735bfd0fd04dd/cmp_compressonatorlib/dxtc/codec_dxtc_alpha.cpp",
+      "commit": "095a143ad8cfbf9ed5afa4ea63c735bfd0fd04dd",
+      "commitDate": "2026-10-19T14:01:50Z",
+      "readUTC": "2026-12-09T04:45:13.057856+00:00",
+      "bytes": 31016,
+      "sha256": "49596044f585585a9c2918073a711484f499932815a76e15763826def95d22cb",
+      "sourceSavedOrExecuted": false,
+      "alphaRelatedFunctionLines": [
+        {
+          "line": 638,
+          "symbol": "DecompressAlphaBlock"
+        },
+        {
+          "line": 663,
+          "symbol": "DecompressAlphaBlock"
+        },
+        {
+          "line": 685,
+          "symbol": "DecompressAlphaBlock"
+        },
+        {
+          "line": 742,
+          "symbol": "DecompressExplicitAlphaBlock"
+        },
+        {
+          "line": 752,
+          "symbol": "DecompressExplicitAlphaBlock"
+        }
+      ]
+    }
+  ],
+  "scope": "External documentation and source read only. No upstream code copied, compiled or executed; local reference oracles remain limited alpha controls, not universal texture/GPU certification."
+}

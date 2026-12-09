@@ -1,0 +1,259 @@
+{
+  "schema": "rrp-current-mp-fragment-alpha-builder-v1",
+  "createdUTC": "2026-12-09T04:30:37.669829+00:00",
+  "MPSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+  "ABI": "arm64-v8a",
+  "nativeHostOrGameOrGLExecuted": false,
+  "originCollector": {
+    "path": "work/render-upgrade-20261207/materials/capture_builders.py",
+    "bytes": 6373,
+    "sha256": "4dba39aadd9d67adf646b8caf163403227bd8932dcbadf8072863e912f098bcc"
+  },
+  "collectorFunctionASTSourceSHA256": "6d12b8dd49c2b555fb36d77282b60ef100b2c300aaf32c59afe4497dc1bd390c",
+  "cases": [
+    {
+      "flags": "0x42",
+      "addedBits": "0x0",
+      "sourceSHA256": "49a54c4f887d3995b2cd9db97e98c935260cefd26b7a662ee42e9d65ebd6a877",
+      "bytes": 310,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;}",
+      "appendCount": 12
+    },
+    {
+      "flags": "0x43",
+      "addedBits": "0x1",
+      "sourceSHA256": "31bb7e3716fb3d071387ea0823a01c46c47620c3d9872b202a49b6d959e710f7",
+      "bytes": 368,
+      "hasDiscard": true,
+      "alphaStatements": [
+        "/*ATBEGIN*/if (gl_FragColor.a < 0.2) { discard"
+      ],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;/*ATBEGIN*/if (gl_FragColor.a < 0.2) { discard; }/*ATEND*/}",
+      "appendCount": 15
+    },
+    {
+      "flags": "0x46",
+      "addedBits": "0x4",
+      "sourceSHA256": "2376bb976ddf7a870c13b7eb66c4398f65998742874c216919a7bd57aff3d521",
+      "bytes": 375,
+      "hasDiscard": false,
+      "alphaStatements": [
+        "uniform lowp float AlphaModulate",
+        "gl_FragColor.a *= AlphaModulate"
+      ],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;uniform lowp float AlphaModulate;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;gl_FragColor.a *= AlphaModulate;}",
+      "appendCount": 14
+    },
+    {
+      "flags": "0x4a",
+      "addedBits": "0x8",
+      "sourceSHA256": "49a54c4f887d3995b2cd9db97e98c935260cefd26b7a662ee42e9d65ebd6a877",
+      "bytes": 310,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;}",
+      "appendCount": 12
+    },
+    {
+      "flags": "0x52",
+      "addedBits": "0x10",
+      "sourceSHA256": "49a54c4f887d3995b2cd9db97e98c935260cefd26b7a662ee42e9d65ebd6a877",
+      "bytes": 310,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;}",
+      "appendCount": 12
+    },
+    {
+      "flags": "0x62",
+      "addedBits": "0x20",
+      "sourceSHA256": "a6c7fdcb9bb76a616f334e136fa9e63d37d6166493e880ff091a19ac8198d11a",
+      "bytes": 449,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;uniform sampler2D Diffuse;varying mediump vec2 Out_Tex0;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;lowp vec4 diffuseColor=texture2D(Diffuse,Out_Tex0,-.18);    fcolor = diffuseColor;fcolor *= Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;}",
+      "appendCount": 16
+    },
+    {
+      "flags": "0xc2",
+      "addedBits": "0x80",
+      "sourceSHA256": "49a54c4f887d3995b2cd9db97e98c935260cefd26b7a662ee42e9d65ebd6a877",
+      "bytes": 310,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;}",
+      "appendCount": 12
+    },
+    {
+      "flags": "0x142",
+      "addedBits": "0x100",
+      "sourceSHA256": "49a54c4f887d3995b2cd9db97e98c935260cefd26b7a662ee42e9d65ebd6a877",
+      "bytes": 310,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;}",
+      "appendCount": 12
+    },
+    {
+      "flags": "0x242",
+      "addedBits": "0x200",
+      "sourceSHA256": "49a54c4f887d3995b2cd9db97e98c935260cefd26b7a662ee42e9d65ebd6a877",
+      "bytes": 310,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;}",
+      "appendCount": 12
+    },
+    {
+      "flags": "0x442",
+      "addedBits": "0x400",
+      "sourceSHA256": "d1179ef9bfe76b330dbdb87275f545214a175e34f2e47c595c7393905ab534df",
+      "bytes": 421,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying mediump float Out_FogAmt;uniform lowp vec3 FogColor;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   fcolor.rgb=mix(fcolor.rgb,FogColor,Out_FogAmt*.92);gl_FragColor = fcolor;}",
+      "appendCount": 15
+    },
+    {
+      "flags": "0x842",
+      "addedBits": "0x800",
+      "sourceSHA256": "49a54c4f887d3995b2cd9db97e98c935260cefd26b7a662ee42e9d65ebd6a877",
+      "bytes": 310,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;}",
+      "appendCount": 12
+    },
+    {
+      "flags": "0x1042",
+      "addedBits": "0x1000",
+      "sourceSHA256": "49a54c4f887d3995b2cd9db97e98c935260cefd26b7a662ee42e9d65ebd6a877",
+      "bytes": 310,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;}",
+      "appendCount": 12
+    },
+    {
+      "flags": "0x2042",
+      "addedBits": "0x2000",
+      "sourceSHA256": "80e3dfefd9a7dfb109ddae6b915351a46dc06f67022f06e7ab3914c35df1292c",
+      "bytes": 360,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;varying lowp vec3 Out_Spec;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   fcolor.xyz += Out_Spec;gl_FragColor = fcolor;}",
+      "appendCount": 14
+    },
+    {
+      "flags": "0x4042",
+      "addedBits": "0x4000",
+      "sourceSHA256": "49a54c4f887d3995b2cd9db97e98c935260cefd26b7a662ee42e9d65ebd6a877",
+      "bytes": 310,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;}",
+      "appendCount": 12
+    },
+    {
+      "flags": "0x8042",
+      "addedBits": "0x8000",
+      "sourceSHA256": "49a54c4f887d3995b2cd9db97e98c935260cefd26b7a662ee42e9d65ebd6a877",
+      "bytes": 310,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;}",
+      "appendCount": 12
+    },
+    {
+      "flags": "0x10042",
+      "addedBits": "0x10000",
+      "sourceSHA256": "49a54c4f887d3995b2cd9db97e98c935260cefd26b7a662ee42e9d65ebd6a877",
+      "bytes": 310,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;}",
+      "appendCount": 12
+    },
+    {
+      "flags": "0x20042",
+      "addedBits": "0x20000",
+      "sourceSHA256": "49a54c4f887d3995b2cd9db97e98c935260cefd26b7a662ee42e9d65ebd6a877",
+      "bytes": 310,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;}",
+      "appendCount": 12
+    },
+    {
+      "flags": "0x40042",
+      "addedBits": "0x40000",
+      "sourceSHA256": "49a54c4f887d3995b2cd9db97e98c935260cefd26b7a662ee42e9d65ebd6a877",
+      "bytes": 310,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;}",
+      "appendCount": 12
+    },
+    {
+      "flags": "0x80042",
+      "addedBits": "0x80000",
+      "sourceSHA256": "3edf494277b71572116274b914d747e46562ec1fa7918841a5bf5776dbdd399e",
+      "bytes": 751,
+      "hasDiscard": false,
+      "alphaStatements": [
+        "varying mediump float Out_WaterAlphaBlend",
+        "float reflectFactor = 1.0 - smoothstep(24.0, 48.0, Out_WaterAlphaBlend)"
+      ],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;varying mediump vec2 Out_WaterDetail;varying mediump vec2 Out_WaterDetail2;varying mediump float Out_WaterAlphaBlend;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   lowp vec4 env;        vec2 ReflPos = Out_Refl.xy;ReflPos = ReflPos * 0.5 + 0.5;ReflPos = clamp(ReflPos, 0.0, 1.0);env=texture2D(EnvMap,ReflPos);           float reflectFactor = 1.0 - smoothstep(24.0, 48.0, Out_WaterAlphaBlend);float reflectAmt = reflectFactor * 0.8;fcolor.rgb=mix(fcolor.rgb,env.rgb,reflectAmt);            gl_FragColor = fcolor;}",
+      "appendCount": 23
+    },
+    {
+      "flags": "0x100042",
+      "addedBits": "0x100000",
+      "sourceSHA256": "49a54c4f887d3995b2cd9db97e98c935260cefd26b7a662ee42e9d65ebd6a877",
+      "bytes": 310,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;}",
+      "appendCount": 12
+    },
+    {
+      "flags": "0x200042",
+      "addedBits": "0x200000",
+      "sourceSHA256": "49a54c4f887d3995b2cd9db97e98c935260cefd26b7a662ee42e9d65ebd6a877",
+      "bytes": 310,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;}",
+      "appendCount": 12
+    },
+    {
+      "flags": "0x400042",
+      "addedBits": "0x400000",
+      "sourceSHA256": "49a54c4f887d3995b2cd9db97e98c935260cefd26b7a662ee42e9d65ebd6a877",
+      "bytes": 310,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;}",
+      "appendCount": 12
+    },
+    {
+      "flags": "0x800042",
+      "addedBits": "0x800000",
+      "sourceSHA256": "49a54c4f887d3995b2cd9db97e98c935260cefd26b7a662ee42e9d65ebd6a877",
+      "bytes": 310,
+      "hasDiscard": false,
+      "alphaStatements": [],
+      "fragmentSource": "#version 100\nprecision mediump float;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   gl_FragColor = fcolor;}",
+      "appendCount": 12
+    }
+  ],
+  "limits": [
+    "Only unchanged MP ARM64 builder control and append-helper instructions execute. Stream construction/finalization and bounded C library operations are explicit collector boundaries from the pinned origin harness.",
+    "This captures MP builder text before the separate Game shader rewriter and owned source candidate/driver compilation. It is not the final linked shader or a proof that the MP builder hook is active.",
+    "Flags are controlled baseline0x42 plus individual bits, not actual draw flags of a selected car, skin, object or material. An unmodeled helper stop is a collector limit, not a game crash.",
+    "ARM32 builders are statically inventoried, not executed by this alpha-only collector."
+  ]
+}

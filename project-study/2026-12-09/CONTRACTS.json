@@ -1,6 +1,6 @@
 {
   "schema": "rrp-study-contract-navigation-v1",
-  "createdUTC": "2026-12-09T04:26:36.449033+00:00",
+  "createdUTC": "2026-12-09T04:58:06.141049+00:00",
   "baseline": "APK2.4.3 / cache23 / configured FTP files observation 2026-12-09",
   "physicalGameQualified": false,
   "rows": [
@@ -238,6 +238,19 @@
       ]
     },
     {
+      "id": "snapshot-render",
+      "title": "Inventory snapshots, camera/depth cache и Java bitmap boundary",
+      "evidenceLevel": "bounded native CPU bookkeeping / DEX / static opcode chain",
+      "remainingBoundary": "Синтетический bookkeeping не проверяет реальный raster, Game camera, RGBA orientation или GPU preview.",
+      "guides": [
+        {
+          "path": "study/ui/snapshot-render/GUIDE.ru.txt",
+          "bytes": 17592,
+          "sha256": "dfd4c16557fa23f10010ccde11a5478aed80936bb1c5304307465e8c32eb14e2"
+        }
+      ]
+    },
+    {
       "id": "wire-encoding",
       "title": "CP1251, UTF-8 и JNI Modified UTF-8",
       "evidenceLevel": "source / synthetic host byte fixtures",
@@ -360,12 +373,17 @@
       "id": "resource-lifecycle",
       "title": "Владение material clones, shadow maps и context lifetime",
       "evidenceLevel": "frozen source review / primary Android and EGL references",
-      "remainingBoundary": "Manager epoch не равен EGL generation; реальные context loss/recovery не проверены.",
+      "remainingBoundary": "Manager epoch не равен EGL generation; postfx Session имеет отдельную context policy, live recovery не проверена.",
       "guides": [
         {
           "path": "study/engine/resource-lifecycle/GUIDE.ru.txt",
           "bytes": 5791,
           "sha256": "0525d701cc0addb8775e324d783c265441758e9c7455f82935d7236692b9d006"
+        },
+        {
+          "path": "study/engine/color-space/GUIDE.ru.txt",
+          "bytes": 7596,
+          "sha256": "0844f58cfb8b25911f192d90c32c9d467df695551cad78feae513e7214a80dc6"
         }
       ]
     },
@@ -379,6 +397,45 @@
           "path": "study/engine/native-file-mapping/GUIDE.ru.txt",
           "bytes": 4679,
           "sha256": "3fd4ba866a691554c89cef52313b27b641b38d9e173ba815bcdcd4cea70fa1a2"
+        }
+      ]
+    },
+    {
+      "id": "color-space",
+      "title": "LDR capture, linear processing, half-float precision и output encoding",
+      "evidenceLevel": "current renderer member/source binding / primary extension references",
+      "remainingBoundary": "Source recipe не устанавливает actual surface/copy semantics, Game activation или scene HDR.",
+      "guides": [
+        {
+          "path": "study/engine/color-space/GUIDE.ru.txt",
+          "bytes": 7596,
+          "sha256": "0844f58cfb8b25911f192d90c32c9d467df695551cad78feae513e7214a80dc6"
+        }
+      ]
+    },
+    {
+      "id": "alpha-contract",
+      "title": "Material alpha, cutout thresholds, codecs и fragment variants",
+      "evidenceLevel": "pinned asset metadata / finite native CPU / GL call recorder",
+      "remainingBoundary": "Фактические blend/depth flags, selected fragment variant, GlobalColor, sorting и GPU appearance неизвестны.",
+      "guides": [
+        {
+          "path": "study/engine/alpha-contract/GUIDE.ru.txt",
+          "bytes": 19614,
+          "sha256": "5153ab6102e301ebb307237c1a6f9d17571db76db1f41d96bb47b3164de7fc0f"
+        }
+      ]
+    },
+    {
+      "id": "world-environment",
+      "title": "World/player time, weather cache, sky resources и timecycle",
+      "evidenceLevel": "static exact Pawn/native / independent valid-input arithmetic",
+      "remainingBoundary": "Configured files не равны running AMX; RPC delivery, symbol binding, active sky и frame interpolation не наблюдались.",
+      "guides": [
+        {
+          "path": "study/integration/world-environment/GUIDE.ru.txt",
+          "bytes": 22355,
+          "sha256": "3066dc2586a771d3136f56bdcad6518e8c339aeaefcd2ba20b489963ce18032e"
         }
       ]
     },
@@ -410,8 +467,9 @@
     }
   ],
   "inProgressSeparateScopes": [
-    "study/integration/world-environment",
-    "study/engine/alpha-contract",
-    "study/ui/snapshot-render"
+    "study/engine/skin-selector/selection-followup",
+    "study/engine/depth-cull-contract",
+    "study/integration/headlight-contract",
+    "study/cache/vehicle-frames"
   ]
 }

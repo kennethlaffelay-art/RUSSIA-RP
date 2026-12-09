@@ -1,0 +1,95 @@
+{
+  "schema": "rrp-world-environment-primary-sources-v1",
+  "accessedUTC": "2026-12-09",
+  "referenceRepository": "openmultiplayer/web",
+  "referenceCommit": "684317e485f1fc50b1a2fecd4e258dcaf96d3aec",
+  "sources": [
+    {
+      "name": "SetWorldTime",
+      "documentationURL": "https://open.mp/docs/scripting/functions/SetWorldTime",
+      "pinnedURL": "https://github.com/openmultiplayer/web/blob/684317e485f1fc50b1a2fecd4e258dcaf96d3aec/frontend/docs/scripting/functions/SetWorldTime.md",
+      "gitBlobSHA": "ff323800c403e1fb1694c497deafdf7df9db58fd",
+      "sourceCharacters": 981,
+      "ownSummary": "World hour 0..23; API reference scope is all players. Minute control belongs to SetPlayerTime.",
+      "sourceRole": "primary API reference, not proof this modified SA-MP server binary or phone invokes that implementation"
+    },
+    {
+      "name": "SetPlayerTime",
+      "documentationURL": "https://open.mp/docs/scripting/functions/SetPlayerTime",
+      "pinnedURL": "https://github.com/openmultiplayer/web/blob/684317e485f1fc50b1a2fecd4e258dcaf96d3aec/frontend/docs/scripting/functions/SetPlayerTime.md",
+      "gitBlobSHA": "541274267f6fea828ed81632f4e868ed8db20c86",
+      "sourceCharacters": 1427,
+      "ownSummary": "Individual hour 0..23 and minute 0..59. Reference cautions that this does not work under OnPlayerConnect; applicability to this server binary not measured.",
+      "sourceRole": "primary API reference, not proof this modified SA-MP server binary or phone invokes that implementation"
+    },
+    {
+      "name": "SetWeather",
+      "documentationURL": "https://open.mp/docs/scripting/functions/SetWeather",
+      "pinnedURL": "https://github.com/openmultiplayer/web/blob/684317e485f1fc50b1a2fecd4e258dcaf96d3aec/frontend/docs/scripting/functions/SetWeather.md",
+      "gitBlobSHA": "18549d8a17b424514503bb84658b5f80c29ed535",
+      "sourceCharacters": 1164,
+      "ownSummary": "World weather; natural documented IDs 0..22. Generic passing-clock/interpolation statement is not transferred onto this modified Game.",
+      "sourceRole": "primary API reference, not proof this modified SA-MP server binary or phone invokes that implementation"
+    },
+    {
+      "name": "SetPlayerWeather",
+      "documentationURL": "https://open.mp/docs/scripting/functions/SetPlayerWeather",
+      "pinnedURL": "https://github.com/openmultiplayer/web/blob/684317e485f1fc50b1a2fecd4e258dcaf96d3aec/frontend/docs/scripting/functions/SetPlayerWeather.md",
+      "gitBlobSHA": "5796b6d27569cf7d965da88c37ae082218aa0bc4",
+      "sourceCharacters": 1224,
+      "ownSummary": "Individual weather; natural documented IDs 0..22. Source and current client scope/restoration ownership still require explicit handling.",
+      "sourceRole": "primary API reference, not proof this modified SA-MP server binary or phone invokes that implementation"
+    },
+    {
+      "name": "TogglePlayerClock",
+      "documentationURL": "https://open.mp/docs/scripting/functions/TogglePlayerClock",
+      "pinnedURL": "https://github.com/openmultiplayer/web/blob/684317e485f1fc50b1a2fecd4e258dcaf96d3aec/frontend/docs/scripting/functions/TogglePlayerClock.md",
+      "gitBlobSHA": "dcc9aca400cf0515ea0eee55b9d879eba82f0e78",
+      "sourceCharacters": 1407,
+      "ownSummary": "Generic passing-clock API behavior reference only; configured AMX has no native import for this function. Native binding and runtime clock policy not inferred.",
+      "sourceRole": "primary API reference, not proof this modified SA-MP server binary or phone invokes that implementation"
+    },
+    {
+      "name": "gettime",
+      "documentationURL": "https://open.mp/docs/scripting/functions/gettime",
+      "pinnedURL": "https://github.com/openmultiplayer/web/blob/684317e485f1fc50b1a2fecd4e258dcaf96d3aec/frontend/docs/scripting/functions/gettime.md",
+      "gitBlobSHA": "e8e3c49d057578c8cab5d3d8b58c52090f9440ab",
+      "sourceCharacters": 1402,
+      "ownSummary": "Server time output fields and Unix timestamp return; actual host OS timezone is not established by this study.",
+      "sourceRole": "primary API reference, not proof this modified SA-MP server binary or phone invokes that implementation"
+    }
+  ],
+  "languageReference": {
+    "name": "Pawn Data and declarations",
+    "documentationURL": "https://open.mp/docs/scripting/language/reference/Data-and-declarations",
+    "pinnedURL": "https://github.com/openmultiplayer/web/blob/684317e485f1fc50b1a2fecd4e258dcaf96d3aec/frontend/docs/scripting/language/reference/03-Data-and-declarations.md",
+    "gitBlobSHA": "f29beac8b21b6607e913874bb7c2b4c0e2638fdb",
+    "sourceCharacters": 15450,
+    "accessedDateUTC": "2026-12-09",
+    "ownSummary": "Ordinary new variables default to zero when not explicitly initialized; local lifetime is the containing block/function invocation. State-variable indeterminate initialization is a distinct case.",
+    "sourceRole": "Primary language reference for interpreting the ordinary local restore variable, not an AMX execution result."
+  },
+  "localEvidence": [
+    {
+      "path": "study/integration/server-observation-64mb.json",
+      "role": "2026-12-09 01:02:55 UTC FTP configured files witness; no process-memory observation"
+    },
+    {
+      "path": "study/cache/evidence.json",
+      "role": "APK/source-plan/native member pins; no proof of phone installation"
+    },
+    {
+      "path": "study/server/plugin-abi-review/abi-evidence.json",
+      "role": "configured AMX native import table; not native implementation execution"
+    },
+    {
+      "path": "study/server/rebuild-reproducibility/",
+      "role": "source/build/postbuild provenance limits remain applicable"
+    }
+  ],
+  "limits": [
+    "No upstream source implementation was substituted for this project's modified binary.",
+    "No external source text copied; metadata and own summaries only.",
+    "The RUSSIA RP Game/MP native evidence is from exact pinned libraries and is qualified separately."
+  ]
+}

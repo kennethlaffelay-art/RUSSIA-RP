@@ -1,7 +1,7 @@
 Рабочая входная точка исследования проекта — 9 декабря 2026
 Срок этой работы: 10:00 МСК / 07:00 UTC. Предыдущий engine-late-20261208 заморожен.
 Практический порядок дальнейших изменений простым языком: WORKFLOW.ru.txt.
-Карта 28 контрактов с точными guide SHA и оставшимися границами: CONTRACTS.json
+Карта 32 контрактов с точными guide SHA и оставшимися границами: CONTRACTS.json
 и читаемый CONTRACTS.ru.txt.
 
 ПРОВЕРЕННАЯ ОСНОВА
@@ -107,4 +107,11 @@ epochs, owner thread и пока не квалифицированный EGL con
 native-file-mapping закрывает PT_LOAD/SHDR карту и точное чтение code/data.
 native-ui-thread sealed: JNI ownership и producer chain не равны UI attach.
 sampler-policy sealed: GL recorder и три anisotropy policies не равны driver result.
-Текущие world-environment, alpha-contract и snapshot-render читать после sealing.
+color-space связывает два текущих librrprender members с4source pins и6shader
+bodies. В source уже есть linear bloom и Session context/display/thread policy;
+RGBA8-LDR capture иfloat intermediates разделены. Actual encoding/Game activation
+по-прежнему неизвестны.
+world-environment, alpha-contract и snapshot-render теперь sealed. Для sky/time
+отличать server default, player override, cache и фактическую interpolation.
+Alpha cutout0.2 и0.5+Out_Color.a — разные пути; активный draw не установлен.
+Snapshots CPU bookkeeping не подтверждает реальный framebuffer или bitmap pixels.

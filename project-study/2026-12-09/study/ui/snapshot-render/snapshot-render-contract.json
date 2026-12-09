@@ -1,0 +1,3601 @@
+{
+  "schema": "rrp-current-offscreen-snapshot-render-contract-v1",
+  "createdUTC": "2026-12-09T04:45:24.356450+00:00",
+  "APK": "outputs/RUSSIA-RP-2.4.3.apk",
+  "productModified": false,
+  "GameGLAndroidOrRealGraphicsResourceCreated": false,
+  "claims": [
+    {
+      "id": "TWO-CAMERAS",
+      "claim": "CSnapShotHelper.SetUpScene creates its own camera/frame/light/raster, while the current object/ped/vehicle snapshot methods call the separate static CRenderTarget.Begin/End path. These identities must not be conflated.",
+      "evidence": [
+        "Exact current helper setup and CreateObject/CreatePed/CreateVehicle bodies for both ABIs",
+        "CRenderTarget global symbols and method bodies"
+      ],
+      "limits": [
+        "The helper-owned fields may have other consumers; this study does not claim whole-program dead resources.",
+        "No camera or raster is actually created."
+      ]
+    },
+    {
+      "id": "TARGET-INIT",
+      "claim": "CRenderTarget.Initialise clears its own pointers/ready flag and invokes InitialiseScene. The latter requests a white light, a camera/frame, an initial 256x256 depth raster, camera position (0,0,50), X rotation 90, near 0.01/far 300 and view window (0.5,0.5), then adds that camera to Scene world.",
+      "evidence": [
+        "Exact Initialise/InitialiseScene bodies; ARM64 light constant VA0x112120 is 4 float ones",
+        "snapshot-selected-edges.json initializer caller witness"
+      ],
+      "limits": [
+        "The parameters are static requests; allocations/world insertion and framebuffer completeness are not observed.",
+        "The CGame Process caller latch and m_bReady are distinct; complete initialization retry/lifecycle cleanup policy is not established."
+      ]
+    },
+    {
+      "id": "MODEL-REGISTRY",
+      "claim": "Snapshot availability, streaming readiness, model type and instantiated geometry are separate gates. nativeIsModelAvailable tests positive model ID, non-null ms_modelInfoPtrs slot and a nonzero streaming metadata word. IsModelReady/Process additionally require state 1, the referenced TXD state when present, and a non-null col-model pointer. Ped selection uses a current Game CPedModelInfo vtable identity.",
+      "evidence": [
+        "Exact nativeIsModelAvailable, IsModelReady, IsPedModel and Process bodies",
+        "Declared model-pointer arrays are 160000/80000 bytes: 20000 slots for ARM64/ARMv7",
+        "snapshot-selected-edges.json modelRegistry pins"
+      ],
+      "limits": [
+        "Neither an IDE filename nor native availability proves loaded texture, successful CreateInstance or valid GPU output.",
+        "Declared pointer-slot indices are 0..19999; callers need registry bounds, type and asset metadata validation. No out-of-range model execution is attempted."
+      ]
+    },
+    {
+      "id": "OBJECT-PATH",
+      "claim": "Object/accessory snapshots request a model if not loaded; otherwise create an instance through model-info virtual dispatch, obtain its frame, apply centre/radius-dependent translation and requested rotations, render at 512x512, destroy the instance, request RemoveModelIfNoRefs and return CRenderTarget.End.",
+      "evidence": [
+        "CreateObjectSnapShot and ModelInfoCreateInstance exact bodies",
+        "RenderClumpOrAtomic: atomic callback or Game RpClumpRender depending instance type",
+        "DestroyAtomicOrClump static body"
+      ],
+      "limits": [
+        "Bounds, frame, material/TXD/plugin compatibility and model instance success remain real asset requirements.",
+        "Complete exceptional-path cleanup and deferred GPU resource lifetime are not proven."
+      ]
+    },
+    {
+      "id": "PED-PATH",
+      "claim": "Ped snapshots create a temporary CPlayerPed with the first integer argument 208 and the requested model, disable collision, apply requested rotations and matrix/RW update, temporarily set view window (0.25,0.5), request 256x512, update clump animation with the literal float 100 argument, render the entity, dispose the temporary wrapper, End, and reset view window to (0.5,0.5).",
+      "evidence": [
+        "CreatePedSnapShot/CPlayerPed constructor exact bodies",
+        "RenderEntity -> current Game CRenderer.RenderOneNonRoad static edge"
+      ],
+      "limits": [
+        "Argument 208 is preserved as an opaque constructor argument, not asserted to be a server player ID. Float 100 is not converted into an undocumented time unit.",
+        "No ped, animation, script command, camera or world entity is created by the study."
+      ]
+    },
+    {
+      "id": "VEHICLE-PATH",
+      "claim": "Vehicle preview helpers accept model 400..611 and remap 569->537 and 570->538. They use the existing pNetGame vehicle-pool owner, scan slot 1999 down to 0 for a free flag, and construct a temporary New request. The normal helper later requests pool Delete. Its preview applies request colours/rotations and asks for 512x512.",
+      "evidence": [
+        "Both ABI CreateVehicleSnapShot bodies and pool New/Delete bodies",
+        "vehicle-request-prefix-finite-v1.json: 12 ARM64 prefix cases stopping at New entry"
+      ],
+      "limits": [
+        "Actual network/pool occupancy, successful vehicle creation/deletion, races and rendering are not exercised.",
+        "The helper is not an independent arbitrary-model preview engine; adding new IDs/types needs a deliberate compatible contract."
+      ]
+    },
+    {
+      "id": "TARGET-DIMENSION-KEY",
+      "claim": "Begin compares the requested width with m_zBufferSize; no previous height is part of that cache key. A controlled 256x256 depth state followed by a 256x512 request keeps the old depth handle while requesting a 256x512 colour raster.",
+      "evidence": [
+        "Exact Begin/PreProcessCamera bodies for both ABIs",
+        "target-bookkeeping-finite-v1.json: same-width-ped-height, changed-width and allocation-failure cases"
+      ],
+      "limits": [
+        "Old depth dimensions are fixture metadata anchored to InitialiseScene requests.",
+        "Actual FBO attachments, GLES version, driver completeness and a visible failure are not measured; width-only bookkeeping is not declared a proven device bug."
+      ]
+    },
+    {
+      "id": "BEGIN-END",
+      "claim": "Begin selects the offscreen visibility camera, clears it and invokes BeginUpdate. Success adds the preview light, chooses DefinedState or DefinedState2d and requests render state 9 = value 2. End calls EndUpdate/removes light when the success flag is set; while ready it still asks RwTextureCreate from the colour raster even for a controlled failed BeginUpdate, names the texture and clears the camera colour-raster field.",
+      "evidence": [
+        "Exact Begin/End bodies",
+        "target-bookkeeping-finite-v1.json: 9 ARM64 bookkeeping cases"
+      ],
+      "limits": [
+        "All graphics operations are explicit recording stubs. A non-null opaque texture handle does not prove a rendered image.",
+        "No complete save/restore of previous visibility camera, render states or GL context is demonstrated by Begin/End. Scene.camera field identity is a separate matter."
+      ]
+    },
+    {
+      "id": "GAME-PIPELINE",
+      "claim": "Ped/vehicle RenderEntity forwards to Game CRenderer.RenderOneNonRoad, which has vehicle setup/alpha rendering/reset, lighting and vision-FX branches. Thus these previews can depend on current Game pipeline/global state. SetRenderWareCamera also has explicit branch-reached patched islands using a MobileSettings selector and multiplier 1/1.5/2, returning into the original function.",
+      "evidence": [
+        "Exact RenderEntity/Game RenderOneNonRoad bodies",
+        "snapshot-selected-edges.json: PT_LOAD islands ARM64 0x810ef8 ->0x6fb5f0 and ARMv7 0x65c37c ->0x5d62d8"
+      ],
+      "limits": [
+        "Only the selected branch islands are qualified; arbitrary unsectioned executable bytes are not called code.",
+        "Actual shader inputs, offscreen alpha/depth flags, scene state and final visual quality remain unknown."
+      ]
+    },
+    {
+      "id": "RGBA-CONVERSION",
+      "claim": "ConvertTexToBitMapBytes reads a texture raster and its platform extension/target, requires positive dimensions, allocates width*height*4 CPU bytes, saves a named GL framebuffer binding, selects the raster target, issues emulated readback, requests restoration of that named binding, creates a Java byte array/copies the bytes and deletes the temporary CPU buffer.",
+      "evidence": [
+        "Both ABI ConvertTexToBitMapBytes exact bodies",
+        "Current Game targets: RQRenderTarget.Select and emu_glReadPixels; JNI byte array slots pinned in prior native-ui scope"
+      ],
+      "limits": [
+        "The declared allocation/copy/free sequence is static; no real GL API, buffer or JNI byte array is executed.",
+        "Actual context owner, queue completion, pack state, error handling, stride/orientation/premultiplication and GPU lifetime are not proved by an issued API request."
+      ]
+    },
+    {
+      "id": "READBACK-OPCODE45",
+      "claim": "The current Game emu_glReadPixels serializes opcode 45 and x/y/width/height/destination pointer, omitting the incoming format/type. The constructor binds handler table slot 45 to RQ_Command_rqReadPixels for both ABIs. The dispatcher reads the opcode and calls that slot; the consumer emits glReadPixels with fixed GL_RGBA/GL_UNSIGNED_BYTE.",
+      "evidence": [
+        "snapshot-selected-edges.json: separate producer/constructor/dispatcher/consumer hashes and instruction witnesses",
+        "Payload 24 bytes ARM64, 20 bytes ARMv7 plus 4-byte opcode"
+      ],
+      "limits": [
+        "Static byte layout and direct/indirect table correspondence only. No queue command or GL consumer is executed here.",
+        "Previously qualified mip opcode 22 is a different command; its payload/driver conclusions are not imported."
+      ]
+    },
+    {
+      "id": "JAVA-ENCODE",
+      "claim": "EntitySnaps.bitmapFromRgba uses ARGB_8888 createBitmap and ByteBuffer.wrap/copyPixelsFromBuffer without explicit flip/swizzle in that method. InventoryModels.encode accepts dimensions 1..2048, finds alpha >= 24 occupied bounds, crops, PNG-compresses with argument 100, checks the boolean result and returns a Base64.NO_WRAP data:image/png URL; invalid/empty results return null.",
+      "evidence": [
+        "Pinned exact current classes3/classes8 method bodies in snapshot-selected-edges.json",
+        "Primary Android Bitmap and PNG references in primary-source-pins.json"
+      ],
+      "limits": [
+        "No Android Bitmap/PNG/WebView operation is executed. Final image orientation, alpha edges, crop and PNG content need real asymmetric pixel/model evidence.",
+        "PNG quality 100 does not raise source resolution; 4K input exceeds the current encoder dimension gate."
+      ]
+    },
+    {
+      "id": "RETRY-FAILURE",
+      "claim": "The already sealed Process evidence distinguishes model-loading retries, ready settling, cancellation, null render and conversion-null branches. Current Java onSnapFailed removes the key, increments failures[key], and after count>=3 adds that same key back into requested, suppressing a later cache-miss enqueue for that key. The cache key omits camera/zoom/render-quality/asset-version.",
+      "evidence": [
+        "../native-ui-thread snapshot ownership contract and fixtures reused without re-running",
+        "Exact current onSnapFailed DEX body and previously sealed keyOf/load evidence"
+      ],
+      "limits": [
+        "Counters are consumer calls/key failures, not a duration in milliseconds.",
+        "Sticky request state, alpha-empty Java encode and native render failure are different states; no phone symptom or recovery cause is claimed."
+      ]
+    }
+  ],
+  "nativePins": {
+    "arm64-v8a/libmultiplayer.so": {
+      "APKMember": "lib/arm64-v8a/libmultiplayer.so",
+      "sha256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+      "selectedDataSymbols": [
+        {
+          "name": "_ZN13CRenderTarget13m_bSucessfullE",
+          "address": 7974932,
+          "size": 1,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_ZN13CRenderTarget9m_zBufferE",
+          "address": 7974920,
+          "size": 8,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_ZN10CModelInfo16ms_modelInfoPtrsE",
+          "address": 7239088,
+          "size": 160000,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_ZN13CRenderTarget13m_zBufferSizeE",
+          "address": 7974928,
+          "size": 4,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_ZN10CStreaming16ms_aInfoForModelE",
+          "address": 7399088,
+          "size": 526320,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_ZN13CRenderTarget8m_pLightE",
+          "address": 7974896,
+          "size": 8,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_ZN13CRenderTarget9m_pCameraE",
+          "address": 7974904,
+          "size": 8,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_ZN13CRenderTarget8m_pFrameE",
+          "address": 7974912,
+          "size": 8,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_ZN13CRenderTarget8m_bReadyE",
+          "address": 7974933,
+          "size": 1,
+          "type": 1,
+          "section": 25
+        }
+      ],
+      "functions": {
+        "_ZN15CSnapShotHelper20CreateObjectSnapShotEijP7CVectorf": {
+          "address": "0x1ed45c",
+          "bytes": 456,
+          "codeSHA256": "8e52862e0d0e93c8dc4dc974c7bda5c0a32269a19b1495a251603436cbd205a7",
+          "directCalls": [
+            {
+              "PC": "0x1ed4b8",
+              "op": "bl",
+              "target": "_Z23ModelInfoCreateInstancei"
+            },
+            {
+              "PC": "0x1ed520",
+              "op": "bl",
+              "target": "_Z16RwFrameTranslateP7RwFramePK5RwV3d15RwOpCombineType"
+            },
+            {
+              "PC": "0x1ed548",
+              "op": "bl",
+              "target": "_Z13RwFrameRotateP7RwFramePK5RwV3df15RwOpCombineType"
+            },
+            {
+              "PC": "0x1ed570",
+              "op": "bl",
+              "target": "_Z13RwFrameRotateP7RwFramePK5RwV3df15RwOpCombineType"
+            },
+            {
+              "PC": "0x1ed598",
+              "op": "bl",
+              "target": "_Z13RwFrameRotateP7RwFramePK5RwV3df15RwOpCombineType"
+            },
+            {
+              "PC": "0x1ed5ac",
+              "op": "bl",
+              "target": "_ZN13CRenderTarget5BeginEiiP6RwRGBAb"
+            },
+            {
+              "PC": "0x1ed5b8",
+              "op": "bl",
+              "target": "_Z19RenderClumpOrAtomicm"
+            },
+            {
+              "PC": "0x1ed5c0",
+              "op": "bl",
+              "target": "_Z20DestroyAtomicOrClumpm"
+            },
+            {
+              "PC": "0x1ed5c8",
+              "op": "bl",
+              "target": "_ZN10CStreaming19RemoveModelIfNoRefsEi"
+            },
+            {
+              "PC": "0x1ed5cc",
+              "op": "bl",
+              "target": "_ZN13CRenderTarget3EndEv"
+            },
+            {
+              "PC": "0x1ed5dc",
+              "op": "bl",
+              "target": "_ZN10CStreaming12RequestModelEii"
+            },
+            {
+              "PC": "0x1ed5ec",
+              "op": "bl",
+              "target": "_Z3LogPKcz"
+            },
+            {
+              "PC": "0x1ed620",
+              "op": "bl",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "_ZN12CVehiclePool3NewEP12_NEW_VEHICLE": {
+          "address": "0x23e410",
+          "bytes": 1508,
+          "codeSHA256": "cc71112157c2f706f2447a6fc435138100ad35de23c1ab16070c3c22e4923cf6",
+          "directCalls": [
+            {
+              "PC": "0x23e518",
+              "op": "bl",
+              "target": "_ZNSt6__ndk112__hash_tableINS_17__hash_value_typeIjP8CVehicleEENS_22__unordered_map_hasherIjS4_NS_4hashIjEENS_8equal_toIjEELb1EEENS_21__unordered_map_equalIjS4_S9_S7_Lb1EEENS_9allocatorIS4_EEE14__erase_uniqueIjEEmRKT_"
+            },
+            {
+              "PC": "0x23e55c",
+              "op": "bl",
+              "target": "_ZN5CGame10NewVehicleEiffffb"
+            },
+            {
+              "PC": "0x23e59c",
+              "op": "bl",
+              "target": "_ZNSt6__ndk112__hash_tableINS_17__hash_value_typeIjP8CVehicleEENS_22__unordered_map_hasherIjS4_NS_4hashIjEENS_8equal_toIjEELb1EEENS_21__unordered_map_equalIjS4_S9_S7_Lb1EEENS_9allocatorIS4_EEE25__emplace_unique_key_argsIjJRKNS_21piecewise_construct_tENS_5tupleIJOjEEENSK_IJEEEEEENS_4pairINS_15__hash_iteratorIPNS_11__hash_nodeIS4_PvEEEEbEERKT_DpOT0_"
+            },
+            {
+              "PC": "0x23e5d0",
+              "op": "bl",
+              "target": "_ZN8CVehicle8SetColorEhh"
+            },
+            {
+              "PC": "0x23e5e0",
+              "op": "bl",
+              "target": "_ZN8CVehicle9SetHealthEf"
+            },
+            {
+              "PC": "0x23e658",
+              "op": "bl",
+              "target": "_ZN8CVehicle14LinkToInteriorEi"
+            },
+            {
+              "PC": "0x23e66c",
+              "op": "bl",
+              "target": "_ZN8CVehicle20SetWheelPoppedStatusEh"
+            },
+            {
+              "PC": "0x23e69c",
+              "op": "bl",
+              "target": "_ZN8CVehicle18UpdateDamageStatusEjjhh"
+            },
+            {
+              "PC": "0x23e768",
+              "op": "bl",
+              "target": "_ZN8CVehicle11IsRCVehicleEv"
+            },
+            {
+              "PC": "0x23e7ac",
+              "op": "bl",
+              "target": "rand"
+            },
+            {
+              "PC": "0x23e980",
+              "op": "bl",
+              "target": "_ZN8CVehicle8setPlateE10ePlateTypeRNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEES8_"
+            },
+            {
+              "PC": "0x23e990",
+              "op": "bl",
+              "target": "_ZdlPv"
+            },
+            {
+              "PC": "0x23e9a0",
+              "op": "bl",
+              "target": "_ZdlPv"
+            },
+            {
+              "PC": "0x23e9b8",
+              "op": "bl",
+              "target": "_ZdlPv"
+            },
+            {
+              "PC": "0x23e9d4",
+              "op": "bl",
+              "target": "_ZdlPv"
+            },
+            {
+              "PC": "0x23e9f0",
+              "op": "bl",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "_Z14DefinedState2dv": {
+          "address": "0x1f1a08",
+          "bytes": 252,
+          "codeSHA256": "307cef536c40cbfe807cf18852ab3a010927e9dfc1789768d415e50062651b06",
+          "directCalls": []
+        },
+        "_ZN16SnapShotsWrapper12IsModelReadyEi": {
+          "address": "0x20f75c",
+          "bytes": 172,
+          "codeSHA256": "245419132e7fd0bf3d2277e7f6fb9a9ef740f61880fbfe56c7b8309fb3372a4c",
+          "directCalls": [
+            {
+              "PC": "0x20f7f8",
+              "op": "bl",
+              "target": "_ZN10CStreaming12RequestModelEii"
+            }
+          ]
+        },
+        "_ZN15CSnapShotHelper17CreatePedSnapShotEijP7CVectorf": {
+          "address": "0x1ed624",
+          "bytes": 492,
+          "codeSHA256": "0c58b8a6ee53bbd51c348595f6aebad755e99cad5491e50978dd640753dbba3f",
+          "directCalls": [
+            {
+              "PC": "0x1ed674",
+              "op": "bl",
+              "target": "_Z3LogPKcz"
+            },
+            {
+              "PC": "0x1ed68c",
+              "op": "bl",
+              "target": "_Znwm"
+            },
+            {
+              "PC": "0x1ed6b0",
+              "op": "bl",
+              "target": "_ZN10CPlayerPedC1Eiiffff"
+            },
+            {
+              "PC": "0x1ed6bc",
+              "op": "bl",
+              "target": "_ZN10CEntityGTA20SetCollisionCheckingEb"
+            },
+            {
+              "PC": "0x1ed6c8",
+              "op": "bl",
+              "target": "_ZN10CPlaceable9GetMatrixEP11RwMatrixTag"
+            },
+            {
+              "PC": "0x1ed6f0",
+              "op": "bl",
+              "target": "_Z14RwMatrixRotateP11RwMatrixTagP7CVectorf15RwOpCombineType"
+            },
+            {
+              "PC": "0x1ed718",
+              "op": "bl",
+              "target": "_Z14RwMatrixRotateP11RwMatrixTagP7CVectorf15RwOpCombineType"
+            },
+            {
+              "PC": "0x1ed740",
+              "op": "bl",
+              "target": "_Z14RwMatrixRotateP11RwMatrixTagP7CVectorf15RwOpCombineType"
+            },
+            {
+              "PC": "0x1ed74c",
+              "op": "bl",
+              "target": "_ZN10CPlaceable9SetMatrixER7CMatrix"
+            },
+            {
+              "PC": "0x1ed754",
+              "op": "bl",
+              "target": "_ZN10CEntityGTA8UpdateRWEv"
+            },
+            {
+              "PC": "0x1ed760",
+              "op": "bl",
+              "target": "_ZN13CRenderTarget13SetViewWindowEff"
+            },
+            {
+              "PC": "0x1ed774",
+              "op": "bl",
+              "target": "_ZN13CRenderTarget5BeginEiiP6RwRGBAb"
+            },
+            {
+              "PC": "0x1ed78c",
+              "op": "bl",
+              "target": "_Z32RpAnimBlendClumpUpdateAnimationsP7RpClumpfb"
+            },
+            {
+              "PC": "0x1ed794",
+              "op": "bl",
+              "target": "_Z12RenderEntityP10CEntityGTA"
+            },
+            {
+              "PC": "0x1ed7a8",
+              "op": "bl",
+              "target": "_ZN13CRenderTarget3EndEv"
+            },
+            {
+              "PC": "0x1ed7b8",
+              "op": "bl",
+              "target": "_ZN13CRenderTarget13SetViewWindowEff"
+            },
+            {
+              "PC": "0x1ed800",
+              "op": "bl",
+              "target": "_ZdlPv"
+            },
+            {
+              "PC": "0x1ed80c",
+              "op": "bl",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "_ZN15CSnapShotHelper19CreateVinylSnapShotEPKci": {
+          "address": "0x1edb30",
+          "bytes": 272,
+          "codeSHA256": "5b5ebf2dc32c52f59a21ce175af6747027483e856859392622bacaab2f5bcf0b",
+          "directCalls": [
+            {
+              "PC": "0x1edb6c",
+              "op": "bl",
+              "target": "_ZN22TextureDatabaseRuntime10GetTextureEPKc"
+            },
+            {
+              "PC": "0x1edb98",
+              "op": "bl",
+              "target": "_ZN5CRGBA3SetEhhhh"
+            },
+            {
+              "PC": "0x1edbb0",
+              "op": "bl",
+              "target": "_ZN13CRenderTarget5BeginEiiP6RwRGBAb"
+            },
+            {
+              "PC": "0x1edbcc",
+              "op": "bl",
+              "target": "_ZN9CSprite2d4DrawEffffP5CRGBA"
+            },
+            {
+              "PC": "0x1edbd0",
+              "op": "bl",
+              "target": "_ZN13CRenderTarget3EndEv"
+            },
+            {
+              "PC": "0x1edbe0",
+              "op": "bl",
+              "target": "_ZN9CSprite2dD1Ev"
+            },
+            {
+              "PC": "0x1edc20",
+              "op": "bl",
+              "target": "_ZN9CSprite2dD1Ev"
+            },
+            {
+              "PC": "0x1edc3c",
+              "op": "bl",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "_Z10IsPedModelj": {
+          "address": "0x1e8824",
+          "bytes": 76,
+          "codeSHA256": "f9a80763f374828237e73fb6a58605d59b8b1f056c1ba96245de6b8911f5d722",
+          "directCalls": []
+        },
+        "_ZN12CVehiclePool6DeleteEt": {
+          "address": "0x23e2dc",
+          "bytes": 308,
+          "codeSHA256": "30ef4d7705408fadec43ff70e8b1a53d6628e2ef6261034d0454ef391589f6a5",
+          "directCalls": [
+            {
+              "PC": "0x23e3c0",
+              "op": "bl",
+              "target": "_ZNSt6__ndk112__hash_tableINS_17__hash_value_typeIjP8CVehicleEENS_22__unordered_map_hasherIjS4_NS_4hashIjEENS_8equal_toIjEELb1EEENS_21__unordered_map_equalIjS4_S9_S7_Lb1EEENS_9allocatorIS4_EEE14__erase_uniqueIjEEmRKT_"
+            },
+            {
+              "PC": "0x23e40c",
+              "op": "bl",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "_ZN13CRenderTarget5BeginEiiP6RwRGBAb": {
+          "address": "0x1a4c68",
+          "bytes": 408,
+          "codeSHA256": "5cab2591ee13d3f81a8537144248e4f6c9c7df2faecae1d46316a3767e51e630",
+          "directCalls": [
+            {
+              "PC": "0x1a4d40",
+              "op": "bl",
+              "target": "_ZN18CVisibilityPlugins19SetRenderWareCameraEP8RwCamera"
+            },
+            {
+              "PC": "0x1a4d50",
+              "op": "bl",
+              "target": "_Z13RwCameraClearP8RwCameraP6RwRGBAi"
+            },
+            {
+              "PC": "0x1a4d94",
+              "op": "bl",
+              "target": "_Z15RpWorldAddLightP7RpWorldP7RpLight"
+            },
+            {
+              "PC": "0x1a4d9c",
+              "op": "bl",
+              "target": "_Z14DefinedState2dv"
+            },
+            {
+              "PC": "0x1a4dcc",
+              "op": "bl",
+              "target": "_Z12DefinedStatev"
+            }
+          ]
+        },
+        "_ZN10CPlayerPedC1Eiiffff": {
+          "address": "0x1e7200",
+          "bytes": 936,
+          "codeSHA256": "89eb3544fc599675e9d659ccae5d9509f9a0bc5f17f3be39138b4de820224540",
+          "directCalls": [
+            {
+              "PC": "0x1e72c4",
+              "op": "bl",
+              "target": "_Z13FindPlayerPedi"
+            },
+            {
+              "PC": "0x1e7304",
+              "op": "bl",
+              "target": "_ZN6CWorld3AddEP10CEntityGTA"
+            },
+            {
+              "PC": "0x1e730c",
+              "op": "bl",
+              "target": "_Z21GamePool_Ped_GetIndexP7CPedGTA"
+            },
+            {
+              "PC": "0x1e7318",
+              "op": "bl",
+              "target": "_Z18GamePool_Ped_GetAti"
+            },
+            {
+              "PC": "0x1e7330",
+              "op": "bl",
+              "target": "_Z21SetPlayerPedPtrRecordhP7CPedGTA"
+            },
+            {
+              "PC": "0x1e7380",
+              "op": "bl",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x1e7394",
+              "op": "bl",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x1e73cc",
+              "op": "bl",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x1e73e8",
+              "op": "bl",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x1e7410",
+              "op": "bl",
+              "target": "_Z18GamePool_Ped_GetAti"
+            },
+            {
+              "PC": "0x1e7460",
+              "op": "bl",
+              "target": "_ZN10CStreaming12TryLoadModelEi"
+            },
+            {
+              "PC": "0x1e7484",
+              "op": "bl",
+              "target": "_ZN10CStreaming19RemoveModelIfNoRefsEi"
+            },
+            {
+              "PC": "0x1e74b4",
+              "op": "bl",
+              "target": "_Z18GamePool_Ped_GetAti"
+            },
+            {
+              "PC": "0x1e74c0",
+              "op": "bl",
+              "target": "_Z8DegToRadf"
+            },
+            {
+              "PC": "0x1e74d0",
+              "op": "bl",
+              "target": "_Z8DegToRadf"
+            },
+            {
+              "PC": "0x1e74f0",
+              "op": "bl",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x1e74f8",
+              "op": "bl",
+              "target": "_ZN10CPlaceable9GetMatrixEv"
+            },
+            {
+              "PC": "0x1e7500",
+              "op": "bl",
+              "target": "_ZNK7CMatrix14CopyToRwMatrixEP11RwMatrixTag"
+            },
+            {
+              "PC": "0x1e7524",
+              "op": "bl",
+              "target": "_ZN10CPlaceable9SetMatrixER7CMatrix"
+            },
+            {
+              "PC": "0x1e7540",
+              "op": "bl",
+              "target": "_Z3LogPKcz"
+            },
+            {
+              "PC": "0x1e75a4",
+              "op": "bl",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "_Z23ModelInfoCreateInstancei": {
+          "address": "0x1f11a4",
+          "bytes": 32,
+          "codeSHA256": "e1105bedb72f84be2f8f32be87c89544237e4a9a839e60a3f5d781bd1161f3e0",
+          "directCalls": []
+        },
+        "_Z17RwCameraEndUpdateP8RwCamera": {
+          "address": "0x1be244",
+          "bytes": 24,
+          "codeSHA256": "b43fff352c3b97db29a503b5ba58c79f2763dff57d139f8273b89592b64f0eba",
+          "directCalls": []
+        },
+        "_ZN15CSnapShotHelper21CreateVehicleSnapShotEijP7CVectorfjj": {
+          "address": "0x1ed810",
+          "bytes": 800,
+          "codeSHA256": "4035880f22f67f3cc4c80260b1fd90ef801b6a28446353cada855dce80c2f4b8",
+          "directCalls": [
+            {
+              "PC": "0x1ed944",
+              "op": "bl",
+              "target": "_ZN12CVehiclePool3NewEP12_NEW_VEHICLE"
+            },
+            {
+              "PC": "0x1ed998",
+              "op": "bl",
+              "target": "_ZN10CEntityGTA20SetCollisionCheckingEb"
+            },
+            {
+              "PC": "0x1ed9c4",
+              "op": "bl",
+              "target": "_ZN8CVehicle17GetVehicleSubtypeEv"
+            },
+            {
+              "PC": "0x1ed9ec",
+              "op": "bl",
+              "target": "_ZN10CPlaceable7SetPosnEfff"
+            },
+            {
+              "PC": "0x1eda08",
+              "op": "bl",
+              "target": "_ZN5CRGBA3SetEhhhh"
+            },
+            {
+              "PC": "0x1eda14",
+              "op": "bl",
+              "target": "_ZN5CRGBAaSERKS_"
+            },
+            {
+              "PC": "0x1eda30",
+              "op": "bl",
+              "target": "_ZN5CRGBA3SetEhhhh"
+            },
+            {
+              "PC": "0x1eda3c",
+              "op": "bl",
+              "target": "_ZN5CRGBAaSERKS_"
+            },
+            {
+              "PC": "0x1eda48",
+              "op": "bl",
+              "target": "_ZN10CPlaceable9GetMatrixEv"
+            },
+            {
+              "PC": "0x1eda50",
+              "op": "bl",
+              "target": "_ZNK7CMatrix14CopyToRwMatrixEP11RwMatrixTag"
+            },
+            {
+              "PC": "0x1eda7c",
+              "op": "bl",
+              "target": "_Z14RwMatrixRotateP11RwMatrixTagP7CVectorf15RwOpCombineType"
+            },
+            {
+              "PC": "0x1edaa8",
+              "op": "bl",
+              "target": "_Z14RwMatrixRotateP11RwMatrixTagP7CVectorf15RwOpCombineType"
+            },
+            {
+              "PC": "0x1edad4",
+              "op": "bl",
+              "target": "_Z14RwMatrixRotateP11RwMatrixTagP7CVectorf15RwOpCombineType"
+            },
+            {
+              "PC": "0x1edae0",
+              "op": "bl",
+              "target": "_ZN10CPlaceable9SetMatrixER7CMatrix"
+            },
+            {
+              "PC": "0x1edae8",
+              "op": "bl",
+              "target": "_ZN10CEntityGTA8UpdateRWEv"
+            },
+            {
+              "PC": "0x1edafc",
+              "op": "bl",
+              "target": "_ZN13CRenderTarget5BeginEiiP6RwRGBAb"
+            },
+            {
+              "PC": "0x1edb04",
+              "op": "bl",
+              "target": "_Z12RenderEntityP10CEntityGTA"
+            },
+            {
+              "PC": "0x1edb10",
+              "op": "bl",
+              "target": "_ZN12CVehiclePool6DeleteEt"
+            },
+            {
+              "PC": "0x1edb14",
+              "op": "bl",
+              "target": "_ZN13CRenderTarget3EndEv"
+            },
+            {
+              "PC": "0x1edb24",
+              "op": "bl",
+              "target": "_ZN12CVehiclePool6DeleteEt"
+            },
+            {
+              "PC": "0x1edb2c",
+              "op": "bl",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "Java_com_wn_blackrussia_game_ui_util_EntitySnaps_nativeIsModelAvailable": {
+          "address": "0x2106e0",
+          "bytes": 68,
+          "codeSHA256": "b7064d1f2078b5e9e8365d1fdaf5353caefaf02051e4e16018d89c9a5e426f4c",
+          "directCalls": []
+        },
+        "_ZN15CSnapShotHelperC2Ev": {
+          "address": "0x1ed2fc",
+          "bytes": 16,
+          "codeSHA256": "605739b3be18fd60ea269764d711930bcff9c8e02b1f559b1bd6b04e92bca948",
+          "directCalls": [
+            {
+              "PC": "0x1ed308",
+              "op": "b",
+              "target": "_ZN15CSnapShotHelper10SetUpSceneEv"
+            }
+          ]
+        },
+        "_ZN13CRenderTarget15InitialiseSceneEv": {
+          "address": "0x1a4824",
+          "bytes": 412,
+          "codeSHA256": "8c1e61ab1770dabcff9dced7ef33d503d3aa3aef46d0db87fdbe9e73e681afbc",
+          "directCalls": [
+            {
+              "PC": "0x1a4848",
+              "op": "bl",
+              "target": "_Z13RpLightCreatei"
+            },
+            {
+              "PC": "0x1a4870",
+              "op": "bl",
+              "target": "_Z15RpLightSetColorP7RpLightPK10RwRGBAReal"
+            },
+            {
+              "PC": "0x1a4874",
+              "op": "bl",
+              "target": "_Z14RwCameraCreatev"
+            },
+            {
+              "PC": "0x1a4888",
+              "op": "bl",
+              "target": "_Z13RwFrameCreatev"
+            },
+            {
+              "PC": "0x1a48b0",
+              "op": "bl",
+              "target": "_Z16RwFrameTranslateP7RwFramePK5RwV3d15RwOpCombineType"
+            },
+            {
+              "PC": "0x1a48d4",
+              "op": "bl",
+              "target": "_Z13RwFrameRotateP7RwFramePK5RwV3df15RwOpCombineType"
+            },
+            {
+              "PC": "0x1a4938",
+              "op": "bl",
+              "target": "_Z25_rwObjectHasFrameSetFramePvP7RwFrame"
+            },
+            {
+              "PC": "0x1a4948",
+              "op": "bl",
+              "target": "_Z23RwCameraSetFarClipPlaneP8RwCameraf"
+            },
+            {
+              "PC": "0x1a495c",
+              "op": "bl",
+              "target": "_Z24RwCameraSetNearClipPlaneP8RwCameraf"
+            },
+            {
+              "PC": "0x1a4970",
+              "op": "bl",
+              "target": "_Z21RwCameraSetViewWindowP8RwCameraPK5RwV2d"
+            },
+            {
+              "PC": "0x1a497c",
+              "op": "bl",
+              "target": "_Z21RwCameraSetProjectionP8RwCamera18RwCameraProjection"
+            },
+            {
+              "PC": "0x1a4990",
+              "op": "bl",
+              "target": "_Z16RpWorldAddCameraP7RpWorldP8RwCamera"
+            },
+            {
+              "PC": "0x1a49bc",
+              "op": "bl",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "_Z19RenderClumpOrAtomicm": {
+          "address": "0x1f11c4",
+          "bytes": 56,
+          "codeSHA256": "df3dadd7c9a85d40cdfd940b09c4b8244348d43956bf2d20cfb5a1b067264a59",
+          "directCalls": [
+            {
+              "PC": "0x1f11dc",
+              "op": "b",
+              "target": "_Z27AtomicDefaultRenderCallBackP8RpAtomic"
+            }
+          ]
+        },
+        "_ZN13CRenderTarget13SetViewWindowEff": {
+          "address": "0x1a4c00",
+          "bytes": 104,
+          "codeSHA256": "22328ea0fd5c408d0418b579a427a27e79dc2ff870ba64d568e99155f3cb2a36",
+          "directCalls": [
+            {
+              "PC": "0x1a4c40",
+              "op": "bl",
+              "target": "_Z21RwCameraSetViewWindowP8RwCameraPK5RwV2d"
+            },
+            {
+              "PC": "0x1a4c64",
+              "op": "bl",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "_ZN13CRenderTarget16PreProcessCameraEii": {
+          "address": "0x1a49c0",
+          "bytes": 216,
+          "codeSHA256": "e837c93f6b15755931e18c1b5208e55599fed31448e330d765e9f8bfdaba3bfc",
+          "directCalls": [
+            {
+              "PC": "0x1a4a94",
+              "op": "b",
+              "target": "_ZN18CVisibilityPlugins19SetRenderWareCameraEP8RwCamera"
+            }
+          ]
+        },
+        "_ZN13CRenderTarget3EndEv": {
+          "address": "0x1a4e00",
+          "bytes": 164,
+          "codeSHA256": "de475efa08845ec7a5500fc35771f4f69e8ae076d64f5fd1359dca108096f017",
+          "directCalls": [
+            {
+              "PC": "0x1a4e38",
+              "op": "bl",
+              "target": "_Z17RwCameraEndUpdateP8RwCamera"
+            },
+            {
+              "PC": "0x1a4e54",
+              "op": "bl",
+              "target": "_Z18RpWorldRemoveLightP7RpWorldP7RpLight"
+            },
+            {
+              "PC": "0x1a4e60",
+              "op": "bl",
+              "target": "_Z15RwTextureCreateP8RwRaster"
+            }
+          ]
+        },
+        "_Z13RwCameraClearP8RwCameraP6RwRGBAi": {
+          "address": "0x1be16c",
+          "bytes": 24,
+          "codeSHA256": "734ce74099ee252e20879c83b96f86d2dfef27d03326e574b7671647b065bde3",
+          "directCalls": []
+        },
+        "_Z12DefinedStatev": {
+          "address": "0x1f1b04",
+          "bytes": 376,
+          "codeSHA256": "6f55e265fbf2634ec525727c7ed81d7b1283d5ab1e06bbca77ed9fc5d577a339",
+          "directCalls": [
+            {
+              "PC": "0x1f1b40",
+              "op": "bl",
+              "target": "_ZN5CRGBA3SetEhhh"
+            },
+            {
+              "PC": "0x1f1c04",
+              "op": "bl",
+              "target": "_ZNK5CRGBA9ToIntARGBEv"
+            },
+            {
+              "PC": "0x1f1c78",
+              "op": "bl",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "_Z12RenderEntityP10CEntityGTA": {
+          "address": "0x1f1c7c",
+          "bytes": 92,
+          "codeSHA256": "834a6f972b0f57730c951e29d3c9d731243c428daa0c9dc1f8b7ab4d9b60ae9e",
+          "directCalls": [
+            {
+              "PC": "0x1f1ca0",
+              "op": "bl",
+              "target": "_ZN18CVisibilityPlugins21SetupVehicleVariablesEP7RpClump"
+            }
+          ]
+        },
+        "_ZN13CRenderTarget10InitialiseEv": {
+          "address": "0x1a4b9c",
+          "bytes": 100,
+          "codeSHA256": "7b6cd223c69c02464c1bc52955e9bc89b0a5d80ece8b48ba28645274ad342f92",
+          "directCalls": [
+            {
+              "PC": "0x1a4be4",
+              "op": "bl",
+              "target": "_ZN13CRenderTarget15InitialiseSceneEv"
+            }
+          ]
+        },
+        "_ZN13CRenderTarget17PostProcessCameraEv": {
+          "address": "0x1a4b50",
+          "bytes": 76,
+          "codeSHA256": "531d9791426149e3a2dc4b2a68f95bbd1559d3523568493efb17aff3f987a0d2",
+          "directCalls": [
+            {
+              "PC": "0x1a4b74",
+              "op": "bl",
+              "target": "_Z17RwCameraEndUpdateP8RwCamera"
+            },
+            {
+              "PC": "0x1a4b94",
+              "op": "b",
+              "target": "_Z18RpWorldRemoveLightP7RpWorldP7RpLight"
+            }
+          ]
+        },
+        "_ZN15CSnapShotHelper10SetUpSceneEv": {
+          "address": "0x1ed30c",
+          "bytes": 336,
+          "codeSHA256": "e28f0fe7969a0e2bdc01f4d733cb97b3e94d2a4ef346334a699fc18b7d550d06",
+          "directCalls": [
+            {
+              "PC": "0x1ed330",
+              "op": "bl",
+              "target": "_Z13RpLightCreatei"
+            },
+            {
+              "PC": "0x1ed350",
+              "op": "bl",
+              "target": "_Z15RpLightSetColorP7RpLightPK10RwRGBAReal"
+            },
+            {
+              "PC": "0x1ed378",
+              "op": "bl",
+              "target": "_Z14RwCameraCreatev"
+            },
+            {
+              "PC": "0x1ed380",
+              "op": "bl",
+              "target": "_Z13RwFrameCreatev"
+            },
+            {
+              "PC": "0x1ed39c",
+              "op": "bl",
+              "target": "_Z16RwFrameTranslateP7RwFramePK5RwV3d15RwOpCombineType"
+            },
+            {
+              "PC": "0x1ed3c0",
+              "op": "bl",
+              "target": "_Z13RwFrameRotateP7RwFramePK5RwV3df15RwOpCombineType"
+            },
+            {
+              "PC": "0x1ed3dc",
+              "op": "bl",
+              "target": "_Z25_rwObjectHasFrameSetFramePvP7RwFrame"
+            },
+            {
+              "PC": "0x1ed3ec",
+              "op": "bl",
+              "target": "_Z23RwCameraSetFarClipPlaneP8RwCameraf"
+            },
+            {
+              "PC": "0x1ed400",
+              "op": "bl",
+              "target": "_Z24RwCameraSetNearClipPlaneP8RwCameraf"
+            },
+            {
+              "PC": "0x1ed414",
+              "op": "bl",
+              "target": "_Z21RwCameraSetViewWindowP8RwCameraPK5RwV2d"
+            },
+            {
+              "PC": "0x1ed420",
+              "op": "bl",
+              "target": "_Z21RwCameraSetProjectionP8RwCamera18RwCameraProjection"
+            },
+            {
+              "PC": "0x1ed434",
+              "op": "bl",
+              "target": "_Z16RpWorldAddCameraP7RpWorldP8RwCamera"
+            },
+            {
+              "PC": "0x1ed458",
+              "op": "bl",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "_ZN13CRenderTarget13ProcessCameraEP6RwRGBAb": {
+          "address": "0x1a4a98",
+          "bytes": 184,
+          "codeSHA256": "8f43697aec2a5f7378f4c052c41e5abecad0b1336ffa438973e6906b11442c7a",
+          "directCalls": [
+            {
+              "PC": "0x1a4ac0",
+              "op": "bl",
+              "target": "_Z13RwCameraClearP8RwCameraP6RwRGBAi"
+            },
+            {
+              "PC": "0x1a4b04",
+              "op": "bl",
+              "target": "_Z15RpWorldAddLightP7RpWorldP7RpLight"
+            },
+            {
+              "PC": "0x1a4b0c",
+              "op": "bl",
+              "target": "_Z14DefinedState2dv"
+            },
+            {
+              "PC": "0x1a4b2c",
+              "op": "bl",
+              "target": "_Z12DefinedStatev"
+            }
+          ]
+        },
+        "_Z16RwTextureSetNameP9RwTexturePKc": {
+          "address": "0x1be378",
+          "bytes": 20,
+          "codeSHA256": "bdb4eefb95d8e9a6adbd1de2fafe0083bae78fd7e80b959574dc73c59c16c5b6",
+          "directCalls": []
+        },
+        "_Z13RpClumpRenderP7RpClump": {
+          "address": "0x1bd89c",
+          "bytes": 96,
+          "codeSHA256": "f98e65b2940112904513fd173eed10b5f2eaf135deb170567f485d8318f29497",
+          "directCalls": [
+            {
+              "PC": "0x1bd8c4",
+              "op": "bl",
+              "target": "dlsym"
+            },
+            {
+              "PC": "0x1bd8f0",
+              "op": "bl",
+              "target": "_Z3LogPKcz"
+            },
+            {
+              "PC": "0x1bd8f8",
+              "op": "bl",
+              "target": "exit"
+            }
+          ]
+        },
+        "_ZN18CVisibilityPlugins19SetRenderWareCameraEP8RwCamera": {
+          "address": "0x1d096c",
+          "bytes": 24,
+          "codeSHA256": "7744d2dffd3eb8314cf92c595a9b2ccbf81b4b704556285c3280d9d51319b81f",
+          "directCalls": []
+        },
+        "_ZN15CSnapShotHelperC1Ev": {
+          "address": "0x1ed2fc",
+          "bytes": 16,
+          "codeSHA256": "605739b3be18fd60ea269764d711930bcff9c8e02b1f559b1bd6b04e92bca948",
+          "directCalls": [
+            {
+              "PC": "0x1ed308",
+              "op": "b",
+              "target": "_ZN15CSnapShotHelper10SetUpSceneEv"
+            }
+          ]
+        },
+        "_Z15RwTextureCreateP8RwRaster": {
+          "address": "0x1be05c",
+          "bytes": 24,
+          "codeSHA256": "13b1dd8c266ef748afcb083ee183a34b0f38d080fa01bfe0267b55bfd0070be7",
+          "directCalls": []
+        },
+        "_ZN16SnapShotsWrapper23ConvertTexToBitMapBytesEP9RwTextureRiS2_": {
+          "address": "0x20efb8",
+          "bytes": 376,
+          "codeSHA256": "8f59015967cd66ba8f2ec17827bb71c9b1ed53073b2b11d314c112a5edc3d396",
+          "directCalls": [
+            {
+              "PC": "0x20efec",
+              "op": "bl",
+              "target": "_ZN12CJavaWrapper6GetEnvEv"
+            },
+            {
+              "PC": "0x20effc",
+              "op": "bl",
+              "target": "_Z18GetRasterExtOffsetv"
+            },
+            {
+              "PC": "0x20f040",
+              "op": "bl",
+              "target": "_Znam"
+            },
+            {
+              "PC": "0x20f054",
+              "op": "bl",
+              "target": "glGetIntegerv"
+            },
+            {
+              "PC": "0x20f0ac",
+              "op": "bl",
+              "target": "glBindFramebuffer"
+            },
+            {
+              "PC": "0x20f0f0",
+              "op": "bl",
+              "target": "_ZdaPv"
+            },
+            {
+              "PC": "0x20f12c",
+              "op": "bl",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "_Z20DestroyAtomicOrClumpm": {
+          "address": "0x1f1288",
+          "bytes": 72,
+          "codeSHA256": "78f90a4af50ae429741ddf190f98f8feeb819845afe7e73910018d4479f725f0",
+          "directCalls": [
+            {
+              "PC": "0x1f12b0",
+              "op": "bl",
+              "target": "_Z15RpAtomicDestroyP8RpAtomic"
+            },
+            {
+              "PC": "0x1f12c4",
+              "op": "b",
+              "target": "_Z14RwFrameDestroyP7RwFrame"
+            },
+            {
+              "PC": "0x1f12cc",
+              "op": "b",
+              "target": "_Z14RpClumpDestroyP7RpClump"
+            }
+          ]
+        },
+        "_ZN10CPlayerPedC2Eiiffff": {
+          "address": "0x1e7200",
+          "bytes": 936,
+          "codeSHA256": "89eb3544fc599675e9d659ccae5d9509f9a0bc5f17f3be39138b4de820224540",
+          "directCalls": [
+            {
+              "PC": "0x1e72c4",
+              "op": "bl",
+              "target": "_Z13FindPlayerPedi"
+            },
+            {
+              "PC": "0x1e7304",
+              "op": "bl",
+              "target": "_ZN6CWorld3AddEP10CEntityGTA"
+            },
+            {
+              "PC": "0x1e730c",
+              "op": "bl",
+              "target": "_Z21GamePool_Ped_GetIndexP7CPedGTA"
+            },
+            {
+              "PC": "0x1e7318",
+              "op": "bl",
+              "target": "_Z18GamePool_Ped_GetAti"
+            },
+            {
+              "PC": "0x1e7330",
+              "op": "bl",
+              "target": "_Z21SetPlayerPedPtrRecordhP7CPedGTA"
+            },
+            {
+              "PC": "0x1e7380",
+              "op": "bl",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x1e7394",
+              "op": "bl",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x1e73cc",
+              "op": "bl",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x1e73e8",
+              "op": "bl",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x1e7410",
+              "op": "bl",
+              "target": "_Z18GamePool_Ped_GetAti"
+            },
+            {
+              "PC": "0x1e7460",
+              "op": "bl",
+              "target": "_ZN10CStreaming12TryLoadModelEi"
+            },
+            {
+              "PC": "0x1e7484",
+              "op": "bl",
+              "target": "_ZN10CStreaming19RemoveModelIfNoRefsEi"
+            },
+            {
+              "PC": "0x1e74b4",
+              "op": "bl",
+              "target": "_Z18GamePool_Ped_GetAti"
+            },
+            {
+              "PC": "0x1e74c0",
+              "op": "bl",
+              "target": "_Z8DegToRadf"
+            },
+            {
+              "PC": "0x1e74d0",
+              "op": "bl",
+              "target": "_Z8DegToRadf"
+            },
+            {
+              "PC": "0x1e74f0",
+              "op": "bl",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x1e74f8",
+              "op": "bl",
+              "target": "_ZN10CPlaceable9GetMatrixEv"
+            },
+            {
+              "PC": "0x1e7500",
+              "op": "bl",
+              "target": "_ZNK7CMatrix14CopyToRwMatrixEP11RwMatrixTag"
+            },
+            {
+              "PC": "0x1e7524",
+              "op": "bl",
+              "target": "_ZN10CPlaceable9SetMatrixER7CMatrix"
+            },
+            {
+              "PC": "0x1e7540",
+              "op": "bl",
+              "target": "_Z3LogPKcz"
+            },
+            {
+              "PC": "0x1e75a4",
+              "op": "bl",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        }
+      }
+    },
+    "arm64-v8a/libGame.so": {
+      "APKMember": "lib/arm64-v8a/libGame.so",
+      "sha256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "selectedDataSymbols": [
+        {
+          "name": "_ZN10CStreaming16ms_aInfoForModelE",
+          "address": 9380228,
+          "size": 526320,
+          "type": 1,
+          "section": 19
+        },
+        {
+          "name": "_ZTV13CPedModelInfo",
+          "address": 8581888,
+          "size": 160,
+          "type": 1,
+          "section": 15
+        },
+        {
+          "name": "_ZN10CModelInfo16ms_modelInfoPtrsE",
+          "address": 11953888,
+          "size": 160000,
+          "type": 1,
+          "section": 19
+        }
+      ],
+      "functions": {
+        "_ZN11RenderQueueC1Ev": {
+          "address": "0x266f94",
+          "bytes": 1784,
+          "codeSHA256": "96d73afa3e770d8e31b6ddc8b55e8f7d892ae240ee5bd227536d5f4efcb3be16",
+          "directCalls": [
+            {
+              "PC": "0x266fb8",
+              "op": "bl",
+              "target": "_Z14OS_MutexCreatePKc"
+            },
+            {
+              "PC": "0x266fc0",
+              "op": "bl",
+              "target": "_Z15IsLowSpecDevicev"
+            },
+            {
+              "PC": "0x266fd4",
+              "op": "bl",
+              "target": "malloc"
+            },
+            {
+              "PC": "0x266fe0",
+              "op": "bl",
+              "target": "_Z15IsLowSpecDevicev"
+            }
+          ]
+        },
+        "_ZN9CRenderer16RenderOneNonRoadEP7CEntity": {
+          "address": "0x4f56e0",
+          "bytes": 344,
+          "codeSHA256": "8eb4ff6cbe72c42fcb5726a4d72624bf813f215944d93c5f4effa56b8bd7cbf9",
+          "directCalls": [
+            {
+              "PC": "0x4f5740",
+              "op": "bl",
+              "target": "_ZN18CVisibilityPlugins21SetupVehicleVariablesEP7RpClump"
+            },
+            {
+              "PC": "0x4f5744",
+              "op": "bl",
+              "target": "_ZN18CVisibilityPlugins19InitAlphaAtomicListEv"
+            },
+            {
+              "PC": "0x4f574c",
+              "op": "bl",
+              "target": "_ZN8CVehicle25RenderDriverAndPassengersEv"
+            },
+            {
+              "PC": "0x4f5754",
+              "op": "bl",
+              "target": "_ZN8CVehicle11SetupRenderEv"
+            },
+            {
+              "PC": "0x4f5758",
+              "op": "bl",
+              "target": "_ZN12CPostEffects16IsVisionFXActiveEv"
+            },
+            {
+              "PC": "0x4f5774",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x4f5778",
+              "op": "bl",
+              "target": "_ZN12CPostEffects16IsVisionFXActiveEv"
+            },
+            {
+              "PC": "0x4f5790",
+              "op": "bl",
+              "target": "_ZN12CPostEffects20NightVisionSetLightsEv"
+            },
+            {
+              "PC": "0x4f57a4",
+              "op": "bl",
+              "target": "_ZN12CPostEffects40InfraredVisionSetLightsForDefaultObjectsEv"
+            },
+            {
+              "PC": "0x4f57a8",
+              "op": "bl",
+              "target": "_ZN12CPostEffects35FilterFX_StoreAndSetDayNightBalanceEv"
+            },
+            {
+              "PC": "0x4f57bc",
+              "op": "bl",
+              "target": "_ZN12CPostEffects31FilterFX_RestoreDayNightBalanceEv"
+            },
+            {
+              "PC": "0x4f57f0",
+              "op": "bl",
+              "target": "_ZN18CVisibilityPlugins18RenderAlphaAtomicsEv"
+            },
+            {
+              "PC": "0x4f5804",
+              "op": "bl",
+              "target": "_ZN8CVehicle16ResetAfterRenderEv"
+            },
+            {
+              "PC": "0x4f5818",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            }
+          ]
+        },
+        "_Z23RQ_Command_rqReadPixelsRPc": {
+          "address": "0x2614bc",
+          "bytes": 80,
+          "codeSHA256": "3d3f723ae1a74518d515bcb0f2dc3061440598fe34e6832550d944f8862e0026",
+          "directCalls": [
+            {
+              "PC": "0x261508",
+              "op": "b",
+              "target": "glReadPixels"
+            }
+          ]
+        },
+        "_Z12DefinedStatev": {
+          "address": "0x6f4ec4",
+          "bytes": 236,
+          "codeSHA256": "d96d8da9d5929c854862f31eb23f1de85d786445c146a2f05d3a148d64bd7efe",
+          "directCalls": [
+            {
+              "PC": "0x6f4ed4",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4ee0",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4eec",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4ef8",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4f04",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4f10",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4f1c",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4f28",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4f34",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4f40",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4f4c",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4f78",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4f84",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4f90",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4f9c",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4fac",
+              "op": "b",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            }
+          ]
+        },
+        "_Z15RwTextureCreateP8RwRaster": {
+          "address": "0x273f74",
+          "bytes": 140,
+          "codeSHA256": "3abe95837cb92918101ab5650b2b051468bd4698a5c688ccd6d1b04ca9fe4959",
+          "directCalls": [
+            {
+              "PC": "0x273fec",
+              "op": "bl",
+              "target": "_Z27_rwPluginRegistryInitObjectPK16RwPluginRegistryPv"
+            }
+          ]
+        },
+        "_Z13RwCameraClearP8RwCameraP6RwRGBAi": {
+          "address": "0x26d1e8",
+          "bytes": 56,
+          "codeSHA256": "198d418e35f3f9cd441de800ae9ed32cb1f964645d49bd123a29518cbb6feeb1",
+          "directCalls": []
+        },
+        "_ZN18CVisibilityPlugins19SetRenderWareCameraEP8RwCamera": {
+          "address": "0x6fb5bc",
+          "bytes": 304,
+          "codeSHA256": "7c81216a099b859b265684e1388bea03829897578b6d0b28b825c92b01dffc15",
+          "directCalls": []
+        },
+        "_ZN7CEntity11GetColModelEv": {
+          "address": "0x4cdcdc",
+          "bytes": 68,
+          "codeSHA256": "b0358c0e4e43612f0b45fe8a7d00c74bb1d3422e070b1ba819c6c5a43df468d9",
+          "directCalls": []
+        },
+        "_ZN14RQRenderTarget6SelectEPS_b": {
+          "address": "0x266024",
+          "bytes": 556,
+          "codeSHA256": "57ab095dc167b56109222a58d9a2cd92a74b5bac4005de125e1814026be6113e",
+          "directCalls": [
+            {
+              "PC": "0x2660a4",
+              "op": "bl",
+              "target": "_Z14OS_MutexObtainPv"
+            },
+            {
+              "PC": "0x2660d4",
+              "op": "bl",
+              "target": "_Z15OS_MutexReleasePv"
+            },
+            {
+              "PC": "0x2660e4",
+              "op": "bl",
+              "target": "_ZN11RenderQueue7ProcessEv"
+            },
+            {
+              "PC": "0x266100",
+              "op": "bl",
+              "target": "_ZN11RenderQueue5FlushEv"
+            },
+            {
+              "PC": "0x266164",
+              "op": "bl",
+              "target": "_Z14OS_MutexObtainPv"
+            },
+            {
+              "PC": "0x2661d4",
+              "op": "bl",
+              "target": "_Z14OS_MutexObtainPv"
+            },
+            {
+              "PC": "0x266204",
+              "op": "bl",
+              "target": "_Z15OS_MutexReleasePv"
+            },
+            {
+              "PC": "0x266214",
+              "op": "bl",
+              "target": "_ZN11RenderQueue7ProcessEv"
+            },
+            {
+              "PC": "0x26623c",
+              "op": "b",
+              "target": "_ZN11RenderQueue5FlushEv"
+            }
+          ]
+        },
+        "_Z16RwTextureSetNameP9RwTexturePKc": {
+          "address": "0x274000",
+          "bytes": 144,
+          "codeSHA256": "fb4e04c3a0bffe7ded67f2fc3d60f9cfe17d85f3144c549ca1bbefd2edabab15",
+          "directCalls": [
+            {
+              "PC": "0x274068",
+              "op": "bl",
+              "target": "_Z8_rwerroriz"
+            },
+            {
+              "PC": "0x274074",
+              "op": "bl",
+              "target": "_Z10RwErrorSetP7RwError"
+            }
+          ]
+        },
+        "_Z13RpClumpRenderP7RpClump": {
+          "address": "0x2ba6a4",
+          "bytes": 108,
+          "codeSHA256": "07ed589a3ac7490ef67bf2b042b1249162899fa4248eab6879b4a19b3723f263",
+          "directCalls": [
+            {
+              "PC": "0x2ba6cc",
+              "op": "bl",
+              "target": "_Z13RwFrameGetLTMP7RwFrame"
+            }
+          ]
+        },
+        "_Z19RwCameraBeginUpdateP8RwCamera": {
+          "address": "0x26cf50",
+          "bytes": 8,
+          "codeSHA256": "b2317ec41be2788ee055875cc3f4ed07bfb5400fb0725611819e6d969269fdc1",
+          "directCalls": []
+        },
+        "_ZN11RenderQueue7ProcessEv": {
+          "address": "0x2677d4",
+          "bytes": 164,
+          "codeSHA256": "5a8468667ac8b2726b5587028fba20bf9c8ec0bae021f48f5c217f04ccc9e1f1",
+          "directCalls": [
+            {
+              "PC": "0x267824",
+              "op": "bl",
+              "target": "_Z14OS_MutexObtainPv"
+            },
+            {
+              "PC": "0x26784c",
+              "op": "bl",
+              "target": "_Z15OS_MutexReleasePv"
+            },
+            {
+              "PC": "0x267860",
+              "op": "bl",
+              "target": "_Z15OS_MutexReleasePv"
+            }
+          ]
+        },
+        "_Z16emu_glReadPixelsiiiijjPv": {
+          "address": "0x247e98",
+          "bytes": 360,
+          "codeSHA256": "653752045d3a3a6b29c0494f6ed191d8251a9f814e9fc4fef2753c8de5a225fc",
+          "directCalls": [
+            {
+              "PC": "0x247ec0",
+              "op": "bl",
+              "target": "_Z16emu_IsAltDrawingv"
+            },
+            {
+              "PC": "0x247ecc",
+              "op": "bl",
+              "target": "_Z24emu_FlushAltRenderTargetv"
+            },
+            {
+              "PC": "0x247edc",
+              "op": "bl",
+              "target": "_ZN11RenderQueue5FlushEv"
+            },
+            {
+              "PC": "0x247f88",
+              "op": "bl",
+              "target": "_Z14OS_MutexObtainPv"
+            },
+            {
+              "PC": "0x247fb8",
+              "op": "bl",
+              "target": "_Z15OS_MutexReleasePv"
+            },
+            {
+              "PC": "0x247fc8",
+              "op": "bl",
+              "target": "_ZN11RenderQueue7ProcessEv"
+            },
+            {
+              "PC": "0x247fe4",
+              "op": "bl",
+              "target": "_ZN11RenderQueue5FlushEv"
+            },
+            {
+              "PC": "0x247ffc",
+              "op": "b",
+              "target": "_ZN11RenderQueue5FlushEv"
+            }
+          ]
+        },
+        "_ZNK7CEntity14GetBoundCentreEv": {
+          "address": "0x4cb9f8",
+          "bytes": 116,
+          "codeSHA256": "678a887988cef14168b1713da5d93a0f1b3c3acdb2e7dac9130f98aba60a11d0",
+          "directCalls": [
+            {
+              "PC": "0x4cba3c",
+              "op": "bl",
+              "target": "_ZmlRK7CMatrixRK7CVector"
+            },
+            {
+              "PC": "0x4cba54",
+              "op": "bl",
+              "target": "_Z14TransformPointR5RwV3dRK16CSimpleTransformRKS_"
+            }
+          ]
+        },
+        "_Z14DefinedState2dv": {
+          "address": "0x6f4fb0",
+          "bytes": 180,
+          "codeSHA256": "cc0205c29827947502ad70accdab9d0e6d813c3e9af02aada56fa86e3a2b0972",
+          "directCalls": [
+            {
+              "PC": "0x6f4fc0",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4fcc",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4fd8",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4fe4",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4ff0",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f4ffc",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f5008",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f5014",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f5020",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f502c",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f5038",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f5044",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f5050",
+              "op": "bl",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x6f5060",
+              "op": "b",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            }
+          ]
+        },
+        "_Z17RwCameraEndUpdateP8RwCamera": {
+          "address": "0x26cf48",
+          "bytes": 8,
+          "codeSHA256": "396291b8cca23d50fc0bdb41d64615ba975cb9568588f4b02ecf00e7324ce1b7",
+          "directCalls": []
+        }
+      }
+    },
+    "armeabi-v7a/libmultiplayer.so": {
+      "APKMember": "lib/armeabi-v7a/libmultiplayer.so",
+      "sha256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907",
+      "selectedDataSymbols": [
+        {
+          "name": "_ZN13CRenderTarget13m_bSucessfullE",
+          "address": 5826776,
+          "size": 1,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_ZN13CRenderTarget9m_pCameraE",
+          "address": 5826760,
+          "size": 4,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_ZN13CRenderTarget8m_pLightE",
+          "address": 5826756,
+          "size": 4,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_ZN13CRenderTarget13m_zBufferSizeE",
+          "address": 5826772,
+          "size": 4,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_ZN10CStreaming16ms_aInfoForModelE",
+          "address": 5251352,
+          "size": 526320,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_ZN13CRenderTarget8m_pFrameE",
+          "address": 5826764,
+          "size": 4,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_ZN13CRenderTarget8m_bReadyE",
+          "address": 5826777,
+          "size": 1,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_ZN10CModelInfo16ms_modelInfoPtrsE",
+          "address": 5171352,
+          "size": 80000,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_ZN13CRenderTarget9m_zBufferE",
+          "address": 5826768,
+          "size": 4,
+          "type": 1,
+          "section": 25
+        }
+      ],
+      "functions": {
+        "_ZN16SnapShotsWrapper23ConvertTexToBitMapBytesEP9RwTextureRiS2_": {
+          "address": "0x16e19d",
+          "bytes": 268,
+          "codeSHA256": "5474380dd45ba1e624820a84e0cbd25b13c4040794f4741234ce51eeac3c0546",
+          "directCalls": [
+            {
+              "PC": "0x16e1b6",
+              "op": "blx",
+              "target": "_ZN12CJavaWrapper6GetEnvEv"
+            },
+            {
+              "PC": "0x16e1c2",
+              "op": "blx",
+              "target": "_Z18GetRasterExtOffsetv"
+            },
+            {
+              "PC": "0x16e1ee",
+              "op": "blx",
+              "target": "_Znaj"
+            },
+            {
+              "PC": "0x16e1fe",
+              "op": "blx",
+              "target": "glGetIntegerv"
+            },
+            {
+              "PC": "0x16e248",
+              "op": "blx",
+              "target": "glBindFramebuffer"
+            },
+            {
+              "PC": "0x16e276",
+              "op": "blx",
+              "target": "_ZdaPv"
+            },
+            {
+              "PC": "0x16e296",
+              "op": "blx",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "_ZN12CVehiclePool3NewEP12_NEW_VEHICLE": {
+          "address": "0x190169",
+          "bytes": 1160,
+          "codeSHA256": "154cb9ba4b5cbedf74fd274247aa2cb8cc45720a24cabfdb0062a9522ce2e2e8",
+          "directCalls": [
+            {
+              "PC": "0x190222",
+              "op": "blx",
+              "target": "_ZNSt6__ndk112__hash_tableINS_17__hash_value_typeIjP8CVehicleEENS_22__unordered_map_hasherIjS4_NS_4hashIjEENS_8equal_toIjEELb1EEENS_21__unordered_map_equalIjS4_S9_S7_Lb1EEENS_9allocatorIS4_EEE14__erase_uniqueIjEEjRKT_"
+            },
+            {
+              "PC": "0x19025e",
+              "op": "blx",
+              "target": "_ZN5CGame10NewVehicleEiffffb"
+            },
+            {
+              "PC": "0x190290",
+              "op": "blx",
+              "target": "_ZNSt6__ndk112__hash_tableINS_17__hash_value_typeIjP8CVehicleEENS_22__unordered_map_hasherIjS4_NS_4hashIjEENS_8equal_toIjEELb1EEENS_21__unordered_map_equalIjS4_S9_S7_Lb1EEENS_9allocatorIS4_EEE25__emplace_unique_key_argsIjJRKNS_21piecewise_construct_tENS_5tupleIJOjEEENSK_IJEEEEEENS_4pairINS_15__hash_iteratorIPNS_11__hash_nodeIS4_PvEEEEbEERKT_DpOT0_"
+            },
+            {
+              "PC": "0x1902ce",
+              "op": "blx",
+              "target": "_ZN8CVehicle9SetHealthEf"
+            },
+            {
+              "PC": "0x190342",
+              "op": "blx",
+              "target": "_ZN8CVehicle20SetWheelPoppedStatusEh"
+            },
+            {
+              "PC": "0x19036e",
+              "op": "blx",
+              "target": "_ZN8CVehicle18UpdateDamageStatusEjjhh"
+            },
+            {
+              "PC": "0x190410",
+              "op": "blx",
+              "target": "__stack_chk_fail"
+            },
+            {
+              "PC": "0x190414",
+              "op": "blx",
+              "target": "_ZN8CVehicle11IsRCVehicleEv"
+            },
+            {
+              "PC": "0x190446",
+              "op": "blx",
+              "target": "rand"
+            },
+            {
+              "PC": "0x190590",
+              "op": "blx",
+              "target": "_ZN8CVehicle8setPlateE10ePlateTypeRNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEES8_"
+            }
+          ]
+        },
+        "_ZN13CRenderTarget16PreProcessCameraEii": {
+          "address": "0x1173bd",
+          "bytes": 164,
+          "codeSHA256": "29cd0008e561d6f5963cbc6279de30e2ad6e67dfcfb61aed1cd48e98ab65042f",
+          "directCalls": []
+        },
+        "_ZN15CSnapShotHelper20CreateObjectSnapShotEijP7CVectorf": {
+          "address": "0x153b3d",
+          "bytes": 372,
+          "codeSHA256": "c8fee4ed601bd85c888f0d62225e68edf09491cc96e144a55158dbb689a2bb04",
+          "directCalls": [
+            {
+              "PC": "0x153b6c",
+              "op": "blx",
+              "target": "_Z23ModelInfoCreateInstancei"
+            },
+            {
+              "PC": "0x153bc4",
+              "op": "blx",
+              "target": "_Z16RwFrameTranslateP7RwFramePK5RwV3d15RwOpCombineType"
+            },
+            {
+              "PC": "0x153bea",
+              "op": "blx",
+              "target": "_Z13RwFrameRotateP7RwFramePK5RwV3df15RwOpCombineType"
+            },
+            {
+              "PC": "0x153c10",
+              "op": "blx",
+              "target": "_Z13RwFrameRotateP7RwFramePK5RwV3df15RwOpCombineType"
+            },
+            {
+              "PC": "0x153c36",
+              "op": "blx",
+              "target": "_Z13RwFrameRotateP7RwFramePK5RwV3df15RwOpCombineType"
+            },
+            {
+              "PC": "0x153c46",
+              "op": "blx",
+              "target": "_ZN13CRenderTarget5BeginEiiP6RwRGBAb"
+            },
+            {
+              "PC": "0x153c4e",
+              "op": "blx",
+              "target": "_Z19RenderClumpOrAtomicj"
+            },
+            {
+              "PC": "0x153c54",
+              "op": "blx",
+              "target": "_Z20DestroyAtomicOrClumpj"
+            },
+            {
+              "PC": "0x153c5a",
+              "op": "blx",
+              "target": "_ZN10CStreaming19RemoveModelIfNoRefsEi"
+            },
+            {
+              "PC": "0x153c5e",
+              "op": "blx",
+              "target": "_ZN13CRenderTarget3EndEv"
+            },
+            {
+              "PC": "0x153c68",
+              "op": "blx",
+              "target": "_ZN10CStreaming12RequestModelEii"
+            },
+            {
+              "PC": "0x153c72",
+              "op": "blx",
+              "target": "_Z3LogPKcz"
+            },
+            {
+              "PC": "0x153c8e",
+              "op": "blx",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "_Z17RwCameraEndUpdateP8RwCamera": {
+          "address": "0x12dbf9",
+          "bytes": 24,
+          "codeSHA256": "b3d86dd5f3e1c358ea92d3024abaca29affce7be13556b62d7a0fcadef364eb0",
+          "directCalls": []
+        },
+        "_ZN13CRenderTarget10InitialiseEv": {
+          "address": "0x117531",
+          "bytes": 80,
+          "codeSHA256": "8ea0ce2acc6ae9cef5b87c0f5c4b9f85fc503e8123d03432f10fed7404131744",
+          "directCalls": [
+            {
+              "PC": "0x11755e",
+              "op": "blx",
+              "target": "_ZN13CRenderTarget15InitialiseSceneEv"
+            }
+          ]
+        },
+        "_Z15RwTextureCreateP8RwRaster": {
+          "address": "0x12da39",
+          "bytes": 24,
+          "codeSHA256": "ffa2ca10dc4a9ada310b70171aa8282c3a9410356741ab0f8860c0a47d451576",
+          "directCalls": []
+        },
+        "_Z10IsPedModelj": {
+          "address": "0x14fda5",
+          "bytes": 60,
+          "codeSHA256": "7cecb5c3769b7cfb3fcd5e6a9b83d8e0a3b5131fb6d36f6162f0a62fbec0d93d",
+          "directCalls": []
+        },
+        "_ZN13CRenderTarget3EndEv": {
+          "address": "0x117715",
+          "bytes": 136,
+          "codeSHA256": "44fb5585b3eae453ac2513535dbe73e042c0fc01290b86ac28b03fd05c7b594b",
+          "directCalls": [
+            {
+              "PC": "0x117734",
+              "op": "blx",
+              "target": "_Z17RwCameraEndUpdateP8RwCamera"
+            },
+            {
+              "PC": "0x117748",
+              "op": "blx",
+              "target": "_Z18RpWorldRemoveLightP7RpWorldP7RpLight"
+            },
+            {
+              "PC": "0x117752",
+              "op": "blx",
+              "target": "_Z15RwTextureCreateP8RwRaster"
+            }
+          ]
+        },
+        "_ZN15CSnapShotHelperC1Ev": {
+          "address": "0x153a15",
+          "bytes": 28,
+          "codeSHA256": "4fc089451cd713b142980d8d6ba47747fe4c52191ae55911e14fabd0059a1ab0",
+          "directCalls": [
+            {
+              "PC": "0x153a28",
+              "op": "blx",
+              "target": "_ZN15CSnapShotHelper10SetUpSceneEv"
+            }
+          ]
+        },
+        "_ZN13CRenderTarget17PostProcessCameraEv": {
+          "address": "0x1174e9",
+          "bytes": 72,
+          "codeSHA256": "71b4f34abbcec2337bfbd3734a8b9791298da7de4837d7236a18dead1685db96",
+          "directCalls": [
+            {
+              "PC": "0x117502",
+              "op": "blx",
+              "target": "_Z17RwCameraEndUpdateP8RwCamera"
+            }
+          ]
+        },
+        "_ZN12CVehiclePool6DeleteEt": {
+          "address": "0x19008d",
+          "bytes": 220,
+          "codeSHA256": "dba7693330c976faf9dea48474e7489fea090c9d5d48a617d0dfe0e19e7f254d",
+          "directCalls": [
+            {
+              "PC": "0x190126",
+              "op": "blx",
+              "target": "_ZNSt6__ndk112__hash_tableINS_17__hash_value_typeIjP8CVehicleEENS_22__unordered_map_hasherIjS4_NS_4hashIjEENS_8equal_toIjEELb1EEENS_21__unordered_map_equalIjS4_S9_S7_Lb1EEENS_9allocatorIS4_EEE14__erase_uniqueIjEEjRKT_"
+            },
+            {
+              "PC": "0x190156",
+              "op": "blx",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "_Z16RwTextureSetNameP9RwTexturePKc": {
+          "address": "0x12dd39",
+          "bytes": 24,
+          "codeSHA256": "a5c9e1456a4af7991dccd8dab589422996321f797652d54b4aa36fd8cd62609b",
+          "directCalls": []
+        },
+        "_ZN15CSnapShotHelper10SetUpSceneEv": {
+          "address": "0x153a31",
+          "bytes": 268,
+          "codeSHA256": "062d12ac7d908cae3aebb2fee14e1304e18fa2051ecb65282389f75ed1f02de8",
+          "directCalls": [
+            {
+              "PC": "0x153a48",
+              "op": "blx",
+              "target": "_Z13RpLightCreatei"
+            },
+            {
+              "PC": "0x153a60",
+              "op": "blx",
+              "target": "_Z15RpLightSetColorP7RpLightPK10RwRGBAReal"
+            },
+            {
+              "PC": "0x153a7e",
+              "op": "blx",
+              "target": "_Z14RwCameraCreatev"
+            },
+            {
+              "PC": "0x153a84",
+              "op": "blx",
+              "target": "_Z13RwFrameCreatev"
+            },
+            {
+              "PC": "0x153a9a",
+              "op": "blx",
+              "target": "_Z16RwFrameTranslateP7RwFramePK5RwV3d15RwOpCombineType"
+            },
+            {
+              "PC": "0x153ab4",
+              "op": "blx",
+              "target": "_Z13RwFrameRotateP7RwFramePK5RwV3df15RwOpCombineType"
+            },
+            {
+              "PC": "0x153ac8",
+              "op": "blx",
+              "target": "_Z25_rwObjectHasFrameSetFramePvP7RwFrame"
+            },
+            {
+              "PC": "0x153ad4",
+              "op": "blx",
+              "target": "_Z23RwCameraSetFarClipPlaneP8RwCameraf"
+            },
+            {
+              "PC": "0x153ae2",
+              "op": "blx",
+              "target": "_Z24RwCameraSetNearClipPlaneP8RwCameraf"
+            },
+            {
+              "PC": "0x153af2",
+              "op": "blx",
+              "target": "_Z21RwCameraSetViewWindowP8RwCameraPK5RwV2d"
+            },
+            {
+              "PC": "0x153afa",
+              "op": "blx",
+              "target": "_Z21RwCameraSetProjectionP8RwCamera18RwCameraProjection"
+            },
+            {
+              "PC": "0x153b08",
+              "op": "blx",
+              "target": "_Z16RpWorldAddCameraP7RpWorldP8RwCamera"
+            },
+            {
+              "PC": "0x153b22",
+              "op": "blx",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "_ZN15CSnapShotHelper21CreateVehicleSnapShotEijP7CVectorfjj": {
+          "address": "0x153e59",
+          "bytes": 700,
+          "codeSHA256": "805b2b65c7c70831470f5b72ec3aef860d2ef49f4b3104909ed4a4dff122b8d7",
+          "directCalls": [
+            {
+              "PC": "0x153f3a",
+              "op": "blx",
+              "target": "_ZN12CVehiclePool3NewEP12_NEW_VEHICLE"
+            },
+            {
+              "PC": "0x153f86",
+              "op": "blx",
+              "target": "__stack_chk_fail"
+            },
+            {
+              "PC": "0x153fa0",
+              "op": "blx",
+              "target": "_ZN12CVehiclePool6DeleteEt"
+            },
+            {
+              "PC": "0x153faa",
+              "op": "blx",
+              "target": "_ZN10CEntityGTA20SetCollisionCheckingEb"
+            },
+            {
+              "PC": "0x153fde",
+              "op": "blx",
+              "target": "_ZN8CVehicle17GetVehicleSubtypeEv"
+            },
+            {
+              "PC": "0x153ffa",
+              "op": "blx",
+              "target": "_ZN10CPlaceable7SetPosnEfff"
+            },
+            {
+              "PC": "0x154016",
+              "op": "blx",
+              "target": "_ZN5CRGBA3SetEhhhh"
+            },
+            {
+              "PC": "0x154020",
+              "op": "blx",
+              "target": "_ZN5CRGBAaSERKS_"
+            },
+            {
+              "PC": "0x15403a",
+              "op": "blx",
+              "target": "_ZN5CRGBA3SetEhhhh"
+            },
+            {
+              "PC": "0x154044",
+              "op": "blx",
+              "target": "_ZN5CRGBAaSERKS_"
+            },
+            {
+              "PC": "0x154050",
+              "op": "blx",
+              "target": "_ZN10CPlaceable9GetMatrixEv"
+            },
+            {
+              "PC": "0x154056",
+              "op": "blx",
+              "target": "_ZNK7CMatrix14CopyToRwMatrixEP11RwMatrixTag"
+            },
+            {
+              "PC": "0x15407c",
+              "op": "blx",
+              "target": "_Z14RwMatrixRotateP11RwMatrixTagP7CVectorf15RwOpCombineType"
+            },
+            {
+              "PC": "0x15409e",
+              "op": "blx",
+              "target": "_Z14RwMatrixRotateP11RwMatrixTagP7CVectorf15RwOpCombineType"
+            },
+            {
+              "PC": "0x1540c6",
+              "op": "blx",
+              "target": "_Z14RwMatrixRotateP11RwMatrixTagP7CVectorf15RwOpCombineType"
+            },
+            {
+              "PC": "0x1540d0",
+              "op": "blx",
+              "target": "_ZN10CPlaceable9SetMatrixER7CMatrix"
+            },
+            {
+              "PC": "0x1540d8",
+              "op": "blx",
+              "target": "_ZN10CEntityGTA8UpdateRWEv"
+            },
+            {
+              "PC": "0x1540e8",
+              "op": "blx",
+              "target": "_ZN13CRenderTarget5BeginEiiP6RwRGBAb"
+            },
+            {
+              "PC": "0x1540f0",
+              "op": "blx",
+              "target": "_Z12RenderEntityP10CEntityGTA"
+            },
+            {
+              "PC": "0x1540f8",
+              "op": "blx",
+              "target": "_ZN12CVehiclePool6DeleteEt"
+            },
+            {
+              "PC": "0x1540fc",
+              "op": "blx",
+              "target": "_ZN13CRenderTarget3EndEv"
+            }
+          ]
+        },
+        "Java_com_wn_blackrussia_game_ui_util_EntitySnaps_nativeIsModelAvailable": {
+          "address": "0x16f1c5",
+          "bytes": 52,
+          "codeSHA256": "4c95930dbd37ddd3ab3cc7b3510bc0b066b452de7d56f93d48a4f02ebb0e0546",
+          "directCalls": []
+        },
+        "_ZN15CSnapShotHelper19CreateVinylSnapShotEPKci": {
+          "address": "0x154115",
+          "bytes": 180,
+          "codeSHA256": "dc5ab467a689332a5c4eb2074983af6734c9fc94c2c29eedac20d0234da7424c",
+          "directCalls": [
+            {
+              "PC": "0x154134",
+              "op": "blx",
+              "target": "_ZN22TextureDatabaseRuntime10GetTextureEPKc"
+            },
+            {
+              "PC": "0x154154",
+              "op": "blx",
+              "target": "_ZN5CRGBA3SetEhhhh"
+            },
+            {
+              "PC": "0x154164",
+              "op": "blx",
+              "target": "_ZN13CRenderTarget5BeginEiiP6RwRGBAb"
+            },
+            {
+              "PC": "0x154180",
+              "op": "blx",
+              "target": "_ZN9CSprite2d4DrawEffffP5CRGBA"
+            },
+            {
+              "PC": "0x154184",
+              "op": "blx",
+              "target": "_ZN13CRenderTarget3EndEv"
+            },
+            {
+              "PC": "0x154190",
+              "op": "blx",
+              "target": "_ZN9CSprite2dD1Ev"
+            },
+            {
+              "PC": "0x1541ac",
+              "op": "blx",
+              "target": "__stack_chk_fail"
+            },
+            {
+              "PC": "0x1541b6",
+              "op": "blx",
+              "target": "_ZN9CSprite2dD1Ev"
+            },
+            {
+              "PC": "0x1541ba",
+              "op": "blx",
+              "target": "__cxa_end_cleanup"
+            }
+          ]
+        },
+        "_Z12RenderEntityP10CEntityGTA": {
+          "address": "0x15777d",
+          "bytes": 64,
+          "codeSHA256": "42286505d0edcc72f826605a5e7606754d614b2d54cb7b02030a203ee900c8f4",
+          "directCalls": []
+        },
+        "_Z13RwCameraClearP8RwCameraP6RwRGBAi": {
+          "address": "0x12db0d",
+          "bytes": 28,
+          "codeSHA256": "f576df3316d76bfb1f9a7a676d98bb2d7e753359c9b1222f99010b10aad52c84",
+          "directCalls": []
+        },
+        "_Z13RpClumpRenderP7RpClump": {
+          "address": "0x12d2e9",
+          "bytes": 68,
+          "codeSHA256": "fe8396d7ca5f24f3a5f905957a51189409a832f4b29bd9b3e770442f3d2f692e",
+          "directCalls": [
+            {
+              "PC": "0x12d2fa",
+              "op": "blx",
+              "target": "dlsym"
+            },
+            {
+              "PC": "0x12d312",
+              "op": "blx",
+              "target": "_Z3LogPKcz"
+            },
+            {
+              "PC": "0x12d318",
+              "op": "blx",
+              "target": "exit"
+            }
+          ]
+        },
+        "_ZN13CRenderTarget15InitialiseSceneEv": {
+          "address": "0x117259",
+          "bytes": 356,
+          "codeSHA256": "d504244098ad185cad088f560fd001bf67beeb2da2cd9ce33eba5f22c89884a6",
+          "directCalls": [
+            {
+              "PC": "0x11726e",
+              "op": "blx",
+              "target": "_Z13RpLightCreatei"
+            },
+            {
+              "PC": "0x11728c",
+              "op": "blx",
+              "target": "_Z15RpLightSetColorP7RpLightPK10RwRGBAReal"
+            },
+            {
+              "PC": "0x117296",
+              "op": "blx",
+              "target": "_Z14RwCameraCreatev"
+            },
+            {
+              "PC": "0x1172a6",
+              "op": "blx",
+              "target": "_Z13RwFrameCreatev"
+            },
+            {
+              "PC": "0x1172ce",
+              "op": "blx",
+              "target": "_Z16RwFrameTranslateP7RwFramePK5RwV3d15RwOpCombineType"
+            },
+            {
+              "PC": "0x1172e8",
+              "op": "blx",
+              "target": "_Z13RwFrameRotateP7RwFramePK5RwV3df15RwOpCombineType"
+            },
+            {
+              "PC": "0x11732a",
+              "op": "blx",
+              "target": "_Z25_rwObjectHasFrameSetFramePvP7RwFrame"
+            },
+            {
+              "PC": "0x117336",
+              "op": "blx",
+              "target": "_Z23RwCameraSetFarClipPlaneP8RwCameraf"
+            },
+            {
+              "PC": "0x117344",
+              "op": "blx",
+              "target": "_Z24RwCameraSetNearClipPlaneP8RwCameraf"
+            },
+            {
+              "PC": "0x117354",
+              "op": "blx",
+              "target": "_Z21RwCameraSetViewWindowP8RwCameraPK5RwV2d"
+            },
+            {
+              "PC": "0x11735c",
+              "op": "blx",
+              "target": "_Z21RwCameraSetProjectionP8RwCamera18RwCameraProjection"
+            },
+            {
+              "PC": "0x11736a",
+              "op": "blx",
+              "target": "_Z16RpWorldAddCameraP7RpWorldP8RwCamera"
+            },
+            {
+              "PC": "0x11738a",
+              "op": "blx",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "_ZN13CRenderTarget5BeginEiiP6RwRGBAb": {
+          "address": "0x1175e1",
+          "bytes": 308,
+          "codeSHA256": "c1ecdd357a66056b478dfa2d7632e9d57261a5cd2adb949a8a640ca70e4f7f39",
+          "directCalls": [
+            {
+              "PC": "0x117672",
+              "op": "blx",
+              "target": "_ZN18CVisibilityPlugins19SetRenderWareCameraEP8RwCamera"
+            },
+            {
+              "PC": "0x11767c",
+              "op": "blx",
+              "target": "_Z13RwCameraClearP8RwCameraP6RwRGBAi"
+            },
+            {
+              "PC": "0x1176a8",
+              "op": "blx",
+              "target": "_Z15RpWorldAddLightP7RpWorldP7RpLight"
+            },
+            {
+              "PC": "0x1176b0",
+              "op": "blx",
+              "target": "_Z14DefinedState2dv"
+            },
+            {
+              "PC": "0x1176c8",
+              "op": "blx",
+              "target": "_Z12DefinedStatev"
+            }
+          ]
+        },
+        "_ZN18CVisibilityPlugins19SetRenderWareCameraEP8RwCamera": {
+          "address": "0x13c79d",
+          "bytes": 24,
+          "codeSHA256": "89e572eda0faa3eceea9471e5d3f21b4c74f9ae246ad0a8d0cdf141af44ebef2",
+          "directCalls": []
+        },
+        "_Z23ModelInfoCreateInstancei": {
+          "address": "0x156e29",
+          "bytes": 28,
+          "codeSHA256": "6b2fabfe08b9a60a87de4fc95e9f0a52d4f9a365f465f80b6e6319e9c776ce07",
+          "directCalls": []
+        },
+        "_ZN10CPlayerPedC1Eiiffff": {
+          "address": "0x14ec6d",
+          "bytes": 780,
+          "codeSHA256": "e2f64d0e0f4b312c01d29972aad332da0f25e04c1261f095b03ad73704bd3dab",
+          "directCalls": [
+            {
+              "PC": "0x14ecee",
+              "op": "blx",
+              "target": "_Z13FindPlayerPedi"
+            },
+            {
+              "PC": "0x14ed34",
+              "op": "blx",
+              "target": "_ZN6CWorld3AddEP10CEntityGTA"
+            },
+            {
+              "PC": "0x14ed3c",
+              "op": "blx",
+              "target": "_Z21GamePool_Ped_GetIndexP7CPedGTA"
+            },
+            {
+              "PC": "0x14ed44",
+              "op": "blx",
+              "target": "_Z18GamePool_Ped_GetAti"
+            },
+            {
+              "PC": "0x14ed58",
+              "op": "blx",
+              "target": "_Z21SetPlayerPedPtrRecordhP7CPedGTA"
+            },
+            {
+              "PC": "0x14ed80",
+              "op": "blx",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x14ed8e",
+              "op": "blx",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x14edb6",
+              "op": "blx",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x14edca",
+              "op": "blx",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x14edea",
+              "op": "blx",
+              "target": "_Z18GamePool_Ped_GetAti"
+            },
+            {
+              "PC": "0x14ee22",
+              "op": "blx",
+              "target": "_Z3LogPKcz"
+            },
+            {
+              "PC": "0x14ee36",
+              "op": "blx",
+              "target": "_ZN10CStreaming12TryLoadModelEi"
+            },
+            {
+              "PC": "0x14ee4e",
+              "op": "blx",
+              "target": "_ZN10CStreaming19RemoveModelIfNoRefsEi"
+            },
+            {
+              "PC": "0x14ee7c",
+              "op": "blx",
+              "target": "_Z18GamePool_Ped_GetAti"
+            },
+            {
+              "PC": "0x14ee8c",
+              "op": "blx",
+              "target": "_Z8DegToRadf"
+            },
+            {
+              "PC": "0x14eea2",
+              "op": "blx",
+              "target": "_Z8DegToRadf"
+            },
+            {
+              "PC": "0x14eec6",
+              "op": "blx",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x14eece",
+              "op": "blx",
+              "target": "_ZN10CPlaceable9GetMatrixEv"
+            },
+            {
+              "PC": "0x14eed4",
+              "op": "blx",
+              "target": "_ZNK7CMatrix14CopyToRwMatrixEP11RwMatrixTag"
+            },
+            {
+              "PC": "0x14eef2",
+              "op": "blx",
+              "target": "_ZN10CPlaceable9SetMatrixER7CMatrix"
+            },
+            {
+              "PC": "0x14ef28",
+              "op": "blx",
+              "target": "__stack_chk_fail"
+            },
+            {
+              "PC": "0x14ef36",
+              "op": "blx",
+              "target": "__cxa_end_cleanup"
+            }
+          ]
+        },
+        "_ZN15CSnapShotHelperC2Ev": {
+          "address": "0x153a15",
+          "bytes": 28,
+          "codeSHA256": "4fc089451cd713b142980d8d6ba47747fe4c52191ae55911e14fabd0059a1ab0",
+          "directCalls": [
+            {
+              "PC": "0x153a28",
+              "op": "blx",
+              "target": "_ZN15CSnapShotHelper10SetUpSceneEv"
+            }
+          ]
+        },
+        "_ZN15CSnapShotHelper17CreatePedSnapShotEijP7CVectorf": {
+          "address": "0x153cb1",
+          "bytes": 424,
+          "codeSHA256": "0f80e45924577afe0de3a07664a3d80e23259491afce24b3629544b68179eaa9",
+          "directCalls": [
+            {
+              "PC": "0x153d00",
+              "op": "blx",
+              "target": "_Z3LogPKcz"
+            },
+            {
+              "PC": "0x153d14",
+              "op": "blx",
+              "target": "_Znwj"
+            },
+            {
+              "PC": "0x153d34",
+              "op": "blx",
+              "target": "_ZN10CPlayerPedC1Eiiffff"
+            },
+            {
+              "PC": "0x153d3e",
+              "op": "blx",
+              "target": "_ZN10CEntityGTA20SetCollisionCheckingEb"
+            },
+            {
+              "PC": "0x153d48",
+              "op": "blx",
+              "target": "_ZN10CPlaceable9GetMatrixEP11RwMatrixTag"
+            },
+            {
+              "PC": "0x153d6e",
+              "op": "blx",
+              "target": "_Z14RwMatrixRotateP11RwMatrixTagP7CVectorf15RwOpCombineType"
+            },
+            {
+              "PC": "0x153d90",
+              "op": "blx",
+              "target": "_Z14RwMatrixRotateP11RwMatrixTagP7CVectorf15RwOpCombineType"
+            },
+            {
+              "PC": "0x153db4",
+              "op": "blx",
+              "target": "_Z14RwMatrixRotateP11RwMatrixTagP7CVectorf15RwOpCombineType"
+            },
+            {
+              "PC": "0x153dbe",
+              "op": "blx",
+              "target": "_ZN10CPlaceable9SetMatrixER7CMatrix"
+            },
+            {
+              "PC": "0x153dc6",
+              "op": "blx",
+              "target": "_ZN10CEntityGTA8UpdateRWEv"
+            },
+            {
+              "PC": "0x153dd2",
+              "op": "blx",
+              "target": "_ZN13CRenderTarget13SetViewWindowEff"
+            },
+            {
+              "PC": "0x153de2",
+              "op": "blx",
+              "target": "_ZN13CRenderTarget5BeginEiiP6RwRGBAb"
+            },
+            {
+              "PC": "0x153df4",
+              "op": "blx",
+              "target": "_Z32RpAnimBlendClumpUpdateAnimationsP7RpClumpfb"
+            },
+            {
+              "PC": "0x153dfc",
+              "op": "blx",
+              "target": "_Z12RenderEntityP10CEntityGTA"
+            },
+            {
+              "PC": "0x153e08",
+              "op": "blx",
+              "target": "_ZN13CRenderTarget3EndEv"
+            },
+            {
+              "PC": "0x153e16",
+              "op": "blx",
+              "target": "_ZN13CRenderTarget13SetViewWindowEff"
+            },
+            {
+              "PC": "0x153e38",
+              "op": "blx",
+              "target": "__stack_chk_fail"
+            },
+            {
+              "PC": "0x153e3e",
+              "op": "blx",
+              "target": "_ZdlPv"
+            },
+            {
+              "PC": "0x153e42",
+              "op": "blx",
+              "target": "__cxa_end_cleanup"
+            }
+          ]
+        },
+        "_Z12DefinedStatev": {
+          "address": "0x157691",
+          "bytes": 236,
+          "codeSHA256": "6e2ad451267241d8f8583291bd21e0163f2f31ea5d546d4fc7e3e16397b0e7d7",
+          "directCalls": [
+            {
+              "PC": "0x1576be",
+              "op": "blx",
+              "target": "_ZN5CRGBA3SetEhhh"
+            },
+            {
+              "PC": "0x157726",
+              "op": "blx",
+              "target": "_ZNK5CRGBA9ToIntARGBEv"
+            },
+            {
+              "PC": "0x157766",
+              "op": "blx",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "_ZN13CRenderTarget13SetViewWindowEff": {
+          "address": "0x117581",
+          "bytes": 96,
+          "codeSHA256": "e904e5c837f23f2ea638a28fd57b5de54559ad4c19e63d263b6cf6e9cb2cc408",
+          "directCalls": [
+            {
+              "PC": "0x1175b4",
+              "op": "blx",
+              "target": "_Z21RwCameraSetViewWindowP8RwCameraPK5RwV2d"
+            },
+            {
+              "PC": "0x1175ca",
+              "op": "blx",
+              "target": "__stack_chk_fail"
+            }
+          ]
+        },
+        "_ZN10CPlayerPedC2Eiiffff": {
+          "address": "0x14ec6d",
+          "bytes": 780,
+          "codeSHA256": "e2f64d0e0f4b312c01d29972aad332da0f25e04c1261f095b03ad73704bd3dab",
+          "directCalls": [
+            {
+              "PC": "0x14ecee",
+              "op": "blx",
+              "target": "_Z13FindPlayerPedi"
+            },
+            {
+              "PC": "0x14ed34",
+              "op": "blx",
+              "target": "_ZN6CWorld3AddEP10CEntityGTA"
+            },
+            {
+              "PC": "0x14ed3c",
+              "op": "blx",
+              "target": "_Z21GamePool_Ped_GetIndexP7CPedGTA"
+            },
+            {
+              "PC": "0x14ed44",
+              "op": "blx",
+              "target": "_Z18GamePool_Ped_GetAti"
+            },
+            {
+              "PC": "0x14ed58",
+              "op": "blx",
+              "target": "_Z21SetPlayerPedPtrRecordhP7CPedGTA"
+            },
+            {
+              "PC": "0x14ed80",
+              "op": "blx",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x14ed8e",
+              "op": "blx",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x14edb6",
+              "op": "blx",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x14edca",
+              "op": "blx",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x14edea",
+              "op": "blx",
+              "target": "_Z18GamePool_Ped_GetAti"
+            },
+            {
+              "PC": "0x14ee22",
+              "op": "blx",
+              "target": "_Z3LogPKcz"
+            },
+            {
+              "PC": "0x14ee36",
+              "op": "blx",
+              "target": "_ZN10CStreaming12TryLoadModelEi"
+            },
+            {
+              "PC": "0x14ee4e",
+              "op": "blx",
+              "target": "_ZN10CStreaming19RemoveModelIfNoRefsEi"
+            },
+            {
+              "PC": "0x14ee7c",
+              "op": "blx",
+              "target": "_Z18GamePool_Ped_GetAti"
+            },
+            {
+              "PC": "0x14ee8c",
+              "op": "blx",
+              "target": "_Z8DegToRadf"
+            },
+            {
+              "PC": "0x14eea2",
+              "op": "blx",
+              "target": "_Z8DegToRadf"
+            },
+            {
+              "PC": "0x14eec6",
+              "op": "blx",
+              "target": "_Z13ScriptCommandPK15ScriptCommand_tz"
+            },
+            {
+              "PC": "0x14eece",
+              "op": "blx",
+              "target": "_ZN10CPlaceable9GetMatrixEv"
+            },
+            {
+              "PC": "0x14eed4",
+              "op": "blx",
+              "target": "_ZNK7CMatrix14CopyToRwMatrixEP11RwMatrixTag"
+            },
+            {
+              "PC": "0x14eef2",
+              "op": "blx",
+              "target": "_ZN10CPlaceable9SetMatrixER7CMatrix"
+            },
+            {
+              "PC": "0x14ef28",
+              "op": "blx",
+              "target": "__stack_chk_fail"
+            },
+            {
+              "PC": "0x14ef36",
+              "op": "blx",
+              "target": "__cxa_end_cleanup"
+            }
+          ]
+        },
+        "_Z14DefinedState2dv": {
+          "address": "0x15760d",
+          "bytes": 132,
+          "codeSHA256": "55ca0ae17c7fd1e2743f8e1088316ae8b4a3b8a70a5c61f06e4e1f5c7eb45bac",
+          "directCalls": []
+        },
+        "_ZN16SnapShotsWrapper12IsModelReadyEi": {
+          "address": "0x16e6f1",
+          "bytes": 116,
+          "codeSHA256": "1f6097a930293d83541b7870289e202364b3241509a623ddf3c4553d08252f8f",
+          "directCalls": [
+            {
+              "PC": "0x16e752",
+              "op": "blx",
+              "target": "_ZN10CStreaming12RequestModelEii"
+            }
+          ]
+        },
+        "_ZN13CRenderTarget13ProcessCameraEP6RwRGBAb": {
+          "address": "0x117461",
+          "bytes": 136,
+          "codeSHA256": "3a1ea73d5b768eb59e8abf7a149400fe71d57716fb5b2d7646202dc337a8e27f",
+          "directCalls": [
+            {
+              "PC": "0x117472",
+              "op": "blx",
+              "target": "_Z13RwCameraClearP8RwCameraP6RwRGBAi"
+            },
+            {
+              "PC": "0x11749e",
+              "op": "blx",
+              "target": "_Z15RpWorldAddLightP7RpWorldP7RpLight"
+            },
+            {
+              "PC": "0x1174a4",
+              "op": "blx",
+              "target": "_Z14DefinedState2dv"
+            },
+            {
+              "PC": "0x1174b6",
+              "op": "blx",
+              "target": "_Z12DefinedStatev"
+            }
+          ]
+        }
+      }
+    },
+    "armeabi-v7a/libGame.so": {
+      "APKMember": "lib/armeabi-v7a/libGame.so",
+      "sha256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "selectedDataSymbols": [
+        {
+          "name": "_ZN10CStreaming16ms_aInfoForModelE",
+          "address": 7414584,
+          "size": 526320,
+          "type": 1,
+          "section": 19
+        },
+        {
+          "name": "_ZTV13CPedModelInfo",
+          "address": 6714960,
+          "size": 80,
+          "type": 1,
+          "section": 15
+        },
+        {
+          "name": "_ZN10CModelInfo16ms_modelInfoPtrsE",
+          "address": 9559224,
+          "size": 80000,
+          "type": 1,
+          "section": 19
+        }
+      ],
+      "functions": {
+        "_ZN11RenderQueueC1Ev": {
+          "address": "0x1d16b1",
+          "bytes": 2176,
+          "codeSHA256": "e8d305b3910e7f5de431364722d5e710378906114b56eea83258c77f44a3cf29",
+          "directCalls": [
+            {
+              "PC": "0x1d16d6",
+              "op": "blx",
+              "target": "_Z14OS_MutexCreatePKc"
+            },
+            {
+              "PC": "0x1d16de",
+              "op": "blx",
+              "target": "_Z15IsLowSpecDevicev"
+            },
+            {
+              "PC": "0x1d16f2",
+              "op": "blx",
+              "target": "malloc"
+            },
+            {
+              "PC": "0x1d180a",
+              "op": "blx",
+              "target": "_Z15IsLowSpecDevicev"
+            }
+          ]
+        },
+        "_ZN9CRenderer16RenderOneNonRoadEP7CEntity": {
+          "address": "0x41030d",
+          "bytes": 248,
+          "codeSHA256": "ba69d3add421f258ba23737068987b9e79a4cf576e97ffc57730f463f91e79d5",
+          "directCalls": [
+            {
+              "PC": "0x410342",
+              "op": "blx",
+              "target": "_ZN18CVisibilityPlugins21SetupVehicleVariablesEP7RpClump"
+            },
+            {
+              "PC": "0x410346",
+              "op": "blx",
+              "target": "_ZN18CVisibilityPlugins19InitAlphaAtomicListEv"
+            },
+            {
+              "PC": "0x41034c",
+              "op": "blx",
+              "target": "_ZN8CVehicle25RenderDriverAndPassengersEv"
+            },
+            {
+              "PC": "0x410352",
+              "op": "blx",
+              "target": "_ZN8CVehicle11SetupRenderEv"
+            },
+            {
+              "PC": "0x410362",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x410366",
+              "op": "blx",
+              "target": "_ZN12CPostEffects16IsVisionFXActiveEv"
+            },
+            {
+              "PC": "0x41038e",
+              "op": "blx",
+              "target": "_ZN12CPostEffects35FilterFX_StoreAndSetDayNightBalanceEv"
+            },
+            {
+              "PC": "0x41039a",
+              "op": "blx",
+              "target": "_ZN12CPostEffects31FilterFX_RestoreDayNightBalanceEv"
+            },
+            {
+              "PC": "0x4103c2",
+              "op": "blx",
+              "target": "_ZN18CVisibilityPlugins18RenderAlphaAtomicsEv"
+            },
+            {
+              "PC": "0x4103d0",
+              "op": "blx",
+              "target": "_ZN8CVehicle16ResetAfterRenderEv"
+            },
+            {
+              "PC": "0x4103de",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            }
+          ]
+        },
+        "_Z23RQ_Command_rqReadPixelsRPc": {
+          "address": "0x1cc519",
+          "bytes": 82,
+          "codeSHA256": "473d12119b71986cf11c72c9621d698af71151a5f7b65a69afcd38e2fe4dadf2",
+          "directCalls": [
+            {
+              "PC": "0x1cc562",
+              "op": "blx",
+              "target": "glReadPixels"
+            }
+          ]
+        },
+        "_Z12DefinedStatev": {
+          "address": "0x5d0c11",
+          "bytes": 164,
+          "codeSHA256": "cd0b8950dd1e2a155b5c2270aeb4eabafeed5a7abb1caa3ec0577834444ed6fa",
+          "directCalls": [
+            {
+              "PC": "0x5d0c18",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0c20",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0c28",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0c30",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0c38",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0c40",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0c48",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0c50",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0c58",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0c62",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0c6a",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0c88",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0c90",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0c98",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0ca0",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            }
+          ]
+        },
+        "_Z15RwTextureCreateP8RwRaster": {
+          "address": "0x1db7bd",
+          "bytes": 100,
+          "codeSHA256": "380a40dc9fb94948be0c68e1f1043c092aed5534ebe902a921cd05af50b0d153",
+          "directCalls": [
+            {
+              "PC": "0x1db80a",
+              "op": "blx",
+              "target": "_Z27_rwPluginRegistryInitObjectPK16RwPluginRegistryPv"
+            }
+          ]
+        },
+        "_Z13RwCameraClearP8RwCameraP6RwRGBAi": {
+          "address": "0x1d5cf1",
+          "bytes": 36,
+          "codeSHA256": "dc893335a5ac6a48af758055d099d24a72ec9ab62702cf217521be665166e5ac",
+          "directCalls": []
+        },
+        "_ZN18CVisibilityPlugins19SetRenderWareCameraEP8RwCamera": {
+          "address": "0x5d6249",
+          "bytes": 344,
+          "codeSHA256": "7026760d368697bc986af165f12035ac4adec406c0f3cad863392cc0e1182f72",
+          "directCalls": []
+        },
+        "_ZN7CEntity11GetColModelEv": {
+          "address": "0x3ee045",
+          "bytes": 64,
+          "codeSHA256": "bccc6982d9d2a0b7a2e0362d27f18590158adcc6dd800a99bc1d620e46d8d266",
+          "directCalls": []
+        },
+        "_ZN14RQRenderTarget6SelectEPS_b": {
+          "address": "0x1d0959",
+          "bytes": 472,
+          "codeSHA256": "2066b4c3ee7780dec9613ac84591505d4b36f9bfa39fd2f291ba17743dfc6cef",
+          "directCalls": []
+        },
+        "_Z16RwTextureSetNameP9RwTexturePKc": {
+          "address": "0x1db821",
+          "bytes": 100,
+          "codeSHA256": "17b0d662e94efc3fe03c1da80d85fd340c2e092ac12751dde82d264e7a1b3482",
+          "directCalls": [
+            {
+              "PC": "0x1db864",
+              "op": "blx",
+              "target": "_Z8_rwerroriz"
+            },
+            {
+              "PC": "0x1db86c",
+              "op": "blx",
+              "target": "_Z10RwErrorSetP7RwError"
+            }
+          ]
+        },
+        "_Z13RpClumpRenderP7RpClump": {
+          "address": "0x21425d",
+          "bytes": 66,
+          "codeSHA256": "91c12681940f516e691db30b86cc99150d65f5910fc9d099020d939fa6c9da5b",
+          "directCalls": [
+            {
+              "PC": "0x214276",
+              "op": "blx",
+              "target": "_Z13RwFrameGetLTMP7RwFrame"
+            }
+          ]
+        },
+        "_Z19RwCameraBeginUpdateP8RwCamera": {
+          "address": "0x1d5a19",
+          "bytes": 4,
+          "codeSHA256": "9ac9d124eddddd1936c76a5e8614e4229153966aff5f94adc7896697b9e69a46",
+          "directCalls": []
+        },
+        "_ZN11RenderQueue7ProcessEv": {
+          "address": "0x1d2031",
+          "bytes": 116,
+          "codeSHA256": "d20f31c9859703f1546d72105dd386ccac351a139e1abcc6ee77f4ff51591d58",
+          "directCalls": [
+            {
+              "PC": "0x1d2062",
+              "op": "blx",
+              "target": "_Z14OS_MutexObtainPv"
+            },
+            {
+              "PC": "0x1d2082",
+              "op": "blx",
+              "target": "_Z15OS_MutexReleasePv"
+            }
+          ]
+        },
+        "_Z16emu_glReadPixelsiiiijjPv": {
+          "address": "0x1b4c21",
+          "bytes": 296,
+          "codeSHA256": "179ab3b300a3b02d72d6bc9e27496029e19132a508d3060c8c6cae52744c698a",
+          "directCalls": [
+            {
+              "PC": "0x1b4c34",
+              "op": "blx",
+              "target": "_Z16emu_IsAltDrawingv"
+            },
+            {
+              "PC": "0x1b4c48",
+              "op": "blx",
+              "target": "_ZN11RenderQueue5FlushEv"
+            }
+          ]
+        },
+        "_ZNK7CEntity14GetBoundCentreEv": {
+          "address": "0x3ebf8d",
+          "bytes": 88,
+          "codeSHA256": "a3be7611ad5affb1bc7dd108e62cdab29c547e06c5e722e6bd0a2b5b238c59a0",
+          "directCalls": [
+            {
+              "PC": "0x3ebfc0",
+              "op": "blx",
+              "target": "_ZmlRK7CMatrixRK7CVector"
+            },
+            {
+              "PC": "0x3ebfd8",
+              "op": "blx",
+              "target": "_Z14TransformPointR5RwV3dRK16CSimpleTransformRKS_"
+            }
+          ]
+        },
+        "_Z14DefinedState2dv": {
+          "address": "0x5d0cb5",
+          "bytes": 122,
+          "codeSHA256": "73e9bb795adfb4bd048201bd6f6e6b2e4e71d9994c6f21bdc45b68ac0a50cfd0",
+          "directCalls": [
+            {
+              "PC": "0x5d0cbc",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0cc4",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0ccc",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0cd4",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0cdc",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0ce4",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0cec",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0cf4",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0cfc",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0d06",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0d0e",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0d16",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            },
+            {
+              "PC": "0x5d0d1e",
+              "op": "blx",
+              "target": "_Z16RwRenderStateSet13RwRenderStatePv"
+            }
+          ]
+        },
+        "_Z17RwCameraEndUpdateP8RwCamera": {
+          "address": "0x1d5a15",
+          "bytes": 4,
+          "codeSHA256": "f8291c7e3d5a81037b5dfa307b0ff108ca64b716891282fb9dafca38a20a9e9b",
+          "directCalls": []
+        }
+      }
+    }
+  },
+  "selectedBranchAndReadbackEvidence": {
+    "path": "work/project-study-20261209/study/ui/snapshot-render/snapshot-selected-edges.json",
+    "bytes": 91785,
+    "sha256": "05fb63bdab77fee217fdcd964789715aa7c35cfbdd78254a2779b1397e35e649"
+  },
+  "primarySources": {
+    "path": "work/project-study-20261209/study/ui/snapshot-render/primary-source-pins.json",
+    "bytes": 5554,
+    "sha256": "a6349dd8dff449b6a10e61b7503cb8068ea8376e8d0c9e256033559dd911dd30"
+  },
+  "verification": {
+    "newTargetBookkeepingCases": 9,
+    "newVehicleRequestPrefixCases": 12,
+    "executedABIs": [
+      "arm64-v8a"
+    ],
+    "newCasesTotal": 21,
+    "maxMappedTargetBytes": 65536,
+    "maxMappedVehicleBytes": 49152,
+    "allPassed": true,
+    "oldQueueJNIOrAlphaCasesRerun": false
+  },
+  "memoryArithmetic": {
+    "pedRGBABytes": 524288,
+    "objectVehicleRGBABytes": 1048576,
+    "2048SquareRGBABytes": 16777216,
+    "description": "CPU RGBA byte-count arithmetic only; excludes raster/depth/native/Java/PNG/base64/driver copies and does not measure peak RAM."
+  },
+  "rawArchiveEvidence": [
+    {
+      "path": "work/project-study-20261209/study/ui/snapshot-render/snapshot-render-static.json",
+      "bytes": 1309301,
+      "sha256": "f3c003d935a27811dbf7c4bdc51618983a37c6cbb022a3e7c6a99c2b0e5a79a8"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/snapshot-render/snapshot-render-static.txt",
+      "bytes": 533240,
+      "sha256": "24de08d5a609d5f83fd1cbbab9c088e27279208d43a28ae6fbb5997a082606f1"
+    }
+  ],
+  "relatedClosedEvidence": [
+    {
+      "pin": {
+        "path": "work/project-study-20261209/study/ui/native-ui-thread/HANDOFF.json",
+        "bytes": 8032,
+        "sha256": "9c5f8f5559d750af3a30413c7e28830a26fea3e935de6189f6a6e3fe846302b6"
+      },
+      "role": "Closed queue/JNI/ref boundaries; not repeated"
+    },
+    {
+      "pin": {
+        "path": "work/project-study-20261209/study/ui/resource-resolution/HANDOFF.json",
+        "bytes": 15867,
+        "sha256": "b53bb34a31c547a7e1e6146e73bb25e7f844729997e6f44f0842f08829285fc8"
+      },
+      "role": "Closed cache key/proxy/View.post boundaries; not repeated"
+    },
+    {
+      "pin": {
+        "path": "work/project-study-20261209/study/ui/gui-lifecycle/HANDOFF.json",
+        "bytes": 8770,
+        "sha256": "a38782ea5b4892b1fb936a172f1e8fba926ba8a7e4443879dae5d7c5ab163d83"
+      },
+      "role": "Closed Activity/Java ownership boundaries; not repeated"
+    },
+    {
+      "pin": {
+        "path": "work/project-study-20261209/study/engine/native-file-mapping/HANDOFF.json",
+        "bytes": 1409,
+        "sha256": "274ec752f78bbcad7bfb9701efda8d6a1e1194ad3d1f5c2fff2ef127c3ddbb0b"
+      },
+      "role": "PT_LOAD raw reader qualification"
+    },
+    {
+      "pin": {
+        "path": "work/project-study-20261209/study/cache/registry-profiles.json",
+        "bytes": 141524,
+        "sha256": "b314e02d537d3b917b0df522515244485eeaf2681a311f81bcc95dd575a8e4a2"
+      },
+      "role": "IDE declarations/bindings are metadata context, not render readiness"
+    },
+    {
+      "pin": {
+        "path": "work/project-study-20261209/study/engine/alpha-contract/flag-proof-v1.json",
+        "bytes": 1353,
+        "sha256": "07713c995496ee1597eb805fbd8912621c1ca323542de6fdd7535d642018994c"
+      },
+      "role": "Separate requested-vs-effective alpha fixture; actual offscreen/live pass inputs remain unknown"
+    }
+  ],
+  "unqualified": [
+    "Actual EGL/GLES context and thread ownership during preview calls.",
+    "Actual successful camera/world/raster allocation and FBO attachment completeness.",
+    "GPU pixels, row orientation, channel order, alpha/premultiplication and crop/PNG result.",
+    "Full exception/lifecycle/initialization recovery, resource ownership and deferred GPU lifetime.",
+    "Full state restoration between offscreen preview and main scene.",
+    "Actual model/texture/material/skin/animation compatibility and current world vision/post-FX state.",
+    "ARMv7 offscreen VM execution and real devices."
+  ]
+}

@@ -88,6 +88,11 @@ Native GUI producer, JNI и snapshot queue ownership
 Граница: JNI attach не является Android UI dispatch; actual View attachment, GPU snapshot и OS thread identity неизвестны.
   study/ui/native-ui-thread/GUIDE.ru.txt
 
+Inventory snapshots, camera/depth cache и Java bitmap boundary
+Уровень: bounded native CPU bookkeeping / DEX / static opcode chain
+Граница: Синтетический bookkeeping не проверяет реальный raster, Game camera, RGBA orientation или GPU preview.
+  study/ui/snapshot-render/GUIDE.ru.txt
+
 CP1251, UTF-8 и JNI Modified UTF-8
 Уровень: source / synthetic host byte fixtures
 Граница: Actual serializer-parser-DB roundtrip конкретного экрана не выполнялся.
@@ -133,13 +138,29 @@ RQMaxBones, matcher и объявленные uniform budgets
 
 Владение material clones, shadow maps и context lifetime
 Уровень: frozen source review / primary Android and EGL references
-Граница: Manager epoch не равен EGL generation; реальные context loss/recovery не проверены.
+Граница: Manager epoch не равен EGL generation; postfx Session имеет отдельную context policy, live recovery не проверена.
   study/engine/resource-lifecycle/GUIDE.ru.txt
+  study/engine/color-space/GUIDE.ru.txt
 
 PT_LOAD, section inventory и точные code/data адреса
 Уровень: current ELF metadata / bounded file-byte consistency checks
 Граница: PF_X gaps не объявлены кодом; .text scan не устанавливает полный live call graph.
   study/engine/native-file-mapping/GUIDE.ru.txt
+
+LDR capture, linear processing, half-float precision и output encoding
+Уровень: current renderer member/source binding / primary extension references
+Граница: Source recipe не устанавливает actual surface/copy semantics, Game activation или scene HDR.
+  study/engine/color-space/GUIDE.ru.txt
+
+Material alpha, cutout thresholds, codecs и fragment variants
+Уровень: pinned asset metadata / finite native CPU / GL call recorder
+Граница: Фактические blend/depth flags, selected fragment variant, GlobalColor, sorting и GPU appearance неизвестны.
+  study/engine/alpha-contract/GUIDE.ru.txt
+
+World/player time, weather cache, sky resources и timecycle
+Уровень: static exact Pawn/native / independent valid-input arithmetic
+Граница: Configured files не равны running AMX; RPC delivery, symbol binding, active sky и frame interpolation не наблюдались.
+  study/integration/world-environment/GUIDE.ru.txt
 
 Логический объём mip payload и бюджет текстур
 Уровень: pinned headers / payload arithmetic
@@ -152,6 +173,7 @@ PT_LOAD, section inventory и точные code/data адреса
   study/engine/revc-compatibility/RULES.ru.txt
 
 Новые отдельные участки ещё в работе:
-study/integration/world-environment
-study/engine/alpha-contract
-study/ui/snapshot-render
+study/engine/skin-selector/selection-followup
+study/engine/depth-cull-contract
+study/integration/headlight-contract
+study/cache/vehicle-frames

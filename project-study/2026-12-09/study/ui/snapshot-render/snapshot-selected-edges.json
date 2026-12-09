@@ -1,0 +1,3245 @@
+{
+  "schema": "rrp-offscreen-selected-edges-v1",
+  "createdUTC": "2026-12-09T04:43:47.186421+00:00",
+  "GameGLOrAndroidExecuted": false,
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "MPSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+      "visibilityCameraIsland": {
+        "originMethod": "_ZN18CVisibilityPlugins19SetRenderWareCameraEP8RwCamera",
+        "originCodeSHA256": "7c81216a099b859b265684e1388bea03829897578b6d0b28b825c92b01dffc15",
+        "branchWitness": {
+          "address": "0x6fb5ec",
+          "op": "b",
+          "args": "#0x810ef8"
+        },
+        "targetVA": "0x810ef8",
+        "bytes": 52,
+        "codeSHA256": "9f6fbf41345eec8a041153eacedc0052be6e08e708c633160d7a9ba11333cb0a",
+        "instructions": [
+          {
+            "PC": "0x810ef8",
+            "op": "adrp",
+            "args": "x10, #0x851000"
+          },
+          {
+            "PC": "0x810efc",
+            "op": "ldr",
+            "args": "x10, [x10, #0x498]"
+          },
+          {
+            "PC": "0x810f00",
+            "op": "ldr",
+            "args": "w10, [x10, #0x128]"
+          },
+          {
+            "PC": "0x810f04",
+            "op": "cmp",
+            "args": "w10, #2"
+          },
+          {
+            "PC": "0x810f08",
+            "op": "fmov",
+            "args": "s4, #1.00000000"
+          },
+          {
+            "PC": "0x810f0c",
+            "op": "b.lt",
+            "args": "#0x810f1c"
+          },
+          {
+            "PC": "0x810f10",
+            "op": "fmov",
+            "args": "s4, #1.50000000"
+          },
+          {
+            "PC": "0x810f14",
+            "op": "b.eq",
+            "args": "#0x810f1c"
+          },
+          {
+            "PC": "0x810f18",
+            "op": "fmov",
+            "args": "s4, #2.00000000"
+          },
+          {
+            "PC": "0x810f1c",
+            "op": "fmul",
+            "args": "s3, s3, s4"
+          },
+          {
+            "PC": "0x810f20",
+            "op": "fmul",
+            "args": "s4, s2, s4"
+          },
+          {
+            "PC": "0x810f24",
+            "op": "fmul",
+            "args": "s1, s4, s1"
+          },
+          {
+            "PC": "0x810f28",
+            "op": "b",
+            "args": "#0x6fb5f0"
+          }
+        ],
+        "returnVA": "0x6fb5f0",
+        "fileBackedExecutablePTLOADIndex": 0,
+        "role": "Only this explicit branch-reached island is decoded; uncovered PF_X gaps are not globally called code."
+      },
+      "modelRegistry": {
+        "arrays": {
+          "_ZN10CModelInfo16ms_modelInfoPtrsE": {
+            "address": "0x6e75b0",
+            "bytes": 160000
+          },
+          "_ZN10CStreaming16ms_aInfoForModelE": {
+            "address": "0x70e6b0",
+            "bytes": 526320
+          }
+        },
+        "modelPointerSlots": 20000,
+        "declaredModelIndices": [
+          0,
+          19999
+        ],
+        "pedVTable": {
+          "name": "_ZTV13CPedModelInfo",
+          "address": 8581888,
+          "size": 160,
+          "type": 1,
+          "section": 15
+        },
+        "expectedPedObjectVPtr": "0x82f310"
+      },
+      "readback": {
+        "producer": "_Z16emu_glReadPixelsiiiijjPv",
+        "producerCodeSHA256": "653752045d3a3a6b29c0494f6ed191d8251a9f814e9fc4fef2753c8de5a225fc",
+        "opcode": 45,
+        "payloadBytes": 24,
+        "fields": [
+          "int32 x",
+          "int32 y",
+          "int32 width",
+          "int32 height",
+          "pointer destination"
+        ],
+        "formatAndTypeSerialized": false,
+        "dispatchTableByteOffset": 360,
+        "constructorCodeSHA256": "96d73afa3e770d8e31b6ddc8b55e8f7d892ae240ee5bd227536d5f4efcb3be16",
+        "constructorSelectedWitness": [
+          {
+            "address": "0x2675b8",
+            "op": "adrp",
+            "args": "x11, #0x84a000"
+          },
+          {
+            "address": "0x2675bc",
+            "op": "add",
+            "args": "x9, x9, #0x284",
+            "literal": {
+              "VA": "0x713284",
+              "text": "rqInit"
+            }
+          },
+          {
+            "address": "0x2675c0",
+            "op": "ldr",
+            "args": "x11, [x11, #0xe90]",
+            "GOT": {
+              "slot": "0x84ae90",
+              "symbol": "_Z23RQ_Command_rqReadPixelsRPc"
+            }
+          },
+          {
+            "address": "0x2675c4",
+            "op": "str",
+            "args": "x12, [x19, #0x160]"
+          },
+          {
+            "address": "0x2675c8",
+            "op": "adrp",
+            "args": "x12, #0x84f000"
+          },
+          {
+            "address": "0x2675cc",
+            "op": "fmov",
+            "args": "d0, x9"
+          },
+          {
+            "address": "0x2675d0",
+            "op": "adrp",
+            "args": "x9, #0x713000"
+          },
+          {
+            "address": "0x2675d4",
+            "op": "ldr",
+            "args": "x12, [x12, #0xc18]",
+            "GOT": {
+              "slot": "0x84fc18",
+              "symbol": "_Z24RQ_Command_rqSwapBuffersRPc"
+            }
+          },
+          {
+            "address": "0x2675d8",
+            "op": "add",
+            "args": "x9, x9, #0x28b",
+            "literal": {
+              "VA": "0x71328b",
+              "text": "rqReadPixels"
+            }
+          },
+          {
+            "address": "0x2675dc",
+            "op": "add",
+            "args": "x8, x19, #0x3b8"
+          },
+          {
+            "address": "0x2675e0",
+            "op": "mov",
+            "args": "v0.d[1], x9"
+          },
+          {
+            "address": "0x2675e4",
+            "op": "str",
+            "args": "wzr, [x19, #0x240]"
+          },
+          {
+            "address": "0x2675e8",
+            "op": "str",
+            "args": "q0, [x8]"
+          },
+          {
+            "address": "0x2675ec",
+            "op": "fmov",
+            "args": "d0, x11"
+          },
+          {
+            "address": "0x2675f0",
+            "op": "add",
+            "args": "x9, x19, #0x168"
+          },
+          {
+            "address": "0x2675f4",
+            "op": "mov",
+            "args": "v0.d[1], x12"
+          },
+          {
+            "address": "0x2675f8",
+            "op": "adrp",
+            "args": "x12, #0x713000"
+          },
+          {
+            "address": "0x2675fc",
+            "op": "add",
+            "args": "x12, x12, #0x298",
+            "literal": {
+              "VA": "0x713298",
+              "text": "rqSwapBuffers"
+            }
+          },
+          {
+            "address": "0x267600",
+            "op": "str",
+            "args": "q0, [x9]"
+          }
+        ],
+        "dispatcherCodeSHA256": "5a8468667ac8b2726b5587028fba20bf9c8ec0bae021f48f5c217f04ccc9e1f1",
+        "dispatcherInstructions": [
+          {
+            "address": "0x2677d4",
+            "op": "sub",
+            "args": "sp, sp, #0x30"
+          },
+          {
+            "address": "0x2677d8",
+            "op": "stp",
+            "args": "x20, x19, [sp, #0x10]"
+          },
+          {
+            "address": "0x2677dc",
+            "op": "stp",
+            "args": "x29, x30, [sp, #0x20]"
+          },
+          {
+            "address": "0x2677e0",
+            "op": "add",
+            "args": "x29, sp, #0x20"
+          },
+          {
+            "address": "0x2677e4",
+            "op": "mov",
+            "args": "x19, x0"
+          },
+          {
+            "address": "0x2677e8",
+            "op": "mov",
+            "args": "w20, wzr"
+          },
+          {
+            "address": "0x2677ec",
+            "op": "ldrb",
+            "args": "w8, [x19, #0x3e9]"
+          },
+          {
+            "address": "0x2677f0",
+            "op": "cbnz",
+            "args": "w8, #0x267820"
+          },
+          {
+            "address": "0x2677f4",
+            "op": "b",
+            "args": "#0x267830"
+          },
+          {
+            "address": "0x2677f8",
+            "op": "ldrh",
+            "args": "w9, [x8], #4"
+          },
+          {
+            "address": "0x2677fc",
+            "op": "add",
+            "args": "x0, sp, #8"
+          },
+          {
+            "address": "0x267800",
+            "op": "str",
+            "args": "x8, [sp, #8]"
+          },
+          {
+            "address": "0x267804",
+            "op": "ldr",
+            "args": "x8, [x19, x9, lsl #3]"
+          },
+          {
+            "address": "0x267808",
+            "op": "blr",
+            "args": "x8"
+          },
+          {
+            "address": "0x26780c",
+            "op": "ldr",
+            "args": "x8, [sp, #8]"
+          },
+          {
+            "address": "0x267810",
+            "op": "mov",
+            "args": "w20, #1"
+          },
+          {
+            "address": "0x267814",
+            "op": "str",
+            "args": "x8, [x19, #0x408]"
+          },
+          {
+            "address": "0x267818",
+            "op": "ldrb",
+            "args": "w8, [x19, #0x3e9]"
+          },
+          {
+            "address": "0x26781c",
+            "op": "cbz",
+            "args": "w8, #0x267830"
+          },
+          {
+            "address": "0x267820",
+            "op": "ldr",
+            "args": "x0, [x19, #0x3f0]"
+          },
+          {
+            "address": "0x267824",
+            "op": "bl",
+            "args": "#0x21d690",
+            "target": "_Z14OS_MutexObtainPv"
+          },
+          {
+            "address": "0x267828",
+            "op": "ldrb",
+            "args": "w9, [x19, #0x3e9]"
+          },
+          {
+            "address": "0x26782c",
+            "op": "b",
+            "args": "#0x267834"
+          },
+          {
+            "address": "0x267830",
+            "op": "mov",
+            "args": "w9, wzr"
+          },
+          {
+            "address": "0x267834",
+            "op": "ldr",
+            "args": "x8, [x19, #0x408]"
+          },
+          {
+            "address": "0x267838",
+            "op": "ldr",
+            "args": "x10, [x19, #0x418]"
+          },
+          {
+            "address": "0x26783c",
+            "op": "cmp",
+            "args": "x8, x10"
+          },
+          {
+            "address": "0x267840",
+            "op": "b.hs",
+            "args": "#0x267858"
+          },
+          {
+            "address": "0x267844",
+            "op": "cbz",
+            "args": "w9, #0x2677f8"
+          },
+          {
+            "address": "0x267848",
+            "op": "ldr",
+            "args": "x0, [x19, #0x3f0]"
+          },
+          {
+            "address": "0x26784c",
+            "op": "bl",
+            "args": "#0x21c310",
+            "target": "_Z15OS_MutexReleasePv"
+          },
+          {
+            "address": "0x267850",
+            "op": "ldr",
+            "args": "x8, [x19, #0x408]"
+          },
+          {
+            "address": "0x267854",
+            "op": "b",
+            "args": "#0x2677f8"
+          },
+          {
+            "address": "0x267858",
+            "op": "cbz",
+            "args": "w9, #0x267864"
+          },
+          {
+            "address": "0x26785c",
+            "op": "ldr",
+            "args": "x0, [x19, #0x3f0]"
+          },
+          {
+            "address": "0x267860",
+            "op": "bl",
+            "args": "#0x21c310",
+            "target": "_Z15OS_MutexReleasePv"
+          },
+          {
+            "address": "0x267864",
+            "op": "and",
+            "args": "w0, w20, #1"
+          },
+          {
+            "address": "0x267868",
+            "op": "ldp",
+            "args": "x29, x30, [sp, #0x20]"
+          },
+          {
+            "address": "0x26786c",
+            "op": "ldp",
+            "args": "x20, x19, [sp, #0x10]"
+          },
+          {
+            "address": "0x267870",
+            "op": "add",
+            "args": "sp, sp, #0x30"
+          },
+          {
+            "address": "0x267874",
+            "op": "ret",
+            "args": ""
+          }
+        ],
+        "consumer": {
+          "name": "_Z23RQ_Command_rqReadPixelsRPc",
+          "address": 2495676,
+          "size": 80,
+          "type": 2,
+          "section": 9
+        },
+        "consumerCodeSHA256": "3d3f723ae1a74518d515bcb0f2dc3061440598fe34e6832550d944f8862e0026",
+        "consumerInstructions": [
+          {
+            "address": "0x2614bc",
+            "op": "ldr",
+            "args": "x9, [x0]"
+          },
+          {
+            "address": "0x2614c0",
+            "op": "mov",
+            "args": "w4, #0x1908"
+          },
+          {
+            "address": "0x2614c4",
+            "op": "mov",
+            "args": "w5, #0x1401"
+          },
+          {
+            "address": "0x2614c8",
+            "op": "mov",
+            "args": "x10, x9"
+          },
+          {
+            "address": "0x2614cc",
+            "op": "add",
+            "args": "x11, x9, #4"
+          },
+          {
+            "address": "0x2614d0",
+            "op": "add",
+            "args": "x12, x9, #8"
+          },
+          {
+            "address": "0x2614d4",
+            "op": "ldr",
+            "args": "w8, [x10], #0x18"
+          },
+          {
+            "address": "0x2614d8",
+            "op": "str",
+            "args": "x11, [x0]"
+          },
+          {
+            "address": "0x2614dc",
+            "op": "add",
+            "args": "x13, x9, #0xc"
+          },
+          {
+            "address": "0x2614e0",
+            "op": "ldr",
+            "args": "w1, [x9, #4]"
+          },
+          {
+            "address": "0x2614e4",
+            "op": "str",
+            "args": "x12, [x0]"
+          },
+          {
+            "address": "0x2614e8",
+            "op": "add",
+            "args": "x14, x9, #0x10"
+          },
+          {
+            "address": "0x2614ec",
+            "op": "ldr",
+            "args": "w2, [x9, #8]"
+          },
+          {
+            "address": "0x2614f0",
+            "op": "str",
+            "args": "x13, [x0]"
+          },
+          {
+            "address": "0x2614f4",
+            "op": "ldr",
+            "args": "w3, [x9, #0xc]"
+          },
+          {
+            "address": "0x2614f8",
+            "op": "str",
+            "args": "x14, [x0]"
+          },
+          {
+            "address": "0x2614fc",
+            "op": "ldr",
+            "args": "x6, [x9, #0x10]"
+          },
+          {
+            "address": "0x261500",
+            "op": "str",
+            "args": "x10, [x0]"
+          },
+          {
+            "address": "0x261504",
+            "op": "mov",
+            "args": "w0, w8"
+          },
+          {
+            "address": "0x261508",
+            "op": "b",
+            "args": "#0x21e190",
+            "target": "glReadPixels"
+          }
+        ],
+        "issuedGLFormat": "GL_RGBA (0x1908)",
+        "issuedGLType": "GL_UNSIGNED_BYTE (0x1401)",
+        "GLCallExecuted": false
+      }
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "MPSHA256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907",
+      "visibilityCameraIsland": {
+        "originMethod": "_ZN18CVisibilityPlugins19SetRenderWareCameraEP8RwCamera",
+        "originCodeSHA256": "7026760d368697bc986af165f12035ac4adec406c0f3cad863392cc0e1182f72",
+        "branchWitness": {
+          "address": "0x5d62d4",
+          "op": "b.w",
+          "args": "#0x65c37c"
+        },
+        "targetVA": "0x65c37c",
+        "bytes": 48,
+        "codeSHA256": "dcae77355be33d3cef0ee93a971ac6880336ae196e5779a4ba7e121f3376b3a0",
+        "instructions": [
+          {
+            "PC": "0x65c37c",
+            "op": "vldr",
+            "args": "s6, [r1, #0xf0]"
+          },
+          {
+            "PC": "0x65c380",
+            "op": "push",
+            "args": "{r2}"
+          },
+          {
+            "PC": "0x65c382",
+            "op": "ldr",
+            "args": "r2, [pc, #0x28]"
+          },
+          {
+            "PC": "0x65c384",
+            "op": "add",
+            "args": "r2, pc"
+          },
+          {
+            "PC": "0x65c386",
+            "op": "ldr",
+            "args": "r2, [r2]"
+          },
+          {
+            "PC": "0x65c388",
+            "op": "ldr.w",
+            "args": "r2, [r2, #0xe8]"
+          },
+          {
+            "PC": "0x65c38c",
+            "op": "cmp",
+            "args": "r2, #2"
+          },
+          {
+            "PC": "0x65c38e",
+            "op": "vmov.f32",
+            "args": "s3, #1.000000e+00"
+          },
+          {
+            "PC": "0x65c392",
+            "op": "blt",
+            "args": "#0x65c39e"
+          },
+          {
+            "PC": "0x65c394",
+            "op": "vmov.f32",
+            "args": "s3, #1.500000e+00"
+          },
+          {
+            "PC": "0x65c398",
+            "op": "beq",
+            "args": "#0x65c39e"
+          },
+          {
+            "PC": "0x65c39a",
+            "op": "vmov.f32",
+            "args": "s3, #2.000000e+00"
+          },
+          {
+            "PC": "0x65c39e",
+            "op": "vmul.f32",
+            "args": "s6, s6, s3"
+          },
+          {
+            "PC": "0x65c3a2",
+            "op": "vmul.f32",
+            "args": "s3, s4, s3"
+          },
+          {
+            "PC": "0x65c3a6",
+            "op": "pop",
+            "args": "{r2}"
+          },
+          {
+            "PC": "0x65c3a8",
+            "op": "b.w",
+            "args": "#0x5d62d8"
+          }
+        ],
+        "returnVA": "0x5d62d8",
+        "fileBackedExecutablePTLOADIndex": 1,
+        "role": "Only this explicit branch-reached island is decoded; uncovered PF_X gaps are not globally called code."
+      },
+      "modelRegistry": {
+        "arrays": {
+          "_ZN10CStreaming16ms_aInfoForModelE": {
+            "address": "0x502118",
+            "bytes": 526320
+          },
+          "_ZN10CModelInfo16ms_modelInfoPtrsE": {
+            "address": "0x4ee898",
+            "bytes": 80000
+          }
+        },
+        "modelPointerSlots": 20000,
+        "declaredModelIndices": [
+          0,
+          19999
+        ],
+        "pedVTable": {
+          "name": "_ZTV13CPedModelInfo",
+          "address": 6714960,
+          "size": 80,
+          "type": 1,
+          "section": 15
+        },
+        "expectedPedObjectVPtr": "0x667658"
+      },
+      "readback": {
+        "producer": "_Z16emu_glReadPixelsiiiijjPv",
+        "producerCodeSHA256": "179ab3b300a3b02d72d6bc9e27496029e19132a508d3060c8c6cae52744c698a",
+        "opcode": 45,
+        "payloadBytes": 20,
+        "fields": [
+          "int32 x",
+          "int32 y",
+          "int32 width",
+          "int32 height",
+          "pointer destination"
+        ],
+        "formatAndTypeSerialized": false,
+        "dispatchTableByteOffset": 180,
+        "constructorCodeSHA256": "e8d305b3910e7f5de431364722d5e710378906114b56eea83258c77f44a3cf29",
+        "constructorSelectedWitness": [
+          {
+            "address": "0x1d1820",
+            "op": "vld1.32",
+            "args": "{d8[0]}, [sb:0x20]",
+            "vectorGOT": {
+              "slot": "0x676710",
+              "symbol": "_Z23RQ_Command_rqReadPixelsRPc",
+              "destinationLane": "d8[0]"
+            }
+          },
+          {
+            "address": "0x1d1c58",
+            "op": "add.w",
+            "args": "r0, r4, #0xb4"
+          },
+          {
+            "address": "0x1d1c5c",
+            "op": "vst1.32",
+            "args": "{d8, d9}, [r0]"
+          }
+        ],
+        "dispatcherCodeSHA256": "d20f31c9859703f1546d72105dd386ccac351a139e1abcc6ee77f4ff51591d58",
+        "dispatcherInstructions": [
+          {
+            "address": "0x1d2030",
+            "op": "push",
+            "args": "{r4, r5, r6, r7, lr}"
+          },
+          {
+            "address": "0x1d2032",
+            "op": "add",
+            "args": "r7, sp, #0xc"
+          },
+          {
+            "address": "0x1d2034",
+            "op": "str",
+            "args": "fp, [sp, #-0x4]!"
+          },
+          {
+            "address": "0x1d2038",
+            "op": "sub",
+            "args": "sp, #8"
+          },
+          {
+            "address": "0x1d203a",
+            "op": "add",
+            "args": "r5, sp, #4"
+          },
+          {
+            "address": "0x1d203c",
+            "op": "mov",
+            "args": "r4, r0"
+          },
+          {
+            "address": "0x1d203e",
+            "op": "movs",
+            "args": "r6, #0"
+          },
+          {
+            "address": "0x1d2040",
+            "op": "b",
+            "args": "#0x1d2058"
+          },
+          {
+            "address": "0x1d2042",
+            "op": "ldrh",
+            "args": "r0, [r1], #4"
+          },
+          {
+            "address": "0x1d2046",
+            "op": "str",
+            "args": "r1, [sp, #4]"
+          },
+          {
+            "address": "0x1d2048",
+            "op": "ldr.w",
+            "args": "r1, [r4, r0, lsl #2]"
+          },
+          {
+            "address": "0x1d204c",
+            "op": "mov",
+            "args": "r0, r5"
+          },
+          {
+            "address": "0x1d204e",
+            "op": "blx",
+            "args": "r1"
+          },
+          {
+            "address": "0x1d2050",
+            "op": "ldr",
+            "args": "r0, [sp, #4]"
+          },
+          {
+            "address": "0x1d2052",
+            "op": "movs",
+            "args": "r6, #1"
+          },
+          {
+            "address": "0x1d2054",
+            "op": "str.w",
+            "args": "r0, [r4, #0x268]"
+          },
+          {
+            "address": "0x1d2058",
+            "op": "ldrb.w",
+            "args": "r0, [r4, #0x259]"
+          },
+          {
+            "address": "0x1d205c",
+            "op": "cbz",
+            "args": "r0, #0x1d206c"
+          },
+          {
+            "address": "0x1d205e",
+            "op": "ldr.w",
+            "args": "r0, [r4, #0x25c]"
+          },
+          {
+            "address": "0x1d2062",
+            "op": "blx",
+            "args": "#0x18e1b4",
+            "target": "_Z14OS_MutexObtainPv"
+          },
+          {
+            "address": "0x1d2066",
+            "op": "ldrb.w",
+            "args": "r0, [r4, #0x259]"
+          },
+          {
+            "address": "0x1d206a",
+            "op": "b",
+            "args": "#0x1d206e"
+          },
+          {
+            "address": "0x1d206c",
+            "op": "movs",
+            "args": "r0, #0"
+          },
+          {
+            "address": "0x1d206e",
+            "op": "ldr.w",
+            "args": "r1, [r4, #0x268]"
+          },
+          {
+            "address": "0x1d2072",
+            "op": "ldr.w",
+            "args": "r2, [r4, #0x270]"
+          },
+          {
+            "address": "0x1d2076",
+            "op": "cmp",
+            "args": "r1, r2"
+          },
+          {
+            "address": "0x1d2078",
+            "op": "bhs",
+            "args": "#0x1d208c"
+          },
+          {
+            "address": "0x1d207a",
+            "op": "cmp",
+            "args": "r0, #0"
+          },
+          {
+            "address": "0x1d207c",
+            "op": "beq",
+            "args": "#0x1d2042"
+          },
+          {
+            "address": "0x1d207e",
+            "op": "ldr.w",
+            "args": "r0, [r4, #0x25c]"
+          },
+          {
+            "address": "0x1d2082",
+            "op": "blx",
+            "args": "#0x18cef4",
+            "target": "_Z15OS_MutexReleasePv"
+          },
+          {
+            "address": "0x1d2086",
+            "op": "ldr.w",
+            "args": "r1, [r4, #0x268]"
+          },
+          {
+            "address": "0x1d208a",
+            "op": "b",
+            "args": "#0x1d2042"
+          },
+          {
+            "address": "0x1d208c",
+            "op": "cmp",
+            "args": "r0, #0"
+          },
+          {
+            "address": "0x1d208e",
+            "op": "itt",
+            "args": "ne"
+          },
+          {
+            "address": "0x1d2090",
+            "op": "ldrne.w",
+            "args": "r0, [r4, #0x25c]"
+          },
+          {
+            "address": "0x1d2094",
+            "op": "blxne",
+            "args": "#0x18cef4"
+          },
+          {
+            "address": "0x1d2098",
+            "op": "and",
+            "args": "r0, r6, #1"
+          },
+          {
+            "address": "0x1d209c",
+            "op": "add",
+            "args": "sp, #8"
+          },
+          {
+            "address": "0x1d209e",
+            "op": "ldr",
+            "args": "fp, [sp], #4"
+          },
+          {
+            "address": "0x1d20a2",
+            "op": "pop",
+            "args": "{r4, r5, r6, r7, pc}"
+          }
+        ],
+        "consumer": {
+          "name": "_Z23RQ_Command_rqReadPixelsRPc",
+          "address": 1885465,
+          "size": 82,
+          "type": 2,
+          "section": 9
+        },
+        "consumerCodeSHA256": "473d12119b71986cf11c72c9621d698af71151a5f7b65a69afcd38e2fe4dadf2",
+        "consumerInstructions": [
+          {
+            "address": "0x1cc518",
+            "op": "push",
+            "args": "{r4, r5, r7, lr}"
+          },
+          {
+            "address": "0x1cc51a",
+            "op": "add",
+            "args": "r7, sp, #8"
+          },
+          {
+            "address": "0x1cc51c",
+            "op": "sub",
+            "args": "sp, #0x10"
+          },
+          {
+            "address": "0x1cc51e",
+            "op": "ldr.w",
+            "args": "lr, [r0]"
+          },
+          {
+            "address": "0x1cc522",
+            "op": "add.w",
+            "args": "r1, lr, #4"
+          },
+          {
+            "address": "0x1cc526",
+            "op": "add.w",
+            "args": "r2, lr, #8"
+          },
+          {
+            "address": "0x1cc52a",
+            "op": "mov",
+            "args": "r4, lr"
+          },
+          {
+            "address": "0x1cc52c",
+            "op": "add.w",
+            "args": "r3, lr, #0xc"
+          },
+          {
+            "address": "0x1cc530",
+            "op": "ldr",
+            "args": "ip, [r4], #0x14"
+          },
+          {
+            "address": "0x1cc534",
+            "op": "add.w",
+            "args": "r5, lr, #0x10"
+          },
+          {
+            "address": "0x1cc538",
+            "op": "str",
+            "args": "r1, [r0]"
+          },
+          {
+            "address": "0x1cc53a",
+            "op": "ldr.w",
+            "args": "r1, [lr, #4]"
+          },
+          {
+            "address": "0x1cc53e",
+            "op": "str",
+            "args": "r2, [r0]"
+          },
+          {
+            "address": "0x1cc540",
+            "op": "ldr.w",
+            "args": "r2, [lr, #8]"
+          },
+          {
+            "address": "0x1cc544",
+            "op": "str",
+            "args": "r3, [r0]"
+          },
+          {
+            "address": "0x1cc546",
+            "op": "ldr.w",
+            "args": "r3, [lr, #0xc]"
+          },
+          {
+            "address": "0x1cc54a",
+            "op": "str",
+            "args": "r5, [r0]"
+          },
+          {
+            "address": "0x1cc54c",
+            "op": "ldr.w",
+            "args": "r5, [lr, #0x10]"
+          },
+          {
+            "address": "0x1cc550",
+            "op": "str",
+            "args": "r4, [r0]"
+          },
+          {
+            "address": "0x1cc552",
+            "op": "movw",
+            "args": "r0, #0x1401"
+          },
+          {
+            "address": "0x1cc556",
+            "op": "movw",
+            "args": "r4, #0x1908"
+          },
+          {
+            "address": "0x1cc55a",
+            "op": "strd",
+            "args": "r4, r0, [sp]"
+          },
+          {
+            "address": "0x1cc55e",
+            "op": "mov",
+            "args": "r0, ip"
+          },
+          {
+            "address": "0x1cc560",
+            "op": "str",
+            "args": "r5, [sp, #8]"
+          },
+          {
+            "address": "0x1cc562",
+            "op": "blx",
+            "args": "#0x18ebf4",
+            "target": "glReadPixels"
+          },
+          {
+            "address": "0x1cc566",
+            "op": "add",
+            "args": "sp, #0x10"
+          },
+          {
+            "address": "0x1cc568",
+            "op": "pop",
+            "args": "{r4, r5, r7, pc}"
+          }
+        ],
+        "issuedGLFormat": "GL_RGBA (0x1908)",
+        "issuedGLType": "GL_UNSIGNED_BYTE (0x1401)",
+        "GLCallExecuted": false
+      }
+    }
+  },
+  "javaEncoding": {
+    "origin": {
+      "path": "work/project-study-20261209/study/ui/resource-resolution/java-paths-raw.json",
+      "bytes": 1571254,
+      "sha256": "509a723a9c92d579f64548199cd86d336f653073087758877d7a22733c8da4f7"
+    },
+    "DEX": {
+      "classes3.dex": {
+        "bytes": 9201184,
+        "sha256": "6bfe13c7b84750f2ede9c6586d380c051a360eac41a52e7c28db5ef168dfbfa1"
+      },
+      "classes8.dex": {
+        "bytes": 19184,
+        "sha256": "76e5173b839389df5757277d1623d564b61218eee7affbfd75233fa4dc5c776e"
+      }
+    },
+    "classes": {
+      "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;": {
+        "DEX": "classes3.dex",
+        "methods": [
+          {
+            "method": {
+              "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+              "name": "bitmapFromRgba",
+              "prototype": "(II[B)Landroid/graphics/Bitmap;",
+              "access": 18,
+              "method_index": 8837
+            },
+            "codeOffset": 5824652,
+            "header": {
+              "registers": 5,
+              "incoming": 4,
+              "outgoing": 3,
+              "tries": 0,
+              "debugOffset": 5110010,
+              "wordCount": 21
+            },
+            "codeWordsSHA256": "12c840d758ede4aa2f851b7bc672a501c5bf192c3fdd31f020e0aaf8a0302c48",
+            "references": [
+              {
+                "word_offset": 0,
+                "field": {
+                  "class": "Landroid/graphics/Bitmap$Config;",
+                  "name": "ARGB_8888",
+                  "type": "Landroid/graphics/Bitmap$Config;"
+                }
+              },
+              {
+                "word_offset": 2,
+                "invoke": {
+                  "class": "Landroid/graphics/Bitmap;",
+                  "name": "createBitmap",
+                  "prototype": "(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;"
+                }
+              },
+              {
+                "word_offset": 6,
+                "string": "createBitmap(...)"
+              },
+              {
+                "word_offset": 8,
+                "invoke": {
+                  "class": "Lkotlin/jvm/internal/Intrinsics;",
+                  "name": "checkNotNullExpressionValue",
+                  "prototype": "(Ljava/lang/Object;Ljava/lang/String;)V"
+                }
+              },
+              {
+                "word_offset": 11,
+                "invoke": {
+                  "class": "Ljava/nio/ByteBuffer;",
+                  "name": "wrap",
+                  "prototype": "([B)Ljava/nio/ByteBuffer;"
+                }
+              },
+              {
+                "word_offset": 17,
+                "invoke": {
+                  "class": "Landroid/graphics/Bitmap;",
+                  "name": "copyPixelsFromBuffer",
+                  "prototype": "(Ljava/nio/Buffer;)V"
+                }
+              }
+            ],
+            "instructions": [
+              {
+                "word": 0,
+                "opcode": "0x62",
+                "words": [
+                  98,
+                  4
+                ],
+                "field": {
+                  "class": "Landroid/graphics/Bitmap$Config;",
+                  "name": "ARGB_8888",
+                  "type": "Landroid/graphics/Bitmap$Config;"
+                }
+              },
+              {
+                "word": 2,
+                "opcode": "0x71",
+                "words": [
+                  12401,
+                  134,
+                  50
+                ],
+                "invoke": {
+                  "class": "Landroid/graphics/Bitmap;",
+                  "name": "createBitmap",
+                  "prototype": "(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;"
+                },
+                "argumentRegisters": [
+                  2,
+                  3,
+                  0
+                ]
+              },
+              {
+                "word": 5,
+                "opcode": "0xc",
+                "words": [
+                  524
+                ]
+              },
+              {
+                "word": 6,
+                "opcode": "0x1a",
+                "words": [
+                  794,
+                  35954
+                ],
+                "string": "createBitmap(...)"
+              },
+              {
+                "word": 8,
+                "opcode": "0x71",
+                "words": [
+                  8305,
+                  29282,
+                  50
+                ],
+                "invoke": {
+                  "class": "Lkotlin/jvm/internal/Intrinsics;",
+                  "name": "checkNotNullExpressionValue",
+                  "prototype": "(Ljava/lang/Object;Ljava/lang/String;)V"
+                },
+                "argumentRegisters": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "word": 11,
+                "opcode": "0x71",
+                "words": [
+                  4209,
+                  20681,
+                  4
+                ],
+                "invoke": {
+                  "class": "Ljava/nio/ByteBuffer;",
+                  "name": "wrap",
+                  "prototype": "([B)Ljava/nio/ByteBuffer;"
+                },
+                "argumentRegisters": [
+                  4
+                ]
+              },
+              {
+                "word": 14,
+                "opcode": "0xc",
+                "words": [
+                  780
+                ]
+              },
+              {
+                "word": 15,
+                "opcode": "0x1f",
+                "words": [
+                  799,
+                  3527
+                ],
+                "type": "Ljava/nio/Buffer;"
+              },
+              {
+                "word": 17,
+                "opcode": "0x6e",
+                "words": [
+                  8302,
+                  133,
+                  50
+                ],
+                "invoke": {
+                  "class": "Landroid/graphics/Bitmap;",
+                  "name": "copyPixelsFromBuffer",
+                  "prototype": "(Ljava/nio/Buffer;)V"
+                },
+                "argumentRegisters": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "word": 20,
+                "opcode": "0x11",
+                "words": [
+                  529
+                ]
+              }
+            ]
+          },
+          {
+            "method": {
+              "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+              "name": "onSnapFailed",
+              "prototype": "(J)V",
+              "access": 25,
+              "method_index": 8849
+            },
+            "codeOffset": 5825072,
+            "header": {
+              "registers": 7,
+              "incoming": 2,
+              "outgoing": 3,
+              "tries": 0,
+              "debugOffset": 5110053,
+              "wordCount": 55
+            },
+            "codeWordsSHA256": "381c7da91a94429194dffeef4a98476b7c8e48172a3a1abc2afa8c6626775a31",
+            "references": [
+              {
+                "word_offset": 0,
+                "field": {
+                  "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                  "name": "requested",
+                  "type": "Ljava/util/HashSet;"
+                }
+              },
+              {
+                "word_offset": 2,
+                "invoke": {
+                  "class": "Ljava/lang/Long;",
+                  "name": "valueOf",
+                  "prototype": "(J)Ljava/lang/Long;"
+                }
+              },
+              {
+                "word_offset": 6,
+                "invoke": {
+                  "class": "Ljava/util/HashSet;",
+                  "name": "remove",
+                  "prototype": "(Ljava/lang/Object;)Z"
+                }
+              },
+              {
+                "word_offset": 9,
+                "field": {
+                  "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                  "name": "failures",
+                  "type": "Ljava/util/HashMap;"
+                }
+              },
+              {
+                "word_offset": 11,
+                "invoke": {
+                  "class": "Ljava/lang/Long;",
+                  "name": "valueOf",
+                  "prototype": "(J)Ljava/lang/Long;"
+                }
+              },
+              {
+                "word_offset": 15,
+                "invoke": {
+                  "class": "Ljava/util/HashMap;",
+                  "name": "get",
+                  "prototype": "(Ljava/lang/Object;)Ljava/lang/Object;"
+                }
+              },
+              {
+                "word_offset": 23,
+                "invoke": {
+                  "class": "Ljava/lang/Integer;",
+                  "name": "intValue",
+                  "prototype": "()I"
+                }
+              },
+              {
+                "word_offset": 31,
+                "invoke": {
+                  "class": "Ljava/lang/Long;",
+                  "name": "valueOf",
+                  "prototype": "(J)Ljava/lang/Long;"
+                }
+              },
+              {
+                "word_offset": 35,
+                "invoke": {
+                  "class": "Ljava/lang/Integer;",
+                  "name": "valueOf",
+                  "prototype": "(I)Ljava/lang/Integer;"
+                }
+              },
+              {
+                "word_offset": 41,
+                "invoke": {
+                  "class": "Ljava/util/Map;",
+                  "name": "put",
+                  "prototype": "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+                }
+              },
+              {
+                "word_offset": 47,
+                "invoke": {
+                  "class": "Ljava/lang/Long;",
+                  "name": "valueOf",
+                  "prototype": "(J)Ljava/lang/Long;"
+                }
+              },
+              {
+                "word_offset": 51,
+                "invoke": {
+                  "class": "Ljava/util/HashSet;",
+                  "name": "add",
+                  "prototype": "(Ljava/lang/Object;)Z"
+                }
+              }
+            ],
+            "instructions": [
+              {
+                "word": 0,
+                "opcode": "0x62",
+                "words": [
+                  98,
+                  10035
+                ],
+                "field": {
+                  "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                  "name": "requested",
+                  "type": "Ljava/util/HashSet;"
+                }
+              },
+              {
+                "word": 2,
+                "opcode": "0x71",
+                "words": [
+                  8305,
+                  20199,
+                  101
+                ],
+                "invoke": {
+                  "class": "Ljava/lang/Long;",
+                  "name": "valueOf",
+                  "prototype": "(J)Ljava/lang/Long;"
+                },
+                "argumentRegisters": [
+                  5,
+                  6
+                ]
+              },
+              {
+                "word": 5,
+                "opcode": "0xc",
+                "words": [
+                  268
+                ]
+              },
+              {
+                "word": 6,
+                "opcode": "0x6e",
+                "words": [
+                  8302,
+                  21157,
+                  16
+                ],
+                "invoke": {
+                  "class": "Ljava/util/HashSet;",
+                  "name": "remove",
+                  "prototype": "(Ljava/lang/Object;)Z"
+                },
+                "argumentRegisters": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "word": 9,
+                "opcode": "0x62",
+                "words": [
+                  354,
+                  10033
+                ],
+                "field": {
+                  "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                  "name": "failures",
+                  "type": "Ljava/util/HashMap;"
+                }
+              },
+              {
+                "word": 11,
+                "opcode": "0x71",
+                "words": [
+                  8305,
+                  20199,
+                  101
+                ],
+                "invoke": {
+                  "class": "Ljava/lang/Long;",
+                  "name": "valueOf",
+                  "prototype": "(J)Ljava/lang/Long;"
+                },
+                "argumentRegisters": [
+                  5,
+                  6
+                ]
+              },
+              {
+                "word": 14,
+                "opcode": "0xc",
+                "words": [
+                  524
+                ]
+              },
+              {
+                "word": 15,
+                "opcode": "0x6e",
+                "words": [
+                  8302,
+                  21145,
+                  33
+                ],
+                "invoke": {
+                  "class": "Ljava/util/HashMap;",
+                  "name": "get",
+                  "prototype": "(Ljava/lang/Object;)Ljava/lang/Object;"
+                },
+                "argumentRegisters": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "word": 18,
+                "opcode": "0xc",
+                "words": [
+                  524
+                ]
+              },
+              {
+                "word": 19,
+                "opcode": "0x1f",
+                "words": [
+                  543,
+                  3426
+                ],
+                "type": "Ljava/lang/Integer;"
+              },
+              {
+                "word": 21,
+                "opcode": "0x38",
+                "words": [
+                  568,
+                  7
+                ]
+              },
+              {
+                "word": 23,
+                "opcode": "0x6e",
+                "words": [
+                  4206,
+                  20158,
+                  2
+                ],
+                "invoke": {
+                  "class": "Ljava/lang/Integer;",
+                  "name": "intValue",
+                  "prototype": "()I"
+                },
+                "argumentRegisters": [
+                  2
+                ]
+              },
+              {
+                "word": 26,
+                "opcode": "0xa",
+                "words": [
+                  522
+                ]
+              },
+              {
+                "word": 27,
+                "opcode": "0x28",
+                "words": [
+                  552
+                ]
+              },
+              {
+                "word": 28,
+                "opcode": "0x12",
+                "words": [
+                  530
+                ]
+              },
+              {
+                "word": 29,
+                "opcode": "0xd8",
+                "words": [
+                  728,
+                  258
+                ]
+              },
+              {
+                "word": 31,
+                "opcode": "0x71",
+                "words": [
+                  8305,
+                  20199,
+                  101
+                ],
+                "invoke": {
+                  "class": "Ljava/lang/Long;",
+                  "name": "valueOf",
+                  "prototype": "(J)Ljava/lang/Long;"
+                },
+                "argumentRegisters": [
+                  5,
+                  6
+                ]
+              },
+              {
+                "word": 34,
+                "opcode": "0xc",
+                "words": [
+                  780
+                ]
+              },
+              {
+                "word": 35,
+                "opcode": "0x71",
+                "words": [
+                  4209,
+                  20173,
+                  2
+                ],
+                "invoke": {
+                  "class": "Ljava/lang/Integer;",
+                  "name": "valueOf",
+                  "prototype": "(I)Ljava/lang/Integer;"
+                },
+                "argumentRegisters": [
+                  2
+                ]
+              },
+              {
+                "word": 38,
+                "opcode": "0xc",
+                "words": [
+                  1036
+                ]
+              },
+              {
+                "word": 39,
+                "opcode": "0x1f",
+                "words": [
+                  287,
+                  3633
+                ],
+                "type": "Ljava/util/Map;"
+              },
+              {
+                "word": 41,
+                "opcode": "0x72",
+                "words": [
+                  12402,
+                  21253,
+                  1073
+                ],
+                "invoke": {
+                  "class": "Ljava/util/Map;",
+                  "name": "put",
+                  "prototype": "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+                },
+                "argumentRegisters": [
+                  1,
+                  3,
+                  4
+                ]
+              },
+              {
+                "word": 44,
+                "opcode": "0x12",
+                "words": [
+                  12562
+                ]
+              },
+              {
+                "word": 45,
+                "opcode": "0x34",
+                "words": [
+                  4660,
+                  9
+                ]
+              },
+              {
+                "word": 47,
+                "opcode": "0x71",
+                "words": [
+                  8305,
+                  20199,
+                  101
+                ],
+                "invoke": {
+                  "class": "Ljava/lang/Long;",
+                  "name": "valueOf",
+                  "prototype": "(J)Ljava/lang/Long;"
+                },
+                "argumentRegisters": [
+                  5,
+                  6
+                ]
+              },
+              {
+                "word": 50,
+                "opcode": "0xc",
+                "words": [
+                  1292
+                ]
+              },
+              {
+                "word": 51,
+                "opcode": "0x6e",
+                "words": [
+                  8302,
+                  21153,
+                  80
+                ],
+                "invoke": {
+                  "class": "Ljava/util/HashSet;",
+                  "name": "add",
+                  "prototype": "(Ljava/lang/Object;)Z"
+                },
+                "argumentRegisters": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "word": 54,
+                "opcode": "0xe",
+                "words": [
+                  14
+                ]
+              }
+            ]
+          },
+          {
+            "method": {
+              "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+              "name": "setToImageView",
+              "prototype": "(Landroid/widget/ImageView;[BIIJ)V",
+              "access": 25,
+              "method_index": 8854
+            },
+            "codeOffset": 5825436,
+            "header": {
+              "registers": 7,
+              "incoming": 6,
+              "outgoing": 5,
+              "tries": 0,
+              "debugOffset": 5110089,
+              "wordCount": 49
+            },
+            "codeWordsSHA256": "1e5fd821874e82a1f2f428ea946daae0906f111b0c18d383c174ff065a8f937e",
+            "references": [
+              {
+                "word_offset": 0,
+                "string": "imageView"
+              },
+              {
+                "word_offset": 2,
+                "invoke": {
+                  "class": "Lkotlin/jvm/internal/Intrinsics;",
+                  "name": "checkNotNullParameter",
+                  "prototype": "(Ljava/lang/Object;Ljava/lang/String;)V"
+                }
+              },
+              {
+                "word_offset": 5,
+                "string": "bytes"
+              },
+              {
+                "word_offset": 7,
+                "invoke": {
+                  "class": "Lkotlin/jvm/internal/Intrinsics;",
+                  "name": "checkNotNullParameter",
+                  "prototype": "(Ljava/lang/Object;Ljava/lang/String;)V"
+                }
+              },
+              {
+                "word_offset": 19,
+                "field": {
+                  "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                  "name": "INSTANCE",
+                  "type": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;"
+                }
+              },
+              {
+                "word_offset": 21,
+                "invoke": {
+                  "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                  "name": "bitmapFromRgba",
+                  "prototype": "(II[B)Landroid/graphics/Bitmap;"
+                }
+              },
+              {
+                "word_offset": 26,
+                "invoke": {
+                  "class": "Landroid/graphics/Bitmap;",
+                  "name": "setHasAlpha",
+                  "prototype": "(Z)V"
+                }
+              },
+              {
+                "word_offset": 29,
+                "invoke": {
+                  "class": "Ljava/lang/Long;",
+                  "name": "valueOf",
+                  "prototype": "(J)Ljava/lang/Long;"
+                }
+              },
+              {
+                "word_offset": 33,
+                "field": {
+                  "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                  "name": "cache",
+                  "type": "Ljava/util/HashMap;"
+                }
+              },
+              {
+                "word_offset": 37,
+                "invoke": {
+                  "class": "Ljava/util/Map;",
+                  "name": "put",
+                  "prototype": "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+                }
+              },
+              {
+                "word_offset": 42,
+                "invoke": {
+                  "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;",
+                  "name": "<init>",
+                  "prototype": "(Landroid/widget/ImageView;JLandroid/graphics/Bitmap;)V"
+                }
+              },
+              {
+                "word_offset": 45,
+                "invoke": {
+                  "class": "Landroid/widget/ImageView;",
+                  "name": "post",
+                  "prototype": "(Ljava/lang/Runnable;)Z"
+                }
+              }
+            ],
+            "instructions": [
+              {
+                "word": 0,
+                "opcode": "0x1a",
+                "words": [
+                  26,
+                  42586
+                ],
+                "string": "imageView"
+              },
+              {
+                "word": 2,
+                "opcode": "0x71",
+                "words": [
+                  8305,
+                  29283,
+                  1
+                ],
+                "invoke": {
+                  "class": "Lkotlin/jvm/internal/Intrinsics;",
+                  "name": "checkNotNullParameter",
+                  "prototype": "(Ljava/lang/Object;Ljava/lang/String;)V"
+                },
+                "argumentRegisters": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "word": 5,
+                "opcode": "0x1a",
+                "words": [
+                  26,
+                  34168
+                ],
+                "string": "bytes"
+              },
+              {
+                "word": 7,
+                "opcode": "0x71",
+                "words": [
+                  8305,
+                  29283,
+                  2
+                ],
+                "invoke": {
+                  "class": "Lkotlin/jvm/internal/Intrinsics;",
+                  "name": "checkNotNullParameter",
+                  "prototype": "(Ljava/lang/Object;Ljava/lang/String;)V"
+                },
+                "argumentRegisters": [
+                  2,
+                  0
+                ]
+              },
+              {
+                "word": 10,
+                "opcode": "0x21",
+                "words": [
+                  8225
+                ]
+              },
+              {
+                "word": 11,
+                "opcode": "0x39",
+                "words": [
+                  57,
+                  3
+                ]
+              },
+              {
+                "word": 13,
+                "opcode": "0xe",
+                "words": [
+                  14
+                ]
+              },
+              {
+                "word": 14,
+                "opcode": "0x3d",
+                "words": [
+                  829,
+                  34
+                ]
+              },
+              {
+                "word": 16,
+                "opcode": "0x3c",
+                "words": [
+                  1084,
+                  3
+                ]
+              },
+              {
+                "word": 18,
+                "opcode": "0x28",
+                "words": [
+                  7720
+                ]
+              },
+              {
+                "word": 19,
+                "opcode": "0x62",
+                "words": [
+                  98,
+                  10025
+                ],
+                "field": {
+                  "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                  "name": "INSTANCE",
+                  "type": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;"
+                }
+              },
+              {
+                "word": 21,
+                "opcode": "0x70",
+                "words": [
+                  16496,
+                  8837,
+                  9264
+                ],
+                "invoke": {
+                  "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                  "name": "bitmapFromRgba",
+                  "prototype": "(II[B)Landroid/graphics/Bitmap;"
+                },
+                "argumentRegisters": [
+                  0,
+                  3,
+                  4,
+                  2
+                ]
+              },
+              {
+                "word": 24,
+                "opcode": "0xc",
+                "words": [
+                  524
+                ]
+              },
+              {
+                "word": 25,
+                "opcode": "0x12",
+                "words": [
+                  4882
+                ]
+              },
+              {
+                "word": 26,
+                "opcode": "0x6e",
+                "words": [
+                  8302,
+                  142,
+                  50
+                ],
+                "invoke": {
+                  "class": "Landroid/graphics/Bitmap;",
+                  "name": "setHasAlpha",
+                  "prototype": "(Z)V"
+                },
+                "argumentRegisters": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "word": 29,
+                "opcode": "0x71",
+                "words": [
+                  8305,
+                  20199,
+                  101
+                ],
+                "invoke": {
+                  "class": "Ljava/lang/Long;",
+                  "name": "valueOf",
+                  "prototype": "(J)Ljava/lang/Long;"
+                },
+                "argumentRegisters": [
+                  5,
+                  6
+                ]
+              },
+              {
+                "word": 32,
+                "opcode": "0xc",
+                "words": [
+                  780
+                ]
+              },
+              {
+                "word": 33,
+                "opcode": "0x62",
+                "words": [
+                  1122,
+                  10032
+                ],
+                "field": {
+                  "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                  "name": "cache",
+                  "type": "Ljava/util/HashMap;"
+                }
+              },
+              {
+                "word": 35,
+                "opcode": "0x1f",
+                "words": [
+                  1055,
+                  3633
+                ],
+                "type": "Ljava/util/Map;"
+              },
+              {
+                "word": 37,
+                "opcode": "0x72",
+                "words": [
+                  12402,
+                  21253,
+                  564
+                ],
+                "invoke": {
+                  "class": "Ljava/util/Map;",
+                  "name": "put",
+                  "prototype": "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+                },
+                "argumentRegisters": [
+                  4,
+                  3,
+                  2
+                ]
+              },
+              {
+                "word": 40,
+                "opcode": "0x22",
+                "words": [
+                  802,
+                  1644
+                ],
+                "type": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;"
+              },
+              {
+                "word": 42,
+                "opcode": "0x70",
+                "words": [
+                  21104,
+                  8824,
+                  25875
+                ],
+                "invoke": {
+                  "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;",
+                  "name": "<init>",
+                  "prototype": "(Landroid/widget/ImageView;JLandroid/graphics/Bitmap;)V"
+                },
+                "argumentRegisters": [
+                  3,
+                  1,
+                  5,
+                  6,
+                  2
+                ]
+              },
+              {
+                "word": 45,
+                "opcode": "0x6e",
+                "words": [
+                  8302,
+                  692,
+                  49
+                ],
+                "invoke": {
+                  "class": "Landroid/widget/ImageView;",
+                  "name": "post",
+                  "prototype": "(Ljava/lang/Runnable;)Z"
+                },
+                "argumentRegisters": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "word": 48,
+                "opcode": "0xe",
+                "words": [
+                  14
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "Lcom/russiarp/inventory/InventoryModels;": {
+        "DEX": "classes8.dex",
+        "methods": [
+          {
+            "method": {
+              "class": "Lcom/russiarp/inventory/InventoryModels;",
+              "name": "encode",
+              "prototype": "(Landroid/graphics/Bitmap;)Ljava/lang/String;",
+              "access": 10,
+              "method_index": 105
+            },
+            "codeOffset": 8664,
+            "header": {
+              "registers": 15,
+              "incoming": 1,
+              "outgoing": 8,
+              "tries": 0,
+              "debugOffset": 11045,
+              "wordCount": 142
+            },
+            "codeWordsSHA256": "e3092b2d25d373db4b60f38d955d8bc9b636e4c735dc5db9d74b7a3ff00a7d3f",
+            "references": [
+              {
+                "word_offset": 0,
+                "invoke": {
+                  "class": "Landroid/graphics/Bitmap;",
+                  "name": "getWidth",
+                  "prototype": "()I"
+                }
+              },
+              {
+                "word_offset": 4,
+                "invoke": {
+                  "class": "Landroid/graphics/Bitmap;",
+                  "name": "getHeight",
+                  "prototype": "()I"
+                }
+              },
+              {
+                "word_offset": 34,
+                "invoke": {
+                  "class": "Landroid/graphics/Bitmap;",
+                  "name": "getPixels",
+                  "prototype": "([IIIIIII)V"
+                }
+              },
+              {
+                "word_offset": 60,
+                "invoke": {
+                  "class": "Ljava/lang/Math;",
+                  "name": "min",
+                  "prototype": "(II)I"
+                }
+              },
+              {
+                "word_offset": 64,
+                "invoke": {
+                  "class": "Ljava/lang/Math;",
+                  "name": "max",
+                  "prototype": "(II)I"
+                }
+              },
+              {
+                "word_offset": 68,
+                "invoke": {
+                  "class": "Ljava/lang/Math;",
+                  "name": "min",
+                  "prototype": "(II)I"
+                }
+              },
+              {
+                "word_offset": 72,
+                "invoke": {
+                  "class": "Ljava/lang/Math;",
+                  "name": "max",
+                  "prototype": "(II)I"
+                }
+              },
+              {
+                "word_offset": 91,
+                "invoke": {
+                  "class": "Landroid/graphics/Bitmap;",
+                  "name": "createBitmap",
+                  "prototype": "(Landroid/graphics/Bitmap;IIII)Landroid/graphics/Bitmap;"
+                }
+              },
+              {
+                "word_offset": 97,
+                "invoke": {
+                  "class": "Ljava/io/ByteArrayOutputStream;",
+                  "name": "<init>",
+                  "prototype": "()V"
+                }
+              },
+              {
+                "word_offset": 100,
+                "field": {
+                  "class": "Landroid/graphics/Bitmap$CompressFormat;",
+                  "name": "PNG",
+                  "type": "Landroid/graphics/Bitmap$CompressFormat;"
+                }
+              },
+              {
+                "word_offset": 104,
+                "invoke": {
+                  "class": "Landroid/graphics/Bitmap;",
+                  "name": "compress",
+                  "prototype": "(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z"
+                }
+              },
+              {
+                "word_offset": 113,
+                "invoke": {
+                  "class": "Ljava/lang/StringBuilder;",
+                  "name": "<init>",
+                  "prototype": "()V"
+                }
+              },
+              {
+                "word_offset": 116,
+                "string": "data:image/png;base64,"
+              },
+              {
+                "word_offset": 118,
+                "invoke": {
+                  "class": "Ljava/lang/StringBuilder;",
+                  "name": "append",
+                  "prototype": "(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                }
+              },
+              {
+                "word_offset": 122,
+                "invoke": {
+                  "class": "Ljava/io/ByteArrayOutputStream;",
+                  "name": "toByteArray",
+                  "prototype": "()[B"
+                }
+              },
+              {
+                "word_offset": 127,
+                "invoke": {
+                  "class": "Landroid/util/Base64;",
+                  "name": "encodeToString",
+                  "prototype": "([BI)Ljava/lang/String;"
+                }
+              },
+              {
+                "word_offset": 131,
+                "invoke": {
+                  "class": "Ljava/lang/StringBuilder;",
+                  "name": "append",
+                  "prototype": "(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                }
+              },
+              {
+                "word_offset": 135,
+                "invoke": {
+                  "class": "Ljava/lang/StringBuilder;",
+                  "name": "toString",
+                  "prototype": "()Ljava/lang/String;"
+                }
+              }
+            ],
+            "instructions": [
+              {
+                "word": 0,
+                "opcode": "0x6e",
+                "words": [
+                  4206,
+                  6,
+                  14
+                ],
+                "invoke": {
+                  "class": "Landroid/graphics/Bitmap;",
+                  "name": "getWidth",
+                  "prototype": "()I"
+                },
+                "argumentRegisters": [
+                  14
+                ]
+              },
+              {
+                "word": 3,
+                "opcode": "0xa",
+                "words": [
+                  2058
+                ]
+              },
+              {
+                "word": 4,
+                "opcode": "0x6e",
+                "words": [
+                  4206,
+                  4,
+                  14
+                ],
+                "invoke": {
+                  "class": "Landroid/graphics/Bitmap;",
+                  "name": "getHeight",
+                  "prototype": "()I"
+                },
+                "argumentRegisters": [
+                  14
+                ]
+              },
+              {
+                "word": 7,
+                "opcode": "0xa",
+                "words": [
+                  2314
+                ]
+              },
+              {
+                "word": 8,
+                "opcode": "0x12",
+                "words": [
+                  2578
+                ]
+              },
+              {
+                "word": 9,
+                "opcode": "0x12",
+                "words": [
+                  6930
+                ]
+              },
+              {
+                "word": 10,
+                "opcode": "0x34",
+                "words": [
+                  47156,
+                  131
+                ]
+              },
+              {
+                "word": 12,
+                "opcode": "0x34",
+                "words": [
+                  47412,
+                  129
+                ]
+              },
+              {
+                "word": 14,
+                "opcode": "0x13",
+                "words": [
+                  19,
+                  2048
+                ]
+              },
+              {
+                "word": 16,
+                "opcode": "0x36",
+                "words": [
+                  2102,
+                  125
+                ]
+              },
+              {
+                "word": 18,
+                "opcode": "0x37",
+                "words": [
+                  2359,
+                  4
+                ]
+              },
+              {
+                "word": 20,
+                "opcode": "0x29",
+                "words": [
+                  41,
+                  121
+                ]
+              },
+              {
+                "word": 22,
+                "opcode": "0x92",
+                "words": [
+                  146,
+                  2312
+                ]
+              },
+              {
+                "word": 24,
+                "opcode": "0x23",
+                "words": [
+                  3107,
+                  82
+                ],
+                "type": "[I"
+              },
+              {
+                "word": 26,
+                "opcode": "0x12",
+                "words": [
+                  1042
+                ]
+              },
+              {
+                "word": 27,
+                "opcode": "0x12",
+                "words": [
+                  1298
+                ]
+              },
+              {
+                "word": 28,
+                "opcode": "0x12",
+                "words": [
+                  530
+                ]
+              },
+              {
+                "word": 29,
+                "opcode": "0x7",
+                "words": [
+                  57351
+                ]
+              },
+              {
+                "word": 30,
+                "opcode": "0x7",
+                "words": [
+                  49415
+                ]
+              },
+              {
+                "word": 31,
+                "opcode": "0x1",
+                "words": [
+                  33537
+                ]
+              },
+              {
+                "word": 32,
+                "opcode": "0x1",
+                "words": [
+                  34305
+                ]
+              },
+              {
+                "word": 33,
+                "opcode": "0x1",
+                "words": [
+                  38657
+                ]
+              },
+              {
+                "word": 34,
+                "opcode": "0x74",
+                "words": [
+                  2164,
+                  5,
+                  0
+                ],
+                "invoke": {
+                  "class": "Landroid/graphics/Bitmap;",
+                  "name": "getPixels",
+                  "prototype": "([IIIIIII)V"
+                },
+                "argumentRegisters": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              },
+              {
+                "word": 37,
+                "opcode": "0x0",
+                "words": [
+                  0
+                ]
+              },
+              {
+                "word": 38,
+                "opcode": "0x12",
+                "words": [
+                  18
+                ]
+              },
+              {
+                "word": 39,
+                "opcode": "0x12",
+                "words": [
+                  61714
+                ]
+              },
+              {
+                "word": 40,
+                "opcode": "0x1",
+                "words": [
+                  769
+                ]
+              },
+              {
+                "word": 41,
+                "opcode": "0x1",
+                "words": [
+                  4609
+                ]
+              },
+              {
+                "word": 42,
+                "opcode": "0x1",
+                "words": [
+                  33793
+                ]
+              },
+              {
+                "word": 43,
+                "opcode": "0x1",
+                "words": [
+                  38145
+                ]
+              },
+              {
+                "word": 44,
+                "opcode": "0x35",
+                "words": [
+                  37685,
+                  38
+                ]
+              },
+              {
+                "word": 46,
+                "opcode": "0x1",
+                "words": [
+                  1537
+                ]
+              },
+              {
+                "word": 47,
+                "opcode": "0x35",
+                "words": [
+                  34357,
+                  32
+                ]
+              },
+              {
+                "word": 49,
+                "opcode": "0x92",
+                "words": [
+                  1938,
+                  2051
+                ]
+              },
+              {
+                "word": 51,
+                "opcode": "0xb0",
+                "words": [
+                  26544
+                ]
+              },
+              {
+                "word": 52,
+                "opcode": "0x44",
+                "words": [
+                  1860,
+                  1804
+                ]
+              },
+              {
+                "word": 54,
+                "opcode": "0x13",
+                "words": [
+                  3347,
+                  24
+                ]
+              },
+              {
+                "word": 56,
+                "opcode": "0xba",
+                "words": [
+                  55226
+                ]
+              },
+              {
+                "word": 57,
+                "opcode": "0x35",
+                "words": [
+                  55093,
+                  3
+                ]
+              },
+              {
+                "word": 59,
+                "opcode": "0x28",
+                "words": [
+                  4392
+                ]
+              },
+              {
+                "word": 60,
+                "opcode": "0x71",
+                "words": [
+                  8305,
+                  132,
+                  100
+                ],
+                "invoke": {
+                  "class": "Ljava/lang/Math;",
+                  "name": "min",
+                  "prototype": "(II)I"
+                },
+                "argumentRegisters": [
+                  4,
+                  6
+                ]
+              },
+              {
+                "word": 63,
+                "opcode": "0xa",
+                "words": [
+                  1034
+                ]
+              },
+              {
+                "word": 64,
+                "opcode": "0x71",
+                "words": [
+                  8305,
+                  131,
+                  97
+                ],
+                "invoke": {
+                  "class": "Ljava/lang/Math;",
+                  "name": "max",
+                  "prototype": "(II)I"
+                },
+                "argumentRegisters": [
+                  1,
+                  6
+                ]
+              },
+              {
+                "word": 67,
+                "opcode": "0xa",
+                "words": [
+                  266
+                ]
+              },
+              {
+                "word": 68,
+                "opcode": "0x71",
+                "words": [
+                  8305,
+                  132,
+                  53
+                ],
+                "invoke": {
+                  "class": "Ljava/lang/Math;",
+                  "name": "min",
+                  "prototype": "(II)I"
+                },
+                "argumentRegisters": [
+                  5,
+                  3
+                ]
+              },
+              {
+                "word": 71,
+                "opcode": "0xa",
+                "words": [
+                  1290
+                ]
+              },
+              {
+                "word": 72,
+                "opcode": "0x71",
+                "words": [
+                  8305,
+                  131,
+                  50
+                ],
+                "invoke": {
+                  "class": "Ljava/lang/Math;",
+                  "name": "max",
+                  "prototype": "(II)I"
+                },
+                "argumentRegisters": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "word": 75,
+                "opcode": "0xa",
+                "words": [
+                  522
+                ]
+              },
+              {
+                "word": 76,
+                "opcode": "0xd8",
+                "words": [
+                  1752,
+                  262
+                ]
+              },
+              {
+                "word": 78,
+                "opcode": "0x28",
+                "words": [
+                  57640
+                ]
+              },
+              {
+                "word": 79,
+                "opcode": "0xd8",
+                "words": [
+                  984,
+                  259
+                ]
+              },
+              {
+                "word": 81,
+                "opcode": "0x28",
+                "words": [
+                  56104
+                ]
+              },
+              {
+                "word": 82,
+                "opcode": "0x34",
+                "words": [
+                  16692,
+                  58
+                ]
+              },
+              {
+                "word": 84,
+                "opcode": "0x35",
+                "words": [
+                  21045,
+                  3
+                ]
+              },
+              {
+                "word": 86,
+                "opcode": "0x28",
+                "words": [
+                  13864
+                ]
+              },
+              {
+                "word": 87,
+                "opcode": "0xb1",
+                "words": [
+                  16817
+                ]
+              },
+              {
+                "word": 88,
+                "opcode": "0xb0",
+                "words": [
+                  45488
+                ]
+              },
+              {
+                "word": 89,
+                "opcode": "0xb1",
+                "words": [
+                  21169
+                ]
+              },
+              {
+                "word": 90,
+                "opcode": "0xb0",
+                "words": [
+                  45744
+                ]
+              },
+              {
+                "word": 91,
+                "opcode": "0x71",
+                "words": [
+                  21105,
+                  3,
+                  5454
+                ],
+                "invoke": {
+                  "class": "Landroid/graphics/Bitmap;",
+                  "name": "createBitmap",
+                  "prototype": "(Landroid/graphics/Bitmap;IIII)Landroid/graphics/Bitmap;"
+                },
+                "argumentRegisters": [
+                  14,
+                  4,
+                  5,
+                  1,
+                  2
+                ]
+              },
+              {
+                "word": 94,
+                "opcode": "0xc",
+                "words": [
+                  3596
+                ]
+              },
+              {
+                "word": 95,
+                "opcode": "0x22",
+                "words": [
+                  34,
+                  52
+                ],
+                "type": "Ljava/io/ByteArrayOutputStream;"
+              },
+              {
+                "word": 97,
+                "opcode": "0x70",
+                "words": [
+                  4208,
+                  121,
+                  0
+                ],
+                "invoke": {
+                  "class": "Ljava/io/ByteArrayOutputStream;",
+                  "name": "<init>",
+                  "prototype": "()V"
+                },
+                "argumentRegisters": [
+                  0
+                ]
+              },
+              {
+                "word": 100,
+                "opcode": "0x62",
+                "words": [
+                  354,
+                  0
+                ],
+                "field": {
+                  "class": "Landroid/graphics/Bitmap$CompressFormat;",
+                  "name": "PNG",
+                  "type": "Landroid/graphics/Bitmap$CompressFormat;"
+                }
+              },
+              {
+                "word": 102,
+                "opcode": "0x13",
+                "words": [
+                  531,
+                  100
+                ]
+              },
+              {
+                "word": 104,
+                "opcode": "0x6e",
+                "words": [
+                  16494,
+                  2,
+                  542
+                ],
+                "invoke": {
+                  "class": "Landroid/graphics/Bitmap;",
+                  "name": "compress",
+                  "prototype": "(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z"
+                },
+                "argumentRegisters": [
+                  14,
+                  1,
+                  2,
+                  0
+                ]
+              },
+              {
+                "word": 107,
+                "opcode": "0xa",
+                "words": [
+                  3594
+                ]
+              },
+              {
+                "word": 108,
+                "opcode": "0x39",
+                "words": [
+                  3641,
+                  3
+                ]
+              },
+              {
+                "word": 110,
+                "opcode": "0x11",
+                "words": [
+                  2577
+                ]
+              },
+              {
+                "word": 111,
+                "opcode": "0x22",
+                "words": [
+                  3618,
+                  65
+                ],
+                "type": "Ljava/lang/StringBuilder;"
+              },
+              {
+                "word": 113,
+                "opcode": "0x70",
+                "words": [
+                  4208,
+                  146,
+                  14
+                ],
+                "invoke": {
+                  "class": "Ljava/lang/StringBuilder;",
+                  "name": "<init>",
+                  "prototype": "()V"
+                },
+                "argumentRegisters": [
+                  14
+                ]
+              },
+              {
+                "word": 116,
+                "opcode": "0x1a",
+                "words": [
+                  282,
+                  184
+                ],
+                "string": "data:image/png;base64,"
+              },
+              {
+                "word": 118,
+                "opcode": "0x6e",
+                "words": [
+                  8302,
+                  147,
+                  30
+                ],
+                "invoke": {
+                  "class": "Ljava/lang/StringBuilder;",
+                  "name": "append",
+                  "prototype": "(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                "argumentRegisters": [
+                  14,
+                  1
+                ]
+              },
+              {
+                "word": 121,
+                "opcode": "0xc",
+                "words": [
+                  3596
+                ]
+              },
+              {
+                "word": 122,
+                "opcode": "0x6e",
+                "words": [
+                  4206,
+                  123,
+                  0
+                ],
+                "invoke": {
+                  "class": "Ljava/io/ByteArrayOutputStream;",
+                  "name": "toByteArray",
+                  "prototype": "()[B"
+                },
+                "argumentRegisters": [
+                  0
+                ]
+              },
+              {
+                "word": 125,
+                "opcode": "0xc",
+                "words": [
+                  12
+                ]
+              },
+              {
+                "word": 126,
+                "opcode": "0x12",
+                "words": [
+                  8466
+                ]
+              },
+              {
+                "word": 127,
+                "opcode": "0x71",
+                "words": [
+                  8305,
+                  15,
+                  16
+                ],
+                "invoke": {
+                  "class": "Landroid/util/Base64;",
+                  "name": "encodeToString",
+                  "prototype": "([BI)Ljava/lang/String;"
+                },
+                "argumentRegisters": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "word": 130,
+                "opcode": "0xc",
+                "words": [
+                  12
+                ]
+              },
+              {
+                "word": 131,
+                "opcode": "0x6e",
+                "words": [
+                  8302,
+                  147,
+                  14
+                ],
+                "invoke": {
+                  "class": "Ljava/lang/StringBuilder;",
+                  "name": "append",
+                  "prototype": "(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+                },
+                "argumentRegisters": [
+                  14,
+                  0
+                ]
+              },
+              {
+                "word": 134,
+                "opcode": "0xc",
+                "words": [
+                  3596
+                ]
+              },
+              {
+                "word": 135,
+                "opcode": "0x6e",
+                "words": [
+                  4206,
+                  148,
+                  14
+                ],
+                "invoke": {
+                  "class": "Ljava/lang/StringBuilder;",
+                  "name": "toString",
+                  "prototype": "()Ljava/lang/String;"
+                },
+                "argumentRegisters": [
+                  14
+                ]
+              },
+              {
+                "word": 138,
+                "opcode": "0xc",
+                "words": [
+                  3596
+                ]
+              },
+              {
+                "word": 139,
+                "opcode": "0x11",
+                "words": [
+                  3601
+                ]
+              },
+              {
+                "word": 140,
+                "opcode": "0x11",
+                "words": [
+                  2577
+                ]
+              },
+              {
+                "word": 141,
+                "opcode": "0x11",
+                "words": [
+                  2577
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "interpretation": [
+      "EntitySnaps.bitmapFromRgba: ARGB_8888 createBitmap, ByteBuffer.wrap, copyPixelsFromBuffer; no explicit vertical flip or channel permutation in this method.",
+      "InventoryModels.encode: width/height must each be >=1 and <=2048; inspect alpha via unsigned shift24, include alpha>=24, crop to occupied bounds, PNG compress with quality argument100, return null on empty/error boolean, Base64.NO_WRAP (2) data URL.",
+      "EntitySnaps.onSnapFailed removes the key from requested, increments failures[key], and on count>=3 adds the same key back into requested. This is a key-level retry gate, not evidence of a separate blacklist collection.",
+      "The PNG quality argument does not add source detail. Actual pixel order, alpha appearance, crop and PNG output are not executed in this scope."
+    ]
+  },
+  "initializerCaller": {
+    "origin": {
+      "path": "work/project-study-20261209/study/ui/native-ui-thread/native-producer-chain.json",
+      "bytes": 304986,
+      "sha256": "772eed1c45c6e0550d0d56cc961c799e437493abf8625bcc10fb5868c2abe567"
+    },
+    "method": {
+      "name": "_ZN5CGame7ProcessEv",
+      "address": 1937656,
+      "size": 856,
+      "type": 2,
+      "section": 14
+    },
+    "codeSHA256": "7b6135cabdd8e53f76555e0fb58888f6d50f89e07d6caf64834a5e73604cbdc6",
+    "witness": [
+      {
+        "address": "0x1d93fc",
+        "op": "adrp",
+        "args": "x19, #0x1405000"
+      },
+      {
+        "address": "0x1d9400",
+        "op": "ldrb",
+        "args": "w8, [x19, #0x49]"
+      },
+      {
+        "address": "0x1d9404",
+        "op": "tbz",
+        "args": "w8, #0, #0x1d9410"
+      },
+      {
+        "address": "0x1d9408",
+        "op": "bl",
+        "args": "#0x3808e0"
+      },
+      {
+        "address": "0x1d940c",
+        "op": "b",
+        "args": "#0x1d9428"
+      },
+      {
+        "address": "0x1d9410",
+        "op": "bl",
+        "args": "#0x37f9c0"
+      },
+      {
+        "address": "0x1d9414",
+        "op": "bl",
+        "args": "#0x37e910"
+      },
+      {
+        "address": "0x1d9418",
+        "op": "bl",
+        "args": "#0x37da50"
+      },
+      {
+        "address": "0x1d941c",
+        "op": "bl",
+        "args": "#0x37dff0"
+      },
+      {
+        "address": "0x1d9420",
+        "op": "mov",
+        "args": "w8, #1"
+      },
+      {
+        "address": "0x1d9424",
+        "op": "strb",
+        "args": "w8, [x19, #0x49]"
+      },
+      {
+        "address": "0x1d9428",
+        "op": "ldr",
+        "args": "x8, [x20, #0x28]"
+      }
+    ],
+    "interpretation": "CGame Process latch selects snapshot processing after the first initialization branch. That branch calls CRenderTarget.Initialise and then sets its caller latch; complete retry/lifecycle policy is not established by this slice."
+  },
+  "dependencies": [
+    {
+      "path": "work/project-study-20261209/study/ui/snapshot-render/inspect_snapshot_edges.py",
+      "bytes": 8065,
+      "sha256": "50a4d484ae455a2bd953e9f53de55e9d311a3a8c1a7dc71d5ed9504db9468d4d"
+    },
+    {
+      "path": "work/project-study-20261209/study/engine/native-file-mapping/inspect_mapping.py",
+      "bytes": 8047,
+      "sha256": "c3f8c8339faa77402bb63f75c578105dbf1083d8479aca3db983f0c4248a4373"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/snapshot-render/inspect_snapshot_render.py",
+      "bytes": 8075,
+      "sha256": "af7fbcd62c8fb5d12628f8193832669b506e305cf57f4b5963ab13815ddedcd5"
+    }
+  ],
+  "limits": [
+    "No Game process, camera, raster, texture, GL driver or Android Bitmap operation executes.",
+    "PT_LOAD island proof is a selected static branch/return path, not whole-function or whole-program reachability.",
+    "Opcode45 binding is a separate consumer from previously qualified mip opcode22; no conclusions are copied between command payload types.",
+    "RGBA row/channel/orientation/alpha correctness on a real framebuffer remains unknown.",
+    "Device context/API level, attachment completeness and lifecycle/exception recovery remain separate checks."
+  ]
+}

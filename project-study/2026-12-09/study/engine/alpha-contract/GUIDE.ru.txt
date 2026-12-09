@@ -1,0 +1,243 @@
+ПРОЗРАЧНОСТЬ: контракт переноса материалов в APK 2.4.3
+Исследование 09.12.2026, без изменения проекта и ресурсов
+
+Проверены точные Game/MP обеих ARM ABI и связь текущих librrpshadows.so
+с frozen source/build receipt 2.4.3. Новые проверки выполняли только
+ограниченные ARM инструкции в Unicorn. GL, QCOM, emulation callbacks,
+allocator и C string boundaries явно описаны в receipts. Настоящие игра,
+телефон, GPU, GL driver, runtime hooks и host Game libraries не запускались.
+Старые DFF/TEXDB целиком повторно не разбирались; взята sealed metadata.
+
+1. Что необходимо сохранить отдельно
+
+Прозрачность проходит несколько независимых стадий:
+encoded texture alpha -> decoded/sampled alpha -> material/vertex factors ->
+shader output/discard -> blend/depth/pass order -> framebuffer/postprocess.
+Существующий alpha channel не доказывает включённый blend. Включённый blend
+не доказывает правильный depth write или порядок стекла. Формат BC1 RGB
+не мешает равномерной прозрачности через material alpha, но не хранит
+попиксельную alpha-маску. Это разные свойства, их нельзя заменять одним
+словом «текстура с прозрачностью».
+
+Текущая выбранная группа содержит 73 машины и 21 скин, всего 94 модели.
+В 3248 material chunks найдены 417 alpha<255, все они относятся к 62 машинам.
+Все 417 находятся в geometry с modulate-material-color flag; 324 textured.
+У выбранных 21 скинов material alpha 255, но это не исключает texture alpha
+или runtime fade. Во всех 1090 geometry нет core PRELIT массивов. Нельзя
+из этого вывести значение runtime GlobalColor.a или его default: native
+instancing/default attribute path здесь не квалифицирован.
+Материалы других объектов и аксессуаров этой выборкой не покрываются.
+
+2. Формат текстуры — часть alpha-контракта
+
+GL enum / смысл / проверенная граница:
+0x83F0 BC1 RGB       — alpha texel считается1, включая selector3 при c0<=c1.
+0x83F1 BC1 RGBA      — punch-through: alpha 0/1 для соответствующей кодировки.
+0x83F3 BC3/DXT5 RGBA — отдельный интерполируемый alpha block.
+0x8363 RGB565       — alpha channel отсутствует.
+
+Новые valid4x4 controls использовали одинаковые BC1 bytes с чередующимся
+selector0/3 и два разных BC3 alpha ramps. На каждой ABI проверены actual
+RQ mip consumer -> direct DXT, actual ATC converter и wrapper RAW16.
+Это 12 случаев на ABI; GL bytes захватывались recorder, не драйвером.
+
+Результат только для alpha этих controls:
+- RGB BC1 остаётся opaque; переименование/замена enum меняет смысл bytes.
+- RGBA BC1 checker сохраняет alpha 0/255 в actual RQ ATC1A -> explicit-alpha
+  ATC 0x8C93 и RAW 5551. Native ATC1A создаёт16-byte output из8-byte input.
+- BC3 alpha encoding сохранено в direct DXT и actual RQ ATC interpolated
+  alpha0x87EE. RAW16 fallback выдаёт RGBA 4444: alpha сокращается до4 бит.
+  В двух новых patterns максимальная разница составила8/255 и7/255;
+  это наблюдение этих patterns, не универсальная ошибка всех текстур.
+
+Это расширяет ранний alpha evidence, но не доказывает RGB качество,
+фильтрацию краёв, все блоки, все mip levels или аппаратный decoder.
+Advertised GL_EXT_texture_compression_dxt1 не обещает поддержку BC3.
+Проверять отдельный codec/driver path, а не только общий native DXTC boolean;
+его объединённая политика разобрана в sealed native-caps-discovery.
+Standalone wrapped upload и actual RQ consumer — разные пути. Ранний
+standalone BC1A->ATC witness выдавал RGB enum и не квалифицировал alpha.
+Нельзя переносить этот вывод на уже проверенный actual RQ ATC1A путь.
+
+Sealed loader_skin generation23 inventory содержит 2457 BC1 RGB,
+7 BC3 и3 RGB565 records. Это одна конкретная bank inventory, не весь кэш
+и не текущий набор resident textures телефона. Generation23 добавлял mips
+к 243 opaque textures;47 alpha candidates оставлены QA-only и не активированы.
+Этот study их не конвертировал и не включал.
+
+3. Material и vertex alpha
+
+Новый native leaf _rwOpenGLLightsSetMaterialProperties подтвердил для
+controlled alpha 0/128/255: при geometry bit 6 alpha нормализуется alpha/255
+и отправляется в emulated GL_AMBIENT и GL_DIFFUSE vec4. Без bit 6 этот путь
+ставит alpha1. Prelit bit 3 меняет color-material управление, а не отменяет
+эту нормализацию. В тесте соответствующие emulation callees были recorder
+boundaries; фактическая uniform upload/selected pipeline не исполнялась.
+
+В pinned lighting/skin profile literals встречается выражение:
+Out_Color.a = clamp(MaterialAmbient.w * GlobalColor.w, 0, 1).
+В textured fragment sample затем умножается на Out_Color. В таком варианте
+alpha зависит от texture alpha, material alpha и GlobalColor.a одновременно.
+В untextured варианте остаётся Out_Color.a. Это описание этих source paths,
+а не обещание, что все машины/скины/объекты выбирают один shader.
+AlphaModulate и другие runtime factors также нужно учитывать там, где они
+присутствуют в конкретном builder output.
+
+При переносе нельзя автоматически заменять material alpha на255, добавлять
+отсутствующий vertex color массив нулями или считать отсутствие PRELIT
+эквивалентом GlobalColor=(1,1,1,1). Сначала нужен действительный instancing
+и binding contract. Материал окна и непрозрачный кузов сохраняются раздельно;
+общий entity fade не заменяет авторскую opacity отдельного материала.
+
+4. Alpha test и smooth alpha выбираются разными source conditions
+
+В пяти frozen known-profile headers найдено 115 vertex и114 fragment
+raw source literals. В этих literals нет discard. Это точная граница
+inventory, а не утверждение, что движок не поддерживает alpha testing.
+
+Новые bounded generators подтвердили:
+flags 0x42 — в выбранном textured control нет discard;
+flags 0x43 — добавляет discard при gl_FragColor.a<0.2;
+flags 0x243 — discard при gl_FragColor.a<0.5, затем у выживших fragments
+               gl_FragColor.a = Out_Color.a.
+
+Для0x243 texture alpha участвует в cutout decision, но затем перестаёт
+быть непрерывной output alpha. Поэтому этот numeric selector не равен
+простой смене порога. Его нельзя назначать гладкому стеклу только потому,
+что texture хранит alpha. Для решёток/волос может быть нужна cutout policy,
+но её выбор по конкретному материалу пока не установлен.
+
+Оригинальный Game generator проверен на обеих ABI с controlled chips0/3
+и RQCaps[11]=0/1. MP generator проверен на ARM64; single-bit census и
+дополнительная0x243 комбинация разделены. MP vertex/fragment -> current
+pre-existing Game source rewriter на ARM64 сохранил описанные alpha paths
+при quality 0..3. Это граница до driver compilation и до owned candidate.
+Никакой active draw flag конкретной модели не наблюдался.
+
+Actual EmuShader::EvaluateRenderFlags дополнительно нормализует bits 0/9.
+32 fixtures на ABI показали, что bit 0 без bit 9 может очищаться при выключенном
+depth write либо alternate render target без alternate drawing. Три state
+queries были controlled stubs, не настоящим offscreen pass. Bit9 здесь
+остаётся numeric selector; все его writers и semantic name не выведены.
+Нельзя вычислять финальный shader только по исходному requested flag.
+
+5. Blend, alpha test и depth state
+
+Новый native _rwGLHandleBlend leaf читает отдельный raw database alpha class
+(bits4..7 entry flags) и vertex-alpha override. При override 0:
+class 0 -> blend off, alpha-test off;
+class 1 -> blend off, alpha-test requested;
+class 2 -> blend on, alpha-test requested.
+При override 1 этот helper оставляет blend управление внешнему owner и меняет
+alpha-test request. Это controlled field fixtures; текущие parsed classes
+94 материалов, фактическое состояние и полный caller graph неизвестны.
+Сам материал RGBA не является этим database alpha class.
+
+RQ blend-factor mapping и actual consumer подтвердили два valid вызова:
+RQ 4/5 -> glBlendFunc(SRC_ALPHA, ONE_MINUS_SRC_ALPHA);
+RQ 1/5 -> glBlendFunc(ONE, ONE_MINUS_SRC_ALPHA).
+Первый соответствует straight-alpha RGB composition, второй — ресурсу,
+который уже premultiplied. Нельзя premultiply RGB в кэше, сохранив прежний
+blend contract, или менять blend для всех материалов ради одного окна.
+Это не утверждение о factors текущего draw.
+
+glBlendFunc применяет factors и к destination alpha. При FUNC_ADD и первом
+варианте Aout=As*As+Ad*(1-As), а не As+Ad*(1-As). Для дальнейшего offscreen
+composition может понадобиться иной alpha factor contract. Это отдельное
+решение по framebuffer/pass, не повод менять текущий рендер автоматически.
+Исследование snapshot-render у другого агента не подменяется этим leaf.
+
+Actual RQ depth-write consumer отдельно отправляет glDepthMask(0/1).
+Depth test, depth comparison, write mask, sorting и blend enable независимы.
+Alpha0 без discard может всё ещё влиять на depth, если draw state это
+разрешает. Для cutout holes discarded fragment не пишет buffers; для
+полупрозрачного стекла требуется корректная depth/pass/sort policy.
+По наличию material alpha нельзя обещать правильный порядок нескольких
+пересекающихся окон или отсутствие самоперекрытий.
+
+Есть отдельный native rqSetAlphaTest consumer: eglGetProcAddress получает
+"glAlphaFuncQCOM", затем GL 0x0BC0 и сравнение/ref. Существующий caps study
+связывает RQCaps[11] с advertised GL_QCOM_alpha_test. Новые leaf fixtures
+дали ему явный валидный nonnull recorder pointer; это не доказывает actual
+extension/caller gating на телефоне. Нельзя заменять shader discard на
+QCOM function только по наличию символа или названию GPU.
+
+6. Что сохраняет owned frozen shader improvement
+
+Текущий material_link.cpp сначала проверяет source profile и ограничения,
+потом выбирает bounded material/lighting/skin/gradient candidate. У известных
+lighting families переписываются normal/RGB lighting/specular expressions;
+Out_Color alpha сохраняется и передаётся в новый fragment color. Generic
+environment edit меняет fcolor.rgb; gradient final output использует fcolor.a.
+normal_adapter исправляет только vertex normal expression.
+
+Это source/receipt review существующей 2.4.3 реализации, не новый patch.
+Наличие alpha-test варианта в generator не означает, что он входит в exact
+known-profile whitelist. Неизвестный source должен пройти существующий
+fallback; нельзя расширять whitelist удалением discard/alpha code.
+Полнота результата для всех synthetic/dynamic shaders и фактический linked
+program текущего материала остаются UNKNOWN.
+
+Sealed color-space study отдельно описывает postprocess composite,
+сохраняющий center.a. Это другой этап. Он не восстанавливает texture alpha,
+которая уже потеряна при конвертации или заменена shader cutout path.
+Frame activation, FBO format и real pass values этим не подтверждаются.
+
+7. Процедура переноса стекла, решёток, скинов и аксессуаров
+
+1) Зафиксировать исходные DFF/TXD/texdb hashes, имя, format enum, mip chain,
+   material RGBA, geometry flags и plugins. Определить авторское намерение:
+   opaque, hard cutout, smooth alpha либо специальный blend. Название texture
+   или наличие BC3 само по себе этого не устанавливает.
+
+2) Для гладкого стекла сохранять нужную material alpha и, если opacity меняется
+   по текстуре, alpha-capable format. Для равномерной прозрачности RGB texture
+   может быть достаточной частью контракта. Не переводить весь кузов в blend.
+   Проверить interior/backfaces, другие стеклянные поверхности и pass sorting
+   отдельно; это не решается увеличением texture resolution.
+
+3) Для решёток/волос/вырезов сохранять texel mask, active cutoff policy и UV.
+   На всех mip levels проверять coverage относительно действительного порога.
+   Здесь встречаются0.2 и0.5, ни один из них не является глобальным default
+   для всех материалов. При bilinear/mip filtering требуется корректный RGB
+   под прозрачными texels: чёрная подложка может дать тёмную кайму. Это
+   общий sampling риск, а не установленный текущий артефакт.
+
+4) Для кожи/аксессуаров сохранять geometry/skin/color/material contract.
+   Отсутствие PRELIT не исправлять нулевым массивом. Ненулевая четвёртая
+   skin weight, bone mapping и attached-object transforms относятся к другим
+   sealed guides и не меняются ради alpha. Реальный pipeline аксессуара
+   требуется установить отдельно; CPU bone mapping не является draw proof.
+
+5) Перед будущим candidate activation прогнать новый конкретный alpha record
+   через нужные ABI/codec paths и проверить metadata alpha classification,
+   shader output/discard и composed blend/depth state. Не объявлять весь
+   fallback alpha-correct только по одному opaque block. RAW4444 quantization
+   учитывать как изменение alpha precision, особенно возле cutoff.
+
+6) В отдельном разрешённом physical test снять одни и те же материалы на
+   светлом/тёмном фоне, вблизи/вдали, в mip transitions и при пересечении
+   прозрачных поверхностей. Сохранить texture id/format, sampled mip,
+   selected shader/flags, alpha factors, blend factors, depth test/write и
+   draw order. Сравнить производительность. Только это квалифицирует GPU
+   и визуальный результат; recorder и source text такой проверки не заменяют.
+
+7) Правка только в новой candidate source/resource generation с manifest,
+   hash receipts и rollback. Не менять существующие sealed reports и не
+   активировать47 QA-only alpha textures на основании этого исследования.
+
+8. Первичные источники и оставшиеся границы
+
+primary-sources.json содержит URL, версии/commit, дату чтения и SHA:
+Khronos S3TC 1.6, DXT1 extension 1.0, ATC revision 7, QCOM alpha-test revision 2,
+GLES 2.0.25 и ESSL 1.00 revision 17; pinned aap/librw geometry/material stream;
+official AMD Compressonator alpha-codec source. Upstream code не копировался,
+не компилировался и не запускался. RW reference описывает stream layout,
+а не доказывает активность donor/reVC renderer в текущем multiplayer client.
+
+UNKNOWN: active per-model pipeline, parsed texture alpha class, actual VBO
+GlobalColor/defaults, runtime material uniforms, draw factors/depth/sorting,
+installed hook success, physical GPU/context, real asset edge quality и
+состояние прозрачности всех объектов/аксессуаров вне выбранных 94 моделей.
+Наличие alpha fields, ограниченный supported-format witness или один shader
+profile сами по себе не являются доказанным текущим visual bug.

@@ -1,0 +1,43 @@
+{
+  "schema": "rrp-offscreen-preview-candidates-v1",
+  "productApplied": false,
+  "candidates": [
+    {
+      "priority": 1,
+      "candidate": "Use width+height+format for offscreen depth/colour target reuse, and record FBO status.",
+      "reason": "Current depth cache compares width only; actual mismatched attachments need API/device confirmation.",
+      "requiredProof": "256x256 ->256x512 ->512x512 transitions; current GLES context and attachment status; valid scene/pixels."
+    },
+    {
+      "priority": 1,
+      "candidate": "Give Begin/End explicit success and scoped cleanup/state restoration.",
+      "reason": "Current ready/BeginUpdate/texture handle are separate gates; End has no complete previous-camera/render-state restoration.",
+      "requiredProof": "Success, allocation/BeginUpdate failure, close/pause/resume and next main-scene frame, with actual GL state."
+    },
+    {
+      "priority": 2,
+      "candidate": "Separate preview entities from live network pool capacity.",
+      "reason": "Vehicle previews currently require pNetGame and use a temporary free slot in its vehicle pool.",
+      "requiredProof": "Valid alternative entity ownership, complete New/Delete-equivalent setup and cleanup, player world unchanged."
+    },
+    {
+      "priority": 2,
+      "candidate": "Define one tested pixel/alpha/orientation contract through native RGBA -> Bitmap -> crop -> PNG.",
+      "reason": "Current code has no explicit Java flip/swizzle and crops alpha<24; apparent correctness cannot be inferred from byte count.",
+      "requiredProof": "Asymmetric known RGBA pattern and representative real car/skin/accessory renders through the actual context/driver."
+    },
+    {
+      "priority": 3,
+      "candidate": "Add preview quality budgets and renderer/asset/camera version to thumbnail cache identity.",
+      "reason": "Current preview dimensions are fixed; cache key omits camera/zoom/quality/version, while PNG encode is capped at 2048.",
+      "requiredProof": "Measured time/RAM/GPU budget, queue cancellation, stale-cache invalidation and all encode/display gates."
+    },
+    {
+      "priority": 3,
+      "candidate": "Validate per-model bounds, type, TXD and framing instead of only increasing camera distance globally.",
+      "reason": "Object/vehicle camera placement depends on bounds; ped/vehicle/object paths use distinct dimensions and render setup.",
+      "requiredProof": "Real representative models, correct material/skin/animation data, no clipping and stable thumbnails."
+    }
+  ],
+  "note": "Research-backed future candidates, not claimed defects or completed product features."
+}

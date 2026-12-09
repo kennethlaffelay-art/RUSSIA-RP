@@ -1,0 +1,130 @@
+{
+  "schema": "rrp-world-environment-Pawn-schedule-v1",
+  "createdUTC": "2026-12-09T04:27:58.770715+00:00",
+  "compileUnit": {
+    "path": "work/resource-import-20261207/shop-restore/purchase-review/final-services-server/gamemodes/reBR.pwn",
+    "bytes": 2771739,
+    "sha256": "70009a2b7bc99c2e0e25faaca3577f43cf5ddbc14f7e9206f0f2a7ed0e7824ba"
+  },
+  "sourceFacts": [
+    {
+      "fact": "OnGameModeInit obtains OS hour using gettime, then requests world hour; weather default requested1.",
+      "lines": [
+        8666,
+        8667,
+        8673,
+        8969
+      ]
+    },
+    {
+      "fact": "OnPlayerConnect requests individual OS hour/minute; official API reference notes connection-stage limitation. Invocation/result not observed.",
+      "lines": [
+        9667,
+        9668,
+        9671
+      ]
+    },
+    {
+      "fact": "Nominal repeating second timer1000ms is registered in source; actual callbacks and host timing unobserved.",
+      "lines": [
+        8975,
+        39231
+      ]
+    },
+    {
+      "fact": "Minute synchronization gate is minute !=0 AND second ==0; excludes minute00 and depends on exact-second callback sampling.",
+      "lines": [
+        39245,
+        39246,
+        39249,
+        39252
+      ]
+    },
+    {
+      "fact": "Minute callback reads OS hour/minute/second, requests world hour before per-player hour/minute iteration.",
+      "lines": [
+        39288,
+        39290,
+        39291,
+        39381,
+        39382,
+        39387,
+        39391
+      ]
+    },
+    {
+      "fact": "Weather randomness flag is defined, but random-selection body is commented; active helper requests weather1.",
+      "lines": [
+        1699,
+        41811,
+        41814,
+        41822,
+        41823
+      ]
+    },
+    {
+      "fact": "Administrative time input is guarded0..23; weather input uses -1..20, with sentinel delegated to constant helper.",
+      "lines": [
+        56695,
+        56697,
+        56722,
+        56730,
+        56731,
+        56733
+      ]
+    },
+    {
+      "fact": "A player-specific legacy effect uses a noncanonical weather literal. No such input is executed or replayed by this study.",
+      "lines": [
+        63901
+      ]
+    },
+    {
+      "fact": "Delayed player effect restore declares a fresh local weather variable, does not restore a saved world/player weather snapshot; default Pawn local initialization yields0.",
+      "lines": [
+        63917,
+        63920,
+        63922,
+        63923,
+        63924
+      ]
+    },
+    {
+      "fact": "Delayed restore receives only player ID in its scheduling arguments; source lifetime/session qualification not established by this report.",
+      "lines": [
+        63903,
+        63916
+      ]
+    }
+  ],
+  "gettimeLexicalAliasesIn132CandidateFiles": [],
+  "rangeSeparation": {
+    "documentedHour": [
+      0,
+      23
+    ],
+    "documentedMinute": [
+      0,
+      59
+    ],
+    "documentedNaturalWeather": [
+      0,
+      22
+    ],
+    "sourceAdminWeatherSentinel": -1,
+    "sourceAdminOrdinaryWeather": [
+      0,
+      20
+    ],
+    "wireReadStorage": "u8 fields",
+    "nativeGameWeatherTypeStorage": "16-bit fields in observed setter recipes",
+    "serverOSTimezone": "UNKNOWN; user Moscow timezone and Android locale do not establish server OS timezone",
+    "gettimeReturn": "Unix timestamp; distinct from output hour/minute/second server-time fields"
+  },
+  "clockNativeImportAbsent": true,
+  "limits": [
+    "Static source recipe only; configured AMX/process/phone timing not executed or observed.",
+    "Include candidate graph and source build-provenance limits remain as documented in server studies.",
+    "No economics/command execution, SQL/FTP, player traffic, Game/native/VM or source edit."
+  ]
+}

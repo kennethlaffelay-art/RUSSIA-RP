@@ -1,0 +1,199 @@
+Проверено 09.12.2026: настоящий путь создания UI миниатюр в APK 2.4.3 / code 97.
+Продукт, APK, кэш, разрешения и production не изменялись. Основной контракт —
+snapshot-render-contract.json; отдельные предложения — candidate-improvements.json.
+Все выводы относятся к точным текущим Game/MP SHA, указанным в этих файлах.
+
+Путь картинки состоит из разных этапов:
+тип/ID/цвета/камера запроса → model registry и streaming/TXD readiness
+→ временный объект/ped/vehicle → CRenderTarget → Game render pipeline
+→ render-queue readback RGBA → Java Bitmap → alpha crop → PNG/Base64
+→ Android/WebView показ. Готовность одного этапа не подтверждает следующий.
+
+1. Две камеры и настоящее начало рендера
+
+CSnapShotHelper::SetUpScene создаёт собственные camera/frame/light/raster.
+Но текущие CreateObject/Ped/VehicleSnapShot рендерят через отдельные статические
+CRenderTarget::Begin/End. Нельзя описывать helper camera как фактический target
+миниатюр только потому, что она создана в конструкторе helper.
+
+CRenderTarget::InitialiseScene запрашивает белый light, camera/frame и исходный
+depth raster 256×256. Статические параметры камеры: позиция (0,0,50), поворот
+X=90, near=0.01, far=300, view window=(0.5,0.5), projection=1. Камера добавляется
+в существующий Scene world. m_bReady получается из успешности этой начальной
+цепочки; он не является измерением полноты FBO или правильности GPU пикселей.
+
+У CGame::Process есть отдельный latch: первая ветвь вызывает Initialise, затем
+последующие вызовы идут к SnapShotsWrapper::Process. Полную политику повторной
+инициализации при частичном отказе или пересоздании контекста этот срез не
+подтверждает. Имена Process/MainThread не определяют Android UI thread.
+
+2. Что должно быть в модели и кэше
+
+nativeIsModelAvailable проверяет положительный model ID, наличие указателя
+в model registry и ненулевую streaming metadata. Это ещё не loaded state.
+IsModelReady/consumer дополнительно проверяют state=1 модели, state=1 её TXD
+при наличии ссылки и col-model pointer. CreateInstance, кадр/frame, материалы,
+текстуры, skin/animation plugins и фактический рендер — следующие требования.
+
+В текущем MP model-pointer registry объявлены 20 000 слотов: ARM64 — 160 000
+байт, ARMv7 — 80 000. Фактические индексы массива 0..19999, а этот availability
+вход требует ID >0. При переносе использовать проверенный registry/type/asset
+контракт, не передавать произвольные числа только по имени файла донора.
+IDE/DFF/TXD присутствие само по себе не доказывает render readiness.
+
+Ped path определяется также текущей CPedModelInfo vtable identity Game, а не
+одним сходством имени скина. Пару Game/MP и оба ABI нужно сохранять совместимыми:
+в коде есть hardcoded Game targets, зависящие от конкретной версии библиотеки.
+
+3. Машины, скины и аксессуары рендерятся по-разному
+
+Объекты/аксессуары: CreateInstance через model-info virtual dispatch, получение
+frame, смещение по данным bound centre/radius и zoom, затем отдельные X/Y/Z
+повороты. Target — 512×512. Atomic и clump идут разными render branches.
+После выдачи draw requests instance уничтожается и вызывается RemoveModelIfNoRefs,
+затем End. Bounds модели влияют на кадрирование; увеличение глобальной дистанции
+камеры не исправляет неверный центр/radius конкретного донорского ресурса.
+
+Скины: временный CPlayerPed, отключение collision, применение matrix и UpdateRW,
+view window временно (0.25,0.5), target 256×512. Есть update animations с буквальным
+float аргументом 100, затем entity render, dispose wrapper, End и установка
+view window обратно (0.5,0.5). Единицу аргумента 100 и первый constructor int 208
+мы не переименовываем в недоказанные секунды или серверный player ID.
+
+Машины: helper принимает только model 400..611; 569 заменяет на 537, 570 на 538.
+Он требует существующий pNetGame vehicle pool, ищет свободный slot от 1999 до 0,
+делает временный pool New, применяет request colours/rotation, рендерит 512×512
+и вызывает pool Delete. Это общий игровой pool, а не отдельный безусловно
+доступный preview pool. Новые vehicle IDs за этим диапазоном не получают
+поддержку миниатюр автоматически при добавлении файлов в кэш.
+
+12 ограниченных ARM64 prefix fixtures проверили range/alias/owner/free-slot
+контракт и останавливались ДО тела pool New. Ни одной машины/игрового объекта
+они не создавали. Максимум гостевой памяти — 49 152 байта. Удаление и реальный
+рендер изучены статически, а не выполнены в этих fixtures.
+
+Цвета миниатюры берутся из snapshot request. Они не становятся данными личной
+машины игрока от самого улучшения шейдера. Native vehicle helper раскладывает
+packed request цвета на RGB компоненты; интерфейс должен передать нужные
+значения. Для реальной краски/скина/аксессуара важны и модель, и данные запроса.
+
+4. Target, размеры и восстановление состояния
+
+Begin сравнивает requested width с m_zBufferSize. Предыдущая height не входит
+в этот ключ. В ограниченном fixture переход от depth 256×256 к запросу 256×512
+оставляет прежний depth handle, одновременно запрашивая colour raster 256×512.
+Изменение width вызывает другой путь depth allocation/replacement.
+
+Это доказанный bookkeeping contract, но ещё не подтверждённая ошибка FBO
+на телефоне. Нужны настоящий GLES context/API version, attachments и status.
+У GLES 2 есть правило одинаковых размеров attachments; переносить его как
+универсальное правило любой версии GLES нельзя. Первичный reference:
+https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/es2.0/glCheckFramebufferStatus.xml
+Дата чтения — 09.12.2026; source pins — primary-source-pins.json.
+
+Begin выбирает offscreen visibility camera, вызывает clear/BeginUpdate.
+Успешная ветвь добавляет preview light, выбирает DefinedState или DefinedState2d
+и выставляет render state 9 в значение 2. End вызывает EndUpdate и RemoveLight
+при success flag, создаёт texture от colour raster и обнуляет colour-raster
+поле offscreen camera. При ready и контролируемом BeginUpdate=false он всё равно
+доходит до запроса TextureCreate. Ненулевой opaque handle не доказывает картинку.
+
+9 новых ARM64 fixtures исполняли только Begin/End bookkeeping. Все camera,
+raster, texture, world и render-state API — явные recording stubs, без настоящих
+ресурсов или GL. Максимум гостевой памяти — 65 536 байт. Исходные ARMv7 методы
+проверены отдельно статически; ARMv7 target VM этим проходом не выполнялся.
+
+Scene.camera field и CVisibilityPlugins internal camera — разные состояния.
+Begin/End не демонстрируют полного сохранения и возврата предыдущей visibility
+camera и всех render states. Для ped есть явный возврат view window к default,
+а в readback — запрос возврата сохранённого GL framebuffer binding. Полная
+изоляция offscreen pass от следующего main-scene frame остаётся проверкой
+реального контекста и вызывающего кода; runtime state leak не объявляется.
+
+5. Какой Game pipeline рисует превью
+
+Ped/vehicle RenderEntity переходит в текущий Game CRenderer::RenderOneNonRoad.
+В нём есть vehicle setup, alpha list/render/reset, lighting и vision-FX ветви.
+Миниатюры используют существующий Game pipeline и его глобальное состояние.
+Улучшение отдельного полноэкранного post-FX этапа само по себе не подтверждает
+тот же результат в этих offscreen пикселях.
+
+SetRenderWareCamera имеет явные B-переходы в дополнительные file-backed PT_LOAD
+участки и обратно: ARM64 0x810ef8→0x6fb5f0, ARMv7 0x65c37c→0x5d62d8.
+Там MobileSettings selector выбирает multiplier 1 / 1.5 / 2 для части camera/LOD
+расчётов. Только эти branch-reached islands декодированы; другие PF_X gaps
+не объявлены автоматически кодом. Живые selector и shader/pass inputs не сняты.
+
+Отдельный alpha-contract коллег уже показывает, что requested alpha flags
+могут отличаться от effective flags в зависимости от depth/alternate-target
+состояния. Его закрытые fixtures не доказывают значения именно этого preview
+pass и здесь не повторялись. Нужен реальный input/state/pixel witness.
+
+6. RGBA readback и PNG
+
+ConvertTexToBitMapBytes берёт texture raster и platform target, проверяет
+положительные размеры, выделяет width×height×4 CPU байт, делает named framebuffer
+query, target select, emulated readback и запрос восстановления named binding.
+Затем создаёт Java byte[], копирует данные и освобождает временный CPU buffer.
+Статический порядок вызовов не является измерением GPU completion/lifetime.
+
+Для обеих архитектур отдельно закрыта цепь opcode 45:
+emu_glReadPixels → packet(x,y,width,height,destination pointer)
+→ RenderQueue handler table slot 45 → RQ_Command_rqReadPixels → glReadPixels.
+Incoming format/type в packet не записываются; consumer выдаёт фиксированные
+GL_RGBA / GL_UNSIGNED_BYTE. Payload после 4-байтового opcode: ARM64 — 24 байта,
+ARMv7 — 20. Это новый static consumer proof, не повторение mip opcode 22.
+Ни queue consumer, ни GL в этом проходе не запускались.
+
+EntitySnaps.bitmapFromRgba: ARGB_8888 createBitmap, ByteBuffer.wrap и
+copyPixelsFromBuffer. Явного flip/swizzle в этом Java методе нет. Нельзя по
+одному этому факту объявлять всю картинку перевёрнутой: проекция/target/driver
+и реальный end-to-end результат остаются отдельными данными. Для Pixel Buffer
+нужно сохранить правильные format/alpha/premultiplication/color-space условия.
+Первичные ссылки:
+https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/es2.0/glReadPixels.xml
+https://developer.android.com/reference/android/graphics/Bitmap#copyPixelsFromBuffer(java.nio.Buffer)
+Проверено 09.12.2026; полные внешние source bodies здесь не копировались.
+
+Наш InventoryModels.encode принимает width/height от 1 до 2048 включительно,
+находит occupied bounds по alpha >=24, обрезает изображение, вызывает PNG compress
+с аргументом quality=100, проверяет boolean и выдаёт data:image/png;base64 с
+NO_WRAP. Пустой/недопустимый результат даёт null. Android PNG — lossless, quality
+для него игнорируется: https://developer.android.com/reference/android/graphics/Bitmap.CompressFormat#PNG
+Повышение этого числа не повышает разрешение и не заменяет хороший исходный render.
+
+Для оценки только одного CPU RGBA buffer: skin 256×512 — 524 288 байт;
+512×512 — 1 048 576; 2048×2048 — 16 777 216. Сюда не входят raster/depth,
+native/Java copies, PNG, Base64 и driver memory. Это арифметика, не замер RAM.
+4K preview сейчас не проходит encode dimension gate и требует отдельной адаптации.
+
+7. Отказы, повторы и кэш миниатюр
+
+Queue/JNI/ref contracts уже закрыты в ../native-ui-thread и здесь не повторялись.
+Нужно различать unavailable metadata, ещё не loaded model/TXD, settle attempts,
+null render, null conversion, alpha-empty crop, PNG failure и отсутствие dispatch
+у detached View proxy. Один fallback не доказывает причину всех этих состояний.
+
+onSnapFailed удаляет key из requested, увеличивает failures[key], а при count>=3
+добавляет этот key обратно именно в requested. Так следующий cache-miss enqueue
+по нему подавляется. Это не доказательство отдельной blacklist collection.
+Счётчики попыток относятся к вызовам consumer, а не к фиксированному времени.
+
+Существующий EntitySnaps cache key включает type/model/colours, но не camera,
+zoom, quality или версию ресурсов/рендера. При развитии графики нужна явная
+политика инвалидации; старый cached bitmap не доказывает работу нового ракурса
+или материала. Close/tag/finished guards и cold proxy dispatch описаны в уже
+закрытых UI отчётах и остаются частью интеграции.
+
+Практический порядок переноса:
+— Сохранить совместимую пару Game/MP и ABI, type/ID/IDE/DFF/TXD/plugin contracts.
+— Проверить model/TXD readiness и реальные bounds/framing для car/ped/object.
+— Сохранить ownership временных entities и target Begin/End/readback cleanup.
+— Проверить success/failure, размеры depth/colour, actual context и state restoration.
+— Подтвердить асимметричный RGBA pattern и реальные models до Bitmap/crop/PNG/UI.
+— Затем поднимать preview quality с бюджетом и правильной cache invalidation.
+
+Выполнены 21 новый bounded fixture case и static inspection двух ABI.
+Реальные GPU pixels/context/lifetime, scene, AVD, устройство и Game runtime
+не запускались. candidate-improvements.json содержит шесть отдельных будущих
+улучшений с необходимыми проверками; они не выданы за внедрённые функции.

@@ -1,0 +1,144 @@
+{
+  "schema": "rrp-offscreen-snapshot-primary-sources-v1",
+  "readDate": "2026-12-09",
+  "retrievedUTC": "2026-12-09T04:36:42.237675+00:00",
+  "upstreamBodiesRetained": false,
+  "Khronos": {
+    "repository": "KhronosGroup/OpenGL-Refpages",
+    "commit": "4bdf67a73d040f79bd7b087f5c1e588809e1f329",
+    "commitMetadataURL": "https://api.github.com/repos/KhronosGroup/OpenGL-Refpages/commits/main",
+    "commitMetadataSHA256": "135c05842dfdb12074c2076a259de4c75b589c10283535a2e4ab1523014c7914",
+    "role": "Primary reference API contract, not current app driver observation",
+    "files": [
+      {
+        "upstreamPath": "es2.0/glReadPixels.xml",
+        "url": "https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/es2.0/glReadPixels.xml",
+        "rawURL": "https://raw.githubusercontent.com/KhronosGroup/OpenGL-Refpages/4bdf67a73d040f79bd7b087f5c1e588809e1f329/es2.0/glReadPixels.xml",
+        "bytes": 15529,
+        "sha256": "5b273f956fd2be53a43ac5fafab67ed141b01e2d30a664c65a9bddaa709cf9fe",
+        "lineCount": 333,
+        "anchors": [
+          {
+            "literal": "lowest",
+            "lines": [
+              147
+            ]
+          },
+          {
+            "literal": "GL_RGBA",
+            "lines": [
+              65,
+              166,
+              245,
+              262,
+              293,
+              297
+            ]
+          },
+          {
+            "literal": "GL_UNSIGNED_BYTE",
+            "lines": [
+              75,
+              194,
+              262,
+              298
+            ]
+          },
+          {
+            "literal": "GL_INVALID_FRAMEBUFFER_OPERATION",
+            "lines": [
+              303
+            ]
+          }
+        ]
+      },
+      {
+        "upstreamPath": "es2.0/glCheckFramebufferStatus.xml",
+        "url": "https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/es2.0/glCheckFramebufferStatus.xml",
+        "rawURL": "https://raw.githubusercontent.com/KhronosGroup/OpenGL-Refpages/4bdf67a73d040f79bd7b087f5c1e588809e1f329/es2.0/glCheckFramebufferStatus.xml",
+        "bytes": 8089,
+        "sha256": "be9857428a4c3ffe63fb1056b4f3d503dda2263282453ffdef4de7323535771a",
+        "lineCount": 164,
+        "anchors": [
+          {
+            "literal": "GL_FRAMEBUFFER_INCOMPLETE_DIMENSIONS",
+            "lines": [
+              80
+            ]
+          },
+          {
+            "literal": "width",
+            "lines": [
+              61,
+              83
+            ]
+          },
+          {
+            "literal": "height",
+            "lines": [
+              61,
+              83
+            ]
+          }
+        ]
+      },
+      {
+        "upstreamPath": "es3.0/glCheckFramebufferStatus.xml",
+        "url": "https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/es3.0/glCheckFramebufferStatus.xml",
+        "rawURL": "https://raw.githubusercontent.com/KhronosGroup/OpenGL-Refpages/4bdf67a73d040f79bd7b087f5c1e588809e1f329/es3.0/glCheckFramebufferStatus.xml",
+        "bytes": 6012,
+        "sha256": "0ed455f56e9df1b1c19d3bcf0d537bb588ccd1c37ae8bc73a7b7d433f5c545d6",
+        "lineCount": 119,
+        "anchors": [
+          {
+            "literal": "GL_FRAMEBUFFER_COMPLETE",
+            "lines": [
+              47
+            ]
+          },
+          {
+            "literal": "GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT",
+            "lines": [
+              57
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "Android": [
+    {
+      "title": "Bitmap buffer copy",
+      "url": "https://developer.android.com/reference/android/graphics/Bitmap",
+      "anchors": [
+        "#copyPixelsFromBuffer(java.nio.Buffer)",
+        "#compress(android.graphics.Bitmap.CompressFormat,%20int,%20java.io.OutputStream)"
+      ],
+      "resolvedURL": "https://developer.android.com/reference/android/graphics/Bitmap",
+      "status": 200,
+      "lastModified": "Fri, 04 Dec 2026 22:07:54 GMT",
+      "bytes": 2402503,
+      "sha256": "535f5c546760e4d5a3c1734b9a92bcec38bc3bb026e11df265d9f8ac0956f28f",
+      "bodyStored": false
+    },
+    {
+      "title": "Bitmap PNG compression",
+      "url": "https://developer.android.com/reference/android/graphics/Bitmap.CompressFormat",
+      "anchors": [
+        "#PNG"
+      ],
+      "resolvedURL": "https://developer.android.com/reference/android/graphics/Bitmap.CompressFormat",
+      "status": 200,
+      "lastModified": "Fri, 04 Dec 2026 22:07:54 GMT",
+      "bytes": 2226294,
+      "sha256": "18f376c7ce731f94c6365e92edced90e1ffc67186f085a832165943f477496bd",
+      "bodyStored": false
+    }
+  ],
+  "interpretation": [
+    "GLES readback requires a suitable current context and complete framebuffer; the reference row order starts at the lower row. Actual app image orientation is not inferred solely from this rule.",
+    "GLES 2 framebuffer completeness includes a same-dimensions attachment rule. This is version-specific; the width-only depth-raster cache witness is not itself a proven runtime framebuffer failure.",
+    "Bitmap.copyPixelsFromBuffer copies bytes without the color conversion performed by setPixels; buffer format/color-space/premultiplication must match the Bitmap contract.",
+    "Android PNG compression is lossless and ignores its quality argument. Increasing a quality integer does not increase native snapshot resolution."
+  ]
+}
