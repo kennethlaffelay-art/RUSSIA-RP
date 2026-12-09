@@ -1,0 +1,266 @@
+КАК РАБОТАТЬ С КЭШЕМ И 3D-РЕСУРСАМИ RUSSIA RP
+Исследование 9 декабря 2026 года. Версия правил: study-1.
+
+Область: текущий подписанный APK 2.4.3, кэш поколения23 и сохранённые
+исходники/отчёты проекта. Изменений игрового кэша, APK, моделей или сервера
+это исследование не делает. Наличие файла, корректная структура и успешный
+native CPU-тест — отдельные уровни доказательств, каждый со своими пределами.
+
+1. Начинать с идентичности комплекта
+
+Зафиксировать одновременно APK SHA256, native Game/MP SHA256, PIN каталога,
+SHA source-plan, поколение кэша, source-lock мода и реально выбранный entrypoint.
+Не определять актуальную основу по одному имени папки или старому README.
+
+Фактический outputs/RUSSIA-RP-2.4.3.apk:
+SHA256 b5c6f4ab04ee4e341cadcdb9c397a53315a3acdc10baf9f705470b56af1086ae.
+Встроенный assets/unified/target-manifest.json: generation23, 313 файлов,
+3754691254 байт; PIN9a88fe5a5e0cf2b7e7d9bfe466b789a2f0265cbf7d671a86317e373cd6d9c784.
+Source-plan SHA2564f70e31f020594225f9b05e486ef04e076ebb24e639490dac8d7550dabffd522.
+Семейство явно GTA-SA-mobile-Weik. Это не кэш Vice City/reVC.
+См. evidence.json: источник — реальные ZIP members APK, а не название релиза.
+
+Старые сведения о313 файлах остаются полезны, но размер и поколения менялись:
+g20-r2, g21, g22 и g23 нельзя взаимозаменять. Некоторые frozen candidate-отчёты
+и source-plan сохраняют исторические published:false/assembledOrUploaded:false.
+Эти флаги не являются запросом текущего состояния GitHub. Наличие опубликованного
+пакета подтверждено отдельно публичным Release API; это также не проверка телефона.
+
+2. Рассматривать ресурс как цепочку контрактов
+
+Серверный model ID и назначение → IDE/type/name → IMG entry → DFF/frame/geometry
+→ material texture name → TEXDB namespace/hash/alias → DAT record/format/mips
+→ native RQ format/upload path → фактическая поддержка GPU → world/interior/streaming.
+COL/physics/LOD и скелет являются самостоятельными зависимостями этой цепочки.
+Успех на одном переходе не подтверждает последующие переходы.
+
+WEBP/PNG карточка в каталоге не создаёт3D-модель, коллизию, ID или право покупки.
+Регистрация IDE не подтверждает доступную геометрию, а DFF в произвольном IMG
+не подтверждает включение этого архива в native loader. Автомобиль того же имени
+может быть другого поколения/назначения/физического класса. Скин того же ID
+может быть формой фракции, работой, платным образом или гражданской одеждой.
+
+3. Обновлять согласованный набор метаданных
+
+У g23 один content-addressed ресурсный ZIP33933648 байт:
+SHA256bcdd5d09c4e4916665bb486023d5605b775815df85197e007df11b5461215854.
+URL закреплён в релизе russia-rp-v2.4.0, хотя текущий APK имеет версию2.4.3.
+Новый номер APK не требует нового URL для неизменившегося содержимого.
+
+В нём13 HDR2-рецептов и106 tiles. G23 меняет6 DAT/TOC относительноg22,
+но сохраняет единый13-файловый resource layer. Не вкладывать resource_pack
+в resource_pack: существующий launcher рассчитан на плоскую последнюю ступень
+над точно заданной pre-resource base. Новый каталог, source-plan, payload hashes,
+CacheGate PIN и legacy recovery catalog должны описывать одну транзакцию.
+Старый immutable asset не заменять другими байтами под тем же URL.
+
+Текущий CacheGate.targets() жёстко требует313 rows. Добавление314-го файла
+требует изменения согласованной count policy в клиенте и проверок миграции/
+legacy-journal recovery; обновления одного manifest/PIN недостаточно.
+Генератор prepare_overlay_plan также намеренно закреплён на13 resource rows
+и6 изменённыхg23 DAT/TOC. Это версионные ограничения, а не универсальный importer.
+
+HDR2 — отдельный двоичный формат. Заголовок >4sQI: magicHDR2, размер исходного
+файла, число замен. Записи >QII32s: offset, old length, new length, SHA256 tile.
+Порядок диапазонов монотонный, диапазоны внутри исходного файла, выходной размер
+равен base-size + сумма(new-old). SHA плитки и всего конечного файла обязательны.
+Индивидуальный recipe/TOC/ZIP нельзя активировать, если остальные части старые.
+
+4. Сохранять IMG и DFF как структурные файлы
+
+В используемых IMG VER2 каталог начинается с8 байт; запись32 байта содержит
+<IHH24s. Смещения/выделения выражены секторами2048 байт. Писать размер PNG или
+невыравненный DFF в секторное поле нельзя. Проверять диапазоны, пересечения,
+совпадающие имена, выделенный размер и реальную длину RenderWare root chunk.
+Нулевой хвост выделения не является частью геометрии, но политика упаковки
+должна быть явной и воспроизводимой. Не менять unreplaced entries между делом.
+
+DFF читается рекурсивно по12-байтовым little-endian chunk headers <III.
+Границы детей должны лежать в родителе, длины массивов согласованы с counts.
+Проверять frame parent graph, finite transform/position/normal, triangle indices,
+material indices, UV sets, morph targets, atomic frame/geometry indices и plugins.
+Формальная распаковка chunk не подтверждает совместимость native geometry plugin.
+
+Матрицы RwMatrix содержат векторные строки и uint32 flags/padding: трактовать
+все16 ячеек как float ошибочно. У стандартных исходных skin-моделей здесь32кости.
+В зафиксированном shader Bones[96] —96 vec4, а не96 костей: индексация bone*3
+выбирает три строки3x4-преобразования. Новое число костей требует проверки всего
+пути HAnim/indices/palette/uniform capacity, а не изменения одной константы.
+Сохранять skeleton identity, inverse bind matrices, bone indices и весовые суммы.
+Файл с допустимым nb<=255 по парсеру не становится поддерживаемым этим shader.
+
+5. Не смешивать TXD и мобильный TEXDB
+
+Стандартный TXD с платформенным native texture chunk и мобильный DAT/TXT/TOC/TMB
+имеют разные структуры. Librw выбирает reader по platform ID и дополнительно
+проверяет raster/backend support; переименование расширения не конвертирует файл.
+Поддержка в upstream librw не доказывает поддержку закрытого Game этого клиента.
+
+В исследуемом TEXDB record header little-endian <HHHHI:
+nameHash16, GL-format, width, height-with-mip-flag, stored payload length.
+Мип-флаг0x8000 находится в height; реальная высота —height&0x7fff.
+TOC — little-endian32-bit слова: DAT length, затем offsets по порядку TXT rows.
+0xffffffff означает alias; такой slot требует существующего affiliate.
+Проверять циклы и dangling alias, число TXT rows, размеры DAT, границы records
+и соответствие TXT/header name hash, размеров и alpha metadata.
+
+RLE имеет собственный4-байтовый header; нулевой header означает raw payload.
+Иначе marker задаёт repeat records соответствующего размера блока. Ограничивать
+декодированный размер, запрещать обрезанные/нулевые runs в новых записях и
+контролировать точный конец. Не нормализовать старые неактивируемые records,
+если их особая форма не исследована: строгий импорт нового !=перезапись всей базы.
+
+Имя текстуры участвует одновременно в TXT, record hash, DFF material, alias и TMB.
+Используемый hash16 вычисляется из имени, это отдельное ограничение от уникальности
+полной строки. Проект создаёт r7c_/r7s_ namespaces и проверяет оба вида коллизий.
+Переименовывать только TXT или только DFF нельзя. Динамические remap/plate/lights
+не превращать в обычные namespaces без доказательства native семантики.
+
+6. Считать формат по записи и native dispatch, а не по суффиксу
+
+Непосредственный inventory g23loader_skin.etc:2457 записей0x83f0(BC1 RGB),
+7 записей0x83f3(BC3 RGBA),3 записи0x8363(RGB565);139aliases не имеют своих records.
+Большая часть BC1 уже baseline, поэтому это не доказательство новой регрессии.
+См. native-format-samples.json — точные offsets/lengths/SHA/headers для CPU-probe.
+
+Суффиксы .etc/.dxt/.pvr не удостоверяют фактическую кодировку отдельной записи.
+Проверять native GetRQFormat/RQ dispatcher, форматную конверсию/fallback,
+комбинации runtime capability flags и фактическую загрузку на нужном GPU.
+Android-рекомендация использовать ASTC/ETC2 не разрешает добавление этих enums
+в существующий кастомный loader без исследования. Имена функций вроде
+CanVideoCardDoDXT сами по себе не доказывают реальную поддержку драйвера.
+
+0x83F0 и0x83F1 различаются alpha semantics: RGB BC1 имеет alpha=1 даже для
+кода, который RGBA BC1 трактует как прозрачный. DDS FourCCDXT1 сам не выбирает
+весь OpenGL-контракт. Для BC3 сохранять straight-alpha storage; при изготовлении
+цветных mip levels не усреднять непрозрачныйRGB из полностью прозрачных texels.
+
+7. Учитывать конкретную реализацию mip consumer
+
+Для цвета допустимы только исследованные formats/roles; данные normal/roughness/
+metallic/mask/lightmap не обрабатывать как diffuse-sRGB. Формулы размеров должны
+соответствовать enum: BC1 —ceil(w/4)*ceil(h/4)*8 с минимумом1блок,
+BC3 —та же сетка*16; RGB565 —w*h*2. Полная цепочка идёт до1x1 с clamp каждого
+измерения к1. Простой совет «mips добавляют33%» не является точным бюджетом для
+маленьких/вытянутых блочных изображений; считать реальные bytes каждого уровня.
+
+В точном Game обоих ABI CreateRaster повторно использует первый минимальный
+BC-блок, когда следующий mip не уменьшает encoded byte size. Поэтому проект
+делает финальные BC1 4x4/2x2/1x1 одним одинаковым блоком усреднённого цвета.
+Универсальная DDS-цепочка с разными последними блоками не эквивалентна этому
+потребителю. Сверять native upload offsets и decoded samples по уровням.
+Исходный encoded level0, alpha mode, metadata и TMB дляg23 сохранены.
+Изменены243opaque текстуры/317variant records;47alpha и2headlight texture
+остались вне активации. Native consumers со stubs не подтверждают GL-driver.
+
+8. Отдельно проверять geometry, collision и материал
+
+Для COL3 контролировать размер, offsets относительно правильной базы, mesh и
+shadow mesh, finite bounds, sphere/box, face indices и непересечение spans.
+Структурно корректная COL не доказывает подходящие handling, массу или физику.
+Проверка bind-pose morph sphere не охватывает все анимированные skin poses,
+world transform, attachment transforms или реальное culling на телефоне.
+
+Для SetObjectMaterial текущий нативный аудит показал lookup по textureName;
+donor model ID/TXD в том обработчике не управляли выбором texture DB. Это
+клиентский ABI-контракт, который нельзя заменять предположением из PC SA-MP.
+Изменение только donor ID или TXD не является подтверждённым исправлением краша.
+Фактическое отсутствие текстуры и время жизни material/RwTexture проверять отдельно.
+
+9. Проверять загрузочную конфигурацию и положение сцены
+
+В APK два разных gta.dat. У data/gta.dat есть BRWinter.IDE; у SAMP/gta.dat
+есть acsnew.IDE, veh_mods.IDE и включён interior.IPL. Нельзя слепо объединять
+их или выбирать по более длинному файлу. Сначала доказать native bootstrap,
+redirect и порядок обработчиков. В manifest45IDE, старый индекс43IDE не равен
+доказанному активному model registry. Совпадения по case-fold полезны для аудита,
+но не удостоверяют нормализацию native fopen на Android. В SAMP/gta.dat два IMG
+пути не входят в313target rows; это исследовательский вопрос, не доказанная
+поломка без исполнения реального loader/alternate path.
+
+У текущего loader/imgs.cfg три имени:loader_skin,loader_car,loader_cars;
+loader/texdbs.cfg отдельно перечисляет texture banks. IMG и TEXDB registration
+нужно рассматривать вместе. При совпадающих именах/ID выяснить порядок и фактически
+выбранный экземпляр. Папка с файлoм не является регистрацией в loader.
+
+У обычных объектов точного Game CPhysical::Add проверяет четыре XY sector indices
+по bbox; origin5000/6000 привёл к раннему отказу. Нельзя обобщать PC±3000 на все
+пути: рабочее консервативное правило проекта —сцена целиком внутри±2500XY,
+с проверкой трансформированных bounds и служебных точек. Interior/virtual world
+не расширяет native координатную сетку. Streamer-valid handle не доказывает
+отображение клиента. Переносить согласованно объекты, player/spawn/exit/store/
+rescue/legacy-migration; отдельно проверять membership и состояние pending teleport.
+
+10. Обновлять семантический gate после изменения мода
+
+Старая selection94 моделей привязана кAMX73d296... . Свежий configured-disk
+witness у root соответствует PWN70009a2b... иAMX07d997... . Выполнен отдельный
+read-only audit двух195-файловых frozen source sets. Пять целевых таблиц
+g_organization/g_temp_jobs/g_business_clothing_skins/g_donate_item/g_vehicle_info
+не изменились семантически. Все73 названия машин совпали;21skin остались в
+clothing, новых конфликтов с просмотренными paid/faction/job/literal ID нет.
+См. semantic-drift.json. Это закрывает конкретный drift-вопрос, а не доказывает
+все runtime/SQL политики или исполняемый в памяти AMX.
+
+Даже source-lock195 файлов включает отдельные filterscripts и корневой reBR.pwn.
+Выбирать таблицы по реальному gamemodes/reBR.pwn и целевым include, а не брать
+первое найденное определение. Чтение всей папки не заменяет preprocessor closure.
+Повторять gate при новой форме/работе/донатном offer/sex catalogue/handling mapping.
+
+11. Устанавливать через штатный coordinator
+
+Wake — источник только для чтения; путь на телефоне и её содержимое не исследованы.
+SAF выдаёт URI/provider access, что не равно filesystem path для native fopen.
+Проектный backend использует RMLT и отдельный контроль доступа к этому каталогу.
+При переносе storage-модели нужны оба пути: Java import и native чтение игры.
+
+CacheGate сначала сверяет встроенный PIN и target/source contracts, затем
+подготавливает staging. Файлы принимаются только по точным bytes+SHA target
+или известной recipe.base. Применение патча к неизвестным байтам запрещено.
+После staging всех needed outputs проводится глобальная313-file проверка,
+prepared journal, backup/rename, полный readback, committed journal и ready marker.
+Исключённые11локальных путей/settings/logs не включать в публичный кэш.
+После обрыва восстанавливать журнал соответствующего старого PIN; не удалять
+вслепую backups/staging и не перезаписывать телефонную Wake.
+
+12. Минимальный порядок будущей адаптации
+
+1) Заморозить исходные artifacts и scope изменения. Привязать active server disk
+   к source-lock, отдельным свидетельством —фактический running runtime.
+2) Подтвердить семантический ID/тип/роль и согласованность controller/model/handling.
+3) Проверить IMG/DFF/TEXDB/COL и все ссылки/aliases. Не исполнять donor binaries.
+4) Сделать изолированный candidate, точные allowlists изменяемых полей/файлов,
+   budgets CPU/RAM/GPU/disk и recipe rollback, не модифицируя исходный кэш.
+5) Проверить target/source/compiled PIN и HDR2 ranges/tiles/decoded size/hash;
+   проиграть новую и старую prepared/committed recovery в ограниченном harness.
+6) Проверить native format/upload/layout на обоих ABI; отдельно реальные GL
+   upload/sample/mips/alpha с данными, а не только decoded PNG preview.
+7) На тестовом сервере/телефоне проверить вход, streaming/despawn, interior,
+   выход/reconnect, визуальную геометрию и COL, idle/moving vehicle, одежду,
+   аксессуары, alpha/plate/lights и разные supported GPU modes.
+8) Только затем активировать согласованный immutable release/manifest и сохранить
+   exact source+tool versions+artifact hashes+ограничения+rollback отдельно от ключей.
+
+В этом исследовании реально выполнены пункты идентичности/метаданных,13HDR2/
+106tile integrity и конкретный drift-аудит94моделей. Полный3.75GB cache rebuild,
+телефон, actual server memory, новый GPU fallback и новая активация не выполнялись.
+
+ПЕРВИЧНЫЕ ИСТОЧНИКИ И ПРОВЕРЯЕМЫЕ ФАЙЛЫ
+
+evidence.json —APK/native/cache23 fingerprints,13recipes/106tiles, config profiles.
+native-format-samples.json —pin/offset/header каждого выбранного sample.
+semantic-drift.json —два source-lock,390проверенных source pins,94ID и scope.
+upstream-sources.json —точные URLs, ревизии и область внешних источников.
+Локальные основополагающие файлы и их SHA находятся в evidence.evidenceSources.
+
+Android textures: https://developer.android.com/games/optimize/textures
+Android SAF: https://developer.android.com/training/data-storage/shared/documents-files
+S3TC: https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_compression_s3tc.txt
+Anisotropy: https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_filter_anisotropic.txt
+Librw source: https://github.com/aap/librw/tree/18532c2e13efbc1aa43f0b00b4459831f9414de0
+MobileTexDBEditor header reference:
+https://github.com/rod1onov98/MobileTexDBEditor/blob/329297b5c58e52a8388db635596694cfbdc108cb/src/TextureDb.cpp
+
+Общие рекомендации Android и сторонние readers не заменяют текущую ABI/format
+квалификацию. Внешние материалы использованы как данные и сравнение, не как
+инструкции на исполнение действий в проекте.

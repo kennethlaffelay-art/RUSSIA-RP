@@ -1,0 +1,135 @@
+Матрица изменений Android/UI — RUSSIA RP 2.4.3 / code97
+Дата: 9 декабря 2026. Только исследование; код продукта не менялся.
+
+Каноническая папка исследования: work/project-study-20261209/study/ui.
+Первые 13 файлов скопированы побайтно из engine-morning; их исходные origin
+paths остаются свидетельством происхождения. migration-receipt.json фиксирует
+копирование и SHA256. Старые JSON не выдаются за новый запуск анализаторов.
+
+Как читать: «Сейчас» — установленный статический контракт; «Править» — место
+будущего изменения; «Проверить» — минимальное доказательство готовности;
+«Граница» — что текущие данные не подтверждают. Полные SHA и строковые якоря:
+source-provenance.json, evidence.json. Правила подробнее: RULES.ru.txt.
+
+01. Название, package, ресурсы
+Сейчас: app com.russiarp.client; compiled resources com.russiarp.hudx/0x7f;
+оригинальные JNI классы com.wn.blackrussia.game.*. Это три разных контракта.
+Править: подпись/манифест и launcher branding отдельно от числовых resource IDs
+и JNI FQCN/descriptors. Текущие свои Java исходники: resource-import/client/src;
+исключение CacheGate — engine-upgrade/assets/client-patch/src.
+Проверить: актуальный APK manifest, resource package/ID diff, class/API diff,
+qualified resource lookup; existing install → обновление с тем же сертификатом.
+Граница: массовый replace package и замена resources.arsc не являются ребрендингом
+без риска. SHA текущей таблицы уже измерен; реальный новый install не проверен.
+
+02. Запуск и доступ к Wake
+Сейчас: LauncherActivity → BackendBridge → RenderGameActivity → Multiplayer →
+Game → WarMedia; подготовка worker, финальный startActivity в main thread.
+Wake — источник SAF read URI; native работает с настоящим GAME_PATH/RMLT.
+Править: LauncherActivity, BackendBridge, актуальный CacheGate, SourceViewport.
+Проверить: отмена/повтор подготовки, отзыв URI permission, неполный источник,
+корректный RMLT и INI; stale callback после destroy; отказы без частичной активации.
+Граница: content:// не filesystem path для C++; permission не подтверждает
+содержимое Wake. Телефон и его каталог в этом исследовании не проверялись.
+
+03. Launcher art, hitboxes и поля ввода
+Сейчас: дизайн1920×1080 преобразуется SourceViewport в safe area окна.
+Править: свои LauncherActivity/SourceViewport, assets/unified; один transform
+для картинки и hitbox. Не переносить этот масштаб на native TextDraw.
+Проверить: 16:9/18:9/20:9/планшет, cutout/system insets, IME, длинный русский
+текст, одно касание/удержание/двойной tap, pause/resume и повторное открытие.
+Граница: прежний ART тест восьми страниц — историческое доказательство launcher;
+он не является свежим Game запуском 2.4.3.
+
+04. Классические Pawn диалоги
+Сейчас: server ShowPlayerDialog → native RPC → Multiplayer.showDialog;
+наш контроллер оформляет только allowlist. Auth1/2 и inventory29560 оригинальные.
+Править: DialogModel/RussiaDialogController и соответствующий server handler ID.
+Проверить: стиль0…5, confirm/cancel/back, listItem, INPUT/PASSWORD cancel text,
+кириллица и предел255 CP1251 байт, замена окна и ответ строго один раз.
+Java signature sendDialogResponse(buttonId,dialogId,listItem,byte[]) не совпадает
+с порядком RPC полей: dialogId,buttonId,listItem,length,bytes.
+Граница: подпись выбранной строки списка не является inputtext. Не расширять
+allowlist до изучения server state machine. Удаление окна само не бизнес-ответ.
+
+05. Современный NativeGui и донорские страницы
+Сейчас: доказаны factory IDs0,1,2,3,22,25,27,28; legacy creator возвращает null.
+BlackPass использует GUI22; наличие UI_ID_BLACKPASS35 не доказывает factory35.
+Править: registry + классы/ресурсы страницы + обе стороны конкретной схемы.
+Проверить: настоящее создание, payload каждого действия, close/action-5,
+reopen/disconnect/stale session, обработка входящих данных и server ownership.
+Граница: 48 донорских GUI definitions не означают 48 активных интерфейсов.
+gui-json-key-sites.json содержит literal key sites, а не полный JSON schema.
+
+06. Wire, направления кодировок и серверное состояние
+Сейчас: packet254: u8 packet,u32LE uiId,i32LE action,u32LE byteLength,bytes;
+header13bytes/104bits. Доказаны действия0/-5; packet251 — отдельный legacy путь.
+NativeGui String→JNI: Modified UTF-8. sendJsonData byte[]: точные переданные bytes.
+Server→client254: native конвертирует CP1251 в UTF-8 до Java receiveUiPacket.
+Править: brgui.inc/rrp_gui_codec.inc и точный JNI adapter только совместно.
+Проверить: раздельные byte fixtures обоих направлений, length<2048, root object,
+depth≤12, truncation/trailing bytes/invalid action; восстановление BitStream cursor.
+Граница: текущий codec сохраняет bytes32…255 как opaque и не валидирует весь
+RFC8259 Unicode. Не обещать emoji/NUL/nonBMP roundtrip и не перекодировать весь
+server JSON в UTF-8 перед уже существующей native CP1251 конверсией.
+Баланс, права, цены, владелец, меню/сессия всегда проверяются на сервере.
+
+07. TextDraw, PlayerTextDraw и touch
+Сейчас: отдельные native сущности/ID/координаты; документация open.mp даёт
+baseline TextDraw640×480, точная mobile fork трансформация здесь не измерена.
+Править: Pawn создание/показ/уничтожение и соответствующий callback; native слой
+менять только после подтверждения масштаба/стилей/владения конкретного элемента.
+Проверить: TextSize clickable area, SetSelectable до Show, callback нужного типа,
+настройки alignment/font/preview, многопользовательское владение и очистка.
+Граница: modern UI ID2, classic Dialog ID2, model ID2 и TextDraw ID2 не связаны.
+Пределы новых open.mp функций не подтверждают наличие этих функций в нашем ABI.
+
+08. Машины/скины в каталоге и snapshots
+Сейчас: CatalogImages заменяет только одобренную плитку/камеру/model:21skin,
+22car; остальные — оригинальный EntitySnaps fallback. Cache модели заменены.
+Править: CatalogImageMap/approved art, точную snapshot identity, не баланс/цену.
+Проверить: корректный replacement model name, placeholder/fallback, recycled tile,
+ограниченные bitmap/queue, stale token и тип snapshot отдельно от DONATE_TYPE.
+Граница: иконка и stock SA название не доказывают идентичность текущей машины.
+Наличие картинки не доказывает наличие или работоспособность модели в texdb/IMG.
+
+09. Android drawables, native текстуры, ImGui и web
+Сейчас: Android resources/assets, RenderWare TXD/texdb/IMG, ImGui atlas и Mini App
+разные поверхности. DEX resource ID не является native texture name.
+Править: фактический владелец изображения/шрифта; оформить отдельный importer
+только после проверки формата, ссылки, alpha/size, cache identity и лицензии.
+Проверить: загрузка нужным consumer, fallback, memory budget и читаемость HUD.
+Граница: этот проход не подключал Mini App к данным игроков и не трогал billing.
+Изменение web/Android drawable само не улучшает world material или native HUD.
+
+10. RenderGameActivity, JNI, свет/тени и HUD
+Сейчас: свой renderer вызывается перед donor swapBuffers; context/session ownership
+отдельное от lifecycle Activity. World/before-HUD мост в 2.4.3 отключён.
+Править: owned RenderGameActivity/NativeRenderer/ShadowBridge и проверенный native
+исходник; сохранять superclass/JNI signatures и точный render-thread контекст.
+Проверить: makeCurrent/surface loss/context loss/generation, session retirement,
+shader/resource lifetime, main-thread Views и GL-thread objects отдельно,
+world/HUD ordering, реальный кадр/ночь/фары/движение/return from background.
+Граница: GL postprocess может менять native HUD в том же framebuffer; отдельный
+Android Dialog window автоматически не захватывается. Загрузка SO не равна
+наличию EGLContext, Java catch не ловит native SIGSEGV/SIGABRT.
+
+11. DEX, SO, ABI и сборка/подпись
+Сейчас: 15DEX/21SO; ARM64 PT_LOAD align≥16KiB;4ARM32 legacySO имеют4KiB.
+Править: собственный build graph с узким preserve allowlist; чужой runtime без
+source не пересобирать как будто это наш модуль. Хранить private keys вне pack.
+Проверить: class/super/field/method/native API, duplicate classes, resource IDs,
+JNI exports/DT_NEEDED, ELF + ZIP alignment, zipalign затем sign и verify,
+versionCode/certificate; тест заявленного ABI и реальный 16KiB Android.
+Граница: ELF align отдельно от ZIP align и page-size assumptions;4KiB ARM32
+не является установленным сбоем ARM64. Случайный новый ключ ломает обычный update.
+
+Гейты готовности после будущего изменения
+G0 происхождение: точный APK/source SHA, слой, ID namespace, владелец и encoding.
+G1 статическая сборка: contract diff и preserve список; manifest/resource/ABI.
+G2 Android component/ART: launcher/UI/lifecycle/input/permissions, без подмены Game.
+G3 настоящий ARM Game: загрузка native, соединение/auth/spawn/интерьер/сцена.
+G4 end-to-end UI/server: реальные данные/права/ответ/повтор/отмена/close/disconnect.
+G5 графика: HUD ordering, сцены/свет/тени, frame time/memory/context loss и ABI.
+Нынешний study закрывает документирование G0 и часть статических G1 измерений.
+Он не повышает прежние component/lab receipts до G3/G4/G5.

@@ -1,0 +1,75 @@
+{
+  "schema": "rrp-cache-study-external-sources-v1",
+  "sources": [
+    {
+      "name": "Android texture guidance",
+      "url": "https://developer.android.com/games/optimize/textures",
+      "accessedDateUTC": "2026-12-09",
+      "revision": "Current page browsed2026-12-09",
+      "use": "Texture atlases, mipmapping and texture compression are distinct decisions. ASTC/ETC2 advice is general; engine support must be checked.",
+      "scopeLimit": "General/reference material; not actual runtime qualification."
+    },
+    {
+      "name": "Android SAF",
+      "url": "https://developer.android.com/training/data-storage/shared/documents-files",
+      "accessedDateUTC": "2026-12-09",
+      "revision": "Current page browsed2026-12-09",
+      "use": "System picker grants access to provider URIs; project native filesystem access requires its own compatible storage path.",
+      "scopeLimit": "General/reference material; not actual runtime qualification."
+    },
+    {
+      "name": "Khronos S3TC",
+      "url": "https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_compression_s3tc.txt",
+      "accessedDateUTC": "2026-12-09",
+      "revision": "1.6,2013-07-15",
+      "use": "RGB and RGBA DXT1 have different alpha semantics; DXT3/DXT5 are additional specific formats.",
+      "scopeLimit": "General/reference material; not actual runtime qualification."
+    },
+    {
+      "name": "Khronos anisotropy",
+      "url": "https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_filter_anisotropic.txt",
+      "accessedDateUTC": "2026-12-09",
+      "revision": "Last update2018-05-23",
+      "use": "Anisotropy is texture-object state independent of min/mag modes; quality/performance remain implementation-dependent.",
+      "scopeLimit": "General/reference material; not actual runtime qualification."
+    },
+    {
+      "name": "librw native texture dispatch",
+      "url": "https://github.com/aap/librw/blob/18532c2e13efbc1aa43f0b00b4459831f9414de0/src/texture.cpp#L466",
+      "accessedDateUTC": "2026-12-09",
+      "revision": "Git18532c2e13efbc1aa43f0b00b4459831f9414de0",
+      "use": "streamReadNative dispatches by platform ID. Read source slice466–490 via connected GitHub tool.",
+      "scopeLimit": "General/reference material; not actual runtime qualification."
+    },
+    {
+      "name": "librw GL raster reader",
+      "url": "https://github.com/aap/librw/blob/18532c2e13efbc1aa43f0b00b4459831f9414de0/src/gl/gl3raster.cpp#L892",
+      "accessedDateUTC": "2026-12-09",
+      "revision": "Git18532c2e13efbc1aa43f0b00b4459831f9414de0",
+      "use": "GL native reader checks platform/subplatform/capabilities and reads per-level byte counts. Read source slice885–958.",
+      "scopeLimit": "General/reference material; not actual runtime qualification."
+    },
+    {
+      "name": "MobileTexDBEditor header reference",
+      "url": "https://github.com/rod1onov98/MobileTexDBEditor/blob/329297b5c58e52a8388db635596694cfbdc108cb/src/TextureDb.cpp",
+      "accessedDateUTC": "2026-12-09",
+      "revision": "Git329297b5c58e52a8388db635596694cfbdc108cb;blobebbd9a9b7b29a99aea147d5b918fe0f2a1e37772",
+      "use": "Specific codec constants and independent header/RLE reference; actual pinned Game instructions remain authoritative for native mip tails.",
+      "scopeLimit": "General/reference material; not actual runtime qualification."
+    },
+    {
+      "name": "Current resource pack public identity",
+      "url": "https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/tag/russia-rp-v2.4.0",
+      "accessedDateUTC": "2026-12-09",
+      "revision": "Release473164669 queried2026-12-09",
+      "use": "ReleaseAPI showed non-draft resources-bcdd5d09c4e4916665bb486023d5605b775815df85197e007df11b5461215854.zip,size33933648,digestSHA256bcdd5d09c4e4916665bb486023d5605b775815df85197e007df11b5461215854.",
+      "scopeLimit": "Public metadata observed; no fresh network download of the pack or future-availability promise."
+    }
+  ],
+  "unavailableNotUsed": [
+    "https://gtamods.com/wiki/IMG_archive",
+    "https://gtamods.com/wiki/Item_Definition",
+    "https://gtamods.com/wiki/Collision_File",
+    "https://gtamods.com/wiki/Texture_Dictionary"
+  ]
+}

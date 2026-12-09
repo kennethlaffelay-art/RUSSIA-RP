@@ -1,0 +1,47 @@
+{
+  "schema": "rrp-server-study-fact-matrix-v1",
+  "dateUTC": "2026-12-09",
+  "scope": "Server integration research; no production writes or execution",
+  "facts": [
+    {"id":"BASE-01","classification":"fresh_remote_file_observation","claim":"Configured reBR source70009a2b and AMX07d99745 observed via FTP on2026-12-09T01:02:55Z; mode configuredreBR1.","evidence":["study/integration/server-observation-64mb.json"]},
+    {"id":"BASE-02","classification":"local_hash_verification","claim":"final-services-server matches all195 source pins and fresh observed PWN/AMX hashes.","evidence":["local-evidence.json:configuredSource,configuredAMX,sourcePins"]},
+    {"id":"BASE-03","classification":"historical_remote_deployment_receipt","claim":"AMX73d29616 deployed7Dec, superseded as a file baseline by the later07d observation; do not infer currently loaded process from either receipt.","evidence":["work/full-donor-20261207/status.json","work/full-donor-20261207/publication/release/2.2.1/deployment.json"]},
+    {"id":"BASE-04","classification":"pending_candidate","claim":"Telegram bridge2d6596c3 compiled and reviewed but not deployed; command not present in observed07d AMX name table.","evidence":["work/miniapp-connect-20261208/execution-status.json","work/miniapp-connect-20261208/game/game-build-verification.json","local-evidence.json:AMXNames.publics"]},
+    {"id":"BUILD-01","classification":"actual_static_binary_read","claim":"07d AMX version8, flags6, definition8bytes;934 publics,545 pc_cmd_ names,388 natives; header image plus debug tail equals physicalfile.","evidence":["local-evidence.json:AMXNames"]},
+    {"id":"BUILD-02","classification":"source_and_binary","claim":"Main pragma dynamic60000 agrees with header reservation240000bytes; command-line-S4096 alone does not determine the final reservation.","evidence":["local-evidence.json:AMXNames.stackHeapReservationBytes","main reBR.pwn:3"]},
+    {"id":"ABI-01","classification":"local_source_definition","claim":"Current MySQL include isR39-6; streamer include-version0x294; PawnRakNet include-version140. None of these alone verifies loaded plugin binary version.","evidence":["local-evidence.json:sourceExcerpts"]},
+    {"id":"ABI-02","classification":"external_primary","claim":"R40 changes MySQL API argument order/cache APIs. Changing only includes can break existing calls.","evidence":["https://github.com/pBlueG/SA-MP-MySQL/releases/tag/R40"]},
+    {"id":"IDS-01","classification":"local_and_external_primary","claim":"Player slot0, dynamic object invalid0, native object/vehicle sentinels, DBID and modelID are distinct domains.","evidence":["local-evidence.json:sourceExcerpts","https://open.mp/docs/scripting/functions/CreateVehicle","https://raw.githubusercontent.com/samp-incognito/samp-streamer-plugin/v2.9.4/streamer.inc"]},
+    {"id":"WORLD-01","classification":"local_source_definition","claim":"Luxury house scene uses worldh+2000/interior1; camper uses8800000+account. This is a namespace contract, not evidence that every scene is displayed on Android.","evidence":["gamemodes/dx_luxury_interiors.inc:70-78","gamemodes/dx_lifestyle_data.inc:4","gamemodes/dx_lifestyle.inc:341"]},
+    {"id":"STREAM-01","classification":"local_source_lifecycle","claim":"Interior pending operation binds account/serial/world/interior, uses finite2s window and owner-aware release; cancellation deliberately avoids foreign teleport/unfreeze.","evidence":["local-evidence.json:sourceExcerpts[dx_interior_stream.inc]"]},
+    {"id":"SESSION-01","classification":"local_source_and_design_rule","claim":"Connection/disconnection callbacks reset module state; asynchronous work must additionally validate account and generation before applying results.","evidence":["local-evidence.json:callbackContexts","work/miniapp-connect-20261208/game/telegram_bridge.inc:54-60"]},
+    {"id":"DIALOG-01","classification":"existing_isolated_Pawn_proof","claim":"Global P_LAST_DIALOG captured before consume/switch; late service cases use captured local, early service input retains live-field guard.","evidence":["work/resource-import-20261207/shop-restore/purchase-review/final-global-dialog-flow-proof.json"]},
+    {"id":"UI-01","classification":"source_and_existing_native_contract","claim":"GUI254 header13bytes, payload length<2048, actions0/-5;251 is separate. Codec validates framing and selectors, not authorization.","evidence":["local-evidence.json:sourceExcerpts[brgui.inc]","work/full-donor-20261207/native/protocol-independent-review.json"]},
+    {"id":"UI-02","classification":"encoding_scope_limit","claim":"ClassicCP1251 and JNI modifiedUTF8 are separate boundaries; opaque GUI byte handling does not establish full Unicode round-trip.","evidence":["work/full-donor-20261207/native/protocol-independent-review.json","work/full-donor-20261207/native/incoming-gui-encoding-proof.json"]},
+    {"id":"AUTH-01","classification":"local_source_policy","claim":"Supreme rank/hierarchy/auth/package predicates differ; help visibility alone grants no permission.","evidence":["gamemodes/supreme_admin.inc:24-63","gamemodes/supreme_admin.inc:142-162"]},
+    {"id":"MONEY-01","classification":"historical_unresolved_integrity_review","claim":"PACK atomicity/payment idempotence remain unresolved defensive work; this study neither fixes nor reproduces their problematic execution sequences.","evidence":["work/resource-import-20261207/shop-restore/purchase-review/purchase-review-status-register.json"]},
+    {"id":"DB-01","classification":"historical_receipt_interpretation","claim":"A deployment runner with no SQL commands may still trigger existing gamemode DB lifecycle during initialization.","evidence":["work/full-donor-20261207/publication/release/2.2.1/deployment.json"]}
+  ],
+  "unverified": [
+    "Full preprocessor resolution trace including compiler standard includes",
+    "Which AMX is currently in running process memory",
+    "Exact loaded plugin versions/architecture and registration of every native",
+    "Fresh production database schema/engines/constraints",
+    "Physical ARM Android connected-player gameplay and all world/UI scenes",
+    "All donor command semantic/economy compatibility",
+    "Full Unicode and shader/resource lifetime behavior beyond existing proof scopes"
+  ],
+  "recommendations": [
+    "Version source/include/compiler/plugin/client/cache as a contract set",
+    "Use read-only baseline/AMX/ID registries before writing adaptations",
+    "Preserve callback/session/scene ownership and captured-dialog lifecycle",
+    "Treat migration/payment work as separate defensive correctness tasks",
+    "Keep static, isolated runtime, remote-file and physical gameplay evidence separate"
+  ],
+  "sourceMainSHA256":"70009a2b7bc99c2e0e25faaca3577f43cf5ddbc14f7e9206f0f2a7ed0e7824ba",
+  "sourceAMX_SHA256":"07d9974528dd02aefed5482340b5df504631f38c975dd5affd2ff11f69a98dc4",
+  "remoteWrites":0,
+  "DBQueries":0,
+  "productionCodeChanged":false,
+  "sourceCredentialsCollected":false
+}

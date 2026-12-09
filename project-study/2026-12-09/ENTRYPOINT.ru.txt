@@ -1,0 +1,66 @@
+Рабочая входная точка исследования проекта — 9 декабря 2026
+Срок этой работы: 10:00 МСК / 07:00 UTC. Предыдущий engine-late-20261208 заморожен.
+
+ПРОВЕРЕННАЯ ОСНОВА
+Клиент: опубликованный full APK 2.4.3, versionCode97, com.russiarp.client.
+Его ресурсы имеют собственное пространство com.russiarp.hudx, id0x7f;
+JNI-классы старого ядра сохраняют com.wn.blackrussia.game. Эти три имени
+обозначают разные контракты. Старые README про com.russiarp.moshud исторические.
+Native Game — прежний SA/CRMP runtime. Отдельный reVC является одиночным VC
+и не подтверждён как замена сетевого ядра и SA-кэша этого проекта.
+
+Сервер: чтение FTP завершено 2026-12-09T01:02:55Z. В server.cfg настроен reBR.
+Файл gamemodes/reBR.amx:25437752B,
+SHA256 07d9974528dd02aefed5482340b5df504631f38c975dd5affd2ff11f69a98dc4.
+Файл gamemodes/reBR.pwn:2771739B,
+SHA256 70009a2b7bc99c2e0e25faaca3577f43cf5ddbc14f7e9206f0f2a7ed0e7824ba.
+Это состояние настроек и файлов хостинга; память запущенного процесса не проверена.
+Тела файлов и секреты при чтении не сохранялись. Записей/SQL/рестартов не было.
+Локальный соответствующий исходник указан в study/server и study/cache.
+
+Кэш: поколение23,313файлов, PIN9a88fe5a5e0cf2b7e7d9bfe466b789a2f0265cbf7d671a86317e373cd6d9c784.
+Матрица и рецепты берутся из фактических assets/unified APK2.4.3.
+Телефонная Wake напрямую не исследована. ZIP ресурсов не равен установленному кэшу.
+Свежий статический semantic-drift audit подтвердил соответствие94выбранных моделей
+пяти изученным таблицам новой серверной основы. Он не исполняет Pawn/SQL и не
+подменяет проверку фактически загруженных моделей в игре.
+
+КАК ПОЛЬЗОВАТЬСЯ РЕЗУЛЬТАТАМИ
+study/server — активная ветка исходника, Pawn/includes/plugins, ID/пулы,
+callback/timer/dialog lifecycle, схема и серверные UI-контракты.
+study/cache — форматы HDR2/DAT/TOC/TXT, native enum/mips/alpha,
+семантика моделей и границы пространственных/интерьерных изменений.
+study/ui — фактические Manifest/DEX/JNI/resources, launcher→Game,
+разные направления кодировок и GUI/RPC, требования Android.
+study/engine — границы реального рендера, проверяемые nativeформаты,
+работа GL-контекста, очередей и владения ресурсами.
+study/integration — свежие наблюдения хостинга и общие контрольные условия.
+
+Работать следует от точного исходника и закреплённого набора файлов.
+При переносе функции описывать её данные, ID, направление RPC, кодировку,
+состояние/владельца, зависимости и процедуру отката. Проверка одного слоя
+не удостоверяет весь путь от сервера до кадра на телефоне.
+
+ПЕРВЫЕ ВЫВОДЫ ДЛЯ ДАЛЬНЕЙШИХ ИЗМЕНЕНИЙ
+— CP1251JSON сервера преобразуется nativeкодом в UTF8 перед Java.
+  Обратный путь JNI имеет другую семантику. Нельзя менять обе стороны одним правилом.
+— Сочетания native и dynamic ID различаются; допустимость0 зависит от пула.
+— Неактивный корневой PWN и выбранный конфигурацией gamemodes/reBR.pwn
+  могут сосуществовать. Для анализа важна компилируемая единица и её include closure.
+— Расширение банка .etc не определяет формат записи. Нужны GLenum и поведение
+  точного nativeзагрузчика. Исследование DXT/ATC/raw fallback продолжается.
+— Публикация APK, совпадение бинарников и успешная лаборатория не равны запуску Game.
+— Изучение nativeсвета и очередей не означает добавление новых фар в опубликованный APK.
+
+ПЕРВИЧНЫЕ ВНЕШНИЕ ИСТОЧНИКИ, ПРОЧИТАННЫЕ 9 ДЕКАБРЯ 2026
+https://open.mp/docs/scripting/callbacks/OnPlayerSpawn
+https://developer.android.com/games/optimize/textures
+https://developer.android.com/develop/ui/views/graphics/opengl/about-opengl
+https://developer.android.com/games/sdk/frame-pacing/opengl
+https://developer.android.com/ndk/guides/stable_apis
+https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_filter_anisotropic.txt
+https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_compression_s3tc.txt
+https://registry.khronos.org/OpenGL/extensions/AMD/AMD_compressed_ATC_texture.txt
+https://registry.khronos.org/OpenGL/extensions/OES/OES_compressed_ETC1_RGB8_texture.txt
+Это общие API-правила. Поведение закрытого mobileGame подтверждается отдельно
+по его точным бинарникам и явно ограниченным проверкам, а не переносится из desktop.

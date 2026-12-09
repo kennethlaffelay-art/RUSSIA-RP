@@ -1,0 +1,332 @@
+{
+  "schema": "rrp-cache-study-fact-matrix-v1",
+  "createdUTC": "2026-12-09T01:17:51.417606+00:00",
+  "status": "study-complete-read-only",
+  "factsAndLimits": [
+    {
+      "id": "identity",
+      "status": "observed-current-artifact",
+      "finding": "APK2.4.3 SHA b5c6...,gen23,targetPIN9a88...,sourcePlan4f70...,313files3754691254B.",
+      "evidence": [
+        "evidence.json"
+      ],
+      "limits": "Phone cache equivalence remains unproved."
+    },
+    {
+      "id": "resource-pack",
+      "status": "executed-read-only-integrity",
+      "finding": "Exact local33.9MBpackSHA matches currentplan and publicassetdigest;13HDR2recipes/106tiles allhashes/ranges/outputlengths checked.",
+      "evidence": [
+        "evidence.json",
+        "inspect_contract.py"
+      ],
+      "limits": "Not full3.75GBcache reconstruction/readback."
+    },
+    {
+      "id": "model-server-drift",
+      "status": "executed-targeted-static-comparison",
+      "finding": "390old/new source pins verified; five targeted tables unchanged;73vehiclelabels match and21skin contracts have no newly identified conflict.",
+      "evidence": [
+        "semantic-drift.json",
+        "semantic_drift.py"
+      ],
+      "limits": "No fullpreprocessor/SQLpolicy/running-memory/native appearance proof."
+    },
+    {
+      "id": "native-format-suffix",
+      "status": "executed-header-inventory",
+      "finding": "ETC-named g23 bank contains2457BC1+7BC3+3RGB565 explicitrecords and139aliases; recordoffsets/pins recorded.",
+      "evidence": [
+        "native-format-samples.json",
+        "locate_native_samples.py"
+      ],
+      "limits": "Suffix does not establish codec. Nativefallback and actualGPU support are separate."
+    },
+    {
+      "id": "native-format-fallback",
+      "status": "open-integration-research",
+      "finding": "Determine real GetRQFormat→RQ dispatcher→GL/direct or decode/alternate path under capability combinations.",
+      "evidence": [
+        "native-format-samples.json"
+      ],
+      "limits": "No defect inferred merely from BC1 in ETC-named bank; root researches actual native dispatcher."
+    },
+    {
+      "id": "mip-tail",
+      "status": "historical-native-instruction-proof",
+      "finding": "Pinned GameARM32/64 minimumBCblock pointer reuse requires special repeated constantBC1tail.",
+      "evidence": [
+        "RULES.ru.txt"
+      ],
+      "limits": "Prior report uses controlled allocation/virtual API stubs; no Game/driver proof."
+    },
+    {
+      "id": "alpha",
+      "status": "preserved-unactivated-scope",
+      "finding": "G23 changes243opaque textures/317variantrecords;47alpha+2headlight textures not activated.",
+      "evidence": [
+        "evidence.json"
+      ],
+      "limits": "No arbitraryalpha-cutout thresholds or newmaterialroles inferred."
+    },
+    {
+      "id": "model-index",
+      "status": "open-native-load-order-question",
+      "finding": "Manifest contains45IDE; two GTA.DAT profiles differ. Old43IDE registry is a candidate index, not definitive active load order.",
+      "evidence": [
+        "evidence.json"
+      ],
+      "limits": "Nativebootstrap, pathcase handling and duplicate registration remain separate proofs."
+    },
+    {
+      "id": "world-interior",
+      "status": "historical-exact-native-and-server-findings",
+      "finding": "Pinned CPhysical Add bounds and stream create/destroy churn explain distinct prior failures.",
+      "evidence": [
+        "RULES.ru.txt"
+      ],
+      "limits": "No current physicalphone reproduction; conservative bounds are not universalPCworld-limits."
+    },
+    {
+      "id": "new-file-count",
+      "status": "observed-client-code-gate",
+      "finding": "CacheGate.targets() requires313 entries; g23 resourcebuilder pins13rows/6changes.",
+      "evidence": [
+        "RULES.ru.txt"
+      ],
+      "limits": "New files/generations require coordinateddecoder/migration/test updates."
+    },
+    {
+      "id": "namespace",
+      "status": "observed-importer-code-policy",
+      "finding": "TXT/DAT hash16/DFFmaterial/TMB/affiliate dependencies must change together; special plate/remap/light names preserved.",
+      "evidence": [
+        "RULES.ru.txt"
+      ],
+      "limits": "No generalrenameornewID support assumed."
+    },
+    {
+      "id": "storage-activation",
+      "status": "observed-coordinator-contract",
+      "finding": "Read-onlyWake import, fixedRMLTbackend, stagedfullhashvalidation and versionedprepared/committed recovery.",
+      "evidence": [
+        "RULES.ru.txt"
+      ],
+      "limits": "SAFURI alone does not grant nativefopen; actual phone not inspected."
+    },
+    {
+      "id": "physical-game",
+      "status": "unverified",
+      "finding": "No phoneGame/streaming/physics/renderedframes were executed by this study.",
+      "evidence": [
+        "evidence.json",
+        "semantic-drift.json"
+      ],
+      "limits": "Do not promote static/host/VM evidence to physical validation."
+    }
+  ],
+  "priorities": [
+    {
+      "priority": "P0-learning",
+      "task": "Close native compressed-format dispatch/fallback per actual g23formats and bothABI/capability combinations; retain actualdriver gap."
+    },
+    {
+      "priority": "P1-learning",
+      "task": "Map nativebootstrap/redirect and effectiveIDE/IMG/TEXDB load order includingcase normalization before any client/cacheport."
+    },
+    {
+      "priority": "P1-repeatable-gate",
+      "task": "Re-run semanticmodel/role/paid/clothing/vehiclemapping drift check whenever the mod or catalog changes."
+    },
+    {
+      "priority": "P1-migration",
+      "task": "Design versioned target-count policy and legacy-journal migration before addinga314th publiccachepath."
+    },
+    {
+      "priority": "P2-validation",
+      "task": "Materialize nextgeneration into a fresh isolated workspace, runbounded recoverytests and validate on supported physicalAndroidGPU/profile without touching sourceWake."
+    }
+  ],
+  "localCodeAnchors": [
+    {
+      "path": "work/engine-upgrade-20261208/assets/client-patch/src/main/java/com/russiarp/unified/CacheGate.java",
+      "bytes": 26824,
+      "sha256": "25509362747d82f3e839e5fd1c0cb7b76210c33d6dbc59d2443b5e5d4eb6e993",
+      "anchors": {
+        "a.length()==313": [
+          115
+        ],
+        "private static final String PIN": [
+          21
+        ],
+        "legacy-resource-target-manifest.json": [
+          181
+        ],
+        "j.put(\"phase\",\"committed\")": [
+          243
+        ],
+        "atomicText(ready": [
+          244
+        ]
+      }
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/prepare_overlay_plan.py",
+      "bytes": 17097,
+      "sha256": "4effc73d890fce5db6fdccc92967c9c595f862d0e407ad7c957b4a15926aebfe",
+      "anchors": {
+        "Unexpected nested resource baseline": [
+          133
+        ],
+        "len(proof) != 13": [
+          187
+        ],
+        "g23": [],
+        "Generation23": [
+          207
+        ]
+      }
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/texture_mips.py",
+      "bytes": 14098,
+      "sha256": "0945ff49edd0f5bb5e44f3f792b6ade622aae983cdbaf8a617eeb068a71402cb",
+      "anchors": {
+        "FORMATS =": [
+          29
+        ],
+        "def parse_record": [
+          97
+        ],
+        "shared_min_block": [
+          194,
+          207,
+          210,
+          211
+        ],
+        "PROTECTED =": [
+          31
+        ]
+      }
+    },
+    {
+      "path": "work/resource-import-20261207/models-audit/inspect_texdb.py",
+      "bytes": 6423,
+      "sha256": "71b312f3e93b574fde05e36bb77f5c9679410a01c008ccf6f8b0ac11dfa85d2e",
+      "anchors": {
+        "def hash16": [
+          7
+        ],
+        "def load": [
+          19
+        ],
+        "Dangling/cyclic alias": [
+          56
+        ]
+      }
+    },
+    {
+      "path": "work/resource-import-20261207/models-audit/inspect_dff.py",
+      "bytes": 8884,
+      "sha256": "93c4846f9cdfb5ee206ed05625b037700cc2614bdb52d1a7aa9e1423d035abc5",
+      "anchors": {
+        "def chunks": [
+          6
+        ],
+        "def inspect": [
+          30
+        ],
+        "RwMatrix is four": [
+          105
+        ]
+      }
+    },
+    {
+      "path": "work/resource-import-20261207/models-audit/build_overlay.py",
+      "bytes": 17064,
+      "sha256": "86fe74e40c07a469b9fdef6015a08aca57e309b691e2ed9c1bf84fe9d77a76c8",
+      "anchors": {
+        "usedhash": [
+          130,
+          144,
+          148
+        ],
+        "namespace[n]": [
+          135,
+          142,
+          148,
+          157,
+          163,
+          170,
+          182
+        ],
+        "model_signature(check)": [
+          209
+        ]
+      }
+    },
+    {
+      "path": "work/engine-evening-20261208/lighting/skinned-multi/captured/flags-000060c2-bones32-quality3.vertex.glsl",
+      "bytes": 2500,
+      "sha256": "df37df087a2c5831dd268148e844a18a6d873af2e132a958df2903405f099720",
+      "anchors": {
+        "uniform highp vec4 Bones[96]": [
+          19
+        ],
+        "BlendIndexArray.x*3": [
+          23
+        ]
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "work/engine-morning-20261209/study/cache/RULES.ru.txt",
+      "bytes": 24463,
+      "sha256": "fc34b0b30ced9b3ff75083dc350132ef53f0ec026f691725520bf9e6cf39854f"
+    },
+    {
+      "path": "work/engine-morning-20261209/study/cache/evidence.json",
+      "bytes": 69108,
+      "sha256": "880eb98d97c2af7b9a019595c4b4ab403d30485e661dc9e2eca5a3d25712e6b6"
+    },
+    {
+      "path": "work/engine-morning-20261209/study/cache/native-format-samples.json",
+      "bytes": 3397,
+      "sha256": "0a2c572eea71b3ed02ca01340854cf23a368698b2fea9baf3403836100fee8f0"
+    },
+    {
+      "path": "work/engine-morning-20261209/study/cache/semantic-drift.json",
+      "bytes": 31016,
+      "sha256": "6213d4a02707ef3284ad99e044ca932fb57ff6d9b58480280cd73620d0565d27"
+    },
+    {
+      "path": "work/engine-morning-20261209/study/cache/upstream-sources.json",
+      "bytes": 4265,
+      "sha256": "e9dc4e97c4f7188afc755d2cbf0cb6b2a23616a06f5adb529d6d9df03266b56d"
+    },
+    {
+      "path": "work/engine-morning-20261209/study/cache/inspect_contract.py",
+      "bytes": 9182,
+      "sha256": "0953fec3d7eca722526764545b97c12c62fc772f9b44782130038fb6ae0a54bf"
+    },
+    {
+      "path": "work/engine-morning-20261209/study/cache/locate_native_samples.py",
+      "bytes": 2844,
+      "sha256": "98346b3bed43d3811ae64b676458ef80fdc16281577550fbf81321edaabbff21"
+    },
+    {
+      "path": "work/engine-morning-20261209/study/cache/semantic_drift.py",
+      "bytes": 8875,
+      "sha256": "694a7fa1786f13226e6e31f7f41ffd622061c3da6ccdd692abf3c99f44ff6f83"
+    }
+  ],
+  "cacheModified": false,
+  "serverModified": false,
+  "APKModified": false,
+  "GameExecuted": false,
+  "physicalPhoneInspected": false,
+  "largeCacheReconstructed": false,
+  "secretsCopied": false,
+  "sealScriptSHA256": "491cf8e5926a9193743a20d1c9406ce96629481d5134c9567d320a5334ce6aa9"
+}

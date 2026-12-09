@@ -1,0 +1,2340 @@
+{
+  "schema": "rrp-current-ui-json-key-site-inventory-v1",
+  "scope": "Read-only current DEX straight-line literal propagation for8 registered UI families.",
+  "DEXSHA256": "6bfe13c7b84750f2ede9c6586d380c051a360eac41a52e7c28db5ef168dfbfa1",
+  "routes": [
+    {
+      "UIID": 0,
+      "registeredClass": "Lcom/wn/blackrussia/game/ui/BrHud;",
+      "familyClassCount": 17,
+      "methods": [
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrHud;",
+          "method": "lambda$4$lambda$0",
+          "prototype": "(Landroid/view/View;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 4,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+                "name": "sendG",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrHud;",
+          "method": "lambda$4$lambda$3",
+          "prototype": "(Landroid/view/View;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 15,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/GUIManager;",
+                "name": "receiveUiPacket$default",
+                "prototype": "(IILjava/lang/String;ILjava/lang/Object;)V"
+              }
+            },
+            {
+              "word_offset": 20,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/GUIManager;",
+                "name": "receiveUiPacket$default",
+                "prototype": "(IILjava/lang/String;ILjava/lang/Object;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrHud;",
+          "method": "close",
+          "prototype": "()V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 26,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/BrHud;",
+                "name": "destroy",
+                "prototype": "()V"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "UIID": 1,
+      "registeredClass": "Lcom/wn/blackrussia/game/ui/BrChooseServer;",
+      "familyClassCount": 12,
+      "methods": [
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrChooseServer;",
+          "method": "connect",
+          "prototype": "(I)V",
+          "jsonKeySites": [
+            {
+              "word": 12,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "b",
+              "keyLiteralWord": 10,
+              "basicBlockOnly": true,
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 26,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/BrChooseServer;",
+                "name": "sendPacket",
+                "prototype": "(ILjava/lang/String;)V"
+              }
+            },
+            {
+              "word_offset": 33,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+                "name": "sendServer",
+                "prototype": "(I)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrChooseServer;",
+          "method": "hideLoading$lambda$10",
+          "prototype": "(Lcom/wn/blackrussia/game/ui/BrChooseServer;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 5,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/BrChooseServer;",
+                "name": "destroy",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrChooseServer;",
+          "method": "receivePacket",
+          "prototype": "(ILjava/lang/String;)V",
+          "jsonKeySites": [
+            {
+              "word": 59,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;I)I",
+              "key": "t",
+              "keyLiteralWord": 56,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 82,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "s",
+              "keyLiteralWord": 80,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            }
+          ],
+          "relevantCallReferences": []
+        }
+      ]
+    },
+    {
+      "UIID": 2,
+      "registeredClass": "Lcom/wn/blackrussia/game/ui/GUIDialogMenu;",
+      "familyClassCount": 4,
+      "methods": [
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/GUIDialogMenu;",
+          "method": "_init_$lambda$0",
+          "prototype": "(Lcom/wn/blackrussia/game/ui/GUIDialogMenu;Landroid/view/View;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 5,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/GUIDialogMenu;",
+                "name": "destroy",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/GUIDialogMenu;",
+          "method": "handleMenuSelection",
+          "prototype": "()V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 33,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+                "name": "sendCommand",
+                "prototype": "([B)V"
+              }
+            },
+            {
+              "word_offset": 58,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+                "name": "sendCommand",
+                "prototype": "([B)V"
+              }
+            },
+            {
+              "word_offset": 83,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+                "name": "sendCommand",
+                "prototype": "([B)V"
+              }
+            },
+            {
+              "word_offset": 108,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+                "name": "sendCommand",
+                "prototype": "([B)V"
+              }
+            },
+            {
+              "word_offset": 133,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+                "name": "sendCommand",
+                "prototype": "([B)V"
+              }
+            },
+            {
+              "word_offset": 158,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+                "name": "sendCommand",
+                "prototype": "([B)V"
+              }
+            },
+            {
+              "word_offset": 183,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+                "name": "sendCommand",
+                "prototype": "([B)V"
+              }
+            },
+            {
+              "word_offset": 208,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+                "name": "sendCommand",
+                "prototype": "([B)V"
+              }
+            },
+            {
+              "word_offset": 232,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+                "name": "sendCommand",
+                "prototype": "([B)V"
+              }
+            },
+            {
+              "word_offset": 256,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+                "name": "sendCommand",
+                "prototype": "([B)V"
+              }
+            },
+            {
+              "word_offset": 280,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+                "name": "sendCommand",
+                "prototype": "([B)V"
+              }
+            },
+            {
+              "word_offset": 304,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+                "name": "sendCommand",
+                "prototype": "([B)V"
+              }
+            },
+            {
+              "word_offset": 307,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/GUIDialogMenu;",
+                "name": "destroy",
+                "prototype": "()V"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "UIID": 3,
+      "registeredClass": "Lcom/wn/blackrussia/game/ui/BrSpawnLocation;",
+      "familyClassCount": 9,
+      "methods": [
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrSpawnLocation;",
+          "method": "confirm",
+          "prototype": "()V",
+          "jsonKeySites": [
+            {
+              "word": 54,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 48,
+              "basicBlockOnly": true,
+              "direction": "write"
+            },
+            {
+              "word": 70,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "winter",
+              "keyLiteralWord": 66,
+              "basicBlockOnly": true,
+              "literalValue": {
+                "type": "int",
+                "value": 16,
+                "word": 68
+              },
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 83,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/BrSpawnLocation;",
+                "name": "sendPacket",
+                "prototype": "(ILjava/lang/String;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrSpawnLocation;",
+          "method": "loadPlaces",
+          "prototype": "()V",
+          "jsonKeySites": [
+            {
+              "word": 65,
+              "operation": "optJSONArray",
+              "prototype": "(Ljava/lang/String;)Lorg/json/JSONArray;",
+              "key": "spawnLocation",
+              "keyLiteralWord": 63,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 99,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "id",
+              "keyLiteralWord": 97,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 105,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "place",
+              "keyLiteralWord": 103,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 111,
+              "operation": "optString",
+              "prototype": "(Ljava/lang/String;)Ljava/lang/String;",
+              "key": "place_name",
+              "keyLiteralWord": 109,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            }
+          ],
+          "relevantCallReferences": []
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrSpawnLocation;",
+          "method": "receivePacket",
+          "prototype": "(ILjava/lang/String;)V",
+          "jsonKeySites": [
+            {
+              "word": 57,
+              "operation": "optJSONArray",
+              "prototype": "(Ljava/lang/String;)Lorg/json/JSONArray;",
+              "key": "m",
+              "keyLiteralWord": 55,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 229,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "s",
+              "keyLiteralWord": 227,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 240,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/BrSpawnLocation;",
+                "name": "destroy",
+                "prototype": "()V"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "UIID": 22,
+      "registeredClass": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+      "familyClassCount": 24,
+      "methods": [
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate$requestPurchase$1;",
+          "method": "invoke",
+          "prototype": "()V",
+          "jsonKeySites": [
+            {
+              "word": 8,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 5,
+              "basicBlockOnly": true,
+              "literalValue": {
+                "type": "int",
+                "value": 1,
+                "word": 7
+              },
+              "direction": "write"
+            },
+            {
+              "word": 20,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "id",
+              "keyLiteralWord": 18,
+              "basicBlockOnly": true,
+              "direction": "write"
+            },
+            {
+              "word": 28,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "pay",
+              "keyLiteralWord": 24,
+              "basicBlockOnly": true,
+              "direction": "write"
+            },
+            {
+              "word": 36,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "extra",
+              "keyLiteralWord": 32,
+              "basicBlockOnly": true,
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 52,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+                "name": "sendPacket",
+                "prototype": "(ILjava/lang/String;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+          "method": "applyPurchaseResult",
+          "prototype": "(Lorg/json/JSONObject;)V",
+          "jsonKeySites": [
+            {
+              "word": 4,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;I)I",
+              "key": "coins",
+              "keyLiteralWord": 0,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 14,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;I)I",
+              "key": "rubles",
+              "keyLiteralWord": 10,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 25,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "ok",
+              "keyLiteralWord": 23,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 36,
+              "operation": "optString",
+              "prototype": "(Ljava/lang/String;)Ljava/lang/String;",
+              "key": "title",
+              "keyLiteralWord": 34,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 42,
+              "operation": "optString",
+              "prototype": "(Ljava/lang/String;)Ljava/lang/String;",
+              "key": "text",
+              "keyLiteralWord": 40,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 72,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "need",
+              "keyLiteralWord": 70,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 127,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;I)I",
+              "key": "id",
+              "keyLiteralWord": 124,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 143,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;I)I",
+              "key": "n",
+              "keyLiteralWord": 137,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            }
+          ],
+          "relevantCallReferences": []
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+          "method": "applyState",
+          "prototype": "(Lorg/json/JSONObject;)V",
+          "jsonKeySites": [
+            {
+              "word": 4,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;I)I",
+              "key": "coins",
+              "keyLiteralWord": 0,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 14,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;I)I",
+              "key": "rubles",
+              "keyLiteralWord": 10,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 24,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;I)I",
+              "key": "gift",
+              "keyLiteralWord": 20,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 37,
+              "operation": "optJSONArray",
+              "prototype": "(Ljava/lang/String;)Lorg/json/JSONArray;",
+              "key": "sales",
+              "keyLiteralWord": 35,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 75,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "p",
+              "keyLiteralWord": 73,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 84,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "time",
+              "keyLiteralWord": 82,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 93,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "u",
+              "keyLiteralWord": 91,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 110,
+              "operation": "optJSONArray",
+              "prototype": "(Ljava/lang/String;)Lorg/json/JSONArray;",
+              "key": "limits",
+              "keyLiteralWord": 108,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 145,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;I)I",
+              "key": "n",
+              "keyLiteralWord": 142,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            }
+          ],
+          "relevantCallReferences": []
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+          "method": "closeWindow",
+          "prototype": "()V",
+          "jsonKeySites": [
+            {
+              "word": 9,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 5,
+              "basicBlockOnly": true,
+              "literalValue": {
+                "type": "int",
+                "value": 9,
+                "word": 7
+              },
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 23,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+                "name": "sendPacket",
+                "prototype": "(ILjava/lang/String;)V"
+              }
+            },
+            {
+              "word_offset": 26,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+                "name": "destroy",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+          "method": "initUI",
+          "prototype": "()V",
+          "jsonKeySites": [
+            {
+              "word": 246,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 244,
+              "basicBlockOnly": true,
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 259,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+                "name": "sendPacket",
+                "prototype": "(ILjava/lang/String;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+          "method": "initUI$lambda$7",
+          "prototype": "(Lcom/wn/blackrussia/game/ui/donate/BrDonate;Landroid/view/View;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 5,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+                "name": "closeWindow",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+          "method": "onLayoutChanged",
+          "prototype": "(I)V",
+          "jsonKeySites": [
+            {
+              "word": 23,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 20,
+              "basicBlockOnly": true,
+              "literalValue": {
+                "type": "int",
+                "value": 5,
+                "word": 22
+              },
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 36,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+                "name": "sendPacket",
+                "prototype": "(ILjava/lang/String;)V"
+              }
+            },
+            {
+              "word_offset": 39,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+                "name": "destroy",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+          "method": "showConfirmationDialog",
+          "prototype": "(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 0,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+                "name": "closeDialog",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+          "method": "showConfirmationDialog$lambda$17$lambda$16",
+          "prototype": "(Lcom/wn/blackrussia/game/ui/donate/BrDonate;Lkotlin/jvm/functions/Function0;Landroid/view/View;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 10,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+                "name": "closeDialog",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+          "method": "showConfirmationDialog$lambda$19$lambda$18",
+          "prototype": "(Lcom/wn/blackrussia/game/ui/donate/BrDonate;Landroid/view/View;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 5,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+                "name": "closeDialog",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+          "method": "showResultDialog",
+          "prototype": "(ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 0,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+                "name": "closeDialog",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+          "method": "showResultDialog$lambda$21$lambda$20",
+          "prototype": "(Lcom/wn/blackrussia/game/ui/donate/BrDonate;Lkotlin/jvm/functions/Function0;Landroid/view/View;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 10,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+                "name": "closeDialog",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+          "method": "showResultDialog$lambda$22",
+          "prototype": "(Lcom/wn/blackrussia/game/ui/donate/BrDonate;Landroid/view/View;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 5,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+                "name": "closeDialog",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+          "method": "openGift",
+          "prototype": "()V",
+          "jsonKeySites": [
+            {
+              "word": 8,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 5,
+              "basicBlockOnly": true,
+              "literalValue": {
+                "type": "int",
+                "value": 4,
+                "word": 7
+              },
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 22,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+                "name": "sendPacket",
+                "prototype": "(ILjava/lang/String;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+          "method": "receivePacket",
+          "prototype": "(ILjava/lang/String;)V",
+          "jsonKeySites": [
+            {
+              "word": 57,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;I)I",
+              "key": "t",
+              "keyLiteralWord": 55,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 116,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "coins",
+              "keyLiteralWord": 114,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 75,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/blackpass/BrBlackPass;",
+                "name": "onBlackPassPacket",
+                "prototype": "(Lorg/json/JSONObject;)V"
+              }
+            },
+            {
+              "word_offset": 99,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+                "name": "destroy",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+          "method": "requestDeposit",
+          "prototype": "(I)V",
+          "jsonKeySites": [
+            {
+              "word": 8,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 5,
+              "basicBlockOnly": true,
+              "literalValue": {
+                "type": "int",
+                "value": 2,
+                "word": 7
+              },
+              "direction": "write"
+            },
+            {
+              "word": 14,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "amount",
+              "keyLiteralWord": 12,
+              "basicBlockOnly": true,
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 28,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+                "name": "sendPacket",
+                "prototype": "(ILjava/lang/String;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+          "method": "requestQuote",
+          "prototype": "(I)V",
+          "jsonKeySites": [
+            {
+              "word": 8,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 5,
+              "basicBlockOnly": true,
+              "literalValue": {
+                "type": "int",
+                "value": 6,
+                "word": 7
+              },
+              "direction": "write"
+            },
+            {
+              "word": 14,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "amount",
+              "keyLiteralWord": 12,
+              "basicBlockOnly": true,
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 28,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+                "name": "sendPacket",
+                "prototype": "(ILjava/lang/String;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+          "method": "sendBlackPass",
+          "prototype": "(Lorg/json/JSONObject;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 15,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+                "name": "sendPacket",
+                "prototype": "(ILjava/lang/String;)V"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "UIID": 25,
+      "registeredClass": "Lcom/wn/blackrussia/game/ui/BrPlayersList;",
+      "familyClassCount": 11,
+      "methods": [
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrPlayersList;",
+          "method": "closeWindow",
+          "prototype": "()V",
+          "jsonKeySites": [
+            {
+              "word": 8,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 5,
+              "basicBlockOnly": true,
+              "literalValue": {
+                "type": "int",
+                "value": 2,
+                "word": 7
+              },
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 22,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/BrPlayersList;",
+                "name": "sendPacket",
+                "prototype": "(ILjava/lang/String;)V"
+              }
+            },
+            {
+              "word_offset": 25,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/BrPlayersList;",
+                "name": "destroy",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrPlayersList;",
+          "method": "initUI$lambda$2",
+          "prototype": "(Lcom/wn/blackrussia/game/ui/BrPlayersList;Landroid/view/View;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 5,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/BrPlayersList;",
+                "name": "closeWindow",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrPlayersList;",
+          "method": "requestData",
+          "prototype": "()V",
+          "jsonKeySites": [
+            {
+              "word": 8,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 5,
+              "basicBlockOnly": true,
+              "literalValue": {
+                "type": "int",
+                "value": 1,
+                "word": 7
+              },
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 22,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/BrPlayersList;",
+                "name": "sendPacket",
+                "prototype": "(ILjava/lang/String;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrPlayersList;",
+          "method": "destroy",
+          "prototype": "()V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 17,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+                "name": "destroy",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrPlayersList;",
+          "method": "receivePacket",
+          "prototype": "(ILjava/lang/String;)V",
+          "jsonKeySites": [
+            {
+              "word": 55,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "t",
+              "keyLiteralWord": 53,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 65,
+              "operation": "optJSONArray",
+              "prototype": "(Ljava/lang/String;)Lorg/json/JSONArray;",
+              "key": "data",
+              "keyLiteralWord": 63,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 99,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "id",
+              "keyLiteralWord": 97,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 105,
+              "operation": "optString",
+              "prototype": "(Ljava/lang/String;)Ljava/lang/String;",
+              "key": "nick",
+              "keyLiteralWord": 103,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 116,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "level",
+              "keyLiteralWord": 114,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 122,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "ping",
+              "keyLiteralWord": 120,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            }
+          ],
+          "relevantCallReferences": []
+        }
+      ]
+    },
+    {
+      "UIID": 27,
+      "registeredClass": "Lcom/wn/blackrussia/game/ui/BrRadialMenuForCar;",
+      "familyClassCount": 9,
+      "methods": [
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrRadialMenuForCar;",
+          "method": "initUI",
+          "prototype": "()V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 472,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/BrRadialMenuForCar;",
+                "name": "send",
+                "prototype": "(I)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrRadialMenuForCar;",
+          "method": "initUI$lambda$1",
+          "prototype": "(Lcom/wn/blackrussia/game/ui/BrRadialMenuForCar;Landroid/view/View;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 19,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/BrRadialMenuForCar;",
+                "name": "send",
+                "prototype": "(I)V"
+              }
+            },
+            {
+              "word_offset": 22,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/BrRadialMenuForCar;",
+                "name": "destroy",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrRadialMenuForCar;",
+          "method": "register$lambda$5",
+          "prototype": "(Lcom/wn/blackrussia/game/ui/BrRadialMenuForCar;ILandroid/view/View;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 18,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/BrRadialMenuForCar;",
+                "name": "send",
+                "prototype": "(I)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrRadialMenuForCar;",
+          "method": "send",
+          "prototype": "(I)V",
+          "jsonKeySites": [
+            {
+              "word": 7,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 5,
+              "basicBlockOnly": true,
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 21,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/BrRadialMenuForCar;",
+                "name": "sendPacket",
+                "prototype": "(ILjava/lang/String;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/BrRadialMenuForCar;",
+          "method": "receivePacket",
+          "prototype": "(ILjava/lang/String;)V",
+          "jsonKeySites": [
+            {
+              "word": 55,
+              "operation": "optJSONArray",
+              "prototype": "(Ljava/lang/String;)Lorg/json/JSONArray;",
+              "key": "s",
+              "keyLiteralWord": 53,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 127,
+              "operation": "has",
+              "prototype": "(Ljava/lang/String;)Z",
+              "key": "t",
+              "keyLiteralWord": 125,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            }
+          ],
+          "relevantCallReferences": []
+        }
+      ]
+    },
+    {
+      "UIID": 28,
+      "registeredClass": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+      "familyClassCount": 18,
+      "methods": [
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "$r8$lambda$MLsSGZMOLMdni7c5FmYFMlylkt4",
+          "prototype": "(Lcom/wn/blackrussia/game/ui/tuning/BrTuning;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 0,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "onPacketIncoming$lambda$6",
+                "prototype": "(Lcom/wn/blackrussia/game/ui/tuning/BrTuning;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "applyStartState",
+          "prototype": "(Lorg/json/JSONObject;)V",
+          "jsonKeySites": [
+            {
+              "word": 4,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "w",
+              "keyLiteralWord": 2,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 58,
+              "operation": "optString",
+              "prototype": "(Ljava/lang/String;)Ljava/lang/String;",
+              "key": "n",
+              "keyLiteralWord": 56,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 81,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "m",
+              "keyLiteralWord": 79,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 95,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "a",
+              "keyLiteralWord": 93,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 106,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "j",
+              "keyLiteralWord": 104,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 114,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "s",
+              "keyLiteralWord": 112,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 145,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "applyStartState$lambda$4",
+          "prototype": "(Lcom/wn/blackrussia/game/ui/tuning/BrTuning;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 7,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            },
+            {
+              "word_offset": 12,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            },
+            {
+              "word_offset": 17,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "clearStatusForAllMenu",
+          "prototype": "()V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 2,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "lambda$1$lambda$0",
+          "prototype": "(Lcom/wn/blackrussia/game/ui/tuning/BrTuning;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 5,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "destroy",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "lambda$3$lambda$2",
+          "prototype": "(Lcom/wn/blackrussia/game/ui/tuning/BrTuning;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 11,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "onPacketIncoming",
+          "prototype": "(Lorg/json/JSONObject;)V",
+          "jsonKeySites": [
+            {
+              "word": 2,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "t",
+              "keyLiteralWord": 0,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 8,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "s",
+              "keyLiteralWord": 6,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            },
+            {
+              "word": 355,
+              "operation": "optString",
+              "prototype": "(Ljava/lang/String;)Ljava/lang/String;",
+              "key": "v",
+              "keyLiteralWord": 353,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 49,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            },
+            {
+              "word_offset": 52,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            },
+            {
+              "word_offset": 232,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            },
+            {
+              "word_offset": 293,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            },
+            {
+              "word_offset": 385,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            },
+            {
+              "word_offset": 420,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            },
+            {
+              "word_offset": 423,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "onResetDetails$lambda$10",
+          "prototype": "(Lcom/wn/blackrussia/game/ui/tuning/BrTuning;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 7,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            },
+            {
+              "word_offset": 12,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "onResetDetails$lambda$11",
+          "prototype": "(Lcom/wn/blackrussia/game/ui/tuning/BrTuning;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 7,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "onResetDetails$lambda$12",
+          "prototype": "(Lcom/wn/blackrussia/game/ui/tuning/BrTuning;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 7,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "onResetDetails$lambda$13",
+          "prototype": "(Lcom/wn/blackrussia/game/ui/tuning/BrTuning;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 7,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            },
+            {
+              "word_offset": 12,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "readAllCollapse",
+          "prototype": "(Lorg/json/JSONObject;)V",
+          "jsonKeySites": [
+            {
+              "word": 2,
+              "operation": "optJSONArray",
+              "prototype": "(Ljava/lang/String;)Lorg/json/JSONArray;",
+              "key": "u",
+              "keyLiteralWord": 0,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            }
+          ],
+          "relevantCallReferences": []
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "readAllColors",
+          "prototype": "(Lorg/json/JSONObject;)V",
+          "jsonKeySites": [
+            {
+              "word": 2,
+              "operation": "optJSONArray",
+              "prototype": "(Ljava/lang/String;)Lorg/json/JSONArray;",
+              "key": "a",
+              "keyLiteralWord": 0,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            }
+          ],
+          "relevantCallReferences": []
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "readDetailId",
+          "prototype": "(Lorg/json/JSONObject;)V",
+          "jsonKeySites": [
+            {
+              "word": 3,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;I)I",
+              "key": "p",
+              "keyLiteralWord": 0,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            }
+          ],
+          "relevantCallReferences": []
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "readDetailsList",
+          "prototype": "(Lorg/json/JSONObject;)V",
+          "jsonKeySites": [
+            {
+              "word": 2,
+              "operation": "optJSONArray",
+              "prototype": "(Ljava/lang/String;)Lorg/json/JSONArray;",
+              "key": "k",
+              "keyLiteralWord": 0,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            }
+          ],
+          "relevantCallReferences": []
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "readOldInstallDetailId",
+          "prototype": "(Lorg/json/JSONObject;)V",
+          "jsonKeySites": [
+            {
+              "word": 3,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;I)I",
+              "key": "r",
+              "keyLiteralWord": 0,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            }
+          ],
+          "relevantCallReferences": []
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "readStatusDetails",
+          "prototype": "(Lorg/json/JSONObject;)V",
+          "jsonKeySites": [
+            {
+              "word": 2,
+              "operation": "optJSONArray",
+              "prototype": "(Ljava/lang/String;)Lorg/json/JSONArray;",
+              "key": "d",
+              "keyLiteralWord": 0,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            }
+          ],
+          "relevantCallReferences": []
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "send",
+          "prototype": "(Lorg/json/JSONObject;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 10,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendPacket",
+                "prototype": "(ILjava/lang/String;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "updateValueMoney",
+          "prototype": "(Lorg/json/JSONObject;)V",
+          "jsonKeySites": [
+            {
+              "word": 2,
+              "operation": "optInt",
+              "prototype": "(Ljava/lang/String;)I",
+              "key": "m",
+              "keyLiteralWord": 0,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            }
+          ],
+          "relevantCallReferences": []
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "destroy",
+          "prototype": "()V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 4,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            },
+            {
+              "word_offset": 7,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+                "name": "destroy",
+                "prototype": "()V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "listenerLayout",
+          "prototype": "(I)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 351,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            },
+            {
+              "word_offset": 372,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendAction",
+                "prototype": "(I)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "onSubmenuItemClick",
+          "prototype": "(ILandroid/view/View;)V",
+          "jsonKeySites": [],
+          "relevantCallReferences": [
+            {
+              "word_offset": 59,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "sendSelector",
+                "prototype": "(II)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "receivePacket",
+          "prototype": "(ILjava/lang/String;)V",
+          "jsonKeySites": [
+            {
+              "word": 45,
+              "operation": "has",
+              "prototype": "(Ljava/lang/String;)Z",
+              "key": "t",
+              "keyLiteralWord": 43,
+              "basicBlockOnly": true,
+              "direction": "read-or-test"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 55,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "onPacketIncoming",
+                "prototype": "(Lorg/json/JSONObject;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "sendAction",
+          "prototype": "(I)V",
+          "jsonKeySites": [
+            {
+              "word": 7,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 5,
+              "basicBlockOnly": true,
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 16,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "send",
+                "prototype": "(Lorg/json/JSONObject;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "sendColorPreview",
+          "prototype": "(ILjava/lang/String;)V",
+          "jsonKeySites": [
+            {
+              "word": 12,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 10,
+              "basicBlockOnly": true,
+              "direction": "write"
+            },
+            {
+              "word": 18,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;",
+              "key": "co",
+              "keyLiteralWord": 16,
+              "basicBlockOnly": true,
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 27,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "send",
+                "prototype": "(Lorg/json/JSONObject;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "sendColorWithSelector",
+          "prototype": "(ILjava/lang/String;I)V",
+          "jsonKeySites": [
+            {
+              "word": 12,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 10,
+              "basicBlockOnly": true,
+              "direction": "write"
+            },
+            {
+              "word": 18,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;",
+              "key": "d",
+              "keyLiteralWord": 16,
+              "basicBlockOnly": true,
+              "direction": "write"
+            },
+            {
+              "word": 24,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "m",
+              "keyLiteralWord": 22,
+              "basicBlockOnly": true,
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 33,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "send",
+                "prototype": "(Lorg/json/JSONObject;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "sendColorWithTransparency",
+          "prototype": "(ILjava/lang/String;II)V",
+          "jsonKeySites": [
+            {
+              "word": 12,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 10,
+              "basicBlockOnly": true,
+              "direction": "write"
+            },
+            {
+              "word": 18,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;",
+              "key": "d",
+              "keyLiteralWord": 16,
+              "basicBlockOnly": true,
+              "direction": "write"
+            },
+            {
+              "word": 24,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "h",
+              "keyLiteralWord": 22,
+              "basicBlockOnly": true,
+              "direction": "write"
+            },
+            {
+              "word": 30,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "m",
+              "keyLiteralWord": 28,
+              "basicBlockOnly": true,
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 39,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "send",
+                "prototype": "(Lorg/json/JSONObject;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "sendDetailOrCollapse",
+          "prototype": "(II)V",
+          "jsonKeySites": [
+            {
+              "word": 7,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 5,
+              "basicBlockOnly": true,
+              "direction": "write"
+            },
+            {
+              "word": 13,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "d",
+              "keyLiteralWord": 11,
+              "basicBlockOnly": true,
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 22,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "send",
+                "prototype": "(Lorg/json/JSONObject;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "sendIntegerData",
+          "prototype": "(II)V",
+          "jsonKeySites": [
+            {
+              "word": 7,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 5,
+              "basicBlockOnly": true,
+              "direction": "write"
+            },
+            {
+              "word": 13,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "d",
+              "keyLiteralWord": 11,
+              "basicBlockOnly": true,
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 22,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "send",
+                "prototype": "(Lorg/json/JSONObject;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "sendIntegerDataWithSelector",
+          "prototype": "(III)V",
+          "jsonKeySites": [
+            {
+              "word": 7,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 5,
+              "basicBlockOnly": true,
+              "direction": "write"
+            },
+            {
+              "word": 13,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "d",
+              "keyLiteralWord": 11,
+              "basicBlockOnly": true,
+              "direction": "write"
+            },
+            {
+              "word": 19,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "m",
+              "keyLiteralWord": 17,
+              "basicBlockOnly": true,
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 28,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "send",
+                "prototype": "(Lorg/json/JSONObject;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "sendResetDetails",
+          "prototype": "(III)V",
+          "jsonKeySites": [
+            {
+              "word": 7,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 5,
+              "basicBlockOnly": true,
+              "direction": "write"
+            },
+            {
+              "word": 13,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "m",
+              "keyLiteralWord": 11,
+              "basicBlockOnly": true,
+              "direction": "write"
+            },
+            {
+              "word": 19,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "mt",
+              "keyLiteralWord": 17,
+              "basicBlockOnly": true,
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 28,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "send",
+                "prototype": "(Lorg/json/JSONObject;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "sendSelector",
+          "prototype": "(II)V",
+          "jsonKeySites": [
+            {
+              "word": 7,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 5,
+              "basicBlockOnly": true,
+              "direction": "write"
+            },
+            {
+              "word": 13,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "s",
+              "keyLiteralWord": 11,
+              "basicBlockOnly": true,
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 22,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "send",
+                "prototype": "(Lorg/json/JSONObject;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "sendSound",
+          "prototype": "(II)V",
+          "jsonKeySites": [
+            {
+              "word": 7,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 5,
+              "basicBlockOnly": true,
+              "direction": "write"
+            },
+            {
+              "word": 13,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "h",
+              "keyLiteralWord": 11,
+              "basicBlockOnly": true,
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 22,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "send",
+                "prototype": "(Lorg/json/JSONObject;)V"
+              }
+            }
+          ]
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+          "method": "sendVinyl",
+          "prototype": "(ILjava/lang/String;)V",
+          "jsonKeySites": [
+            {
+              "word": 12,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;I)Lorg/json/JSONObject;",
+              "key": "t",
+              "keyLiteralWord": 10,
+              "basicBlockOnly": true,
+              "direction": "write"
+            },
+            {
+              "word": 18,
+              "operation": "put",
+              "prototype": "(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;",
+              "key": "v",
+              "keyLiteralWord": 16,
+              "basicBlockOnly": true,
+              "direction": "write"
+            }
+          ],
+          "relevantCallReferences": [
+            {
+              "word_offset": 27,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+                "name": "send",
+                "prototype": "(Lorg/json/JSONObject;)V"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceBinding": {
+    "script": {
+      "path": "work/engine-morning-20261209/study/ui/inventory_gui_payloads.py",
+      "bytes": 2883,
+      "sha256": "420872871cd2f5d6ea098b2b9668c101b0f1fbb688719793b98865923b2c0d23"
+    },
+    "DEXParser": {
+      "path": "work/unified-launch-20261206/client/backend/dex.py",
+      "bytes": 5705,
+      "sha256": "b7d617180ef291acff263614dd5db80ff4f894183d6f9160aec2a40992622d24"
+    },
+    "boundedKeySiteAnalysis": {
+      "path": "work/full-donor-20261207/interface/audit_factory_flows.py",
+      "bytes": 8863,
+      "sha256": "267303140f95b85a4a019f1d2ac0b3fb17a1079d7de98c88a6c32db8a93be6cf"
+    },
+    "currentRegistry": {
+      "path": "work/engine-morning-20261209/study/ui/gui-registry-provenance.json",
+      "bytes": 3401,
+      "sha256": "61828afa5ad5618e996b57fdcd8125178767950ef8564d7e34c052ebea73f76c"
+    }
+  },
+  "limits": [
+    "No DEX/native/game executed. No packet emitted, purchase, auth or state-changing action.",
+    "JSON writes are not necessarily network sends; reads are not necessarily receive handlers. Method/call context is retained.",
+    "Only literal keys proven within one straight-line basic block are listed; dynamic keys, branches and other helper classes can be missed.",
+    "This is not a complete schema or proof of server-side authorization/feature compatibility."
+  ]
+}

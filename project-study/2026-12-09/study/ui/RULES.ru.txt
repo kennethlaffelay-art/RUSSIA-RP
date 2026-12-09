@@ -1,0 +1,286 @@
+RUSSIA RP: правила работы с Android-клиентом и интерфейсами
+Исследование 9 декабря 2026. Срез — опубликованный APK 2.4.3, code97.
+
+1. Что сейчас является клиентом
+
+Фактически проверено в APK: Android applicationId/package — com.russiarp.client,
+minSdk26, targetSdk36, application — blackrussia.online.MirageApplication.
+Лаунчер — com.russiarp.unified.LauncherActivity. Игровая Activity —
+com.russiarp.render.RenderGameActivity, наследующая
+com.wn.blackrussia.game.Multiplayer → Game → WarMedia.
+
+Это SA/CRMP runtime с сохранёнными Game/multiplayer и донорскими Java-классами.
+Наличие исходников reVC в другой папке не превращает этот runtime в Vice City
+и не доказывает совместимость сетевого протокола или SA-кэша с reVC.
+README первого unified-launch описывает другой исторический пакет moshud.
+Для текущего изменения сначала читать APK/прикреплённые build receipts.
+
+Три разных пространства имён — нормальная часть этой сборки:
+  • Android package: com.russiarp.client;
+  • compiled resources.arsc package: com.russiarp.hudx, id0x7f;
+  • большинство исходных игровых JNI-классов: com.wn.blackrussia.game.*.
+Их нельзя заменять одним новым названием при ребрендинге.
+Класс, его superclass, JNI-дескриптор, ресурсный ID и подпись APK — разные
+контракты. Декоративное название приложения не меняет ни один из них.
+Свежие измерения: apk-inventory.json и resource-packages.json.
+
+2. Где править код и откуда это известно
+
+Текущий classes15.dex SHA72e0f1ae… связан с client-patch/cachegate-patch-report:
+14 исходных Java-файлов resource-import совпали с хешами реально собранной
+базы; пятнадцатый — текущий CacheGate из engine-upgrade/assets/client-patch.
+Полные пути и SHA находятся в source-provenance.json. Рабочие каталоги
+unified-launch/launcher-quality — исторические версии; их нельзя копировать
+поверх современного Java-слоя целиком.
+
+classes3.dex отличается от старого 2.2.0: в EntitySnaps.load добавлен узкий
+префикс CatalogImages. Сохранены 7677 определения классов/поля/super/signatures;
+историческая full-smali проверка говорит об одном изменённом методе.
+Дополнительно сейчас сверены ссылки 19 методов протокола и инструкционная
+структура трёх методов GUI-фабрики с нормализацией constant-pool индексов.
+13 остальных старых DEX побайтно совпали с исходным protocol proof.
+Это подтверждает статическую преемственность, а не запуск этих методов.
+
+Нельзя удалять определения донорского класса из DEX и надеяться на другой DEX
+с таким же FQCN: duplicate/replaced class, verifier и ранняя class initialization
+могут изменить поведение. Сначала полный class/field/method/native API diff,
+затем ART-проверка и реальный lifecycle. Пересборка D8 меняет индексы пулов;
+сравнивать только сырые номера invoke недостаточно.
+
+3. Цепочка запуска и состояние приложения
+
+Launcher делает подготовку в отдельном worker. BackendBridge проверяет
+канонический Settings.GAME_PATH с последним компонентом RMLT, профиль,
+PlateAssets и INI; ник проверяется отдельно. Имя/host/port записываются через
+сохранённый ini4j Wini, ник — также через исходный Preferences.setNick.
+Конечный Intent на RenderGameActivity отправляется в UI thread.
+Class.forName(..., false, loader) не должен преждевременно запускать Game JNI
+на потоке подготовки. Нельзя возвращать старый MainActivity/updater flow,
+который обходит новую проверку или ремонтирует другой каталог.
+
+В Game.<clinit> статически видны ShadowHook.init и loadLibrary вызовы с именами
+ImmEmulatorJ, Game, bass, multiplayer. Это инвентарь ветвей DEX, не обещание
+безусловной загрузки всех библиотек на каждой архитектуре. По Java-модели
+суперкласс инициализируется перед подклассом; onCreate подкласса не означает
+«до загрузки Game.so». В своём onCreate RenderGameActivity загружает собственный
+renderer, пробует scene bridge и лишь затем вызывает Multiplayer.onCreate.
+
+Сохранять super.onCreate/onPause/onResume/onDestroy и контракт makeCurrent/
+swapBuffers/cleanupEGL. Launcher защищает фоновые callbacks поколением
+PreparationJob и флагом destroyed; простой Future.cancel не заменяет проверку
+владельца результата и восстановление незавершённой активации файлов.
+Смена экрана, поворот, пауза, уничтожение Activity и смерть процесса — разные
+события. Нельзя хранить единственную Activity навсегда в static поле.
+
+4. Потоки Java/JNI/GL
+
+Android View/Dialogs изменять в main thread. Тяжёлые IO/хеширование/декодирование
+выполнять в worker с ограниченной очередью; при возврате проверять поколение,
+актуальный экран/модель и состояние Activity. Так сделаны DialogController и
+CatalogImages. JNI callback может прийти не из main thread.
+
+JNIEnv принадлежит текущему потоку; между потоками передаётся JavaVM, а не
+чужой JNIEnv. Native-created поток получает свой JNIEnv через attach/GetEnv
+и отсоединяется при завершении. Local JNI reference не является долгоживущей
+межпоточной ссылкой; для такого владения нужен корректный global reference.
+Сохранять точные типы: например, toggleDrawing2dStuff принимает java.lang.Boolean,
+а не primitive boolean. NativeGui.Companion.nativeSendPacket — отдельная
+декларация от Multiplayer.sendJsonData.
+
+Наличие загруженной SO не создаёт EGLContext. GL-объекты создавать/обновлять/
+удалять в потоке с подходящим текущим контекстом. Нельзя делать glDelete*
+из Android onDestroy только потому, что там завершается Activity.
+Текущий adapter использует session token плюс наблюдаемый EGL handle;
+requestShutdown — сигнал, не разрешение удалять ресурсы на чужом потоке.
+Потеря window surface не равна потере context. Старое числовое имя текстуры
+после context reset может принадлежать новому объекту.
+
+GLSurfaceView.queueEvent в Android-доках иллюстрирует передачу на GL thread,
+но наш донор использует собственный EGL lifecycle: нельзя вставить этот API,
+не имея соответствующего GLSurfaceView/renderer.
+
+5. Не смешивать разные способы интерфейса
+
+Лаунчер — свой Android View/Canvas и assets/unified UI. SourceViewport строит
+отображение дизайна 1920×1080 в safe area окна с cutout/system bar insets.
+Соседние контролы и картинка должны пользоваться одним преобразованием;
+видимая кнопка и её touch region не должны рассчитываться разными шкалами.
+
+Классический диалог — Pawn ShowPlayerDialog → native RPC → исходный
+Multiplayer.showDialog; наш RenderGameActivity может перехватить строго
+разрешённые ID через RussiaDialogController. Дизайн меняется в Java,
+серверные правила и Dialog ID остаются серверными.
+
+TextDraw — другой native-путь и другая система координат/шрифтов/спрайтов.
+Не использовать для него координаты launcher 1920×1080. Документация open.mp
+описывает baseline 640×480 для TextDrawTextSize; точное масштабирование нашего
+mobile fork требует отдельного подтверждения. Clickable area задаётся TextSize,
+а selectable устанавливается до show. PlayerTextDraw и global TextDraw имеют
+разные ID/владельцев/уничтожение. Показ новой Java-кнопки не создаёт серверный
+TextDraw и не регистрирует OnPlayerClickPlayerTextDraw.
+
+Modern NativeGui — Kotlin/Java фабрика GUIManager и пакет254. Старые donor
+BrDialog-классы с packet251 — другой интерфейс. Статический registry текущего
+DEX содержит только ID0 HUD,1 server chooser,2 dialog menu,3 spawn,22 donate,
+25 players list,27 car radial,28 tuning. Legacy brguifix factory возвращает null.
+Файлы ресурсов или класс, найденный в donor APK, сами по себе не регистрируют
+новую страницу. ID35 в серверных defines не доказывает наличие factory35;
+текущий Black Pass отправляется через donate GUI22.
+
+ID разных подсистем не взаимозаменяемы: modern UI ID2 — dialog menu,
+classic Dialog ID2 — исходная авторизация/регистрация; TextDraw ID и model ID
+имеют собственные пространства. Каждый контракт должен указывать тип ID.
+
+Native ImGui/RenderWare HUD и Android Views — разные слои. Обновить drawable
+не значит изменить native TXD/texdb font или ImGui texture. Mini App в Telegram
+тоже отдельный HTTP/web UI, не замена игровому JNI/RPC пути; здесь его данные
+и привязка аккаунтов не проверялись.
+
+6. Точные wire/encoding контракты текущего клиента
+
+Пакет254: u8 packet, u32LE uiId, i32LE actionId, u32LE byteLength, затем bytes.
+Заголовок13байт/104бита. Нынешний адаптер использует uiId в диапазоне0…255,
+хотя поле на проводе32бит. Не менять ширину поля на u8 при переносе donor кода.
+
+На исходящем из клиента NativeGui String JNI выдаёт Modified UTF-8 bytes.
+Multiplayer.sendJsonData(I[B)V передаёт ровно заданный Java byte[] и action0.
+Установлены реальные отправки action0 и action-5; -5 закрывает UI и не должен
+запускать игровую покупку/бизнес-операцию. Фикстура с action1/2 доказывает лишь
+framing, если нет отдельного доказательства настоящего игрового действия.
+
+В обратном направлении server→client254 native GUIManager уже преобразует
+CP1251 payload через cp1251_to_utf8 до receiveUiPacket(IILjava/lang/String;)V.
+Нельзя симметрично перекодировать весь серверный JSON в UTF-8: получится
+повторная конверсия и испорченная кириллица. ASCII selectors вроде t/s совпадают;
+Unicode/emoji/NUL нельзя считать взаимозаменяемыми по обоим направлениям.
+До изменения кодека нужны отдельные byte fixtures каждого направления.
+
+Текущий серверный brgui: длина<2048, объект JSON в корне, depth<=12; остаток
+пакета должен точно совпадать с объявленной длиной. Декодер восстанавливает
+курсор BitStream при приёме и отказе. Wire-данные не выдают права: авторизация,
+сессия меню, владелец, баланс и допустимость действия проверяются на сервере.
+
+Классический Dialog RPC62 — другой протокол. Java JNI signature:
+sendDialogResponse(buttonId, dialogId, listItem, windows-1251 byte[]).
+В RPC порядок полей иной: u16 dialogId,u8 buttonId,u16 listItem,u8 length,bytes.
+Нужен non-null byte[], без embedded NUL, максимум255байт по изученному native.
+Для list/tablist выбранная подпись строки не отправляется как inputtext:
+выбор передаётся listItem, скрытый EditText у списка остаётся пустым.
+Для INPUT/PASSWORD cancel может нести текущий текст; не затирать его без
+проверки текущего серверного обработчика. Общие лимиты open.mp и фактические
+лимиты данного JNI различаются; пользоваться пересечением реальных ограничений.
+
+7. Наши исходные диалоги и каталог
+
+DialogModel разрешает стили0…5, но source-owned оформление применяется только
+к IDs29/30/69/70,365…384,29910…29919,29920/29921,30400…30406.
+Auth IDs1/2 и inventory29560 остаются оригинальными независимо от подписи/стиля.
+Перед расширением allowlist найти OnDialogResponse и реальную server state
+machine для каждого ID, зафиксировать cancel/confirm/list semantics.
+Для read-only29918/29921 можно подтверждать таблицу без выбора строки.
+generation+AtomicBoolean не допускают повторный ответ устаревшего окна;
+закрытие/замена окна сами по себе не отправляют действие.
+
+CatalogImages — локальная иллюстрация существующей плитки, не новый магазин.
+Префикс EntitySnaps.load работает только для ImageView0x7f09011e, известной
+камеры snapshot и точного типа/model ID. Tag0x7f090417 и уникальный token
+защищают от записи старой картинки в переиспользованную плитку.
+Сейчас отображено21 skin и22 car ID; остальные идут в исходный native fallback.
+UI snapshot type1/2 не надо приравнивать к произвольному server DONATE_TYPE enum.
+Не использовать stock GTA названия вместо фактических cache model replacements.
+Пределы: декодированная грань<=512, source<=4Mпикселей, bitmap cache8MiB,
+один worker и очередь24. Добавление картинок требует новой identity map и
+проверки placeholder/fallback/stale callback; цены/баланс по картинке не менять.
+
+8. Ресурсы, APK и обновление
+
+resources.arsc имеет SHA0e83ef3553e94e258c53800abbb756f26ea72b239a770e7172d351f13d2f92a1.
+Ресурсные IDs встроены в старые DEX и UI templates. Замена всего resources.arsc
+из другого APK опасна даже при совпадающих именах drawable/XML. Сначала
+semantic/resource-ID diff, затем проверка ссылок всех сохранённых DEX.
+getIdentifier с com.russiarp.client может вернуть0, если таблица принадлежит
+com.russiarp.hudx. Исторический ART resource probe подтвердил qualified lookup;
+свежий проход подтвердил package header и точный SHA таблицы.
+
+APK подписывается после zipalign; изменение его содержимого после подписи
+нарушает проверку. Для обычного обновления нужны прежняя package identity,
+совместимая signing identity/lineage и корректный versionCode. Новый случайный
+ключ не является способом починить update старого установленного приложения.
+Приватные ключи/пароли не должны попасть в source, donor pack или GitHub.
+Сохранённый сертификат нашей цепи:464b211cf1e45291464d5cc8454a0e322e615b62744c47bf2a6cf533aa362939.
+
+В текущем APK15DEX и21SO. Все ARM64 PT_LOAD имеют align>=16KiB. Четыре
+ARM32 legacySO имеют4KiB: ImmEmulatorJ,bass_ssl,multiplayer,shadowhook.
+Это измерение архитектур, не установленный сбой ARM64. Zip entry alignment,
+ELF p_align, native page-size assumptions и фактический Android launch —
+отдельные проверки. Успешный zipalign и три собственных JNI-экспорта не
+сертифицируют все сторонние SO и весь runtime на 16KiB устройстве.
+
+9. Папка Wake и интерфейс доступа к данным
+
+SAF выдаёт content URI, а не обычный путь для C++ fopen. Выбор папки Wake
+используется как read-only источник; подготовка копирует/проверяет нужные
+данные в настоящий GAME_PATH/RMLT. Строку content:// нельзя подставлять в
+native file path. Сохранять persistable read URI permission и обрабатывать
+его отзыв. На Android11+ есть ограничения выбора корней/Android/data/obb;
+предложенный initial URI не гарантирует, что picker его разрешит.
+MANAGE_EXTERNAL_STORAGE для доступа native к RMLT — отдельный механизм.
+Разрешение этого экрана не доказывает, что выбранная Wake содержит нужный кэш.
+Работа с исходной Wake не должна удалять файлы игрока или его настройки.
+
+10. Практическая последовательность следующего изменения
+
+Сначала определить слой: launcher, classic dialog, TextDraw, NativeGui,
+native renderer или web Mini App. Зафиксировать package/UI-ID/JNI descriptor/
+resource ID/encoding/владельца состояния и происхождение исходников.
+Менять один необходимый контракт; при новом протоколе одновременно описать
+обе стороны, направление, ширины, порядок, length, encoding и версии.
+
+Перед сборкой: source pins, duplicate classes, superclass/method/native API
+diff, resource numeric IDs и namespace, правильная server schema/action policy.
+После сборки: APK manifest/version/cert, DEX+native+resource preserve allowlist,
+ABI/exports/DT_NEEDED/ELF+ZIP alignment. Затем ART/component UI tests и проверки
+жизненного цикла, stale callbacks, permissions, bounds и кодировок.
+После этого — физическое ARM-устройство: вход, auth, spawn, диалоги, cancel/back,
+кириллица, list selection, смена orientation/aspect/cutout, клавиатура,
+background/resume/context loss и отображение HUD во время рендера.
+
+Вызов System.loadLibrary или успешная компиляция не равны успешному Game launch.
+Java catch(LinkageError/RuntimeException) не перехватывает native SIGSEGV/SIGABRT.
+Существующий renderer adapter вставлен перед swapBuffers: это обработка GL-итога,
+а не доказанный world-only pass. Native HUD может входить в этот буфер;
+отдельные Android windows нельзя автоматически считать захваченными.
+World/before-HUD мост в 2.4.3 отключён. Глобальный postprocess может менять
+отрисованный в GL интерфейс, даже если его DEX и drawables побайтно сохранены.
+Новые world hooks требуют собственной проверки.
+
+11. Что здесь не подтверждено
+
+Не запускались APK/донорские SO, Android, Game или сервер. Телефон не подключался,
+нового AVD нет. Нет свежей проверки фактического игрового показа страниц,
+производительности, overlay ordering, process restart, сетевого login или
+сроков жизни настоящих shader/resources. Старые ART/UI/server proof отмечены
+как унаследованные; повторный анализ APK не расширяет их область.
+Отсутствие класса в восьми UI-фабриках не доказывает отсутствие иного стороннего
+механизма регистрации. Для нового GUI нужны полная схема и успешный lifecycle,
+а не наличие имени класса или compile-only stub.
+
+12. Первичные внешние источники, проверено9декабря2026
+
+[A1] Android JNI tips: https://developer.android.com/ndk/guides/jni-tips
+[A2] Android processes/threads: https://developer.android.com/guide/components/processes-and-threads
+[A3] Activity lifecycle: https://developer.android.com/guide/components/activities/activity-lifecycle
+[A4] GLSurfaceView.queueEvent: https://developer.android.com/reference/android/opengl/GLSurfaceView#queueEvent(java.lang.Runnable)
+[A5] SAF: https://developer.android.com/training/data-storage/shared/documents-files
+[A6] APK signing: https://developer.android.com/studio/publish/app-signing
+[A7] 16KiB native compatibility: https://developer.android.com/guide/practices/page-sizes
+[A8] Resource getIdentifier: https://developer.android.com/reference/android/content/res/Resources#getIdentifier(java.lang.String,java.lang.String,java.lang.String)
+[A9] Java class initialization: https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html#jls-12.4.1
+[S1] ShowPlayerDialog: https://open.mp/docs/scripting/functions/ShowPlayerDialog
+[S2] OnDialogResponse: https://open.mp/docs/scripting/callbacks/OnDialogResponse
+[S3] Limits: https://open.mp/docs/scripting/resources/limits
+[S4] TextDrawSetSelectable: https://open.mp/docs/scripting/functions/TextDrawSetSelectable
+[S5] TextDrawTextSize: https://open.mp/docs/scripting/functions/TextDrawTextSize
+
+Внешняя документация описывает Android и open.mp, а не сертифицирует наш fork.
+Текущая версия проекта определяется приложенными локальными хешами и receipts.
