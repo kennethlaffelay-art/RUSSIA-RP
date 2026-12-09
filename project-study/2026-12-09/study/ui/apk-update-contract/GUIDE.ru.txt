@@ -1,0 +1,178 @@
+Обновление APK и отдельные gates RUSSIA RP
+Исследование 9 декабря 2026 года. Никаких install / uninstall / ADB / phone действий.
+
+1. Точные три артефакта
+
+                     2.0.1 retained          2.4.3 full          2.4.3 compat
+Manifest package     com.russiarp.moshud     com.russiarp.client com.russiarp.client
+versionCode          82                      97                  97
+versionName          2.0.1                   2.4.3               2.4.3-compat
+minSdk / targetSdk   26 / 36                 26 / 36             26 / 36
+Native ABI folders   arm64-v8a, armeabi-v7a   те же               те же
+APK bytes            135 256 905             374 865 217         374 799 681
+
+Представленный публичный сертификат одинаков во всех трёх:
+SHA256 464b211cf1e45291464d5cc8454a0e322e615b62744c47bf2a6cf533aa362939.
+Сверять нужно fingerprint сертификата, а не только CN, имя keystore или файла.
+Хеш APK — другой показатель: он идентифицирует целые bytes конкретной сборки.
+
+Expected full APK hashes из существующих receipts:
+  2.0.1: 47c9af43635d909aeb085b56c5e81e85ea42dfef2e317b30e066030313b392eb
+  full:  b5c6f4ab04ee4e341cadcdb9c397a53315a3acdc10baf9f705470b56af1086ae
+  compat:34b1b59168d76be4f69ec1e708392e5935757f7452abbe5c6d58e0861401d066
+В этом проходе целые APK не хешировались. Fresh read ограничен manifest, ZIP
+directory metadata, EOCD и signing block / public certificate. Для signing metadata
+потребовалось 73 773 bytes на APK, без чтения тела ради digest / crypto verification.
+
+2. Что это означает для update identity
+
+Сохранённая 2.0.1 имеет другой applicationId. Даже с тем же сертификатом новый
+com.russiarp.client не является in-place update com.russiarp.moshud. Это отдельная
+установка; старый пакет может оставаться рядом. Имя RUSSIA RP под иконкой,
+resource namespace com.russiarp.hudx и JNI com.wn.blackrussia.game не заменяют
+manifest package при определении identity. Проверять package и versionCode.
+
+Для текущего com.russiarp.client full / compat имеют одинаковые identity, code
+и сертификат. Они занимают один package slot. versionName с суффиксом compat
+не делает сборку более новой для Android: versionCode остаётся 97. Следующие
+обычные релизы должны увеличивать code, сохраняя согласованную signing identity.
+Само совпадение этих полей ещё не подтверждает успех установки на устройстве.
+
+Публичный certificate reader нашёл v2 / v3 signer metadata и не нашёл v3
+proof-of-rotation attribute в этих трёх файлах. Наличие v3 само по себе не значит,
+что выполнена смена ключа. Для контролируемой ротации нужна валидная signing lineage
+с поддержкой соответствующих Android; новый произвольный ключ таким lineage
+не становится. Текущий ключ заново не создавался, private key / keystore не читались.
+
+При смене package не считать private files / preferences / persistable URI grants
+автоматически перенесёнными только из-за общего сертификата. CacheGate использует
+getFilesDir текущего приложения для journal; Launcher читает свои preferences.
+Общий RMLT может оставаться на shared storage, но это отдельный источник файлов,
+не перенос app-private state и не гарантия нового storage grant. Не запускать два
+installer writer одновременно. Удаление прежнего приложения не является частью
+этого исследования или автоматическим способом исправления установки.
+
+3. Какие подписи и static проверки уже есть
+
+Существующий independent qualification для обеих текущих APK привязан к точным
+expected hashes / sizes. Его official apksigner logs сообщают v2=true, v3=true,
+одного signer и указанный certificate fingerprint; v1 / v3.1 / v4=false в тех
+invocations. Логи zipalign заканчиваются Verification successful для 16 KiB check.
+Их собственные hashes и builder receipts заново сверены; apksigner не перезапускался.
+
+В fresh metadata reader полный crypto verifier не реализован: он не проверяет
+подпись protected payload и не replay-ит rotation chain. Неиспользованные trailing
+signed-data bytes записаны как length / hash и не объявлены дефектом APK.
+Авторитет для cryptographic validity текущих expected artifacts — существующие
+official tool receipts, а не чтение fingerprint одного сертификата.
+
+V2 поддерживается Android 7+, а minSdk этих APK — 26, Android 8+. Отсутствие v1
+в этих logs само по себе не создаёт противоречия объявленному minSdk. V4 / .idsig
+относится к отдельному streaming / incremental механизму и дополняет v2 / v3;
+старый .idsig нельзя считать универсальным условием обычной установки или
+подставлять к другим bytes APK. Не менять APK после подписи; alignment выполняют
+до signing, затем проверяют окончательный файл.
+SDK bounds внутри v3 signer record не подменяют minSdk приложения из Manifest.
+
+4. ABI, SDK и что означает compat
+
+Обе текущие сборки объявляют minSdk 26, targetSdk 36 и содержат native библиотеки
+только arm64-v8a / armeabi-v7a. minSdk ограничивает минимальную версию Android;
+targetSdk задаёт применимые platform behavior, а не поддерживаемую CPU архитектуру.
+Наличие ARM папки не доказывает native linker / hook / GLES runtime на каждом
+устройстве; x86 native build из названия compat не появляется.
+
+По current qualification full меняет две librrpshadows.so относительно 2.4.2;
+compat оставляет прежние native payloads. DEX, CacheGate, Game / MP и renderer
+payloads сохранены. Identity / SDK / ABI / signing gates full и compat совпадают;
+это варианты scene layer, а не отдельные package identities.
+
+Sealed actual ELF-header inventory full содержит 21 native library. Все ARM64
+LOAD headers имеют alignment >= 16 KiB; четыре ARMv7 библиотеки имеют 4 KiB.
+Zip alignment, ELF load alignment и отсутствие hardcoded page-size assumptions
+в коде — разные проверки. Static receipts не подтверждают настоящий Game frame
+на 16 KiB Android, все native dependencies/API на minSdk или driver behavior.
+Не выводить причину отказа установки из одной цифры alignment без install log.
+
+5. Разделять четыре результата
+
+Установка:
+  Android принимает конкретный APK / package version и завершает session.
+  Доказательство — system PackageInstaller result и установленная package identity.
+  CacheGate, Wake и игровой рендер ещё не выполняются.
+
+Launcher:
+  Открывается нужная установленная Activity / version. Разрешение install-from-source
+  у браузера / file manager отличается от доступа самого клиента к shared storage.
+
+Cache:
+  Запускается prepare, разрешены SAF source и direct-path RMLT destination,
+  совпадают current manifest PIN / 313 target hashes, завершается journal recovery.
+  Подробности — sealed study/cache/installer-recovery. Готовая папка / проценты
+  не заменяют package installation result и native Game test.
+
+Game:
+  После preflight и startActivity действительно загружаются Game / MP, проходит
+  bootstrap, появляются scene / server behavior. Signature verify или queued
+  Intent этого не доказывают.
+
+Исторический retained 2.0.1 receipt показывает успешную update installation в
+owned API 30 test environment и открытие launcher. Actual ABI был ARMv7 translation;
+preflight ShadowHook вернул 12, Multiplayer не запустился, Game frame не подтверждён.
+Это пример разных gates и отдельный тестовый результат. Он не объясняет прошлое
+«APK не установился» на телефоне пользователя и не доказывает native ARM64 run.
+Current 2.4.3 qualification прямо оставляет installation / native load / phone
+runtime unverified. В этом проходе такие тесты не выполнялись.
+
+6. Что сохранять при реальном отказе установки
+
+Нужны exact APK hash / size, manifest package / code / SDK, подпись, device SDK /
+поддерживаемые ABI и итоговый статус package installer с текстом. Если есть API
+session result: EXTRA_STATUS, EXTRA_STATUS_MESSAGE, при наличии OTHER_PACKAGE_NAME
+или STORAGE_PATH. Общее «приложение не установлено» недостаточно для root cause.
+
+Типовые категории Android PackageInstaller, а не диагноз конкретного устройства:
+  FAILURE_CONFLICT — конфликт с установленным пакетом / сертификатами / permissions;
+  FAILURE_INCOMPATIBLE — SDK / hardware / native ABI compatibility;
+  FAILURE_INVALID — повреждённый, неверно подписанный, несогласованный APK;
+  FAILURE_STORAGE — storage / недоступный volume / нехватка места;
+  FAILURE_BLOCKED — policy / verifier / другой blocker;
+  PENDING_USER_ACTION — требуется действие, это ещё не installation success.
+
+Не подменять такой статус логом ShadowHook, сообщением CacheGate или названием
+скачанного файла. Не выполнять uninstall / data clear ради предположения о подписи:
+app-private данные и grants имеют собственную ценность, а причина может быть иной.
+Никакие телефонные логи, разрешения или действия здесь не запрашивались.
+
+7. Release / update contract для дальнейшей сборки
+
+Фиксировать intended applicationId, versionCode, minSdk / targetSdk, ABI payloads,
+сертификат и полный output hash для каждого профиля. Проверить окончательный
+signed APK official verifier и alignment tools; отдельно сохранить install result,
+launcher/cache check и actual Game gate. Уже выпущенные receipts должны указывать,
+какие именно стадии выполнены и на каком artifact / Android context.
+
+Перед package rename нужен явный план сохранения состояния и доступа к shared
+RMLT / private journal; перед сменой signing key — отдельная проверенная signing
+lineage стратегия. В текущем scope никаких таких изменений и генерации ключа нет.
+
+8. Доказательства и первичные источники
+
+apk-identity-proof.json — свежие bounded manifest / signing-block metadata трёх APK.
+receipt-bindings.json — pinned existing builder / official tool / historical receipts.
+update-contract.json — компактный итог, точные границы и ссылки на прежние scope.
+HANDOFF.json — seal. Приватные ключи / passwords не нужны для этих read-only проверок.
+
+Первичные документы прочитаны 9 декабря 2026 года:
+https://developer.android.com/build/configure-app-module#set-application-id
+https://developer.android.com/studio/publish/app-signing
+https://developer.android.com/studio/publish/versioning
+https://developer.android.com/tools/apksigner
+https://source.android.com/docs/security/features/apksigning/v2
+https://source.android.com/docs/security/features/apksigning/v3
+https://source.android.com/docs/security/features/apksigning/v4
+https://developer.android.com/reference/android/content/pm/PackageInstaller
+https://developer.android.com/reference/android/content/pm/PackageManager#canRequestPackageInstalls()
+https://developer.android.com/ndk/guides/abis
+https://developer.android.com/guide/practices/page-sizes
+https://developer.android.com/training/data-storage/app-specific

@@ -1,0 +1,166 @@
+АКСЕССУАРЫ И ATTACHED OBJECTS: КОНТРАКТЫ ID И ПРЕОБРАЗОВАНИЙ
+2026-12-09. Точный APK 2.4.3, configured server source SHA 70009a2b…
+Отдельное append-only исследование; исходники клиента, production и кэш не менялись.
+
+Основной результат: attachment slot, SAMP bone ID, native HAnim tag, hierarchy
+matrix index и GPU skin palette index — разные числа. Их нельзя переносить
+друг в друга напрямую. Native tag сначала ищется через RpHAnimIDGetIndex;
+только полученный hierarchy index выбирает 64-byte bone matrix. Наличие 32 bones
+в SKIN не ограничивает допустимые native tags диапазоном 0..31.
+
+Все исполнения здесь — ограниченные CPU VM на точных native bytes. Реальные
+сетевые команды, RPC, сервер, игрок, Android, анимация, bone pose, gameplay,
+entity world update и GPU не исполнялись. Матрицы в transform probe заданы явно.
+Actual bone matrices, lifetime и alignment на физическом телефоне остаются UNKNOWN.
+Root CMatrix/skin leaf proof не повторялся и не расширялся до actual bone production.
+
+ID mapping, подтверждённый pure helper обеих ABI
+
+SAMP ID  API name                   Native HAnim tag
+1        Spine                     3
+2        Head                      5
+3        Left upper arm            22
+4        Right upper arm           32
+5        Left hand                 34
+6        Right hand                24
+7        Left thigh                41
+8        Right thigh               51
+9        Left foot                 43
+10       Right foot                53
+11       Right calf                52
+12       Left calf                 42
+13       Left forearm              33
+14       Right forearm             23
+15       Left clavicle             31
+16       Right clavicle            21
+17       Neck                      4
+18       Jaw                       8
+
+API names взяты из primary open.mp docs. Числа native tags получены из текущего
+GetInternalBoneIDFromSampID, а не исправлены по предположению о left/right.
+Не менять эту таблицу на основе схожих имён из другого SDK без native pose
+и protocol compatibility evidence. Слот SetPlayerAttachedObject — отдельно 0..9;
+это не bone ID, не model ID и не слот обычного object pool.
+
+Точный путь клиента
+
+ScrSetPlayerAttachedObject читает attachment info и передаёт его в
+CPlayerPed::AttachObject. Там применяется GetInternalBoneIDFromSampID.
+CPlayerPool::ProcessAttachedObjects имеет вызовы CPlayerPed::ProcessAttach.
+В ProcessAttach используются typed GetAnimHierarchyFromSkinClump и
+RpHAnimIDGetIndex. Typed MP ID wrapper на обеих ABI проверен до границы exact
+current Game accessor; actual Game accessor отдельно исполнил 18 valid searches
+по контролируемой таблице native tags. Returned indices относятся только к этой
+таблице-фикстуре, а не являются наблюдаемыми индексами игрока в памяти телефона.
+
+Отдельный CPlayerPed::GetBoneMatrix присутствует в MP и содержит raw Game offsets,
+которые отличаются от typed current accessor path. ProcessAttach его не вызывает.
+Поэтому один найденный старый SDK helper нельзя выдавать за текущий attachment
+path или текущий crash. Не заявляется, что helper вообще нигде в программе не
+может вызываться; просто активный выбранный ProcessAttach использует другой путь.
+
+Локальные offset/rotation/scale против world matrix
+
+Положительный post-lookup slice начинается после получения controlled valid
+hierarchy/index и до world setter. Он копирует заданную 64-byte bone matrix,
+затем настоящий ProjectMatrix вычисляет:
+
+  world position = bone.right * offsetX
+                 + bone.up    * offsetY
+                 + bone.at    * offsetZ
+                 + bone.position.
+
+Это локальный offset в базисе кости. Его нельзя прибавлять к world X/Y/Z без
+преобразования, когда кость повёрнута. В checked rotated-bone fixture local
+(2,3,4) при заданных right=(0,1,0), up=(-1,0,0), at=(0,0,1), position=(10,20,30)
+дал world position (7,22,34). Исходная bone matrix не изменялась.
+
+ProcessAttach записывает эту position до вызовов Euler rotation и scale.
+Ненулевые Euler inputs запрашиваются в порядке X → Y → Z, каждый с numeric
+combine selector 1. В finite slice Rotate — явно записывающая non-mutating
+граница. Поэтому подтверждены порядок/оси/переданные значения, а полная final
+orientation с ненулевыми углами НЕ объявляется проверенной. Не подменять эти
+границы готовой формулой quaternion/world rotation из другого движка.
+
+Настоящий MP RwMatrixScale отдельно умножает три basis vector на scaleX/Y/Z,
+сохраняя уже вычисленную position. Неравномерный scale имеет значение.
+Scale очищает bits 0,1,17 в flags word на byte 12; остальные проверенные fourth
+words на 28/44/60 остаются. Root matrix leaf сохраняет opaque words в своих
+функциях, но это не универсальный запрет изменения flags любой RW операцией.
+Матрица — четыре V3D groups с fourth words, а не произвольные 16 float values.
+
+Статически перед SetMatrix есть ещё guard: абсолютные x/y/z world translation
+должны быть меньше 10000 (literal 0x461c4000). При превышении обновление attachment
+пропускается. Это надо учитывать при будущих импортированных interiors/maps;
+проверки текущих координат игроков или текущего отказа в игре здесь нет.
+Entity SetMatrix, UpdateRW, UpdateRwFrame и последующие callbacks в VM остановлены.
+
+Что найдено в текущих серверных исходниках
+
+Проверены все 195 pins из final-service-handoff-lock. Targeted extraction удаляет
+комментарии и копирует только attachment call expressions и связанные constants;
+приватные header/configuration lines не публиковались. Первый широкий handoff
+содержал ещё root reBR.pwn: это отдельная историческая копия. Её 9 candidates
+явно исключены из current main count.
+
+Для configured gamemodes/reBR.pwn и трёх явно подключённых system modules осталось
+16 lexical call candidates: 10 в main, 4 в accessory.pwn, по одному в collector_job
+и family_addition. Main включает reBR_include.inc, который включает эти modules;
+эти конкретные source edges и SHA закреплены. Это lexical/source evidence,
+а не исполнение полного Pawn preprocessor, proof каждой reachable branch
+или подтверждение memory-running AMX.
+
+Current main enum задаёт SAMP bone IDs 1..18. Большинство числовых job вызовов
+использует slot 9 / bone 6; есть bone 5, bone 1, named left-forearm и динамические
+bone/slot/model expressions. Saved accessory rows и реальные player data не читались.
+
+Pinned native declaration a_players.inc:131 задаёт omitted offsets/rotations 0.0,
+а scales по всем трём осям 1.0. В main:36729 передан только scaleX=0.909999;
+scaleY/Z остаются 1.0. Это не автоматически uniform scale и не доказательство
+ошибки дизайна. В accessory module при edit scale обычно явно повторяется
+в трёх аргументах. При переносе надо сохранять фактические три компоненты.
+
+Выбранные skin resources
+
+У 21 selected ped в pinned историческом dff-content-audit metadata каждый набор
+18 нужных native tags присутствует как минимум в одной declared HAnim hierarchy.
+Source/candidate hashes и counts связаны с fresh model-attributes evidence.
+Полные HAnim tag arrays из current candidate DFF здесь заново не перепарсены:
+это честно унаследованная metadata-проверка, а не свежий runtime tag witness.
+Bind pose, animation, hierarchy selection, native node lifetime, actual mobile
+model и accessory alignment этим не доказываются. GPU indices <=31 из другого
+аудита нельзя использовать как замену этой ID/tag/index цепочки.
+
+Практический порядок следующей адаптации
+
+1. Хранить slot, SAMP bone ID, converted native tag, lookup hierarchy index и model
+   ID раздельно. Не менять server bone ID ради совпадения с числом GPU index.
+2. Сохранять локальный offset, три rotation inputs и три scales как разные поля.
+   Не трактовать omitted scales как нули и не делать scale uniform без причины.
+3. Перед объявлением game-ready результата получить на разрешённом устройстве
+   selected model/hash, native tag → hierarchy index, actual bone matrix/pose,
+   world setter callback и контрольное изображение аксессуара в нескольких позах.
+   CPU data fixtures не заменяют эти наблюдения.
+4. Для world/imported interiors проверять attachment position guard отдельно
+   от серверного virtual world/interior ID: world ID не превращает координаты
+   в локальный bone offset и не отменяет проверку position в native consumer.
+5. Для нового skin проверять HAnim tag table и связь native hierarchy со SKIN,
+   затем bone matrices/pose. Один счётчик bones=32 не удостоверяет alignment.
+
+Навигация доказательств
+
+mapping-proof-v1.json — 18 pure valid SAMP ID cases на ABI.
+native-<ABI>-v1.json — bounded exact MP bodies и caller edges.
+server-attachment-audit-v1.json — широкий handoff source audit, включая historical copy.
+current-server-attachments-v1.json — current main/include refinement, defaults и exclusions.
+transform-slice-proof-v1.json — 3 post-lookup cases на ABI, Rotate boundary explicit.
+hanim-tag-proof-v1.json — 21 inherited skin tag checks, 18 native accessor + 1 proxy на ABI.
+upstream-sources.json — versioned primary docs pins.
+curated.json — контрольные SHA, matrix и пределы. Production/cache/runtime не менялись.
+
+Primary open.mp docs, прочитанные 2026-12-09, pinned repository revision
+684317e485f1fc50b1a2fecd4e258dcaf96d3aec (commit 2026-12-03):
+https://open.mp/docs/scripting/resources/boneid
+https://open.mp/docs/scripting/functions/SetPlayerAttachedObject
+Они определяют scripting API names/parameters, но не доказывают выполнение
+конкретного AMX, C++ hierarchy или поведение физического mobile клиента.

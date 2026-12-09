@@ -1,0 +1,579 @@
+{
+  "schema": "rrp-accessory-post-lookup-transform-slice-v1",
+  "createdUTC": "2026-12-09T03:44:06.905745+00:00",
+  "status": "passed",
+  "AndroidGameBonePoseAttachmentOrWorldUpdateExecuted": false,
+  "ABIs": {
+    "arm64-v8a": {
+      "MPSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+      "cases": [
+        {
+          "fixture": "translated-identity",
+          "nativeSliceStart": "0x1ebcec",
+          "boneMatrixInput64Hex": "0000803f00000000000000007f563612000000000000803f00000000f0debc9a00000000000000000000803f68245713000020410000a0410000f04157136824",
+          "localOffset": [
+            1,
+            2,
+            3
+          ],
+          "rotationInputs": [
+            0,
+            0,
+            0
+          ],
+          "scaleInputs": [
+            1,
+            1,
+            1
+          ],
+          "expectedWorldPosition": [
+            11,
+            22,
+            33
+          ],
+          "RotateBodyExecuted": false,
+          "fullFinalOrientationWithNonzeroRotationProved": false,
+          "sourceBoneMatrixUnmodified": true,
+          "events": [
+            {
+              "boundary": "Actual-MP-ProjectMatrix-entry",
+              "localOffset": [
+                1.0,
+                2.0,
+                3.0
+              ]
+            },
+            {
+              "boundary": "Actual-MP-RwMatrixScale-entry",
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "boundary": "Entity-SetMatrix-not-executed",
+              "entityPointer": "0x6300000",
+              "matrix64Hex": "0000803f00000000000000007c563412000000000000803f00000000f0debc9a00000000000000000000803f68245713000030410000b0410000044257136824",
+              "vectorGroups": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                [
+                  11.0,
+                  22.0,
+                  33.0
+                ]
+              ],
+              "fourthWordsHex": [
+                "0x1234567c",
+                "0x9abcdef0",
+                "0x13572468",
+                "0x24681357"
+              ]
+            }
+          ]
+        },
+        {
+          "fixture": "rotated-bone-local-offset-and-nonuniform-scale",
+          "nativeSliceStart": "0x1ebcec",
+          "boneMatrixInput64Hex": "000000000000803f000000007f563612000080bf0000000000000000f0debc9a00000000000000000000803f68245713000020410000a0410000f04157136824",
+          "localOffset": [
+            2,
+            3,
+            4
+          ],
+          "rotationInputs": [
+            0,
+            0,
+            0
+          ],
+          "scaleInputs": [
+            2,
+            3,
+            4
+          ],
+          "expectedWorldPosition": [
+            7,
+            22,
+            34
+          ],
+          "RotateBodyExecuted": false,
+          "fullFinalOrientationWithNonzeroRotationProved": false,
+          "sourceBoneMatrixUnmodified": true,
+          "events": [
+            {
+              "boundary": "Actual-MP-ProjectMatrix-entry",
+              "localOffset": [
+                2.0,
+                3.0,
+                4.0
+              ]
+            },
+            {
+              "boundary": "Actual-MP-RwMatrixScale-entry",
+              "scale": [
+                2.0,
+                3.0,
+                4.0
+              ]
+            },
+            {
+              "boundary": "Entity-SetMatrix-not-executed",
+              "entityPointer": "0x6300000",
+              "matrix64Hex": "0000000000000040000000007c563412000040c00000000000000000f0debc9a000000000000000000008040682457130000e0400000b0410000084257136824",
+              "vectorGroups": [
+                [
+                  0.0,
+                  2.0,
+                  0.0
+                ],
+                [
+                  -3.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  4.0
+                ],
+                [
+                  7.0,
+                  22.0,
+                  34.0
+                ]
+              ],
+              "fourthWordsHex": [
+                "0x1234567c",
+                "0x9abcdef0",
+                "0x13572468",
+                "0x24681357"
+              ]
+            }
+          ]
+        },
+        {
+          "fixture": "Euler-request-order-only",
+          "nativeSliceStart": "0x1ebcec",
+          "boneMatrixInput64Hex": "0000803f00000000000000007f563612000000000000803f00000000f0debc9a00000000000000000000803f68245713000020410000a0410000f04157136824",
+          "localOffset": [
+            1,
+            2,
+            3
+          ],
+          "rotationInputs": [
+            10,
+            20,
+            30
+          ],
+          "scaleInputs": [
+            1.25,
+            0.75,
+            1.5
+          ],
+          "expectedWorldPosition": [
+            11,
+            22,
+            33
+          ],
+          "RotateBodyExecuted": false,
+          "fullFinalOrientationWithNonzeroRotationProved": false,
+          "sourceBoneMatrixUnmodified": true,
+          "events": [
+            {
+              "boundary": "Actual-MP-ProjectMatrix-entry",
+              "localOffset": [
+                1.0,
+                2.0,
+                3.0
+              ]
+            },
+            {
+              "boundary": "RwMatrixRotate-not-executed-nonmutating-stub",
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "anglePassedUnchanged": 10.0,
+              "combineSelector": 1
+            },
+            {
+              "boundary": "RwMatrixRotate-not-executed-nonmutating-stub",
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "anglePassedUnchanged": 20.0,
+              "combineSelector": 1
+            },
+            {
+              "boundary": "RwMatrixRotate-not-executed-nonmutating-stub",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "anglePassedUnchanged": 30.0,
+              "combineSelector": 1
+            },
+            {
+              "boundary": "Actual-MP-RwMatrixScale-entry",
+              "scale": [
+                1.25,
+                0.75,
+                1.5
+              ]
+            },
+            {
+              "boundary": "Entity-SetMatrix-not-executed",
+              "entityPointer": "0x6300000",
+              "matrix64Hex": "0000a03f00000000000000007c563412000000000000403f00000000f0debc9a00000000000000000000c03f68245713000030410000b0410000044257136824",
+              "vectorGroups": [
+                [
+                  1.25,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.75,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.5
+                ],
+                [
+                  11.0,
+                  22.0,
+                  33.0
+                ]
+              ],
+              "fourthWordsHex": [
+                "0x1234567c",
+                "0x9abcdef0",
+                "0x13572468",
+                "0x24681357"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "armeabi-v7a": {
+      "MPSHA256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907",
+      "cases": [
+        {
+          "fixture": "translated-identity",
+          "nativeSliceStart": "0x15292b",
+          "boneMatrixInput64Hex": "0000803f00000000000000007f563612000000000000803f00000000f0debc9a00000000000000000000803f68245713000020410000a0410000f04157136824",
+          "localOffset": [
+            1,
+            2,
+            3
+          ],
+          "rotationInputs": [
+            0,
+            0,
+            0
+          ],
+          "scaleInputs": [
+            1,
+            1,
+            1
+          ],
+          "expectedWorldPosition": [
+            11,
+            22,
+            33
+          ],
+          "RotateBodyExecuted": false,
+          "fullFinalOrientationWithNonzeroRotationProved": false,
+          "sourceBoneMatrixUnmodified": true,
+          "events": [
+            {
+              "boundary": "Actual-MP-ProjectMatrix-entry",
+              "localOffset": [
+                1.0,
+                2.0,
+                3.0
+              ]
+            },
+            {
+              "boundary": "Actual-MP-RwMatrixScale-entry",
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "boundary": "Entity-SetMatrix-not-executed",
+              "entityPointer": "0x6300000",
+              "matrix64Hex": "0000803f00000000000000007c563412000000000000803f00000000f0debc9a00000000000000000000803f68245713000030410000b0410000044257136824",
+              "vectorGroups": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                [
+                  11.0,
+                  22.0,
+                  33.0
+                ]
+              ],
+              "fourthWordsHex": [
+                "0x1234567c",
+                "0x9abcdef0",
+                "0x13572468",
+                "0x24681357"
+              ]
+            }
+          ]
+        },
+        {
+          "fixture": "rotated-bone-local-offset-and-nonuniform-scale",
+          "nativeSliceStart": "0x15292b",
+          "boneMatrixInput64Hex": "000000000000803f000000007f563612000080bf0000000000000000f0debc9a00000000000000000000803f68245713000020410000a0410000f04157136824",
+          "localOffset": [
+            2,
+            3,
+            4
+          ],
+          "rotationInputs": [
+            0,
+            0,
+            0
+          ],
+          "scaleInputs": [
+            2,
+            3,
+            4
+          ],
+          "expectedWorldPosition": [
+            7,
+            22,
+            34
+          ],
+          "RotateBodyExecuted": false,
+          "fullFinalOrientationWithNonzeroRotationProved": false,
+          "sourceBoneMatrixUnmodified": true,
+          "events": [
+            {
+              "boundary": "Actual-MP-ProjectMatrix-entry",
+              "localOffset": [
+                2.0,
+                3.0,
+                4.0
+              ]
+            },
+            {
+              "boundary": "Actual-MP-RwMatrixScale-entry",
+              "scale": [
+                2.0,
+                3.0,
+                4.0
+              ]
+            },
+            {
+              "boundary": "Entity-SetMatrix-not-executed",
+              "entityPointer": "0x6300000",
+              "matrix64Hex": "0000000000000040000000007c563412000040c00000000000000000f0debc9a000000000000000000008040682457130000e0400000b0410000084257136824",
+              "vectorGroups": [
+                [
+                  0.0,
+                  2.0,
+                  0.0
+                ],
+                [
+                  -3.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  4.0
+                ],
+                [
+                  7.0,
+                  22.0,
+                  34.0
+                ]
+              ],
+              "fourthWordsHex": [
+                "0x1234567c",
+                "0x9abcdef0",
+                "0x13572468",
+                "0x24681357"
+              ]
+            }
+          ]
+        },
+        {
+          "fixture": "Euler-request-order-only",
+          "nativeSliceStart": "0x15292b",
+          "boneMatrixInput64Hex": "0000803f00000000000000007f563612000000000000803f00000000f0debc9a00000000000000000000803f68245713000020410000a0410000f04157136824",
+          "localOffset": [
+            1,
+            2,
+            3
+          ],
+          "rotationInputs": [
+            10,
+            20,
+            30
+          ],
+          "scaleInputs": [
+            1.25,
+            0.75,
+            1.5
+          ],
+          "expectedWorldPosition": [
+            11,
+            22,
+            33
+          ],
+          "RotateBodyExecuted": false,
+          "fullFinalOrientationWithNonzeroRotationProved": false,
+          "sourceBoneMatrixUnmodified": true,
+          "events": [
+            {
+              "boundary": "Actual-MP-ProjectMatrix-entry",
+              "localOffset": [
+                1.0,
+                2.0,
+                3.0
+              ]
+            },
+            {
+              "boundary": "RwMatrixRotate-not-executed-nonmutating-stub",
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "anglePassedUnchanged": 10.0,
+              "combineSelector": 1
+            },
+            {
+              "boundary": "RwMatrixRotate-not-executed-nonmutating-stub",
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "anglePassedUnchanged": 20.0,
+              "combineSelector": 1
+            },
+            {
+              "boundary": "RwMatrixRotate-not-executed-nonmutating-stub",
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "anglePassedUnchanged": 30.0,
+              "combineSelector": 1
+            },
+            {
+              "boundary": "Actual-MP-RwMatrixScale-entry",
+              "scale": [
+                1.25,
+                0.75,
+                1.5
+              ]
+            },
+            {
+              "boundary": "Entity-SetMatrix-not-executed",
+              "entityPointer": "0x6300000",
+              "matrix64Hex": "0000a03f00000000000000007c563412000000000000403f00000000f0debc9a00000000000000000000c03f68245713000030410000b0410000044257136824",
+              "vectorGroups": [
+                [
+                  1.25,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.75,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.5
+                ],
+                [
+                  11.0,
+                  22.0,
+                  33.0
+                ]
+              ],
+              "fourthWordsHex": [
+                "0x1234567c",
+                "0x9abcdef0",
+                "0x13572468",
+                "0x24681357"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "findings": [
+    "The actual post-lookup caller copies one supplied hierarchy matrix, computes world position from bone basis/local offset plus bone translation, and writes that translation before rotation/scale calls.",
+    "Nonzero Euler inputs are requested in X then Y then Z order, each with numeric combine selector1. Rotate is a recorded non-mutating boundary, so complete final orientation is deliberately not claimed.",
+    "Actual MP Scale scales the three basis vectors separately and preserves position. It clears flags bits0,1,17 in the fourth word at byte12; other tested opaque fourth words are preserved.",
+    "The source hierarchy matrix stays unchanged. Entity SetMatrix and all later world/RW update calls are stopped."
+  ],
+  "limits": [
+    "Finite slice starts after a controlled valid hierarchy/index lookup and object callback; it does not produce actual bone matrices or create/access a real ped/accessory.",
+    "For nonzero rotation fixtures, basis values reflect the explicit no-op Rotate model, not actual rotated orientation. Only rotation call order/axis/angle/combine arguments are proved.",
+    "No network RPC, native hierarchy lifetime, animation, entity setter, GPU or physical alignment is exercised.",
+    "Root CMatrix/skin leaf proof is referenced by hash; its arithmetic is not rerun or expanded into bone-pose claims."
+  ],
+  "rootMatrixLeafReference": {
+    "path": "work/project-study-20261209/study/engine/matrix-layout/matrix-proof-v2.json",
+    "sha256": "847231c2200f485ece7c6c23721298de16af68f276c5c06a0062ea7aad921a2e",
+    "scope": "Previously sealed four V3D groups/point layout; not actual bone matrix production."
+  },
+  "dependencies": [
+    {
+      "path": "work/project-study-20261209/study/engine/accessory-transform/probe_transform_slice.py",
+      "sha256": "77a9ebe11fafd9fe2b988e50e1c26a423fa24d162ddcf2cb0bcf1d890e7a44a2"
+    },
+    {
+      "path": "work/project-study-20261209/study/engine/accessory-transform/inspect_accessory.py",
+      "sha256": "1e8100a91534f77ddaf425956d19c105b49005d7c368ff775d7dad0763188b4d"
+    }
+  ]
+}

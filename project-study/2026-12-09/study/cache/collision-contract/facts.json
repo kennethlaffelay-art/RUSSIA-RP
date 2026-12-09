@@ -1,0 +1,139 @@
+{
+  "schema": "rrp-collision-fact-boundary-matrix-v1",
+  "claims": [
+    {
+      "id": "current_sources",
+      "status": "CONFIRMED_FILE_PINS",
+      "claim": "Five small local source files match current target size/SHA256; current physical phone/install remains unknown.",
+      "evidence": [
+        "source-inventory.json"
+      ]
+    },
+    {
+      "id": "selected_collision_closure",
+      "status": "CONFIRMED_BOUNDED",
+      "claim": "73 selected embedded vehicle COL payloads read; 106 current overlay counterparts are source-byte-exact. Whole DFF/large IMG hashes inherited.",
+      "evidence": [
+        "collision-evidence.json"
+      ]
+    },
+    {
+      "id": "COL3_selected_structure",
+      "status": "CONFIRMED_REFERENCE_STATIC",
+      "claim": "72 selected COL3 payloads pass this bounded reference structure check; this is not mobile physics/Game qualification.",
+      "evidence": [
+        "collision-evidence.json"
+      ]
+    },
+    {
+      "id": "headless_rccam",
+      "status": "REFERENCE_CANDIDATE",
+      "claim": "ID594 rccam has a fully parsed headless legacy-layout candidate with five spheres. Missing magic is not automatically corruption; actual mobile acceptance unknown.",
+      "evidence": [
+        "collision-evidence.json",
+        "SOURCES.json"
+      ]
+    },
+    {
+      "id": "SAMP_object_inventory",
+      "status": "CONFIRMED_BOUNDED",
+      "claim": "Two current SAMPCOL libraries contain 1466 COL3 records; structural checks pass. Other large IMG banks not scanned.",
+      "evidence": [
+        "collision-evidence.json"
+      ]
+    },
+    {
+      "id": "IDE_name_coverage",
+      "status": "DECLARATIVE_ONLY",
+      "claim": "All1433 current SAMP IDE model IDs have an exact casefold COL-name match; active native binding/profile/placement unverified.",
+      "evidence": [
+        "model-id-mapping.json",
+        "review-supplement.json"
+      ]
+    },
+    {
+      "id": "unmatched_names",
+      "status": "UNRESOLVED_SCOPE",
+      "claim": "31 COL records have no exact name in this SAMP IDE; other IDE/profile ownership unexamined, so missing-resource verdict is not supported.",
+      "evidence": [
+        "model-id-mapping.json"
+      ]
+    },
+    {
+      "id": "duplicate_names",
+      "status": "OBSERVED_PRIORITY_UNKNOWN",
+      "claim": "EyePatch1 and wall032 each appear twice with differing payloads; preserve both in evidence. Actual collision loader resolution unknown.",
+      "evidence": [
+        "review-supplement.json"
+      ]
+    },
+    {
+      "id": "empty_collision",
+      "status": "OBSERVED_INTENT_UNKNOWN",
+      "claim": "665 records have no primary spheres/boxes/faces. Presence of a COL record is not proof of collidable floor/wall geometry.",
+      "evidence": [
+        "review-supplement.json"
+      ]
+    },
+    {
+      "id": "ID_namespace",
+      "status": "CONFIRMED_DATA_BOUNDARY",
+      "claim": "72 selected COL3 header IDs are0;1458 object records share header ID12868. COL header ID cannot serve as unique runtime model registry.",
+      "evidence": [
+        "model-id-mapping.json"
+      ]
+    },
+    {
+      "id": "standalone_peds",
+      "status": "UNQUALIFIED_REFERENCE_LAYOUT",
+      "claim": "Current-pinned peds.col does not fully qualify under this ordinary COLL parser:2 exceptions,2 face-index review cases and15281-byte unparsed tail. Not a confirmed native corruption/runtime bug.",
+      "evidence": [
+        "collision-evidence.json",
+        "review-supplement.json"
+      ]
+    },
+    {
+      "id": "bounds_coverage",
+      "status": "PARTIAL_STATIC",
+      "claim": "Finite/order/radius and region/index ranges checked. Full primitive containment, world transforms, suspension/damage and physics response not established.",
+      "evidence": [
+        "collision-evidence.json",
+        "GUIDE.ru.txt"
+      ]
+    },
+    {
+      "id": "library_roundtrip",
+      "status": "REFERENCE_TOOL_LIMIT",
+      "claim": "Generic pinned librw reader skips unknown/read-less plugins. A new exporter needs GTA plugin support or protected-payload preservation checks. Active native loader equivalence not assumed.",
+      "evidence": [
+        "SOURCES.json",
+        "GUIDE.ru.txt"
+      ]
+    },
+    {
+      "id": "API_scope",
+      "status": "OFFICIAL_REFERENCE_ONLY",
+      "claim": "AddSimpleModel custom download and SetObjectNoCameraCol camera contracts do not establish current mobile replacement support or repair physical COL.",
+      "evidence": [
+        "SOURCES.json",
+        "GUIDE.ru.txt"
+      ]
+    },
+    {
+      "id": "edge_checks",
+      "status": "PASS_SYNTHETIC_STATIC",
+      "claim": "14 in-memory parser edge cases pass; no binary fixtures, native/Game execution or rendered collision result.",
+      "evidence": [
+        "parser-edge-checks.json"
+      ]
+    },
+    {
+      "id": "production",
+      "status": "UNCHANGED_BY_SCOPE",
+      "claim": "No runtime/mod/source/cache/hosting changes, SQL, FTP, Game/GPU/VM/emulator, external builder execution or binary asset export.",
+      "evidence": [
+        "GUIDE.ru.txt"
+      ]
+    }
+  ]
+}

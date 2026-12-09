@@ -1,0 +1,106 @@
+ВЛАДЕНИЕ TEXTURE POINTER В APK 2.4.3: ГРАНИЦЫ ACQUIRE / RELEASE
+2026-12-09. Отдельное append-only исследование; MatFX материалы и collision scope
+другого агента не менялись. Запечатанные lookup/hook/queue receipts не менялись.
+
+На уже загруженном synthetic database texture путь Getter и путь Read отличаются.
+Точные инструкции обеих ABI подтвердили: Game GetRWTexture / GetTexture возвращают
+существующий указатель без увеличения refcount; RwTextureRead при успешном lookup
+уже добавляет одну reference. Поэтому одинаковый RwTexture* на выходе двух API
+не означает одинаковый контракт владения для вызывающего кода.
+
+Проверялся Game/MP из точного APK 2.4.3. Все объекты, arrays и счётчики — валидные
+контролируемые фикстуры в ограниченных Unicorn VM. Реальные asset files, Android,
+игра, GPU, потоки и hooks не запускались. Plugin cleanup, raster destruction,
+texture pool free и GL deletion не выполнялись. Production, кэш, SDK и бинарники
+не изменялись. Полная lifetime безопасность сцены этим исследованием не доказана.
+
+Что конкретно воспроизведено
+
+1. GetRWTexture и GetTexture на существующем loaded pointer вернули тот же pointer,
+оставив refcount равным 1. В GetTexture исполнились реальный hash lookup и настоящий
+GetRWTexture, а не его записывающая заглушка из предыдущего lookup scope.
+
+2. RwTextureRead исполнил GetTexture → GetRWTexture и изменил count 1 → 2.
+Две последовательные Read и две Destroy дали 1 → 2 → 3 → 2 → 1. Это конечная
+последовательность native вызовов над одним synthetic объектом, не нагрузочный
+тест и не подтверждение состояния конкретного игрового материала.
+
+3. На последнем DB release настоящий CanUnloadTextureEntry нашёл владельца
+в synthetic loaded array, перевёл проверенное 16-bit streaming поле из state 3
+в state 5 и записал entry index в очередь. Человеческие имена всем enum states
+не выдумывались. В этой ветке baseline count 1 и pointer в database entry остались.
+Destroy, вызванный непосредственно при DB baseline 1, также сохранил 1 и поставил
+entry в очередь. Это отличается от немедленного уничтожения обычной текстуры.
+
+4. Для обычной texture без database entry back-pointer count 2 → 1 завершился
+без cleanup. При ordinary final release выполнение достигло plugin cleanup;
+там VM остановлена до тела callback. Статический body далее содержит raster
+cleanup и pool-free dispatch, но их корректность и физическое освобождение
+в этом исследовании не запускались и не заявляются проверенными.
+
+5. TextureAnnihilate не является обычным reference release. При входном count 2
+оно перешло к cleanup boundary после изменения count на 3, без обычного выбора
+по последней внешней reference. До plugin callback VM остановлена. Нельзя
+подменять им нормальный release в новой функции только ради немедленной очистки.
+
+6. DestroyTexture(RwTexture*&) вызвал настоящий Destroy и обнулил только переданный
+caller holder. Database entry всё ещё содержал свой указатель и baseline reference.
+Обнуление одной переменной не является доказательством удаления всего объекта.
+
+7. Existing-pointer GetRWTexture с tested state 5 убрал index из соответствующей
+synthetic очереди и вернул pointer, не добавив reference. Для entry index -1
+вернул null, не изменив count. Missing-payload load branches здесь не проверялись.
+
+8. MP RwTextureRead и TextureAnnihilate proxies направляются на точные методы
+Game по pinned offsets обеих ABI. Actual g_libGTASA base, symbol interposition
+и вызов этих proxies на телефоне не наблюдались.
+
+Разные поля нельзя смешивать
+
+В текущем binary layout, только для этих pinned Game hashes:
+                                    ARM64       ARM32
+RwTexture refCount                  +0x64       +0x54
+Raster database entry back-pointer  +0x38       +0x2c
+Entry streaming flags               +0x0c       +0x08
+Entry lookup alias/parent flags     +0x0e       +0x0a
+
+Последние две строки — разные 16-bit поля. GetEntry alias/parent bits относятся
+к lookup flags. GetRWTexture/CanUnload state и mip-policy low-nibble exemption
+работают с streaming/render entry flags. Не превращать их в одну универсальную
+маску и не переносить offsets из одной ABI в другую. Таблица предназначена
+для сопоставления доказательств, а не для записи чисел в память телефона.
+
+Практические правила для следующей адаптации
+
+- Для каждого места, где UI, accessory, vehicle или object код сохраняет texture
+  pointer, сначала установить точный acquire API и его реальный active consumer.
+  Getter pointer, Read reference и newly-created texture требуют разных решений.
+  Нельзя считать вызовы взаимозаменяемыми из-за одинакового return type.
+- Связать каждую внешнюю acquired reference с нормальным release в конкретном
+  владельце. Не добавлять manual refcount updates по найденным offsets и не
+  форсировать Annihilate, пока не понятны существующие owners и plugin callbacks.
+- Не освобождать database bank или entry metadata, пока texture/raster может
+  хранить обратную ссылку. Здесь доказан только выбранный back-pointer consumer;
+  действительный unload order и scene lifetime остаются отдельным исследованием.
+- При будущей разрешённой проверке на устройстве фиксировать native hashes,
+  active getter/read path, counts до/после, owner entry и реальные queue events.
+  Физическая GPU deletion, threading и pressure требуют собственных наблюдений.
+- Не объявлять решёнными missing texture, MatFX nested reference или pixel quality
+  по успешной synthetic ownership последовательности. Actual registry order,
+  asset resolution и GPU результат по-прежнему неизвестны.
+
+Источники и предел сравнения
+
+Для терминов и сравнения прочитан первичный librw source на revision
+18532c2e13efbc1aa43f0b00b4459831f9414de0 (commit 2026-08-26), доступ 2026-12-09:
+https://raw.githubusercontent.com/aap/librw/18532c2e13efbc1aa43f0b00b4459831f9414de0/src/texture.cpp
+https://raw.githubusercontent.com/aap/librw/18532c2e13efbc1aa43f0b00b4459831f9414de0/src/rwobjects.h
+Он показывает обычные create/read/destroy reference понятия, но это другая
+реализация. Продемонстрированную mobile Game database baseline/queue политику
+нельзя заменить общим правилом из librw. Точные source hashes закреплены отдельно;
+чужие исходники полностью не копировались.
+
+На каждую ABI: 11 fixture cases, 14 Game method steps и 2 MP proxy cases.
+JSON proof + два ABI parts меньше 500 KB каждый. Явные строковые/арифметические
+модели наследуются из sealed lookup harness. curated.json содержит SHA, матрицу
+границ и неизвестные части; это не gameplay или whole-lifetime certification.

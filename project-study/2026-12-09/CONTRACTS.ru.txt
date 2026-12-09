@@ -1,0 +1,131 @@
+Карта проверенных контрактов RUSSIA RP
+
+Читать вместе с WORKFLOW.ru.txt. Каждый пункт ведёт к точному guide.
+Указанный уровень доказательств ограничен своим слоем; physical Game здесь не квалифицирован.
+
+Выбранный Pawn мод и серверный lifecycle
+Уровень: static-source / configured FTP files
+Граница: Память запущенного сервера и SQL не исследованы.
+  study/server/RULES.ru.txt
+
+Compiler, includes, Linux plugin ABI и воспроизводимость
+Уровень: source / ELF / one private offline rebuild
+Граница: AMX не byte-exact; provenance различия и loaded host plugins не квалифицированы.
+  study/server/plugin-abi-review/RUNBOOK.ru.txt
+  study/server/rebuild-reproducibility/REPRODUCIBILITY.ru.txt
+
+Каталог, донат и серверные UI данные
+Уровень: static cross-layer comparison
+Граница: Никакие покупки, баланс или real player records не исполнялись.
+  study/integration/server-ui-review/REVIEW.ru.txt
+
+HDR2 / TXT / TOC / DAT и ID registry
+Уровень: pinned asset metadata / bounded file reads
+Граница: Установленная папка на физическом телефоне напрямую не проверена.
+  study/cache/RULES.ru.txt
+
+Транзакция установки и восстановление 313 файлов
+Уровень: source / DEX / bounded host interruption fixtures
+Граница: Android lifecycle, реальные permissions и полная установка здесь не выполнялись.
+  study/cache/installer-recovery/GUIDE.ru.txt
+
+Raster, native upload и RQ consumer
+Уровень: finite native CPU / recorded GL boundary
+Граница: Записанный GL вызов не является результатом GPU или доказательством полного concurrency.
+  study/cache/native-upload-chain/CURRENT.ru.txt
+
+Capabilities, bank selection и начальный mip
+Уровень: static / finite native CPU
+Граница: Фактические driver caps, выбранные банки и верхний mip телефона неизвестны.
+  study/cache/native-caps-discovery/CAPABILITIES.ru.txt
+  study/cache/native-caps-discovery/bank-selection/CURRENT.ru.txt
+  study/cache/native-caps-discovery/mip-policy/CURRENT.ru.txt
+
+Регистрация wrappers и JNI/dlsym границы
+Уровень: static / finite registration recorders
+Граница: Живые patches и их успех в Android не наблюдались.
+  study/cache/native-hook-orchestration/CURRENT.ru.txt
+
+GetEntry, registered order, alias и parent pass
+Уровень: finite native CPU with valid synthetic banks
+Граница: Фактический registry order банков текущей игры не установлен.
+  study/cache/native-hook-orchestration/getentry-lookup/CURRENT.ru.txt
+
+Texture acquire/release и database baseline
+Уровень: finite native CPU / stopped cleanup boundaries
+Граница: Полный GPU/free lifetime и реальные consumer ownership не доказаны.
+  study/cache/native-texture-ownership/CURRENT.ru.txt
+
+94 DFF: геометрия, skin, UV и legacy материалы
+Уровень: bounded asset decoding / pinned source comparison
+Граница: Наличие атрибутов не квалифицирует TBN, PBR или вид конкретного draw.
+  study/engine/model-attributes/GUIDE.ru.txt
+
+Vehicle / object COL и mapping по registry
+Уровень: bounded structural parser / synthetic boundary checks
+Граница: Duplicate resolution и native принятие legacy файлов неизвестны.
+  study/cache/collision-contract/GUIDE.ru.txt
+
+Package, resources, JNI names и launcher bootstrap
+Уровень: Manifest / DEX / bounded native path fixtures
+Граница: Package, resource namespace и JNI namespace имеют разные контракты.
+  study/ui/RULES.ru.txt
+  study/ui/bootstrap/ENTRYPOINT.ru.txt
+
+GUI / dialog / inventory lifecycle и resource lookup
+Уровень: static / finite DEX fixtures / primary Android source
+Граница: Native producer thread и actual view attachment остаются отдельными условиями.
+  study/ui/gui-lifecycle/GUIDE.ru.txt
+  study/ui/resource-resolution/GUIDE.ru.txt
+
+CP1251, UTF-8 и JNI Modified UTF-8
+Уровень: source / synthetic host byte fixtures
+Граница: Actual serializer-parser-DB roundtrip конкретного экрана не выполнялся.
+  study/integration/encoding/RULES.ru.txt
+
+Обновление, package slot и публичная подпись APK
+Уровень: bounded Manifest / signing block / retained verification receipts
+Граница: Причина прежнего отказа на телефоне без installer result неизвестна.
+  study/ui/apk-update-contract/GUIDE.ru.txt
+
+CPU stage, очередь и EGL request policy
+Уровень: static / pinned current native / DEX
+Граница: Готовность world framebuffer, actual context, формат framebuffer и FPS не измерены.
+  study/engine/render-stage/RULES.ru.txt
+  study/engine/context-bootstrap/RULES.ru.txt
+
+CMatrix ABI и явная affine упаковка
+Уровень: finite actual native CPU / independent arithmetic
+Граница: Камера, normal matrix и lifetime живых объектов отдельно не квалифицированы.
+  study/engine/matrix-layout/RULES.ru.txt
+
+3/4-weight profiles, eligibility и native packing
+Уровень: pinned published literals / finite actual native CPU
+Граница: Actual hierarchy, inverse bind, draw selector и GPU uniform consumer неизвестны.
+  study/engine/skin-selector/GUIDE.ru.txt
+  study/engine/palette-caller/GUIDE.ru.txt
+
+Bone ID/tag/index и offset/scale attachments
+Уровень: source / finite actual native CPU / stopped world boundary
+Граница: Полная rotation, actual bone poses и отображение на телефоне не проверены.
+  study/engine/accessory-transform/RULES.ru.txt
+
+Освещение при nonuniform scale / shear / reflection
+Уровень: pinned profile expressions / conditional CPU geometry
+Граница: Математический пример не доказывает текущий визуальный баг или исправление.
+  study/engine/normal-contract/GUIDE.ru.txt
+
+Логический объём mip payload и бюджет текстур
+Уровень: pinned headers / payload arithmetic
+Граница: Это не измерение VRAM, residency, RSS, bandwidth или FPS.
+  study/engine/texture-budget/RULES.ru.txt
+
+Отдельный reVC и карта перехода с SA/CRMP
+Уровень: bounded primary-source compatibility review
+Граница: Полная замена сетевого ядра текущего APK на reVC не установлена.
+  study/engine/revc-compatibility/RULES.ru.txt
+
+Новые отдельные участки ещё в работе:
+study/integration/world-environment
+study/cache/sampler-policy
+study/ui/native-ui-thread

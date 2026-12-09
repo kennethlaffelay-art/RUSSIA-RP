@@ -1,0 +1,140 @@
+{
+  "schema": "rrp-static-COL-parser-edge-checks-v1",
+  "cases": [
+    {
+      "case": "valid_COL3_static_layout",
+      "passed": true,
+      "expected": null,
+      "exceptionType": null,
+      "errors": [],
+      "fixtureSHA256": "9f889571e997f8bc842a5c6affe64204a1040470fee1b6333010db3fe36b0f12",
+      "runtimeQualificationFalse": true
+    },
+    {
+      "case": "size_mismatch",
+      "passed": true,
+      "expected": "declared_size_mismatch",
+      "exceptionType": null,
+      "errors": [
+        "declared_size_mismatch"
+      ],
+      "fixtureSHA256": "8d703521ec881045185825878a1cc6049696d80905f3b1ea92c23b817673e600",
+      "runtimeQualificationFalse": true
+    },
+    {
+      "case": "negative_bound_radius",
+      "passed": true,
+      "expected": "negative_bound_radius",
+      "exceptionType": null,
+      "errors": [
+        "negative_bound_radius"
+      ],
+      "fixtureSHA256": "360444b8cc5acebbba5469bcde0170ea1a899e9c8c1c51461df2b6814c9787bc",
+      "runtimeQualificationFalse": true
+    },
+    {
+      "case": "unordered_AABB",
+      "passed": true,
+      "expected": "unordered_bound_AABB",
+      "exceptionType": null,
+      "errors": [
+        "unordered_bound_AABB"
+      ],
+      "fixtureSHA256": "0029372fe3fce1dcd7fd6d214e44d59f70794ad9de5e8104fe539f49cb4255ad",
+      "runtimeQualificationFalse": true
+    },
+    {
+      "case": "nonfinite_bounds",
+      "passed": true,
+      "expected": "nonfinite_bounds",
+      "exceptionType": null,
+      "errors": [
+        "nonfinite_bounds"
+      ],
+      "fixtureSHA256": "31d88c31ae9e36fc21890481d9d6a504f17e69ee438c9a656f122768a4428619",
+      "runtimeQualificationFalse": true
+    },
+    {
+      "case": "face_region_past_payload",
+      "passed": true,
+      "expected": "exception",
+      "exceptionType": "ValueError",
+      "errors": [],
+      "fixtureSHA256": "8901c28be525f11412d22372424da0bc0862da47335e2c4fd3d23585288ebdfa",
+      "runtimeQualificationFalse": true
+    },
+    {
+      "case": "face_index_needs_unavailable_vertex",
+      "passed": true,
+      "expected": "exception",
+      "exceptionType": "ValueError",
+      "errors": [],
+      "fixtureSHA256": "c260d705b4626a951566ca2d376ba9d7fbc159290703746714a1d55eaa1c534d",
+      "runtimeQualificationFalse": true
+    },
+    {
+      "case": "vertex_region_overlaps_header",
+      "passed": true,
+      "expected": "compressed_vertices_overlaps_header",
+      "exceptionType": null,
+      "errors": [
+        "compressed_vertices_overlaps_header"
+      ],
+      "fixtureSHA256": "52a43c90f1a1de2eec567234db98cfc84b56004d34a20fa493a0cf775a8b2bf5",
+      "runtimeQualificationFalse": true
+    },
+    {
+      "case": "COL_header_ID_is_not_a_runtime_registry_rule",
+      "passed": true,
+      "expected": null,
+      "exceptionType": null,
+      "errors": [],
+      "fixtureSHA256": "8ad5195aeb9976496793a7a70abde15aa5b39648a0c32dc48258bb6f96a1b137",
+      "runtimeQualificationFalse": true
+    },
+    {
+      "case": "COL_name_change_is_not_an_automatic_DFF_ID_rule",
+      "passed": true,
+      "expected": null,
+      "exceptionType": null,
+      "errors": [],
+      "fixtureSHA256": "f91032fd6b5c0410feb2a3223985ac22b77f209e732e7205724ae3ce01b27c66",
+      "runtimeQualificationFalse": true
+    },
+    {
+      "case": "headless_candidate_only_when_explicitly_allowed",
+      "passed": true,
+      "expected": null,
+      "exceptionType": null,
+      "errors": [],
+      "fixtureSHA256": "02c01f833a371e12d46bc875832315b1a1f86efcb29d1eb91e652fa052ae43c7",
+      "runtimeQualificationFalse": true
+    },
+    {
+      "case": "headless_not_silently_assumed_for_libraries",
+      "passed": true,
+      "expected": "exception",
+      "exceptionType": "ValueError",
+      "errors": [],
+      "fixtureSHA256": "02c01f833a371e12d46bc875832315b1a1f86efcb29d1eb91e652fa052ae43c7",
+      "runtimeQualificationFalse": true
+    },
+    {
+      "case": "legacy_count_budget",
+      "passed": true,
+      "expected": "exception",
+      "exceptionType": "ValueError",
+      "errors": [],
+      "fixtureSHA256": "61214ded4ed0f8ed2135e6f0b9aca8f2112fd63f9990ac963526b753be1830ff",
+      "runtimeQualificationFalse": true
+    },
+    {
+      "case": "nonrecord_trailer_kept_as_unqualified_metadata",
+      "passed": true,
+      "runtimeQualificationFalse": true
+    }
+  ],
+  "passed": true,
+  "GameOrNativeExecuted": false,
+  "syntheticBytesWrittenToDisk": false
+}

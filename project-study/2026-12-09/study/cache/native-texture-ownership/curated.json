@@ -1,0 +1,140 @@
+{
+  "schema": "rrp-native-texture-ownership-curated-v1",
+  "createdUTC": "2026-12-09T03:32:36.685677+00:00",
+  "status": "passed-readonly-bounded-contract",
+  "canonicalReports": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-texture-ownership/proof-v1.json",
+      "bytes": 3884,
+      "sha256": "e0f8ecefaf0434f0e537eeb12fe94b89aa7f32c505d90f1b370ea87994553d24"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-texture-ownership/upstream-source-pin.json",
+      "bytes": 1104,
+      "sha256": "d1445e3f264c390ccdbc6c9618f27182580c8bb57bf66e0ccccfeda405240b06"
+    }
+  ],
+  "staticAndFiniteABIParts": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-texture-ownership/ownership-arm64-v8a-v1.json",
+      "bytes": 105463,
+      "sha256": "cb03000dd4cdf664c11e4472ea85ca1b5b173033deb060f7ab5b31edd0a18ff5"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-texture-ownership/ownership-armeabi-v7a-v1.json",
+      "bytes": 108514,
+      "sha256": "bd5f0cf1fe343dbe96cfe1d2ca8f294b677e5d4b1dc421ac4769089b9aa6023f"
+    }
+  ],
+  "sources": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-texture-ownership/probe_ownership.py",
+      "bytes": 14635,
+      "sha256": "27c49dbde3d5e4795aa9e3d8278f952f1cdc5699d817d0508871ae523f7f5f27"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-texture-ownership/curate_ownership.py",
+      "bytes": 4796,
+      "sha256": "a3c749f8f99c857f3a6bdc7ec1aeb311b87c53effff65df3a8a503961d58b763"
+    }
+  ],
+  "guide": {
+    "path": "work/project-study-20261209/study/cache/native-texture-ownership/CURRENT.ru.txt",
+    "bytes": 9488,
+    "sha256": "55b3d68ae6f1d62a843318eb1c09227bf6ec03462fa392380335324fab899b6e"
+  },
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "MPSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+      "fixtures": 11,
+      "nativeMethodSteps": 14,
+      "MPProxyFixtures": 2,
+      "report": {
+        "path": "work/project-study-20261209/study/cache/native-texture-ownership/ownership-arm64-v8a-v1.json",
+        "bytes": 105463,
+        "sha256": "cb03000dd4cdf664c11e4472ea85ca1b5b173033deb060f7ab5b31edd0a18ff5"
+      }
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "MPSHA256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907",
+      "fixtures": 11,
+      "nativeMethodSteps": 14,
+      "MPProxyFixtures": 2,
+      "report": {
+        "path": "work/project-study-20261209/study/cache/native-texture-ownership/ownership-armeabi-v7a-v1.json",
+        "bytes": 108514,
+        "sha256": "bd5f0cf1fe343dbe96cfe1d2ca8f294b677e5d4b1dc421ac4769089b9aa6023f"
+      }
+    }
+  },
+  "matrix": [
+    {
+      "API": "Game GetRWTexture / GetTexture",
+      "provedBoundary": "Existing database pointer returned without +ref in tested loaded path",
+      "unknown": "Missing payload branches and all callers/lifetimes"
+    },
+    {
+      "API": "Game RwTextureRead",
+      "provedBoundary": "Actual lookup chain returns texture, then +1 reference",
+      "unknown": "Fallback dictionary/read callbacks and physical material usage"
+    },
+    {
+      "API": "Game RwTextureDestroy with DB entry back-pointer",
+      "provedBoundary": "External count can return to baseline1; tested state3\u21925 queues owning entry",
+      "unknown": "All streaming state transitions, bank lifetime and concurrency"
+    },
+    {
+      "API": "Game ordinary final Destroy",
+      "provedBoundary": "Reaches plugin cleanup boundary",
+      "unknown": "Plugin/raster/free/GL cleanup deliberately not executed"
+    },
+    {
+      "API": "Game TextureAnnihilate",
+      "provedBoundary": "Enters cleanup independently of normal reference guard; tested2\u21923 before boundary",
+      "unknown": "Complete teardown or safe use for current application callers"
+    },
+    {
+      "API": "Game DestroyTexture(reference)",
+      "provedBoundary": "Clears one caller holder after actual Destroy returns",
+      "unknown": "Other holders or whole object deletion"
+    },
+    {
+      "API": "MP Read / Annihilate proxies",
+      "provedBoundary": "Exact argument-preserving routes to pinned Game offsets",
+      "unknown": "Actual runtime base, dynamic bindings and callback invocation"
+    }
+  ],
+  "fieldSeparation": {
+    "ARM64": {
+      "textureRefCount": "0x64",
+      "rasterEntryBackPointer": "0x38",
+      "entryStreamingFlags": "0x0c",
+      "entryLookupFlags": "0x0e"
+    },
+    "ARM32": {
+      "textureRefCount": "0x54",
+      "rasterEntryBackPointer": "0x2c",
+      "entryStreamingFlags": "0x08",
+      "entryLookupFlags": "0x0a"
+    },
+    "scope": "Exact pinned binary layout, not a portable SDK or instructions to edit memory"
+  },
+  "practicalRules": [
+    "Map actual acquisition API and active caller before porting a texture owner; identical pointer types do not mean identical reference ownership.",
+    "Keep ordinary release distinct from Annihilate and one-holder clearing.",
+    "Preserve database entry/back-pointer lifetime until all texture/raster users are accounted for.",
+    "Qualify real device ownership, queue transitions and physical deletion separately; current finite fixture is not whole-lifetime certification."
+  ],
+  "unknowns": [
+    "Actual loaded registry/order and nested MatFX resolution",
+    "All original/MP Android symbol bindings and active hooks",
+    "Real object/ref counts and scene/bank unload order",
+    "Plugin callbacks, texture/raster freeing and GL object deletion",
+    "All streaming states, threading, pressure and performance"
+  ],
+  "upstreamComparisonOnly": true,
+  "parentSealedScopesModified": false,
+  "ProductionCacheSDKOrBinaryMutated": false
+}

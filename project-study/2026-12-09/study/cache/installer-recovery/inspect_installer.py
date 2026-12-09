@@ -59,7 +59,11 @@ def main():
  closed=[]
  for path in receipts:
   value=json.loads(path.read_text('utf8'));rows=value.get('checks',value.get('probe',{}).get('checks',[]))
-  closed.append({**pin(path),'schema':value.get('schema'),'passed':value.get('passed',value.get('status')),'checks':rows,
+  if path==W/patchData['actualARTProof']['path']:assert sha(path.read_bytes())==patchData['actualARTProof']['sha256']
+  for row in value.get('sourcePins',[]):
+   source=W/row['path'];assert len(source.read_bytes())==row.get('size',row.get('bytes'))and sha(source.read_bytes())==row['sha256']
+  passed=value.get('passed',value.get('probe',{}).get('passed',value.get('status')=='passed'))
+  closed.append({**pin(path),'schema':value.get('schema'),'passed':passed,'checks':rows,
                  'APK_SHA256':value.get('APK_SHA256',value.get('gameAPK_SHA256')),
                  'GameStarted':value.get('GameStarted',value.get('targetNativeGameLoaded')),
                  'actualART':value.get('actualART',value.get('probe',{}).get('actualART')),
@@ -68,7 +72,8 @@ def main():
  report={'schema':'rrp-current-installer-readonly-evidence-v1','createdUTC':datetime.now(timezone.utc).isoformat(),
          'APK':'outputs/RUSSIA-RP-2.4.3.apk','DEX':dexPins,'classes':classes,'assets':assets,'sourcePins':sourcePins,
          'sourceLineage':{'priorProof':pin(STUDY/'ui/source-provenance.json'),'narrowPatchReceipt':pin(patch),
-                          'candidateDEXByteIdentity':True,'compiledSourceLineageInherited':True,'newCompilationPerformed':False},
+                          'candidateDEXByteIdentity':True,'compiledSourceLineageInherited':True,'newAPKOrDEXCompilationPerformed':False,
+                          'hostFixtureCompilationsSeparate':True},
          'sourcePlanMatchesTargetMetadata':{'pathSizeSHA256Equal':True,'rows':313,'actualPayloadsRehashed':False},
          'closedHistoricalReceipts':closed,'nativeRootAuthority':pin(STUDY/'ui/bootstrap/bootstrap-contract.json'),
          'limits':['Actual current DEX/asset bytes read; selected Java bodies/references interpreted statically only.',

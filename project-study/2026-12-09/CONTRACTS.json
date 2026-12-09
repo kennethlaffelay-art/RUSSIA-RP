@@ -1,0 +1,347 @@
+{
+  "schema": "rrp-study-contract-navigation-v1",
+  "createdUTC": "2026-12-09T03:55:48.745084+00:00",
+  "baseline": "APK2.4.3 / cache23 / configured FTP files observation 2026-12-09",
+  "physicalGameQualified": false,
+  "rows": [
+    {
+      "id": "server-source",
+      "title": "Выбранный Pawn мод и серверный lifecycle",
+      "evidenceLevel": "static-source / configured FTP files",
+      "remainingBoundary": "Память запущенного сервера и SQL не исследованы.",
+      "guides": [
+        {
+          "path": "study/server/RULES.ru.txt",
+          "bytes": 25595,
+          "sha256": "7ef6bba71fbe119271925e5f3c68af8b531b02eb3d6a09ee8c2dc3562b1792db"
+        }
+      ]
+    },
+    {
+      "id": "server-build",
+      "title": "Compiler, includes, Linux plugin ABI и воспроизводимость",
+      "evidenceLevel": "source / ELF / one private offline rebuild",
+      "remainingBoundary": "AMX не byte-exact; provenance различия и loaded host plugins не квалифицированы.",
+      "guides": [
+        {
+          "path": "study/server/plugin-abi-review/RUNBOOK.ru.txt",
+          "bytes": 24971,
+          "sha256": "3540bec5d8844b88ab17d4af988d90a642762011c6e3468a5ec011d91b273433"
+        },
+        {
+          "path": "study/server/rebuild-reproducibility/REPRODUCIBILITY.ru.txt",
+          "bytes": 12063,
+          "sha256": "59a6367bbaa36beffccc6482bac4dbc5621bb8e4b05cf8a3c014d1691bf07be2"
+        }
+      ]
+    },
+    {
+      "id": "server-gui",
+      "title": "Каталог, донат и серверные UI данные",
+      "evidenceLevel": "static cross-layer comparison",
+      "remainingBoundary": "Никакие покупки, баланс или real player records не исполнялись.",
+      "guides": [
+        {
+          "path": "study/integration/server-ui-review/REVIEW.ru.txt",
+          "bytes": 15944,
+          "sha256": "be78eed509aedb820da2d2bcab02d916c55657b283f2bb53c00abf49733a3ca7"
+        }
+      ]
+    },
+    {
+      "id": "cache-layout",
+      "title": "HDR2 / TXT / TOC / DAT и ID registry",
+      "evidenceLevel": "pinned asset metadata / bounded file reads",
+      "remainingBoundary": "Установленная папка на физическом телефоне напрямую не проверена.",
+      "guides": [
+        {
+          "path": "study/cache/RULES.ru.txt",
+          "bytes": 27285,
+          "sha256": "9f575b1f0a33bbebe352c5d6b90321e84d1096bbb1dadb325b6aeda804182fc3"
+        }
+      ]
+    },
+    {
+      "id": "cache-install",
+      "title": "Транзакция установки и восстановление 313 файлов",
+      "evidenceLevel": "source / DEX / bounded host interruption fixtures",
+      "remainingBoundary": "Android lifecycle, реальные permissions и полная установка здесь не выполнялись.",
+      "guides": [
+        {
+          "path": "study/cache/installer-recovery/GUIDE.ru.txt",
+          "bytes": 22037,
+          "sha256": "60544fa764a16ac387317dd4c7841ab2b3695d2806cf9b24c3b4801b182ef848"
+        }
+      ]
+    },
+    {
+      "id": "texture-upload",
+      "title": "Raster, native upload и RQ consumer",
+      "evidenceLevel": "finite native CPU / recorded GL boundary",
+      "remainingBoundary": "Записанный GL вызов не является результатом GPU или доказательством полного concurrency.",
+      "guides": [
+        {
+          "path": "study/cache/native-upload-chain/CURRENT.ru.txt",
+          "bytes": 7756,
+          "sha256": "68c67a3254f5ed6ae3f8b8a4aa543889744fcb8519af9d2139cff4db26390c6e"
+        }
+      ]
+    },
+    {
+      "id": "texture-caps",
+      "title": "Capabilities, bank selection и начальный mip",
+      "evidenceLevel": "static / finite native CPU",
+      "remainingBoundary": "Фактические driver caps, выбранные банки и верхний mip телефона неизвестны.",
+      "guides": [
+        {
+          "path": "study/cache/native-caps-discovery/CAPABILITIES.ru.txt",
+          "bytes": 10475,
+          "sha256": "0151e39a38a4315497512bd21ff9581e05a60b5038e0a2d7eb888e2c363725bb"
+        },
+        {
+          "path": "study/cache/native-caps-discovery/bank-selection/CURRENT.ru.txt",
+          "bytes": 3728,
+          "sha256": "79c1166cbf4f1c9e0ac9b77c9d87519efee5d527e617a27e0cdd38f0bb526dac"
+        },
+        {
+          "path": "study/cache/native-caps-discovery/mip-policy/CURRENT.ru.txt",
+          "bytes": 10218,
+          "sha256": "85e7cabf1a747bfb9b716ce204e10306f5538f7019f87d69ec80e0799e3ba1a3"
+        }
+      ]
+    },
+    {
+      "id": "texture-hook",
+      "title": "Регистрация wrappers и JNI/dlsym границы",
+      "evidenceLevel": "static / finite registration recorders",
+      "remainingBoundary": "Живые patches и их успех в Android не наблюдались.",
+      "guides": [
+        {
+          "path": "study/cache/native-hook-orchestration/CURRENT.ru.txt",
+          "bytes": 18269,
+          "sha256": "257b08546c612bb4144cacb70634d7d9996217ed2a30a6e6b30398e7d162bdea"
+        }
+      ]
+    },
+    {
+      "id": "texture-lookup",
+      "title": "GetEntry, registered order, alias и parent pass",
+      "evidenceLevel": "finite native CPU with valid synthetic banks",
+      "remainingBoundary": "Фактический registry order банков текущей игры не установлен.",
+      "guides": [
+        {
+          "path": "study/cache/native-hook-orchestration/getentry-lookup/CURRENT.ru.txt",
+          "bytes": 8589,
+          "sha256": "be52b922a7967e790e4d5b661792a56ac4020cf9b8612fb66ef1d11b5dca67d2"
+        }
+      ]
+    },
+    {
+      "id": "texture-owner",
+      "title": "Texture acquire/release и database baseline",
+      "evidenceLevel": "finite native CPU / stopped cleanup boundaries",
+      "remainingBoundary": "Полный GPU/free lifetime и реальные consumer ownership не доказаны.",
+      "guides": [
+        {
+          "path": "study/cache/native-texture-ownership/CURRENT.ru.txt",
+          "bytes": 9488,
+          "sha256": "55b3d68ae6f1d62a843318eb1c09227bf6ec03462fa392380335324fab899b6e"
+        }
+      ]
+    },
+    {
+      "id": "model-data",
+      "title": "94 DFF: геометрия, skin, UV и legacy материалы",
+      "evidenceLevel": "bounded asset decoding / pinned source comparison",
+      "remainingBoundary": "Наличие атрибутов не квалифицирует TBN, PBR или вид конкретного draw.",
+      "guides": [
+        {
+          "path": "study/engine/model-attributes/GUIDE.ru.txt",
+          "bytes": 17776,
+          "sha256": "47b0bbc33b70adacdac25934ff0bdd0a781b9704fea0a89209edc4d8e3fa64c5"
+        }
+      ]
+    },
+    {
+      "id": "collision",
+      "title": "Vehicle / object COL и mapping по registry",
+      "evidenceLevel": "bounded structural parser / synthetic boundary checks",
+      "remainingBoundary": "Duplicate resolution и native принятие legacy файлов неизвестны.",
+      "guides": [
+        {
+          "path": "study/cache/collision-contract/GUIDE.ru.txt",
+          "bytes": 14653,
+          "sha256": "54e382e1c97a652fb4654f82d0e3a525a2b1e8d4b13dc5e8718d38e8512d670c"
+        }
+      ]
+    },
+    {
+      "id": "ui-base",
+      "title": "Package, resources, JNI names и launcher bootstrap",
+      "evidenceLevel": "Manifest / DEX / bounded native path fixtures",
+      "remainingBoundary": "Package, resource namespace и JNI namespace имеют разные контракты.",
+      "guides": [
+        {
+          "path": "study/ui/RULES.ru.txt",
+          "bytes": 25556,
+          "sha256": "9f7f977cc30911e9435ff0cafd4d5e6e69fa628290dd51ae0f46549cc9538bfd"
+        },
+        {
+          "path": "study/ui/bootstrap/ENTRYPOINT.ru.txt",
+          "bytes": 6362,
+          "sha256": "befc8d8cd51b154f9ef6614f46688870542981b882e7eed49183a42525168008"
+        }
+      ]
+    },
+    {
+      "id": "ui-lifecycle",
+      "title": "GUI / dialog / inventory lifecycle и resource lookup",
+      "evidenceLevel": "static / finite DEX fixtures / primary Android source",
+      "remainingBoundary": "Native producer thread и actual view attachment остаются отдельными условиями.",
+      "guides": [
+        {
+          "path": "study/ui/gui-lifecycle/GUIDE.ru.txt",
+          "bytes": 19932,
+          "sha256": "9379b00b0139bfbf46c3cd9160276c771d045da6447cd615aeb58ae191c1c204"
+        },
+        {
+          "path": "study/ui/resource-resolution/GUIDE.ru.txt",
+          "bytes": 17906,
+          "sha256": "0b88e2761a76152f0434404dfe51b5ef0d6b72e596375836b280e12c31e686e4"
+        }
+      ]
+    },
+    {
+      "id": "wire-encoding",
+      "title": "CP1251, UTF-8 и JNI Modified UTF-8",
+      "evidenceLevel": "source / synthetic host byte fixtures",
+      "remainingBoundary": "Actual serializer-parser-DB roundtrip конкретного экрана не выполнялся.",
+      "guides": [
+        {
+          "path": "study/integration/encoding/RULES.ru.txt",
+          "bytes": 6455,
+          "sha256": "9a6152144834c237b89469bd55557c9d94c89c5147c37646703ed0706aaee0ed"
+        }
+      ]
+    },
+    {
+      "id": "apk-update",
+      "title": "Обновление, package slot и публичная подпись APK",
+      "evidenceLevel": "bounded Manifest / signing block / retained verification receipts",
+      "remainingBoundary": "Причина прежнего отказа на телефоне без installer result неизвестна.",
+      "guides": [
+        {
+          "path": "study/ui/apk-update-contract/GUIDE.ru.txt",
+          "bytes": 14362,
+          "sha256": "3f01c660c9ab408d4383016ecb51f483b9d8d20dc08e1f88c4956c4cc78dfb74"
+        }
+      ]
+    },
+    {
+      "id": "render-stage",
+      "title": "CPU stage, очередь и EGL request policy",
+      "evidenceLevel": "static / pinned current native / DEX",
+      "remainingBoundary": "Готовность world framebuffer, actual context, формат framebuffer и FPS не измерены.",
+      "guides": [
+        {
+          "path": "study/engine/render-stage/RULES.ru.txt",
+          "bytes": 10267,
+          "sha256": "1e3f4d4f1c719f5e24a1528b90503025594ed371341493d7b8c4a79e3022e0d2"
+        },
+        {
+          "path": "study/engine/context-bootstrap/RULES.ru.txt",
+          "bytes": 8316,
+          "sha256": "4fab08fed94bfe59945cebb67b38f8a0b07c5c1369a9e56c06c6bda64fb800dc"
+        }
+      ]
+    },
+    {
+      "id": "matrix",
+      "title": "CMatrix ABI и явная affine упаковка",
+      "evidenceLevel": "finite actual native CPU / independent arithmetic",
+      "remainingBoundary": "Камера, normal matrix и lifetime живых объектов отдельно не квалифицированы.",
+      "guides": [
+        {
+          "path": "study/engine/matrix-layout/RULES.ru.txt",
+          "bytes": 6859,
+          "sha256": "e7a568749f85b3cb0ecf004f6297efe74e71e61548c7ee043b9d274f6800f8e5"
+        }
+      ]
+    },
+    {
+      "id": "skin-palette",
+      "title": "3/4-weight profiles, eligibility и native packing",
+      "evidenceLevel": "pinned published literals / finite actual native CPU",
+      "remainingBoundary": "Actual hierarchy, inverse bind, draw selector и GPU uniform consumer неизвестны.",
+      "guides": [
+        {
+          "path": "study/engine/skin-selector/GUIDE.ru.txt",
+          "bytes": 7458,
+          "sha256": "b072face9d13b07c83025879111982f689f4f698590360454088ac948ecb77f3"
+        },
+        {
+          "path": "study/engine/palette-caller/GUIDE.ru.txt",
+          "bytes": 5513,
+          "sha256": "1c3cc7cc1cd67a7fcf73fbeb0698d9a517bea399b792bf39c754c2776dd10371"
+        }
+      ]
+    },
+    {
+      "id": "accessories",
+      "title": "Bone ID/tag/index и offset/scale attachments",
+      "evidenceLevel": "source / finite actual native CPU / stopped world boundary",
+      "remainingBoundary": "Полная rotation, actual bone poses и отображение на телефоне не проверены.",
+      "guides": [
+        {
+          "path": "study/engine/accessory-transform/RULES.ru.txt",
+          "bytes": 12873,
+          "sha256": "4c5ab2b67c3e5eb0ffae4a454ad4ef238452c301d85a56b24a5fd88b27d59439"
+        }
+      ]
+    },
+    {
+      "id": "normals",
+      "title": "Освещение при nonuniform scale / shear / reflection",
+      "evidenceLevel": "pinned profile expressions / conditional CPU geometry",
+      "remainingBoundary": "Математический пример не доказывает текущий визуальный баг или исправление.",
+      "guides": [
+        {
+          "path": "study/engine/normal-contract/GUIDE.ru.txt",
+          "bytes": 5422,
+          "sha256": "afdf1fda415d8999e4a7f859f01cfe671ff5bc978c220b8f0454fbc91db7b04a"
+        }
+      ]
+    },
+    {
+      "id": "budgets",
+      "title": "Логический объём mip payload и бюджет текстур",
+      "evidenceLevel": "pinned headers / payload arithmetic",
+      "remainingBoundary": "Это не измерение VRAM, residency, RSS, bandwidth или FPS.",
+      "guides": [
+        {
+          "path": "study/engine/texture-budget/RULES.ru.txt",
+          "bytes": 5699,
+          "sha256": "ec98531a910aef262247d8302765a91cb11c156d4396907f9f561edd9c78c5ab"
+        }
+      ]
+    },
+    {
+      "id": "engine-port",
+      "title": "Отдельный reVC и карта перехода с SA/CRMP",
+      "evidenceLevel": "bounded primary-source compatibility review",
+      "remainingBoundary": "Полная замена сетевого ядра текущего APK на reVC не установлена.",
+      "guides": [
+        {
+          "path": "study/engine/revc-compatibility/RULES.ru.txt",
+          "bytes": 6089,
+          "sha256": "68b873227436863967f611ef79a2573e9c6d856cf3d50733a170179fe87d70a0"
+        }
+      ]
+    }
+  ],
+  "inProgressSeparateScopes": [
+    "study/integration/world-environment",
+    "study/cache/sampler-policy",
+    "study/ui/native-ui-thread"
+  ]
+}

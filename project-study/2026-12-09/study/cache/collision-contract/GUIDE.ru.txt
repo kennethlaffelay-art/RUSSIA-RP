@@ -1,0 +1,59 @@
+Перенос модели вместе с коллизией, bounds и ID.
+Исследование от 9 декабря 2026 года. Изменений мода, runtime или кэша не было.
+
+Для корректного переноса нужны одновременно visual DFF, texture dependencies, collision source, согласованные локальные координаты/bounds и точная регистрация модели. Наличие файла или успешный CreateObject не доказывают, что у модели есть нужная физическая оболочка.
+
+ЧТО ФАКТИЧЕСКИ ПРОВЕРЕНО
+
+Исходной точкой служит текущий локальный APK 2.4.3 с cache generation 23 / PIN 9a88fe5a5e0cf2b7e7d9bfe466b789a2f0265cbf7d671a86317e373cd6d9c784. Его embedded target/source-plan pins связаны с ранее проверенным cache evidence. В target есть models/coll/peds.col, vehicles.col, weapons.col и texdb/SAMPCOL.img. Пять небольших локальных файлов, включая SAMP/SAMP.ide, заново совпали с полными target size/SHA256. Название старой materialized-папки само по себе не подтверждает актуальность: используется совпадение pins.
+
+У выбранных 73 машин найдены отдельные collision payloads внутри DFF extension 0x253f2fa. Прочитаны только эти COL payloads, суммарно 283 428 байт, и ограниченные clump/extension headers; геометрия DFF заново не разбиралась. 106 collision counterparts в двух текущих overlay IMG byte-exact совпали с source. Их полные DFF/IMG hashes унаследованы из sealed model-attributes evidence; свежая COL-проверка не является повторным whole-file hash всей IMG.
+
+72 payloads имеют обычную сигнатуру COL3 и прошли проверки границ, индексов, конечности/порядка bounds по закреплённому reference layout. rccam.dff ID 594 содержит 160-байтовый headerless payload: он полностью соответствует legacy-layout candidate с пятью сферами, без mesh faces/boxes. Primary DragonFF прямо поддерживает headless legacy interpretation; отсутствие COL magic здесь нельзя автоматически называть порчей. Поддержка этого пути конкретным mobile loader остаётся UNKNOWN.
+
+В current-pinned SAMPCOL.img находятся две COL libraries с 1466 COL3 records. Все прошли указанные structural checks. Это маленький архив около 3.3 МБ; большие gta_int.img/gta3.img и все DFF проекта не сканировались. Для 1433 деклараций current SAMP/SAMP.ide найдены точные casefold name matches в collision inventory. 31 другое имя COL не найдено именно в этом IDE; это не автоматическое заключение об отсутствующем ресурсе — другие profiles/IDE здесь не разрешались.
+
+Два имени COL повторяются с разными payloads: EyePatch1 и wall032. Оба records сохранены в inventory; словарь с последним Map.put уничтожил бы информацию. Actual duplicate resolution/loader order не установлены. Кроме того, 665 records не содержат primary spheres, boxes или faces: пустая оболочка может быть намеренной для эффектов/декораций. Поэтому «COL record найден» не означает «этот объект подходит для пола или стены».
+
+Standalone stock COLL нельзя считать полностью квалифицированным этим reference parser: vehicles.col и weapons.col разбираются без отмеченных structural errors, а peds.col дал два parse exceptions, два случая индексов вне reference vertex array и неразобранный остаток 15 281 байт. Его current pin совпал. Это несовпадение/ограничение reference interpretation, не доказанный runtime bug и не основание автоматически конвертировать или заменять peds.col. Подробности сохранены, неизвестные байты не отбрасывались.
+
+ТРИ РАЗНЫХ ИДЕНТИФИКАТОРА
+
+Runtime model ID из IDE/мода, ID экземпляра CreateObject/CreateDynamicObject и внутреннее поле modelID в COL header — разные сущности. Во всех 72 выбранных COL3 header modelID равен 0; в SAMPCOL 1458 records имеют одинаковый header ID 12868. Это поле не является уникальным runtime registry.
+
+Имя embedded COL тоже не обязано совпадать с заменяемым DFF: например, target bravura.dff ID 401 содержит record с именем tahoma_col. Правильная связь определяется pinned container/model registration и способом загрузки DFF, а не переименованием всех внутренних строк. Все 73 выбранных vehicle DFF names присутствуют в текущих declarative registry profiles; actual native binding и loaded model instance отдельно не проверены.
+
+Для object COL libraries нужен явный name→IDE model mapping, включая case, дубликаты и выбранный profile/load path. Нельзя сравнить COL header ID с Pawn model ID и на этом основании отвергнуть или «исправить» модель. Для embedded collision отдельно закреплять DFF hash, target filename/ID и plugin payload hash.
+
+BOUNDS И ФОРМАТЫ
+
+Render geometry bounding sphere, COL bounding sphere/AABB, actual collision primitives и shadow mesh — разные данные. Они должны описывать согласованные локальные координаты, но не обязаны быть численно одинаковыми. Один общий AABB по всем непереведённым geometry arrays игнорирует atomic/frame transforms и может дать неверный результат.
+
+В закреплённом COL reference для версии 1 порядок sphere/box fields отличается от COL2/3. В COL2/3 vertices сжаты до signed int16 с масштабом 1/128; offsets относятся к определённой базе record, а не к произвольному началу IMG. COL3 может содержать отдельные shadow faces/vertices. Эти поля не создают новую систему динамических GPU-теней. Нельзя переносить old/native in-memory CColModel pointer layout как on-disk stream или считать COL4 автоматически поддержанным mobile-клиентом. Reference: https://github.com/Parik27/DragonFF/blob/d17450e7b694044b3c23232f3d5300f9d5e2732a/gtaLib/col.py (проверен 2026-12-09; точный blob/строки в SOURCES.json).
+
+Порядок minimum/maximum, конечность координат и неотрицательный radius проверяются до Game. Отдельно проверять фактическое покрытие примитивов/vertices bounds с осмысленной tolerance; этот аудит не объявляет полное containment всех примитивов доказанным. AABB corners не обязаны лежать внутри другой bounding sphere, если такие углы вообще не принадлежат форме: это плохой универсальный rejection rule.
+
+При авторском изменении visual mesh согласовать collision origin, scale, doors/wheel/suspension dummies, low-poly physical shape и surface IDs. Полигональные material slots/цвет кузова не являются collision surface IDs. Не заменять все surfaces одним значением и не растягивать автоматически старую collision shape под новый render AABB. Shadow mesh и damage/LOD geometry требуют отдельной роли и проверки.
+
+ПЕРЕНОС БЕЗ ПОТЕРИ КОЛЛИЗИИ
+
+1. Зафиксировать baseline APK/native family, cache generation/PIN, IDE declaration и source/candidate DFF hashes. Отдельно записать, откуда collision: embedded plugin, external COL library или явно отсутствующая/унаследованная форма.
+2. Сохранить соответствующие DFF extensions и external library records. Generic librw stream reader пропускает неизвестный/незарегистрированный plugin payload; обычный import/re-export без GTA plugin support не доказывает сохранение COL. Нужен byte comparison защищённых payloads либо квалифицированный зарегистрированный reader/writer. Primary reference: https://github.com/aap/librw/blob/18532c2e13efbc1aa43f0b00b4459831f9414de0/src/plg.cpp#L76-L96 (проверен 2026-12-09; vendored file закреплён отдельно).
+3. До упаковки проверить record sizes, version/headerless policy, nested regions, counts/index ranges, finite/ordered bounds и primitive presence. Не переходить на другой COL layout только из-за нового названия движка. Не пересобирать неизвестные payloads по догадке.
+4. Сопоставить model filename/ID с точным IDE/profile, сохранить все duplicate records и определить реальный loader order отдельно. Обновить immutable recipe/target/source-plan closure после авторизованного изменения. Внедрение новой COL без согласованного registry и recipe не считается готовым переносом.
+5. Проверить world/interior, transforms и lifecycle серверного экземпляра. Например, inventory модели 19379/wall027 показывает тонкую форму стены; её наличие не доказывает горизонтальный пол без правильного поворота/позиции. Этот пример не устанавливает, что текущий сервер действительно создаёт её в конкретном интерьере.
+6. После isolated candidate build проверить на точном клиенте пешехода, транспорт, камеру, floors/doors/ramps, wheel/suspension alignment, attached/moving objects и streaming transitions. Статический COL PASS не проверяет эти пути и не гарантирует отсутствие крашей.
+
+СЕРВЕРНЫЕ API: ГРАНИЦЫ ПРИМЕНЕНИЯ
+
+Официальный AddSimpleModel относится к custom object download API SA-MP 0.3.DL: world/base ID/new negative ID и startup registration имеют свой контракт. Это не доказательство, что данный mobile replacement loader автоматически поддерживает тот же путь или что нужно переводить текущие positive replacement IDs в negative. Источник: https://open.mp/docs/scripting/functions/AddSimpleModel (закреплённая revision в SOURCES.json).
+
+SetObjectNoCameraCol отключает столкновение камеры с объектом, а не создаёт физический пол и не восстанавливает COL. Для старого API документация отдельно ограничивает работу областью за стандартными map bounds. Нельзя использовать его как универсальное исправление player/vehicle collision. Источник: https://open.mp/docs/scripting/functions/SetObjectNoCameraCol (закреплённая revision в SOURCES.json).
+
+ИНСТРУМЕНТЫ И ЧТО ОНИ ДОКАЗЫВАЮТ
+
+inventory_sources.py фиксирует current small sources и только directory SAMPCOL; inspect_collisions.py делает bounded COL-only checks и свежий source/overlay comparison; map_model_ids.py сопоставляет точные declarative names; curate_review.py сохраняет дубликаты/пустые records и границы; check_parser_edges.py проверяет 14 synthetic in-memory edge cases. Ни донорский decoder, ни Blender, ни native runtime не запускались.
+
+Synthetic checks охватывают повреждённый размер, offsets за payload, недоступные vertex indices, NaN/negative/неупорядоченные bounds, header overlap, count budget и явный headless policy. Отдельно подтверждают, что headerID 0/другое имя не являются автоматическим нарушением runtime registry. Все 14 прошли; binary fixtures не записывались.
+
+Все результаты являются file/format/declarative evidence. Actual mobile COL loader acceptance, COL-name duplicate priority, camera/physics response, загрузка интерьера и физический телефон остаются отдельно проверяемыми. Этот пакет не изменяет runtime, исходники мода, assets или hosting.
