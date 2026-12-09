@@ -375,6 +375,75 @@
       "invoke()Ljava/lang/Object;"
     ]
   },
+  "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda0;": {
+    "DEX": "classes3.dex",
+    "super": "Ljava/lang/Object;",
+    "methodCount": 2,
+    "methods": [
+      "<init>(Lkotlin/jvm/functions/Function0;)V",
+      "run()V"
+    ]
+  },
+  "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;": {
+    "DEX": "classes3.dex",
+    "super": "Ljava/lang/Object;",
+    "methodCount": 2,
+    "methods": [
+      "<init>(Landroid/widget/ImageView;JLandroid/graphics/Bitmap;)V",
+      "run()V"
+    ]
+  },
+  "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$onVinylFailed$1;": {
+    "DEX": "classes3.dex",
+    "super": "Lkotlin/jvm/internal/Lambda;",
+    "methodCount": 3,
+    "methods": [
+      "<init>(J)V",
+      "invoke()Ljava/lang/Object;",
+      "invoke()V"
+    ]
+  },
+  "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$onVinylReady$1;": {
+    "DEX": "classes3.dex",
+    "super": "Lkotlin/jvm/internal/Lambda;",
+    "methodCount": 3,
+    "methods": [
+      "<init>(JLandroid/graphics/Bitmap;)V",
+      "invoke()Ljava/lang/Object;",
+      "invoke()V"
+    ]
+  },
+  "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;": {
+    "DEX": "classes3.dex",
+    "super": "Ljava/lang/Object;",
+    "methodCount": 24,
+    "methods": [
+      "$r8$lambda$NAm5XJInvCZL0W97nTf8CpJjHug(Landroid/widget/ImageView;JLandroid/graphics/Bitmap;)V",
+      "$r8$lambda$RDF-rgaVRZtadm2e7pBx7iXlv5A(Lkotlin/jvm/functions/Function0;)V",
+      "<clinit>()V",
+      "<init>()V",
+      "access$finishVinyl(Lcom/wn/blackrussia/game/ui/util/EntitySnaps;JLandroid/graphics/Bitmap;)V",
+      "bitmapFromRgba(II[B)Landroid/graphics/Bitmap;",
+      "finishVinyl(JLandroid/graphics/Bitmap;)V",
+      "isStillWanted(Landroid/widget/ImageView;J)Z",
+      "keyOf(Lcom/wn/blackrussia/game/ui/util/SnapShot;)J",
+      "nativeAddToQueue(Landroid/widget/ImageView;IIFFFFIIJ)V",
+      "nativeIsModelAvailable(I)Z",
+      "nativeRequestVinyl(Ljava/lang/String;IJ)V",
+      "onSnapCancelled(J)V",
+      "onSnapFailed(J)V",
+      "onUiThread(Lkotlin/jvm/functions/Function0;)V",
+      "onUiThread$lambda$8(Lkotlin/jvm/functions/Function0;)V",
+      "onVinylFailed(J)V",
+      "onVinylReady(J[BII)V",
+      "setToImageView(Landroid/widget/ImageView;[BIIJ)V",
+      "setToImageView$lambda$2(Landroid/widget/ImageView;JLandroid/graphics/Bitmap;)V",
+      "clear(Landroid/widget/ImageView;)V",
+      "isModelAvailable(I)Z",
+      "load(Lcom/wn/blackrussia/game/ui/util/SnapShot;Landroid/widget/ImageView;)V",
+      "loadVinyl(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V"
+    ]
+  },
   "Lcom/wn/blackrussia/game/ui/BrChooseServer$$ExternalSyntheticLambda0;": {
     "DEX": "classes3.dex",
     "super": "Ljava/lang/Object;",
@@ -703,9 +772,10 @@
   "Lcom/wn/blackrussia/game/ui/BrPlayersList;": {
     "DEX": "classes3.dex",
     "super": "Lcom/wn/blackrussia/game/ui/NativeGui;",
-    "methodCount": 4,
+    "methodCount": 5,
     "methods": [
       "<init>()V",
+      "closeWindow()V",
       "initUI()V",
       "destroy()V",
       "receivePacket(ILjava/lang/String;)V"
@@ -1080,9 +1150,10 @@
   "Lcom/wn/blackrussia/game/ui/donate/BrDonate;": {
     "DEX": "classes3.dex",
     "super": "Lcom/wn/blackrussia/game/ui/NativeGui;",
-    "methodCount": 2,
+    "methodCount": 3,
     "methods": [
       "<init>()V",
+      "closeWindow()V",
       "receivePacket(ILjava/lang/String;)V"
     ]
   },
@@ -1226,16 +1297,19 @@
   "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;": {
     "DEX": "classes3.dex",
     "super": "Lcom/wn/blackrussia/game/ui/NativeGui;",
-    "methodCount": 11,
+    "methodCount": 14,
     "methods": [
       "<init>()V",
       "_init_$lambda$1(Lcom/wn/blackrussia/game/ui/tuning/BrTuning;Landroid/view/View;)V",
       "_init_$lambda$3(Lcom/wn/blackrussia/game/ui/tuning/BrTuning;Landroid/view/View;)V",
       "applyStartState(Lorg/json/JSONObject;)V",
+      "clearStatusForAllMenu()V",
       "onPacketIncoming(Lorg/json/JSONObject;)V",
       "onResetDetails(Lorg/json/JSONObject;)V",
       "showSubmenu$lambda$20$lambda$19(Lcom/wn/blackrussia/game/ui/tuning/BrTuning;Landroid/view/View;)V",
       "stepDiagnostic(Landroid/widget/ProgressBar;Landroid/widget/TextView;)V",
+      "stepDiagnostic$lambda$27(Lcom/wn/blackrussia/game/ui/tuning/BrTuning;)V",
+      "stepDiagnostic$lambda$28(Lcom/wn/blackrussia/game/ui/tuning/BrTuning;Landroid/widget/ProgressBar;Landroid/widget/TextView;)V",
       "destroy()V",
       "onSubmenuItemClick(ILandroid/view/View;)V",
       "receivePacket(ILjava/lang/String;)V"

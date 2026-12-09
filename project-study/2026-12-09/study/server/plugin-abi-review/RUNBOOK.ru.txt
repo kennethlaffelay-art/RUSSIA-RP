@@ -174,6 +174,31 @@ AMX не импортируются. Из этого нельзя заключи
 Pawn.Regex присутствует в старом профиле, но не указан в свежем plugin list.
 Наличие файла в donor-папке не делает его обязательным для нынешнего сервера.
 
+Поиск include: подтверждённая деталь compiler3.10.10
+
+Дополнительный inspect_include_paths.py прошёл132файла/149literal include
+рёбер из точного дерева с проверкой хешей этих прочитанных узлов. Это граф
+путей-кандидатов через все условные ветви, а не полный preprocess closure.
+Сохранены только пути/хеши/номера строк/include токены; main/PWN не публикуется.
+
+Первичный sc2.c:129–251,330–334 задаёт конкретные правила: <> использует
+include paths; кавычки сначала cwd, затем каталог включающего файла, затем
+include paths. Пробуются суффиксы пустой/.inc/.p/.pawn. Автоматического
+добавления .pwn нет; явно указанный file.pwn может открыться по пустому
+суффиксу. Поэтому #include <reBR> не означает включение gamemodes/reBR.pwn;
+в нашем наборе найден pawno/include/reBR.inc. Нельзя применять сюда догадку
+о поиске по правилам C/C++ или выбирать первый basename в репозитории.
+
+После учёта этих правил ambiguous paths среди149рёбер не найдено. Только
+YSI\\y_inline не имеет кандидата в исследованных корнях; это ребро в
+include/a_mysql.inc:163 внутри MYSQL_USE_YINLINE/E_CALLBACK_DATA условий.
+Такой результат не означает сломанную сборку и не требует слепо добавить YSI.
+Реальное вычисление guards/macros/#endinput, implicit/default prefix и всех
+compiler paths не выполнялось. Compiler include directory у этого локального
+распакованного compiler tree отсутствует; проектные standard headers есть в
+frozen pawno/include. Полный эффективный порядок и conditional closure всё
+ещё требуют отдельной compiler-assisted фиксации без публикации expanded source.
+
 Практический порядок следующей сборки всего проекта
 
 1. Зафиксировать цель как source/include/compiler/AMX/core/plugins/config/schema/
@@ -234,9 +259,11 @@ Pawn.Regex присутствует в старом профиле, но не у
 Воспроизведение нынешнего статического аудита
 
 python work/project-study-20261209/study/server/plugin-abi-review/inspect_abi.py
-Программа пишет только abi-evidence.json в своей директории, не обращается
-к сети,не использует subprocess/ldd/ctypes,не загружает.so/AMX. Читает только
-известные AMX/includes/публичные plugin roots и закреплённые upstream files.
+python work/project-study-20261209/study/server/plugin-abi-review/inspect_include_paths.py
+Первая программа пишет abi-evidence.json, вторая — include-path-candidates.json
+в своей директории. Они не обращаются к сети,не используют subprocess/ldd/ctypes,
+не загружают.so/AMX. Читают только известные AMX/includes/публичные plugin roots
+и закреплённые upstream files.
 Pinned source receipt:upstream/sources.json; все7Gitblob проверяются повторно.
 ELF parser pin64a405027097e4b10fc813abf37e2a488b21021f0485027a160d88ae544940f1.
 
@@ -254,6 +281,7 @@ Streamer mismatch: https://github.com/samp-incognito/samp-streamer-plugin/blob/6
 sscanf compatibility: https://github.com/Y-Less/sscanf/blob/v2.13.8/sscanf.cpp#L2079
 AMX header: https://github.com/katursis/Pawn.RakNet/blob/1.4.0/lib/SDK/amx/amx.h#L248
 Compiler3.10.10: https://github.com/pawn-lang/compiler/releases/tag/v3.10.10
+Compiler include search: https://github.com/pawn-lang/compiler/blob/v3.10.10/source/compiler/sc2.c#L129
 ELFheader: https://gabi.xinuos.com/elf/02-eheader.html
 ELFsymbols: https://gabi.xinuos.com/elf/05-symtab.html
 

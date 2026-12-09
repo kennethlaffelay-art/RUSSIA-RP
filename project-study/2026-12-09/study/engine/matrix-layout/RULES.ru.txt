@@ -1,0 +1,84 @@
+Матрицы модели: native layout не равен массиву16GLSLfloat
+Исследование exact Game изAPK2.4.3, 2026-12-09.
+
+Канонический matrix-proof-v2.json:21группа/33реальных native вызова на ABI,
+итого42группы/66вызовов ARM64+ARM32. Входы — синтетические matrices/vectors/
+unit quaternions в64MiB Unicorn на ABI. Производственные процессы, shaders,
+камера, GLES и телефон не запускались. Code bytes всех4функций закрепленыSHA.
+Дополнительный observer воv2 проверил все undefined external entry hits:0.
+
+Что подтверждено
+
+Четыре группы из3float располагаются по offsets0,16,32,48. Первые три —
+базис выбранного преобразования, последняя — position/translation. Слова
+по12,28,44,60 не являются его16-й homogeneous-row схемой: SetUnity,
+SetTranslateOnly и SetRotate(unitQuaternion) сохраняют поставленные туда
+разные32bit markers. Мы называем их opaque words: их SDK-имена/flag meanings
+этими тестами не устанавливались.
+
+SetUnity обновляет9компонентов базиса доidentity и position доzero, сохраняя
+эти4слова. Следовательно, нельзя считать SetUnity полной инициализацией
+любых metadata/attached pointers или всего CMatrix объекта. Size/attachment
+ownership полного объекта здесь отдельно не доказаны.
+
+SetTranslateOnly пишет только offsets48/52/56; базис/opaque слова не меняет.
+SetRotate(const CQuaternion&) для проверенных unit XYZW rotations обновляет
+базис, сохраняет position иopaque слова. Провереныidentity,Z90,X90,Y180;
+Euler ordering/единицы углов и произвольные non-unit quaternion не квалифицированы.
+
+Native operator*(CMatrix,CVector) преобразует точку по правилу:
+
+  result[i] = basis0[i]*x + basis1[i]*y + basis2[i]*z + position[i].
+
+Это установлено наidentity+translation,nonuniform scale/shear иZ-quarter-turn,
+нулевой точке,3единичных осях и произвольномdyadicvector; затем на3точках
+каждой quaternion-матрицы. Oracle использует независимое суммирование/ожидаемые
+геометрические повороты. Tolerance ограничена5e-6 absolute/relative; совпадение
+не является общей математической сертификацией всех больших/особыхfloat.
+
+Как передавать эти данные графическому адаптеру
+
+Для рассматриваемого affine position transform требуется явно собрать
+column-majorGLSLmat4 изbasis triples иtranslation, задав четвёртые компоненты
+0,0,0,1. CPU-проверка показала совпадение такого математического умножения
+сnative point transform. Слепая копия64байт унесёт opaque words вfloat slots;
+даже послеSetUnity там не гарантированы требуемые homogeneous0/1.
+
+Это не driver uniform upload test. View/projection matrix, handedness конкретной
+камеры, reverse-Z/depth range, shader conventions иnative draw-stage ещё нужно
+проверять отдельно. Значение имени поля вродеup/at нельзя автоматически считать
+вертикальной/продольной осью любой модели или камеры.
+
+Эта функция преобразует position сtranslation. По её результату нельзя объявить
+готовыми normal/tangent transforms,skin bone palette,attachment orientation,
+camera inverse либоworld-to-shadow projection. Эти задачи имеют свои входы.
+
+Различается и calling convention
+
+НаARM64 выбранный operator возвращает3результата вS0/S1/S2, указатели входов
+идут вX0/X1. НаARM32 наблюдён скрытый result pointerR0, matrixR1,vectorR2.
+ДляSetTranslateOnly триfloat идут вS0..2 наARM64 и вR1..3 наARM32.
+Одинаковое mangled name не делает ручной function-pointer cast общим для ABI.
+Прототип лучше компилировать отдельным target toolchain и проверять на точном
+native leaf, а не угадывать по имени/размеру C++структуры.
+
+История и ограничения
+
+matrix-proof-v1.json/historical source сохранены: его поле external events
+было только прежним GL capture list, не полным внешним-call журналом. V2
+добавляет отдельный observer длякаждогоundefinedentry и повторяет тежеcases;
+его0hits — корректное ограниченное доказательство отсутствия таких stubs.
+Скрипт history/probe_matrix-v1.py хранит исходный источникдляпроверкиSHA;
+пути в нём относятся кпрежнему месту, напрямую изhistory его не запускать.
+
+Проверены guard bytes, неизменностьinputmatrix/vector вtransform ипозиции/
+opaque words вquaternioncase. Это не lease реального native указателя и не
+доказательство object pool lifetime. MP может иметь свои одноимённые wrappers;
+данный этап исполнял строго указанные Game addresses,неglobal loaderresolution.
+
+Первичные ABI источники прочитаны2026-12-09, закреплены revision:
+https://github.com/ARM-software/abi-aa/blob/47ff1c95a125e34ada367b497684e5b3fd4670a9/aapcs32/aapcs32.rst
+https://github.com/ARM-software/abi-aa/blob/47ff1c95a125e34ada367b497684e5b3fd4670a9/aapcs64/aapcs64.rst
+РазделыResult Return поясняют зависимость результата оттипа иразличие
+регистровых/indirectreturns. КонкретныеGame offsets/registers выше получены
+изactualinstructions+fixtures,неперенесеныизобщейспецификации.

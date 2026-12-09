@@ -1,0 +1,1790 @@
+{
+  "schema": "rrp-native-matrix-layout-finite-v1",
+  "createdUTC": "2026-12-09T02:16:29.704018+00:00",
+  "status": "passed",
+  "sourceSHA256": "1a3fd8f58be200965de1bc1971a9df8abc7f2d0fc3665e48b3fce86bed216aa6",
+  "VMSourceSHA256": "93d70957f860281273f71007093fc7e9648271f75b1688b6392fcd7b45f47133",
+  "abis": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "functions": {
+        "_ZN7CMatrix8SetUnityEv": {
+          "address": 5470152,
+          "size": 44,
+          "rawCodeSHA256": "bffa46332934f1727b7e587ddd9853e2b32ea45d988475825e4a2c4179e3b8c4"
+        },
+        "_ZN7CMatrix16SetTranslateOnlyEfff": {
+          "address": 5470356,
+          "size": 12,
+          "rawCodeSHA256": "c52a745b5dcbfc3accabc7be2c03511cc62d0ff91fcc3f37e996504cf8f754b3"
+        },
+        "_ZN7CMatrix9SetRotateERK11CQuaternion": {
+          "address": 5471152,
+          "size": 136,
+          "rawCodeSHA256": "267c7a8c410a8a53ffa6eff4fe29e871ad47dab9544bffd6dc99bea68f924746"
+        },
+        "_ZmlRK7CMatrixRK7CVector": {
+          "address": 5476460,
+          "size": 92,
+          "rawCodeSHA256": "aff56e13f3787b4e1815faa635a58bf1c16efc3e21e33502aa010e4f01fdaa56"
+        }
+      },
+      "returnABI": "HFA vector in S0/S1/S2",
+      "caseGroups": 21,
+      "nativeFunctionCalls": 33,
+      "explicitExternalStubCalls": [],
+      "results": [
+        {
+          "case": "SetUnity-preserves-opaque-words",
+          "actual": {
+            "basis": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "opaqueWords": [
+              "0x11223344",
+              "0x55667788",
+              "0x99aabbcc",
+              "0xddeeff00"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case": "SetTranslateOnly",
+          "actual": {
+            "basis": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "position": [
+              10.5,
+              -20.25,
+              30.75
+            ],
+            "opaqueWords": [
+              "0x11223344",
+              "0x55667788",
+              "0x99aabbcc",
+              "0xddeeff00"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "identity-plus-translation",
+          "vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "actual": [
+            10.5,
+            -20.25,
+            30.75
+          ],
+          "independentOracle": [
+            10.5,
+            -20.25,
+            30.75
+          ],
+          "GLAffinePackedResult": [
+            10.5,
+            -20.25,
+            30.75,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "identity-plus-translation",
+          "vector": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "actual": [
+            11.5,
+            -20.25,
+            30.75
+          ],
+          "independentOracle": [
+            11.5,
+            -20.25,
+            30.75
+          ],
+          "GLAffinePackedResult": [
+            11.5,
+            -20.25,
+            30.75,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "identity-plus-translation",
+          "vector": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "actual": [
+            10.5,
+            -19.25,
+            30.75
+          ],
+          "independentOracle": [
+            10.5,
+            -19.25,
+            30.75
+          ],
+          "GLAffinePackedResult": [
+            10.5,
+            -19.25,
+            30.75,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "identity-plus-translation",
+          "vector": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "actual": [
+            10.5,
+            -20.25,
+            31.75
+          ],
+          "independentOracle": [
+            10.5,
+            -20.25,
+            31.75
+          ],
+          "GLAffinePackedResult": [
+            10.5,
+            -20.25,
+            31.75,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "identity-plus-translation",
+          "vector": [
+            1.25,
+            -2.5,
+            3.75
+          ],
+          "actual": [
+            11.75,
+            -22.75,
+            34.5
+          ],
+          "independentOracle": [
+            11.75,
+            -22.75,
+            34.5
+          ],
+          "GLAffinePackedResult": [
+            11.75,
+            -22.75,
+            34.5,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "nonuniform-shear",
+          "vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "actual": [
+            10.0,
+            -20.0,
+            30.0
+          ],
+          "independentOracle": [
+            10.0,
+            -20.0,
+            30.0
+          ],
+          "GLAffinePackedResult": [
+            10.0,
+            -20.0,
+            30.0,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "nonuniform-shear",
+          "vector": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "actual": [
+            12.0,
+            -19.5,
+            29.0
+          ],
+          "independentOracle": [
+            12.0,
+            -19.5,
+            29.0
+          ],
+          "GLAffinePackedResult": [
+            12.0,
+            -19.5,
+            29.0,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "nonuniform-shear",
+          "vector": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "actual": [
+            9.75,
+            -17.0,
+            32.0
+          ],
+          "independentOracle": [
+            9.75,
+            -17.0,
+            32.0
+          ],
+          "GLAffinePackedResult": [
+            9.75,
+            -17.0,
+            32.0,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "nonuniform-shear",
+          "vector": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "actual": [
+            14.0,
+            -22.0,
+            31.5
+          ],
+          "independentOracle": [
+            14.0,
+            -22.0,
+            31.5
+          ],
+          "GLAffinePackedResult": [
+            14.0,
+            -22.0,
+            31.5,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "nonuniform-shear",
+          "vector": [
+            1.25,
+            -2.5,
+            3.75
+          ],
+          "actual": [
+            28.125,
+            -34.375,
+            29.375
+          ],
+          "independentOracle": [
+            28.125,
+            -34.375,
+            29.375
+          ],
+          "GLAffinePackedResult": [
+            28.125,
+            -34.375,
+            29.375,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "Z-quarter-turn",
+          "vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "actual": [
+            -7.0,
+            9.0,
+            2.0
+          ],
+          "independentOracle": [
+            -7.0,
+            9.0,
+            2.0
+          ],
+          "GLAffinePackedResult": [
+            -7.0,
+            9.0,
+            2.0,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "Z-quarter-turn",
+          "vector": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "actual": [
+            -7.0,
+            10.0,
+            2.0
+          ],
+          "independentOracle": [
+            -7.0,
+            10.0,
+            2.0
+          ],
+          "GLAffinePackedResult": [
+            -7.0,
+            10.0,
+            2.0,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "Z-quarter-turn",
+          "vector": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "actual": [
+            -8.0,
+            9.0,
+            2.0
+          ],
+          "independentOracle": [
+            -8.0,
+            9.0,
+            2.0
+          ],
+          "GLAffinePackedResult": [
+            -8.0,
+            9.0,
+            2.0,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "Z-quarter-turn",
+          "vector": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "actual": [
+            -7.0,
+            9.0,
+            3.0
+          ],
+          "independentOracle": [
+            -7.0,
+            9.0,
+            3.0
+          ],
+          "GLAffinePackedResult": [
+            -7.0,
+            9.0,
+            3.0,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "Z-quarter-turn",
+          "vector": [
+            1.25,
+            -2.5,
+            3.75
+          ],
+          "actual": [
+            -4.5,
+            10.25,
+            5.75
+          ],
+          "independentOracle": [
+            -4.5,
+            10.25,
+            5.75
+          ],
+          "GLAffinePackedResult": [
+            -4.5,
+            10.25,
+            5.75,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "SetRotate-unit-quaternion",
+          "quaternion": "identity",
+          "inputXYZW": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "actualMatrix": {
+            "basis": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "position": [
+              11.0,
+              22.0,
+              33.0
+            ],
+            "opaqueWords": [
+              "0x11223344",
+              "0x55667788",
+              "0x99aabbcc",
+              "0xddeeff00"
+            ]
+          },
+          "points": [
+            {
+              "vector": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "actual": [
+                12.0,
+                22.0,
+                33.0
+              ],
+              "oracle": [
+                12.0,
+                22.0,
+                33.0
+              ]
+            },
+            {
+              "vector": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "actual": [
+                11.0,
+                23.0,
+                33.0
+              ],
+              "oracle": [
+                11.0,
+                23.0,
+                33.0
+              ]
+            },
+            {
+              "vector": [
+                1.0,
+                2.0,
+                3.0
+              ],
+              "actual": [
+                12.0,
+                24.0,
+                36.0
+              ],
+              "oracle": [
+                12.0,
+                24.0,
+                36.0
+              ]
+            }
+          ],
+          "positionAndOpaqueWordsPreserved": true,
+          "passed": true
+        },
+        {
+          "case": "SetRotate-unit-quaternion",
+          "quaternion": "Z90",
+          "inputXYZW": [
+            0.0,
+            0.0,
+            0.7071067811865476,
+            0.7071067811865476
+          ],
+          "actualMatrix": {
+            "basis": [
+              [
+                5.960464477539063e-08,
+                0.9999999403953552,
+                0.0
+              ],
+              [
+                -0.9999999403953552,
+                5.960464477539063e-08,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "position": [
+              11.0,
+              22.0,
+              33.0
+            ],
+            "opaqueWords": [
+              "0x11223344",
+              "0x55667788",
+              "0x99aabbcc",
+              "0xddeeff00"
+            ]
+          },
+          "points": [
+            {
+              "vector": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "actual": [
+                11.0,
+                23.0,
+                33.0
+              ],
+              "oracle": [
+                11.0,
+                23.0,
+                33.0
+              ]
+            },
+            {
+              "vector": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "actual": [
+                10.0,
+                22.0,
+                33.0
+              ],
+              "oracle": [
+                10.0,
+                22.0,
+                33.0
+              ]
+            },
+            {
+              "vector": [
+                1.0,
+                2.0,
+                3.0
+              ],
+              "actual": [
+                9.0,
+                23.0,
+                36.0
+              ],
+              "oracle": [
+                9.0,
+                23.0,
+                36.0
+              ]
+            }
+          ],
+          "positionAndOpaqueWordsPreserved": true,
+          "passed": true
+        },
+        {
+          "case": "SetRotate-unit-quaternion",
+          "quaternion": "X90",
+          "inputXYZW": [
+            0.7071067811865476,
+            0.0,
+            0.0,
+            0.7071067811865476
+          ],
+          "actualMatrix": {
+            "basis": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                5.960464477539063e-08,
+                0.9999999403953552
+              ],
+              [
+                0.0,
+                -0.9999999403953552,
+                5.960464477539063e-08
+              ]
+            ],
+            "position": [
+              11.0,
+              22.0,
+              33.0
+            ],
+            "opaqueWords": [
+              "0x11223344",
+              "0x55667788",
+              "0x99aabbcc",
+              "0xddeeff00"
+            ]
+          },
+          "points": [
+            {
+              "vector": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "actual": [
+                12.0,
+                22.0,
+                33.0
+              ],
+              "oracle": [
+                12.0,
+                22.0,
+                33.0
+              ]
+            },
+            {
+              "vector": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "actual": [
+                11.0,
+                22.0,
+                34.0
+              ],
+              "oracle": [
+                11.0,
+                22.0,
+                34.0
+              ]
+            },
+            {
+              "vector": [
+                1.0,
+                2.0,
+                3.0
+              ],
+              "actual": [
+                12.0,
+                19.0,
+                35.0
+              ],
+              "oracle": [
+                12.0,
+                19.0,
+                35.0
+              ]
+            }
+          ],
+          "positionAndOpaqueWordsPreserved": true,
+          "passed": true
+        },
+        {
+          "case": "SetRotate-unit-quaternion",
+          "quaternion": "Y180",
+          "inputXYZW": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "actualMatrix": {
+            "basis": [
+              [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                -1.0
+              ]
+            ],
+            "position": [
+              11.0,
+              22.0,
+              33.0
+            ],
+            "opaqueWords": [
+              "0x11223344",
+              "0x55667788",
+              "0x99aabbcc",
+              "0xddeeff00"
+            ]
+          },
+          "points": [
+            {
+              "vector": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "actual": [
+                10.0,
+                22.0,
+                33.0
+              ],
+              "oracle": [
+                10.0,
+                22.0,
+                33.0
+              ]
+            },
+            {
+              "vector": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "actual": [
+                11.0,
+                23.0,
+                33.0
+              ],
+              "oracle": [
+                11.0,
+                23.0,
+                33.0
+              ]
+            },
+            {
+              "vector": [
+                1.0,
+                2.0,
+                3.0
+              ],
+              "actual": [
+                10.0,
+                24.0,
+                30.0
+              ],
+              "oracle": [
+                10.0,
+                24.0,
+                30.0
+              ]
+            }
+          ],
+          "positionAndOpaqueWordsPreserved": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "functions": {
+        "_ZN7CMatrix8SetUnityEv": {
+          "address": 4517737,
+          "size": 32,
+          "rawCodeSHA256": "01c8a4c621038306dab605203f937e5b65723400eeb560b8aee94e907b95e092"
+        },
+        "_ZN7CMatrix16SetTranslateOnlyEfff": {
+          "address": 4517901,
+          "size": 6,
+          "rawCodeSHA256": "45fb9cd93c55c399c1b9589b5b21e50b0ceffd1537f442c4f29037ef1e42554c"
+        },
+        "_ZN7CMatrix9SetRotateERK11CQuaternion": {
+          "address": 4518585,
+          "size": 150,
+          "rawCodeSHA256": "d21be44060200c24464851c9a24cf387319c25d124a811d519d40fa8e8ed5264"
+        },
+        "_ZmlRK7CMatrixRK7CVector": {
+          "address": 4524863,
+          "size": 146,
+          "rawCodeSHA256": "2cb7b17e6438c1fb3f17ab981e2b6a0c1d21d286d45dbdb7b8cd2fe1deeeb76d"
+        }
+      },
+      "returnABI": "hidden result pointer R0, matrix R1, vector R2",
+      "caseGroups": 21,
+      "nativeFunctionCalls": 33,
+      "explicitExternalStubCalls": [],
+      "results": [
+        {
+          "case": "SetUnity-preserves-opaque-words",
+          "actual": {
+            "basis": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "opaqueWords": [
+              "0x11223344",
+              "0x55667788",
+              "0x99aabbcc",
+              "0xddeeff00"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case": "SetTranslateOnly",
+          "actual": {
+            "basis": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "position": [
+              10.5,
+              -20.25,
+              30.75
+            ],
+            "opaqueWords": [
+              "0x11223344",
+              "0x55667788",
+              "0x99aabbcc",
+              "0xddeeff00"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "identity-plus-translation",
+          "vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "actual": [
+            10.5,
+            -20.25,
+            30.75
+          ],
+          "independentOracle": [
+            10.5,
+            -20.25,
+            30.75
+          ],
+          "GLAffinePackedResult": [
+            10.5,
+            -20.25,
+            30.75,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "identity-plus-translation",
+          "vector": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "actual": [
+            11.5,
+            -20.25,
+            30.75
+          ],
+          "independentOracle": [
+            11.5,
+            -20.25,
+            30.75
+          ],
+          "GLAffinePackedResult": [
+            11.5,
+            -20.25,
+            30.75,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "identity-plus-translation",
+          "vector": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "actual": [
+            10.5,
+            -19.25,
+            30.75
+          ],
+          "independentOracle": [
+            10.5,
+            -19.25,
+            30.75
+          ],
+          "GLAffinePackedResult": [
+            10.5,
+            -19.25,
+            30.75,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "identity-plus-translation",
+          "vector": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "actual": [
+            10.5,
+            -20.25,
+            31.75
+          ],
+          "independentOracle": [
+            10.5,
+            -20.25,
+            31.75
+          ],
+          "GLAffinePackedResult": [
+            10.5,
+            -20.25,
+            31.75,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "identity-plus-translation",
+          "vector": [
+            1.25,
+            -2.5,
+            3.75
+          ],
+          "actual": [
+            11.75,
+            -22.75,
+            34.5
+          ],
+          "independentOracle": [
+            11.75,
+            -22.75,
+            34.5
+          ],
+          "GLAffinePackedResult": [
+            11.75,
+            -22.75,
+            34.5,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "nonuniform-shear",
+          "vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "actual": [
+            10.0,
+            -20.0,
+            30.0
+          ],
+          "independentOracle": [
+            10.0,
+            -20.0,
+            30.0
+          ],
+          "GLAffinePackedResult": [
+            10.0,
+            -20.0,
+            30.0,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "nonuniform-shear",
+          "vector": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "actual": [
+            12.0,
+            -19.5,
+            29.0
+          ],
+          "independentOracle": [
+            12.0,
+            -19.5,
+            29.0
+          ],
+          "GLAffinePackedResult": [
+            12.0,
+            -19.5,
+            29.0,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "nonuniform-shear",
+          "vector": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "actual": [
+            9.75,
+            -17.0,
+            32.0
+          ],
+          "independentOracle": [
+            9.75,
+            -17.0,
+            32.0
+          ],
+          "GLAffinePackedResult": [
+            9.75,
+            -17.0,
+            32.0,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "nonuniform-shear",
+          "vector": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "actual": [
+            14.0,
+            -22.0,
+            31.5
+          ],
+          "independentOracle": [
+            14.0,
+            -22.0,
+            31.5
+          ],
+          "GLAffinePackedResult": [
+            14.0,
+            -22.0,
+            31.5,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "nonuniform-shear",
+          "vector": [
+            1.25,
+            -2.5,
+            3.75
+          ],
+          "actual": [
+            28.125,
+            -34.375,
+            29.375
+          ],
+          "independentOracle": [
+            28.125,
+            -34.375,
+            29.375
+          ],
+          "GLAffinePackedResult": [
+            28.125,
+            -34.375,
+            29.375,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "Z-quarter-turn",
+          "vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "actual": [
+            -7.0,
+            9.0,
+            2.0
+          ],
+          "independentOracle": [
+            -7.0,
+            9.0,
+            2.0
+          ],
+          "GLAffinePackedResult": [
+            -7.0,
+            9.0,
+            2.0,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "Z-quarter-turn",
+          "vector": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "actual": [
+            -7.0,
+            10.0,
+            2.0
+          ],
+          "independentOracle": [
+            -7.0,
+            10.0,
+            2.0
+          ],
+          "GLAffinePackedResult": [
+            -7.0,
+            10.0,
+            2.0,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "Z-quarter-turn",
+          "vector": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "actual": [
+            -8.0,
+            9.0,
+            2.0
+          ],
+          "independentOracle": [
+            -8.0,
+            9.0,
+            2.0
+          ],
+          "GLAffinePackedResult": [
+            -8.0,
+            9.0,
+            2.0,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "Z-quarter-turn",
+          "vector": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "actual": [
+            -7.0,
+            9.0,
+            3.0
+          ],
+          "independentOracle": [
+            -7.0,
+            9.0,
+            3.0
+          ],
+          "GLAffinePackedResult": [
+            -7.0,
+            9.0,
+            3.0,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "position-transform",
+          "matrix": "Z-quarter-turn",
+          "vector": [
+            1.25,
+            -2.5,
+            3.75
+          ],
+          "actual": [
+            -4.5,
+            10.25,
+            5.75
+          ],
+          "independentOracle": [
+            -4.5,
+            10.25,
+            5.75
+          ],
+          "GLAffinePackedResult": [
+            -4.5,
+            10.25,
+            5.75,
+            1.0
+          ],
+          "rawOpaqueSlotsIncluded": false,
+          "passed": true
+        },
+        {
+          "case": "SetRotate-unit-quaternion",
+          "quaternion": "identity",
+          "inputXYZW": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "actualMatrix": {
+            "basis": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "position": [
+              11.0,
+              22.0,
+              33.0
+            ],
+            "opaqueWords": [
+              "0x11223344",
+              "0x55667788",
+              "0x99aabbcc",
+              "0xddeeff00"
+            ]
+          },
+          "points": [
+            {
+              "vector": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "actual": [
+                12.0,
+                22.0,
+                33.0
+              ],
+              "oracle": [
+                12.0,
+                22.0,
+                33.0
+              ]
+            },
+            {
+              "vector": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "actual": [
+                11.0,
+                23.0,
+                33.0
+              ],
+              "oracle": [
+                11.0,
+                23.0,
+                33.0
+              ]
+            },
+            {
+              "vector": [
+                1.0,
+                2.0,
+                3.0
+              ],
+              "actual": [
+                12.0,
+                24.0,
+                36.0
+              ],
+              "oracle": [
+                12.0,
+                24.0,
+                36.0
+              ]
+            }
+          ],
+          "positionAndOpaqueWordsPreserved": true,
+          "passed": true
+        },
+        {
+          "case": "SetRotate-unit-quaternion",
+          "quaternion": "Z90",
+          "inputXYZW": [
+            0.0,
+            0.0,
+            0.7071067811865476,
+            0.7071067811865476
+          ],
+          "actualMatrix": {
+            "basis": [
+              [
+                5.960464477539063e-08,
+                0.9999999403953552,
+                0.0
+              ],
+              [
+                -0.9999999403953552,
+                5.960464477539063e-08,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "position": [
+              11.0,
+              22.0,
+              33.0
+            ],
+            "opaqueWords": [
+              "0x11223344",
+              "0x55667788",
+              "0x99aabbcc",
+              "0xddeeff00"
+            ]
+          },
+          "points": [
+            {
+              "vector": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "actual": [
+                11.0,
+                23.0,
+                33.0
+              ],
+              "oracle": [
+                11.0,
+                23.0,
+                33.0
+              ]
+            },
+            {
+              "vector": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "actual": [
+                10.0,
+                22.0,
+                33.0
+              ],
+              "oracle": [
+                10.0,
+                22.0,
+                33.0
+              ]
+            },
+            {
+              "vector": [
+                1.0,
+                2.0,
+                3.0
+              ],
+              "actual": [
+                9.0,
+                23.0,
+                36.0
+              ],
+              "oracle": [
+                9.0,
+                23.0,
+                36.0
+              ]
+            }
+          ],
+          "positionAndOpaqueWordsPreserved": true,
+          "passed": true
+        },
+        {
+          "case": "SetRotate-unit-quaternion",
+          "quaternion": "X90",
+          "inputXYZW": [
+            0.7071067811865476,
+            0.0,
+            0.0,
+            0.7071067811865476
+          ],
+          "actualMatrix": {
+            "basis": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                5.960464477539063e-08,
+                0.9999999403953552
+              ],
+              [
+                0.0,
+                -0.9999999403953552,
+                5.960464477539063e-08
+              ]
+            ],
+            "position": [
+              11.0,
+              22.0,
+              33.0
+            ],
+            "opaqueWords": [
+              "0x11223344",
+              "0x55667788",
+              "0x99aabbcc",
+              "0xddeeff00"
+            ]
+          },
+          "points": [
+            {
+              "vector": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "actual": [
+                12.0,
+                22.0,
+                33.0
+              ],
+              "oracle": [
+                12.0,
+                22.0,
+                33.0
+              ]
+            },
+            {
+              "vector": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "actual": [
+                11.0,
+                22.0,
+                34.0
+              ],
+              "oracle": [
+                11.0,
+                22.0,
+                34.0
+              ]
+            },
+            {
+              "vector": [
+                1.0,
+                2.0,
+                3.0
+              ],
+              "actual": [
+                12.0,
+                19.0,
+                35.0
+              ],
+              "oracle": [
+                12.0,
+                19.0,
+                35.0
+              ]
+            }
+          ],
+          "positionAndOpaqueWordsPreserved": true,
+          "passed": true
+        },
+        {
+          "case": "SetRotate-unit-quaternion",
+          "quaternion": "Y180",
+          "inputXYZW": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "actualMatrix": {
+            "basis": [
+              [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                -1.0
+              ]
+            ],
+            "position": [
+              11.0,
+              22.0,
+              33.0
+            ],
+            "opaqueWords": [
+              "0x11223344",
+              "0x55667788",
+              "0x99aabbcc",
+              "0xddeeff00"
+            ]
+          },
+          "points": [
+            {
+              "vector": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "actual": [
+                10.0,
+                22.0,
+                33.0
+              ],
+              "oracle": [
+                10.0,
+                22.0,
+                33.0
+              ]
+            },
+            {
+              "vector": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "actual": [
+                11.0,
+                23.0,
+                33.0
+              ],
+              "oracle": [
+                11.0,
+                23.0,
+                33.0
+              ]
+            },
+            {
+              "vector": [
+                1.0,
+                2.0,
+                3.0
+              ],
+              "actual": [
+                10.0,
+                24.0,
+                30.0
+              ],
+              "oracle": [
+                10.0,
+                24.0,
+                30.0
+              ]
+            }
+          ],
+          "positionAndOpaqueWordsPreserved": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  },
+  "scope": {
+    "VMBytesPerABI": 67108864,
+    "syntheticMatricesVectorsAndQuaternionInputs": true,
+    "actualNativeInstructionsExecuted": true,
+    "GameProcessOrAndroidExecuted": false,
+    "GLDriverOrCameraProjectionExecuted": false,
+    "runtimeHooksInstalled": false,
+    "CMatrixObjectFullSizeOrLifetimeProven": false,
+    "opaqueWordsNamedFromSDK": false,
+    "normalMatrixOrSkinningQualified": false
+  }
+}

@@ -1,0 +1,1260 @@
+{
+  "schema": "rrp-bank-selection-curated-v1",
+  "createdUTC": "2026-12-09T02:23:25.183508+00:00",
+  "status": "sealed-study-with-scoped-limits",
+  "GLDriverOrAndroidGameExecuted": false,
+  "productionModified": false,
+  "earlierSealedReportsModified": false,
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "MPSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+      "actualGameAutoCases": 8,
+      "actualExplicitCases": 6,
+      "nativeSuffixCases": 12,
+      "actualMPSliceCases": 224,
+      "MPCallerEnum1Calls": [
+        {
+          "pc": "0x1d8314",
+          "symbol": "_ZN22TextureDatabaseRuntime4LoadEPKcb21TextureDatabaseFormat",
+          "slot": "0x3a9d00",
+          "PLT": "0x37fd00",
+          "precedingInstructions": [
+            {
+              "address": "0x1d82f4",
+              "op": "mov",
+              "args": "x0, x25"
+            },
+            {
+              "address": "0x1d82f8",
+              "op": "cmp",
+              "args": "x0, x25"
+            },
+            {
+              "address": "0x1d82fc",
+              "op": "add",
+              "args": "x25, x22, #1"
+            },
+            {
+              "address": "0x1d8300",
+              "op": "ccmp",
+              "args": "x0, x21, #0, ne"
+            },
+            {
+              "address": "0x1d8304",
+              "op": "b.eq",
+              "args": "#0x1d8338"
+            },
+            {
+              "address": "0x1d8308",
+              "op": "mov",
+              "args": "x0, x21"
+            },
+            {
+              "address": "0x1d830c",
+              "op": "mov",
+              "args": "w1, wzr"
+            },
+            {
+              "address": "0x1d8310",
+              "op": "mov",
+              "args": "w2, #1"
+            }
+          ]
+        },
+        {
+          "pc": "0x1d8344",
+          "symbol": "_ZN22TextureDatabaseRuntime4LoadEPKcb21TextureDatabaseFormat",
+          "slot": "0x3a9d00",
+          "PLT": "0x37fd00",
+          "precedingInstructions": [
+            {
+              "address": "0x1d8324",
+              "op": "tst",
+              "args": "w8, #1"
+            },
+            {
+              "address": "0x1d8328",
+              "op": "csel",
+              "args": "x1, x25, x9, eq"
+            },
+            {
+              "address": "0x1d832c",
+              "op": "mov",
+              "args": "x0, x19"
+            },
+            {
+              "address": "0x1d8330",
+              "op": "bl",
+              "args": "#0x37d290"
+            },
+            {
+              "address": "0x1d8334",
+              "op": "b",
+              "args": "#0x1d827c"
+            },
+            {
+              "address": "0x1d8338",
+              "op": "mov",
+              "args": "x0, x21"
+            },
+            {
+              "address": "0x1d833c",
+              "op": "mov",
+              "args": "w1, wzr"
+            },
+            {
+              "address": "0x1d8340",
+              "op": "mov",
+              "args": "w2, #1"
+            }
+          ]
+        }
+      ],
+      "GameAutoPriority": "PVRTC first, then DXT|ATC, then ETC; enum6 is auto.",
+      "MPSelectorRole": "Post-filesystem native decision slice adjusts requested enum using controlled DXT/ETC/PVR availability and Game-base-relative RQCaps. It is not the same policy as the bare Game auto selector.",
+      "suffixMap": [
+        {
+          "enum": 0,
+          "constructedTMBPath": "texdb/loader_skin/loader_skin.unc.tmb",
+          "formatBoundaryEvents": [
+            {
+              "stub": "snprintf",
+              "format": "texdb/%s/%s.unc.tmb",
+              "values": [
+                "loader_skin",
+                "loader_skin"
+              ],
+              "result": "texdb/loader_skin/loader_skin.unc.tmb"
+            },
+            {
+              "boundary": "_ZN15TextureDatabase12LoadDataFileEPKcR8TDBArrayI23TextureListingContainerE",
+              "path": "texdb/loader_skin/loader_skin.unc.tmb",
+              "returnsFalseNotParsed": true
+            }
+          ]
+        },
+        {
+          "enum": 1,
+          "constructedTMBPath": "texdb/loader_skin/loader_skin.dxt.tmb",
+          "formatBoundaryEvents": [
+            {
+              "stub": "snprintf",
+              "format": "texdb/%s/%s.dxt.tmb",
+              "values": [
+                "loader_skin",
+                "loader_skin"
+              ],
+              "result": "texdb/loader_skin/loader_skin.dxt.tmb"
+            },
+            {
+              "boundary": "_ZN15TextureDatabase12LoadDataFileEPKcR8TDBArrayI23TextureListingContainerE",
+              "path": "texdb/loader_skin/loader_skin.dxt.tmb",
+              "returnsFalseNotParsed": true
+            }
+          ]
+        },
+        {
+          "enum": 2,
+          "constructedTMBPath": "texdb/loader_skin/loader_skin.360.tmb",
+          "formatBoundaryEvents": [
+            {
+              "stub": "snprintf",
+              "format": "texdb/%s/%s.360.tmb",
+              "values": [
+                "loader_skin",
+                "loader_skin"
+              ],
+              "result": "texdb/loader_skin/loader_skin.360.tmb"
+            },
+            {
+              "boundary": "_ZN15TextureDatabase12LoadDataFileEPKcR8TDBArrayI23TextureListingContainerE",
+              "path": "texdb/loader_skin/loader_skin.360.tmb",
+              "returnsFalseNotParsed": true
+            }
+          ]
+        },
+        {
+          "enum": 3,
+          "constructedTMBPath": "texdb/loader_skin/loader_skin.ps3.tmb",
+          "formatBoundaryEvents": [
+            {
+              "stub": "snprintf",
+              "format": "texdb/%s/%s.ps3.tmb",
+              "values": [
+                "loader_skin",
+                "loader_skin"
+              ],
+              "result": "texdb/loader_skin/loader_skin.ps3.tmb"
+            },
+            {
+              "boundary": "_ZN15TextureDatabase12LoadDataFileEPKcR8TDBArrayI23TextureListingContainerE",
+              "path": "texdb/loader_skin/loader_skin.ps3.tmb",
+              "returnsFalseNotParsed": true
+            }
+          ]
+        },
+        {
+          "enum": 4,
+          "constructedTMBPath": "texdb/loader_skin/loader_skin.pvr.tmb",
+          "formatBoundaryEvents": [
+            {
+              "stub": "snprintf",
+              "format": "texdb/%s/%s.pvr.tmb",
+              "values": [
+                "loader_skin",
+                "loader_skin"
+              ],
+              "result": "texdb/loader_skin/loader_skin.pvr.tmb"
+            },
+            {
+              "boundary": "_ZN15TextureDatabase12LoadDataFileEPKcR8TDBArrayI23TextureListingContainerE",
+              "path": "texdb/loader_skin/loader_skin.pvr.tmb",
+              "returnsFalseNotParsed": true
+            }
+          ]
+        },
+        {
+          "enum": 5,
+          "constructedTMBPath": "texdb/loader_skin/loader_skin.etc.tmb",
+          "formatBoundaryEvents": [
+            {
+              "stub": "snprintf",
+              "format": "texdb/%s/%s.etc.tmb",
+              "values": [
+                "loader_skin",
+                "loader_skin"
+              ],
+              "result": "texdb/loader_skin/loader_skin.etc.tmb"
+            },
+            {
+              "boundary": "_ZN15TextureDatabase12LoadDataFileEPKcR8TDBArrayI23TextureListingContainerE",
+              "path": "texdb/loader_skin/loader_skin.etc.tmb",
+              "returnsFalseNotParsed": true
+            }
+          ]
+        }
+      ],
+      "alreadyLoadedExactNameReturnsOldObject": true,
+      "logicalBankNameIsCaseSensitive": true,
+      "GameCapsOffsetUsedByMP": "0x896130"
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "MPSHA256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907",
+      "actualGameAutoCases": 8,
+      "actualExplicitCases": 6,
+      "nativeSuffixCases": 12,
+      "actualMPSliceCases": 224,
+      "MPCallerEnum1Calls": [
+        {
+          "pc": "0x142d52",
+          "symbol": "_ZN22TextureDatabaseRuntime4LoadEPKcb21TextureDatabaseFormat",
+          "slot": "0x29570c",
+          "PLT": "0x282980",
+          "precedingInstructions": [
+            {
+              "address": "0x142d42",
+              "op": "mov",
+              "args": "r6, r5"
+            },
+            {
+              "address": "0x142d44",
+              "op": "cmp",
+              "args": "r6, r5"
+            },
+            {
+              "address": "0x142d46",
+              "op": "beq",
+              "args": "#0x142d60"
+            },
+            {
+              "address": "0x142d48",
+              "op": "cmp",
+              "args": "r6, r4"
+            },
+            {
+              "address": "0x142d4a",
+              "op": "bne",
+              "args": "#0x142d60"
+            },
+            {
+              "address": "0x142d4c",
+              "op": "mov",
+              "args": "r0, r4"
+            },
+            {
+              "address": "0x142d4e",
+              "op": "movs",
+              "args": "r1, #0"
+            },
+            {
+              "address": "0x142d50",
+              "op": "movs",
+              "args": "r2, #1"
+            }
+          ]
+        },
+        {
+          "pc": "0x142d66",
+          "symbol": "_ZN22TextureDatabaseRuntime4LoadEPKcb21TextureDatabaseFormat",
+          "slot": "0x29570c",
+          "PLT": "0x282980",
+          "precedingInstructions": [
+            {
+              "address": "0x142d52",
+              "op": "blx",
+              "args": "#0x282980"
+            },
+            {
+              "address": "0x142d56",
+              "op": "cmp",
+              "args": "r0, #0"
+            },
+            {
+              "address": "0x142d58",
+              "op": "beq",
+              "args": "#0x142cdc"
+            },
+            {
+              "address": "0x142d5a",
+              "op": "blx",
+              "args": "#0x2829a0"
+            },
+            {
+              "address": "0x142d5e",
+              "op": "b",
+              "args": "#0x142cf0"
+            },
+            {
+              "address": "0x142d60",
+              "op": "mov",
+              "args": "r0, r4"
+            },
+            {
+              "address": "0x142d62",
+              "op": "movs",
+              "args": "r1, #0"
+            },
+            {
+              "address": "0x142d64",
+              "op": "movs",
+              "args": "r2, #1"
+            }
+          ]
+        }
+      ],
+      "GameAutoPriority": "PVRTC first, then DXT|ATC, then ETC; enum6 is auto.",
+      "MPSelectorRole": "Post-filesystem native decision slice adjusts requested enum using controlled DXT/ETC/PVR availability and Game-base-relative RQCaps. It is not the same policy as the bare Game auto selector.",
+      "suffixMap": [
+        {
+          "enum": 0,
+          "constructedTMBPath": "texdb/loader_skin/loader_skin.unc.tmb",
+          "formatBoundaryEvents": [
+            {
+              "stub": "local-format-wrapper-0x5e68ac",
+              "format": "texdb/%s/%s.unc.tmb",
+              "values": [
+                "loader_skin",
+                "loader_skin"
+              ],
+              "result": "texdb/loader_skin/loader_skin.unc.tmb"
+            },
+            {
+              "boundary": "_ZN15TextureDatabase12LoadDataFileEPKcR8TDBArrayI23TextureListingContainerE",
+              "path": "texdb/loader_skin/loader_skin.unc.tmb",
+              "returnsFalseNotParsed": true
+            }
+          ]
+        },
+        {
+          "enum": 1,
+          "constructedTMBPath": "texdb/loader_skin/loader_skin.dxt.tmb",
+          "formatBoundaryEvents": [
+            {
+              "stub": "local-format-wrapper-0x5e68ac",
+              "format": "texdb/%s/%s.dxt.tmb",
+              "values": [
+                "loader_skin",
+                "loader_skin"
+              ],
+              "result": "texdb/loader_skin/loader_skin.dxt.tmb"
+            },
+            {
+              "boundary": "_ZN15TextureDatabase12LoadDataFileEPKcR8TDBArrayI23TextureListingContainerE",
+              "path": "texdb/loader_skin/loader_skin.dxt.tmb",
+              "returnsFalseNotParsed": true
+            }
+          ]
+        },
+        {
+          "enum": 2,
+          "constructedTMBPath": "texdb/loader_skin/loader_skin.360.tmb",
+          "formatBoundaryEvents": [
+            {
+              "stub": "local-format-wrapper-0x5e68ac",
+              "format": "texdb/%s/%s.360.tmb",
+              "values": [
+                "loader_skin",
+                "loader_skin"
+              ],
+              "result": "texdb/loader_skin/loader_skin.360.tmb"
+            },
+            {
+              "boundary": "_ZN15TextureDatabase12LoadDataFileEPKcR8TDBArrayI23TextureListingContainerE",
+              "path": "texdb/loader_skin/loader_skin.360.tmb",
+              "returnsFalseNotParsed": true
+            }
+          ]
+        },
+        {
+          "enum": 3,
+          "constructedTMBPath": "texdb/loader_skin/loader_skin.ps3.tmb",
+          "formatBoundaryEvents": [
+            {
+              "stub": "local-format-wrapper-0x5e68ac",
+              "format": "texdb/%s/%s.ps3.tmb",
+              "values": [
+                "loader_skin",
+                "loader_skin"
+              ],
+              "result": "texdb/loader_skin/loader_skin.ps3.tmb"
+            },
+            {
+              "boundary": "_ZN15TextureDatabase12LoadDataFileEPKcR8TDBArrayI23TextureListingContainerE",
+              "path": "texdb/loader_skin/loader_skin.ps3.tmb",
+              "returnsFalseNotParsed": true
+            }
+          ]
+        },
+        {
+          "enum": 4,
+          "constructedTMBPath": "texdb/loader_skin/loader_skin.pvr.tmb",
+          "formatBoundaryEvents": [
+            {
+              "stub": "local-format-wrapper-0x5e68ac",
+              "format": "texdb/%s/%s.pvr.tmb",
+              "values": [
+                "loader_skin",
+                "loader_skin"
+              ],
+              "result": "texdb/loader_skin/loader_skin.pvr.tmb"
+            },
+            {
+              "boundary": "_ZN15TextureDatabase12LoadDataFileEPKcR8TDBArrayI23TextureListingContainerE",
+              "path": "texdb/loader_skin/loader_skin.pvr.tmb",
+              "returnsFalseNotParsed": true
+            }
+          ]
+        },
+        {
+          "enum": 5,
+          "constructedTMBPath": "texdb/loader_skin/loader_skin.etc.tmb",
+          "formatBoundaryEvents": [
+            {
+              "stub": "local-format-wrapper-0x5e68ac",
+              "format": "texdb/%s/%s.etc.tmb",
+              "values": [
+                "loader_skin",
+                "loader_skin"
+              ],
+              "result": "texdb/loader_skin/loader_skin.etc.tmb"
+            },
+            {
+              "boundary": "_ZN15TextureDatabase12LoadDataFileEPKcR8TDBArrayI23TextureListingContainerE",
+              "path": "texdb/loader_skin/loader_skin.etc.tmb",
+              "returnsFalseNotParsed": true
+            }
+          ]
+        }
+      ],
+      "alreadyLoadedExactNameReturnsOldObject": true,
+      "logicalBankNameIsCaseSensitive": true,
+      "GameCapsOffsetUsedByMP": "0x6b8b9c"
+    }
+  },
+  "currentCFGAndManifestProjection": {
+    "targetManifestSHA256": "9a88fe5a5e0cf2b7e7d9bfe466b789a2f0265cbf7d671a86317e373cd6d9c784",
+    "sourcePlanSHA256": "4f70e31f020594225f9b05e486ef04e076ebb24e639490dac8d7550dabffd522",
+    "CFGAsset": "assets/weik-defaults/loader/texdbs.cfg",
+    "CFGSHA256": "ba1a8a6fc0f74a308d82a64e2aeb4e1c04c2b8a180c831e105956f94f0896eaf",
+    "banks": [
+      {
+        "bank": "samp",
+        "manifestCodecMembers": {
+          "dxt": {
+            "anyDeclaredMember": true,
+            "declaredMembers": [
+              "texdb/samp/samp.dxt.dat",
+              "texdb/samp/samp.dxt.tmb",
+              "texdb/samp/samp.dxt.toc"
+            ],
+            "DAT": true,
+            "TMB": true,
+            "TOC": true,
+            "exactLogicalDirectoryCase": true
+          },
+          "etc": {
+            "anyDeclaredMember": false,
+            "declaredMembers": [],
+            "DAT": false,
+            "TMB": false,
+            "TOC": false,
+            "exactLogicalDirectoryCase": true
+          },
+          "pvr": {
+            "anyDeclaredMember": false,
+            "declaredMembers": [],
+            "DAT": false,
+            "TMB": false,
+            "TOC": false,
+            "exactLogicalDirectoryCase": true
+          }
+        },
+        "availabilityFixtureFromManifestOnly": [
+          1,
+          0,
+          0
+        ],
+        "predictedMPRequested1Outcomes": [
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              0,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              1,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              1,
+              0,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              0,
+              1
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              1,
+              1,
+              1
+            ],
+            "selectedFormat": 1
+          }
+        ],
+        "physicalDirectoryOrSaaArchiveVerified": false
+      },
+      {
+        "bank": "mobile",
+        "manifestCodecMembers": {
+          "dxt": {
+            "anyDeclaredMember": true,
+            "declaredMembers": [
+              "texdb/mobile/mobile.dxt.dat",
+              "texdb/mobile/mobile.dxt.tmb",
+              "texdb/mobile/mobile.dxt.toc"
+            ],
+            "DAT": true,
+            "TMB": true,
+            "TOC": true,
+            "exactLogicalDirectoryCase": true
+          },
+          "etc": {
+            "anyDeclaredMember": false,
+            "declaredMembers": [],
+            "DAT": false,
+            "TMB": false,
+            "TOC": false,
+            "exactLogicalDirectoryCase": true
+          },
+          "pvr": {
+            "anyDeclaredMember": false,
+            "declaredMembers": [],
+            "DAT": false,
+            "TMB": false,
+            "TOC": false,
+            "exactLogicalDirectoryCase": true
+          }
+        },
+        "availabilityFixtureFromManifestOnly": [
+          1,
+          0,
+          0
+        ],
+        "predictedMPRequested1Outcomes": [
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              0,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              1,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              1,
+              0,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              0,
+              1
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              1,
+              1,
+              1
+            ],
+            "selectedFormat": 1
+          }
+        ],
+        "physicalDirectoryOrSaaArchiveVerified": false
+      },
+      {
+        "bank": "txd",
+        "manifestCodecMembers": {
+          "dxt": {
+            "anyDeclaredMember": true,
+            "declaredMembers": [
+              "texdb/txd/txd.dxt.dat",
+              "texdb/txd/txd.dxt.tmb",
+              "texdb/txd/txd.dxt.toc"
+            ],
+            "DAT": true,
+            "TMB": true,
+            "TOC": true,
+            "exactLogicalDirectoryCase": true
+          },
+          "etc": {
+            "anyDeclaredMember": false,
+            "declaredMembers": [],
+            "DAT": false,
+            "TMB": false,
+            "TOC": false,
+            "exactLogicalDirectoryCase": true
+          },
+          "pvr": {
+            "anyDeclaredMember": false,
+            "declaredMembers": [],
+            "DAT": false,
+            "TMB": false,
+            "TOC": false,
+            "exactLogicalDirectoryCase": true
+          }
+        },
+        "availabilityFixtureFromManifestOnly": [
+          1,
+          0,
+          0
+        ],
+        "predictedMPRequested1Outcomes": [
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              0,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              1,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              1,
+              0,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              0,
+              1
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              1,
+              1,
+              1
+            ],
+            "selectedFormat": 1
+          }
+        ],
+        "physicalDirectoryOrSaaArchiveVerified": false
+      },
+      {
+        "bank": "gta3",
+        "manifestCodecMembers": {
+          "dxt": {
+            "anyDeclaredMember": true,
+            "declaredMembers": [
+              "texdb/gta3/gta3.dxt.dat",
+              "texdb/gta3/gta3.dxt.tmb",
+              "texdb/gta3/gta3.dxt.toc"
+            ],
+            "DAT": true,
+            "TMB": true,
+            "TOC": true,
+            "exactLogicalDirectoryCase": true
+          },
+          "etc": {
+            "anyDeclaredMember": false,
+            "declaredMembers": [],
+            "DAT": false,
+            "TMB": false,
+            "TOC": false,
+            "exactLogicalDirectoryCase": true
+          },
+          "pvr": {
+            "anyDeclaredMember": false,
+            "declaredMembers": [],
+            "DAT": false,
+            "TMB": false,
+            "TOC": false,
+            "exactLogicalDirectoryCase": true
+          }
+        },
+        "availabilityFixtureFromManifestOnly": [
+          1,
+          0,
+          0
+        ],
+        "predictedMPRequested1Outcomes": [
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              0,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              1,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              1,
+              0,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              0,
+              1
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              1,
+              1,
+              1
+            ],
+            "selectedFormat": 1
+          }
+        ],
+        "physicalDirectoryOrSaaArchiveVerified": false
+      },
+      {
+        "bank": "gta_int",
+        "manifestCodecMembers": {
+          "dxt": {
+            "anyDeclaredMember": true,
+            "declaredMembers": [
+              "texdb/gta_int/gta_int.dxt.dat",
+              "texdb/gta_int/gta_int.dxt.tmb",
+              "texdb/gta_int/gta_int.dxt.toc"
+            ],
+            "DAT": true,
+            "TMB": true,
+            "TOC": true,
+            "exactLogicalDirectoryCase": true
+          },
+          "etc": {
+            "anyDeclaredMember": false,
+            "declaredMembers": [],
+            "DAT": false,
+            "TMB": false,
+            "TOC": false,
+            "exactLogicalDirectoryCase": true
+          },
+          "pvr": {
+            "anyDeclaredMember": false,
+            "declaredMembers": [],
+            "DAT": false,
+            "TMB": false,
+            "TOC": false,
+            "exactLogicalDirectoryCase": true
+          }
+        },
+        "availabilityFixtureFromManifestOnly": [
+          1,
+          0,
+          0
+        ],
+        "predictedMPRequested1Outcomes": [
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              0,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              1,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              1,
+              0,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              0,
+              1
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              1,
+              1,
+              1
+            ],
+            "selectedFormat": 1
+          }
+        ],
+        "physicalDirectoryOrSaaArchiveVerified": false
+      },
+      {
+        "bank": "player",
+        "manifestCodecMembers": {
+          "dxt": {
+            "anyDeclaredMember": true,
+            "declaredMembers": [
+              "texdb/player/player.dxt.dat",
+              "texdb/player/player.dxt.tmb",
+              "texdb/player/player.dxt.toc"
+            ],
+            "DAT": true,
+            "TMB": true,
+            "TOC": true,
+            "exactLogicalDirectoryCase": true
+          },
+          "etc": {
+            "anyDeclaredMember": false,
+            "declaredMembers": [],
+            "DAT": false,
+            "TMB": false,
+            "TOC": false,
+            "exactLogicalDirectoryCase": true
+          },
+          "pvr": {
+            "anyDeclaredMember": true,
+            "declaredMembers": [
+              "texdb/player/player.pvr.dat",
+              "texdb/player/player.pvr.tmb",
+              "texdb/player/player.pvr.toc"
+            ],
+            "DAT": true,
+            "TMB": true,
+            "TOC": true,
+            "exactLogicalDirectoryCase": true
+          }
+        },
+        "availabilityFixtureFromManifestOnly": [
+          1,
+          0,
+          1
+        ],
+        "predictedMPRequested1Outcomes": [
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              0,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              1,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              1,
+              0,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              0,
+              1
+            ],
+            "selectedFormat": 4
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              1,
+              1,
+              1
+            ],
+            "selectedFormat": 1
+          }
+        ],
+        "physicalDirectoryOrSaaArchiveVerified": false
+      },
+      {
+        "bank": "menu",
+        "manifestCodecMembers": {
+          "dxt": {
+            "anyDeclaredMember": true,
+            "declaredMembers": [
+              "texdb/menu/menu.dxt.dat",
+              "texdb/menu/menu.dxt.tmb",
+              "texdb/menu/menu.dxt.toc"
+            ],
+            "DAT": true,
+            "TMB": true,
+            "TOC": true,
+            "exactLogicalDirectoryCase": true
+          },
+          "etc": {
+            "anyDeclaredMember": false,
+            "declaredMembers": [],
+            "DAT": false,
+            "TMB": false,
+            "TOC": false,
+            "exactLogicalDirectoryCase": true
+          },
+          "pvr": {
+            "anyDeclaredMember": false,
+            "declaredMembers": [],
+            "DAT": false,
+            "TMB": false,
+            "TOC": false,
+            "exactLogicalDirectoryCase": true
+          }
+        },
+        "availabilityFixtureFromManifestOnly": [
+          1,
+          0,
+          0
+        ],
+        "predictedMPRequested1Outcomes": [
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              0,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              1,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              1,
+              0,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              0,
+              1
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              1,
+              1,
+              1
+            ],
+            "selectedFormat": 1
+          }
+        ],
+        "physicalDirectoryOrSaaArchiveVerified": false
+      },
+      {
+        "bank": "loader_skin",
+        "manifestCodecMembers": {
+          "dxt": {
+            "anyDeclaredMember": true,
+            "declaredMembers": [
+              "texdb/loader_skin/loader_skin.dxt.dat",
+              "texdb/loader_skin/loader_skin.dxt.tmb",
+              "texdb/loader_skin/loader_skin.dxt.toc"
+            ],
+            "DAT": true,
+            "TMB": true,
+            "TOC": true,
+            "exactLogicalDirectoryCase": true
+          },
+          "etc": {
+            "anyDeclaredMember": true,
+            "declaredMembers": [
+              "texdb/loader_skin/loader_skin.etc.dat",
+              "texdb/loader_skin/loader_skin.etc.toc"
+            ],
+            "DAT": true,
+            "TMB": false,
+            "TOC": true,
+            "exactLogicalDirectoryCase": true
+          },
+          "pvr": {
+            "anyDeclaredMember": false,
+            "declaredMembers": [],
+            "DAT": false,
+            "TMB": false,
+            "TOC": false,
+            "exactLogicalDirectoryCase": true
+          }
+        },
+        "availabilityFixtureFromManifestOnly": [
+          1,
+          1,
+          0
+        ],
+        "predictedMPRequested1Outcomes": [
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              0,
+              0
+            ],
+            "selectedFormat": 5
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              1,
+              0
+            ],
+            "selectedFormat": 5
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              1,
+              0,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              0,
+              1
+            ],
+            "selectedFormat": 5
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              1,
+              1,
+              1
+            ],
+            "selectedFormat": 1
+          }
+        ],
+        "physicalDirectoryOrSaaArchiveVerified": false
+      },
+      {
+        "bank": "loader_car",
+        "manifestCodecMembers": {
+          "dxt": {
+            "anyDeclaredMember": true,
+            "declaredMembers": [
+              "texdb/loader_car/loader_car.dxt.dat",
+              "texdb/loader_car/loader_car.dxt.tmb",
+              "texdb/loader_car/loader_car.dxt.toc"
+            ],
+            "DAT": true,
+            "TMB": true,
+            "TOC": true,
+            "exactLogicalDirectoryCase": true
+          },
+          "etc": {
+            "anyDeclaredMember": false,
+            "declaredMembers": [],
+            "DAT": false,
+            "TMB": false,
+            "TOC": false,
+            "exactLogicalDirectoryCase": true
+          },
+          "pvr": {
+            "anyDeclaredMember": false,
+            "declaredMembers": [],
+            "DAT": false,
+            "TMB": false,
+            "TOC": false,
+            "exactLogicalDirectoryCase": true
+          }
+        },
+        "availabilityFixtureFromManifestOnly": [
+          1,
+          0,
+          0
+        ],
+        "predictedMPRequested1Outcomes": [
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              0,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              1,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              1,
+              0,
+              0
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              0,
+              0,
+              1
+            ],
+            "selectedFormat": 1
+          },
+          {
+            "capsDXT_ATC_PVR": [
+              1,
+              1,
+              1
+            ],
+            "selectedFormat": 1
+          }
+        ],
+        "physicalDirectoryOrSaaArchiveVerified": false
+      }
+    ]
+  },
+  "facts": [
+    "MP CGame render-ware initialization has explicit format1 at CFG bank loader callsites on both ABIs; actual installation/execution of its hook remains separate.",
+    "MP Load includes file/CSaaArchive availability fallback and reads actual Game-base-relative capability layout; its exported MP RQCaps copy is not the selector source.",
+    "MP CreateRaster proxy tailcalls the exact Game raster producer used by earlier sealed chain: code hashes and ABI offsets are pinned in static evidence.",
+    "Calling Game Load with an already loaded exact bank name returns the same object before the new format is applied; changing requested format alone is not a bank migration.",
+    "Native logical registry name comparison is case-sensitive, separate from filesystem aliases/redirects."
+  ],
+  "canonicalEvidence": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/bank-selection/proof-v1.json",
+      "bytes": 445089,
+      "sha256": "19161c3c824c2e96c6419c69bd198b7c39bd834abdd593a9d4ca33b31df14676"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/bank-selection/mp-selector-cases-v1.json",
+      "bytes": 145560,
+      "sha256": "d6ebd620e1e615fe533dbaf4bd07e3a2d282ae36db6f6656f9cf219f825563f2"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/bank-selection/mp-selector-static-v1.json",
+      "bytes": 372410,
+      "sha256": "4ef9f9d1f872093f591e3bfef979f7e9d3ca58ade11f5dc71b96435ed22fdd75"
+    }
+  ],
+  "largeRawEvidence": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/bank-selection/mp-selector-proof-v1.json",
+      "bytes": 544814,
+      "sha256": "7b3426e0ec267c619affd682a8c5abc159dc9249df6eb01795c588b4cb050cb8",
+      "archiveOnlyRecommended": true,
+      "reason": "Combined raw544KB split into smaller static and case artifacts above; preserve original digest/history."
+    }
+  ],
+  "limits": [
+    "No full MP file-availability probe or CSaaArchive is executed. MP slice boolean inputs are controlled; current manifest projection does not inspect phone filesystem, extra files or active namespace.",
+    "Suffix formatting is explicitly modeled at a %s-only boundary, including the recorded ARM32 local helper; actual caller format-string selection and passing execute unchanged.",
+    "No active hook/driver/context, texture bank contents, scene or visual result is established.",
+    "Target completeness/native parsing, per-record codec and physical GPU support remain distinct from bank suffix selection."
+  ],
+  "curatorSHA256": "af1d584848cf748701cac94bf90126c0d56f3fc9db3f833aff98d9ac2b3c8573"
+}

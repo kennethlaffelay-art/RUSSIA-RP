@@ -1,0 +1,220 @@
+GUI lifecycle в опубликованном RUSSIA RP 2.4.3/code97
+Исследование 9 декабря 2026. Продукт не менялся, Android/Game не запускались.
+
+1. Два пути окон и один поток владения
+
+Modern UI: native callback → GUIManager.receiveUiPacket(uiId,action,json) →
+Multiplayer.getInstance().runOnUiThread(captured Runnable) → GUIManager factory
+и NativeGui. Классические диалоги: showDialog → наш RussiaDialogController или
+Multiplayer/BrDialogWindow; inventory29560 дополнительно может открыть BagWindow.
+Modern UI ID, classic dialog ID и snapshot/model ID — разные пространства.
+
+Android runOnUiThread выполняет действие сразу, если вызов уже в UI thread;
+с другого потока ставит его в UI queue. Поэтому внутренние NativeGui.destroy/
+toggle/reopen во время обработки входящего пакета обычно выполняются inline.
+Это часть порядка операций. Замена всех вызовов на безусловный Handler.post
+меняет порядок destroy → create. В конечной модели исходных DEX-методов такая
+замена оставляет старый объект до create, а отложенный destroy удаляет его позже.
+Это контрпример для будущего переноса, не установленная ошибка текущего клиента.
+Основание: dispatch-fixtures.json,23 случая; Android API source[1].
+
+2. Фабрика и ID окна
+
+Активны8 UI IDs:0 HUD,1 server chooser,2 dialog menu,3 spawn,22 donate,
+25 players list,27 car radial,28 tuning. UI35 отдельной фабрики не имеет;
+BlackPass является частью donate22. Сначала GUIManager ищет существующий объект
+в instances; иначе требует зарегистрированный KClass и no-arg constructor.
+Перед newInstance устанавливается constructingId; старое значение восстанавливается
+и после успеха, и в catch-all. NativeGui захватывает его в final ownUiId.
+Если ownUiId отрицателен, fallback ищет объект по identity в instances; sentinel -999.
+ID0 допустим: проверка отправки использует >=0, не !=0.
+
+Перенос должен сохранить регистрацию, тип базового класса, доступный конструктор,
+binding class, ID и порядок инициализации. Class.newInstance ошибки не превращает
+в fallback UI: восстановив constructingId, фабрика пробрасывает исключение.
+Не создавать эти классы в worker: frames/inflater и lazy binding зависят от Activity,
+а общий constructingId/HashMap предполагают сериализованный factory path.
+
+3. Управляющие действия server→client
+
+  -2 DESTROY: deleteIfExists, новое окно не создаётся;
+  -1 CREATE: убрать forcedHidden, getInstance, reopen;
+  -3 SHOW: убрать forcedHidden, getInstance, toggle(true);
+  -4 HIDE: добавить forcedHidden, getInstance, toggle(false);
+  -6 GOTOP: getInstance, bringToTop;
+  остальные: getInstance и receivePacket(action,json).
+
+Таким образом, HIDE/SHOW/GOTOP и обычный пакет могут создать зарегистрированное
+окно при первом обращении. Не вводить требование «сначала только CREATE» без
+согласованного изменения обеих сторон. Неподдерживаемый UI ID даёт null и выход;
+HIDE успевает изменить forcedHidden и для такого ID.
+Client→server -5 ONCLOSED — отдельное направление. Входящий server -5 диспетчер
+передаёт в receivePacket, не трактует как DESTROY. Правила серверного входного
+пакета254 и его кодировки описаны в прежнем UI study/root integration отдельно.
+
+4. HIDE, DESTROY и состояние HUD
+
+NativeGui хранит rootView, lazy binding/view, ownUiId и destroyed. По verified
+constructor-state.json все8 текущих экранов добавляются в ui_layout0x7f0904cc.
+HUD0 имеет hud=true/chat=true; остальные7 имеют false/false и увеличивают
+hiddenHud/hiddenChat при создании. Запасной main_fl_root0x7f0902f8 остаётся частью
+базового API. snap_model_tag —0x7f090417. Числа прочитаны из actual DEX constants.
+
+HIDE меняет View visibility на GONE; счётчики не уменьшает и close packet не шлёт.
+Reopen добавляет view только при отсутствующем parent, показывает и поднимает.
+Destroy Runnable сначала проверяет destroyed, затем устанавливает его, отправляет
+ONCLOSED -5 с "{}", удаляет View из parent, уменьшает нужные счётчики, удаляет
+instances[uiId] и применяет interface state. Повторный base destroy не повторяет
+этот close. Не добавлять простой if(destroyed)return в sendPacket: текущий close
+отправляется после установки destroyed=true.
+
+Companion зажимает отрицательные счётчики в0 и вызывает nativeUpdateHudState.
+forcedHidden HUD0 отдельно влияет на Java HUD. Не заменять счётчики одной общей
+переменной «окно открыто»: несколько окон могут одновременно удерживать HUD/chat.
+Destroy не очищает forcedHidden сам по себе; CREATE/SHOW очищают соответствующий ID.
+
+BACK_CLOSABLE имеет приоритет22→25→27→28, проверяет наличие в instances,
+не геометрический z-order или текущую visibility. Изменение bringToFront не меняет
+этот приоритет. При переносе отдельно проверять Back при нескольких/скрытых UI.
+
+5. Граница Activity и чего защита не доказывает
+
+NativeGui static initializer сохраняет uiLayout, mainRenderScreen и inflater из
+Multiplayer.instance. Получать их до готовой Activity/view tree нельзя.
+В выбранном GUI dispatcher нет Activity epoch, isFinishing/isDestroyed проверки
+или отмены его поставленного Runnable. NativeGui destroyed защищает от повторного
+base destroy; init/toggle/reopen/bringToTop/sendPacket не имеют такой общей проверки.
+Это разные гарантии: idempotent close не равен защите всех старых callbacks.
+
+Multiplayer.onPause/onResume делегируют super, onDestroy вызывает jniDestroy и super;
+Game также делегирует WarMedia. Наш RenderGameActivity.onDestroy закрывает доступ
+к своему controller, вызывает dispose и продолжает super chain. В этом проходе
+не исследованы lower-super/native process termination и EGL bootstrap, которыми
+занимается root. Поэтому static Activity/View references не объявлены доказанной
+утечкой: нужно знать, переживает ли их процесс и приходит ли вторая Activity.
+Пауза, уничтожение окна, пересоздание Activity, disconnect и смерть процесса —
+разные события. Не отправлять бизнес-close только из-за паузы без серверного
+контракта. После настоящего восстановления получать актуальные данные сервера;
+локальные баланс/права/цены не становятся авторитетными сохранёнными View state.
+
+6. Наши исходные классические диалоги
+
+RussiaDialogController использует Handler(main Looper), volatile destroyed,
+WeakReference<Activity>, проверку Activity state и generation/model/window identity
+для listeners. DialogModel имеет AtomicBoolean ответа; retire погашает старую модель.
+Замена/уничтожение не отправляет ответ. onDestroy сначала запрещает новые show,
+затем dispose ставит retire в main queue. Allowlist43 ID и auth1/2 сохраняются;
+inventory29560 уходит в BrDialogWindow, а не переоформляется этим controller.
+
+WeakReference не доказывает отсутствие удержания Activity: Host — anonymous object,
+созданный в RenderGameActivity и обращающийся к внешней Activity, а Runnable также
+удерживает controller до исполнения. Здесь функциональную защиту дают destroyed/
+generation/retire; момент освобождения памяти не измерялся.
+Оригинальный BrDialogWindow содержит другой набор listeners/полей. Его close
+снимает keyboard listener через dismiss callback и сам не отправляет ответ.
+Не распространять AtomicBoolean/generation гарантии нашего controller на весь
+донорский код и на все original callbacks.
+
+7. Inventory29560 — отдельный WebView bridge в classes8
+
+BagWindow.open принимает только ID29560, Multiplayer Activity, подходящий заголовок
+с «Инвентарь», content начиная с «Одежда» и длиной<=8192 по String.length. Иначе остаётся
+обычный диалог. BrDialogWindow владеет mInventoryWindow; при show/close вызывает
+BagWindow.replace. Это существующий binary path, отсутствующий среди15 проверенных
+editable Java sources нового adapter; классы8 и HTML нужно учитывать отдельно.
+
+HTML: assets/russia/inventory.html, SHA9eb48cb24f36bb47597898248f8d0eec114d2c4b7149e0ffed2aae736385ed5a.
+Сохранять template __GAME_DATA__, window.bagBack/applyInventoryModel и URI scheme
+rrp-inv с hosts action/section. Это local WebView UI, не Telegram Mini App/API.
+Bridge ответы идут через существующий sendDialogResponse с ID29560 и empty byte[].
+Есть legacy/new row mapping и отдельные section commands; порядок строк и body
+format является контрактом сервера, не произвольной подписью новой красивой кнопки.
+
+BagWindow.finished защищает respond/section и model listener. Respond проверяет
+индекс, помечает finished до dismiss, затем отвечает. Программный replace тоже
+ставит finished до dismiss, поэтому не создаёт лишний cancel. Пользовательский
+dismiss без finished отправляет cancel0/-1 один раз и освобождает ресурсы.
+release восстанавливает HUD alpha, закрывает models, очищает pendingModels,
+снимает ссылку web; отдельный main Handler удаляет WebView из parent и destroy.
+WebView API требует UI thread и запрещает последующие вызовы после destroy[4].
+
+Models: closed является volatile. После native snapshot callback результат
+кодируется worker; перед post и перед listener проверяется closed; listener
+передаётся через main Handler. BagWindow дополнительно проверяет finished.
+JS изображения копятся до pageReady; flush требует web!=null и !finished.
+close очищает EntitySnaps target tags и вызывает shutdownNow у encoder.
+Не считать shutdownNow достаточной отменой: смысл сохраняют также closed/finished
+и повторные проверки уже отправленных результатов.
+
+8. Snapshot callbacks и точные ограничения
+
+EntitySnaps использует snap_model_tag с Long snapshot key; clear обнуляет tag,
+setToImageView перед setImageBitmap повторно сравнивает его. Кэшированный bitmap
+ставится напрямую из load; новый результат ставится через ImageView.post.
+CatalogImages — другой узкий prefix: main-thread check, approved tile/camera,
+WeakReference<ImageView> и уникальный token того же tag ID. При переполнении очереди
+он восстанавливает прежний tag и возвращает false к исходному пути.
+
+По AOSP View.post для detached View может отложить Runnable до attach[5].
+InventoryModels создаёт ImageView-цели, но их attach в выбранном Java пути
+не выявлен. Поэтому cold native preview delivery требует отдельного теста;
+наличие native callback и успешный post не доказывают показ картинки.
+Этот проход не исполнял GPU/native snapshot producer и не устанавливал симптомы.
+Native cache/map thread ownership также не сертифицирован только по Java-коду.
+
+BagWindow динамически ищет brHudMoney/brHudRoot с packageName приложения,
+тогда как actual resource table принадлежит com.russiarp.hudx. Это точка отдельной
+resource lookup проверки; не объявляется наблюдённой поломкой cash/HUD. В порте
+сохранять namespace/type/ID и существующие null/fallback ветви, не делать rename-all.
+
+9. Не потерять cleanup конкретного экрана
+
+BrPlayersList обновляется каждые5000ms и destroy удаляет именно refresh Runnable
+до base destroy. HIDE не является этим cleanup. BrTuning destroy выполняет
+feature cleanup/preview actions до base destroy; его собственный Handler связан
+с main Looper. Базовый destroyed flag не делает автоматически одноразовыми
+дополнительные действия override. BrDonate.closeWindow отправляет action0 с
+JSON t=9, затем вызывает base destroy с -5. Не сливать application close и
+lifecycle ONCLOSED в один выдуманный общий RPC.
+
+Delayed tuning callbacks и nested layouts требуют отдельного owner/session audit:
+в узком destroy не найдено массовой отмены Handler callbacks, часть callbacks
+ограничена собственным progress/state. Здесь не подтверждены crash, бесконечный
+timer или нарушение серверного состояния. При переносе переносить cleanup
+вместе с экраном и проверять завершение/замену каждого delayed action.
+
+10. Проверки перед переносом/приёмкой
+
+Зафиксировать UI family, registered ID, constructor flags/binding/root IDs,
+control actions по направлению, server session/state и источники asset/model data.
+Изменять skin/layout без потери existing listener ownership, response-once,
+Back/close, counters, hidden state, preview cleanup и JNI descriptors.
+Новая схема требует версии обеих сторон; class/resource presence не заменяет её.
+
+Static gate: DEX/API/resource/type/ID diff и source provenance. Component gate:
+UI thread, cutout/IME/Back, create/show/hide/reopen/destroy, двойное закрытие,
+повторный callback после replace, refresh cancellation, model callback послеclose.
+Lifecycle gate: background/resume, Activity recreate/disconnect, cold/cached
+preview и поздний WebView callback. Затем настоящий ARM Game+server с реальными
+данными и проверкой серверной авторизации. Успешный interpreter/launcher не равен
+показу игрового UI; «ничего не упало» не подтверждает выдачу правильного действия.
+
+11. Доказательства и источники
+
+gui-lifecycle-contract.json содержит компактные method/word/source pins и границы.
+current-lifecycle-bytecode.json — raw current DEX evidence; selected-bytecode.txt —
+читаемые selected instructions. Выбранные методы совпали с reference после нормализации
+constant pools и exception handlers; classes8 целиком побайтно совпал. EntitySnaps.load
+имеет отдельно квалифицированный CatalogImages prefix.5 source pins повторно сошлись.
+Конечные23 fixtures исполняют выбранные DEX-ветви в ограниченном интерпретаторе;
+Android scheduler, factory constructors, View/Companion/JNI заменены явными stubs.
+Нового APK/AVD, deploy, server/API/billing действий нет. Первый UI pass/bootstrap sealed.
+
+Первичные документы прочитаны9декабря2026; они описывают платформу, не наш runtime:
+[1] https://developer.android.com/reference/android/app/Activity#runOnUiThread(java.lang.Runnable)
+[2] https://developer.android.com/reference/android/os/Handler
+[3] https://developer.android.com/guide/components/activities/activity-lifecycle
+[4] https://developer.android.com/reference/android/webkit/WebView
+[5] https://android.googlesource.com/platform/frameworks/base/+/965fa697c96d00ec16847adcd4e0618844cddd2c/core/java/android/view/View.java
+[6] https://developer.android.com/guide/components/processes-and-threads
+[7] https://developer.android.com/reference/android/content/res/Resources#getIdentifier(java.lang.String,java.lang.String,java.lang.String)

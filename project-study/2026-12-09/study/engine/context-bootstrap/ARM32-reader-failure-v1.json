@@ -1,0 +1,13 @@
+{
+  "schema": "rrp-ARM32-data-reader-fixture-failure-v1",
+  "createdUTC": "2026-12-09T02:24:20.722983+00:00",
+  "sourceSHA256": "1ef5bafbe086aeb18c6bc098d0a27716eda97df78581d2a9ce2780e53a043c84",
+  "status": "failed-before-report-write",
+  "failure": "Static class/signature strings began at odd data VAs; shared code-oriented ELF.bytes cleared low Thumb bit for data too. Failed assertion is a reader-model issue, not native Game failure.",
+  "affected": [
+    "class dataVA0x60a863",
+    "signature dataVA0x60a88b"
+  ],
+  "correction": "Use raw section VA-to-file-offset mapping for data, retaining odd addresses. Keep Thumb normalization only for code.",
+  "runtimeOrPhoneExecuted": false
+}

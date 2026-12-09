@@ -4,6 +4,7 @@
 Канонические доказательства читать вместе:
 context-contract-v1.json — первая частичная Java/native инвентаризация;
 methodID-binding-v1.json — последующее закрытие ARM64 base method-ID binding;
+methodID-binding-ARM32-v1.json — отдельная ARM32 literal/ADR цепочка;
 selected-EGL-methods.txt —9выбранных методов exact classes3.dex.
 Первый отчёт честно сохраняет ещё открытый на момент снятия methodID вопрос;
 новый binding-report не переписывает его историю.
@@ -37,7 +38,9 @@ ARM64 JNI_OnLoad вызывает FindClass для com/nvidia/devtech/NvEventQue
 потом GetMethodID(slot33) с именем InitEGLAndGLES2 и сигнатурой(I)Z.
 Возвращённый methodID пишет в0x8b79b0, откуда его читает NVEventEGLInit.
 Эта статическая цепочка закрыта exact strings+инструкциями в отдельном
-methodID-binding report. ARM32 methodID chain пока отдельно не закрыта.
+methodID-binding report. ARM32 FindClass/GetMethodID/literal-store→init-load
+также закрыты дополнительнымreport,18instruction checks; GetMethodIDslot33
+там имеет смещение0x84. Начальный partialreport не переписывался.
 
 Вывод ограничен: базовый Game путь запрашивает2. Это НЕ замер актуального
 GLES2 кадра на телефоне. Поздние hooks/замена globals/другие callers,
@@ -79,9 +82,17 @@ Bounded helpers, hashes15DEX и2Game есть в context-contract-v1.json.
 ARM32 linear disassembly может включать literal pool; неизвестные хвостовые
 инструкции нельзя считать достижимыми кодовыми ветками без CFG.
 
-Следующие незакрытые вопросы: callers/patches native request, ARM32 methodID,
-config depth/stencil scoring и current-context diagnostics. Их изучение
+Следующие незакрытые вопросы: callers/patches native request иcurrent-context
+diagnostics. Static config depth/stencil scoring закрыт вCONFIG-SELECTION.
+Их дальнейшее изучение
 продолжать отдельно; эти raw/static результаты не переименовывать в GamePASS.
+
+Ловушка инструмента: sharedELF.bytes наARM32 нормализует Thumb code pointer,
+снимаяbit0. Дляodddata/stringVA это неверно. Первый ARM32 bindingassertion
+поэтому не прошёл; этоreader-modelfailure,неGame failure. Исходныйскрипт и
+ARM32-reader-failure-v1.json сохранены. Исправлен только новыйdatareaderчерез
+rawsectionVA→fileoffset,безbitmask. Историческийhelperиruntimeнеизменялись;
+послеисправленияclass/signature exact иmethodIDstore/loadадресасовпали.
 
 Первичные API-источники прочитаны2026-12-09:
 https://registry.khronos.org/EGL/specs/eglspec.1.5.pdf

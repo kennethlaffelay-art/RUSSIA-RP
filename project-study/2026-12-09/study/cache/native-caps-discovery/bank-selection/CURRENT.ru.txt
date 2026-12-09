@@ -1,0 +1,46 @@
+NATIVE BANK SELECTION, APK 2.4.3, исследование 9 декабря 2026
+
+curated.json 36992B SHA256
+5e8f06e10a71a2f440d167c1f7f3ed2af6b14482cdcb8e6b6ca873241871df9d.
+Предыдущие sealed chain/caps и production не изменены. Game/GPU/телефон не
+запускались; native CPU instructions исполнялись в ограниченном Unicorn VM.
+
+Голый Game Load(auto enum 6): PVRTC→4(.pvr), иначе DXT|ATC→1(.dxt), иначе 5(.etc).
+Explicit 0..5 не заменяются auto-веткой. Path mappings: 0 unc, 1 dxt, 2 x360, 3 ps3, 4 pvr, 5 etc.
+По 8 auto/6 explicit/12 path cases на ABI. Formatting является явной %s-only
+моделью; ARM32 local helper 0x5e68ac отмечен отдельно, его тело не исполнялось.
+
+Game loaded registry сравнивает точное имя case-sensitive. Если bank уже загружен,
+Load возвращает прежний объект до применения нового enum. Повторный запрос с
+другим format не является миграцией или заменой содержимого.
+
+Фактический MP имеет собственный Load, а не только proxy. CFG callers в
+CGame::InitialiseRenderWare передают explicit 1: ARM64 PCs 1d8314/1d8344,
+ARM32 PCs 142d52/142d66. Наличие этих edges не доказывает live hook installation.
+MP wrapper проверяет availability DXT/ETC/PVR через директории/CSaaArchive,
+читает GameBase-relative RQCaps 896130/6b8b9c и корректирует enum перед original
+Game Load(dlsym). Отсутствие прямых MP RQCaps symbol refs не исключает этот путь.
+
+224 bounded post-filesystem selector fixtures на каждом ABI дали одинаковые
+результаты; все selected formats были в заданном наборе available variants.
+Это decision slice с явными booleans/registers после native availability probes.
+Файлы/CSaaArchive не читались; original Game call записан как boundary.
+
+Проекция target manifest для request 1 и directory без extras:
+loader_car[Dxt only]→1 при всех tested caps;
+loader_skin[Dxt+Etc]→1 при DXT, иначе 5, включая ATC-only/PVRTC-only.
+Посчитаны 9 banks actual APK loader/texdbs.cfg с проверенными SHA/bytes.
+Phone extras/SAA могут изменить availability; это не runtime trace.
+Следовательно, Game auto→ETC не доказывает missing donor-car textures:
+найденный MP путь может направить его в существующий DXT bank.
+
+MP CreateRaster proxy tailcalls точный Game raster producer из sealed chain.
+MP metadata loading/threading и физическая работа GPU остаются отдельными gates.
+Перед переносом bank проверять caller format, MP availability fallback, registry
+name, TXT/DAT/TMB/TOC, per-record codec и согласованный hash/commit gate.
+Не менять suffix по hardware brand и не считать повторный Load новым содержимым.
+
+Public evidence: Game proof 445089B; MP cases 145560B; MP static 372410B.
+SHA всех включены в curated.json. Combined mp-selector-proof-v1.json 544814B
+рекомендован archive-only, SHA 7b3426e0ec267c619affd682a8c5abc159dc9249df6eb01795c588b4cb050cb8.
+Original raw не удалён; split reports меньше 500KB каждый.

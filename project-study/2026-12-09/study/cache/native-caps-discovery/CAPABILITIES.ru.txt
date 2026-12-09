@@ -1,0 +1,135 @@
+RQ CAPABILITIES: КАК ПЕРЕНОСИТЬ РЕСУРСЫ И НЕ ПУТАТЬ ИСТОЧНИКИ ПОДДЕРЖКИ
+Исследование 9 декабря 2026 года; только APK 2.4.3 и его точные Game/MP.
+
+Канонический compact итог: curated.json, 16322 байта,
+SHA256 e0df1b0271f0309abba9c1b39c18500cf980c6a666dcdd7c65682f4f75bc482d.
+Пять исходных canonical JSON и 13 dependency pins перепроверены. Android Game,
+GPU driver, физический телефон, production/cache не запускались и не менялись.
+Исполнялись ограниченные ARM инструкции в Unicorn с явными GL/OS stubs.
+
+1. Где действительно формируются RQCaps
+
+Actual RQ_Command_rqInit читает GL_VENDOR, GL_RENDERER, GL_EXTENSIONS и
+GL_MAX_VERTEX_UNIFORM_VECTORS. В этой функции нет GL_VERSION, GetStringi,
+NUM_EXTENSIONS или COMPRESSED_TEXTURE_FORMATS query. Это установленная граница
+конкретного initializer, а не утверждение обо всех функциях Game и EGL bootstrap.
+CPU fixtures используют синтетические driver strings; реальных значений GPU нет.
+
+В 16-байтовом RQCaps наблюдались следующие условия:
+0 — GL_OES_depth24;
+1 — GL_OES_packed_depth_stencil;
+2 — GL_NV_depth_nonlinear;
+3 — GL_EXT_texture_compression_dxt1 ИЛИ GL_EXT_texture_compression_s3tc;
+4 — GL_AMD_compressed_ATC_texture;
+5 — GL_IMG_texture_compression_pvrtc;
+6 — GL_OES_rgb8_rgba8;
+7 — GL_EXT_texture_filter_anisotropic;
+8 — cached OS_SystemChip равен 0 или 1;
+9 — принудительно записывается 0;
+10 — GL_QCOM_binning_control, также вызывается glHint(0x8fb0,0x8fb1);
+11 — GL_QCOM_alpha_test;
+12 — exact renderer Adreno (TM) 320 ИЛИ наличие ATC;
+13 — нет ни одного из bytes 3/4/5;
+14 — chip 0/1 ИЛИ(ATC и renderer содержит 225) ИЛИ(PVRTC и renderer содержит 540);
+15 — эта функция не записывает; значение поля/роль layout не квалифицированы.
+
+Для 8/12/14 установлены условия policy/quirk. Без точного заголовка и всех
+consumers не присваивать им названия независимых hardware capabilities.
+Extension checks используют strstr; synthetic NOT_<extension>_SUFFIX тоже
+может совпасть. Это способ проверки строк, не свидетельство такого driver token.
+
+2. Single DXTC bit не означает поддержку любого BC формата
+
+Khronos EXT_texture_compression_dxt1 v1.0(2008-08-12) гарантирует только
+RGB/RGBA DXT1(83F0/83F1). Full S3TC v1.6(2013-07-15) покрывает также DXT3/DXT5.
+https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_compression_dxt1.txt
+https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_compression_s3tc.txt
+
+Actual initializer выставляет один byte3 и для DXT1-only. Actual native consumer
+с этим результатом и ATC=0 направляет pinned BC3 record 83F3 прямо в compressed GL.
+Этот переход выполнен на обоих ABI без независимой подстановки RQCaps после init.
+Это доказанный неполный per-codec contract для такого advertised profile.
+Фактические extensions телефона, GL error и визуальный сбой не наблюдались.
+
+В будущем adapter нужны отдельные квалифицированные BC1 RGB/BC1 RGBA/BC3
+возможности и fallback каждого record. Не заменять ABI 16-byte blob произвольной
+новой структурой; текущие consumers читают конкретные offsets. Нельзя объявить
+DXT universal по имени CanVideoCardDoDXT: эта отдельная функция здесь hardcoded 1.
+
+3. ATC/PVRTC и suffix остаются разными контрактами
+
+ATC extension описывает RGB, explicit-alpha и interpolated-alpha enums;
+PVRTC1 имеет RGB/RGBA2/4bpp варианты и собственные minimum dimensions.
+https://registry.khronos.org/OpenGL/extensions/AMD/AMD_compressed_ATC_texture.txt
+Revision 7(2008-02-26), history также содержит block-size update2012-09-06.
+https://registry.khronos.org/OpenGL/extensions/IMG/IMG_texture_compression_pvrtc.txt
+Version 1.3(2012-09-20).
+
+Название .etc/.dxt/.pvr не заменяет enum отдельной DAT записи. Ранее sealed
+native-upload-chain доказал нормальный queue copy, actual consumer и ATC bodies.
+При capsDXT+ATC consumer предпочитает ATC; standalone swizzler предпочитает DXT.
+Не объединять эти маршруты и не делать общий вывод об alpha по opaque fixture.
+
+4. Version/context не равны названию нового движка
+
+GLES 2.0.25 описывает context strings, extension tokens и compressed-format queries;
+GLES 3.0.6 содержит core RGB8/RGBA8/depth formats, ETC2/EAC и indexed string query.
+https://registry.khronos.org/OpenGL/specs/es/2.0/es_full_spec_2.0.pdf
+Version 2.0.25(2010-11-02), sections3.7.3/6.1.5,table6.20.
+https://registry.khronos.org/OpenGL/specs/es/3.0/es_spec_3.0.pdf
+Version 3.0.6(2019-11-01), required texture formats/table3.19/string queries.
+
+Различать hardware maximum, EGL requested version, созданный context и текущий
+context на вызывающем thread. Контекстный bootstrap изучает отдельный участок
+engine/context-bootstrap. Здесь не заявляется live GLES2 или live GLES3.
+Возможности core версии могут не совпадать с legacy extension-only flags.
+Но даже поддержка ETC2/ASTC драйвером не создаёт codec map в кастомном TEXDB:
+точный GetRQFormat на tested ETC2/ASTC enums возвращает default RQ0.
+
+5. Реальные defaults и границы количественных выводов
+
+Actual IsLowSpecDevice() возвращает 0 на обоих ABI. Actual constructor с этим
+неподменённым helper выбирает очередь 1048576 байт. В прежнем queue-invariant
+исследовании branch 512KB был явно controlled low-spec fixture. Это уточнение
+default, не отмена conditional branch/1024-byte slack/ack proof.
+
+ES2InitTextures с actual helper записывает 4194304 в поле es2TexPool(+24 ARM64,
++16 ARM32). Название поля не даёт права считать число всей VRAM, максимальным
+размером текстуры или общим лимитом public cache. OS_SystemChip читает cached
+deviceChip; фактическое заполнение platform cache требует отдельной проверки.
+
+RQMaxBones выводится из vertex uniform vectors: min(128, trunc((N-32)/3)).
+В CPU fixtures 128→32,256→74,512/1024→128. Это scalar budget, а не разрешение
+импортировать такой skeleton: captured quality3 shader fixture Bones[96] содержит 32 кости,
+по 3 vec4 на кость. Проверять shader palette, HAnim, indices и анимацию отдельно.
+
+6. Lifetime и binding состояния
+
+Initializer преимущественно ставит positive bits, но не очищает старый набор.
+Повторный вызов S3TC→empty внутри него сохраняет byte3. Это поведение функции;
+внешний caller может очищать RQCaps при context reset — orchestration не проверена.
+Новый код должен иметь явный owner/context identity и согласованный reset.
+
+Game и MP обоих ABI определяют GLOBAL+DEFAULT RQCaps по 16 байт; DT_SYMBOLIC/
+DF_SYMBOLIC не обнаружены. Limited ARM64 MP scan не нашёл прямых ссылок/записей.
+Сам дубль не доказывает конфликт: Game writer и consumer используют один symbol
+reference. Live load order/namespace/resolved address неизвестны. Для диагностики
+сверять фактически разрешённый Game GOT reference с named export; не писать
+capabilities в адрес, выбранный по одному имени symbol.
+
+ARM64 linear scan выдал _rwOpenGLSystem как candidate writer. Branch-specific
+review показал false positive: RQCaps read case заканчивается return, а stores
+принадлежат output arg1 других jump-table cases. Raw candidate scan сохранён;
+его нельзя цитировать как установленный второй producer RQCaps.
+
+7. Практический порядок следующего изменения
+
+Зафиксировать APK/native hashes, current context/GL strings, токены extensions,
+формат каждой активируемой записи и ограничения API. Сопоставить per-codec
+возможности с native format map/size/queue/upload/fallback. Проверить pixels/alpha
+и mip tail на нужном supported GPU, затем scene/material lifecycle. Только после
+этого активировать согласованный immutable cache/client комплект с rollback.
+
+Итог этого этапа:72 capability fixtures на двух ABI, реальные default helpers,
+bounded scan/ELF metadata и versioned primary references. Это исследование
+не подтверждает физическую графику, быстродействие, серверный runtime или Wake.

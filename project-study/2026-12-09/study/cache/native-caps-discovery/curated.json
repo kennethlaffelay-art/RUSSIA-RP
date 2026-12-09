@@ -1,0 +1,452 @@
+{
+  "schema": "rrp-native-capability-study-curated-v1",
+  "createdUTC": "2026-12-09T02:07:27.249747+00:00",
+  "status": "sealed-static-and-finite-VM-study",
+  "GameOrGLDriverExecuted": false,
+  "productionModified": false,
+  "sealedChainModified": false,
+  "fieldConditions": [
+    {
+      "offset": 0,
+      "condition": "GL_OES_depth24",
+      "kind": "extension-derived",
+      "positiveConditionsOnly": true,
+      "semanticLimit": "Condition is observed; unnamed policy bytes are not asserted independent hardware capabilities."
+    },
+    {
+      "offset": 1,
+      "condition": "GL_OES_packed_depth_stencil",
+      "kind": "extension-derived",
+      "positiveConditionsOnly": true,
+      "semanticLimit": "Condition is observed; unnamed policy bytes are not asserted independent hardware capabilities."
+    },
+    {
+      "offset": 2,
+      "condition": "GL_NV_depth_nonlinear",
+      "kind": "extension-derived",
+      "positiveConditionsOnly": true,
+      "semanticLimit": "Condition is observed; unnamed policy bytes are not asserted independent hardware capabilities."
+    },
+    {
+      "offset": 3,
+      "condition": "GL_EXT_texture_compression_dxt1 OR GL_EXT_texture_compression_s3tc",
+      "kind": "extension-derived",
+      "positiveConditionsOnly": true,
+      "semanticLimit": "Condition is observed; unnamed policy bytes are not asserted independent hardware capabilities."
+    },
+    {
+      "offset": 4,
+      "condition": "GL_AMD_compressed_ATC_texture",
+      "kind": "extension-derived",
+      "positiveConditionsOnly": true,
+      "semanticLimit": "Condition is observed; unnamed policy bytes are not asserted independent hardware capabilities."
+    },
+    {
+      "offset": 5,
+      "condition": "GL_IMG_texture_compression_pvrtc",
+      "kind": "extension-derived",
+      "positiveConditionsOnly": true,
+      "semanticLimit": "Condition is observed; unnamed policy bytes are not asserted independent hardware capabilities."
+    },
+    {
+      "offset": 6,
+      "condition": "GL_OES_rgb8_rgba8",
+      "kind": "extension-derived",
+      "positiveConditionsOnly": true,
+      "semanticLimit": "Condition is observed; unnamed policy bytes are not asserted independent hardware capabilities."
+    },
+    {
+      "offset": 7,
+      "condition": "GL_EXT_texture_filter_anisotropic",
+      "kind": "extension-derived",
+      "positiveConditionsOnly": true,
+      "semanticLimit": "Condition is observed; unnamed policy bytes are not asserted independent hardware capabilities."
+    },
+    {
+      "offset": 8,
+      "condition": "cached OS_SystemChip <=1 unsigned",
+      "kind": "policy-or-quirk",
+      "positiveConditionsOnly": true,
+      "semanticLimit": "Condition is observed; unnamed policy bytes are not asserted independent hardware capabilities."
+    },
+    {
+      "offset": 9,
+      "condition": "Written zero unconditionally in initializer",
+      "kind": "forced-zero",
+      "positiveConditionsOnly": false,
+      "semanticLimit": "Condition is observed; unnamed policy bytes are not asserted independent hardware capabilities."
+    },
+    {
+      "offset": 10,
+      "condition": "GL_QCOM_binning_control; also glHint(0x8fb0,0x8fb1)",
+      "kind": "extension-derived",
+      "positiveConditionsOnly": true,
+      "semanticLimit": "Condition is observed; unnamed policy bytes are not asserted independent hardware capabilities."
+    },
+    {
+      "offset": 11,
+      "condition": "GL_QCOM_alpha_test",
+      "kind": "extension-derived",
+      "positiveConditionsOnly": true,
+      "semanticLimit": "Condition is observed; unnamed policy bytes are not asserted independent hardware capabilities."
+    },
+    {
+      "offset": 12,
+      "condition": "renderer exactly Adreno (TM) 320 OR ATC extension",
+      "kind": "policy-or-quirk",
+      "positiveConditionsOnly": true,
+      "semanticLimit": "Condition is observed; unnamed policy bytes are not asserted independent hardware capabilities."
+    },
+    {
+      "offset": 13,
+      "condition": "None of bytes3/4/5 is nonzero",
+      "kind": "policy-or-quirk",
+      "positiveConditionsOnly": true,
+      "semanticLimit": "Condition is observed; unnamed policy bytes are not asserted independent hardware capabilities."
+    },
+    {
+      "offset": 14,
+      "condition": "cached chip <=1 OR (ATC AND renderer contains225) OR (PVRTC AND renderer contains540)",
+      "kind": "policy-or-quirk",
+      "positiveConditionsOnly": true,
+      "semanticLimit": "Condition is observed; unnamed policy bytes are not asserted independent hardware capabilities."
+    },
+    {
+      "offset": 15,
+      "condition": "No write observed in this initializer; layout role unqualified",
+      "kind": "unqualified",
+      "positiveConditionsOnly": false,
+      "semanticLimit": "Condition is observed; unnamed policy bytes are not asserted independent hardware capabilities."
+    }
+  ],
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "RQCapsSymbol": {
+        "name": "RQCaps",
+        "address": 9003312,
+        "size": 16,
+        "type": 1,
+        "section": 19
+      },
+      "initializationFixtures": 24,
+      "extendedFixtures": 12,
+      "observedDriverQueries": [
+        "GL_VENDOR",
+        "GL_RENDERER",
+        "GL_EXTENSIONS",
+        "GL_MAX_VERTEX_UNIFORM_VECTORS"
+      ],
+      "GL_VERSIONQueriedInRQInit": false,
+      "GL_COMPRESSED_TEXTURE_FORMATSQueriedInRQInit": false,
+      "extensionSubstringChecks": [
+        "GL_OES_depth24",
+        "GL_OES_packed_depth_stencil",
+        "GL_NV_depth_nonlinear",
+        "GL_EXT_texture_compression_dxt1",
+        "GL_EXT_texture_compression_s3tc",
+        "GL_AMD_compressed_ATC_texture",
+        "GL_IMG_texture_compression_pvrtc",
+        "GL_OES_rgb8_rgba8",
+        "GL_EXT_texture_filter_anisotropic",
+        "GL_QCOM_alpha_test",
+        "GL_QCOM_binning_control"
+      ],
+      "nativeWriterPCsByByte": {
+        "0": [
+          "0x2611f4"
+        ],
+        "1": [
+          "0x261218"
+        ],
+        "2": [
+          "0x26123c"
+        ],
+        "3": [
+          "0x261274"
+        ],
+        "4": [
+          "0x261298"
+        ],
+        "5": [
+          "0x2612c0"
+        ],
+        "6": [
+          "0x261314"
+        ],
+        "7": [
+          "0x261330"
+        ],
+        "8": [
+          "0x261388"
+        ],
+        "9": [
+          "0x2613e4"
+        ],
+        "10": [
+          "0x261374"
+        ],
+        "11": [
+          "0x26134c"
+        ],
+        "12": [
+          "0x2611d0",
+          "0x26129c"
+        ],
+        "13": [
+          "0x2612f8"
+        ],
+        "14": [
+          "0x26138c",
+          "0x2613b0",
+          "0x2613d4"
+        ],
+        "15": []
+      },
+      "CanVideoCardDoDXTActualReturn": 1,
+      "IsLowSpecDeviceActualReturn": 0,
+      "defaultNativeQueueCapacity": 1048576,
+      "OS_SystemChipSource": "cached deviceChip global, not driver query in OS_SystemChip",
+      "RQMaxBonesOracle": {
+        "128": 32,
+        "256": 74,
+        "512": 128,
+        "1024": 128
+      },
+      "DXT1OnlyBC3Boundary": {
+        "boundary": "glCompressedTexImage2D",
+        "args": [
+          3553,
+          9,
+          33779,
+          1,
+          1,
+          0,
+          16,
+          51424256
+        ],
+        "payloadPointer": 51424256,
+        "inputBytes": 16,
+        "payloadSHA256": "960a505e62fbb50fab370221ef8e9cfb29efe1300a212d2cf2aebcc212747ce9"
+      },
+      "initializerRetainsOldPositiveBitsLocally": true
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "RQCapsSymbol": {
+        "name": "RQCaps",
+        "address": 7048092,
+        "size": 16,
+        "type": 1,
+        "section": 19
+      },
+      "initializationFixtures": 24,
+      "extendedFixtures": 12,
+      "observedDriverQueries": [
+        "GL_VENDOR",
+        "GL_RENDERER",
+        "GL_EXTENSIONS",
+        "GL_MAX_VERTEX_UNIFORM_VECTORS"
+      ],
+      "GL_VERSIONQueriedInRQInit": false,
+      "GL_COMPRESSED_TEXTURE_FORMATSQueriedInRQInit": false,
+      "extensionSubstringChecks": [
+        "GL_OES_depth24",
+        "GL_OES_packed_depth_stencil",
+        "GL_NV_depth_nonlinear",
+        "GL_EXT_texture_compression_dxt1",
+        "GL_EXT_texture_compression_s3tc",
+        "GL_AMD_compressed_ATC_texture",
+        "GL_IMG_texture_compression_pvrtc",
+        "GL_OES_rgb8_rgba8",
+        "GL_EXT_texture_filter_anisotropic",
+        "GL_QCOM_alpha_test",
+        "GL_QCOM_binning_control"
+      ],
+      "nativeWriterPCsByByte": {
+        "0": [
+          "0x1cc1fc"
+        ],
+        "1": [
+          "0x1cc210"
+        ],
+        "2": [
+          "0x1cc224"
+        ],
+        "3": [
+          "0x1cc242"
+        ],
+        "4": [
+          "0x1cc25a"
+        ],
+        "5": [
+          "0x1cc270"
+        ],
+        "6": [
+          "0x1cc2ac"
+        ],
+        "7": [
+          "0x1cc2c2"
+        ],
+        "8": [
+          "0x1cc30e"
+        ],
+        "9": [
+          "0x1cc35a"
+        ],
+        "10": [
+          "0x1cc2fa"
+        ],
+        "11": [
+          "0x1cc2d8"
+        ],
+        "12": [
+          "0x1cc1e8",
+          "0x1cc258"
+        ],
+        "13": [
+          "0x1cc296"
+        ],
+        "14": [
+          "0x1cc30c",
+          "0x1cc32c",
+          "0x1cc34a"
+        ],
+        "15": []
+      },
+      "CanVideoCardDoDXTActualReturn": 1,
+      "IsLowSpecDeviceActualReturn": 0,
+      "defaultNativeQueueCapacity": 1048576,
+      "OS_SystemChipSource": "cached deviceChip global, not driver query in OS_SystemChip",
+      "RQMaxBonesOracle": {
+        "128": 32,
+        "256": 74,
+        "512": 128,
+        "1024": 128
+      },
+      "DXT1OnlyBC3Boundary": {
+        "boundary": "glCompressedTexImage2D",
+        "args": [
+          3553,
+          9,
+          33779,
+          1,
+          1,
+          0,
+          16,
+          51424208
+        ],
+        "payloadPointer": 51424208,
+        "inputBytes": 16,
+        "payloadSHA256": "960a505e62fbb50fab370221ef8e9cfb29efe1300a212d2cf2aebcc212747ce9"
+      },
+      "initializerRetainsOldPositiveBitsLocally": true
+    }
+  },
+  "canonicalEvidence": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/proof-v1.json",
+      "bytes": 410811,
+      "sha256": "0cff30433670847d10e21d97003b45f869477b0379fff5d72c98ec3708b4d7e3"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/extended-proof-v1.json",
+      "bytes": 68808,
+      "sha256": "5419a5726f8947c41d2f2575a162f6e6fd74bf8ef8c08e79835097c0bbb310cb"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/references-v1.json",
+      "bytes": 30372,
+      "sha256": "18217da3abc3bbd3d46b115852ee17cd9ae147287f1b9238d61b58fca64688ff"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/binding-and-mp-v1.json",
+      "bytes": 7196,
+      "sha256": "b29500dd309d09c547d8c86a637836d23a14e20712d5bd2a050d5ae14012a5a3"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/native-defaults-proof-v1.json",
+      "bytes": 83627,
+      "sha256": "2f657d0f31729e3ac46bec937a924c2e7e65e55352040f9cfc20b0db34c00fe8"
+    }
+  ],
+  "dependencyPinsRechecked": 13,
+  "primarySources": [
+    {
+      "url": "https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_compression_dxt1.txt",
+      "version": "1.0,2008-08-12",
+      "scope": "DXT1 extension guarantees only RGB/RGBA DXT1 tokens83F0/83F1, not DXT3/DXT5.",
+      "readDateUTC": "2026-12-09"
+    },
+    {
+      "url": "https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_compression_s3tc.txt",
+      "version": "1.6,2013-07-15",
+      "scope": "S3TC extension covers DXT1/DXT3/DXT5 and distinct RGB/RGBA semantics.",
+      "readDateUTC": "2026-12-09"
+    },
+    {
+      "url": "https://registry.khronos.org/OpenGL/extensions/AMD/AMD_compressed_ATC_texture.txt",
+      "version": "Revision7,2008-02-26; revision history includes2012-09-06 block-size addition",
+      "scope": "Three ATC enums and4x4 blocks with8/16-byte encoding sizes.",
+      "readDateUTC": "2026-12-09"
+    },
+    {
+      "url": "https://registry.khronos.org/OpenGL/extensions/IMG/IMG_texture_compression_pvrtc.txt",
+      "version": "1.3,2012-09-20",
+      "scope": "PVRTC1 RGB/RGBA2/4bpp enums and format-specific minimum dimensions.",
+      "readDateUTC": "2026-12-09"
+    },
+    {
+      "url": "https://registry.khronos.org/OpenGL/specs/es/2.0/es_full_spec_2.0.pdf",
+      "version": "OpenGL ES2.0.25,2010-11-02",
+      "scope": "Current-connection strings; space-separated extension names; compressed-format queries; minimum128 vertex uniform vectors. Sections3.7.3,6.1.5,table6.20.",
+      "readDateUTC": "2026-12-09"
+    },
+    {
+      "url": "https://registry.khronos.org/OpenGL/specs/es/3.0/es_spec_3.0.pdf",
+      "version": "OpenGL ES3.0.6,2019-11-01",
+      "scope": "Core sized RGB8/RGBA8/depth formats, ETC2/EAC formats and indexed extension queries. A driver version does not implement a custom loader mapping.",
+      "readDateUTC": "2026-12-09"
+    }
+  ],
+  "priorities": [
+    {
+      "priority": "P1-compatibility",
+      "finding": "Single DXTC byte conflates DXT1-only with full S3TC; actual DXT1-only synthetic initializer profile emits BC3 direct path.",
+      "nextAction": "In a future candidate, qualify per-codec support/fallback with exact native ABI and driver input, not a single DXTC boolean. No current phone failure asserted."
+    },
+    {
+      "priority": "P1-observability",
+      "finding": "Hardware API version, requested context, actual current context, advertised extensions and installed hook state are different.",
+      "nextAction": "Collect exact context/extension/limit/readback evidence on a physical supported device before changing resource codec or enabling a new path."
+    },
+    {
+      "priority": "P2-state",
+      "finding": "Initializer retains old positive bits unless another owner clears them; Game/MP both export default-visible RQCaps.",
+      "nextAction": "Identify actual runtime resolved Game GOT/data ownership and context-reset sequencing before adding a diagnostics/capability adapter."
+    },
+    {
+      "priority": "P2-quality",
+      "finding": "Unknown ETC2/ASTC mappings and lower precision fallback remain separate from shader/quality settings.",
+      "nextAction": "Do not activate new compressed enums until native map, size, queue, upload, alpha and sample checks are complete."
+    }
+  ],
+  "scopeCorrections": [
+    {
+      "report": "references-v1.json",
+      "correction": "_rwOpenGLSystem candidate writes are a linear-scan false positive; branch-specific CFG in native-defaults-proof-v1.json shows RQCaps read case returns before arg1 writes."
+    },
+    {
+      "report": "../native-upload-chain/queue-invariant-proof-v1.json",
+      "refinement": "512KB constructor branch is a controlled low-spec fixture. Actual packaged IsLowSpecDevice is0 and default capacity is1MB unless replaced/interposed. Earlier conditional branch proof remains valid."
+    }
+  ],
+  "symbolBindingLimit": "Both Game and MP define GLOBAL+DEFAULT RQCaps without DT_SYMBOLIC/DF_SYMBOLIC; no direct MP ARM64 refs found by limited scan. This does not establish live interposition or a bug. Native Game writer/consumer share the same data-symbol reference.",
+  "remainingUnknowns": [
+    "Physical currentGL/extensions and per-format driver upload/sample.",
+    "Actual library load order/namespace and resolved RQCaps address versus named export.",
+    "Caller reset/context loss and all indirect or patched capability writers.",
+    "Full skeleton/shader palette contract beyond scalar RQMaxBones formula."
+  ],
+  "curatorSHA256": "28434404dc8b8c3195e21cb7542ee23130ff8e8aed128a3432ff335beef9eb32"
+}

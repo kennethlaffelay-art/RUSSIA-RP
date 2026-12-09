@@ -14,7 +14,7 @@ def pin(p):
     raw=p.read_bytes();return {'path':p.relative_to(W).as_posix(),'bytes':len(raw),'sha256':sha(raw)}
 def wanted(name):
     return name.startswith(('Lcom/wn/blackrussia/game/GUIManager','Lcom/wn/blackrussia/game/ui/NativeGui',
-                            'Lcom/wn/blackrussia/game/ui/BrDialogWindow','Lcom/russiarp/inventory/'))or name in (
+                            'Lcom/wn/blackrussia/game/ui/BrDialogWindow','Lcom/wn/blackrussia/game/ui/util/EntitySnaps','Lcom/russiarp/inventory/'))or name in (
                             'Lcom/wn/blackrussia/game/Multiplayer;','Lcom/wn/blackrussia/game/Game;')
 def method_report(d,method):
     at=method['code_offset'];words=d.code(method)
@@ -44,7 +44,7 @@ def main():
                         methods=[]
                         for method in c['methods']:
                             refs=d.references(method)
-                            if method['name']in('destroy','<init>','receivePacket')or any(r.get('invoke',{}).get('name','')in('post','postDelayed','removeCallbacks','runOnUiThread')for r in refs):
+                            if method['name']in('destroy','<init>','receivePacket','closeWindow','clearStatusForAllMenu','stepDiagnostic$lambda$27','stepDiagnostic$lambda$28')or any(r.get('invoke',{}).get('name','')in('post','postDelayed','removeCallbacks','removeCallbacksAndMessages','runOnUiThread')for r in refs):
                                 methods.append(method_report(d,method))
                         if methods:report['classes'][c['name']]={'DEX':filename,'super':c['super'],'fields':c['fields'],'methods':methods}
     report['sourceBinding']={'DEXReader':pin(Path(dex.__file__)),'instructionWidths':pin(Path(ops.__file__)),'script':pin(Path(__file__))}

@@ -39,10 +39,13 @@ def render(i):
 def main():
     source=json.loads((OUT/'current-lifecycle-bytecode.json').read_text('utf8'));lines=[]
     for cls,row in source['classes'].items():
-        if cls.startswith('Lcom/wn/blackrussia/game/ui/')and not cls.startswith(('Lcom/wn/blackrussia/game/ui/NativeGui','Lcom/wn/blackrussia/game/ui/BrDialogWindow')):continue
+        cleanup_only=cls.startswith('Lcom/wn/blackrussia/game/ui/')and not cls.startswith(('Lcom/wn/blackrussia/game/ui/NativeGui','Lcom/wn/blackrussia/game/ui/BrDialogWindow','Lcom/wn/blackrussia/game/ui/util/EntitySnaps'))
+        chosen=[m for m in row['methods']if not cleanup_only or m['method']['name']in('destroy','closeWindow','clearStatusForAllMenu','stepDiagnostic','stepDiagnostic$lambda$27','stepDiagnostic$lambda$28')]
+        if not chosen:continue
         lines.append('\nCLASS '+cls+' DEX='+row['DEX']+' SUPER='+str(row['super']))
-        for field in row['fields']:lines.append('FIELD '+sig(field))
-        for m in row['methods']:
+        for field in row['fields']:
+            if not cleanup_only or field['name']in('handler','refresh','progressStatus','statusDiagnostic'):lines.append('FIELD '+sig(field))
+        for m in chosen:
             lines.append('\nMETHOD '+sig(m['method'])+' HEADER='+json.dumps(m['header']))
             lines.extend(render(i)for i in m['instructions'])
     (OUT/'selected-bytecode.txt').write_text('\n'.join(lines)+'\n','utf8')

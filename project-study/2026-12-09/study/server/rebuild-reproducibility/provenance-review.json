@@ -1,0 +1,87 @@
+{
+  "schema": "rrp-rebuild-postbuild-provenance-review-v1",
+  "createdUTC": "2026-12-09T02:27:58.484892+00:00",
+  "scriptsInspected": [
+    {
+      "path": "work/resource-import-20261207/shop-restore/purchase-review/build_final_services.py",
+      "bytes": 3729,
+      "sha256": "d01a2cb4a58c65c0152b6bd176e19e21d1a67431fa4aedc10d88ecc4c614ddb8"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/purchase-review/run_final_service_fixtures.py",
+      "bytes": 1889,
+      "sha256": "c3bc55711f2ef202e26a47713bce49d0d4d11fa023a7dc90d18bf5feac79753c"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/purchase-review/deployment-prepared/prepare_helpers.py",
+      "bytes": 8996,
+      "sha256": "799f618c2b7c389eb9124cbf2a357613971e747039f6f6ab434cd16576bf87ba"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/purchase-review/deployment-prepared/framework_core.py",
+      "bytes": 33332,
+      "sha256": "9c3514a7c9944e66a6702aa470f1427db6e4763900d9732a7531dd5840721756"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/purchase-review/deployment-prepared/prepare_plan.py",
+      "bytes": 6871,
+      "sha256": "54bbf4e83ffdbcb534f857cd100829d5d5b5e3bb6cbb3faa93b1341c825aa645"
+    },
+    {
+      "path": "work/miniapp-connect-20261208/game/build_game.py",
+      "bytes": 5631,
+      "sha256": "8e52e753ef012b85f6d5b1f61fc598e5063497ba734c115f622d42550baf59f3"
+    },
+    {
+      "path": "work/miniapp-connect-20261208/package_delivery.py",
+      "bytes": 9678,
+      "sha256": "5d59e297c0bc78641ca4cac60936f28aea4e0d2c2e68feaf6650c1f7a0f3fffe"
+    },
+    {
+      "path": "work/resource-import-20261207/backup/archive_store_services.py",
+      "bytes": 13315,
+      "sha256": "8a97e5b86652e55f9319dbb9c7537866c2c95c15b4bd37360dfef8c06c5936c4"
+    }
+  ],
+  "receiptsInspected": [
+    {
+      "path": "work/resource-import-20261207/shop-restore/purchase-review/final-services-build-verification.json",
+      "bytes": 1473,
+      "sha256": "d1b11602d7d69d9f4a430ac7138ca1a7c003d02063c04679e461fa5f5d12fb42"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/purchase-review/final-services-AMX-ABI.json",
+      "bytes": 500,
+      "sha256": "de19bb5ba5836292128ddafcb5cc295a474db3cff466ebe5547a652aec3235fd"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/purchase-review/final-service-handoff-lock.json",
+      "bytes": 30506,
+      "sha256": "2ff573802e6bc9c16ef33b70fb241a9c55fbc1c1de5a243a6d7031a158925f01"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/purchase-review/deployment-prepared/compatibility-receipt.json",
+      "bytes": 127153,
+      "sha256": "2c31d9db641122e65239ddd6eb025f900bc3fb5455fd80e3c9766b18d3e297c1"
+    },
+    {
+      "path": "work/resource-import-20261207/shop-restore/purchase-review/recovery-prepared/compatibility-receipt.json",
+      "bytes": 127200,
+      "sha256": "363fa64e017a7d2074ed2caa72817c56f2668f08404e608fa237037773c04f08"
+    }
+  ],
+  "positivePostbuildPatchProvenanceEstablished": false,
+  "findings": [
+    "Exact final builder changes source files before the compiler call, invokes pawncc once and hashes compiler output; no direct AMX byte-patch operation is present in that builder.",
+    "Inspected deployment helpers prepare distinct verifier/guard artifacts and transfer hash-pinned candidate payloads; no positive receipt for a transformation of candidate07d into another binary was identified.",
+    "MiniApp builder is a separate candidate lineage; its existence does not establish a postbuild patch of the frozen07d input.",
+    "Inspection is bounded to the listed candidate/build/deploy/archive lineage and available public receipts. An unrecorded/manual/outside-lineage patch is not excluded.",
+    "Historical receipts identify pawncc.exe but do not independently bind the exact historical pawnc.dll hash in the inspected final lineage."
+  ],
+  "causalVerdict": "Unresolved: one relocated clean replay differs; neither compiler nondeterminism, hidden dependency nor manual patch cause is established.",
+  "integrityVerdict": "One operand in an inline assembly associated region differs. Source/target semantics and runtime overwrite are not certified; no declaration of current runtime corruption or GamePASS.",
+  "privateEvidence": "PRIVATE-debug-source-mapping.json / PRIVATE-opcode-differences.json in the one private run; no source context, operand values, offsets or selectors published.",
+  "compilerInvocations": 1,
+  "AMXExecuted": false,
+  "productionChanged": false
+}

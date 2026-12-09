@@ -7,6 +7,7 @@ import argparse,base64,configparser,hashlib,json,zipfile
 R=Path(__file__).resolve().parent;W=R.parents[1]
 TEXT={'.py','.json','.txt','.md','.h','.cpp','.glsl','.vert','.frag','.java','.yml','.yaml','.cjs','.log'}
 SKIP={'backup','snapshots','publication','toolchain','__pycache__'}
+PUBLIC_EXCLUDE={'study/cache/native-caps-discovery/bank-selection/mp-selector-proof-v1.json'}
 def sha(b):return hashlib.sha256(b).hexdigest()
 def gitsha(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
 def main():
@@ -23,7 +24,7 @@ def main():
   if text:b.decode('utf8')
   # Large raw traces stay complete in the authenticated private recovery ZIP.
   # The source checkpoint carries their hashes; concise curated reports are public.
-  if (text or picture) and len(b)<=600000:public[name]=b
+  if (text or picture) and len(b)<=600000 and name not in PUBLIC_EXCLUDE:public[name]=b
  assert sum(map(len,files.values()))<=64*1024**2,'Study snapshot budget exceeded'
  cfg=configparser.ConfigParser();cfg.read(W/'work/unified-launch-20261206/server/private/maze-db.cfg',encoding='utf-8-sig')
  ftp=json.loads((W/'work/unified-launch-20261206/server/private/maze-ftp.json').read_text('utf-8-sig'))
@@ -46,7 +47,7 @@ def main():
   z.writestr('RECOVERY-MANIFEST.json',json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
  with zipfile.ZipFile(target)as z:assert z.testzip()is None
  for n,b in files.items():assert (R/n).read_bytes()==b,'Study input raced archive: '+n
- pmanifest={'schema':'rrp-project-study-source-v1','createdUTC':manifest['createdUTC'],'secretCanaryPassed':True,'originalGameBinaryOrTextureBankIncluded':False,'members':[{'path':n,'bytes':len(b),'sha256':sha(b)}for n,b in sorted(public.items())],'archiveOnlyMembers':[{'path':n,'bytes':len(b),'sha256':sha(b),'reason':'large raw trace or binary; complete in encrypted recovery ZIP'}for n,b in sorted(files.items())if n not in public]}
+ pmanifest={'schema':'rrp-project-study-source-v1','createdUTC':manifest['createdUTC'],'secretCanaryPassed':True,'originalGameBinaryOrTextureBankIncluded':False,'members':[{'path':n,'bytes':len(b),'sha256':sha(b)}for n,b in sorted(public.items())],'archiveOnlyMembers':[{'path':n,'bytes':len(b),'sha256':sha(b),'reason':'raw trace or binary; complete in encrypted recovery ZIP'}for n,b in sorted(files.items())if n not in public]}
  public['SOURCE-CHECKPOINT.json']=(json.dumps(pmanifest,ensure_ascii=False,indent=2)+'\n').encode()
  known=set();old=W/'work/engine-late-20261208/source-checkpoint-public.json'
  if old.exists():known.update(f['gitBlobSHA1']for f in json.loads(old.read_text('utf8'))['files'])

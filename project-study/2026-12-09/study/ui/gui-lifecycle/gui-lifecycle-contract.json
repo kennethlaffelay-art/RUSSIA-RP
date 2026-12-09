@@ -1,0 +1,3252 @@
+{
+  "schema": "rrp-current-gui-lifecycle-contract-v1",
+  "createdUTC": "2026-12-09T02:29:39.554230+00:00",
+  "status": "research-complete-readonly",
+  "artifact": "outputs/RUSSIA-RP-2.4.3.apk",
+  "currentDEXSHA256": {
+    "classes.dex": {
+      "bytes": 8814872,
+      "sha256": "59ac0914763bff3f90010895cba3bae793bc1629a5c8b18947dbdc848df26644"
+    },
+    "classes2.dex": {
+      "bytes": 2032,
+      "sha256": "4db58d129bf9d676a14be9067b076fcd0995fd5800d76c71e5c2819f4c3d1f66"
+    },
+    "classes3.dex": {
+      "bytes": 9201184,
+      "sha256": "6bfe13c7b84750f2ede9c6586d380c051a360eac41a52e7c28db5ef168dfbfa1"
+    },
+    "classes4.dex": {
+      "bytes": 2912,
+      "sha256": "dde7b385948919b4969c081105a671850e43669c04cfee6324d78cc97293bb7a"
+    },
+    "classes5.dex": {
+      "bytes": 3932,
+      "sha256": "31365ed2169de05831be630534af109bb59b55d47484fd4e878cd40a9a0cee45"
+    },
+    "classes6.dex": {
+      "bytes": 39372,
+      "sha256": "bf151e13246c357d8fed41e5f36ed80cd7f1e5c73072fca0eccd50495326c1a8"
+    },
+    "classes7.dex": {
+      "bytes": 23564,
+      "sha256": "a19245abb0824211cb6f7c5e3de0d6dc1411b10b2761059f5507524da506293e"
+    },
+    "classes8.dex": {
+      "bytes": 19184,
+      "sha256": "76e5173b839389df5757277d1623d564b61218eee7affbfd75233fa4dc5c776e"
+    },
+    "classes9.dex": {
+      "bytes": 3656,
+      "sha256": "1909ecfb8158968ed1be0e84993e7b30cd94254aea6f6ff8f07a763951d80506"
+    },
+    "classes10.dex": {
+      "bytes": 28284,
+      "sha256": "7078c14f90d3f39a6e2a13d491b09e90e6d1d3914bc7247076899e7b44d1a5e4"
+    },
+    "classes11.dex": {
+      "bytes": 5916,
+      "sha256": "684280347f16d9dc2166ada580760b75b0fa18f495cd864c62a95c116607fd24"
+    },
+    "classes12.dex": {
+      "bytes": 13012,
+      "sha256": "5e1fe04c1e5398f85f6ddb87ea90ff36c41d1f40daadcce7dee08fef819106fb"
+    },
+    "classes13.dex": {
+      "bytes": 11808,
+      "sha256": "42398534897d955c24a239e69aa04556b52c711d07e53206a21588db94732890"
+    },
+    "classes14.dex": {
+      "bytes": 12112,
+      "sha256": "890f9e6ff55ba3e8ff3e03c646dec431040cd7f81f360d0ea9eef7471ece519b"
+    },
+    "classes15.dex": {
+      "bytes": 190848,
+      "sha256": "72e0f1ae335cdac104090bc21e4975cde5f12d084fa84f209fc24c1171a645d7"
+    }
+  },
+  "counts": {
+    "selectedClasses": 144,
+    "selectedMethods": 443,
+    "normalizedCurrentVsReferenceMethods": 391,
+    "finiteInterpreterFixtures": 23
+  },
+  "corePath": "native callback → GUIManager.receiveUiPacket → Activity.runOnUiThread → captured Runnable → factory/NativeGui",
+  "actionsServerToClient": [
+    {
+      "action": -2,
+      "effect": "deleteIfExists; no construction"
+    },
+    {
+      "action": -1,
+      "effect": "remove forcedHidden; getInstance; reopen"
+    },
+    {
+      "action": -3,
+      "effect": "remove forcedHidden; getInstance; toggle(true)"
+    },
+    {
+      "action": -4,
+      "effect": "add forcedHidden; getInstance; toggle(false)"
+    },
+    {
+      "action": -6,
+      "effect": "getInstance; bringToTop"
+    },
+    {
+      "action": "other including0/-5",
+      "effect": "getInstance; receivePacket(action,json)"
+    }
+  ],
+  "closeClientToServer": {
+    "base": "after setting destroyed=true, sends action-5 and{} before removing View/map entry",
+    "applicationCloseExample": "BrDonate closeWindow sends action0 JSON t=9, then base destroy",
+    "directionWarning": "Incoming server action-5 is forwarded, not manager DESTROY."
+  },
+  "constructorRoutes": [
+    {
+      "UIID": 0,
+      "class": "Lcom/wn/blackrussia/game/ui/BrHud;",
+      "bindingClass": "Lcom/wn/blackrussia/databinding/BrHudBinding;",
+      "constructorWord": 13,
+      "providedFlags": {
+        "hud": 1,
+        "chat": 1,
+        "inUiView": 0
+      },
+      "defaultMask": 8,
+      "resolvedFlags": {
+        "hud": true,
+        "chat": true,
+        "inUiView": true
+      },
+      "parentContainer": "ui_layout"
+    },
+    {
+      "UIID": 1,
+      "class": "Lcom/wn/blackrussia/game/ui/BrChooseServer;",
+      "bindingClass": "Lcom/wn/blackrussia/databinding/BrServerselectBinding;",
+      "constructorWord": 13,
+      "providedFlags": {
+        "hud": 0,
+        "chat": 0,
+        "inUiView": 0
+      },
+      "defaultMask": 8,
+      "resolvedFlags": {
+        "hud": false,
+        "chat": false,
+        "inUiView": true
+      },
+      "parentContainer": "ui_layout"
+    },
+    {
+      "UIID": 2,
+      "class": "Lcom/wn/blackrussia/game/ui/GUIDialogMenu;",
+      "bindingClass": "Lcom/wn/blackrussia/databinding/MenuActionDialogBinding;",
+      "constructorWord": 13,
+      "providedFlags": {
+        "hud": 0,
+        "chat": 0,
+        "inUiView": 0
+      },
+      "defaultMask": 8,
+      "resolvedFlags": {
+        "hud": false,
+        "chat": false,
+        "inUiView": true
+      },
+      "parentContainer": "ui_layout"
+    },
+    {
+      "UIID": 3,
+      "class": "Lcom/wn/blackrussia/game/ui/BrSpawnLocation;",
+      "bindingClass": "Lcom/wn/blackrussia/databinding/SpawnLocationLayoutBinding;",
+      "constructorWord": 13,
+      "providedFlags": {
+        "hud": 0,
+        "chat": 0,
+        "inUiView": 0
+      },
+      "defaultMask": 8,
+      "resolvedFlags": {
+        "hud": false,
+        "chat": false,
+        "inUiView": true
+      },
+      "parentContainer": "ui_layout"
+    },
+    {
+      "UIID": 22,
+      "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+      "bindingClass": "Lcom/wn/blackrussia/databinding/DonateBinding;",
+      "constructorWord": 13,
+      "providedFlags": {
+        "hud": 0,
+        "chat": 0,
+        "inUiView": 0
+      },
+      "defaultMask": 8,
+      "resolvedFlags": {
+        "hud": false,
+        "chat": false,
+        "inUiView": true
+      },
+      "parentContainer": "ui_layout"
+    },
+    {
+      "UIID": 25,
+      "class": "Lcom/wn/blackrussia/game/ui/BrPlayersList;",
+      "bindingClass": "Lcom/wn/blackrussia/databinding/PlayersListDialogBinding;",
+      "constructorWord": 13,
+      "providedFlags": {
+        "hud": 0,
+        "chat": 0,
+        "inUiView": 0
+      },
+      "defaultMask": 8,
+      "resolvedFlags": {
+        "hud": false,
+        "chat": false,
+        "inUiView": true
+      },
+      "parentContainer": "ui_layout"
+    },
+    {
+      "UIID": 27,
+      "class": "Lcom/wn/blackrussia/game/ui/BrRadialMenuForCar;",
+      "bindingClass": "Lcom/wn/blackrussia/databinding/RadialMenuDialogBinding;",
+      "constructorWord": 13,
+      "providedFlags": {
+        "hud": 0,
+        "chat": 0,
+        "inUiView": 0
+      },
+      "defaultMask": 8,
+      "resolvedFlags": {
+        "hud": false,
+        "chat": false,
+        "inUiView": true
+      },
+      "parentContainer": "ui_layout"
+    },
+    {
+      "UIID": 28,
+      "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+      "bindingClass": "Lcom/wn/blackrussia/databinding/TuningDialogBinding;",
+      "constructorWord": 13,
+      "providedFlags": {
+        "hud": 0,
+        "chat": 0,
+        "inUiView": 0
+      },
+      "defaultMask": 8,
+      "resolvedFlags": {
+        "hud": false,
+        "chat": false,
+        "inUiView": true
+      },
+      "parentContainer": "ui_layout"
+    }
+  ],
+  "backClosablePriority": [
+    22,
+    25,
+    27,
+    28
+  ],
+  "backCondition": "instances contains ID; not visibility or z-order",
+  "ids": {
+    "ui_layout": {
+      "decimal": 2131297484,
+      "hex": "0x7f0904cc"
+    },
+    "main_fl_root": {
+      "decimal": 2131297016,
+      "hex": "0x7f0902f8"
+    },
+    "snap_model_tag": {
+      "decimal": 2131297303,
+      "hex": "0x7f090417"
+    },
+    "brHudMoney": {
+      "decimal": 2131296560,
+      "hex": "0x7f090130"
+    },
+    "brHudRoot": {
+      "decimal": 2131296562,
+      "hex": "0x7f090132"
+    }
+  },
+  "guardCoverage": [
+    {
+      "scope": "modern dispatcher",
+      "present": [
+        "UI-thread marshalling",
+        "constructingId save/restore",
+        "registered factory/null fallback"
+      ],
+      "notEstablished": [
+        "Activity epoch/destroy check in dispatch Runnable",
+        "cancellation of old dispatch posts",
+        "all native callback threads/process lifetime"
+      ]
+    },
+    {
+      "scope": "NativeGui",
+      "present": [
+        "ownUiId capture",
+        "idempotent base destroy",
+        "HUD/chat counters",
+        "forcedHidden",
+        "parent membership before reopen"
+      ],
+      "notEstablished": [
+        "universal guard on init/toggle/reopen/bringToTop/sendPacket",
+        "per-Activity refresh of static frames/inflater",
+        "subclass effects being once-only"
+      ]
+    },
+    {
+      "scope": "source classic dialog",
+      "present": [
+        "main Looper",
+        "volatile destroyed",
+        "Activity state checks",
+        "generation/model/window checks",
+        "AtomicBoolean response"
+      ],
+      "notEstablished": [
+        "WeakReference alone guarantees no retention; Host captures outer Activity",
+        "network/game-session epoch across server packets"
+      ]
+    },
+    {
+      "scope": "inventory",
+      "present": [
+        "fixed dialog29560",
+        "finished before replacement/dismiss",
+        "index bounds",
+        "volatile model closed",
+        "worker and main rechecks",
+        "pending/pageReady checks",
+        "tag clear/encoder shutdown/main WebView destroy"
+      ],
+      "notEstablished": [
+        "Activity.onDestroy always reaches inventory replacement/release",
+        "all cold native snapshot results reach detached proxy ImageView",
+        "actual UI/resource lookup success on phone"
+      ]
+    },
+    {
+      "scope": "feature cleanup",
+      "present": [
+        "players refresh5000ms removed on destroy",
+        "tuning feature cleanup before base destroy",
+        "donate app close before lifecycle close"
+      ],
+      "notEstablished": [
+        "all tuning delayed callbacks cancelled on destroy",
+        "all child layouts/overrides audited"
+      ]
+    }
+  ],
+  "snapshotContract": {
+    "tag": "snap_model_tag0x7f090417: native Long snapshot key; source catalog uses unique request token on its approved tile only",
+    "lateResult": "native callback posts to ImageView, then compares tag before bitmap apply; close clears tag",
+    "coldVsCached": "cached load applies directly; new result relies on View.post attachment/scheduling",
+    "detachedTargetQuestion": "InventoryModels creates proxy ImageViews; attachment not found in inspected Java path. AOSP View.post may defer until attach; actual GPU/phone delivery untested."
+  },
+  "inventoryWeb": {
+    "schema": "rrp-local-inventory-web-bridge-v1",
+    "createdUTC": "2026-12-09T02:08:36.217859+00:00",
+    "APKMember": "assets/russia/inventory.html",
+    "bytes": 371499,
+    "sha256": "9eb48cb24f36bb47597898248f8d0eec114d2c4b7149e0ffed2aae736385ed5a",
+    "scriptExecuted": false,
+    "WebViewLoaded": false,
+    "anchors": [
+      {
+        "literal": "__GAME_DATA__",
+        "lines": [
+          51
+        ]
+      },
+      {
+        "literal": "rrp-inv://",
+        "lines": [
+          104
+        ]
+      },
+      {
+        "literal": "bagBack",
+        "lines": [
+          121,
+          122
+        ]
+      },
+      {
+        "literal": "applyInventoryModel",
+        "lines": [
+          189
+        ]
+      }
+    ],
+    "URIConstantsObserved": [
+      "rrp-inv://"
+    ],
+    "javascriptFunctionNamesObserved": [
+      "addEventListener",
+      "applyInventoryModel",
+      "art",
+      "bagBack",
+      "choose",
+      "clearSheet",
+      "control",
+      "currentLook",
+      "empty",
+      "fromRow",
+      "goBag",
+      "icon",
+      "modal",
+      "nav",
+      "picture",
+      "quickCell",
+      "render",
+      "savePins",
+      "scrub",
+      "send",
+      "setInventoryModel",
+      "startAssign",
+      "syncThumb",
+      "tile",
+      "toast"
+    ],
+    "limits": [
+      "Literal/function-name inventory only, not a complete DOM/callback schema.",
+      "No browser, WebView, external URL, image/native renderer or server used.",
+      "Keep local template+Java bridge+dialog reply ID together when porting."
+    ]
+  },
+  "sourceAvailability": "Five relevant owned source pins rechecked; BagWindow/InventoryModels are preserved classes8 binary path, not part of the15 verified editable Java adapter sources.",
+  "schedulerFixture": {
+    "actualInputBound": "3a58a913f73e78ccb6118349644708c8fd4c733cddf05a8e25828d9e1a08dd53",
+    "cases": 23,
+    "conclusion": "Android inline-on-UI preserves nested destroy-before-create. A hypothetical always-post scheduler exhibits lost create in bounded fixture; not a current Android bug.",
+    "limits": "No Android scheduler, UI inflation, factory constructor, real View/Companion/JNI or Game execution."
+  },
+  "sources": {
+    "controller": {
+      "path": "work/resource-import-20261207/client/src/main/java/com/russiarp/interfacebridge/RussiaDialogController.java",
+      "bytes": 14988,
+      "sha256": "861e484a1ecc205176afc14ebd1f4bcdfc5fdd2b9af775f1607dd701f970d27d",
+      "anchors": [
+        {
+          "literal": "WeakReference<Activity>",
+          "lines": [
+            47
+          ]
+        },
+        {
+          "literal": "Handler main",
+          "lines": [
+            49
+          ]
+        },
+        {
+          "literal": "volatile boolean destroyed",
+          "lines": [
+            55
+          ]
+        },
+        {
+          "literal": "main.post",
+          "lines": [
+            62,
+            79
+          ]
+        },
+        {
+          "literal": "generation!=token",
+          "lines": [
+            138,
+            191
+          ]
+        },
+        {
+          "literal": "current!=model",
+          "lines": [
+            138,
+            177
+          ]
+        },
+        {
+          "literal": "void dispose",
+          "lines": [
+            79
+          ]
+        },
+        {
+          "literal": "host.sendResponse",
+          "lines": [
+            196
+          ]
+        }
+      ]
+    },
+    "model": {
+      "path": "work/resource-import-20261207/client/src/main/java/com/russiarp/interfacebridge/DialogModel.java",
+      "bytes": 5845,
+      "sha256": "801edc6dd3c86ffefc9ffd43d92ae8266088e7a36d9100ad531175903e1af608",
+      "anchors": [
+        {
+          "literal": "AtomicBoolean",
+          "lines": [
+            11,
+            23
+          ]
+        },
+        {
+          "literal": "retire()",
+          "lines": [
+            65,
+            67
+          ]
+        },
+        {
+          "literal": "Response response",
+          "lines": [
+            68
+          ]
+        }
+      ]
+    },
+    "adapter": {
+      "path": "work/resource-import-20261207/client/src/main/java/com/russiarp/render/RenderGameActivity.java",
+      "bytes": 8961,
+      "sha256": "2f66e89d910d5b81e6a5880697d65e105d024e3a1ef01708652272cd6fe441c2",
+      "anchors": [
+        {
+          "literal": "dialogsDestroyed",
+          "lines": [
+            29,
+            50,
+            135
+          ]
+        },
+        {
+          "literal": "retireOriginalDialog",
+          "lines": [
+            59
+          ]
+        },
+        {
+          "literal": "oldDialogs.dispose",
+          "lines": [
+            136
+          ]
+        },
+        {
+          "literal": "super.onDestroy",
+          "lines": [
+            138
+          ]
+        }
+      ]
+    },
+    "catalog": {
+      "path": "work/resource-import-20261207/client/src/main/java/com/russiarp/catalog/CatalogImages.java",
+      "bytes": 7558,
+      "sha256": "825693bfbfbca90ad0cc6a4cf32a7cf70cf4d04a887ff85554cf16ba7045ca84",
+      "anchors": [
+        {
+          "literal": "Looper.myLooper()!=Looper.getMainLooper()",
+          "lines": [
+            51
+          ]
+        },
+        {
+          "literal": "WeakReference<ImageView>",
+          "lines": [
+            65
+          ]
+        },
+        {
+          "literal": "getTag(SNAP_MODEL_TAG_ID)!=token",
+          "lines": [
+            78
+          ]
+        },
+        {
+          "literal": "ThreadLocal<Boolean>",
+          "lines": [
+            33
+          ]
+        },
+        {
+          "literal": "previousTag",
+          "lines": [
+            58,
+            93
+          ]
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "GUIDE.ru.txt": {
+      "path": "work/project-study-20261209/study/ui/gui-lifecycle/GUIDE.ru.txt",
+      "bytes": 19498,
+      "sha256": "1867c4367bea73014adbd8aabf00e49514de7d3d393b8ab9da3a9885d95409cc",
+      "anchors": []
+    },
+    "current-lifecycle-bytecode.json": {
+      "path": "work/project-study-20261209/study/ui/gui-lifecycle/current-lifecycle-bytecode.json",
+      "bytes": 3198827,
+      "sha256": "3a58a913f73e78ccb6118349644708c8fd4c733cddf05a8e25828d9e1a08dd53",
+      "anchors": []
+    },
+    "class-method-index.json": {
+      "path": "work/project-study-20261209/study/ui/gui-lifecycle/class-method-index.json",
+      "bytes": 50283,
+      "sha256": "9ca7ee018b5db87b159c316554626fc92b7a65dbba6ccd7211012b69101672b8",
+      "anchors": []
+    },
+    "lifecycle-lineage.json": {
+      "path": "work/project-study-20261209/study/ui/gui-lifecycle/lifecycle-lineage.json",
+      "bytes": 162450,
+      "sha256": "6b9bb414433a51bbf3886ec25bbb847655c3d30bef97862ce7b24d7cdb0017d4",
+      "anchors": []
+    },
+    "selected-bytecode.txt": {
+      "path": "work/project-study-20261209/study/ui/gui-lifecycle/selected-bytecode.txt",
+      "bytes": 402462,
+      "sha256": "991a5457ef1cfda00aaec1478f7826055754ca9250bf2d5dec317dd32b7148ce",
+      "anchors": []
+    },
+    "constructor-state.json": {
+      "path": "work/project-study-20261209/study/ui/gui-lifecycle/constructor-state.json",
+      "bytes": 4027,
+      "sha256": "9dd47de103cf8d04e27c6e3cb3374c45c2ffb737ad0cf4482100d04b345ef5e5",
+      "anchors": []
+    },
+    "ui-resource-ids.json": {
+      "path": "work/project-study-20261209/study/ui/gui-lifecycle/ui-resource-ids.json",
+      "bytes": 1033,
+      "sha256": "b3073064dbd9b2da81290889abaf8bad66bbea1044cb52139bd93ab791b79ad6",
+      "anchors": []
+    },
+    "dispatch-fixtures.json": {
+      "path": "work/project-study-20261209/study/ui/gui-lifecycle/dispatch-fixtures.json",
+      "bytes": 15312,
+      "sha256": "92ec1423fa89c8bb2cfdd5f084e94afef2a521bc363a6829a10f669c676ccd90",
+      "anchors": []
+    },
+    "inventory-web-contract.json": {
+      "path": "work/project-study-20261209/study/ui/gui-lifecycle/inventory-web-contract.json",
+      "bytes": 1481,
+      "sha256": "a331a320d49d99290146dc70c3d882b6b6bec9df9433b80894c38fadd3b93649",
+      "anchors": []
+    }
+  },
+  "methodPins": {
+    "manager.receiveUiPacket": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/GUIManager;",
+      "method": "receiveUiPacket",
+      "prototype": "(IILjava/lang/String;)V",
+      "codeOffset": 5644164,
+      "codeWordsSHA256": "fc43cf6ca72a37b88bcdaee088c9be7160b0f93c624c368ed9f0097320df8603",
+      "header": {
+        "registers": 5,
+        "incoming": 3,
+        "outgoing": 4,
+        "tries": 0,
+        "debugOffset": 5097156,
+        "wordCount": 18
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 5,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "getInstance",
+            "prototype": "()Lcom/wn/blackrussia/game/Multiplayer;"
+          }
+        },
+        {
+          "word_offset": 11,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager$$ExternalSyntheticLambda0;",
+            "name": "<init>",
+            "prototype": "(IILjava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 14,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "runOnUiThread",
+            "prototype": "(Ljava/lang/Runnable;)V"
+          }
+        }
+      ]
+    },
+    "manager.receiveUiPacket$lambda$3": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/GUIManager;",
+      "method": "receiveUiPacket$lambda$3",
+      "prototype": "(IILjava/lang/String;)V",
+      "codeOffset": 5644252,
+      "codeWordsSHA256": "7bf28f0824e88dd52f097c807207f72d84a5714991afb047d991b829462db3f8",
+      "header": {
+        "registers": 8,
+        "incoming": 3,
+        "outgoing": 3,
+        "tries": 0,
+        "debugOffset": 5097175,
+        "wordCount": 89
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 10,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "deleteIfExists",
+            "prototype": "(I)V"
+          }
+        },
+        {
+          "word_offset": 28,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "forcedHidden",
+            "type": "Ljava/util/HashSet;"
+          }
+        },
+        {
+          "word_offset": 32,
+          "invoke": {
+            "class": "Ljava/util/Collection;",
+            "name": "remove",
+            "prototype": "(Ljava/lang/Object;)Z"
+          }
+        },
+        {
+          "word_offset": 40,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "forcedHidden",
+            "type": "Ljava/util/HashSet;"
+          }
+        },
+        {
+          "word_offset": 44,
+          "invoke": {
+            "class": "Ljava/util/Collection;",
+            "name": "add",
+            "prototype": "(Ljava/lang/Object;)Z"
+          }
+        },
+        {
+          "word_offset": 49,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "getInstance",
+            "prototype": "(I)Ljava/lang/Object;"
+          }
+        },
+        {
+          "word_offset": 67,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "receivePacket",
+            "prototype": "(ILjava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 72,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "toggle",
+            "prototype": "(Z)V"
+          }
+        },
+        {
+          "word_offset": 77,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "toggle",
+            "prototype": "(Z)V"
+          }
+        },
+        {
+          "word_offset": 81,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "reopen",
+            "prototype": "()V"
+          }
+        },
+        {
+          "word_offset": 85,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "bringToTop",
+            "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "manager.getInstance": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/GUIManager;",
+      "method": "getInstance",
+      "prototype": "(I)Ljava/lang/Object;",
+      "codeOffset": 5643764,
+      "codeWordsSHA256": "06f3ebf24ededdaf25993bb19152333cb5260d9baaef170b5ec494aeec2a8b7f",
+      "header": {
+        "registers": 6,
+        "incoming": 2,
+        "outgoing": 3,
+        "tries": 1,
+        "debugOffset": 5097127,
+        "wordCount": 62
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "instances",
+            "type": "Ljava/util/HashMap;"
+          }
+        },
+        {
+          "word_offset": 6,
+          "invoke": {
+            "class": "Ljava/util/HashMap;",
+            "name": "get",
+            "prototype": "(Ljava/lang/Object;)Ljava/lang/Object;"
+          }
+        },
+        {
+          "word_offset": 19,
+          "invoke": {
+            "class": "Ljava/util/HashMap;",
+            "name": "get",
+            "prototype": "(Ljava/lang/Object;)Ljava/lang/Object;"
+          }
+        },
+        {
+          "word_offset": 29,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "constructingId",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 31,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "constructingId",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 37,
+          "invoke": {
+            "class": "Ljava/lang/Class;",
+            "name": "newInstance",
+            "prototype": "()Ljava/lang/Object;"
+          }
+        },
+        {
+          "word_offset": 46,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "constructingId",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 54,
+          "invoke": {
+            "class": "Ljava/util/Map;",
+            "name": "put",
+            "prototype": "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+          }
+        },
+        {
+          "word_offset": 59,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "constructingId",
+            "type": "I"
+          }
+        }
+      ]
+    },
+    "manager.deleteIfExists": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/GUIManager;",
+      "method": "deleteIfExists",
+      "prototype": "(I)V",
+      "codeOffset": 5643672,
+      "codeWordsSHA256": "b981a7766f3758f6359240206f05e8d4e317029355d5afbde22c778281d0d148",
+      "header": {
+        "registers": 3,
+        "incoming": 2,
+        "outgoing": 2,
+        "tries": 0,
+        "debugOffset": 5097116,
+        "wordCount": 18
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "instances",
+            "type": "Ljava/util/HashMap;"
+          }
+        },
+        {
+          "word_offset": 6,
+          "invoke": {
+            "class": "Ljava/util/HashMap;",
+            "name": "get",
+            "prototype": "(Ljava/lang/Object;)Ljava/lang/Object;"
+          }
+        },
+        {
+          "word_offset": 14,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "destroy",
+            "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "manager.deleteFromList": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/GUIManager;",
+      "method": "deleteFromList",
+      "prototype": "(I)V",
+      "codeOffset": 5643616,
+      "codeWordsSHA256": "f09634bc915067d477ebc96edcdc1535a831f51422be4fb4d977bf6c799bf0f4",
+      "header": {
+        "registers": 3,
+        "incoming": 1,
+        "outgoing": 2,
+        "tries": 0,
+        "debugOffset": 5097110,
+        "wordCount": 20
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "instances",
+            "type": "Ljava/util/HashMap;"
+          }
+        },
+        {
+          "word_offset": 6,
+          "invoke": {
+            "class": "Ljava/util/HashMap;",
+            "name": "get",
+            "prototype": "(Ljava/lang/Object;)Ljava/lang/Object;"
+          }
+        },
+        {
+          "word_offset": 16,
+          "invoke": {
+            "class": "Ljava/util/HashMap;",
+            "name": "remove",
+            "prototype": "(Ljava/lang/Object;)Ljava/lang/Object;"
+          }
+        }
+      ]
+    },
+    "manager.handleBackPressed": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/GUIManager;",
+      "method": "handleBackPressed",
+      "prototype": "()Z",
+      "codeOffset": 5644060,
+      "codeWordsSHA256": "1823acaf818d0f8495d9413e159bf359d6741e2881929217597eac9ebea47b62",
+      "header": {
+        "registers": 4,
+        "incoming": 0,
+        "outgoing": 2,
+        "tries": 0,
+        "debugOffset": 5097148,
+        "wordCount": 43
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 22,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "instances",
+            "type": "Ljava/util/HashMap;"
+          }
+        },
+        {
+          "word_offset": 28,
+          "invoke": {
+            "class": "Ljava/util/HashMap;",
+            "name": "containsKey",
+            "prototype": "(Ljava/lang/Object;)Z"
+          }
+        },
+        {
+          "word_offset": 36,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "deleteIfExists",
+            "prototype": "(I)V"
+          }
+        }
+      ]
+    },
+    "manager.consumeConstructingId": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/GUIManager;",
+      "method": "consumeConstructingId",
+      "prototype": "()I",
+      "codeOffset": 5643592,
+      "codeWordsSHA256": "abe7ba625c8b48c08e5fa10963b7707e7ccb36f7bd15dc56dae967092f6fdc52",
+      "header": {
+        "registers": 1,
+        "incoming": 0,
+        "outgoing": 0,
+        "tries": 0,
+        "debugOffset": 5074515,
+        "wordCount": 3
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "constructingId",
+            "type": "I"
+          }
+        }
+      ]
+    },
+    "base.<clinit>": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+      "method": "<clinit>",
+      "prototype": "()V",
+      "codeOffset": 5687996,
+      "codeWordsSHA256": "1207ba14c58b3535e525b9f2d42adc61ca240683b28ae544ab3e434f50368404",
+      "header": {
+        "registers": 2,
+        "incoming": 0,
+        "outgoing": 2,
+        "tries": 0,
+        "debugOffset": 5100597,
+        "wordCount": 49
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 3,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui$Companion;",
+            "name": "<init>",
+            "prototype": "(Lkotlin/jvm/internal/DefaultConstructorMarker;)V"
+          }
+        },
+        {
+          "word_offset": 8,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "getInstance",
+            "prototype": "()Lcom/wn/blackrussia/game/Multiplayer;"
+          }
+        },
+        {
+          "word_offset": 14,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "findViewById",
+            "prototype": "(I)Landroid/view/View;"
+          }
+        },
+        {
+          "word_offset": 22,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "getInstance",
+            "prototype": "()Lcom/wn/blackrussia/game/Multiplayer;"
+          }
+        },
+        {
+          "word_offset": 28,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "findViewById",
+            "prototype": "(I)Landroid/view/View;"
+          }
+        },
+        {
+          "word_offset": 36,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "getInstance",
+            "prototype": "()Lcom/wn/blackrussia/game/Multiplayer;"
+          }
+        },
+        {
+          "word_offset": 42,
+          "invoke": {
+            "class": "Landroid/view/LayoutInflater;",
+            "name": "from",
+            "prototype": "(Landroid/content/Context;)Landroid/view/LayoutInflater;"
+          }
+        }
+      ]
+    },
+    "base._init_$lambda$0": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+      "method": "_init_$lambda$0",
+      "prototype": "(Lcom/wn/blackrussia/game/ui/NativeGui;)V",
+      "codeOffset": 5688320,
+      "codeWordsSHA256": "922bee43910b50ac0cc4e08af3882d2e22b2f909313c572bba26f4b81c752dc2",
+      "header": {
+        "registers": 4,
+        "incoming": 1,
+        "outgoing": 2,
+        "tries": 0,
+        "debugOffset": 5100629,
+        "wordCount": 62
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 7,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "getViewToAdd",
+            "prototype": "()Landroid/view/View;"
+          }
+        },
+        {
+          "word_offset": 11,
+          "invoke": {
+            "class": "Landroid/widget/FrameLayout;",
+            "name": "addView",
+            "prototype": "(Landroid/view/View;)V"
+          }
+        },
+        {
+          "word_offset": 19,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "hiddenHud",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 22,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "hiddenHud",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 28,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "hiddenChat",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 31,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "hiddenChat",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 33,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "ownUiId",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 37,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "hiddenHud",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 43,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "ownUiId",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 45,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "isForcedHidden",
+            "prototype": "(I)Z"
+          }
+        },
+        {
+          "word_offset": 53,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "toggle",
+            "prototype": "(Z)V"
+          }
+        },
+        {
+          "word_offset": 58,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui$Companion;",
+            "name": "applyInterfaceState",
+            "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "base.destroy": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+      "method": "destroy",
+      "prototype": "()V",
+      "codeOffset": 5689172,
+      "codeWordsSHA256": "165c29a5f551b48b98e811a8043eb90ebf161c6c1ab8924163b0f167ce0d607d",
+      "header": {
+        "registers": 3,
+        "incoming": 1,
+        "outgoing": 2,
+        "tries": 0,
+        "debugOffset": 5074599,
+        "wordCount": 13
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 0,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "getInstance",
+            "prototype": "()Lcom/wn/blackrussia/game/Multiplayer;"
+          }
+        },
+        {
+          "word_offset": 6,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui$$ExternalSyntheticLambda1;",
+            "name": "<init>",
+            "prototype": "(Lcom/wn/blackrussia/game/ui/NativeGui;)V"
+          }
+        },
+        {
+          "word_offset": 9,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "runOnUiThread",
+            "prototype": "(Ljava/lang/Runnable;)V"
+          }
+        }
+      ]
+    },
+    "base.destroy$lambda$1": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+      "method": "destroy$lambda$1",
+      "prototype": "(Lcom/wn/blackrussia/game/ui/NativeGui;)V",
+      "codeOffset": 5688680,
+      "codeWordsSHA256": "0e440e01344bedad317495240b840c00097643d385b6843beeb7eeb0966947fd",
+      "header": {
+        "registers": 3,
+        "incoming": 1,
+        "outgoing": 3,
+        "tries": 0,
+        "debugOffset": 5100649,
+        "wordCount": 77
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 5,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "destroyed",
+            "type": "Z"
+          }
+        },
+        {
+          "word_offset": 11,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "destroyed",
+            "type": "Z"
+          }
+        },
+        {
+          "word_offset": 16,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "sendPacket",
+            "prototype": "(ILjava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 19,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "getViewToAdd",
+            "prototype": "()Landroid/view/View;"
+          }
+        },
+        {
+          "word_offset": 23,
+          "invoke": {
+            "class": "Landroid/view/View;",
+            "name": "getParent",
+            "prototype": "()Landroid/view/ViewParent;"
+          }
+        },
+        {
+          "word_offset": 37,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "getViewToAdd",
+            "prototype": "()Landroid/view/View;"
+          }
+        },
+        {
+          "word_offset": 41,
+          "invoke": {
+            "class": "Landroid/view/ViewGroup;",
+            "name": "removeView",
+            "prototype": "(Landroid/view/View;)V"
+          }
+        },
+        {
+          "word_offset": 48,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "hiddenHud",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 52,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "hiddenHud",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 58,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "hiddenChat",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 62,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "hiddenChat",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 64,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "getUiId",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 68,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "deleteFromList",
+            "prototype": "(I)V"
+          }
+        },
+        {
+          "word_offset": 73,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui$Companion;",
+            "name": "applyInterfaceState",
+            "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "base.getUiId": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+      "method": "getUiId",
+      "prototype": "()I",
+      "codeOffset": 5688852,
+      "codeWordsSHA256": "90dd799ee2f2ad32fa9760e90e6c03ecd63ae8b6490c602a8a698d8917a5fc5a",
+      "header": {
+        "registers": 2,
+        "incoming": 1,
+        "outgoing": 1,
+        "tries": 0,
+        "debugOffset": 5074590,
+        "wordCount": 10
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "ownUiId",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 5,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "getUiId",
+            "prototype": "(Ljava/lang/Object;)I"
+          }
+        }
+      ]
+    },
+    "base.reopen$lambda$4": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+      "method": "reopen$lambda$4",
+      "prototype": "(Lcom/wn/blackrussia/game/ui/NativeGui;)V",
+      "codeOffset": 5688924,
+      "codeWordsSHA256": "e881f064595c764222cf5475abbbd173780f33c08db2925458e2fb0a88fb9d4d",
+      "header": {
+        "registers": 3,
+        "incoming": 1,
+        "outgoing": 2,
+        "tries": 0,
+        "debugOffset": 5100665,
+        "wordCount": 32
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 5,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "getViewToAdd",
+            "prototype": "()Landroid/view/View;"
+          }
+        },
+        {
+          "word_offset": 9,
+          "invoke": {
+            "class": "Landroid/view/View;",
+            "name": "getParent",
+            "prototype": "()Landroid/view/ViewParent;"
+          }
+        },
+        {
+          "word_offset": 17,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "getViewToAdd",
+            "prototype": "()Landroid/view/View;"
+          }
+        },
+        {
+          "word_offset": 21,
+          "invoke": {
+            "class": "Landroid/widget/FrameLayout;",
+            "name": "addView",
+            "prototype": "(Landroid/view/View;)V"
+          }
+        },
+        {
+          "word_offset": 25,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "toggle",
+            "prototype": "(Z)V"
+          }
+        },
+        {
+          "word_offset": 28,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "bringToTop",
+            "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "base.toggle$lambda$2": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+      "method": "toggle$lambda$2",
+      "prototype": "(ZLcom/wn/blackrussia/game/ui/NativeGui;)V",
+      "codeOffset": 5689060,
+      "codeWordsSHA256": "e825f265d914cae91e1c63c88e6af69dccdaee64b349211257c20479a83ee81b",
+      "header": {
+        "registers": 3,
+        "incoming": 2,
+        "outgoing": 2,
+        "tries": 0,
+        "debugOffset": 5100682,
+        "wordCount": 26
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 7,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "getViewToAdd",
+            "prototype": "()Landroid/view/View;"
+          }
+        },
+        {
+          "word_offset": 12,
+          "invoke": {
+            "class": "Landroid/view/View;",
+            "name": "setVisibility",
+            "prototype": "(I)V"
+          }
+        },
+        {
+          "word_offset": 16,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "getViewToAdd",
+            "prototype": "()Landroid/view/View;"
+          }
+        },
+        {
+          "word_offset": 22,
+          "invoke": {
+            "class": "Landroid/view/View;",
+            "name": "setVisibility",
+            "prototype": "(I)V"
+          }
+        }
+      ]
+    },
+    "base.sendPacket": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+      "method": "sendPacket",
+      "prototype": "(ILjava/lang/String;)V",
+      "codeOffset": 5689296,
+      "codeWordsSHA256": "8a26c5d130392ef85c6ec39bfa5b62dec1ebacca50b36081851854e5c5c08def",
+      "header": {
+        "registers": 5,
+        "incoming": 3,
+        "outgoing": 4,
+        "tries": 0,
+        "debugOffset": 5100689,
+        "wordCount": 18
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 5,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "getUiId",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 14,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui$Companion;",
+            "name": "nativeSendPacket",
+            "prototype": "(IILjava/lang/String;)V"
+          }
+        }
+      ]
+    },
+    "base.ownIdCapture": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+      "method": "<init>",
+      "prototype": "(Lkotlin/reflect/KClass;ZZZ)V",
+      "codeOffset": 5688112,
+      "codeWordsSHA256": "4e01be861650285db01a589296998e736390309c46708e749af957edb9d314a7",
+      "header": {
+        "registers": 6,
+        "incoming": 5,
+        "outgoing": 2,
+        "tries": 0,
+        "debugOffset": 5100603,
+        "wordCount": 68
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 25,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui$binding$2;",
+            "name": "<init>",
+            "prototype": "(Lcom/wn/blackrussia/game/ui/NativeGui;)V"
+          }
+        },
+        {
+          "word_offset": 38,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui$viewToAdd$2;",
+            "name": "<init>",
+            "prototype": "(Lcom/wn/blackrussia/game/ui/NativeGui;)V"
+          }
+        },
+        {
+          "word_offset": 49,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "consumeConstructingId",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 53,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "ownUiId",
+            "type": "I"
+          }
+        },
+        {
+          "word_offset": 55,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "getInstance",
+            "prototype": "()Lcom/wn/blackrussia/game/Multiplayer;"
+          }
+        },
+        {
+          "word_offset": 61,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui$$ExternalSyntheticLambda3;",
+            "name": "<init>",
+            "prototype": "(Lcom/wn/blackrussia/game/ui/NativeGui;)V"
+          }
+        },
+        {
+          "word_offset": 64,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "runOnUiThread",
+            "prototype": "(Ljava/lang/Runnable;)V"
+          }
+        }
+      ]
+    },
+    "base.flagDefaults": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+      "method": "<init>",
+      "prototype": "(Lkotlin/reflect/KClass;ZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+      "codeOffset": 5688264,
+      "codeWordsSHA256": "4ba1fd5fead252d06368c12552360859b4f97af71820a02b7ed16b5492b1fc35",
+      "header": {
+        "registers": 8,
+        "incoming": 7,
+        "outgoing": 5,
+        "tries": 0,
+        "debugOffset": 5100619,
+        "wordCount": 20
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 16,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "<init>",
+            "prototype": "(Lkotlin/reflect/KClass;ZZZ)V"
+          }
+        }
+      ]
+    },
+    "base.applyInterfaceState": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/NativeGui$Companion;",
+      "method": "applyInterfaceState",
+      "prototype": "()V",
+      "codeOffset": 5687332,
+      "codeWordsSHA256": "3010837d4e55705a33f7467d7f63d214ab3ec7b1adaac2ad9d3884bc920f8745",
+      "header": {
+        "registers": 6,
+        "incoming": 1,
+        "outgoing": 3,
+        "tries": 0,
+        "debugOffset": 5100572,
+        "wordCount": 66
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 0,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui$Companion;",
+            "name": "getHiddenHud",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 7,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui$Companion;",
+            "name": "setHiddenHud",
+            "prototype": "(I)V"
+          }
+        },
+        {
+          "word_offset": 10,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui$Companion;",
+            "name": "getHiddenChat",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 16,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui$Companion;",
+            "name": "setHiddenChat",
+            "prototype": "(I)V"
+          }
+        },
+        {
+          "word_offset": 19,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui$Companion;",
+            "name": "getHiddenHud",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 33,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "isForcedHidden",
+            "prototype": "(I)Z"
+          }
+        },
+        {
+          "word_offset": 44,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "get",
+            "prototype": "(I)Ljava/lang/Object;"
+          }
+        },
+        {
+          "word_offset": 52,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "toggle",
+            "prototype": "(Z)V"
+          }
+        },
+        {
+          "word_offset": 55,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui$Companion;",
+            "name": "getHiddenChat",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 62,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui$Companion;",
+            "name": "nativeUpdateHudState",
+            "prototype": "(ZZ)V"
+          }
+        }
+      ]
+    },
+    "inventory.open": {
+      "DEX": "classes8.dex",
+      "class": "Lcom/russiarp/inventory/BagWindow;",
+      "method": "open",
+      "prototype": "(Landroid/app/Activity;ILjava/lang/String;Ljava/lang/String;)Landroid/widget/PopupWindow;",
+      "codeOffset": 5692,
+      "codeWordsSHA256": "464811a9ca6cc2e44f6d45ce8af631285b5533a383476108ce5b1b29fb05ad55",
+      "header": {
+        "registers": 6,
+        "incoming": 4,
+        "outgoing": 3,
+        "tries": 1,
+        "debugOffset": 10759,
+        "wordCount": 70
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 42,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "<init>",
+            "prototype": "(Lcom/wn/blackrussia/game/Multiplayer;Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 45,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "present",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 56,
+          "invoke": {
+            "class": "Landroid/util/Log;",
+            "name": "w",
+            "prototype": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I"
+          }
+        },
+        {
+          "word_offset": 60,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "finished",
+            "type": "Z"
+          }
+        },
+        {
+          "word_offset": 62,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "dismiss",
+            "prototype": "()V"
+          }
+        },
+        {
+          "word_offset": 65,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "release",
+            "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "inventory.replace": {
+      "DEX": "classes8.dex",
+      "class": "Lcom/russiarp/inventory/BagWindow;",
+      "method": "replace",
+      "prototype": "(Landroid/widget/PopupWindow;)V",
+      "codeOffset": 7624,
+      "codeWordsSHA256": "ecd2bb19a80c3f60e31e5105fa480ea7e1d7d79b58948bd235f103fb6fed5301",
+      "header": {
+        "registers": 2,
+        "incoming": 1,
+        "outgoing": 1,
+        "tries": 0,
+        "debugOffset": 10940,
+        "wordCount": 13
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 7,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "finished",
+            "type": "Z"
+          }
+        },
+        {
+          "word_offset": 9,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "dismiss",
+            "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "inventory.respond": {
+      "DEX": "classes8.dex",
+      "class": "Lcom/russiarp/inventory/BagWindow;",
+      "method": "respond",
+      "prototype": "(I)V",
+      "codeOffset": 7708,
+      "codeWordsSHA256": "0609ade6b09c82f880b76d5122c4abb77d679151bf3a51c861c3790845deb5ac",
+      "header": {
+        "registers": 7,
+        "incoming": 2,
+        "outgoing": 3,
+        "tries": 0,
+        "debugOffset": 10956,
+        "wordCount": 59
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "finished",
+            "type": "Z"
+          }
+        },
+        {
+          "word_offset": 13,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "finished",
+            "type": "Z"
+          }
+        },
+        {
+          "word_offset": 15,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "dismiss",
+            "prototype": "()V"
+          }
+        },
+        {
+          "word_offset": 29,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "reply",
+            "prototype": "(II)V"
+          }
+        },
+        {
+          "word_offset": 47,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "sendCommand",
+            "prototype": "([B)V"
+          }
+        },
+        {
+          "word_offset": 54,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "reply",
+            "prototype": "(II)V"
+          }
+        }
+      ]
+    },
+    "inventory.section": {
+      "DEX": "classes8.dex",
+      "class": "Lcom/russiarp/inventory/BagWindow;",
+      "method": "section",
+      "prototype": "(Ljava/lang/String;)V",
+      "codeOffset": 7844,
+      "codeWordsSHA256": "227a40b059d7bdf76e182f2cc9e964dc90584076a83b99058a86744cd256711a",
+      "header": {
+        "registers": 6,
+        "incoming": 2,
+        "outgoing": 3,
+        "tries": 0,
+        "debugOffset": 10974,
+        "wordCount": 146
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "finished",
+            "type": "Z"
+          }
+        },
+        {
+          "word_offset": 88,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "finished",
+            "type": "Z"
+          }
+        },
+        {
+          "word_offset": 90,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "dismiss",
+            "prototype": "()V"
+          }
+        },
+        {
+          "word_offset": 93,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "reply",
+            "prototype": "(II)V"
+          }
+        },
+        {
+          "word_offset": 104,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "sendCommand",
+            "prototype": "([B)V"
+          }
+        }
+      ]
+    },
+    "inventory.release": {
+      "DEX": "classes8.dex",
+      "class": "Lcom/russiarp/inventory/BagWindow;",
+      "method": "release",
+      "prototype": "()V",
+      "codeOffset": 7496,
+      "codeWordsSHA256": "6a8b5f40b242e0d76c45d062f41d9a0f1b4959447e15f418449768fcf0cee94b",
+      "header": {
+        "registers": 4,
+        "incoming": 1,
+        "outgoing": 2,
+        "tries": 0,
+        "debugOffset": 10929,
+        "wordCount": 56
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 9,
+          "invoke": {
+            "class": "Landroid/view/View;",
+            "name": "setAlpha",
+            "prototype": "(F)V"
+          }
+        },
+        {
+          "word_offset": 20,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/InventoryModels;",
+            "name": "close",
+            "prototype": "()V"
+          }
+        },
+        {
+          "word_offset": 27,
+          "invoke": {
+            "class": "Ljava/util/Map;",
+            "name": "clear",
+            "prototype": "()V"
+          }
+        },
+        {
+          "word_offset": 30,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "web",
+            "type": "Landroid/webkit/WebView;"
+          }
+        },
+        {
+          "word_offset": 34,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "web",
+            "type": "Landroid/webkit/WebView;"
+          }
+        },
+        {
+          "word_offset": 36,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "web",
+            "type": "Landroid/webkit/WebView;"
+          }
+        },
+        {
+          "word_offset": 40,
+          "invoke": {
+            "class": "Landroid/os/Looper;",
+            "name": "getMainLooper",
+            "prototype": "()Landroid/os/Looper;"
+          }
+        },
+        {
+          "word_offset": 44,
+          "invoke": {
+            "class": "Landroid/os/Handler;",
+            "name": "<init>",
+            "prototype": "(Landroid/os/Looper;)V"
+          }
+        },
+        {
+          "word_offset": 49,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda3;",
+            "name": "<init>",
+            "prototype": "(Landroid/webkit/WebView;)V"
+          }
+        },
+        {
+          "word_offset": 52,
+          "invoke": {
+            "class": "Landroid/os/Handler;",
+            "name": "post",
+            "prototype": "(Ljava/lang/Runnable;)Z"
+          }
+        }
+      ]
+    },
+    "inventory.flushModels": {
+      "DEX": "classes8.dex",
+      "class": "Lcom/russiarp/inventory/BagWindow;",
+      "method": "flushModels",
+      "prototype": "()V",
+      "codeOffset": 6196,
+      "codeWordsSHA256": "dfb9400205467ddca232d921f3d4efa43839246c5685dac8daf121453c5d5d00",
+      "header": {
+        "registers": 6,
+        "incoming": 1,
+        "outgoing": 3,
+        "tries": 0,
+        "debugOffset": 10829,
+        "wordCount": 104
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "pageReady",
+            "type": "Z"
+          }
+        },
+        {
+          "word_offset": 4,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "web",
+            "type": "Landroid/webkit/WebView;"
+          }
+        },
+        {
+          "word_offset": 8,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "finished",
+            "type": "Z"
+          }
+        },
+        {
+          "word_offset": 15,
+          "invoke": {
+            "class": "Ljava/util/Map;",
+            "name": "entrySet",
+            "prototype": "()Ljava/util/Set;"
+          }
+        },
+        {
+          "word_offset": 35,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "web",
+            "type": "Landroid/webkit/WebView;"
+          }
+        },
+        {
+          "word_offset": 93,
+          "invoke": {
+            "class": "Landroid/webkit/WebView;",
+            "name": "evaluateJavascript",
+            "prototype": "(Ljava/lang/String;Landroid/webkit/ValueCallback;)V"
+          }
+        },
+        {
+          "word_offset": 99,
+          "invoke": {
+            "class": "Ljava/util/Map;",
+            "name": "clear",
+            "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "inventory.lambda$present$1$com-russiarp-inventory-BagWindow": {
+      "DEX": "classes8.dex",
+      "class": "Lcom/russiarp/inventory/BagWindow;",
+      "method": "lambda$present$1$com-russiarp-inventory-BagWindow",
+      "prototype": "()V",
+      "codeOffset": 6420,
+      "codeWordsSHA256": "a3eb7d946873d6125bd3bb68d2a8fdff1a7218063749fcdd4c71474518eed7de",
+      "header": {
+        "registers": 3,
+        "incoming": 1,
+        "outgoing": 3,
+        "tries": 0,
+        "debugOffset": 10845,
+        "wordCount": 16
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "finished",
+            "type": "Z"
+          }
+        },
+        {
+          "word_offset": 5,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "finished",
+            "type": "Z"
+          }
+        },
+        {
+          "word_offset": 9,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "reply",
+            "prototype": "(II)V"
+          }
+        },
+        {
+          "word_offset": 12,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "release",
+            "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "inventory.lambda$present$2$com-russiarp-inventory-BagWindow": {
+      "DEX": "classes8.dex",
+      "class": "Lcom/russiarp/inventory/BagWindow;",
+      "method": "lambda$present$2$com-russiarp-inventory-BagWindow",
+      "prototype": "(Ljava/lang/String;Ljava/lang/String;)V",
+      "codeOffset": 6468,
+      "codeWordsSHA256": "796876ad367b130641850f222fbbaf21d7a6dd9470c7726503e4a53ac3474509",
+      "header": {
+        "registers": 4,
+        "incoming": 3,
+        "outgoing": 3,
+        "tries": 0,
+        "debugOffset": 10850,
+        "wordCount": 13
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "finished",
+            "type": "Z"
+          }
+        },
+        {
+          "word_offset": 6,
+          "invoke": {
+            "class": "Ljava/util/Map;",
+            "name": "put",
+            "prototype": "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+          }
+        },
+        {
+          "word_offset": 9,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "flushModels",
+            "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "models.request": {
+      "DEX": "classes8.dex",
+      "class": "Lcom/russiarp/inventory/InventoryModels;",
+      "method": "request",
+      "prototype": "(Ljava/lang/String;II)V",
+      "codeOffset": 9376,
+      "codeWordsSHA256": "e3cbba7f06aa4f30dd930f237e3ead171a6d09b64ea371d5ec713ae9f31c24b3",
+      "header": {
+        "registers": 15,
+        "incoming": 4,
+        "outgoing": 9,
+        "tries": 0,
+        "debugOffset": 11109,
+        "wordCount": 65
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 2,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+            "name": "isModelAvailable",
+            "prototype": "(I)Z"
+          }
+        },
+        {
+          "word_offset": 13,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/InventoryModels$1;",
+            "name": "<init>",
+            "prototype": "(Lcom/russiarp/inventory/InventoryModels;Landroid/content/Context;Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 38,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+            "name": "<init>",
+            "prototype": "(IIFFFFII)V"
+          }
+        },
+        {
+          "word_offset": 56,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+            "name": "<init>",
+            "prototype": "(IIFFFFII)V"
+          }
+        },
+        {
+          "word_offset": 61,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+            "name": "load",
+            "prototype": "(Lcom/wn/blackrussia/game/ui/util/SnapShot;Landroid/widget/ImageView;)V"
+          }
+        }
+      ]
+    },
+    "models.close": {
+      "DEX": "classes8.dex",
+      "class": "Lcom/russiarp/inventory/InventoryModels;",
+      "method": "close",
+      "prototype": "()V",
+      "codeOffset": 9048,
+      "codeWordsSHA256": "8875fd43c5b10cfda1f781d9779af777871ff3667c937fb90667fb49a6f0d80a",
+      "header": {
+        "registers": 4,
+        "incoming": 1,
+        "outgoing": 2,
+        "tries": 0,
+        "debugOffset": 11079,
+        "wordCount": 38
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 1,
+          "field": {
+            "class": "Lcom/russiarp/inventory/InventoryModels;",
+            "name": "closed",
+            "type": "Z"
+          }
+        },
+        {
+          "word_offset": 23,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+            "name": "clear",
+            "prototype": "(Landroid/widget/ImageView;)V"
+          }
+        },
+        {
+          "word_offset": 34,
+          "invoke": {
+            "class": "Ljava/util/concurrent/ExecutorService;",
+            "name": "shutdownNow",
+            "prototype": "()Ljava/util/List;"
+          }
+        }
+      ]
+    },
+    "models.workerCallback": {
+      "DEX": "classes8.dex",
+      "class": "Lcom/russiarp/inventory/InventoryModels$1;",
+      "method": "lambda$setImageBitmap$1$com-russiarp-inventory-InventoryModels$1",
+      "prototype": "(Landroid/graphics/Bitmap;Ljava/lang/String;)V",
+      "codeOffset": 8380,
+      "codeWordsSHA256": "2b11d2f3b0c4fc8a1face3772ae1ef1b39df85a0dd569b300f39f8695b328b65",
+      "header": {
+        "registers": 5,
+        "incoming": 3,
+        "outgoing": 4,
+        "tries": 1,
+        "debugOffset": 11012,
+        "wordCount": 41
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 0,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/InventoryModels;",
+            "name": "access$200",
+            "prototype": "(Landroid/graphics/Bitmap;)Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 8,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/InventoryModels;",
+            "name": "access$000",
+            "prototype": "(Lcom/russiarp/inventory/InventoryModels;)Z"
+          }
+        },
+        {
+          "word_offset": 16,
+          "invoke": {
+            "class": "Landroid/os/Looper;",
+            "name": "getMainLooper",
+            "prototype": "()Landroid/os/Looper;"
+          }
+        },
+        {
+          "word_offset": 20,
+          "invoke": {
+            "class": "Landroid/os/Handler;",
+            "name": "<init>",
+            "prototype": "(Landroid/os/Looper;)V"
+          }
+        },
+        {
+          "word_offset": 25,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda1;",
+            "name": "<init>",
+            "prototype": "(Lcom/russiarp/inventory/InventoryModels$1;Ljava/lang/String;Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 28,
+          "invoke": {
+            "class": "Landroid/os/Handler;",
+            "name": "post",
+            "prototype": "(Ljava/lang/Runnable;)Z"
+          }
+        },
+        {
+          "word_offset": 37,
+          "invoke": {
+            "class": "Landroid/util/Log;",
+            "name": "w",
+            "prototype": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I"
+          }
+        }
+      ]
+    },
+    "models.mainCallback": {
+      "DEX": "classes8.dex",
+      "class": "Lcom/russiarp/inventory/InventoryModels$1;",
+      "method": "lambda$setImageBitmap$0$com-russiarp-inventory-InventoryModels$1",
+      "prototype": "(Ljava/lang/String;Ljava/lang/String;)V",
+      "codeOffset": 8328,
+      "codeWordsSHA256": "1308e0ce879ff1c50b8cc14095d7a8c7ac0d18dd423f2a34b037e1ce4dd75732",
+      "header": {
+        "registers": 4,
+        "incoming": 3,
+        "outgoing": 3,
+        "tries": 0,
+        "debugOffset": 11003,
+        "wordCount": 18
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 2,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/InventoryModels;",
+            "name": "access$000",
+            "prototype": "(Lcom/russiarp/inventory/InventoryModels;)Z"
+          }
+        },
+        {
+          "word_offset": 10,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/InventoryModels;",
+            "name": "access$300",
+            "prototype": "(Lcom/russiarp/inventory/InventoryModels;)Lcom/russiarp/inventory/InventoryModels$Listener;"
+          }
+        },
+        {
+          "word_offset": 14,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/InventoryModels$Listener;",
+            "name": "ready",
+            "prototype": "(Ljava/lang/String;Ljava/lang/String;)V"
+          }
+        }
+      ]
+    },
+    "snapshot.setToImageView": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+      "method": "setToImageView",
+      "prototype": "(Landroid/widget/ImageView;[BIIJ)V",
+      "codeOffset": 5825436,
+      "codeWordsSHA256": "1e5fd821874e82a1f2f428ea946daae0906f111b0c18d383c174ff065a8f937e",
+      "header": {
+        "registers": 7,
+        "incoming": 6,
+        "outgoing": 5,
+        "tries": 0,
+        "debugOffset": 5110089,
+        "wordCount": 49
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 21,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+            "name": "bitmapFromRgba",
+            "prototype": "(II[B)Landroid/graphics/Bitmap;"
+          }
+        },
+        {
+          "word_offset": 26,
+          "invoke": {
+            "class": "Landroid/graphics/Bitmap;",
+            "name": "setHasAlpha",
+            "prototype": "(Z)V"
+          }
+        },
+        {
+          "word_offset": 37,
+          "invoke": {
+            "class": "Ljava/util/Map;",
+            "name": "put",
+            "prototype": "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+          }
+        },
+        {
+          "word_offset": 42,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;",
+            "name": "<init>",
+            "prototype": "(Landroid/widget/ImageView;JLandroid/graphics/Bitmap;)V"
+          }
+        },
+        {
+          "word_offset": 45,
+          "invoke": {
+            "class": "Landroid/widget/ImageView;",
+            "name": "post",
+            "prototype": "(Ljava/lang/Runnable;)Z"
+          }
+        }
+      ]
+    },
+    "snapshot.setToImageView$lambda$2": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+      "method": "setToImageView$lambda$2",
+      "prototype": "(Landroid/widget/ImageView;JLandroid/graphics/Bitmap;)V",
+      "codeOffset": 5825552,
+      "codeWordsSHA256": "98c25d17c92752507c5d4874d6099fee3e50ae2fabc22f2a1adaf6fb4249b44b",
+      "header": {
+        "registers": 5,
+        "incoming": 4,
+        "outgoing": 2,
+        "tries": 0,
+        "debugOffset": 5110102,
+        "wordCount": 30
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 12,
+          "invoke": {
+            "class": "Landroid/widget/ImageView;",
+            "name": "getTag",
+            "prototype": "(I)Ljava/lang/Object;"
+          }
+        },
+        {
+          "word_offset": 26,
+          "invoke": {
+            "class": "Landroid/widget/ImageView;",
+            "name": "setImageBitmap",
+            "prototype": "(Landroid/graphics/Bitmap;)V"
+          }
+        }
+      ]
+    },
+    "snapshot.clear": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+      "method": "clear",
+      "prototype": "(Landroid/widget/ImageView;)V",
+      "codeOffset": 5825628,
+      "codeWordsSHA256": "5f49a01dd34149c0b4e037cc4a590ea75e986398b56735134d1ca2a461c52efb",
+      "header": {
+        "registers": 4,
+        "incoming": 2,
+        "outgoing": 3,
+        "tries": 0,
+        "debugOffset": 5074237,
+        "wordCount": 12
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 8,
+          "invoke": {
+            "class": "Landroid/widget/ImageView;",
+            "name": "setTag",
+            "prototype": "(ILjava/lang/Object;)V"
+          }
+        }
+      ]
+    },
+    "snapshot.load": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+      "method": "load",
+      "prototype": "(Lcom/wn/blackrussia/game/ui/util/SnapShot;Landroid/widget/ImageView;)V",
+      "codeOffset": 5825792,
+      "codeWordsSHA256": "a3ae089fa18e9b463d20cc3a9d709f2f5ab03d521294b1071e64a2535fd42b34",
+      "header": {
+        "registers": 16,
+        "incoming": 3,
+        "outgoing": 12,
+        "tries": 1,
+        "debugOffset": 5110110,
+        "wordCount": 136
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 18,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+            "name": "keyOf",
+            "prototype": "(Lcom/wn/blackrussia/game/ui/util/SnapShot;)J"
+          }
+        },
+        {
+          "word_offset": 28,
+          "invoke": {
+            "class": "Ljava/util/HashMap;",
+            "name": "get",
+            "prototype": "(Ljava/lang/Object;)Ljava/lang/Object;"
+          }
+        },
+        {
+          "word_offset": 42,
+          "invoke": {
+            "class": "Landroid/widget/ImageView;",
+            "name": "setTag",
+            "prototype": "(ILjava/lang/Object;)V"
+          }
+        },
+        {
+          "word_offset": 45,
+          "invoke": {
+            "class": "Landroid/widget/ImageView;",
+            "name": "setImageBitmap",
+            "prototype": "(Landroid/graphics/Bitmap;)V"
+          }
+        },
+        {
+          "word_offset": 67,
+          "invoke": {
+            "class": "Landroid/widget/ImageView;",
+            "name": "setTag",
+            "prototype": "(ILjava/lang/Object;)V"
+          }
+        },
+        {
+          "word_offset": 71,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+            "name": "getModelId",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 75,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+            "name": "isModelAvailable",
+            "prototype": "(I)Z"
+          }
+        },
+        {
+          "word_offset": 95,
+          "invoke": {
+            "class": "Landroid/widget/ImageView;",
+            "name": "setTag",
+            "prototype": "(ILjava/lang/Object;)V"
+          }
+        },
+        {
+          "word_offset": 98,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+            "name": "getType",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 102,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+            "name": "getModelId",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 106,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+            "name": "getRotX",
+            "prototype": "()F"
+          }
+        },
+        {
+          "word_offset": 110,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+            "name": "getRotY",
+            "prototype": "()F"
+          }
+        },
+        {
+          "word_offset": 114,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+            "name": "getRotZ",
+            "prototype": "()F"
+          }
+        },
+        {
+          "word_offset": 118,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+            "name": "getZoom",
+            "prototype": "()F"
+          }
+        },
+        {
+          "word_offset": 122,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+            "name": "getColor1",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 126,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+            "name": "getColor2",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 132,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+            "name": "nativeAddToQueue",
+            "prototype": "(Landroid/widget/ImageView;IIFFFFIIJ)V"
+          }
+        }
+      ]
+    },
+    "players.destroy": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/BrPlayersList;",
+      "method": "destroy",
+      "prototype": "()V",
+      "codeOffset": 5674204,
+      "codeWordsSHA256": "27ce8b020f1552bdf8454fdea41b4ab511d71b5f0fd9c13fe01bec2844311f16",
+      "header": {
+        "registers": 3,
+        "incoming": 1,
+        "outgoing": 2,
+        "tries": 0,
+        "debugOffset": 5099697,
+        "wordCount": 21
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 0,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/BrPlayersList;",
+            "name": "getBinding",
+            "prototype": "()Landroidx/viewbinding/ViewBinding;"
+          }
+        },
+        {
+          "word_offset": 10,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/BrPlayersList;",
+            "name": "refresh",
+            "type": "Lcom/wn/blackrussia/game/ui/BrPlayersList$refresh$1;"
+          }
+        },
+        {
+          "word_offset": 14,
+          "invoke": {
+            "class": "Landroid/widget/RelativeLayout;",
+            "name": "removeCallbacks",
+            "prototype": "(Ljava/lang/Runnable;)Z"
+          }
+        },
+        {
+          "word_offset": 17,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "destroy",
+            "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "players.refresh": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/BrPlayersList$refresh$1;",
+      "method": "run",
+      "prototype": "()V",
+      "codeOffset": 5672512,
+      "codeWordsSHA256": "284622ff16b3d9a01b137c0d78143319899421d2c114b10452fa166208e3597f",
+      "header": {
+        "registers": 5,
+        "incoming": 1,
+        "outgoing": 4,
+        "tries": 0,
+        "debugOffset": 5099584,
+        "wordCount": 26
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 2,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/BrPlayersList;",
+            "name": "access$requestData",
+            "prototype": "(Lcom/wn/blackrussia/game/ui/BrPlayersList;)V"
+          }
+        },
+        {
+          "word_offset": 7,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/BrPlayersList;",
+            "name": "getBinding",
+            "prototype": "()Landroidx/viewbinding/ViewBinding;"
+          }
+        },
+        {
+          "word_offset": 22,
+          "invoke": {
+            "class": "Landroid/widget/RelativeLayout;",
+            "name": "postDelayed",
+            "prototype": "(Ljava/lang/Runnable;J)Z"
+          }
+        }
+      ]
+    },
+    "tuning.destroy": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+      "method": "destroy",
+      "prototype": "()V",
+      "codeOffset": 5774380,
+      "codeWordsSHA256": "725b43bcad0e50432eabd1a4b91f3b63dbb6990d8ec4ce127ba012bb9d75c1fa",
+      "header": {
+        "registers": 2,
+        "incoming": 1,
+        "outgoing": 2,
+        "tries": 0,
+        "debugOffset": 5106769,
+        "wordCount": 11
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 0,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+            "name": "clearStatusForAllMenu",
+            "prototype": "()V"
+          }
+        },
+        {
+          "word_offset": 4,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+            "name": "sendAction",
+            "prototype": "(I)V"
+          }
+        },
+        {
+          "word_offset": 7,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/NativeGui;",
+            "name": "destroy",
+            "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "tuning.clearStatusForAllMenu": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+      "method": "clearStatusForAllMenu",
+      "prototype": "()V",
+      "codeOffset": 5769276,
+      "codeWordsSHA256": "ddf58925ed4cddc4e35c56773fe2679de5126a77afc8601c53fd83db4dea7ba0",
+      "header": {
+        "registers": 2,
+        "incoming": 1,
+        "outgoing": 2,
+        "tries": 0,
+        "debugOffset": 5106247,
+        "wordCount": 36
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 2,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+            "name": "sendAction",
+            "prototype": "(I)V"
+          }
+        },
+        {
+          "word_offset": 7,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/tuning/UILayoutTuningDetailsList;",
+            "name": "setEmptyObjectForDetail",
+            "prototype": "()V"
+          }
+        },
+        {
+          "word_offset": 12,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/tuning/UILayoutTuningColorsList;",
+            "name": "setEmptyObject",
+            "prototype": "()V"
+          }
+        },
+        {
+          "word_offset": 17,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/tuning/UILayoutTuningCollapse;",
+            "name": "setEmptyValueCorner",
+            "prototype": "()V"
+          }
+        },
+        {
+          "word_offset": 22,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/tuning/UILayoutTuningColorsList;",
+            "name": "setEmptyTransparency",
+            "prototype": "()V"
+          }
+        },
+        {
+          "word_offset": 27,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/tuning/UILayoutTuningRGBColor;",
+            "name": "setEmptyRGBColor",
+            "prototype": "()V"
+          }
+        },
+        {
+          "word_offset": 32,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/tuning/UILayoutTuningDetailsList;",
+            "name": "setEmptyObjectForVinyl",
+            "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "tuning.stepDiagnostic": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+      "method": "stepDiagnostic",
+      "prototype": "(Landroid/widget/ProgressBar;Landroid/widget/TextView;)V",
+      "codeOffset": 5772372,
+      "codeWordsSHA256": "2d56f2eaeda0b690ae7f116f3b953cde708c59a5830d5922d4c2f0a75ca20c65",
+      "header": {
+        "registers": 5,
+        "incoming": 3,
+        "outgoing": 4,
+        "tries": 0,
+        "debugOffset": 5106579,
+        "wordCount": 63
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 6,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+            "name": "handler",
+            "type": "Landroid/os/Handler;"
+          }
+        },
+        {
+          "word_offset": 10,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning$$ExternalSyntheticLambda0;",
+            "name": "<init>",
+            "prototype": "(Lcom/wn/blackrussia/game/ui/tuning/BrTuning;)V"
+          }
+        },
+        {
+          "word_offset": 15,
+          "invoke": {
+            "class": "Landroid/os/Handler;",
+            "name": "postDelayed",
+            "prototype": "(Ljava/lang/Runnable;J)Z"
+          }
+        },
+        {
+          "word_offset": 23,
+          "invoke": {
+            "class": "Landroid/widget/ProgressBar;",
+            "name": "setProgress",
+            "prototype": "(I)V"
+          }
+        },
+        {
+          "word_offset": 47,
+          "invoke": {
+            "class": "Landroid/widget/TextView;",
+            "name": "setText",
+            "prototype": "(Ljava/lang/CharSequence;)V"
+          }
+        },
+        {
+          "word_offset": 50,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning;",
+            "name": "handler",
+            "type": "Landroid/os/Handler;"
+          }
+        },
+        {
+          "word_offset": 54,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/tuning/BrTuning$$ExternalSyntheticLambda6;",
+            "name": "<init>",
+            "prototype": "(Lcom/wn/blackrussia/game/ui/tuning/BrTuning;Landroid/widget/ProgressBar;Landroid/widget/TextView;)V"
+          }
+        },
+        {
+          "word_offset": 59,
+          "invoke": {
+            "class": "Landroid/os/Handler;",
+            "name": "postDelayed",
+            "prototype": "(Ljava/lang/Runnable;J)Z"
+          }
+        }
+      ]
+    },
+    "donate.closeWindow": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+      "method": "closeWindow",
+      "prototype": "()V",
+      "codeOffset": 5718616,
+      "codeWordsSHA256": "55dc4b34092f0f43f37f4553da908c25dedf922e74816a6d55739a04190829ff",
+      "header": {
+        "registers": 4,
+        "incoming": 1,
+        "outgoing": 3,
+        "tries": 0,
+        "debugOffset": 5102738,
+        "wordCount": 30
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 23,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+            "name": "sendPacket",
+            "prototype": "(ILjava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 26,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/donate/BrDonate;",
+            "name": "destroy",
+            "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "activity.onPause": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+      "method": "onPause",
+      "prototype": "()V",
+      "codeOffset": 5649928,
+      "codeWordsSHA256": "56ab52e5d3ff7b6e28bc419e7562916694ed5543949c20a7bd093cbd35d2583f",
+      "header": {
+        "registers": 3,
+        "incoming": 1,
+        "outgoing": 2,
+        "tries": 0,
+        "debugOffset": 5097742,
+        "wordCount": 11
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 4,
+          "invoke": {
+            "class": "Landroid/util/Log;",
+            "name": "i",
+            "prototype": "(Ljava/lang/String;Ljava/lang/String;)I"
+          }
+        },
+        {
+          "word_offset": 7,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Game;",
+            "name": "onPause",
+            "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "activity.onResume": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+      "method": "onResume",
+      "prototype": "()V",
+      "codeOffset": 5650008,
+      "codeWordsSHA256": "88080883a399ade2668fb9a9fe6fa1ce62172a97261c44a2bedae180a6b76c14",
+      "header": {
+        "registers": 4,
+        "incoming": 1,
+        "outgoing": 4,
+        "tries": 0,
+        "debugOffset": 5097754,
+        "wordCount": 25
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 4,
+          "invoke": {
+            "class": "Landroid/util/Log;",
+            "name": "i",
+            "prototype": "(Ljava/lang/String;Ljava/lang/String;)I"
+          }
+        },
+        {
+          "word_offset": 7,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Game;",
+            "name": "onResume",
+            "prototype": "()V"
+          }
+        },
+        {
+          "word_offset": 15,
+          "invoke": {
+            "class": "Landroid/hardware/SensorManager;",
+            "name": "getDefaultSensor",
+            "prototype": "(I)Landroid/hardware/Sensor;"
+          }
+        },
+        {
+          "word_offset": 21,
+          "invoke": {
+            "class": "Landroid/hardware/SensorManager;",
+            "name": "registerListener",
+            "prototype": "(Landroid/hardware/SensorEventListener;Landroid/hardware/Sensor;I)Z"
+          }
+        }
+      ]
+    },
+    "activity.onDestroy": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+      "method": "onDestroy",
+      "prototype": "()V",
+      "codeOffset": 5649852,
+      "codeWordsSHA256": "c5d8383590a69dc448d5d55e3b291b85493c48f057caa59f2a5984e9a2ce9e02",
+      "header": {
+        "registers": 3,
+        "incoming": 1,
+        "outgoing": 2,
+        "tries": 0,
+        "debugOffset": 5097727,
+        "wordCount": 14
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 4,
+          "invoke": {
+            "class": "Landroid/util/Log;",
+            "name": "i",
+            "prototype": "(Ljava/lang/String;Ljava/lang/String;)I"
+          }
+        },
+        {
+          "word_offset": 7,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "jniDestroy",
+            "prototype": "()V"
+          }
+        },
+        {
+          "word_offset": 10,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Game;",
+            "name": "onDestroy",
+            "prototype": "()V"
+          }
+        }
+      ]
+    }
+  },
+  "externalPrimarySources": [
+    {
+      "url": "https://developer.android.com/reference/android/app/Activity#runOnUiThread(java.lang.Runnable)",
+      "readDate": "2026-12-09",
+      "supports": "Already-UI calls inline; otherwise event queue."
+    },
+    {
+      "url": "https://developer.android.com/reference/android/os/Handler",
+      "readDate": "2026-12-09",
+      "supports": "Explicit Looper, post result versus delivery, cancellation/token/flag semantics."
+    },
+    {
+      "url": "https://developer.android.com/guide/components/activities/activity-lifecycle",
+      "readDate": "2026-12-09",
+      "supports": "Activity state and process/window lifecycle distinctions."
+    },
+    {
+      "url": "https://developer.android.com/reference/android/webkit/WebView",
+      "readDate": "2026-12-09",
+      "supports": "evaluateJavascript UI ownership; remove from view system before destroy; no later use."
+    },
+    {
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/965fa697c96d00ec16847adcd4e0618844cddd2c/core/java/android/view/View.java",
+      "readDate": "2026-12-09",
+      "supports": "Fixed AOSP source: detached View.post stores work for attachment; not proof for every vendor ROM."
+    },
+    {
+      "url": "https://developer.android.com/guide/components/processes-and-threads",
+      "readDate": "2026-12-09",
+      "supports": "Main-thread UI ownership and process distinctions."
+    }
+  ],
+  "limits": [
+    "No APK/DEX/native/cache/server changes or deployment; sealed earlier UI/bootstrap evidence untouched.",
+    "No real Activity/Game/AVD/WebView/server interaction, performance, leak or crash observation.",
+    "Native JNI producer thread/timing, lower-super process termination and EGL bootstrap are outside this scope.",
+    "Finite interpreter covers listed method branches with strict opcode/call budgets; reflection/View/native receivers stubbed as documented.",
+    "No complete feature JSON/business schema or billing integration established.",
+    "Resource namespace mismatch and detached snapshot path are targeted validation questions, not asserted observed defects."
+  ]
+}

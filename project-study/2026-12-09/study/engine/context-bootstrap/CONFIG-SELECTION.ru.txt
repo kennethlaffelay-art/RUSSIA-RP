@@ -1,0 +1,74 @@
+Выбор EGL framebuffer: исследование exact2.4.3, 2026-12-09
+
+config-selection-v1.json дополняет прежний partial context-contract-v1.
+Гарантий фактического framebuffer/производительности телефона здесь нет.
+
+Что задаёт именно наш Java-код
+
+Конструктор NvEventQueueActivity записывает red/green/blue=5/6/5, alpha=0,
+depthSize=16, stencil=0, configAttrs/contextAttrs=null. NvEvent-constructor.txt
+содержит exact disassembly, сверенный с ранее закреплённым целым классом.
+Затем initEGL строит список EGL attributes из этих RGB/alpha/stencil полей,
+а EGL_DEPTH_SIZE берёт из второго параметра p2. Поле depthSize конструктора
+не следует объявлять значением каждого будущего depth attachment.
+
+При initEGL(2,16) это предпочтениеRGB565 и глубины16; при3ветке минимальная
+заявленная depth величина становится24. Следовательно, простое сравнение
+«поменяли2на3» затрагивает также конфигурацию глубины, а не только API version.
+
+EGL выбирает кандидатов с заданными минимальными color/depth/stencil
+размерами. Поэтому запрос5/6/5 не доказывает, что выбран именноRGB565:
+реальный список конфигураций и выбранный EGLConfig нужно получить отдельно.
+Таковы критерии AtLeast из EGL1.5 table3.4; иные параметры имеют свои правила.
+
+Программа выделяет массив20EGLConfig, получает допустимые варианты, проверяет
+исходные дополнительные attributes и оценивает кандидатов выражением:
+
+  (|R-r|+|G-g|+|B-b|+|A-a|)*65536
+  + |depth-p2|*256 + |stencil-requestStencil|.
+
+Лучший score начинается с16777216; заменяется только строго меньшим значением.
+Это предпочтение ближнего формата, не алгоритм «максимального качества».
+Примеры в JSON посчитаны математически по прочитанному выражению; APK-код
+и драйвер для этих примеров не исполнялись. При requested5650/depth16/stencil0:
+
+  RGB565/D16:0
+  RGB565/D16/S8:8
+  RGB565/D24:2048
+  RGB888/D16:524288
+  RGBA8888/D24/S8:1050632.
+
+Эти варианты иллюстративные, не список режимов какого-либо телефона.
+Наличие driver-кандидата, surface compatibility и фактический выбор неизвестны.
+Нельзя по score утверждать, что уже найден banding или баг точности глубины.
+
+Статический поиск изменений полей
+
+Сверены все15DEX SHA с context-contract-v1. В DEX, где есть подходящие field
+IDs, проверены52589method entries; перечислены15iput/iput-object sites для
+полей NvEventQueueActivity. Обычных дополнительных field-writers вне её
+конструктора и EGL методов не найдено. Анализ не исключает reflection,
+native field access, hooks, dynamic class loading или записи в элементы
+уже существующего массива. Это ограниченный bytecode xref, не полный runtime.
+
+Что проверять при настоящем графическом изменении
+
+Снять actual selectedEGLConfig RGB/depth/stencil/sample attributes, current
+context и размеры surface. Затем отдельно проверить world/offscreen FBO,
+его color/depth attachments и восстановление после пересоздания context.
+Default-window формат не заменяет формат RenderWare intermediate raster.
+Изменение только Java field defaults не гарантирует другой native render target.
+
+Если нужен более точный цвет/глубина, согласовать minimum attributes,
+ранжирование, поддерживаемый fallback и данные Surface/RenderWare. Проверить
+небо/туман/тёмные градиенты, дальние соприкасающиеся поверхности и alpha/HUD
+на одинаковых сценах, затем измерить frame-time/память. Эти действия здесь
+описаны как дальнейшие проверки, а не выданы за выполненный телефонный тест.
+
+Не вычислять реальную память surface только по сумме RGB/depth/stencil bits:
+allocation/alignment/driver metadata и дополнительные буферы остаются вне
+такой модели. Texture payload-budget — отдельный отчёт и тоже не замерVRAM.
+
+Источник API: https://registry.khronos.org/EGL/specs/eglspec.1.5.pdf
+Просмотрен2026-12-09, tables3.1/3.4. Все значения конструктора, алгоритмscore,
+массив20 и field-write sites получены из exact клиентского DEX, не из APIдоков.
