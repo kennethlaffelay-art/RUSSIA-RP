@@ -1,0 +1,1 @@
+package android.os; public class Looper {public static Looper myLooper(){throw new AssertionError("prepare forbidden");}public static Looper getMainLooper(){throw new AssertionError("prepare forbidden");}}

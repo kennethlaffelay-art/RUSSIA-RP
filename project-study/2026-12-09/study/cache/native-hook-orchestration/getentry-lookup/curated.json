@@ -1,0 +1,128 @@
+{
+  "schema": "rrp-getentry-lookup-curated-v1",
+  "createdUTC": "2026-12-09T03:24:15.618443+00:00",
+  "status": "passed-readonly-native-finite-refinement",
+  "canonicalReports": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-hook-orchestration/getentry-lookup/proof-v2.json",
+      "bytes": 3460,
+      "sha256": "0235d9b0d8c4a80bdca02d5cee125a72d96de59cfcd034c02608be40b76e66de"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-hook-orchestration/getentry-lookup/entry-delegate-proof-v1.json",
+      "bytes": 16404,
+      "sha256": "02b8486e8cce9f1e252709676b5f277bb44d55dfe76b61b1094a4a176f33af3a"
+    }
+  ],
+  "staticAndCaseParts": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-hook-orchestration/getentry-lookup/lookup-arm64-v8a-v2.json",
+      "bytes": 69053,
+      "sha256": "dcff59cc1e1f2b47774fa9e9d54b05c28eee614582c6f534fc5cc56f5d1eb5d2"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-hook-orchestration/getentry-lookup/lookup-armeabi-v7a-v2.json",
+      "bytes": 81944,
+      "sha256": "474615fa023efe9576b5864be03987bc00ec37b715a378cdc85f6cca21c82eb2"
+    }
+  ],
+  "sources": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-hook-orchestration/getentry-lookup/probe_lookup.py",
+      "bytes": 15979,
+      "sha256": "1ab54b925ceddb9e88d0610661d50096dc0f83fe028f572ed489c3b0c94a9918"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-hook-orchestration/getentry-lookup/probe_entry_delegate.py",
+      "bytes": 5686,
+      "sha256": "a4654acc992a488d36716f79d6377202b24d8024ff7e48bc165663bce366c918"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-hook-orchestration/getentry-lookup/curate_lookup.py",
+      "bytes": 4283,
+      "sha256": "a89a6447b7159cf89921a2ff10f85365b3b0c5d5de3e268076b6f757c36d500c"
+    }
+  ],
+  "guide": {
+    "path": "work/project-study-20261209/study/cache/native-hook-orchestration/getentry-lookup/CURRENT.ru.txt",
+    "bytes": 8589,
+    "sha256": "be52b922a7967e790e4d5b661792a56ac4020cf9b8612fb66ef1d11b5dca67d2"
+  },
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "MPSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+      "GetTextureCases": 12,
+      "registryOperations": 8,
+      "directGameEntryCases": 5,
+      "MPDelegateCases": 2,
+      "totalFiniteFixtures": 27
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "MPSHA256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907",
+      "GetTextureCases": 12,
+      "registryOperations": 8,
+      "directGameEntryCases": 5,
+      "MPDelegateCases": 2,
+      "totalFiniteFixtures": 27
+    }
+  },
+  "matrix": [
+    {
+      "operation": "MP GetEntry replacement",
+      "proved": "Null this returns -1; otherwise arguments and return are delegated unchanged to controlled original pointer",
+      "notProved": "Real ShadowHook trampoline or callback execution"
+    },
+    {
+      "operation": "Game instance GetEntry",
+      "proved": "Per-bank native hash lookup, tested flag-output OR and one-hop alias",
+      "notProved": "Actual bank metadata, malformed/cyclic aliases or all hash collision policies"
+    },
+    {
+      "operation": "Game GetTexture",
+      "proved": "Last successful match over controlled registered array; selected GetRWTexture called once",
+      "notProved": "Actual current bank registration order or loaded texture"
+    },
+    {
+      "operation": "Parent pass",
+      "proved": "Flag bit1 plus nonempty curParentName enables name_parent second search which can override base match",
+      "notProved": "Actual flag/parent state for a given material"
+    },
+    {
+      "operation": "Register/Unregister",
+      "proved": "Append absent exact pointer, duplicate no-op, stable exact-pointer removal, initial growth fixture",
+      "notProved": "All ownership/scene lifetime or actual registration events"
+    }
+  ],
+  "actualCurrentBankOrder": "UNKNOWN",
+  "actualNestedMatFXResolution": "UNKNOWN",
+  "history": {
+    "partialV1A64": {
+      "path": "work/project-study-20261209/study/cache/native-hook-orchestration/getentry-lookup/lookup-arm64-v8a-v1.json",
+      "bytes": 72021,
+      "sha256": "6c25f0c7cf510384aca5764ad5c5cde9ad615f21ea78823d4bc3b851e114cf85"
+    },
+    "canonicalV2A64": {
+      "path": "work/project-study-20261209/study/cache/native-hook-orchestration/getentry-lookup/lookup-arm64-v8a-v2.json",
+      "bytes": 69053,
+      "sha256": "dcff59cc1e1f2b47774fa9e9d54b05c28eee614582c6f534fc5cc56f5d1eb5d2"
+    },
+    "JSONSemanticEqualityVerified": true,
+    "rawDifference": "Text-mode CRLF versus explicit LF bytes",
+    "reasonV1NotWholePass": "ARM32 initially stopped at unmodeled __aeabi_memclr8; transparent bounded fill model added before canonical v2 both-ABI pass",
+    "v1PartialNotWholeABIPass": true
+  },
+  "scopeLimits": [
+    "Synthetic valid bank hash tables and registry pointers; actual phone bank registration order, current namespace bindings, physical extras and per-entry metadata are not observed.",
+    "GetRWTexture is a recording boundary; no actual texture loading, RLE, raster, queue, GPU or nested MatFX lookup occurs.",
+    "Actual Game HashString instructions execute with bounded strlen; ARM32 uint divmod is an explicitly recorded ARM EABI arithmetic model, snprintf and memory/allocator calls are bounded transparent models.",
+    "Only the listed valid alias/parent/name cases are exercised; alias cycles, malformed tables and all possible flags are not tested.",
+    "The proven order is for the registered array, not the loaded array or CFG textual order. Do not equate loading a bank with registration or successful material resolution.",
+    "Actual per-bank Game GetEntry is distinct from Game GetTexture registered-array selection; no real bank is parsed or texture loaded.",
+    "MP replacement only guards null this and delegates unchanged arguments through the controlled original-function pointer. The real ShadowHook trampoline address, installation and invocation are not observed.",
+    "Per-bank hash/alias fixtures use the same explicit arithmetic/string models as probe_lookup.py; no alias-cycle or malformed-table behavior is tested."
+  ],
+  "parentSealedGuideModified": false,
+  "productionOrCacheOrSDKModified": false
+}

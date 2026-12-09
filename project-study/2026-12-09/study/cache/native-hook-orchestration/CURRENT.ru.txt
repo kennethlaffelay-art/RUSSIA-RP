@@ -1,0 +1,202 @@
+КАКИЕ ЧАСТИ TEXTURE SDK ДЕЙСТВИТЕЛЬНО СВЯЗАНЫ В APK 2.4.3
+2026-12-09. Отдельное дополнение; прежние отчёты оставлены неизменными.
+
+В актуальном APK существует статическая цепочка установки перенаправления
+Game LoadFullTexture на реализацию MP. Поэтому найденную политику уменьшения
+текстуры нельзя считать заведомо неиспользуемой SDK-копией. Успешная установка
+этого перенаправления на телефоне пока не наблюдалась. Ни один результат CPU VM
+здесь не назван проверкой игры или графического драйвера.
+
+Проверялись точные Game и MP из APK 2.4.3 на обеих ABI. Дополнительно закреплены
+файлы libshadowhook.so и один метод Java из classes3.dex. Все исполнения —
+ограниченные Unicorn VM. Реальные Android, ART, GPU, процессы, потоки, файловые
+дескрипторы, dlopen, dlsym, mprotect и hook API не запускались. Неизменённые
+инструкции исследуемых функций работали с явно заданными фикстурами и именованными
+граничными заглушками. Кэш, production, SDK, бинарники и прежние отчёты не менялись.
+
+Статическая цепочка и её границы
+
+Сначала необходимо учесть собственный внешний launcher gate. В current classes15.dex
+BackendBridge.launchGame вызывает preflightHookEngine на word 37 до reflection
+RenderGameActivity на word 224. Preflight запрашивает UNIQUE, вызывает ShadowHook.init
+через reflection, читает результат и при init result=0 дополнительно читает Java
+getInitErrno(). Ненулевой status превращается в IOException; нулевой разрешает
+продолжение. Это уже имеющаяся проверка инициализации в нашем launcher.
+Она подтверждена source pin и точными DEX code hashes в owned-preflight-excerpt.
+Успех reflection и настоящий результат телефона по статике не устанавливаются.
+Нельзя по одному donor <clinit> делать вывод, что весь current launcher игнорирует
+ошибки init. Эта внешняя проверка также не удостоверяет каждый отдельный hook.
+
+Game.<clinit> в classes3.dex:
+  ConfigBuilder → Mode.UNIQUE → ShadowHook.init(Config)
+  → System.loadLibrary(ImmEmulatorJ)
+  → System.loadLibrary(Game) → System.loadLibrary(bass)
+  → System.loadLibrary(multiplayer).
+
+В bytecode вызов init находится на word 17; его int result этот caller не читает:
+следующая инструкция на word 20 — const/4, а не move-result. Это не означает,
+что init завершился ошибкой. Порядок вызовов доказан, успех init не измерен.
+Метод содержит try на words 30..62 exclusive: ExceptionInInitializerError и
+UnsatisfiedLinkError из этой области ведут к word 62. Она включает первый
+loadLibrary(ImmEmulatorJ) на word 59. Следующие Game/bass/MP loads находятся вне
+этой try. Нельзя распространять эту обработку ошибок на все четыре библиотеки.
+Извлечение перепроверено по SHA актуального DEX и code words SHA метода;
+полный большой UI отчёт повторно не копировался.
+
+После загрузки MP точный JNI_OnLoad вызывает InitHookStuff и InstallSpecialHooks.
+До этого проверяются FindLib(Game) и FindLib(MP). В finite VM при отсутствии
+любой из двух баз JNI_OnLoad логирует и всё равно возвращает JNI_VERSION_1_6,
+не доходя до installer. При non-null базах и успешных synthetic JNI boundaries
+достигает installer. Поэтому успешное возвращение JNI version / загрузка .so
+сами по себе не доказывают, что игровой движок и его hooks инициализировались.
+
+InstallSpecialHooks → global InjectHooks → TextureDatabaseRuntime::InjectHooks
+→ CHook::Redirect(Game symbol LoadFullTexture, MP replacement lambda).
+
+Точная lambda:
+  ARM64: 0x1cd678; ARM32: Thumb pointer 0x1399b5.
+Она проверяет ненулевые this и entry-array pointer, после чего вызывает MP
+TextureDatabaseRuntime::LoadFullTexture с теми же this и texture index.
+При null возвращает 0. Эта связь воспроизведена точными инструкциями обеих ABI.
+
+В той же global цепочке CGame::InjectHooks запрашивает перенаправления:
+InitialiseOnceBeforeRW, InitialiseRenderWare, Process, Init2.
+InitialiseRenderWare из MP напрямую вызывает MP TextureDatabaseRuntime::Load,
+в том числе для CFG banks. MP Load проверяет варианты и затем через dlsym
+вызывает оригинальный Game Load. Политика выбора варианта уже закреплена в
+native-caps-discovery/bank-selection; здесь она не объявляется заново runtime PASS.
+Оригинальный Game Load/GetRWTexture/streaming имеют пути к Game LoadFullTexture.
+При успешной установке Redirect эти обращения могут попасть в MP lambda.
+Фактические запросы текстур и установленный hook на телефоне не наблюдались.
+
+Что активно связано, а что является только копией SDK
+
+Компонент                          Доказанная связь
+TextureDatabase::InjectHooks       Вызван global injector; тело — return.
+TextureDatabaseEntry::InjectHooks  Вызван global injector; тело — return.
+TextureListing::InjectHooks        Тело — return; в выбранном root graph вызова нет.
+TextureDatabaseRuntime::InjectHooks Вызван; регистрирует LoadFullTexture lambda.
+MP Load                           Прямой caller — MP InitialiseRenderWare.
+MP LoadFullTexture                Target lambda плюс SDK streaming callers.
+MP Entry::LoadInstanceHook         Есть null guards, но entry InjectHooks пуст.
+MP Entry::LoadInstance(pointer)    SDK реализация; её установка не доказана.
+MP ListingContainer::CreateRaster  Proxy к Game по pinned offset; сам факт наличия
+                                  proxy не доказывает вызов из активного пути.
+
+Важен полный C++ mangled name, const/reference и тип аргумента, а не короткое
+название метода. MP LoadFullTexture вызывает через CHook::CallFunction имя
+оригинального Game Entry::LoadInstance(const TextureListingContainer&).
+Это отличается от MP SDK Entry::LoadInstance(TextureListingContainer*).
+Точный Game метод принимает (entry, container) и вызывает оригинальный const
+CreateRaster с аргументами (container, entry). Этот CreateRaster — тот же producer,
+который уже проверен в native-upload-chain: RQ factory → virtual UploadMip → queue.
+Не нужно снова считать SDK non-const proxy источником этой уже доказанной цепочки.
+
+Как связана политика mip
+
+Новый full-method-proof исполняет MP LoadFullTexture от настоящего входа до
+границы оригинального Game LoadInstance, включая реальное чтение заголовка,
+ветвления, allocation arithmetic и CHook::CallFunction. Файл представлен bounded
+memory adapter; прочитаны настоящие pinned before/after record bytes. Queries
+Game total/RLE-segment size вычисляются отдельной VM оригинальных чистых функций,
+то есть ограничение self-binding модели остаётся явным.
+
+Для пары BC1 r7s_3b56d8b06ccb5d370001:
+- до mip generation: один уровень 512x512;
+- после: сохранённый encoded mip0 плюс полная цепочка;
+- при eligible metadata и Game cap8=1 MP передаёт 512x512 до и 256x256 после;
+- при cap8=0 обе записи передаются как 512x512.
+
+Все четыре positive сценария повторены на обеих ABI от входа native метода.
+Ещё четыре сценария на ABI проверяют ранние возвраты: null entries, empty entries,
+null file handle, injected file-read error. Полный native compressed-RLE branch
+не проверялся: у этой пары RLE flag=0; BC1 encoded GPU payload остаётся сжатым BC1.
+Оригинальный Game LoadInstance остановлен до исполнения в этом probe; его
+отдельный connector остановлен перед CreateRaster. Это согласованные конечные
+границы, а не запуск целого Android клиента. Источник данных, метаданные, chipset,
+состояние capability flags, hook success и реальные pixels телефона неизвестны.
+
+Установка hook — отдельный контракт
+
+InitHookStuff вызывает dlopen("libGame.so", 1) и сохраняет возвращённый handle,
+включая controlled null без немедленной проверки в самой этой функции.
+В Redirect и CallFunction результат dlsym проверяется: controlled null ведёт
+к Log и exit(0). Реальный exit не вызывался. При successful resolution probe
+Redirect остановлен перед первой операцией разрешений памяти и до patch body.
+Следовательно, dlsym success не доказывает запись hook, cache maintenance
+или последующий вызов replacement.
+
+Нельзя одинаково интерпретировать числовые RTLD flags/handles для ARM32 и ARM64.
+В pinned Bionic android-15.0.0_r1 RTLD_DEFAULT равен 0 на LP64 и 0xffffffff на LP32;
+RTLD_NOW также различается. Это versioned header reference, а не определение
+версии Android у пользователя. Реальные namespaces и symbol interposition
+могут быть установлены только по фактическому загруженному процессу.
+
+Основная фаза InstallSpecialHooks делает 17 ShadowHook requests на ABI.
+Среди texture методов здесь подтверждён GetEntry. При forcing всех return values
+ShadowHook в null или non-null последовательность этих 17 запросов и достижение
+конца фазы одинаковы. Это условная проверка обработки результата в caller,
+а не наблюдение реального отказа hooks. Фаза EGL/alpha resolver исключена.
+GetTexture_hook и GetDatabase_hook как функции присутствуют в MP, но их установка
+этим исследованием НЕ доказана. Ранее в сообщениях регистрации этих двух функций
+были ошибочно приписаны installer; текущие raw lists и данный итог это уточняют.
+
+APK содержит ShadowHook с версией "shadowhook version 1.0.10" на обеих ABI.
+Точные hashes находятся в dependency-proof-v1.json. Обнаружен нюанс ABI:
+объявленный в upstream header API shadowhook_get_init_errno отсутствует в обеих
+packaged dynamic export tables. Совпадающая version string не равна гарантии
+полной идентичности upstream build/API. При этом Java ShadowHook.getInitErrno()
+из outer preflight — другой API; отсутствие C export не доказывает отсутствие
+Java метода и не является основанием удалять существующий preflight.
+Для будущей диагностики использовать
+доступные export/API и фактический результат Java init, не придумывать вызов
+отсутствующей функции. В fresh ELF VM get_mode возвращает 0; constructors/init
+там не запускались, поэтому это НЕ текущее состояние режима на телефоне.
+Java caller запрашивает UNIQUE; успех и фактический get_mode процесса неизвестны.
+
+Практические правила для следующей адаптации
+
+1. Перед изменением SDK метода установить, каким полным symbol/name/offset он
+связан с загруженным Game. Empty InjectHooks и одно наличие C++ функции в .so
+не являются подтверждением активного override. Добавлять graphics policy в
+неподключённую SDK копию и ждать эффекта в игре — недостаточно.
+
+2. В будущей разрешённой проверке на физическом устройстве зафиксировать hashes
+APK/Game/MP/ShadowHook, Java init status, actual hook status/error и actual module
+для разрешённых function pointers (dladdr / relative offset), а также один
+счётчик вызова replacement. Только после этого считать hook active на устройстве.
+Для raw Redirect отдельно нужны реальный target, права/результат записи и callback
+witness; ShadowHook records сами по себе не покрывают этот другой способ.
+
+3. Для качества текстур дополнительно фиксировать выбранный банк и variant,
+Game cap8/chip, category/entry flags и исходные/переданные размеры контейнера.
+Сохранность encoded mip0 в DAT не гарантирует выбор mip0 потребителем. Не менять
+глобальный cap8 без учёта других consumers и не удалять mip-цепочки как обход.
+
+4. Для проблем nested texture references у MatFX недостаточно имени в TXT.
+Порядок bank registration, duplicate-name lookup, физические extras телефона
+и фактическое разрешение ссылки остаются UNKNOWN в этом scope. Наличие GetEntry
+hook не является доказательством bank priority или успешного MatFX lookup.
+
+5. Все новые доказательства находятся только в этом scope. Каждый JSON меньше
+500 KB, большие бинарные копии не создавались. curated.json содержит контрольные
+SHA, зависимости, матрицу статических/VM границ и перечень неизвестных условий.
+
+Версионные первичные источники, прочитанные 2026-12-09
+
+Android NDK JNI tips:
+https://developer.android.com/ndk/guides/jni-tips#native_libraries
+Используется для lifecycle/JNI терминов; не доказывает успех hooks клиента.
+
+Bionic dlfcn header и linker changes, android-15.0.0_r1:
+https://raw.githubusercontent.com/aosp-mirror/platform_bionic/android-15.0.0_r1/libc/include/dlfcn.h
+https://raw.githubusercontent.com/aosp-mirror/platform_bionic/android-15.0.0_r1/android-changes-for-ndk-developers.md
+Поддерживают различие ABI constants, lookup contract и зависимость порядка
+разрешения от Android/API. Не подменяют наблюдение действующего процесса.
+
+ShadowHook header/manual, v1.0.10:
+https://raw.githubusercontent.com/bytedance/android-inline-hook/v1.0.10/shadowhook/src/main/cpp/include/shadowhook.h
+https://raw.githubusercontent.com/bytedance/android-inline-hook/v1.0.10/doc/manual.md
+Описывают init и return/status API. Native hook_func_addr возвращает handle при
+успехе, null при ошибке; get_errno/to_errmsg дают диагностику. Этот контракт
+сопоставлен с реальными caller branches, без установки hook или проверки GPU.

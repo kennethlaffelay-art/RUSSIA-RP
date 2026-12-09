@@ -1,0 +1,58 @@
+{
+  "schema": "rrp-native-texture-ownership-bounded-v1",
+  "createdUTC": "2026-12-09T03:29:47.775711+00:00",
+  "status": "passed",
+  "AndroidRealTexturesOrGLExecuted": false,
+  "PluginDeinitializationRasterDestructionOrFreeExecuted": false,
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "MPSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+      "fixtures": 11,
+      "nativeMethodSteps": 14,
+      "MPProxyFixtures": 2,
+      "report": {
+        "path": "work/project-study-20261209/study/cache/native-texture-ownership/ownership-arm64-v8a-v1.json",
+        "bytes": 105463,
+        "sha256": "cb03000dd4cdf664c11e4472ea85ca1b5b173033deb060f7ab5b31edd0a18ff5"
+      }
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "MPSHA256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907",
+      "fixtures": 11,
+      "nativeMethodSteps": 14,
+      "MPProxyFixtures": 2,
+      "report": {
+        "path": "work/project-study-20261209/study/cache/native-texture-ownership/ownership-armeabi-v7a-v1.json",
+        "bytes": 108514,
+        "sha256": "bd5f0cf1fe343dbe96cfe1d2ca8f294b677e5d4b1dc421ac4769089b9aa6023f"
+      }
+    }
+  },
+  "findings": [
+    "On the tested already-loaded paths, actual Game GetRWTexture and GetTexture return the database texture pointer without adding a reference. Actual RwTextureRead adds one reference after a non-null texture lookup.",
+    "Balanced two Read/two Destroy steps move count1\u21922\u21923\u21922\u21921. The last database release invokes actual CanUnloadTextureEntry, changes tested streaming state3\u21925 and queues the entry index; database baseline count1 remains.",
+    "Destroy from database baseline1 restores/retains1 and queues the valid owning entry rather than entering ordinary cleanup. Ordinary final release enters plugin cleanup; the probe stops before its body.",
+    "TextureAnnihilate enters cleanup independently of the normal final-reference guard; its tested count2 becomes3 before the plugin boundary. It is not interchangeable with normal reference release.",
+    "DestroyTexture(reference-to-pointer) clears that caller holder after actual Destroy returns, while the database entry retains its own pointer and baseline reference.",
+    "MP Read and Annihilate proxies route to the exact packaged Game method offsets. Actual loaded base and callback invocation remain unobserved."
+  ],
+  "limits": [
+    "Synthetic valid objects, loaded/registered arrays and state fields under original Game self bindings; no real texture database or physical object is loaded.",
+    "Cleanup probes stop at plugin-deinitialization entry; no plugin destruction, raster destruction, texture pool free, GPU object deletion or complete lifetime is proved.",
+    "Only the listed already-loaded pointer and state cases are tested. Missing-payload load branches, all streaming transitions, concurrency, scene unload and device memory pressure remain unproved.",
+    "Lookup hash/string/memory models are inherited transparently from the sealed GetEntry refinement; no ownership of actual application callers is inferred merely from function names.",
+    "Streaming flags and lookup alias/parent flags occupy different fields and must not be conflated."
+  ],
+  "dependencies": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-texture-ownership/probe_ownership.py",
+      "sha256": "27c49dbde3d5e4795aa9e3d8278f952f1cdc5699d817d0508871ae523f7f5f27"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-hook-orchestration/getentry-lookup/probe_lookup.py",
+      "sha256": "1ab54b925ceddb9e88d0610661d50096dc0f83fe028f572ed489c3b0c94a9918"
+    }
+  ]
+}

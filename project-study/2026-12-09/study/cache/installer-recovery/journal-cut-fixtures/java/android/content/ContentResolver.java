@@ -1,0 +1,1 @@
+package android.content; import android.net.Uri; import android.database.Cursor; import java.io.*; public class ContentResolver {public Cursor query(Uri u,String[] p,String s,String[] a,String sort){throw new AssertionError("SAF forbidden");} public InputStream openInputStream(Uri u)throws IOException{throw new AssertionError("SAF forbidden");}}

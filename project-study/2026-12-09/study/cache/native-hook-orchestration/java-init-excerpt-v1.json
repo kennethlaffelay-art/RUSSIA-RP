@@ -1,0 +1,830 @@
+{
+  "schema": "rrp-Java-hook-init-excerpt-v1",
+  "createdUTC": "2026-12-09T03:07:28.324650+00:00",
+  "status": "passed-readonly-extraction",
+  "JavaOrAndroidExecuted": false,
+  "APKModified": false,
+  "APKExpectedSHA256": "b5c6f4ab04ee4e341cadcdb9c397a53315a3acdc10baf9f705470b56af1086ae",
+  "DEX": {
+    "entry": "classes3.dex",
+    "bytes": 9201184,
+    "sha256": "6bfe13c7b84750f2ede9c6586d380c051a360eac41a52e7c28db5ef168dfbfa1"
+  },
+  "method": {
+    "method": {
+      "class": "Lcom/wn/blackrussia/game/Game;",
+      "name": "<clinit>",
+      "prototype": "()V",
+      "access": 65544,
+      "method_index": 6087
+    },
+    "codeOffset": 5644532,
+    "header": {
+      "registers": 3,
+      "incoming": 0,
+      "outgoing": 2,
+      "tries": 1,
+      "debugOffset": 5097202,
+      "wordCount": 78
+    },
+    "codeWordsSHA256": "b15bc3d52c9a9410da27cc550c89903b0af596ec687e2c36857d3e7d0fffc100",
+    "references": [
+      {
+        "word_offset": 0,
+        "string": "vmVersion "
+      },
+      {
+        "word_offset": 4,
+        "invoke": {
+          "class": "Lcom/bytedance/shadowhook/ShadowHook$ConfigBuilder;",
+          "name": "<init>",
+          "prototype": "()V"
+        }
+      },
+      {
+        "word_offset": 7,
+        "field": {
+          "class": "Lcom/bytedance/shadowhook/ShadowHook$Mode;",
+          "name": "UNIQUE",
+          "type": "Lcom/bytedance/shadowhook/ShadowHook$Mode;"
+        }
+      },
+      {
+        "word_offset": 9,
+        "invoke": {
+          "class": "Lcom/bytedance/shadowhook/ShadowHook$ConfigBuilder;",
+          "name": "setMode",
+          "prototype": "(Lcom/bytedance/shadowhook/ShadowHook$Mode;)Lcom/bytedance/shadowhook/ShadowHook$ConfigBuilder;"
+        }
+      },
+      {
+        "word_offset": 13,
+        "invoke": {
+          "class": "Lcom/bytedance/shadowhook/ShadowHook$ConfigBuilder;",
+          "name": "build",
+          "prototype": "()Lcom/bytedance/shadowhook/ShadowHook$Config;"
+        }
+      },
+      {
+        "word_offset": 17,
+        "invoke": {
+          "class": "Lcom/bytedance/shadowhook/ShadowHook;",
+          "name": "init",
+          "prototype": "(Lcom/bytedance/shadowhook/ShadowHook$Config;)I"
+        }
+      },
+      {
+        "word_offset": 21,
+        "field": {
+          "class": "Lcom/wn/blackrussia/game/Game;",
+          "name": "vmVersion",
+          "type": "Ljava/lang/String;"
+        }
+      },
+      {
+        "word_offset": 23,
+        "field": {
+          "class": "Ljava/lang/System;",
+          "name": "out",
+          "type": "Ljava/io/PrintStream;"
+        }
+      },
+      {
+        "word_offset": 25,
+        "string": "**** Loading SO's"
+      },
+      {
+        "word_offset": 27,
+        "invoke": {
+          "class": "Ljava/io/PrintStream;",
+          "name": "println",
+          "prototype": "(Ljava/lang/String;)V"
+        }
+      },
+      {
+        "word_offset": 30,
+        "string": "java.vm.version"
+      },
+      {
+        "word_offset": 32,
+        "invoke": {
+          "class": "Ljava/lang/System;",
+          "name": "getProperty",
+          "prototype": "(Ljava/lang/String;)Ljava/lang/String;"
+        }
+      },
+      {
+        "word_offset": 36,
+        "field": {
+          "class": "Lcom/wn/blackrussia/game/Game;",
+          "name": "vmVersion",
+          "type": "Ljava/lang/String;"
+        }
+      },
+      {
+        "word_offset": 38,
+        "field": {
+          "class": "Ljava/lang/System;",
+          "name": "out",
+          "type": "Ljava/io/PrintStream;"
+        }
+      },
+      {
+        "word_offset": 42,
+        "invoke": {
+          "class": "Ljava/lang/StringBuilder;",
+          "name": "<init>",
+          "prototype": "(Ljava/lang/String;)V"
+        }
+      },
+      {
+        "word_offset": 45,
+        "field": {
+          "class": "Lcom/wn/blackrussia/game/Game;",
+          "name": "vmVersion",
+          "type": "Ljava/lang/String;"
+        }
+      },
+      {
+        "word_offset": 47,
+        "invoke": {
+          "class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "prototype": "(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+        }
+      },
+      {
+        "word_offset": 50,
+        "invoke": {
+          "class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "prototype": "()Ljava/lang/String;"
+        }
+      },
+      {
+        "word_offset": 54,
+        "invoke": {
+          "class": "Ljava/io/PrintStream;",
+          "name": "println",
+          "prototype": "(Ljava/lang/String;)V"
+        }
+      },
+      {
+        "word_offset": 57,
+        "string": "ImmEmulatorJ"
+      },
+      {
+        "word_offset": 59,
+        "invoke": {
+          "class": "Ljava/lang/System;",
+          "name": "loadLibrary",
+          "prototype": "(Ljava/lang/String;)V"
+        }
+      },
+      {
+        "word_offset": 62,
+        "string": "Game"
+      },
+      {
+        "word_offset": 64,
+        "invoke": {
+          "class": "Ljava/lang/System;",
+          "name": "loadLibrary",
+          "prototype": "(Ljava/lang/String;)V"
+        }
+      },
+      {
+        "word_offset": 67,
+        "string": "bass"
+      },
+      {
+        "word_offset": 69,
+        "invoke": {
+          "class": "Ljava/lang/System;",
+          "name": "loadLibrary",
+          "prototype": "(Ljava/lang/String;)V"
+        }
+      },
+      {
+        "word_offset": 72,
+        "string": "multiplayer"
+      },
+      {
+        "word_offset": 74,
+        "invoke": {
+          "class": "Ljava/lang/System;",
+          "name": "loadLibrary",
+          "prototype": "(Ljava/lang/String;)V"
+        }
+      }
+    ],
+    "instructions": [
+      {
+        "word": 0,
+        "opcode": "0x1a",
+        "words": [
+          26,
+          54983
+        ],
+        "string": "vmVersion "
+      },
+      {
+        "word": 2,
+        "opcode": "0x22",
+        "words": [
+          290,
+          318
+        ],
+        "type": "Lcom/bytedance/shadowhook/ShadowHook$ConfigBuilder;"
+      },
+      {
+        "word": 4,
+        "opcode": "0x70",
+        "words": [
+          4208,
+          1032,
+          1
+        ],
+        "invoke": {
+          "class": "Lcom/bytedance/shadowhook/ShadowHook$ConfigBuilder;",
+          "name": "<init>",
+          "prototype": "()V"
+        },
+        "argumentRegisters": [
+          1
+        ]
+      },
+      {
+        "word": 7,
+        "opcode": "0x62",
+        "words": [
+          610,
+          99
+        ],
+        "field": {
+          "class": "Lcom/bytedance/shadowhook/ShadowHook$Mode;",
+          "name": "UNIQUE",
+          "type": "Lcom/bytedance/shadowhook/ShadowHook$Mode;"
+        }
+      },
+      {
+        "word": 9,
+        "opcode": "0x6e",
+        "words": [
+          8302,
+          1034,
+          33
+        ],
+        "invoke": {
+          "class": "Lcom/bytedance/shadowhook/ShadowHook$ConfigBuilder;",
+          "name": "setMode",
+          "prototype": "(Lcom/bytedance/shadowhook/ShadowHook$Mode;)Lcom/bytedance/shadowhook/ShadowHook$ConfigBuilder;"
+        },
+        "argumentRegisters": [
+          1,
+          2
+        ]
+      },
+      {
+        "word": 12,
+        "opcode": "0xc",
+        "words": [
+          268
+        ]
+      },
+      {
+        "word": 13,
+        "opcode": "0x6e",
+        "words": [
+          4206,
+          1033,
+          1
+        ],
+        "invoke": {
+          "class": "Lcom/bytedance/shadowhook/ShadowHook$ConfigBuilder;",
+          "name": "build",
+          "prototype": "()Lcom/bytedance/shadowhook/ShadowHook$Config;"
+        },
+        "argumentRegisters": [
+          1
+        ]
+      },
+      {
+        "word": 16,
+        "opcode": "0xc",
+        "words": [
+          268
+        ]
+      },
+      {
+        "word": 17,
+        "opcode": "0x71",
+        "words": [
+          4209,
+          1035,
+          1
+        ],
+        "invoke": {
+          "class": "Lcom/bytedance/shadowhook/ShadowHook;",
+          "name": "init",
+          "prototype": "(Lcom/bytedance/shadowhook/ShadowHook$Config;)I"
+        },
+        "argumentRegisters": [
+          1
+        ]
+      },
+      {
+        "word": 20,
+        "opcode": "0x12",
+        "words": [
+          274
+        ]
+      },
+      {
+        "word": 21,
+        "opcode": "0x69",
+        "words": [
+          361,
+          8303
+        ],
+        "field": {
+          "class": "Lcom/wn/blackrussia/game/Game;",
+          "name": "vmVersion",
+          "type": "Ljava/lang/String;"
+        }
+      },
+      {
+        "word": 23,
+        "opcode": "0x62",
+        "words": [
+          354,
+          16015
+        ],
+        "field": {
+          "class": "Ljava/lang/System;",
+          "name": "out",
+          "type": "Ljava/io/PrintStream;"
+        }
+      },
+      {
+        "word": 25,
+        "opcode": "0x1a",
+        "words": [
+          538,
+          5992
+        ],
+        "string": "**** Loading SO's"
+      },
+      {
+        "word": 27,
+        "opcode": "0x6e",
+        "words": [
+          8302,
+          19926,
+          33
+        ],
+        "invoke": {
+          "class": "Ljava/io/PrintStream;",
+          "name": "println",
+          "prototype": "(Ljava/lang/String;)V"
+        },
+        "argumentRegisters": [
+          1,
+          2
+        ]
+      },
+      {
+        "word": 30,
+        "opcode": "0x1a",
+        "words": [
+          282,
+          44060
+        ],
+        "string": "java.vm.version"
+      },
+      {
+        "word": 32,
+        "opcode": "0x71",
+        "words": [
+          4209,
+          20429,
+          1
+        ],
+        "invoke": {
+          "class": "Ljava/lang/System;",
+          "name": "getProperty",
+          "prototype": "(Ljava/lang/String;)Ljava/lang/String;"
+        },
+        "argumentRegisters": [
+          1
+        ]
+      },
+      {
+        "word": 35,
+        "opcode": "0xc",
+        "words": [
+          268
+        ]
+      },
+      {
+        "word": 36,
+        "opcode": "0x69",
+        "words": [
+          361,
+          8303
+        ],
+        "field": {
+          "class": "Lcom/wn/blackrussia/game/Game;",
+          "name": "vmVersion",
+          "type": "Ljava/lang/String;"
+        }
+      },
+      {
+        "word": 38,
+        "opcode": "0x62",
+        "words": [
+          354,
+          16015
+        ],
+        "field": {
+          "class": "Ljava/lang/System;",
+          "name": "out",
+          "type": "Ljava/io/PrintStream;"
+        }
+      },
+      {
+        "word": 40,
+        "opcode": "0x22",
+        "words": [
+          546,
+          3456
+        ],
+        "type": "Ljava/lang/StringBuilder;"
+      },
+      {
+        "word": 42,
+        "opcode": "0x70",
+        "words": [
+          8304,
+          20391,
+          2
+        ],
+        "invoke": {
+          "class": "Ljava/lang/StringBuilder;",
+          "name": "<init>",
+          "prototype": "(Ljava/lang/String;)V"
+        },
+        "argumentRegisters": [
+          2,
+          0
+        ]
+      },
+      {
+        "word": 45,
+        "opcode": "0x62",
+        "words": [
+          98,
+          8303
+        ],
+        "field": {
+          "class": "Lcom/wn/blackrussia/game/Game;",
+          "name": "vmVersion",
+          "type": "Ljava/lang/String;"
+        }
+      },
+      {
+        "word": 47,
+        "opcode": "0x6e",
+        "words": [
+          8302,
+          20400,
+          2
+        ],
+        "invoke": {
+          "class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "prototype": "(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+        },
+        "argumentRegisters": [
+          2,
+          0
+        ]
+      },
+      {
+        "word": 50,
+        "opcode": "0x6e",
+        "words": [
+          4206,
+          20421,
+          2
+        ],
+        "invoke": {
+          "class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "prototype": "()Ljava/lang/String;"
+        },
+        "argumentRegisters": [
+          2
+        ]
+      },
+      {
+        "word": 53,
+        "opcode": "0xc",
+        "words": [
+          12
+        ]
+      },
+      {
+        "word": 54,
+        "opcode": "0x6e",
+        "words": [
+          8302,
+          19926,
+          1
+        ],
+        "invoke": {
+          "class": "Ljava/io/PrintStream;",
+          "name": "println",
+          "prototype": "(Ljava/lang/String;)V"
+        },
+        "argumentRegisters": [
+          1,
+          0
+        ]
+      },
+      {
+        "word": 57,
+        "opcode": "0x1a",
+        "words": [
+          26,
+          12167
+        ],
+        "string": "ImmEmulatorJ"
+      },
+      {
+        "word": 59,
+        "opcode": "0x71",
+        "words": [
+          4209,
+          20432,
+          0
+        ],
+        "invoke": {
+          "class": "Ljava/lang/System;",
+          "name": "loadLibrary",
+          "prototype": "(Ljava/lang/String;)V"
+        },
+        "argumentRegisters": [
+          0
+        ]
+      },
+      {
+        "word": 62,
+        "opcode": "0x1a",
+        "words": [
+          26,
+          11500
+        ],
+        "string": "Game"
+      },
+      {
+        "word": 64,
+        "opcode": "0x71",
+        "words": [
+          4209,
+          20432,
+          0
+        ],
+        "invoke": {
+          "class": "Ljava/lang/System;",
+          "name": "loadLibrary",
+          "prototype": "(Ljava/lang/String;)V"
+        },
+        "argumentRegisters": [
+          0
+        ]
+      },
+      {
+        "word": 67,
+        "opcode": "0x1a",
+        "words": [
+          26,
+          33211
+        ],
+        "string": "bass"
+      },
+      {
+        "word": 69,
+        "opcode": "0x71",
+        "words": [
+          4209,
+          20432,
+          0
+        ],
+        "invoke": {
+          "class": "Ljava/lang/System;",
+          "name": "loadLibrary",
+          "prototype": "(Ljava/lang/String;)V"
+        },
+        "argumentRegisters": [
+          0
+        ]
+      },
+      {
+        "word": 72,
+        "opcode": "0x1a",
+        "words": [
+          26,
+          46504
+        ],
+        "string": "multiplayer"
+      },
+      {
+        "word": 74,
+        "opcode": "0x71",
+        "words": [
+          4209,
+          20432,
+          0
+        ],
+        "invoke": {
+          "class": "Ljava/lang/System;",
+          "name": "loadLibrary",
+          "prototype": "(Ljava/lang/String;)V"
+        },
+        "argumentRegisters": [
+          0
+        ]
+      },
+      {
+        "word": 77,
+        "opcode": "0xe",
+        "words": [
+          14
+        ]
+      }
+    ]
+  },
+  "boundedRawTryHandlers": {
+    "handlerListCount": 1,
+    "tries": [
+      {
+        "firstWord": 30,
+        "wordCount": 32,
+        "exclusiveEndWord": 62,
+        "handlerOffsetFromList": 1,
+        "encodedSize": 2,
+        "typedHandlers": [
+          {
+            "typeIndex": 3417,
+            "type": "Ljava/lang/ExceptionInInitializerError;",
+            "handlerWord": 62
+          },
+          {
+            "typeIndex": 3465,
+            "type": "Ljava/lang/UnsatisfiedLinkError;",
+            "handlerWord": 62
+          }
+        ],
+        "catchAllWord": null
+      }
+    ]
+  },
+  "initResultConsumedByMoveResult": false,
+  "instructionsAroundInit": [
+    {
+      "word": 7,
+      "opcode": "0x62",
+      "words": [
+        610,
+        99
+      ],
+      "field": {
+        "class": "Lcom/bytedance/shadowhook/ShadowHook$Mode;",
+        "name": "UNIQUE",
+        "type": "Lcom/bytedance/shadowhook/ShadowHook$Mode;"
+      }
+    },
+    {
+      "word": 9,
+      "opcode": "0x6e",
+      "words": [
+        8302,
+        1034,
+        33
+      ],
+      "invoke": {
+        "class": "Lcom/bytedance/shadowhook/ShadowHook$ConfigBuilder;",
+        "name": "setMode",
+        "prototype": "(Lcom/bytedance/shadowhook/ShadowHook$Mode;)Lcom/bytedance/shadowhook/ShadowHook$ConfigBuilder;"
+      },
+      "argumentRegisters": [
+        1,
+        2
+      ]
+    },
+    {
+      "word": 12,
+      "opcode": "0xc",
+      "words": [
+        268
+      ]
+    },
+    {
+      "word": 13,
+      "opcode": "0x6e",
+      "words": [
+        4206,
+        1033,
+        1
+      ],
+      "invoke": {
+        "class": "Lcom/bytedance/shadowhook/ShadowHook$ConfigBuilder;",
+        "name": "build",
+        "prototype": "()Lcom/bytedance/shadowhook/ShadowHook$Config;"
+      },
+      "argumentRegisters": [
+        1
+      ]
+    },
+    {
+      "word": 16,
+      "opcode": "0xc",
+      "words": [
+        268
+      ]
+    },
+    {
+      "word": 17,
+      "opcode": "0x71",
+      "words": [
+        4209,
+        1035,
+        1
+      ],
+      "invoke": {
+        "class": "Lcom/bytedance/shadowhook/ShadowHook;",
+        "name": "init",
+        "prototype": "(Lcom/bytedance/shadowhook/ShadowHook$Config;)I"
+      },
+      "argumentRegisters": [
+        1
+      ]
+    },
+    {
+      "word": 20,
+      "opcode": "0x12",
+      "words": [
+        274
+      ]
+    },
+    {
+      "word": 21,
+      "opcode": "0x69",
+      "words": [
+        361,
+        8303
+      ],
+      "field": {
+        "class": "Lcom/wn/blackrussia/game/Game;",
+        "name": "vmVersion",
+        "type": "Ljava/lang/String;"
+      }
+    },
+    {
+      "word": 23,
+      "opcode": "0x62",
+      "words": [
+        354,
+        16015
+      ],
+      "field": {
+        "class": "Ljava/lang/System;",
+        "name": "out",
+        "type": "Ljava/io/PrintStream;"
+      }
+    }
+  ],
+  "limits": [
+    "This is one SHA-verified DEX method and its raw try-handler metadata, not ART execution or confirmation of real library initialization.",
+    "The ShadowHook init result is discarded at this exact caller: invoke-static returning int at word17 is followed by const/4 at word20, not move-result.",
+    "Method call order does not prove that the loaded native libraries, namespaces, symbol bindings or hook registrations succeeded on a device."
+  ],
+  "dependencies": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-hook-orchestration/extract_java_init.py",
+      "bytes": 5358,
+      "sha256": "6790e28d86e250ab4b76938bcd955d758451594d96960b16b0e622f5d00186f3"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/apk-inventory.json",
+      "bytes": 234423,
+      "sha256": "745b646a1d5ceb1e69f4d9d3e8cd3159a03c368719b1b514cc7d6d48b62f4195"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/gui-lifecycle/current-lifecycle-bytecode.json",
+      "bytes": 3198827,
+      "sha256": "3a58a913f73e78ccb6118349644708c8fd4c733cddf05a8e25828d9e1a08dd53"
+    }
+  ]
+}

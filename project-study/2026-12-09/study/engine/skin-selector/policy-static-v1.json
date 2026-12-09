@@ -1,0 +1,3797 @@
+{
+  "schema": "rrp-skin-policy-static-v1",
+  "createdUTC": "2026-12-09T03:24:19.244367+00:00",
+  "scriptSHA256": "889375efe5b30d6385db8084db74cd2cd90c6f60f2980c487ed2cc956a7dd993",
+  "graphHelperSHA256": "8f6e013201129837211a9cc2a2c84ae38e5a5129dda3ffe8c2b316b1185c3d36",
+  "nativeExecution": false,
+  "ABIs": {
+    "arm64-v8a": {
+      "sha256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "motionBlurRelocations": [
+        {
+          "symbol": "_ZN7CCamera16RenderMotionBlurEv",
+          "gotSlot": "0x849a38",
+          "section": ".rela.plt",
+          "type": 1026
+        }
+      ],
+      "functions": {
+        "RpSkinGeometryGetSkin": {
+          "name": "RpSkinGeometryGetSkin",
+          "address": 2481824,
+          "size": 20,
+          "type": 2,
+          "section": 9,
+          "disassembly": [
+            {
+              "address": "0x25dea0",
+              "op": "adrp",
+              "args": "x8, #0x84d000"
+            },
+            {
+              "address": "0x25dea4",
+              "op": "ldr",
+              "args": "x8, [x8, #0x508]"
+            },
+            {
+              "address": "0x25dea8",
+              "op": "ldrsw",
+              "args": "x8, [x8, #8]"
+            },
+            {
+              "address": "0x25deac",
+              "op": "ldr",
+              "args": "x0, [x0, x8]"
+            },
+            {
+              "address": "0x25deb0",
+              "op": "ret",
+              "args": ""
+            }
+          ],
+          "calls": [],
+          "codeSHA256": "30462decd840c6433aff5dfcaae796bca09999130edcc2ebcc451a49a237255d"
+        },
+        "RpSkinGetVertexBoneWeights": {
+          "name": "RpSkinGetVertexBoneWeights",
+          "address": 2482772,
+          "size": 8,
+          "type": 2,
+          "section": 9,
+          "disassembly": [
+            {
+              "address": "0x25e254",
+              "op": "ldr",
+              "args": "x0, [x0, #0x28]"
+            },
+            {
+              "address": "0x25e258",
+              "op": "ret",
+              "args": ""
+            }
+          ],
+          "calls": [],
+          "codeSHA256": "c0b9896d6c3d8aacf384c0d0cf5d897e84f621efe31cc89c980be348eb9c6614"
+        },
+        "_Z27_rpGeometryNeedsPreciseSkinPK10RpGeometryP6RpSkin": {
+          "name": "_Z27_rpGeometryNeedsPreciseSkinPK10RpGeometryP6RpSkin",
+          "address": 2923300,
+          "size": 216,
+          "type": 2,
+          "section": 9,
+          "disassembly": [
+            {
+              "address": "0x2c9b24",
+              "op": "str",
+              "args": "x19, [sp, #-0x20]!"
+            },
+            {
+              "address": "0x2c9b28",
+              "op": "stp",
+              "args": "x29, x30, [sp, #0x10]"
+            },
+            {
+              "address": "0x2c9b2c",
+              "op": "add",
+              "args": "x29, sp, #0x10"
+            },
+            {
+              "address": "0x2c9b30",
+              "op": "ldr",
+              "args": "w8, [x1, #0x18]"
+            },
+            {
+              "address": "0x2c9b34",
+              "op": "mov",
+              "args": "x19, x0"
+            },
+            {
+              "address": "0x2c9b38",
+              "op": "cmp",
+              "args": "w8, #4"
+            },
+            {
+              "address": "0x2c9b3c",
+              "op": "b.ne",
+              "args": "#0x2c9bec"
+            },
+            {
+              "address": "0x2c9b40",
+              "op": "mov",
+              "args": "x0, x19"
+            },
+            {
+              "address": "0x2c9b44",
+              "op": "bl",
+              "args": "#0x21abd0"
+            },
+            {
+              "address": "0x2c9b48",
+              "op": "bl",
+              "args": "#0x2191c0"
+            },
+            {
+              "address": "0x2c9b4c",
+              "op": "ldr",
+              "args": "w8, [x19, #0x1c]"
+            },
+            {
+              "address": "0x2c9b50",
+              "op": "cbz",
+              "args": "w8, #0x2c9bec"
+            },
+            {
+              "address": "0x2c9b54",
+              "op": "sub",
+              "args": "w9, w8, #1"
+            },
+            {
+              "address": "0x2c9b58",
+              "op": "add",
+              "args": "x10, x9, #1"
+            },
+            {
+              "address": "0x2c9b5c",
+              "op": "cmp",
+              "args": "x10, #8"
+            },
+            {
+              "address": "0x2c9b60",
+              "op": "fmov",
+              "args": "s0, wzr"
+            },
+            {
+              "address": "0x2c9b64",
+              "op": "b.lo",
+              "args": "#0x2c9bc4"
+            },
+            {
+              "address": "0x2c9b68",
+              "op": "and",
+              "args": "w9, w8, #7"
+            },
+            {
+              "address": "0x2c9b6c",
+              "op": "tst",
+              "args": "w8, #7"
+            },
+            {
+              "address": "0x2c9b70",
+              "op": "mov",
+              "args": "w11, #8"
+            },
+            {
+              "address": "0x2c9b74",
+              "op": "csel",
+              "args": "x9, x11, x9, eq"
+            },
+            {
+              "address": "0x2c9b78",
+              "op": "sub",
+              "args": "x10, x10, x9"
+            },
+            {
+              "address": "0x2c9b7c",
+              "op": "cbz",
+              "args": "x10, #0x2c9bc4"
+            },
+            {
+              "address": "0x2c9b80",
+              "op": "sub",
+              "args": "w8, w8, w10"
+            },
+            {
+              "address": "0x2c9b84",
+              "op": "add",
+              "args": "x11, x0, x10, lsl #4"
+            },
+            {
+              "address": "0x2c9b88",
+              "op": "add",
+              "args": "x12, x0, #0x4c"
+            },
+            {
+              "address": "0x2c9b8c",
+              "op": "movi",
+              "args": "v0.2d, #0000000000000000"
+            },
+            {
+              "address": "0x2c9b90",
+              "op": "movi",
+              "args": "v1.2d, #0000000000000000"
+            },
+            {
+              "address": "0x2c9b94",
+              "op": "sub",
+              "args": "x13, x12, #0x40"
+            },
+            {
+              "address": "0x2c9b98",
+              "op": "ld4",
+              "args": "{v2.4s, v3.4s, v4.4s, v5.4s}, [x12]"
+            },
+            {
+              "address": "0x2c9b9c",
+              "op": "ld4",
+              "args": "{v16.4s, v17.4s, v18.4s, v19.4s}, [x13]"
+            },
+            {
+              "address": "0x2c9ba0",
+              "op": "sub",
+              "args": "x10, x10, #8"
+            },
+            {
+              "address": "0x2c9ba4",
+              "op": "add",
+              "args": "x12, x12, #0x80"
+            },
+            {
+              "address": "0x2c9ba8",
+              "op": "fmaxnm",
+              "args": "v1.4s, v2.4s, v1.4s"
+            },
+            {
+              "address": "0x2c9bac",
+              "op": "fmaxnm",
+              "args": "v0.4s, v16.4s, v0.4s"
+            },
+            {
+              "address": "0x2c9bb0",
+              "op": "cbnz",
+              "args": "x10, #0x2c9b94"
+            },
+            {
+              "address": "0x2c9bb4",
+              "op": "fmaxnm",
+              "args": "v0.4s, v0.4s, v1.4s"
+            },
+            {
+              "address": "0x2c9bb8",
+              "op": "fmaxnmv",
+              "args": "s0, v0.4s"
+            },
+            {
+              "address": "0x2c9bbc",
+              "op": "mov",
+              "args": "x0, x11"
+            },
+            {
+              "address": "0x2c9bc0",
+              "op": "cbz",
+              "args": "x9, #0x2c9bd8"
+            },
+            {
+              "address": "0x2c9bc4",
+              "op": "add",
+              "args": "x9, x0, #0xc"
+            },
+            {
+              "address": "0x2c9bc8",
+              "op": "ldr",
+              "args": "s1, [x9], #0x10"
+            },
+            {
+              "address": "0x2c9bcc",
+              "op": "sub",
+              "args": "w8, w8, #1"
+            },
+            {
+              "address": "0x2c9bd0",
+              "op": "fmaxnm",
+              "args": "s0, s1, s0"
+            },
+            {
+              "address": "0x2c9bd4",
+              "op": "cbnz",
+              "args": "w8, #0x2c9bc8"
+            },
+            {
+              "address": "0x2c9bd8",
+              "op": "adrp",
+              "args": "x8, #0x710000"
+            },
+            {
+              "address": "0x2c9bdc",
+              "op": "ldr",
+              "args": "s1, [x8, #0xae8]"
+            },
+            {
+              "address": "0x2c9be0",
+              "op": "fcmp",
+              "args": "s0, s1"
+            },
+            {
+              "address": "0x2c9be4",
+              "op": "cset",
+              "args": "w0, ge"
+            },
+            {
+              "address": "0x2c9be8",
+              "op": "b",
+              "args": "#0x2c9bf0"
+            },
+            {
+              "address": "0x2c9bec",
+              "op": "mov",
+              "args": "w0, wzr"
+            },
+            {
+              "address": "0x2c9bf0",
+              "op": "ldp",
+              "args": "x29, x30, [sp, #0x10]"
+            },
+            {
+              "address": "0x2c9bf4",
+              "op": "ldr",
+              "args": "x19, [sp], #0x20"
+            },
+            {
+              "address": "0x2c9bf8",
+              "op": "ret",
+              "args": ""
+            }
+          ],
+          "calls": [
+            {
+              "pc": "0x2c9b44",
+              "symbol": "RpSkinGeometryGetSkin",
+              "slot": "0x83e698",
+              "PLT": "0x21abd0",
+              "precedingInstructions": [
+                {
+                  "address": "0x2c9b24",
+                  "op": "str",
+                  "args": "x19, [sp, #-0x20]!"
+                },
+                {
+                  "address": "0x2c9b28",
+                  "op": "stp",
+                  "args": "x29, x30, [sp, #0x10]"
+                },
+                {
+                  "address": "0x2c9b2c",
+                  "op": "add",
+                  "args": "x29, sp, #0x10"
+                },
+                {
+                  "address": "0x2c9b30",
+                  "op": "ldr",
+                  "args": "w8, [x1, #0x18]"
+                },
+                {
+                  "address": "0x2c9b34",
+                  "op": "mov",
+                  "args": "x19, x0"
+                },
+                {
+                  "address": "0x2c9b38",
+                  "op": "cmp",
+                  "args": "w8, #4"
+                },
+                {
+                  "address": "0x2c9b3c",
+                  "op": "b.ne",
+                  "args": "#0x2c9bec"
+                },
+                {
+                  "address": "0x2c9b40",
+                  "op": "mov",
+                  "args": "x0, x19"
+                }
+              ]
+            },
+            {
+              "pc": "0x2c9b48",
+              "symbol": "RpSkinGetVertexBoneWeights",
+              "slot": "0x83d990",
+              "PLT": "0x2191c0",
+              "precedingInstructions": [
+                {
+                  "address": "0x2c9b28",
+                  "op": "stp",
+                  "args": "x29, x30, [sp, #0x10]"
+                },
+                {
+                  "address": "0x2c9b2c",
+                  "op": "add",
+                  "args": "x29, sp, #0x10"
+                },
+                {
+                  "address": "0x2c9b30",
+                  "op": "ldr",
+                  "args": "w8, [x1, #0x18]"
+                },
+                {
+                  "address": "0x2c9b34",
+                  "op": "mov",
+                  "args": "x19, x0"
+                },
+                {
+                  "address": "0x2c9b38",
+                  "op": "cmp",
+                  "args": "w8, #4"
+                },
+                {
+                  "address": "0x2c9b3c",
+                  "op": "b.ne",
+                  "args": "#0x2c9bec"
+                },
+                {
+                  "address": "0x2c9b40",
+                  "op": "mov",
+                  "args": "x0, x19"
+                },
+                {
+                  "address": "0x2c9b44",
+                  "op": "bl",
+                  "args": "#0x21abd0"
+                }
+              ]
+            }
+          ],
+          "codeSHA256": "3d7115ec14689a67b48509ea48b742c615ca9514685431e006cfd7e09ea33ea4"
+        },
+        "_Z42_rxOpenGLAllInOneAtomicInstanceVertexArrayP24RxOpenGLMeshInstanceDataPK8RpAtomicPK10RpGeometry14RpGeometryFlagiiPhP6RwRGBASA_": {
+          "name": "_Z42_rxOpenGLAllInOneAtomicInstanceVertexArrayP24RxOpenGLMeshInstanceDataPK8RpAtomicPK10RpGeometry14RpGeometryFlagiiPhP6RwRGBASA_",
+          "address": 2930720,
+          "size": 1036,
+          "type": 2,
+          "section": 9,
+          "disassembly": [
+            {
+              "address": "0x2cb820",
+              "op": "ldrh",
+              "args": "w9, [x1, #0x7c]"
+            },
+            {
+              "address": "0x2cb824",
+              "op": "ldrh",
+              "args": "w8, [x1, #0x7e]"
+            },
+            {
+              "address": "0x2cb828",
+              "op": "sxth",
+              "args": "x12, w9"
+            },
+            {
+              "address": "0x2cb82c",
+              "op": "cmp",
+              "args": "w9, w8"
+            },
+            {
+              "address": "0x2cb830",
+              "op": "b.ne",
+              "args": "#0x2cb8f4"
+            },
+            {
+              "address": "0x2cb834",
+              "op": "cbz",
+              "args": "w5, #0x2cb840"
+            },
+            {
+              "address": "0x2cb838",
+              "op": "ldrh",
+              "args": "w8, [x2, #0x14]"
+            },
+            {
+              "address": "0x2cb83c",
+              "op": "tbz",
+              "args": "w8, #1, #0x2cb890"
+            },
+            {
+              "address": "0x2cb840",
+              "op": "ldr",
+              "args": "w8, [x0, #0xc]"
+            },
+            {
+              "address": "0x2cb844",
+              "op": "cbz",
+              "args": "w8, #0x2cb890"
+            },
+            {
+              "address": "0x2cb848",
+              "op": "ldr",
+              "args": "x9, [x2, #0xa0]"
+            },
+            {
+              "address": "0x2cb84c",
+              "op": "mov",
+              "args": "w10, #0x28"
+            },
+            {
+              "address": "0x2cb850",
+              "op": "mov",
+              "args": "w11, #0xc"
+            },
+            {
+              "address": "0x2cb854",
+              "op": "madd",
+              "args": "x9, x12, x10, x9"
+            },
+            {
+              "address": "0x2cb858",
+              "op": "ldr",
+              "args": "x9, [x9, #0x18]"
+            },
+            {
+              "address": "0x2cb85c",
+              "op": "ldr",
+              "args": "w10, [x0, #0x20]"
+            },
+            {
+              "address": "0x2cb860",
+              "op": "nop",
+              "args": ""
+            },
+            {
+              "address": "0x2cb864",
+              "op": "madd",
+              "args": "x9, x10, x11, x9"
+            },
+            {
+              "address": "0x2cb868",
+              "op": "mov",
+              "args": "x10, x6"
+            },
+            {
+              "address": "0x2cb86c",
+              "op": "ldr",
+              "args": "w11, [x9, #8]"
+            },
+            {
+              "address": "0x2cb870",
+              "op": "sub",
+              "args": "w8, w8, #1"
+            },
+            {
+              "address": "0x2cb874",
+              "op": "str",
+              "args": "w11, [x10, #8]"
+            },
+            {
+              "address": "0x2cb878",
+              "op": "ldr",
+              "args": "x11, [x9]"
+            },
+            {
+              "address": "0x2cb87c",
+              "op": "add",
+              "args": "x9, x9, #0xc"
+            },
+            {
+              "address": "0x2cb880",
+              "op": "str",
+              "args": "x11, [x10]"
+            },
+            {
+              "address": "0x2cb884",
+              "op": "ldr",
+              "args": "w11, [x0, #8]"
+            },
+            {
+              "address": "0x2cb888",
+              "op": "add",
+              "args": "x10, x10, x11"
+            },
+            {
+              "address": "0x2cb88c",
+              "op": "cbnz",
+              "args": "w8, #0x2cb86c"
+            },
+            {
+              "address": "0x2cb890",
+              "op": "tbz",
+              "args": "w3, #4, #0x2cb994"
+            },
+            {
+              "address": "0x2cb894",
+              "op": "and",
+              "args": "w8, w3, #0x10"
+            },
+            {
+              "address": "0x2cb898",
+              "op": "cbz",
+              "args": "w5, #0x2cb8a4"
+            },
+            {
+              "address": "0x2cb89c",
+              "op": "ldrh",
+              "args": "w9, [x2, #0x14]"
+            },
+            {
+              "address": "0x2cb8a0",
+              "op": "tbz",
+              "args": "w9, #2, #0x2cba64"
+            },
+            {
+              "address": "0x2cb8a4",
+              "op": "ldr",
+              "args": "w9, [x0, #0xc]"
+            },
+            {
+              "address": "0x2cb8a8",
+              "op": "cbz",
+              "args": "w9, #0x2cba64"
+            },
+            {
+              "address": "0x2cb8ac",
+              "op": "ldr",
+              "args": "x10, [x2, #0xa0]"
+            },
+            {
+              "address": "0x2cb8b0",
+              "op": "mov",
+              "args": "w11, #0x28"
+            },
+            {
+              "address": "0x2cb8b4",
+              "op": "mov",
+              "args": "w13, #0xc"
+            },
+            {
+              "address": "0x2cb8b8",
+              "op": "madd",
+              "args": "x10, x12, x11, x10"
+            },
+            {
+              "address": "0x2cb8bc",
+              "op": "ldr",
+              "args": "x11, [x10, #0x20]"
+            },
+            {
+              "address": "0x2cb8c0",
+              "op": "ldr",
+              "args": "w12, [x0, #0x20]"
+            },
+            {
+              "address": "0x2cb8c4",
+              "op": "add",
+              "args": "x10, x6, #0xc"
+            },
+            {
+              "address": "0x2cb8c8",
+              "op": "madd",
+              "args": "x11, x12, x13, x11"
+            },
+            {
+              "address": "0x2cb8cc",
+              "op": "ldr",
+              "args": "w12, [x11, #8]"
+            },
+            {
+              "address": "0x2cb8d0",
+              "op": "sub",
+              "args": "w9, w9, #1"
+            },
+            {
+              "address": "0x2cb8d4",
+              "op": "str",
+              "args": "w12, [x10, #8]"
+            },
+            {
+              "address": "0x2cb8d8",
+              "op": "ldr",
+              "args": "x12, [x11]"
+            },
+            {
+              "address": "0x2cb8dc",
+              "op": "add",
+              "args": "x11, x11, #0xc"
+            },
+            {
+              "address": "0x2cb8e0",
+              "op": "str",
+              "args": "x12, [x10]"
+            },
+            {
+              "address": "0x2cb8e4",
+              "op": "ldr",
+              "args": "w12, [x0, #8]"
+            },
+            {
+              "address": "0x2cb8e8",
+              "op": "add",
+              "args": "x10, x10, x12"
+            },
+            {
+              "address": "0x2cb8ec",
+              "op": "cbnz",
+              "args": "w9, #0x2cb8cc"
+            },
+            {
+              "address": "0x2cb8f0",
+              "op": "b",
+              "args": "#0x2cba64"
+            },
+            {
+              "address": "0x2cb8f4",
+              "op": "ldr",
+              "args": "x13, [x2, #0xa0]"
+            },
+            {
+              "address": "0x2cb8f8",
+              "op": "sxth",
+              "args": "x14, w8"
+            },
+            {
+              "address": "0x2cb8fc",
+              "op": "mov",
+              "args": "w8, #0x28"
+            },
+            {
+              "address": "0x2cb900",
+              "op": "ldr",
+              "args": "w15, [x0, #0x20]"
+            },
+            {
+              "address": "0x2cb904",
+              "op": "nop",
+              "args": ""
+            },
+            {
+              "address": "0x2cb908",
+              "op": "madd",
+              "args": "x10, x12, x8, x13"
+            },
+            {
+              "address": "0x2cb90c",
+              "op": "madd",
+              "args": "x8, x14, x8, x13"
+            },
+            {
+              "address": "0x2cb910",
+              "op": "ldp",
+              "args": "s0, s1, [x1, #0x84]"
+            },
+            {
+              "address": "0x2cb914",
+              "op": "ldr",
+              "args": "x10, [x10, #0x18]"
+            },
+            {
+              "address": "0x2cb918",
+              "op": "ldr",
+              "args": "x8, [x8, #0x18]"
+            },
+            {
+              "address": "0x2cb91c",
+              "op": "ldr",
+              "args": "w9, [x0, #0xc]"
+            },
+            {
+              "address": "0x2cb920",
+              "op": "add",
+              "args": "x11, x15, x15, lsl #1"
+            },
+            {
+              "address": "0x2cb924",
+              "op": "lsl",
+              "args": "x11, x11, #2"
+            },
+            {
+              "address": "0x2cb928",
+              "op": "add",
+              "args": "x10, x10, x11"
+            },
+            {
+              "address": "0x2cb92c",
+              "op": "add",
+              "args": "x11, x8, x11"
+            },
+            {
+              "address": "0x2cb930",
+              "op": "fmul",
+              "args": "s0, s0, s1"
+            },
+            {
+              "address": "0x2cb934",
+              "op": "tbnz",
+              "args": "w3, #4, #0x2cb99c"
+            },
+            {
+              "address": "0x2cb938",
+              "op": "cbz",
+              "args": "w9, #0x2cb994"
+            },
+            {
+              "address": "0x2cb93c",
+              "op": "mov",
+              "args": "x8, x6"
+            },
+            {
+              "address": "0x2cb940",
+              "op": "ldr",
+              "args": "s1, [x10]"
+            },
+            {
+              "address": "0x2cb944",
+              "op": "ldr",
+              "args": "s2, [x11]"
+            },
+            {
+              "address": "0x2cb948",
+              "op": "sub",
+              "args": "w9, w9, #1"
+            },
+            {
+              "address": "0x2cb94c",
+              "op": "fsub",
+              "args": "s2, s2, s1"
+            },
+            {
+              "address": "0x2cb950",
+              "op": "fmadd",
+              "args": "s1, s0, s2, s1"
+            },
+            {
+              "address": "0x2cb954",
+              "op": "str",
+              "args": "s1, [x8]"
+            },
+            {
+              "address": "0x2cb958",
+              "op": "ldr",
+              "args": "s1, [x10, #4]"
+            },
+            {
+              "address": "0x2cb95c",
+              "op": "ldr",
+              "args": "s2, [x11, #4]"
+            },
+            {
+              "address": "0x2cb960",
+              "op": "fsub",
+              "args": "s2, s2, s1"
+            },
+            {
+              "address": "0x2cb964",
+              "op": "fmadd",
+              "args": "s1, s0, s2, s1"
+            },
+            {
+              "address": "0x2cb968",
+              "op": "str",
+              "args": "s1, [x8, #4]"
+            },
+            {
+              "address": "0x2cb96c",
+              "op": "ldr",
+              "args": "s1, [x10, #8]"
+            },
+            {
+              "address": "0x2cb970",
+              "op": "ldr",
+              "args": "s2, [x11, #8]"
+            },
+            {
+              "address": "0x2cb974",
+              "op": "add",
+              "args": "x10, x10, #0xc"
+            },
+            {
+              "address": "0x2cb978",
+              "op": "add",
+              "args": "x11, x11, #0xc"
+            },
+            {
+              "address": "0x2cb97c",
+              "op": "fsub",
+              "args": "s2, s2, s1"
+            },
+            {
+              "address": "0x2cb980",
+              "op": "fmadd",
+              "args": "s1, s0, s2, s1"
+            },
+            {
+              "address": "0x2cb984",
+              "op": "str",
+              "args": "s1, [x8, #8]"
+            },
+            {
+              "address": "0x2cb988",
+              "op": "ldr",
+              "args": "w12, [x0, #8]"
+            },
+            {
+              "address": "0x2cb98c",
+              "op": "add",
+              "args": "x8, x8, x12"
+            },
+            {
+              "address": "0x2cb990",
+              "op": "cbnz",
+              "args": "w9, #0x2cb940"
+            },
+            {
+              "address": "0x2cb994",
+              "op": "mov",
+              "args": "w8, wzr"
+            },
+            {
+              "address": "0x2cb998",
+              "op": "b",
+              "args": "#0x2cba64"
+            },
+            {
+              "address": "0x2cb99c",
+              "op": "and",
+              "args": "w8, w3, #0x10"
+            },
+            {
+              "address": "0x2cb9a0",
+              "op": "cbz",
+              "args": "w9, #0x2cba64"
+            },
+            {
+              "address": "0x2cb9a4",
+              "op": "mov",
+              "args": "w16, #0x28"
+            },
+            {
+              "address": "0x2cb9a8",
+              "op": "madd",
+              "args": "x14, x14, x16, x13"
+            },
+            {
+              "address": "0x2cb9ac",
+              "op": "madd",
+              "args": "x12, x12, x16, x13"
+            },
+            {
+              "address": "0x2cb9b0",
+              "op": "ldr",
+              "args": "x13, [x14, #0x20]"
+            },
+            {
+              "address": "0x2cb9b4",
+              "op": "ldr",
+              "args": "x14, [x12, #0x20]"
+            },
+            {
+              "address": "0x2cb9b8",
+              "op": "add",
+              "args": "x12, x15, x15, lsl #1"
+            },
+            {
+              "address": "0x2cb9bc",
+              "op": "lsl",
+              "args": "x15, x12, #2"
+            },
+            {
+              "address": "0x2cb9c0",
+              "op": "add",
+              "args": "x12, x13, x15"
+            },
+            {
+              "address": "0x2cb9c4",
+              "op": "add",
+              "args": "x13, x14, x15"
+            },
+            {
+              "address": "0x2cb9c8",
+              "op": "mov",
+              "args": "x14, x6"
+            },
+            {
+              "address": "0x2cb9cc",
+              "op": "ldr",
+              "args": "s1, [x10]"
+            },
+            {
+              "address": "0x2cb9d0",
+              "op": "ldr",
+              "args": "s2, [x11]"
+            },
+            {
+              "address": "0x2cb9d4",
+              "op": "sub",
+              "args": "w9, w9, #1"
+            },
+            {
+              "address": "0x2cb9d8",
+              "op": "fsub",
+              "args": "s2, s2, s1"
+            },
+            {
+              "address": "0x2cb9dc",
+              "op": "fmadd",
+              "args": "s1, s0, s2, s1"
+            },
+            {
+              "address": "0x2cb9e0",
+              "op": "str",
+              "args": "s1, [x14]"
+            },
+            {
+              "address": "0x2cb9e4",
+              "op": "ldr",
+              "args": "s1, [x10, #4]"
+            },
+            {
+              "address": "0x2cb9e8",
+              "op": "ldr",
+              "args": "s2, [x11, #4]"
+            },
+            {
+              "address": "0x2cb9ec",
+              "op": "fsub",
+              "args": "s2, s2, s1"
+            },
+            {
+              "address": "0x2cb9f0",
+              "op": "fmadd",
+              "args": "s1, s0, s2, s1"
+            },
+            {
+              "address": "0x2cb9f4",
+              "op": "str",
+              "args": "s1, [x14, #4]"
+            },
+            {
+              "address": "0x2cb9f8",
+              "op": "ldr",
+              "args": "s1, [x10, #8]"
+            },
+            {
+              "address": "0x2cb9fc",
+              "op": "ldr",
+              "args": "s2, [x11, #8]"
+            },
+            {
+              "address": "0x2cba00",
+              "op": "add",
+              "args": "x10, x10, #0xc"
+            },
+            {
+              "address": "0x2cba04",
+              "op": "add",
+              "args": "x11, x11, #0xc"
+            },
+            {
+              "address": "0x2cba08",
+              "op": "fsub",
+              "args": "s2, s2, s1"
+            },
+            {
+              "address": "0x2cba0c",
+              "op": "fmadd",
+              "args": "s1, s0, s2, s1"
+            },
+            {
+              "address": "0x2cba10",
+              "op": "str",
+              "args": "s1, [x14, #8]"
+            },
+            {
+              "address": "0x2cba14",
+              "op": "ldr",
+              "args": "s1, [x13]"
+            },
+            {
+              "address": "0x2cba18",
+              "op": "ldr",
+              "args": "s2, [x12]"
+            },
+            {
+              "address": "0x2cba1c",
+              "op": "fsub",
+              "args": "s2, s2, s1"
+            },
+            {
+              "address": "0x2cba20",
+              "op": "fmadd",
+              "args": "s1, s0, s2, s1"
+            },
+            {
+              "address": "0x2cba24",
+              "op": "str",
+              "args": "s1, [x14, #0xc]"
+            },
+            {
+              "address": "0x2cba28",
+              "op": "ldr",
+              "args": "s1, [x13, #4]"
+            },
+            {
+              "address": "0x2cba2c",
+              "op": "ldr",
+              "args": "s2, [x12, #4]"
+            },
+            {
+              "address": "0x2cba30",
+              "op": "fsub",
+              "args": "s2, s2, s1"
+            },
+            {
+              "address": "0x2cba34",
+              "op": "fmadd",
+              "args": "s1, s0, s2, s1"
+            },
+            {
+              "address": "0x2cba38",
+              "op": "str",
+              "args": "s1, [x14, #0x10]"
+            },
+            {
+              "address": "0x2cba3c",
+              "op": "ldr",
+              "args": "s1, [x13, #8]"
+            },
+            {
+              "address": "0x2cba40",
+              "op": "ldr",
+              "args": "s2, [x12, #8]"
+            },
+            {
+              "address": "0x2cba44",
+              "op": "add",
+              "args": "x13, x13, #0xc"
+            },
+            {
+              "address": "0x2cba48",
+              "op": "add",
+              "args": "x12, x12, #0xc"
+            },
+            {
+              "address": "0x2cba4c",
+              "op": "fsub",
+              "args": "s2, s2, s1"
+            },
+            {
+              "address": "0x2cba50",
+              "op": "fmadd",
+              "args": "s1, s0, s2, s1"
+            },
+            {
+              "address": "0x2cba54",
+              "op": "str",
+              "args": "s1, [x14, #0x14]"
+            },
+            {
+              "address": "0x2cba58",
+              "op": "ldr",
+              "args": "w15, [x0, #8]"
+            },
+            {
+              "address": "0x2cba5c",
+              "op": "add",
+              "args": "x14, x14, x15"
+            },
+            {
+              "address": "0x2cba60",
+              "op": "cbnz",
+              "args": "w9, #0x2cb9cc"
+            },
+            {
+              "address": "0x2cba64",
+              "op": "cmp",
+              "args": "w8, #0"
+            },
+            {
+              "address": "0x2cba68",
+              "op": "mov",
+              "args": "w8, #0x18"
+            },
+            {
+              "address": "0x2cba6c",
+              "op": "mov",
+              "args": "w9, #0xc"
+            },
+            {
+              "address": "0x2cba70",
+              "op": "csel",
+              "args": "w8, w9, w8, eq"
+            },
+            {
+              "address": "0x2cba74",
+              "op": "tbnz",
+              "args": "w3, #3, #0x2cba84"
+            },
+            {
+              "address": "0x2cba78",
+              "op": "str",
+              "args": "wzr, [x0, #0x50]"
+            },
+            {
+              "address": "0x2cba7c",
+              "op": "cbnz",
+              "args": "w4, #0x2cbb58"
+            },
+            {
+              "address": "0x2cba80",
+              "op": "b",
+              "args": "#0x2cbc28"
+            },
+            {
+              "address": "0x2cba84",
+              "op": "ldr",
+              "args": "x9, [sp]"
+            },
+            {
+              "address": "0x2cba88",
+              "op": "cbz",
+              "args": "w5, #0x2cba9c"
+            },
+            {
+              "address": "0x2cba8c",
+              "op": "ldrh",
+              "args": "w10, [x2, #0x14]"
+            },
+            {
+              "address": "0x2cba90",
+              "op": "tbnz",
+              "args": "w10, #3, #0x2cba9c"
+            },
+            {
+              "address": "0x2cba94",
+              "op": "mov",
+              "args": "w10, wzr"
+            },
+            {
+              "address": "0x2cba98",
+              "op": "b",
+              "args": "#0x2cbb3c"
+            },
+            {
+              "address": "0x2cba9c",
+              "op": "cbnz",
+              "args": "x7, #0x2cbaa4"
+            },
+            {
+              "address": "0x2cbaa0",
+              "op": "ldr",
+              "args": "x7, [x2, #0x40]"
+            },
+            {
+              "address": "0x2cbaa4",
+              "op": "ldr",
+              "args": "w11, [x0, #0x20]"
+            },
+            {
+              "address": "0x2cbaa8",
+              "op": "ldr",
+              "args": "w10, [x0, #0xc]"
+            },
+            {
+              "address": "0x2cbaac",
+              "op": "add",
+              "args": "x12, x6, x8"
+            },
+            {
+              "address": "0x2cbab0",
+              "op": "lsl",
+              "args": "x13, x11, #2"
+            },
+            {
+              "address": "0x2cbab4",
+              "op": "add",
+              "args": "x11, x7, x13"
+            },
+            {
+              "address": "0x2cbab8",
+              "op": "cbz",
+              "args": "x9, #0x2cbafc"
+            },
+            {
+              "address": "0x2cbabc",
+              "op": "add",
+              "args": "x14, x9, x13"
+            },
+            {
+              "address": "0x2cbac0",
+              "op": "cbz",
+              "args": "x14, #0x2cbafc"
+            },
+            {
+              "address": "0x2cbac4",
+              "op": "cbz",
+              "args": "w10, #0x2cbb2c"
+            },
+            {
+              "address": "0x2cbac8",
+              "op": "mov",
+              "args": "w13, #0xff"
+            },
+            {
+              "address": "0x2cbacc",
+              "op": "ldr",
+              "args": "w15, [x11]"
+            },
+            {
+              "address": "0x2cbad0",
+              "op": "sub",
+              "args": "w10, w10, #1"
+            },
+            {
+              "address": "0x2cbad4",
+              "op": "str",
+              "args": "w15, [x12]"
+            },
+            {
+              "address": "0x2cbad8",
+              "op": "ldr",
+              "args": "w15, [x14], #4"
+            },
+            {
+              "address": "0x2cbadc",
+              "op": "str",
+              "args": "w15, [x12, #4]"
+            },
+            {
+              "address": "0x2cbae0",
+              "op": "ldrb",
+              "args": "w15, [x11, #3]"
+            },
+            {
+              "address": "0x2cbae4",
+              "op": "ldr",
+              "args": "w16, [x0, #8]"
+            },
+            {
+              "address": "0x2cbae8",
+              "op": "add",
+              "args": "x11, x11, #4"
+            },
+            {
+              "address": "0x2cbaec",
+              "op": "and",
+              "args": "w13, w15, w13"
+            },
+            {
+              "address": "0x2cbaf0",
+              "op": "add",
+              "args": "x12, x12, x16"
+            },
+            {
+              "address": "0x2cbaf4",
+              "op": "cbnz",
+              "args": "w10, #0x2cbacc"
+            },
+            {
+              "address": "0x2cbaf8",
+              "op": "b",
+              "args": "#0x2cbb30"
+            },
+            {
+              "address": "0x2cbafc",
+              "op": "cbz",
+              "args": "w10, #0x2cbb2c"
+            },
+            {
+              "address": "0x2cbb00",
+              "op": "mov",
+              "args": "w13, #0xff"
+            },
+            {
+              "address": "0x2cbb04",
+              "op": "ldr",
+              "args": "w14, [x11]"
+            },
+            {
+              "address": "0x2cbb08",
+              "op": "sub",
+              "args": "w10, w10, #1"
+            },
+            {
+              "address": "0x2cbb0c",
+              "op": "str",
+              "args": "w14, [x12]"
+            },
+            {
+              "address": "0x2cbb10",
+              "op": "ldrb",
+              "args": "w14, [x11, #3]"
+            },
+            {
+              "address": "0x2cbb14",
+              "op": "ldr",
+              "args": "w15, [x0, #8]"
+            },
+            {
+              "address": "0x2cbb18",
+              "op": "add",
+              "args": "x11, x11, #4"
+            },
+            {
+              "address": "0x2cbb1c",
+              "op": "and",
+              "args": "w13, w14, w13"
+            },
+            {
+              "address": "0x2cbb20",
+              "op": "add",
+              "args": "x12, x12, x15"
+            },
+            {
+              "address": "0x2cbb24",
+              "op": "cbnz",
+              "args": "w10, #0x2cbb04"
+            },
+            {
+              "address": "0x2cbb28",
+              "op": "b",
+              "args": "#0x2cbb30"
+            },
+            {
+              "address": "0x2cbb2c",
+              "op": "mov",
+              "args": "w13, #0xff"
+            },
+            {
+              "address": "0x2cbb30",
+              "op": "mov",
+              "args": "w10, #0xff"
+            },
+            {
+              "address": "0x2cbb34",
+              "op": "bics",
+              "args": "wzr, w10, w13"
+            },
+            {
+              "address": "0x2cbb38",
+              "op": "cset",
+              "args": "w10, ne"
+            },
+            {
+              "address": "0x2cbb3c",
+              "op": "str",
+              "args": "w10, [x0, #0x50]"
+            },
+            {
+              "address": "0x2cbb40",
+              "op": "cmp",
+              "args": "x9, #0"
+            },
+            {
+              "address": "0x2cbb44",
+              "op": "mov",
+              "args": "w9, #8"
+            },
+            {
+              "address": "0x2cbb48",
+              "op": "mov",
+              "args": "w10, #4"
+            },
+            {
+              "address": "0x2cbb4c",
+              "op": "csel",
+              "args": "w9, w10, w9, eq"
+            },
+            {
+              "address": "0x2cbb50",
+              "op": "add",
+              "args": "w8, w9, w8"
+            },
+            {
+              "address": "0x2cbb54",
+              "op": "cbz",
+              "args": "w4, #0x2cbc28"
+            },
+            {
+              "address": "0x2cbb58",
+              "op": "ldrh",
+              "args": "w13, [x2, #0x14]"
+            },
+            {
+              "address": "0x2cbb5c",
+              "op": "tst",
+              "args": "w13, #0xff0"
+            },
+            {
+              "address": "0x2cbb60",
+              "op": "ccmp",
+              "args": "w5, #0, #4, eq"
+            },
+            {
+              "address": "0x2cbb64",
+              "op": "b.ne",
+              "args": "#0x2cbc28"
+            },
+            {
+              "address": "0x2cbb68",
+              "op": "cmp",
+              "args": "w4, #1"
+            },
+            {
+              "address": "0x2cbb6c",
+              "op": "b.lt",
+              "args": "#0x2cbc28"
+            },
+            {
+              "address": "0x2cbb70",
+              "op": "adrp",
+              "args": "x10, #0x851000"
+            },
+            {
+              "address": "0x2cbb74",
+              "op": "ldr",
+              "args": "x10, [x10, #0xbe8]"
+            },
+            {
+              "address": "0x2cbb78",
+              "op": "mov",
+              "args": "x9, xzr"
+            },
+            {
+              "address": "0x2cbb7c",
+              "op": "mov",
+              "args": "w11, w4"
+            },
+            {
+              "address": "0x2cbb80",
+              "op": "mov",
+              "args": "w12, #0x10"
+            },
+            {
+              "address": "0x2cbb84",
+              "op": "ldrb",
+              "args": "w10, [x10]"
+            },
+            {
+              "address": "0x2cbb88",
+              "op": "cbz",
+              "args": "w5, #0x2cbbb0"
+            },
+            {
+              "address": "0x2cbb8c",
+              "op": "and",
+              "args": "x14, x9, #0xffffffff"
+            },
+            {
+              "address": "0x2cbb90",
+              "op": "lsl",
+              "args": "w14, w12, w14"
+            },
+            {
+              "address": "0x2cbb94",
+              "op": "and",
+              "args": "w13, w14, w13"
+            },
+            {
+              "address": "0x2cbb98",
+              "op": "and",
+              "args": "w13, w13, #0xffff"
+            },
+            {
+              "address": "0x2cbb9c",
+              "op": "cbz",
+              "args": "w13, #0x2cbc1c"
+            },
+            {
+              "address": "0x2cbba0",
+              "op": "b",
+              "args": "#0x2cbbb0"
+            },
+            {
+              "address": "0x2cbba4",
+              "op": "ldrh",
+              "args": "w13, [x2, #0x14]"
+            },
+            {
+              "address": "0x2cbba8",
+              "op": "add",
+              "args": "w8, w8, #8"
+            },
+            {
+              "address": "0x2cbbac",
+              "op": "cbnz",
+              "args": "w5, #0x2cbb8c"
+            },
+            {
+              "address": "0x2cbbb0",
+              "op": "add",
+              "args": "x13, x2, x9, lsl #3"
+            },
+            {
+              "address": "0x2cbbb4",
+              "op": "ldr",
+              "args": "w14, [x0, #0x20]"
+            },
+            {
+              "address": "0x2cbbb8",
+              "op": "ldr",
+              "args": "x15, [x13, #0x48]"
+            },
+            {
+              "address": "0x2cbbbc",
+              "op": "ldr",
+              "args": "w13, [x0, #0xc]"
+            },
+            {
+              "address": "0x2cbbc0",
+              "op": "add",
+              "args": "x14, x15, x14, lsl #3"
+            },
+            {
+              "address": "0x2cbbc4",
+              "op": "add",
+              "args": "x15, x6, w8, uxtw"
+            },
+            {
+              "address": "0x2cbbc8",
+              "op": "cbz",
+              "args": "w10, #0x2cbbec"
+            },
+            {
+              "address": "0x2cbbcc",
+              "op": "cbz",
+              "args": "w13, #0x2cbc1c"
+            },
+            {
+              "address": "0x2cbbd0",
+              "op": "ldr",
+              "args": "x16, [x14], #8"
+            },
+            {
+              "address": "0x2cbbd4",
+              "op": "sub",
+              "args": "w13, w13, #1"
+            },
+            {
+              "address": "0x2cbbd8",
+              "op": "str",
+              "args": "x16, [x15]"
+            },
+            {
+              "address": "0x2cbbdc",
+              "op": "ldr",
+              "args": "w16, [x0, #8]"
+            },
+            {
+              "address": "0x2cbbe0",
+              "op": "add",
+              "args": "x15, x15, x16"
+            },
+            {
+              "address": "0x2cbbe4",
+              "op": "cbnz",
+              "args": "w13, #0x2cbbd0"
+            },
+            {
+              "address": "0x2cbbe8",
+              "op": "b",
+              "args": "#0x2cbc1c"
+            },
+            {
+              "address": "0x2cbbec",
+              "op": "cbz",
+              "args": "w13, #0x2cbc1c"
+            },
+            {
+              "address": "0x2cbbf0",
+              "op": "ldr",
+              "args": "s0, [x14]"
+            },
+            {
+              "address": "0x2cbbf4",
+              "op": "sub",
+              "args": "w13, w13, #1"
+            },
+            {
+              "address": "0x2cbbf8",
+              "op": "fcvtzs",
+              "args": "w16, s0, #9"
+            },
+            {
+              "address": "0x2cbbfc",
+              "op": "strh",
+              "args": "w16, [x15]"
+            },
+            {
+              "address": "0x2cbc00",
+              "op": "ldr",
+              "args": "s0, [x14, #4]"
+            },
+            {
+              "address": "0x2cbc04",
+              "op": "add",
+              "args": "x14, x14, #8"
+            },
+            {
+              "address": "0x2cbc08",
+              "op": "fcvtzs",
+              "args": "w16, s0, #9"
+            },
+            {
+              "address": "0x2cbc0c",
+              "op": "strh",
+              "args": "w16, [x15, #2]"
+            },
+            {
+              "address": "0x2cbc10",
+              "op": "ldr",
+              "args": "w16, [x0, #8]"
+            },
+            {
+              "address": "0x2cbc14",
+              "op": "add",
+              "args": "x15, x15, x16"
+            },
+            {
+              "address": "0x2cbc18",
+              "op": "cbnz",
+              "args": "w13, #0x2cbbf0"
+            },
+            {
+              "address": "0x2cbc1c",
+              "op": "add",
+              "args": "x9, x9, #1"
+            },
+            {
+              "address": "0x2cbc20",
+              "op": "cmp",
+              "args": "x9, x11"
+            },
+            {
+              "address": "0x2cbc24",
+              "op": "b.ne",
+              "args": "#0x2cbba4"
+            },
+            {
+              "address": "0x2cbc28",
+              "op": "ret",
+              "args": ""
+            }
+          ],
+          "calls": [],
+          "codeSHA256": "adad85c19306dd82b3d073ec914530da04ecb3732e80fc80906eef47a8db7177"
+        }
+      }
+    },
+    "armeabi-v7a": {
+      "sha256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "motionBlurRelocations": [
+        {
+          "symbol": "_ZN7CCamera16RenderMotionBlurEv",
+          "gotSlot": "0x675c68",
+          "section": ".rel.plt",
+          "type": 22
+        }
+      ],
+      "functions": {
+        "RpSkinGeometryGetSkin": {
+          "name": "RpSkinGeometryGetSkin",
+          "address": 1874173,
+          "size": 16,
+          "type": 2,
+          "section": 9,
+          "disassembly": [
+            {
+              "address": "0x1c98fc",
+              "op": "ldr",
+              "args": "r1, [pc, #8]"
+            },
+            {
+              "address": "0x1c98fe",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x1c9900",
+              "op": "ldr",
+              "args": "r1, [r1]"
+            },
+            {
+              "address": "0x1c9902",
+              "op": "ldr",
+              "args": "r1, [r1, #8]"
+            },
+            {
+              "address": "0x1c9904",
+              "op": "ldr",
+              "args": "r0, [r0, r1]"
+            },
+            {
+              "address": "0x1c9906",
+              "op": "bx",
+              "args": "lr"
+            },
+            {
+              "address": "0x1c9908",
+              "op": "b",
+              "args": "#0x1c9be0"
+            },
+            {
+              "address": "0x1c990a",
+              "op": "lsls",
+              "args": "r2, r1, #1"
+            }
+          ],
+          "calls": [],
+          "codeSHA256": "ac2b4b2395ec0664fc35235fd045e5f7c290e27a6180e50a779d844b9e45a3cd"
+        },
+        "RpSkinGetVertexBoneWeights": {
+          "name": "RpSkinGetVertexBoneWeights",
+          "address": 1874933,
+          "size": 4,
+          "type": 2,
+          "section": 9,
+          "disassembly": [
+            {
+              "address": "0x1c9bf4",
+              "op": "ldr",
+              "args": "r0, [r0, #0x18]"
+            },
+            {
+              "address": "0x1c9bf6",
+              "op": "bx",
+              "args": "lr"
+            }
+          ],
+          "calls": [],
+          "codeSHA256": "725c20c79b7f20c5c98b33eab6a6370200b22894599a863eed16bd0ae8871fff"
+        },
+        "_Z27_rpGeometryNeedsPreciseSkinPK10RpGeometryP6RpSkin": {
+          "name": "_Z27_rpGeometryNeedsPreciseSkinPK10RpGeometryP6RpSkin",
+          "address": 2226309,
+          "size": 168,
+          "type": 2,
+          "section": 9,
+          "disassembly": [
+            {
+              "address": "0x21f884",
+              "op": "push",
+              "args": "{r4, r6, r7, lr}"
+            },
+            {
+              "address": "0x21f886",
+              "op": "add",
+              "args": "r7, sp, #8"
+            },
+            {
+              "address": "0x21f888",
+              "op": "mov",
+              "args": "r4, r0"
+            },
+            {
+              "address": "0x21f88a",
+              "op": "ldr",
+              "args": "r0, [r1, #0x10]"
+            },
+            {
+              "address": "0x21f88c",
+              "op": "cmp",
+              "args": "r0, #4"
+            },
+            {
+              "address": "0x21f88e",
+              "op": "bne",
+              "args": "#0x21f8f4"
+            },
+            {
+              "address": "0x21f890",
+              "op": "mov",
+              "args": "r0, r4"
+            },
+            {
+              "address": "0x21f892",
+              "op": "blx",
+              "args": "#0x18b888"
+            },
+            {
+              "address": "0x21f896",
+              "op": "blx",
+              "args": "#0x189fdc"
+            },
+            {
+              "address": "0x21f89a",
+              "op": "ldr",
+              "args": "r3, [r4, #0x14]"
+            },
+            {
+              "address": "0x21f89c",
+              "op": "cbz",
+              "args": "r3, #0x21f8f4"
+            },
+            {
+              "address": "0x21f89e",
+              "op": "vldr",
+              "args": "s0, [pc, #0x84]"
+            },
+            {
+              "address": "0x21f8a2",
+              "op": "cmp",
+              "args": "r3, #4"
+            },
+            {
+              "address": "0x21f8a4",
+              "op": "blo",
+              "args": "#0x21f8f8"
+            },
+            {
+              "address": "0x21f8a6",
+              "op": "ands",
+              "args": "r1, r3, #3"
+            },
+            {
+              "address": "0x21f8aa",
+              "op": "it",
+              "args": "eq"
+            },
+            {
+              "address": "0x21f8ac",
+              "op": "moveq",
+              "args": "r1, #4"
+            },
+            {
+              "address": "0x21f8ae",
+              "op": "subs",
+              "args": "r2, r3, r1"
+            },
+            {
+              "address": "0x21f8b0",
+              "op": "beq",
+              "args": "#0x21f8f8"
+            },
+            {
+              "address": "0x21f8b2",
+              "op": "vmov.i32",
+              "args": "q8, #0"
+            },
+            {
+              "address": "0x21f8b6",
+              "op": "add.w",
+              "args": "r2, r0, r2, lsl #4"
+            },
+            {
+              "address": "0x21f8ba",
+              "op": "adds",
+              "args": "r0, #0xc"
+            },
+            {
+              "address": "0x21f8bc",
+              "op": "vld4.32",
+              "args": "{d18, d20, d22, d24}, [r0]!"
+            },
+            {
+              "address": "0x21f8c0",
+              "op": "subs",
+              "args": "r3, #4"
+            },
+            {
+              "address": "0x21f8c2",
+              "op": "cmp",
+              "args": "r1, r3"
+            },
+            {
+              "address": "0x21f8c4",
+              "op": "vld4.32",
+              "args": "{d19, d21, d23, d25}, [r0]!"
+            },
+            {
+              "address": "0x21f8c8",
+              "op": "vmax.f32",
+              "args": "q8, q9, q8"
+            },
+            {
+              "address": "0x21f8cc",
+              "op": "bne",
+              "args": "#0x21f8bc"
+            },
+            {
+              "address": "0x21f8ce",
+              "op": "vext.64",
+              "args": "q9, q8, q8, #1"
+            },
+            {
+              "address": "0x21f8d2",
+              "op": "vmax.f32",
+              "args": "q0, q8, q9"
+            },
+            {
+              "address": "0x21f8d6",
+              "op": "vdup.32",
+              "args": "q8, d0[1]"
+            },
+            {
+              "address": "0x21f8da",
+              "op": "vcgt.f32",
+              "args": "q8, q0, q8"
+            },
+            {
+              "address": "0x21f8de",
+              "op": "vmovn.i32",
+              "args": "d16, q8"
+            },
+            {
+              "address": "0x21f8e2",
+              "op": "vmov.u16",
+              "args": "r0, d16[0]"
+            },
+            {
+              "address": "0x21f8e6",
+              "op": "lsls",
+              "args": "r0, r0, #0x1f"
+            },
+            {
+              "address": "0x21f8e8",
+              "op": "it",
+              "args": "ne"
+            },
+            {
+              "address": "0x21f8ea",
+              "op": "vmovne.f32",
+              "args": "s1, s0"
+            },
+            {
+              "address": "0x21f8ee",
+              "op": "vmov.f32",
+              "args": "s0, s1"
+            },
+            {
+              "address": "0x21f8f2",
+              "op": "b",
+              "args": "#0x21f8fc"
+            },
+            {
+              "address": "0x21f8f4",
+              "op": "movs",
+              "args": "r0, #0"
+            },
+            {
+              "address": "0x21f8f6",
+              "op": "pop",
+              "args": "{r4, r6, r7, pc}"
+            },
+            {
+              "address": "0x21f8f8",
+              "op": "mov",
+              "args": "r1, r3"
+            },
+            {
+              "address": "0x21f8fa",
+              "op": "mov",
+              "args": "r2, r0"
+            },
+            {
+              "address": "0x21f8fc",
+              "op": "add.w",
+              "args": "r0, r2, #0xc"
+            },
+            {
+              "address": "0x21f900",
+              "op": "vldr",
+              "args": "s2, [r0]"
+            },
+            {
+              "address": "0x21f904",
+              "op": "adds",
+              "args": "r0, #0x10"
+            },
+            {
+              "address": "0x21f906",
+              "op": "subs",
+              "args": "r1, #1"
+            },
+            {
+              "address": "0x21f908",
+              "op": "vmax.f32",
+              "args": "d0, d1, d0"
+            },
+            {
+              "address": "0x21f90c",
+              "op": "bne",
+              "args": "#0x21f900"
+            },
+            {
+              "address": "0x21f90e",
+              "op": "vldr",
+              "args": "s2, [pc, #0x18]"
+            },
+            {
+              "address": "0x21f912",
+              "op": "movs",
+              "args": "r0, #0"
+            },
+            {
+              "address": "0x21f914",
+              "op": "vcmpe.f32",
+              "args": "s0, s2"
+            },
+            {
+              "address": "0x21f918",
+              "op": "vmrs",
+              "args": "apsr_nzcv, fpscr"
+            },
+            {
+              "address": "0x21f91c",
+              "op": "it",
+              "args": "ge"
+            },
+            {
+              "address": "0x21f91e",
+              "op": "movge",
+              "args": "r0, #1"
+            },
+            {
+              "address": "0x21f920",
+              "op": "pop",
+              "args": "{r4, r6, r7, pc}"
+            },
+            {
+              "address": "0x21f922",
+              "op": "nop",
+              "args": ""
+            },
+            {
+              "address": "0x21f924",
+              "op": "movs",
+              "args": "r0, r0"
+            },
+            {
+              "address": "0x21f926",
+              "op": "movs",
+              "args": "r0, r0"
+            },
+            {
+              "address": "0x21f928",
+              "op": "ldrb",
+              "args": "r1, [r5, r0]"
+            },
+            {
+              "address": "0x21f92a",
+              "op": "subs",
+              "args": "r5, #0x8f"
+            }
+          ],
+          "calls": [
+            {
+              "pc": "0x21f892",
+              "symbol": "RpSkinGeometryGetSkin",
+              "slot": "0x66edc8",
+              "PLT": "0x18b888",
+              "precedingInstructions": [
+                {
+                  "address": "0x21f884",
+                  "op": "push",
+                  "args": "{r4, r6, r7, lr}"
+                },
+                {
+                  "address": "0x21f886",
+                  "op": "add",
+                  "args": "r7, sp, #8"
+                },
+                {
+                  "address": "0x21f888",
+                  "op": "mov",
+                  "args": "r4, r0"
+                },
+                {
+                  "address": "0x21f88a",
+                  "op": "ldr",
+                  "args": "r0, [r1, #0x10]"
+                },
+                {
+                  "address": "0x21f88c",
+                  "op": "cmp",
+                  "args": "r0, #4"
+                },
+                {
+                  "address": "0x21f88e",
+                  "op": "bne",
+                  "args": "#0x21f8f4"
+                },
+                {
+                  "address": "0x21f890",
+                  "op": "mov",
+                  "args": "r0, r4"
+                }
+              ]
+            },
+            {
+              "pc": "0x21f896",
+              "symbol": "RpSkinGetVertexBoneWeights",
+              "slot": "0x66e5d4",
+              "PLT": "0x189fdc",
+              "precedingInstructions": [
+                {
+                  "address": "0x21f884",
+                  "op": "push",
+                  "args": "{r4, r6, r7, lr}"
+                },
+                {
+                  "address": "0x21f886",
+                  "op": "add",
+                  "args": "r7, sp, #8"
+                },
+                {
+                  "address": "0x21f888",
+                  "op": "mov",
+                  "args": "r4, r0"
+                },
+                {
+                  "address": "0x21f88a",
+                  "op": "ldr",
+                  "args": "r0, [r1, #0x10]"
+                },
+                {
+                  "address": "0x21f88c",
+                  "op": "cmp",
+                  "args": "r0, #4"
+                },
+                {
+                  "address": "0x21f88e",
+                  "op": "bne",
+                  "args": "#0x21f8f4"
+                },
+                {
+                  "address": "0x21f890",
+                  "op": "mov",
+                  "args": "r0, r4"
+                },
+                {
+                  "address": "0x21f892",
+                  "op": "blx",
+                  "args": "#0x18b888"
+                }
+              ]
+            }
+          ],
+          "codeSHA256": "10db494ea52686bcd9eaa097f9b2c4614a0d0290303e14c44d55d414ccd1cf2c"
+        },
+        "_Z42_rxOpenGLAllInOneAtomicInstanceVertexArrayP24RxOpenGLMeshInstanceDataPK8RpAtomicPK10RpGeometry14RpGeometryFlagiiPhP6RwRGBASA_": {
+          "name": "_Z42_rxOpenGLAllInOneAtomicInstanceVertexArrayP24RxOpenGLMeshInstanceDataPK8RpAtomicPK10RpGeometry14RpGeometryFlagiiPhP6RwRGBASA_",
+          "address": 2232417,
+          "size": 928,
+          "type": 2,
+          "section": 9,
+          "disassembly": [
+            {
+              "address": "0x221060",
+              "op": "push",
+              "args": "{r4, r5, r6, r7, lr}"
+            },
+            {
+              "address": "0x221062",
+              "op": "add",
+              "args": "r7, sp, #0xc"
+            },
+            {
+              "address": "0x221064",
+              "op": "push.w",
+              "args": "{r8, sb, sl, fp}"
+            },
+            {
+              "address": "0x221068",
+              "op": "ldrh.w",
+              "args": "r5, [r1, #0x50]"
+            },
+            {
+              "address": "0x22106c",
+              "op": "ldrh.w",
+              "args": "r4, [r1, #0x52]"
+            },
+            {
+              "address": "0x221070",
+              "op": "ldr.w",
+              "args": "lr, [r7, #0xc]"
+            },
+            {
+              "address": "0x221074",
+              "op": "sxth.w",
+              "args": "sl, r5"
+            },
+            {
+              "address": "0x221078",
+              "op": "cmp",
+              "args": "r5, r4"
+            },
+            {
+              "address": "0x22107a",
+              "op": "bne",
+              "args": "#0x221114"
+            },
+            {
+              "address": "0x22107c",
+              "op": "cmp.w",
+              "args": "lr, #0"
+            },
+            {
+              "address": "0x221080",
+              "op": "beq",
+              "args": "#0x22108a"
+            },
+            {
+              "address": "0x221082",
+              "op": "ldrh",
+              "args": "r1, [r2, #0xc]"
+            },
+            {
+              "address": "0x221084",
+              "op": "ands",
+              "args": "r1, r1, #2"
+            },
+            {
+              "address": "0x221088",
+              "op": "beq",
+              "args": "#0x2210c0"
+            },
+            {
+              "address": "0x22108a",
+              "op": "ldr",
+              "args": "r1, [r0, #0xc]"
+            },
+            {
+              "address": "0x22108c",
+              "op": "cbz",
+              "args": "r1, #0x2210c0"
+            },
+            {
+              "address": "0x22108e",
+              "op": "ldr",
+              "args": "r5, [r2, #0x60]"
+            },
+            {
+              "address": "0x221090",
+              "op": "rsb",
+              "args": "r4, sl, sl, lsl #3"
+            },
+            {
+              "address": "0x221094",
+              "op": "ldr.w",
+              "args": "r8, [r0, #0x18]"
+            },
+            {
+              "address": "0x221098",
+              "op": "add.w",
+              "args": "r4, r5, r4, lsl #2"
+            },
+            {
+              "address": "0x22109c",
+              "op": "ldr",
+              "args": "r4, [r4, #0x14]"
+            },
+            {
+              "address": "0x22109e",
+              "op": "add.w",
+              "args": "r5, r8, r8, lsl #1"
+            },
+            {
+              "address": "0x2210a2",
+              "op": "add.w",
+              "args": "r4, r4, r5, lsl #2"
+            },
+            {
+              "address": "0x2210a6",
+              "op": "ldr",
+              "args": "r5, [r7, #0x10]"
+            },
+            {
+              "address": "0x2210a8",
+              "op": "vldr",
+              "args": "d16, [r4]"
+            },
+            {
+              "address": "0x2210ac",
+              "op": "subs",
+              "args": "r1, #1"
+            },
+            {
+              "address": "0x2210ae",
+              "op": "ldr",
+              "args": "r6, [r4, #8]"
+            },
+            {
+              "address": "0x2210b0",
+              "op": "add.w",
+              "args": "r4, r4, #0xc"
+            },
+            {
+              "address": "0x2210b4",
+              "op": "str",
+              "args": "r6, [r5, #8]"
+            },
+            {
+              "address": "0x2210b6",
+              "op": "vstr",
+              "args": "d16, [r5]"
+            },
+            {
+              "address": "0x2210ba",
+              "op": "ldr",
+              "args": "r6, [r0, #8]"
+            },
+            {
+              "address": "0x2210bc",
+              "op": "add",
+              "args": "r5, r6"
+            },
+            {
+              "address": "0x2210be",
+              "op": "bne",
+              "args": "#0x2210a8"
+            },
+            {
+              "address": "0x2210c0",
+              "op": "ands",
+              "args": "r8, r3, #0x10"
+            },
+            {
+              "address": "0x2210c4",
+              "op": "beq",
+              "args": "#0x2211b6"
+            },
+            {
+              "address": "0x2210c6",
+              "op": "cmp.w",
+              "args": "lr, #0"
+            },
+            {
+              "address": "0x2210ca",
+              "op": "beq",
+              "args": "#0x2210d6"
+            },
+            {
+              "address": "0x2210cc",
+              "op": "ldrh",
+              "args": "r1, [r2, #0xc]"
+            },
+            {
+              "address": "0x2210ce",
+              "op": "ands",
+              "args": "r1, r1, #4"
+            },
+            {
+              "address": "0x2210d2",
+              "op": "beq.w",
+              "args": "#0x22127e"
+            },
+            {
+              "address": "0x2210d6",
+              "op": "ldr",
+              "args": "r1, [r0, #0xc]"
+            },
+            {
+              "address": "0x2210d8",
+              "op": "cmp",
+              "args": "r1, #0"
+            },
+            {
+              "address": "0x2210da",
+              "op": "beq.w",
+              "args": "#0x22127e"
+            },
+            {
+              "address": "0x2210de",
+              "op": "ldr",
+              "args": "r5, [r2, #0x60]"
+            },
+            {
+              "address": "0x2210e0",
+              "op": "rsb",
+              "args": "r6, sl, sl, lsl #3"
+            },
+            {
+              "address": "0x2210e4",
+              "op": "ldr",
+              "args": "r4, [r0, #0x18]"
+            },
+            {
+              "address": "0x2210e6",
+              "op": "add.w",
+              "args": "r5, r5, r6, lsl #2"
+            },
+            {
+              "address": "0x2210ea",
+              "op": "ldr",
+              "args": "r6, [r7, #0x10]"
+            },
+            {
+              "address": "0x2210ec",
+              "op": "ldr",
+              "args": "r5, [r5, #0x18]"
+            },
+            {
+              "address": "0x2210ee",
+              "op": "add.w",
+              "args": "r4, r4, r4, lsl #1"
+            },
+            {
+              "address": "0x2210f2",
+              "op": "add.w",
+              "args": "r4, r5, r4, lsl #2"
+            },
+            {
+              "address": "0x2210f6",
+              "op": "add.w",
+              "args": "r5, r6, #0xc"
+            },
+            {
+              "address": "0x2210fa",
+              "op": "vldr",
+              "args": "d16, [r4]"
+            },
+            {
+              "address": "0x2210fe",
+              "op": "subs",
+              "args": "r1, #1"
+            },
+            {
+              "address": "0x221100",
+              "op": "ldr",
+              "args": "r6, [r4, #8]"
+            },
+            {
+              "address": "0x221102",
+              "op": "add.w",
+              "args": "r4, r4, #0xc"
+            },
+            {
+              "address": "0x221106",
+              "op": "str",
+              "args": "r6, [r5, #8]"
+            },
+            {
+              "address": "0x221108",
+              "op": "vstr",
+              "args": "d16, [r5]"
+            },
+            {
+              "address": "0x22110c",
+              "op": "ldr",
+              "args": "r6, [r0, #8]"
+            },
+            {
+              "address": "0x22110e",
+              "op": "add",
+              "args": "r5, r6"
+            },
+            {
+              "address": "0x221110",
+              "op": "bne",
+              "args": "#0x2210fa"
+            },
+            {
+              "address": "0x221112",
+              "op": "b",
+              "args": "#0x22127e"
+            },
+            {
+              "address": "0x221114",
+              "op": "sxth",
+              "args": "r4, r4"
+            },
+            {
+              "address": "0x221116",
+              "op": "vldr",
+              "args": "s0, [r1, #0x58]"
+            },
+            {
+              "address": "0x22111a",
+              "op": "vldr",
+              "args": "s2, [r1, #0x5c]"
+            },
+            {
+              "address": "0x22111e",
+              "op": "rsb",
+              "args": "r5, sl, sl, lsl #3"
+            },
+            {
+              "address": "0x221122",
+              "op": "ldr",
+              "args": "r1, [r2, #0x60]"
+            },
+            {
+              "address": "0x221124",
+              "op": "rsb",
+              "args": "r4, r4, r4, lsl #3"
+            },
+            {
+              "address": "0x221128",
+              "op": "ldr",
+              "args": "r6, [r0, #0x18]"
+            },
+            {
+              "address": "0x22112a",
+              "op": "vmul.f32",
+              "args": "s0, s0, s2"
+            },
+            {
+              "address": "0x22112e",
+              "op": "add.w",
+              "args": "sl, r1, r5, lsl #2"
+            },
+            {
+              "address": "0x221132",
+              "op": "add.w",
+              "args": "fp, r1, r4, lsl #2"
+            },
+            {
+              "address": "0x221136",
+              "op": "ldr.w",
+              "args": "sb, [r0, #0xc]"
+            },
+            {
+              "address": "0x22113a",
+              "op": "ands",
+              "args": "r8, r3, #0x10"
+            },
+            {
+              "address": "0x22113e",
+              "op": "ldr.w",
+              "args": "r1, [fp, #0x14]"
+            },
+            {
+              "address": "0x221142",
+              "op": "add.w",
+              "args": "r4, r6, r6, lsl #1"
+            },
+            {
+              "address": "0x221146",
+              "op": "ldr.w",
+              "args": "r5, [sl, #0x14]"
+            },
+            {
+              "address": "0x22114a",
+              "op": "add.w",
+              "args": "r1, r1, r4, lsl #2"
+            },
+            {
+              "address": "0x22114e",
+              "op": "add.w",
+              "args": "r6, r5, r4, lsl #2"
+            },
+            {
+              "address": "0x221152",
+              "op": "bne",
+              "args": "#0x2211bc"
+            },
+            {
+              "address": "0x221154",
+              "op": "cmp.w",
+              "args": "sb, #0"
+            },
+            {
+              "address": "0x221158",
+              "op": "beq",
+              "args": "#0x2211b6"
+            },
+            {
+              "address": "0x22115a",
+              "op": "ldr",
+              "args": "r4, [r7, #0x10]"
+            },
+            {
+              "address": "0x22115c",
+              "op": "vldr",
+              "args": "s2, [r6]"
+            },
+            {
+              "address": "0x221160",
+              "op": "subs.w",
+              "args": "sb, sb, #1"
+            },
+            {
+              "address": "0x221164",
+              "op": "vldr",
+              "args": "s4, [r1]"
+            },
+            {
+              "address": "0x221168",
+              "op": "vsub.f32",
+              "args": "s4, s4, s2"
+            },
+            {
+              "address": "0x22116c",
+              "op": "vmul.f32",
+              "args": "s4, s0, s4"
+            },
+            {
+              "address": "0x221170",
+              "op": "vadd.f32",
+              "args": "s2, s2, s4"
+            },
+            {
+              "address": "0x221174",
+              "op": "vstr",
+              "args": "s2, [r4]"
+            },
+            {
+              "address": "0x221178",
+              "op": "vldr",
+              "args": "s2, [r6, #4]"
+            },
+            {
+              "address": "0x22117c",
+              "op": "vldr",
+              "args": "s4, [r1, #4]"
+            },
+            {
+              "address": "0x221180",
+              "op": "vsub.f32",
+              "args": "s4, s4, s2"
+            },
+            {
+              "address": "0x221184",
+              "op": "vmul.f32",
+              "args": "s4, s0, s4"
+            },
+            {
+              "address": "0x221188",
+              "op": "vadd.f32",
+              "args": "s2, s2, s4"
+            },
+            {
+              "address": "0x22118c",
+              "op": "vstr",
+              "args": "s2, [r4, #4]"
+            },
+            {
+              "address": "0x221190",
+              "op": "vldr",
+              "args": "s2, [r6, #8]"
+            },
+            {
+              "address": "0x221194",
+              "op": "add.w",
+              "args": "r6, r6, #0xc"
+            },
+            {
+              "address": "0x221198",
+              "op": "vldr",
+              "args": "s4, [r1, #8]"
+            },
+            {
+              "address": "0x22119c",
+              "op": "add.w",
+              "args": "r1, r1, #0xc"
+            },
+            {
+              "address": "0x2211a0",
+              "op": "vsub.f32",
+              "args": "s4, s4, s2"
+            },
+            {
+              "address": "0x2211a4",
+              "op": "vmul.f32",
+              "args": "s4, s0, s4"
+            },
+            {
+              "address": "0x2211a8",
+              "op": "vadd.f32",
+              "args": "s2, s2, s4"
+            },
+            {
+              "address": "0x2211ac",
+              "op": "vstr",
+              "args": "s2, [r4, #8]"
+            },
+            {
+              "address": "0x2211b0",
+              "op": "ldr",
+              "args": "r5, [r0, #8]"
+            },
+            {
+              "address": "0x2211b2",
+              "op": "add",
+              "args": "r4, r5"
+            },
+            {
+              "address": "0x2211b4",
+              "op": "bne",
+              "args": "#0x22115c"
+            },
+            {
+              "address": "0x2211b6",
+              "op": "mov.w",
+              "args": "r8, #0"
+            },
+            {
+              "address": "0x2211ba",
+              "op": "b",
+              "args": "#0x22127e"
+            },
+            {
+              "address": "0x2211bc",
+              "op": "cmp.w",
+              "args": "sb, #0"
+            },
+            {
+              "address": "0x2211c0",
+              "op": "beq",
+              "args": "#0x22127e"
+            },
+            {
+              "address": "0x2211c2",
+              "op": "ldr.w",
+              "args": "r5, [sl, #0x18]"
+            },
+            {
+              "address": "0x2211c6",
+              "op": "ldr.w",
+              "args": "fp, [fp, #0x18]"
+            },
+            {
+              "address": "0x2211ca",
+              "op": "add.w",
+              "args": "sl, r5, r4, lsl #2"
+            },
+            {
+              "address": "0x2211ce",
+              "op": "ldr",
+              "args": "r5, [r7, #0x10]"
+            },
+            {
+              "address": "0x2211d0",
+              "op": "add.w",
+              "args": "fp, fp, r4, lsl #2"
+            },
+            {
+              "address": "0x2211d4",
+              "op": "vldr",
+              "args": "s2, [r6]"
+            },
+            {
+              "address": "0x2211d8",
+              "op": "subs.w",
+              "args": "sb, sb, #1"
+            },
+            {
+              "address": "0x2211dc",
+              "op": "vldr",
+              "args": "s4, [r1]"
+            },
+            {
+              "address": "0x2211e0",
+              "op": "vsub.f32",
+              "args": "s4, s4, s2"
+            },
+            {
+              "address": "0x2211e4",
+              "op": "vmul.f32",
+              "args": "s4, s0, s4"
+            },
+            {
+              "address": "0x2211e8",
+              "op": "vadd.f32",
+              "args": "s2, s2, s4"
+            },
+            {
+              "address": "0x2211ec",
+              "op": "vstr",
+              "args": "s2, [r5]"
+            },
+            {
+              "address": "0x2211f0",
+              "op": "vldr",
+              "args": "s2, [r6, #4]"
+            },
+            {
+              "address": "0x2211f4",
+              "op": "vldr",
+              "args": "s4, [r1, #4]"
+            },
+            {
+              "address": "0x2211f8",
+              "op": "vsub.f32",
+              "args": "s4, s4, s2"
+            },
+            {
+              "address": "0x2211fc",
+              "op": "vmul.f32",
+              "args": "s4, s0, s4"
+            },
+            {
+              "address": "0x221200",
+              "op": "vadd.f32",
+              "args": "s2, s2, s4"
+            },
+            {
+              "address": "0x221204",
+              "op": "vstr",
+              "args": "s2, [r5, #4]"
+            },
+            {
+              "address": "0x221208",
+              "op": "vldr",
+              "args": "s2, [r6, #8]"
+            },
+            {
+              "address": "0x22120c",
+              "op": "add.w",
+              "args": "r6, r6, #0xc"
+            },
+            {
+              "address": "0x221210",
+              "op": "vldr",
+              "args": "s4, [r1, #8]"
+            },
+            {
+              "address": "0x221214",
+              "op": "add.w",
+              "args": "r1, r1, #0xc"
+            },
+            {
+              "address": "0x221218",
+              "op": "vsub.f32",
+              "args": "s4, s4, s2"
+            },
+            {
+              "address": "0x22121c",
+              "op": "vmul.f32",
+              "args": "s4, s0, s4"
+            },
+            {
+              "address": "0x221220",
+              "op": "vadd.f32",
+              "args": "s2, s2, s4"
+            },
+            {
+              "address": "0x221224",
+              "op": "vstr",
+              "args": "s2, [r5, #8]"
+            },
+            {
+              "address": "0x221228",
+              "op": "vldr",
+              "args": "s2, [sl]"
+            },
+            {
+              "address": "0x22122c",
+              "op": "vldr",
+              "args": "s4, [fp]"
+            },
+            {
+              "address": "0x221230",
+              "op": "vsub.f32",
+              "args": "s4, s4, s2"
+            },
+            {
+              "address": "0x221234",
+              "op": "vmul.f32",
+              "args": "s4, s0, s4"
+            },
+            {
+              "address": "0x221238",
+              "op": "vadd.f32",
+              "args": "s2, s2, s4"
+            },
+            {
+              "address": "0x22123c",
+              "op": "vstr",
+              "args": "s2, [r5, #0xc]"
+            },
+            {
+              "address": "0x221240",
+              "op": "vldr",
+              "args": "s2, [sl, #4]"
+            },
+            {
+              "address": "0x221244",
+              "op": "vldr",
+              "args": "s4, [fp, #4]"
+            },
+            {
+              "address": "0x221248",
+              "op": "vsub.f32",
+              "args": "s4, s4, s2"
+            },
+            {
+              "address": "0x22124c",
+              "op": "vmul.f32",
+              "args": "s4, s0, s4"
+            },
+            {
+              "address": "0x221250",
+              "op": "vadd.f32",
+              "args": "s2, s2, s4"
+            },
+            {
+              "address": "0x221254",
+              "op": "vstr",
+              "args": "s2, [r5, #0x10]"
+            },
+            {
+              "address": "0x221258",
+              "op": "vldr",
+              "args": "s2, [sl, #8]"
+            },
+            {
+              "address": "0x22125c",
+              "op": "add.w",
+              "args": "sl, sl, #0xc"
+            },
+            {
+              "address": "0x221260",
+              "op": "vldr",
+              "args": "s4, [fp, #8]"
+            },
+            {
+              "address": "0x221264",
+              "op": "add.w",
+              "args": "fp, fp, #0xc"
+            },
+            {
+              "address": "0x221268",
+              "op": "vsub.f32",
+              "args": "s4, s4, s2"
+            },
+            {
+              "address": "0x22126c",
+              "op": "vmul.f32",
+              "args": "s4, s0, s4"
+            },
+            {
+              "address": "0x221270",
+              "op": "vadd.f32",
+              "args": "s2, s2, s4"
+            },
+            {
+              "address": "0x221274",
+              "op": "vstr",
+              "args": "s2, [r5, #0x14]"
+            },
+            {
+              "address": "0x221278",
+              "op": "ldr",
+              "args": "r4, [r0, #8]"
+            },
+            {
+              "address": "0x22127a",
+              "op": "add",
+              "args": "r5, r4"
+            },
+            {
+              "address": "0x22127c",
+              "op": "bne",
+              "args": "#0x2211d4"
+            },
+            {
+              "address": "0x22127e",
+              "op": "ldr.w",
+              "args": "sb, [r7, #8]"
+            },
+            {
+              "address": "0x221282",
+              "op": "mov.w",
+              "args": "fp, #0x18"
+            },
+            {
+              "address": "0x221286",
+              "op": "cmp.w",
+              "args": "r8, #0"
+            },
+            {
+              "address": "0x22128a",
+              "op": "it",
+              "args": "eq"
+            },
+            {
+              "address": "0x22128c",
+              "op": "moveq.w",
+              "args": "fp, #0xc"
+            },
+            {
+              "address": "0x221290",
+              "op": "lsls",
+              "args": "r1, r3, #0x1c"
+            },
+            {
+              "address": "0x221292",
+              "op": "bmi",
+              "args": "#0x2212a0"
+            },
+            {
+              "address": "0x221294",
+              "op": "movs",
+              "args": "r1, #0"
+            },
+            {
+              "address": "0x221296",
+              "op": "str",
+              "args": "r1, [r0, #0x34]"
+            },
+            {
+              "address": "0x221298",
+              "op": "cmp.w",
+              "args": "sb, #0"
+            },
+            {
+              "address": "0x22129c",
+              "op": "bne",
+              "args": "#0x22133a"
+            },
+            {
+              "address": "0x22129e",
+              "op": "b",
+              "args": "#0x2213f0"
+            },
+            {
+              "address": "0x2212a0",
+              "op": "ldr.w",
+              "args": "ip, [r7, #0x18]"
+            },
+            {
+              "address": "0x2212a4",
+              "op": "cmp.w",
+              "args": "lr, #0"
+            },
+            {
+              "address": "0x2212a8",
+              "op": "beq",
+              "args": "#0x2212b6"
+            },
+            {
+              "address": "0x2212aa",
+              "op": "ldrh",
+              "args": "r1, [r2, #0xc]"
+            },
+            {
+              "address": "0x2212ac",
+              "op": "ands",
+              "args": "r1, r1, #8"
+            },
+            {
+              "address": "0x2212b0",
+              "op": "bne",
+              "args": "#0x2212b6"
+            },
+            {
+              "address": "0x2212b2",
+              "op": "movs",
+              "args": "r1, #0"
+            },
+            {
+              "address": "0x2212b4",
+              "op": "b",
+              "args": "#0x221326"
+            },
+            {
+              "address": "0x2212b6",
+              "op": "ldr",
+              "args": "r1, [r7, #0x14]"
+            },
+            {
+              "address": "0x2212b8",
+              "op": "ldr",
+              "args": "r3, [r7, #0x10]"
+            },
+            {
+              "address": "0x2212ba",
+              "op": "cmp",
+              "args": "r1, #0"
+            },
+            {
+              "address": "0x2212bc",
+              "op": "it",
+              "args": "eq"
+            },
+            {
+              "address": "0x2212be",
+              "op": "ldreq",
+              "args": "r1, [r2, #0x30]"
+            },
+            {
+              "address": "0x2212c0",
+              "op": "ldr",
+              "args": "r4, [r0, #0x18]"
+            },
+            {
+              "address": "0x2212c2",
+              "op": "ldr",
+              "args": "r5, [r0, #0xc]"
+            },
+            {
+              "address": "0x2212c4",
+              "op": "cmp.w",
+              "args": "ip, #0"
+            },
+            {
+              "address": "0x2212c8",
+              "op": "add.w",
+              "args": "r6, r3, fp"
+            },
+            {
+              "address": "0x2212cc",
+              "op": "add.w",
+              "args": "r3, r1, r4, lsl #2"
+            },
+            {
+              "address": "0x2212d0",
+              "op": "itt",
+              "args": "ne"
+            },
+            {
+              "address": "0x2212d2",
+              "op": "addne.w",
+              "args": "sl, ip, r4, lsl #2"
+            },
+            {
+              "address": "0x2212d6",
+              "op": "cmpne.w",
+              "args": "sl, #0"
+            },
+            {
+              "address": "0x2212da",
+              "op": "beq",
+              "args": "#0x221300"
+            },
+            {
+              "address": "0x2212dc",
+              "op": "movs",
+              "args": "r1, #0xff"
+            },
+            {
+              "address": "0x2212de",
+              "op": "cbz",
+              "args": "r5, #0x22131c"
+            },
+            {
+              "address": "0x2212e0",
+              "op": "ldr",
+              "args": "r4, [r3]"
+            },
+            {
+              "address": "0x2212e2",
+              "op": "subs",
+              "args": "r5, #1"
+            },
+            {
+              "address": "0x2212e4",
+              "op": "str",
+              "args": "r4, [r6]"
+            },
+            {
+              "address": "0x2212e6",
+              "op": "ldr",
+              "args": "r4, [sl], #4"
+            },
+            {
+              "address": "0x2212ea",
+              "op": "str",
+              "args": "r4, [r6, #4]"
+            },
+            {
+              "address": "0x2212ec",
+              "op": "ldrb.w",
+              "args": "r8, [r3, #3]"
+            },
+            {
+              "address": "0x2212f0",
+              "op": "add.w",
+              "args": "r3, r3, #4"
+            },
+            {
+              "address": "0x2212f4",
+              "op": "ldr",
+              "args": "r4, [r0, #8]"
+            },
+            {
+              "address": "0x2212f6",
+              "op": "and.w",
+              "args": "r1, r1, r8"
+            },
+            {
+              "address": "0x2212fa",
+              "op": "add",
+              "args": "r6, r4"
+            },
+            {
+              "address": "0x2212fc",
+              "op": "bne",
+              "args": "#0x2212e0"
+            },
+            {
+              "address": "0x2212fe",
+              "op": "b",
+              "args": "#0x22131c"
+            },
+            {
+              "address": "0x221300",
+              "op": "movs",
+              "args": "r1, #0xff"
+            },
+            {
+              "address": "0x221302",
+              "op": "cbz",
+              "args": "r5, #0x22131c"
+            },
+            {
+              "address": "0x221304",
+              "op": "ldr",
+              "args": "r4, [r3]"
+            },
+            {
+              "address": "0x221306",
+              "op": "subs",
+              "args": "r5, #1"
+            },
+            {
+              "address": "0x221308",
+              "op": "str",
+              "args": "r4, [r6]"
+            },
+            {
+              "address": "0x22130a",
+              "op": "ldrb.w",
+              "args": "sl, [r3, #3]"
+            },
+            {
+              "address": "0x22130e",
+              "op": "add.w",
+              "args": "r3, r3, #4"
+            },
+            {
+              "address": "0x221312",
+              "op": "ldr",
+              "args": "r4, [r0, #8]"
+            },
+            {
+              "address": "0x221314",
+              "op": "and.w",
+              "args": "r1, r1, sl"
+            },
+            {
+              "address": "0x221318",
+              "op": "add",
+              "args": "r6, r4"
+            },
+            {
+              "address": "0x22131a",
+              "op": "bne",
+              "args": "#0x221304"
+            },
+            {
+              "address": "0x22131c",
+              "op": "uxtb",
+              "args": "r3, r1"
+            },
+            {
+              "address": "0x22131e",
+              "op": "movs",
+              "args": "r1, #0"
+            },
+            {
+              "address": "0x221320",
+              "op": "cmp",
+              "args": "r3, #0xff"
+            },
+            {
+              "address": "0x221322",
+              "op": "it",
+              "args": "ne"
+            },
+            {
+              "address": "0x221324",
+              "op": "movne",
+              "args": "r1, #1"
+            },
+            {
+              "address": "0x221326",
+              "op": "str",
+              "args": "r1, [r0, #0x34]"
+            },
+            {
+              "address": "0x221328",
+              "op": "movs",
+              "args": "r1, #8"
+            },
+            {
+              "address": "0x22132a",
+              "op": "cmp.w",
+              "args": "ip, #0"
+            },
+            {
+              "address": "0x22132e",
+              "op": "it",
+              "args": "eq"
+            },
+            {
+              "address": "0x221330",
+              "op": "moveq",
+              "args": "r1, #4"
+            },
+            {
+              "address": "0x221332",
+              "op": "add",
+              "args": "fp, r1"
+            },
+            {
+              "address": "0x221334",
+              "op": "cmp.w",
+              "args": "sb, #0"
+            },
+            {
+              "address": "0x221338",
+              "op": "beq",
+              "args": "#0x2213f0"
+            },
+            {
+              "address": "0x22133a",
+              "op": "ldrh",
+              "args": "r1, [r2, #0xc]"
+            },
+            {
+              "address": "0x22133c",
+              "op": "movs",
+              "args": "r3, #0"
+            },
+            {
+              "address": "0x22133e",
+              "op": "cmp.w",
+              "args": "lr, #0"
+            },
+            {
+              "address": "0x221342",
+              "op": "it",
+              "args": "eq"
+            },
+            {
+              "address": "0x221344",
+              "op": "moveq",
+              "args": "r3, #1"
+            },
+            {
+              "address": "0x221346",
+              "op": "ands",
+              "args": "r4, r1, #0xff0"
+            },
+            {
+              "address": "0x22134a",
+              "op": "it",
+              "args": "ne"
+            },
+            {
+              "address": "0x22134c",
+              "op": "movne",
+              "args": "r4, #1"
+            },
+            {
+              "address": "0x22134e",
+              "op": "orrs",
+              "args": "r3, r4"
+            },
+            {
+              "address": "0x221350",
+              "op": "beq",
+              "args": "#0x2213f0"
+            },
+            {
+              "address": "0x221352",
+              "op": "cmp.w",
+              "args": "sb, #1"
+            },
+            {
+              "address": "0x221356",
+              "op": "blt",
+              "args": "#0x2213f0"
+            },
+            {
+              "address": "0x221358",
+              "op": "ldr",
+              "args": "r3, [pc, #0x9c]"
+            },
+            {
+              "address": "0x22135a",
+              "op": "movs",
+              "args": "r5, #0"
+            },
+            {
+              "address": "0x22135c",
+              "op": "vldr",
+              "args": "s0, [pc, #0x9c]"
+            },
+            {
+              "address": "0x221360",
+              "op": "mov.w",
+              "args": "r8, #0x10"
+            },
+            {
+              "address": "0x221364",
+              "op": "add",
+              "args": "r3, pc"
+            },
+            {
+              "address": "0x221366",
+              "op": "ldr",
+              "args": "r3, [r3]"
+            },
+            {
+              "address": "0x221368",
+              "op": "ldrb.w",
+              "args": "sl, [r3]"
+            },
+            {
+              "address": "0x22136c",
+              "op": "cmp.w",
+              "args": "lr, #0"
+            },
+            {
+              "address": "0x221370",
+              "op": "bne",
+              "args": "#0x221380"
+            },
+            {
+              "address": "0x221372",
+              "op": "b",
+              "args": "#0x22138a"
+            },
+            {
+              "address": "0x221374",
+              "op": "ldrh",
+              "args": "r1, [r2, #0xc]"
+            },
+            {
+              "address": "0x221376",
+              "op": "add.w",
+              "args": "fp, fp, #8"
+            },
+            {
+              "address": "0x22137a",
+              "op": "cmp.w",
+              "args": "lr, #0"
+            },
+            {
+              "address": "0x22137e",
+              "op": "beq",
+              "args": "#0x22138a"
+            },
+            {
+              "address": "0x221380",
+              "op": "lsl.w",
+              "args": "r3, r8, r5"
+            },
+            {
+              "address": "0x221384",
+              "op": "ands",
+              "args": "r1, r3"
+            },
+            {
+              "address": "0x221386",
+              "op": "uxth",
+              "args": "r1, r1"
+            },
+            {
+              "address": "0x221388",
+              "op": "cbz",
+              "args": "r1, #0x2213ea"
+            },
+            {
+              "address": "0x22138a",
+              "op": "add.w",
+              "args": "r4, r2, r5, lsl #2"
+            },
+            {
+              "address": "0x22138e",
+              "op": "ldr",
+              "args": "r3, [r0, #0x18]"
+            },
+            {
+              "address": "0x221390",
+              "op": "ldr",
+              "args": "r6, [r7, #0x10]"
+            },
+            {
+              "address": "0x221392",
+              "op": "cmp.w",
+              "args": "sl, #0"
+            },
+            {
+              "address": "0x221396",
+              "op": "ldr",
+              "args": "r4, [r4, #0x34]"
+            },
+            {
+              "address": "0x221398",
+              "op": "ldr",
+              "args": "r1, [r0, #0xc]"
+            },
+            {
+              "address": "0x22139a",
+              "op": "add",
+              "args": "r6, fp"
+            },
+            {
+              "address": "0x22139c",
+              "op": "add.w",
+              "args": "r3, r4, r3, lsl #3"
+            },
+            {
+              "address": "0x2213a0",
+              "op": "beq",
+              "args": "#0x2213b8"
+            },
+            {
+              "address": "0x2213a2",
+              "op": "cbz",
+              "args": "r1, #0x2213ea"
+            },
+            {
+              "address": "0x2213a4",
+              "op": "ldrd",
+              "args": "r4, ip, [r3]"
+            },
+            {
+              "address": "0x2213a8",
+              "op": "adds",
+              "args": "r3, #8"
+            },
+            {
+              "address": "0x2213aa",
+              "op": "strd",
+              "args": "r4, ip, [r6]"
+            },
+            {
+              "address": "0x2213ae",
+              "op": "subs",
+              "args": "r1, #1"
+            },
+            {
+              "address": "0x2213b0",
+              "op": "ldr",
+              "args": "r4, [r0, #8]"
+            },
+            {
+              "address": "0x2213b2",
+              "op": "add",
+              "args": "r6, r4"
+            },
+            {
+              "address": "0x2213b4",
+              "op": "bne",
+              "args": "#0x2213a4"
+            },
+            {
+              "address": "0x2213b6",
+              "op": "b",
+              "args": "#0x2213ea"
+            },
+            {
+              "address": "0x2213b8",
+              "op": "cbz",
+              "args": "r1, #0x2213ea"
+            },
+            {
+              "address": "0x2213ba",
+              "op": "vldr",
+              "args": "s2, [r3]"
+            },
+            {
+              "address": "0x2213be",
+              "op": "subs",
+              "args": "r1, #1"
+            },
+            {
+              "address": "0x2213c0",
+              "op": "vmul.f32",
+              "args": "s2, s2, s0"
+            },
+            {
+              "address": "0x2213c4",
+              "op": "vcvt.s32.f32",
+              "args": "s2, s2"
+            },
+            {
+              "address": "0x2213c8",
+              "op": "vmov",
+              "args": "r4, s2"
+            },
+            {
+              "address": "0x2213cc",
+              "op": "strh",
+              "args": "r4, [r6]"
+            },
+            {
+              "address": "0x2213ce",
+              "op": "vldr",
+              "args": "s2, [r3, #4]"
+            },
+            {
+              "address": "0x2213d2",
+              "op": "add.w",
+              "args": "r3, r3, #8"
+            },
+            {
+              "address": "0x2213d6",
+              "op": "vmul.f32",
+              "args": "s2, s2, s0"
+            },
+            {
+              "address": "0x2213da",
+              "op": "vcvt.s32.f32",
+              "args": "s2, s2"
+            },
+            {
+              "address": "0x2213de",
+              "op": "vmov",
+              "args": "r4, s2"
+            },
+            {
+              "address": "0x2213e2",
+              "op": "strh",
+              "args": "r4, [r6, #2]"
+            },
+            {
+              "address": "0x2213e4",
+              "op": "ldr",
+              "args": "r4, [r0, #8]"
+            },
+            {
+              "address": "0x2213e6",
+              "op": "add",
+              "args": "r6, r4"
+            },
+            {
+              "address": "0x2213e8",
+              "op": "bne",
+              "args": "#0x2213ba"
+            },
+            {
+              "address": "0x2213ea",
+              "op": "adds",
+              "args": "r5, #1"
+            },
+            {
+              "address": "0x2213ec",
+              "op": "cmp",
+              "args": "r5, sb"
+            },
+            {
+              "address": "0x2213ee",
+              "op": "bne",
+              "args": "#0x221374"
+            },
+            {
+              "address": "0x2213f0",
+              "op": "pop.w",
+              "args": "{r8, sb, sl, fp}"
+            },
+            {
+              "address": "0x2213f4",
+              "op": "pop",
+              "args": "{r4, r5, r6, r7, pc}"
+            },
+            {
+              "address": "0x2213f6",
+              "op": "nop",
+              "args": ""
+            },
+            {
+              "address": "0x2213f8",
+              "op": "ldrh",
+              "args": "r0, [r0, #0x14]"
+            },
+            {
+              "address": "0x2213fa",
+              "op": "lsls",
+              "args": "r5, r0, #1"
+            },
+            {
+              "address": "0x2213fc",
+              "op": "movs",
+              "args": "r0, r0"
+            },
+            {
+              "address": "0x2213fe",
+              "op": "add",
+              "args": "r0, r0"
+            }
+          ],
+          "calls": [],
+          "codeSHA256": "ca3ab5e4fc2c430451635be3a0ce690c0db5d22cf582caaa3dd73abc14d7af72"
+        }
+      }
+    }
+  }
+}

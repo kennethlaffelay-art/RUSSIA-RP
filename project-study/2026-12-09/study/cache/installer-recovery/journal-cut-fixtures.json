@@ -1,0 +1,65 @@
+{
+  "schema": "rrp-current-owned-journal-multifile-cut-fixtures-v1",
+  "createdUTC": "2026-12-09T03:22:41.927008+00:00",
+  "passed": true,
+  "cases": [
+    {
+      "name": "activation-after-A-before-B",
+      "passed": true
+    },
+    {
+      "name": "activation-B-old-moved-no-new",
+      "passed": true
+    },
+    {
+      "name": "all-active-before-commit",
+      "passed": true
+    },
+    {
+      "name": "rollback-partly-completed",
+      "passed": true
+    },
+    {
+      "name": "committed-cleanup-partly-completed",
+      "passed": true
+    }
+  ],
+  "syntheticEntries": 3,
+  "productionSource": {
+    "path": "work/engine-upgrade-20261208/assets/client-patch/src/main/java/com/russiarp/unified/CacheGate.java",
+    "bytes": 26824,
+    "sha256": "25509362747d82f3e839e5fd1c0cb7b76210c33d6dbc59d2443b5e5d4eb6e993"
+  },
+  "driver": {
+    "path": "work/project-study-20261209/study/cache/installer-recovery/JournalCutProbe.java",
+    "bytes": 5932,
+    "sha256": "0b30e4bf085e645a92df173a18f42f927b45217755db56e94165ae4052861619"
+  },
+  "runner": {
+    "path": "work/project-study-20261209/study/cache/installer-recovery/probe_journal_cuts.py",
+    "bytes": 7207,
+    "sha256": "5c0a7c0f457ed2507d69180a68790a6a5e3cd7ecf217884e2753744cd33056ad"
+  },
+  "jsonJar": {
+    "path": "work/unified-launch-20261206/cache/java-qa/json-20240303.jar",
+    "bytes": 78332,
+    "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+  },
+  "generatedCacheGateClass": {
+    "path": "work/project-study-20261209/study/cache/installer-recovery/journal-cut-fixtures/classes/com/russiarp/unified/CacheGate.class",
+    "bytes": 27496,
+    "sha256": "48829df163fccdfff4852b034d219750c5ee234687091d06817fd8d46ed0c3f3"
+  },
+  "actualMethodExecuted": "Unchanged CacheGate.recover(File,File,File,List,String); targets() and prepare() not invoked.",
+  "closedHistoricalTestsRerun": false,
+  "actualAndroidExecuted": false,
+  "networkUsed": false,
+  "GameStarted": false,
+  "externalRMLTOrPhoneWakeTouched": false,
+  "limits": [
+    "Host JVM/Windows filesystem only. Android, backend and recipe stubs throw if called.",
+    "Activation/rollback cuts are represented by owned filesystem states; actual production rename timing was not interrupted.",
+    "Three tiny synthetic entries exercise multi-file helper branches; not a full313-file installation or catalog revalidation.",
+    "No atomicText replacement, Android/FUSE/storage permission or physical power-loss durability claim."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "rrp-skin-policy-and-palette-contract-v1",
+  "createdUTC": "2026-12-09T03:29:27.803097+00:00",
+  "baseline": "Pinned libGame.so from APK 2.4.3, both ABI",
+  "leafEvidence": {
+    "UseSkinning": "skin != null and numBones <= RQMaxBones and UseGpuSkinning != 0",
+    "NeedsPreciseSkin": "eligibility word == 4; nonempty geometry; max vertex fourth weight >= literal float32 0.07",
+    "thresholdBits": "0x3d8f5c29",
+    "finitePolicyCases": 82,
+    "paletteSetter": "copies count * 48 bytes unchanged, stores count, sets dirty flag",
+    "paletteGetterVectorCount": "count * 3",
+    "finitePaletteGroups": 6,
+    "mathematicalPackingCases": 12
+  },
+  "limits": [
+    "Eligibility word is described by native offset, not a claimed public SDK struct field name.",
+    "An available exported eligibility helper is not proof of actual mesh flag selection or runtime invocation.",
+    "Linear direct/PLT scan found an unnamed palette setter caller; it did not close the draw selector or indirect edges.",
+    "Palette producer copying is not the GPU uniform consumer, native matrix packing caller, lifetime, or a Game scene.",
+    "Twenty-eight published profile pairs already contain both xyz and xyzw variants; no current fourth-weight loss is proved.",
+    "CPU GLSL arithmetic uses deliberately packed synthetic inputs; no shader compilation or GPU execution occurs."
+  ],
+  "history": {
+    "failedPaletteV1": "Both native paths completed their byte checks. Final ARM32 boundary allowlist omitted the observed __aeabi_memcpy4 name.",
+    "correctedV2": "Adds only that already modelled helper name; preserves failed receipt and source history."
+  },
+  "relatedEvidence": [
+    {
+      "path": "work/project-study-20261209/study/engine/skin-variants/profile-influences-v1.json",
+      "bytes": 24019,
+      "sha256": "9a173db6dfb4d0ca3b9ec728e574a9de1564733492cc533221e8dfdf2ed86013"
+    },
+    {
+      "path": "work/project-study-20261209/study/engine/matrix-layout/matrix-proof-v2.json",
+      "bytes": 41105,
+      "sha256": "847231c2200f485ece7c6c23721298de16af68f276c5c06a0062ea7aad921a2e"
+    }
+  ],
+  "primarySources": {
+    "path": "work/project-study-20261209/study/engine/skin-selector/SOURCES.json",
+    "bytes": 768,
+    "sha256": "d21ee5d07f4c3676e1b5c01fa89a57c77816a5d3b5b0de8cc4bf8e7f4d50a211"
+  }
+}

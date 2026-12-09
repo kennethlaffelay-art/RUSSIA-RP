@@ -1,0 +1,348 @@
+{
+  "schema": "rrp-native-JNI-hook-entry-finite-v1",
+  "createdUTC": "2026-12-09T03:00:24.843636+00:00",
+  "status": "passed",
+  "AndroidOrJavaRuntimeExecuted": false,
+  "HooksInstalled": false,
+  "ABIs": {
+    "arm64-v8a": {
+      "MPSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+      "cases": [
+        {
+          "phase": "JNI-entry",
+          "events": [
+            {
+              "boundary": "android-log-recording-stub",
+              "priority": 4,
+              "format": "t.me/weikton"
+            },
+            {
+              "boundary": "FindLib-recording-stub",
+              "library": "libGame.so",
+              "result": "0x0"
+            },
+            {
+              "boundary": "android-log-recording-stub",
+              "priority": 6,
+              "format": "libGame.so address was not found! "
+            }
+          ],
+          "returnValue": 65542,
+          "stopped": "Sentinel return",
+          "fixture": "missing-Game",
+          "reachedHookInstaller": false
+        },
+        {
+          "phase": "JNI-entry",
+          "events": [
+            {
+              "boundary": "android-log-recording-stub",
+              "priority": 4,
+              "format": "t.me/weikton"
+            },
+            {
+              "boundary": "FindLib-recording-stub",
+              "library": "libGame.so",
+              "result": "0x2000000"
+            },
+            {
+              "boundary": "FindLib-recording-stub",
+              "library": "libmultiplayer.so",
+              "result": "0x0"
+            },
+            {
+              "boundary": "android-log-recording-stub",
+              "priority": 6,
+              "format": "libmultiplayer.so address was not found! "
+            }
+          ],
+          "returnValue": 65542,
+          "stopped": "Sentinel return",
+          "fixture": "missing-MP",
+          "reachedHookInstaller": false
+        },
+        {
+          "phase": "JNI-entry",
+          "events": [
+            {
+              "boundary": "android-log-recording-stub",
+              "priority": 4,
+              "format": "t.me/weikton"
+            },
+            {
+              "boundary": "FindLib-recording-stub",
+              "library": "libGame.so",
+              "result": "0x2000000"
+            },
+            {
+              "boundary": "FindLib-recording-stub",
+              "library": "libmultiplayer.so",
+              "result": "0x1800000"
+            },
+            {
+              "boundary": "property-get-recording-stub",
+              "property": "ro.build.version.sdk",
+              "controlledResult": 0
+            },
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": 0
+            },
+            {
+              "boundary": "cxa-guard-recording-stub",
+              "operation": "acquire",
+              "controlledResult": 1
+            },
+            {
+              "boundary": "cxa-recording-stub",
+              "operation": "__cxa_atexit"
+            },
+            {
+              "boundary": "cxa-recording-stub",
+              "operation": "__cxa_guard_release"
+            },
+            {
+              "boundary": "JNIEnv.FindClass",
+              "className": "com/wn/blackrussia/game/GUIManager",
+              "controlledSuccess": true
+            },
+            {
+              "boundary": "CJavaWrapper.GetEnv-recording-stub",
+              "controlledNonNullEnvironment": true
+            },
+            {
+              "boundary": "JNIEnv.NewGlobalRef",
+              "reference": "0x6040000"
+            },
+            {
+              "boundary": "JNIEnv.DeleteLocalRef",
+              "reference": "0x6040000"
+            },
+            {
+              "boundary": "cxa-guard-recording-stub",
+              "operation": "acquire",
+              "controlledResult": 1
+            },
+            {
+              "boundary": "cxa-recording-stub",
+              "operation": "__cxa_atexit"
+            },
+            {
+              "boundary": "cxa-recording-stub",
+              "operation": "__cxa_guard_release"
+            },
+            {
+              "boundary": "JNIEnv.FindClass",
+              "className": "com/wn/blackrussia/game/ui/util/EntitySnaps",
+              "controlledSuccess": true
+            },
+            {
+              "boundary": "CJavaWrapper.GetEnv-recording-stub",
+              "controlledNonNullEnvironment": true
+            },
+            {
+              "boundary": "JNIEnv.NewGlobalRef",
+              "reference": "0x6040000"
+            },
+            {
+              "boundary": "JNIEnv.DeleteLocalRef",
+              "reference": "0x6040000"
+            },
+            {
+              "boundary": "InitHookStuff-body-not-executed",
+              "qualifiedSeparately": "resolution-proof-v1.json"
+            },
+            {
+              "boundary": "InstallSpecialHooks-body-not-executed"
+            }
+          ],
+          "returnValue": 0,
+          "stopped": "Reached installer entry; no hook installed",
+          "fixture": "success-until-installer",
+          "reachedHookInstaller": true
+        }
+      ]
+    },
+    "armeabi-v7a": {
+      "MPSHA256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907",
+      "cases": [
+        {
+          "phase": "JNI-entry",
+          "events": [
+            {
+              "boundary": "android-log-recording-stub",
+              "priority": 4,
+              "format": "t.me/weikton"
+            },
+            {
+              "boundary": "FindLib-recording-stub",
+              "library": "libGame.so",
+              "result": "0x0"
+            },
+            {
+              "boundary": "android-log-recording-stub",
+              "priority": 6,
+              "format": "libGame.so address was not found! "
+            }
+          ],
+          "returnValue": 65542,
+          "stopped": "Sentinel return",
+          "fixture": "missing-Game",
+          "reachedHookInstaller": false
+        },
+        {
+          "phase": "JNI-entry",
+          "events": [
+            {
+              "boundary": "android-log-recording-stub",
+              "priority": 4,
+              "format": "t.me/weikton"
+            },
+            {
+              "boundary": "FindLib-recording-stub",
+              "library": "libGame.so",
+              "result": "0x2000000"
+            },
+            {
+              "boundary": "FindLib-recording-stub",
+              "library": "libmultiplayer.so",
+              "result": "0x0"
+            },
+            {
+              "boundary": "android-log-recording-stub",
+              "priority": 6,
+              "format": "libmultiplayer.so address was not found! "
+            }
+          ],
+          "returnValue": 65542,
+          "stopped": "Sentinel return",
+          "fixture": "missing-MP",
+          "reachedHookInstaller": false
+        },
+        {
+          "phase": "JNI-entry",
+          "events": [
+            {
+              "boundary": "android-log-recording-stub",
+              "priority": 4,
+              "format": "t.me/weikton"
+            },
+            {
+              "boundary": "FindLib-recording-stub",
+              "library": "libGame.so",
+              "result": "0x2000000"
+            },
+            {
+              "boundary": "FindLib-recording-stub",
+              "library": "libmultiplayer.so",
+              "result": "0x1800000"
+            },
+            {
+              "boundary": "property-get-recording-stub",
+              "property": "ro.build.version.sdk",
+              "controlledResult": 0
+            },
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": 0
+            },
+            {
+              "boundary": "cxa-guard-recording-stub",
+              "operation": "acquire",
+              "controlledResult": 1
+            },
+            {
+              "boundary": "cxa-recording-stub",
+              "operation": "__cxa_atexit"
+            },
+            {
+              "boundary": "cxa-recording-stub",
+              "operation": "__cxa_guard_release"
+            },
+            {
+              "boundary": "JNIEnv.FindClass",
+              "className": "com/wn/blackrussia/game/GUIManager",
+              "controlledSuccess": true
+            },
+            {
+              "boundary": "CJavaWrapper.GetEnv-recording-stub",
+              "controlledNonNullEnvironment": true
+            },
+            {
+              "boundary": "JNIEnv.NewGlobalRef",
+              "reference": "0x6040000"
+            },
+            {
+              "boundary": "JNIEnv.DeleteLocalRef",
+              "reference": "0x6040000"
+            },
+            {
+              "boundary": "cxa-guard-recording-stub",
+              "operation": "acquire",
+              "controlledResult": 1
+            },
+            {
+              "boundary": "cxa-recording-stub",
+              "operation": "__cxa_atexit"
+            },
+            {
+              "boundary": "cxa-recording-stub",
+              "operation": "__cxa_guard_release"
+            },
+            {
+              "boundary": "JNIEnv.FindClass",
+              "className": "com/wn/blackrussia/game/ui/util/EntitySnaps",
+              "controlledSuccess": true
+            },
+            {
+              "boundary": "CJavaWrapper.GetEnv-recording-stub",
+              "controlledNonNullEnvironment": true
+            },
+            {
+              "boundary": "JNIEnv.NewGlobalRef",
+              "reference": "0x6040000"
+            },
+            {
+              "boundary": "JNIEnv.DeleteLocalRef",
+              "reference": "0x6040000"
+            },
+            {
+              "boundary": "InitHookStuff-body-not-executed",
+              "qualifiedSeparately": "resolution-proof-v1.json"
+            },
+            {
+              "boundary": "InstallSpecialHooks-body-not-executed"
+            }
+          ],
+          "returnValue": 0,
+          "stopped": "Reached installer entry; no hook installed",
+          "fixture": "success-until-installer",
+          "reachedHookInstaller": true
+        }
+      ]
+    }
+  },
+  "findings": [
+    "The actual JNI_OnLoad tests FindLib Game and MP base pointers before the hook installer. Each controlled missing-base case logs and returns JNI_VERSION_1_6 without calling the installer.",
+    "With controlled non-null bases and successful recording JavaVM/JNIEnv operations, unchanged JNI_OnLoad instructions reach InstallSpecialHooks. The fixture stops at installer entry.",
+    "A successful native-library load or JNI version return alone is weaker than evidence of completed game/hook initialization."
+  ],
+  "limits": [
+    "This is a synthetic JavaVM/JNIEnv ABI fixture, not Java, ART, Android, actual classes or actual library mappings.",
+    "CJavaWrapper.GetEnv, guard locking, property lookup and logging are transparent recording stubs. Actual encrypted-string initialization instructions run, but no real JNI calls occur.",
+    "No negative JNI-class/reference fixture is included; the probe does not assert a complete JNI error model.",
+    "InstallSpecialHooks and InitHookStuff bodies are not run by this fixture. Their static or bounded VM evidence is separate."
+  ],
+  "dependencies": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-hook-orchestration/probe_jni_entry.py",
+      "sha256": "28b63e3eca898dec36225146dd61a38387809dd2f0de37368edcc3c1527c145f"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-hook-orchestration/probe_registration.py",
+      "sha256": "2e11761b5d142cf90cfc49220ab2358954f14df76b845e86493cc32041c74440"
+    }
+  ]
+}

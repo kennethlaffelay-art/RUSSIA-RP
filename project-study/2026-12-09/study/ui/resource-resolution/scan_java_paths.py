@@ -52,7 +52,7 @@ def main():
          'APK':'outputs/RUSSIA-RP-2.4.3.apk','DEX':dexPins,'classCount':len(classIndex),'methodsScanned':totalMethods,
          'activitySuperChain':chain,'firstSuperclassOutsideAPK':name,'directCallSites':rows,'selectedClasses':selected,'gameDynamicLookupBodies':lookupBodies,
          'identifierMethodDefinitions':identifierDefinitions,
-         'limits':['Direct symbolic invokes in all inventoried method bodies only; indirect reflection/native-generated callbacks are outside this scan.',
+         'limits':['Normal invoke-* / invoke-*/range symbolic references in all inventoried method bodies only; invoke-custom/polymorphic indirection, reflection and native-generated callbacks are not expanded.',
                    'Opcode references are static, not evidence that the branch runs or which thread/Activity instance owns it.',
                    'No Android method/class/native code executed; no UI inflated or resources resolved.']}
  (OUT/'java-paths-raw.json').write_text(json.dumps(report,indent=2,ensure_ascii=True)+'\n','utf8')

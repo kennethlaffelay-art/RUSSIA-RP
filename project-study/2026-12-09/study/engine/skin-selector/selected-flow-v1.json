@@ -1,0 +1,7082 @@
+{
+  "schema": "rrp-skin-selected-static-flow-v1",
+  "createdUTC": "2026-12-09T03:23:03.723822+00:00",
+  "sourceSHA256": "cd9b1a8ccd68a8e8ef669e125de674838edc8408398ffc47465811004d19fe8c",
+  "nativeExecution": false,
+  "libraries": {
+    "arm64-v8a/libGame.so": {
+      "sha256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "selectedBodies": [
+        {
+          "name": "_Z11UseSkinningPK10RpGeometry",
+          "address": 2472652,
+          "size": 80,
+          "type": 2,
+          "section": 9,
+          "codeSHA256": "600f09b61741394c9c631e2d3096820baa8055c1f31170cf7a6483ae93c0e4e0",
+          "instructions": [
+            {
+              "address": "0x25bacc",
+              "op": "stp",
+              "args": "x29, x30, [sp, #-0x10]!"
+            },
+            {
+              "address": "0x25bad0",
+              "op": "mov",
+              "args": "x29, sp"
+            },
+            {
+              "address": "0x25bad4",
+              "op": "bl",
+              "args": "#0x21abd0"
+            },
+            {
+              "address": "0x25bad8",
+              "op": "cbz",
+              "args": "x0, #0x25bb14"
+            },
+            {
+              "address": "0x25badc",
+              "op": "adrp",
+              "args": "x9, #0x84f000"
+            },
+            {
+              "address": "0x25bae0",
+              "op": "ldr",
+              "args": "w8, [x0]"
+            },
+            {
+              "address": "0x25bae4",
+              "op": "ldr",
+              "args": "x9, [x9, #0x518]"
+            },
+            {
+              "address": "0x25bae8",
+              "op": "ldr",
+              "args": "w9, [x9]"
+            },
+            {
+              "address": "0x25baec",
+              "op": "cmp",
+              "args": "w8, w9"
+            },
+            {
+              "address": "0x25baf0",
+              "op": "b.le",
+              "args": "#0x25bb00"
+            },
+            {
+              "address": "0x25baf4",
+              "op": "mov",
+              "args": "w0, wzr"
+            },
+            {
+              "address": "0x25baf8",
+              "op": "ldp",
+              "args": "x29, x30, [sp], #0x10"
+            },
+            {
+              "address": "0x25bafc",
+              "op": "ret",
+              "args": ""
+            },
+            {
+              "address": "0x25bb00",
+              "op": "adrp",
+              "args": "x8, #0x850000"
+            },
+            {
+              "address": "0x25bb04",
+              "op": "ldr",
+              "args": "x8, [x8, #0xe08]"
+            },
+            {
+              "address": "0x25bb08",
+              "op": "ldr",
+              "args": "w8, [x8]"
+            },
+            {
+              "address": "0x25bb0c",
+              "op": "cmp",
+              "args": "w8, #0"
+            },
+            {
+              "address": "0x25bb10",
+              "op": "cset",
+              "args": "w0, ne"
+            },
+            {
+              "address": "0x25bb14",
+              "op": "ldp",
+              "args": "x29, x30, [sp], #0x10"
+            },
+            {
+              "address": "0x25bb18",
+              "op": "ret",
+              "args": ""
+            }
+          ]
+        },
+        {
+          "name": "_Z27_rpGeometryNeedsPreciseSkinPK10RpGeometryP6RpSkin",
+          "address": 2923300,
+          "size": 216,
+          "type": 2,
+          "section": 9,
+          "codeSHA256": "3d7115ec14689a67b48509ea48b742c615ca9514685431e006cfd7e09ea33ea4",
+          "instructions": [
+            {
+              "address": "0x2c9b24",
+              "op": "str",
+              "args": "x19, [sp, #-0x20]!"
+            },
+            {
+              "address": "0x2c9b28",
+              "op": "stp",
+              "args": "x29, x30, [sp, #0x10]"
+            },
+            {
+              "address": "0x2c9b2c",
+              "op": "add",
+              "args": "x29, sp, #0x10"
+            },
+            {
+              "address": "0x2c9b30",
+              "op": "ldr",
+              "args": "w8, [x1, #0x18]"
+            },
+            {
+              "address": "0x2c9b34",
+              "op": "mov",
+              "args": "x19, x0"
+            },
+            {
+              "address": "0x2c9b38",
+              "op": "cmp",
+              "args": "w8, #4"
+            },
+            {
+              "address": "0x2c9b3c",
+              "op": "b.ne",
+              "args": "#0x2c9bec"
+            },
+            {
+              "address": "0x2c9b40",
+              "op": "mov",
+              "args": "x0, x19"
+            },
+            {
+              "address": "0x2c9b44",
+              "op": "bl",
+              "args": "#0x21abd0"
+            },
+            {
+              "address": "0x2c9b48",
+              "op": "bl",
+              "args": "#0x2191c0"
+            },
+            {
+              "address": "0x2c9b4c",
+              "op": "ldr",
+              "args": "w8, [x19, #0x1c]"
+            },
+            {
+              "address": "0x2c9b50",
+              "op": "cbz",
+              "args": "w8, #0x2c9bec"
+            },
+            {
+              "address": "0x2c9b54",
+              "op": "sub",
+              "args": "w9, w8, #1"
+            },
+            {
+              "address": "0x2c9b58",
+              "op": "add",
+              "args": "x10, x9, #1"
+            },
+            {
+              "address": "0x2c9b5c",
+              "op": "cmp",
+              "args": "x10, #8"
+            },
+            {
+              "address": "0x2c9b60",
+              "op": "fmov",
+              "args": "s0, wzr"
+            },
+            {
+              "address": "0x2c9b64",
+              "op": "b.lo",
+              "args": "#0x2c9bc4"
+            },
+            {
+              "address": "0x2c9b68",
+              "op": "and",
+              "args": "w9, w8, #7"
+            },
+            {
+              "address": "0x2c9b6c",
+              "op": "tst",
+              "args": "w8, #7"
+            },
+            {
+              "address": "0x2c9b70",
+              "op": "mov",
+              "args": "w11, #8"
+            },
+            {
+              "address": "0x2c9b74",
+              "op": "csel",
+              "args": "x9, x11, x9, eq"
+            },
+            {
+              "address": "0x2c9b78",
+              "op": "sub",
+              "args": "x10, x10, x9"
+            },
+            {
+              "address": "0x2c9b7c",
+              "op": "cbz",
+              "args": "x10, #0x2c9bc4"
+            },
+            {
+              "address": "0x2c9b80",
+              "op": "sub",
+              "args": "w8, w8, w10"
+            },
+            {
+              "address": "0x2c9b84",
+              "op": "add",
+              "args": "x11, x0, x10, lsl #4"
+            },
+            {
+              "address": "0x2c9b88",
+              "op": "add",
+              "args": "x12, x0, #0x4c"
+            },
+            {
+              "address": "0x2c9b8c",
+              "op": "movi",
+              "args": "v0.2d, #0000000000000000"
+            },
+            {
+              "address": "0x2c9b90",
+              "op": "movi",
+              "args": "v1.2d, #0000000000000000"
+            },
+            {
+              "address": "0x2c9b94",
+              "op": "sub",
+              "args": "x13, x12, #0x40"
+            },
+            {
+              "address": "0x2c9b98",
+              "op": "ld4",
+              "args": "{v2.4s, v3.4s, v4.4s, v5.4s}, [x12]"
+            },
+            {
+              "address": "0x2c9b9c",
+              "op": "ld4",
+              "args": "{v16.4s, v17.4s, v18.4s, v19.4s}, [x13]"
+            },
+            {
+              "address": "0x2c9ba0",
+              "op": "sub",
+              "args": "x10, x10, #8"
+            },
+            {
+              "address": "0x2c9ba4",
+              "op": "add",
+              "args": "x12, x12, #0x80"
+            },
+            {
+              "address": "0x2c9ba8",
+              "op": "fmaxnm",
+              "args": "v1.4s, v2.4s, v1.4s"
+            },
+            {
+              "address": "0x2c9bac",
+              "op": "fmaxnm",
+              "args": "v0.4s, v16.4s, v0.4s"
+            },
+            {
+              "address": "0x2c9bb0",
+              "op": "cbnz",
+              "args": "x10, #0x2c9b94"
+            },
+            {
+              "address": "0x2c9bb4",
+              "op": "fmaxnm",
+              "args": "v0.4s, v0.4s, v1.4s"
+            },
+            {
+              "address": "0x2c9bb8",
+              "op": "fmaxnmv",
+              "args": "s0, v0.4s"
+            },
+            {
+              "address": "0x2c9bbc",
+              "op": "mov",
+              "args": "x0, x11"
+            },
+            {
+              "address": "0x2c9bc0",
+              "op": "cbz",
+              "args": "x9, #0x2c9bd8"
+            },
+            {
+              "address": "0x2c9bc4",
+              "op": "add",
+              "args": "x9, x0, #0xc"
+            },
+            {
+              "address": "0x2c9bc8",
+              "op": "ldr",
+              "args": "s1, [x9], #0x10"
+            },
+            {
+              "address": "0x2c9bcc",
+              "op": "sub",
+              "args": "w8, w8, #1"
+            },
+            {
+              "address": "0x2c9bd0",
+              "op": "fmaxnm",
+              "args": "s0, s1, s0"
+            },
+            {
+              "address": "0x2c9bd4",
+              "op": "cbnz",
+              "args": "w8, #0x2c9bc8"
+            },
+            {
+              "address": "0x2c9bd8",
+              "op": "adrp",
+              "args": "x8, #0x710000"
+            },
+            {
+              "address": "0x2c9bdc",
+              "op": "ldr",
+              "args": "s1, [x8, #0xae8]"
+            },
+            {
+              "address": "0x2c9be0",
+              "op": "fcmp",
+              "args": "s0, s1"
+            },
+            {
+              "address": "0x2c9be4",
+              "op": "cset",
+              "args": "w0, ge"
+            },
+            {
+              "address": "0x2c9be8",
+              "op": "b",
+              "args": "#0x2c9bf0"
+            },
+            {
+              "address": "0x2c9bec",
+              "op": "mov",
+              "args": "w0, wzr"
+            },
+            {
+              "address": "0x2c9bf0",
+              "op": "ldp",
+              "args": "x29, x30, [sp, #0x10]"
+            },
+            {
+              "address": "0x2c9bf4",
+              "op": "ldr",
+              "args": "x19, [sp], #0x20"
+            },
+            {
+              "address": "0x2c9bf8",
+              "op": "ret",
+              "args": ""
+            }
+          ]
+        },
+        {
+          "name": "_Z38_rpSkinOpenGLSkinPlatformGetMaxWeightsPK6RpSkin",
+          "address": 2476400,
+          "size": 8,
+          "type": 2,
+          "section": 9,
+          "codeSHA256": "615cc4d4d19713a7b9ea6b3843c274d040126c740088a3e2d95ffe19ba04c269",
+          "instructions": [
+            {
+              "address": "0x25c970",
+              "op": "ldr",
+              "args": "w0, [x0, #0x30]"
+            },
+            {
+              "address": "0x25c974",
+              "op": "ret",
+              "args": ""
+            }
+          ]
+        },
+        {
+          "name": "_Z19emu_SkinSetMatricesPfi",
+          "address": 2443764,
+          "size": 84,
+          "type": 2,
+          "section": 9,
+          "codeSHA256": "b26d686c70152970d4198beaee68cd5eb5547ae867a885cc641119c16caab67e",
+          "instructions": [
+            {
+              "address": "0x2549f4",
+              "op": "str",
+              "args": "x19, [sp, #-0x20]!"
+            },
+            {
+              "address": "0x2549f8",
+              "op": "stp",
+              "args": "x29, x30, [sp, #0x10]"
+            },
+            {
+              "address": "0x2549fc",
+              "op": "add",
+              "args": "x29, sp, #0x10"
+            },
+            {
+              "address": "0x254a00",
+              "op": "mov",
+              "args": "x8, x0"
+            },
+            {
+              "address": "0x254a04",
+              "op": "adrp",
+              "args": "x0, #0x850000"
+            },
+            {
+              "address": "0x254a08",
+              "op": "ldr",
+              "args": "x0, [x0, #0xd30]"
+            },
+            {
+              "address": "0x254a0c",
+              "op": "mov",
+              "args": "w19, w1"
+            },
+            {
+              "address": "0x254a10",
+              "op": "mov",
+              "args": "w9, #0x30"
+            },
+            {
+              "address": "0x254a14",
+              "op": "smull",
+              "args": "x2, w19, w9"
+            },
+            {
+              "address": "0x254a18",
+              "op": "mov",
+              "args": "x1, x8"
+            },
+            {
+              "address": "0x254a1c",
+              "op": "bl",
+              "args": "#0x21bd80"
+            },
+            {
+              "address": "0x254a20",
+              "op": "adrp",
+              "args": "x8, #0x84a000"
+            },
+            {
+              "address": "0x254a24",
+              "op": "adrp",
+              "args": "x9, #0x84c000"
+            },
+            {
+              "address": "0x254a28",
+              "op": "ldr",
+              "args": "x8, [x8, #0x158]"
+            },
+            {
+              "address": "0x254a2c",
+              "op": "ldr",
+              "args": "x9, [x9, #0xc80]"
+            },
+            {
+              "address": "0x254a30",
+              "op": "ldp",
+              "args": "x29, x30, [sp, #0x10]"
+            },
+            {
+              "address": "0x254a34",
+              "op": "mov",
+              "args": "w10, #1"
+            },
+            {
+              "address": "0x254a38",
+              "op": "str",
+              "args": "w19, [x8]"
+            },
+            {
+              "address": "0x254a3c",
+              "op": "strb",
+              "args": "w10, [x9]"
+            },
+            {
+              "address": "0x254a40",
+              "op": "ldr",
+              "args": "x19, [sp], #0x20"
+            },
+            {
+              "address": "0x254a44",
+              "op": "ret",
+              "args": ""
+            }
+          ]
+        },
+        {
+          "name": "_Z27emu_InternalSkinGetMatricesv",
+          "address": 2443732,
+          "size": 12,
+          "type": 2,
+          "section": 9,
+          "codeSHA256": "c84fe150c96e5a012100c2c42b5c4d077f22b7f446afdd261b9647a90ec499ce",
+          "instructions": [
+            {
+              "address": "0x2549d4",
+              "op": "adrp",
+              "args": "x0, #0x850000"
+            },
+            {
+              "address": "0x2549d8",
+              "op": "ldr",
+              "args": "x0, [x0, #0xd30]"
+            },
+            {
+              "address": "0x2549dc",
+              "op": "ret",
+              "args": ""
+            }
+          ]
+        },
+        {
+          "name": "_Z30emu_InternalSkinGetVectorCountv",
+          "address": 2443744,
+          "size": 20,
+          "type": 2,
+          "section": 9,
+          "codeSHA256": "ecea20067f27646ba7cf00d19277fc5b70c2d1ed4c2d31a1cf90bf11147efcb1",
+          "instructions": [
+            {
+              "address": "0x2549e0",
+              "op": "adrp",
+              "args": "x8, #0x84a000"
+            },
+            {
+              "address": "0x2549e4",
+              "op": "ldr",
+              "args": "x8, [x8, #0x158]"
+            },
+            {
+              "address": "0x2549e8",
+              "op": "ldr",
+              "args": "w8, [x8]"
+            },
+            {
+              "address": "0x2549ec",
+              "op": "add",
+              "args": "w0, w8, w8, lsl #1"
+            },
+            {
+              "address": "0x2549f0",
+              "op": "ret",
+              "args": ""
+            }
+          ]
+        },
+        {
+          "name": "_ZN9ES2Shader16SetBonesConstantEiPKf",
+          "address": 2499568,
+          "size": 416,
+          "type": 2,
+          "section": 9,
+          "codeSHA256": "5752d7a3775217c993981cd9f5cfe1dd95e793bc96f25e6d16902d3ea91b76a9",
+          "instructions": [
+            {
+              "address": "0x2623f0",
+              "op": "str",
+              "args": "x23, [sp, #-0x40]!"
+            },
+            {
+              "address": "0x2623f4",
+              "op": "stp",
+              "args": "x22, x21, [sp, #0x10]"
+            },
+            {
+              "address": "0x2623f8",
+              "op": "stp",
+              "args": "x20, x19, [sp, #0x20]"
+            },
+            {
+              "address": "0x2623fc",
+              "op": "stp",
+              "args": "x29, x30, [sp, #0x30]"
+            },
+            {
+              "address": "0x262400",
+              "op": "add",
+              "args": "x29, sp, #0x30"
+            },
+            {
+              "address": "0x262404",
+              "op": "adrp",
+              "args": "x22, #0x84d000"
+            },
+            {
+              "address": "0x262408",
+              "op": "ldr",
+              "args": "x22, [x22, #0x190]"
+            },
+            {
+              "address": "0x26240c",
+              "op": "mov",
+              "args": "w20, w1"
+            },
+            {
+              "address": "0x262410",
+              "op": "lsl",
+              "args": "w23, w20, #4"
+            },
+            {
+              "address": "0x262414",
+              "op": "add",
+              "args": "w11, w23, #0x40"
+            },
+            {
+              "address": "0x262418",
+              "op": "ldr",
+              "args": "x8, [x22]"
+            },
+            {
+              "address": "0x26241c",
+              "op": "mov",
+              "args": "x19, x2"
+            },
+            {
+              "address": "0x262420",
+              "op": "mov",
+              "args": "x21, x0"
+            },
+            {
+              "address": "0x262424",
+              "op": "ldr",
+              "args": "x9, [x8, #0x418]"
+            },
+            {
+              "address": "0x262428",
+              "op": "ldr",
+              "args": "x10, [x8, #0x400]"
+            },
+            {
+              "address": "0x26242c",
+              "op": "add",
+              "args": "x9, x9, x11"
+            },
+            {
+              "address": "0x262430",
+              "op": "add",
+              "args": "x9, x9, #7"
+            },
+            {
+              "address": "0x262434",
+              "op": "cmp",
+              "args": "x9, x10"
+            },
+            {
+              "address": "0x262438",
+              "op": "b.ls",
+              "args": "#0x262448"
+            },
+            {
+              "address": "0x26243c",
+              "op": "mov",
+              "args": "x0, x8"
+            },
+            {
+              "address": "0x262440",
+              "op": "bl",
+              "args": "#0x231790"
+            },
+            {
+              "address": "0x262444",
+              "op": "ldr",
+              "args": "x8, [x22]"
+            },
+            {
+              "address": "0x262448",
+              "op": "ldr",
+              "args": "x9, [x8, #0x420]"
+            },
+            {
+              "address": "0x26244c",
+              "op": "mov",
+              "args": "w10, #0x11"
+            },
+            {
+              "address": "0x262450",
+              "op": "str",
+              "args": "w10, [x8, #0x428]"
+            },
+            {
+              "address": "0x262454",
+              "op": "mov",
+              "args": "x1, x19"
+            },
+            {
+              "address": "0x262458",
+              "op": "str",
+              "args": "w10, [x9]"
+            },
+            {
+              "address": "0x26245c",
+              "op": "ldr",
+              "args": "x9, [x8, #0x420]"
+            },
+            {
+              "address": "0x262460",
+              "op": "mov",
+              "args": "w10, #6"
+            },
+            {
+              "address": "0x262464",
+              "op": "add",
+              "args": "x9, x9, #4"
+            },
+            {
+              "address": "0x262468",
+              "op": "str",
+              "args": "x9, [x8, #0x420]"
+            },
+            {
+              "address": "0x26246c",
+              "op": "ldr",
+              "args": "x8, [x22]"
+            },
+            {
+              "address": "0x262470",
+              "op": "ldr",
+              "args": "x9, [x8, #0x420]"
+            },
+            {
+              "address": "0x262474",
+              "op": "str",
+              "args": "x21, [x9]"
+            },
+            {
+              "address": "0x262478",
+              "op": "ldr",
+              "args": "x9, [x8, #0x420]"
+            },
+            {
+              "address": "0x26247c",
+              "op": "add",
+              "args": "x9, x9, #8"
+            },
+            {
+              "address": "0x262480",
+              "op": "str",
+              "args": "x9, [x8, #0x420]"
+            },
+            {
+              "address": "0x262484",
+              "op": "ldr",
+              "args": "x8, [x22]"
+            },
+            {
+              "address": "0x262488",
+              "op": "ldr",
+              "args": "x9, [x8, #0x420]"
+            },
+            {
+              "address": "0x26248c",
+              "op": "str",
+              "args": "w10, [x9]"
+            },
+            {
+              "address": "0x262490",
+              "op": "ldr",
+              "args": "x9, [x8, #0x420]"
+            },
+            {
+              "address": "0x262494",
+              "op": "add",
+              "args": "x9, x9, #4"
+            },
+            {
+              "address": "0x262498",
+              "op": "str",
+              "args": "x9, [x8, #0x420]"
+            },
+            {
+              "address": "0x26249c",
+              "op": "ldr",
+              "args": "x8, [x22]"
+            },
+            {
+              "address": "0x2624a0",
+              "op": "ldr",
+              "args": "x9, [x8, #0x420]"
+            },
+            {
+              "address": "0x2624a4",
+              "op": "str",
+              "args": "w20, [x9]"
+            },
+            {
+              "address": "0x2624a8",
+              "op": "ldr",
+              "args": "x9, [x8, #0x420]"
+            },
+            {
+              "address": "0x2624ac",
+              "op": "mov",
+              "args": "w20, w23"
+            },
+            {
+              "address": "0x2624b0",
+              "op": "mov",
+              "args": "x2, x20"
+            },
+            {
+              "address": "0x2624b4",
+              "op": "add",
+              "args": "x9, x9, #4"
+            },
+            {
+              "address": "0x2624b8",
+              "op": "str",
+              "args": "x9, [x8, #0x420]"
+            },
+            {
+              "address": "0x2624bc",
+              "op": "ldr",
+              "args": "x21, [x22]"
+            },
+            {
+              "address": "0x2624c0",
+              "op": "ldr",
+              "args": "x8, [x21, #0x420]"
+            },
+            {
+              "address": "0x2624c4",
+              "op": "add",
+              "args": "x8, x8, #7"
+            },
+            {
+              "address": "0x2624c8",
+              "op": "and",
+              "args": "x0, x8, #0xfffffffffffffff8"
+            },
+            {
+              "address": "0x2624cc",
+              "op": "str",
+              "args": "x0, [x21, #0x420]"
+            },
+            {
+              "address": "0x2624d0",
+              "op": "bl",
+              "args": "#0x21bd80"
+            },
+            {
+              "address": "0x2624d4",
+              "op": "ldr",
+              "args": "x8, [x21, #0x420]"
+            },
+            {
+              "address": "0x2624d8",
+              "op": "mov",
+              "args": "w10, #8"
+            },
+            {
+              "address": "0x2624dc",
+              "op": "add",
+              "args": "x8, x8, x20"
+            },
+            {
+              "address": "0x2624e0",
+              "op": "str",
+              "args": "x8, [x21, #0x420]"
+            },
+            {
+              "address": "0x2624e4",
+              "op": "ldr",
+              "args": "x8, [x22]"
+            },
+            {
+              "address": "0x2624e8",
+              "op": "ldr",
+              "args": "x9, [x8, #0x420]"
+            },
+            {
+              "address": "0x2624ec",
+              "op": "str",
+              "args": "w10, [x9]"
+            },
+            {
+              "address": "0x2624f0",
+              "op": "ldr",
+              "args": "x9, [x8, #0x420]"
+            },
+            {
+              "address": "0x2624f4",
+              "op": "add",
+              "args": "x9, x9, #4"
+            },
+            {
+              "address": "0x2624f8",
+              "op": "str",
+              "args": "x9, [x8, #0x420]"
+            },
+            {
+              "address": "0x2624fc",
+              "op": "ldr",
+              "args": "x19, [x22]"
+            },
+            {
+              "address": "0x262500",
+              "op": "ldrb",
+              "args": "w8, [x19, #0x3e9]"
+            },
+            {
+              "address": "0x262504",
+              "op": "cbz",
+              "args": "w8, #0x262510"
+            },
+            {
+              "address": "0x262508",
+              "op": "ldr",
+              "args": "x0, [x19, #0x3f0]"
+            },
+            {
+              "address": "0x26250c",
+              "op": "bl",
+              "args": "#0x21d690"
+            },
+            {
+              "address": "0x262510",
+              "op": "ldr",
+              "args": "x9, [x19, #0x420]"
+            },
+            {
+              "address": "0x262514",
+              "op": "ldr",
+              "args": "x10, [x19, #0x418]"
+            },
+            {
+              "address": "0x262518",
+              "op": "add",
+              "args": "x8, x19, #0x418"
+            },
+            {
+              "address": "0x26251c",
+              "op": "sub",
+              "args": "x9, x9, x10"
+            },
+            {
+              "address": "0x262520",
+              "op": "ldaxr",
+              "args": "x10, [x8]"
+            },
+            {
+              "address": "0x262524",
+              "op": "add",
+              "args": "x10, x10, x9"
+            },
+            {
+              "address": "0x262528",
+              "op": "stlxr",
+              "args": "w11, x10, [x8]"
+            },
+            {
+              "address": "0x26252c",
+              "op": "cbnz",
+              "args": "w11, #0x262520"
+            },
+            {
+              "address": "0x262530",
+              "op": "ldrb",
+              "args": "w8, [x19, #0x3e9]"
+            },
+            {
+              "address": "0x262534",
+              "op": "cbz",
+              "args": "w8, #0x262540"
+            },
+            {
+              "address": "0x262538",
+              "op": "ldr",
+              "args": "x0, [x19, #0x3f0]"
+            },
+            {
+              "address": "0x26253c",
+              "op": "bl",
+              "args": "#0x21c310"
+            },
+            {
+              "address": "0x262540",
+              "op": "ldrb",
+              "args": "w8, [x19, #0x3e8]"
+            },
+            {
+              "address": "0x262544",
+              "op": "cbnz",
+              "args": "w8, #0x262550"
+            },
+            {
+              "address": "0x262548",
+              "op": "mov",
+              "args": "x0, x19"
+            },
+            {
+              "address": "0x26254c",
+              "op": "bl",
+              "args": "#0x22a5a0"
+            },
+            {
+              "address": "0x262550",
+              "op": "ldr",
+              "args": "x8, [x19, #0x418]"
+            },
+            {
+              "address": "0x262554",
+              "op": "ldr",
+              "args": "x9, [x19, #0x400]"
+            },
+            {
+              "address": "0x262558",
+              "op": "add",
+              "args": "x8, x8, #0x400"
+            },
+            {
+              "address": "0x26255c",
+              "op": "cmp",
+              "args": "x8, x9"
+            },
+            {
+              "address": "0x262560",
+              "op": "b.ls",
+              "args": "#0x26257c"
+            },
+            {
+              "address": "0x262564",
+              "op": "mov",
+              "args": "x0, x19"
+            },
+            {
+              "address": "0x262568",
+              "op": "ldp",
+              "args": "x29, x30, [sp, #0x30]"
+            },
+            {
+              "address": "0x26256c",
+              "op": "ldp",
+              "args": "x20, x19, [sp, #0x20]"
+            },
+            {
+              "address": "0x262570",
+              "op": "ldp",
+              "args": "x22, x21, [sp, #0x10]"
+            },
+            {
+              "address": "0x262574",
+              "op": "ldr",
+              "args": "x23, [sp], #0x40"
+            },
+            {
+              "address": "0x262578",
+              "op": "b",
+              "args": "#0x231790"
+            },
+            {
+              "address": "0x26257c",
+              "op": "ldp",
+              "args": "x29, x30, [sp, #0x30]"
+            },
+            {
+              "address": "0x262580",
+              "op": "ldp",
+              "args": "x20, x19, [sp, #0x20]"
+            },
+            {
+              "address": "0x262584",
+              "op": "ldp",
+              "args": "x22, x21, [sp, #0x10]"
+            },
+            {
+              "address": "0x262588",
+              "op": "ldr",
+              "args": "x23, [sp], #0x40"
+            },
+            {
+              "address": "0x26258c",
+              "op": "ret",
+              "args": ""
+            }
+          ]
+        },
+        {
+          "name": "_Z32_rpSkinOpenGLPrepareAtomicMatrixP8RpAtomicP6RpSkinP16RpHAnimHierarchy",
+          "address": 2476244,
+          "size": 156,
+          "type": 2,
+          "section": 9,
+          "codeSHA256": "976b846ae1bd674e9c1253d991e9870eea6cc3fcd801512ba79e701a44174a3f",
+          "instructions": [
+            {
+              "address": "0x25c8d4",
+              "op": "stp",
+              "args": "x20, x19, [sp, #-0x20]!"
+            },
+            {
+              "address": "0x25c8d8",
+              "op": "stp",
+              "args": "x29, x30, [sp, #0x10]"
+            },
+            {
+              "address": "0x25c8dc",
+              "op": "add",
+              "args": "x29, sp, #0x10"
+            },
+            {
+              "address": "0x25c8e0",
+              "op": "adrp",
+              "args": "x20, #0x84d000"
+            },
+            {
+              "address": "0x25c8e4",
+              "op": "ldr",
+              "args": "x20, [x20, #0x508]"
+            },
+            {
+              "address": "0x25c8e8",
+              "op": "mov",
+              "args": "x19, x2"
+            },
+            {
+              "address": "0x25c8ec",
+              "op": "ldr",
+              "args": "x8, [x20, #0x58]"
+            },
+            {
+              "address": "0x25c8f0",
+              "op": "cmp",
+              "args": "x8, x19"
+            },
+            {
+              "address": "0x25c8f4",
+              "op": "b.ne",
+              "args": "#0x25c914"
+            },
+            {
+              "address": "0x25c8f8",
+              "op": "adrp",
+              "args": "x8, #0x84f000"
+            },
+            {
+              "address": "0x25c8fc",
+              "op": "ldr",
+              "args": "x8, [x8, #0x318]"
+            },
+            {
+              "address": "0x25c900",
+              "op": "ldr",
+              "args": "w9, [x20, #0x60]"
+            },
+            {
+              "address": "0x25c904",
+              "op": "ldr",
+              "args": "x8, [x8]"
+            },
+            {
+              "address": "0x25c908",
+              "op": "ldrh",
+              "args": "w8, [x8, #0x10]"
+            },
+            {
+              "address": "0x25c90c",
+              "op": "cmp",
+              "args": "w9, w8"
+            },
+            {
+              "address": "0x25c910",
+              "op": "b.eq",
+              "args": "#0x25c960"
+            },
+            {
+              "address": "0x25c914",
+              "op": "mov",
+              "args": "x2, x19"
+            },
+            {
+              "address": "0x25c918",
+              "op": "bl",
+              "args": "#0x2238e0"
+            },
+            {
+              "address": "0x25c91c",
+              "op": "ldr",
+              "args": "w8, [x19, #4]"
+            },
+            {
+              "address": "0x25c920",
+              "op": "cmp",
+              "args": "w8, #1"
+            },
+            {
+              "address": "0x25c924",
+              "op": "b.lt",
+              "args": "#0x25c948"
+            },
+            {
+              "address": "0x25c928",
+              "op": "ldr",
+              "args": "x9, [x20, #0x10]"
+            },
+            {
+              "address": "0x25c92c",
+              "op": "mov",
+              "args": "w8, wzr"
+            },
+            {
+              "address": "0x25c930",
+              "op": "add",
+              "args": "x9, x9, #0xc"
+            },
+            {
+              "address": "0x25c934",
+              "op": "str",
+              "args": "wzr, [x9], #0x40"
+            },
+            {
+              "address": "0x25c938",
+              "op": "ldr",
+              "args": "w10, [x19, #4]"
+            },
+            {
+              "address": "0x25c93c",
+              "op": "add",
+              "args": "w8, w8, #1"
+            },
+            {
+              "address": "0x25c940",
+              "op": "cmp",
+              "args": "w8, w10"
+            },
+            {
+              "address": "0x25c944",
+              "op": "b.lt",
+              "args": "#0x25c934"
+            },
+            {
+              "address": "0x25c948",
+              "op": "adrp",
+              "args": "x8, #0x84f000"
+            },
+            {
+              "address": "0x25c94c",
+              "op": "ldr",
+              "args": "x8, [x8, #0x318]"
+            },
+            {
+              "address": "0x25c950",
+              "op": "str",
+              "args": "x19, [x20, #0x58]"
+            },
+            {
+              "address": "0x25c954",
+              "op": "ldr",
+              "args": "x8, [x8]"
+            },
+            {
+              "address": "0x25c958",
+              "op": "ldrh",
+              "args": "w8, [x8, #0x10]"
+            },
+            {
+              "address": "0x25c95c",
+              "op": "str",
+              "args": "w8, [x20, #0x60]"
+            },
+            {
+              "address": "0x25c960",
+              "op": "ldr",
+              "args": "x0, [x20, #0x10]"
+            },
+            {
+              "address": "0x25c964",
+              "op": "ldp",
+              "args": "x29, x30, [sp, #0x10]"
+            },
+            {
+              "address": "0x25c968",
+              "op": "ldp",
+              "args": "x20, x19, [sp], #0x20"
+            },
+            {
+              "address": "0x25c96c",
+              "op": "ret",
+              "args": ""
+            }
+          ]
+        },
+        {
+          "name": "_ZN8RQShader11BuildSourceEjPPKcS2_",
+          "address": 2509900,
+          "size": 100,
+          "type": 2,
+          "section": 9,
+          "codeSHA256": "64433da9b296dfacf3a500fc4c91af35027a1f0f7bcb6c3869ab191e6b85c83c",
+          "instructions": [
+            {
+              "address": "0x264c4c",
+              "op": "str",
+              "args": "x23, [sp, #-0x40]!"
+            },
+            {
+              "address": "0x264c50",
+              "op": "stp",
+              "args": "x22, x21, [sp, #0x10]"
+            },
+            {
+              "address": "0x264c54",
+              "op": "stp",
+              "args": "x20, x19, [sp, #0x20]"
+            },
+            {
+              "address": "0x264c58",
+              "op": "stp",
+              "args": "x29, x30, [sp, #0x30]"
+            },
+            {
+              "address": "0x264c5c",
+              "op": "add",
+              "args": "x29, sp, #0x30"
+            },
+            {
+              "address": "0x264c60",
+              "op": "adrp",
+              "args": "x22, #0x896000"
+            },
+            {
+              "address": "0x264c64",
+              "op": "adrp",
+              "args": "x23, #0x898000"
+            },
+            {
+              "address": "0x264c68",
+              "op": "add",
+              "args": "x22, x22, #0x198"
+            },
+            {
+              "address": "0x264c6c",
+              "op": "add",
+              "args": "x23, x23, #0x19c"
+            },
+            {
+              "address": "0x264c70",
+              "op": "mov",
+              "args": "x19, x2"
+            },
+            {
+              "address": "0x264c74",
+              "op": "mov",
+              "args": "x20, x1"
+            },
+            {
+              "address": "0x264c78",
+              "op": "mov",
+              "args": "w21, w0"
+            },
+            {
+              "address": "0x264c7c",
+              "op": "strb",
+              "args": "wzr, [x22]"
+            },
+            {
+              "address": "0x264c80",
+              "op": "strb",
+              "args": "wzr, [x23]"
+            },
+            {
+              "address": "0x264c84",
+              "op": "bl",
+              "args": "#0x263618"
+            },
+            {
+              "address": "0x264c88",
+              "op": "mov",
+              "args": "w0, w21"
+            },
+            {
+              "address": "0x264c8c",
+              "op": "bl",
+              "args": "#0x263dbc"
+            },
+            {
+              "address": "0x264c90",
+              "op": "str",
+              "args": "x22, [x20]"
+            },
+            {
+              "address": "0x264c94",
+              "op": "str",
+              "args": "x23, [x19]"
+            },
+            {
+              "address": "0x264c98",
+              "op": "ldp",
+              "args": "x29, x30, [sp, #0x30]"
+            },
+            {
+              "address": "0x264c9c",
+              "op": "ldp",
+              "args": "x20, x19, [sp, #0x20]"
+            },
+            {
+              "address": "0x264ca0",
+              "op": "ldp",
+              "args": "x22, x21, [sp, #0x10]"
+            },
+            {
+              "address": "0x264ca4",
+              "op": "mov",
+              "args": "w0, #1"
+            },
+            {
+              "address": "0x264ca8",
+              "op": "ldr",
+              "args": "x23, [sp], #0x40"
+            },
+            {
+              "address": "0x264cac",
+              "op": "ret",
+              "args": ""
+            }
+          ]
+        }
+      ],
+      "adjacentSymbolNames": [
+        {
+          "name": "_Z21emu_ShaderListGetListPj",
+          "address": 2441176,
+          "size": 136,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glVertex2fvPKf",
+          "address": 2406836,
+          "size": 196,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glGetFloatvjPf",
+          "address": 2419020,
+          "size": 104,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z30emu_TexturingGet4444Conversionv",
+          "address": 2424780,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z22emu_CustomShaderDeletePv",
+          "address": 2392132,
+          "size": 56,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_glPushAndLoadMatrixPf",
+          "address": 2414944,
+          "size": 160,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glNormal3fvPKf",
+          "address": 2411180,
+          "size": 204,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord3ffff",
+          "address": 2404020,
+          "size": 216,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z25emu_DistanceFogSetEnabledh",
+          "address": 2436232,
+          "size": 36,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z35RxOpenGLAllInOneSetLightingCallBackP14RxPipelineNodePFvPvE",
+          "address": 2939644,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_IsAltDrawingv",
+          "address": 2419504,
+          "size": 56,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z24emu_GetEnvMapCoefficientv",
+          "address": 2435648,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glClearColorffff",
+          "address": 2419452,
+          "size": 20,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord4svPKs",
+          "address": 2406000,
+          "size": 232,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glGetErrorv",
+          "address": 2417516,
+          "size": 8,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord2svPKs",
+          "address": 2403372,
+          "size": 208,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z37RxOpenGLAllInOneSetReinstanceCallBackP14RxPipelineNodePFiPvP10RwResEntryPK12RpMeshHeaderiPFiS1_P24RxOpenGLMeshInstanceDataiiEE",
+          "address": 2939620,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glVertex3dddd",
+          "address": 2407448,
+          "size": 216,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glVertex2svPKs",
+          "address": 2407240,
+          "size": 208,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_ArraysLocky",
+          "address": 2425712,
+          "size": 56,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glVertex3svPKs",
+          "address": 2408532,
+          "size": 224,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z22emu_ArraysVertexAttribjijhi",
+          "address": 2425532,
+          "size": 104,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z25emu_DebugDrawCallsEnabledh",
+          "address": 2392576,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glColor4ddddd",
+          "address": 2397620,
+          "size": 320,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor4ubhhhh",
+          "address": 2399688,
+          "size": 384,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor4svPKs",
+          "address": 2399288,
+          "size": 400,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z21emu_IsAltRenderTargetv",
+          "address": 2419344,
+          "size": 48,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glColor3dddd",
+          "address": 2394656,
+          "size": 216,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_SetAltBlurAmtf",
+          "address": 2424044,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glNormal3bvPKa",
+          "address": 2410312,
+          "size": 212,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "emu_4444Conversion",
+          "address": 8724905,
+          "size": 1,
+          "type": 1,
+          "section": 18
+        },
+        {
+          "name": "_Z34RxOpenGLAllInOneGetInstanceDLandVAP14RxPipelineNode",
+          "address": 2939704,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z26emu_BindShadowRenderTargetv",
+          "address": 2424184,
+          "size": 184,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z18emu_glLightModelfvjPKf",
+          "address": 2412408,
+          "size": 124,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_SwapAltRenderTargetv",
+          "address": 2424136,
+          "size": 48,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z11emu_glBeginj",
+          "address": 2392844,
+          "size": 144,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z22emu_SetRenderingSpherePfh",
+          "address": 2435880,
+          "size": 36,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glColor4baaaa",
+          "address": 2396852,
+          "size": 384,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glVertex3fvPKf",
+          "address": 2408104,
+          "size": 204,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z22emu_ArraysProcessQueueh",
+          "address": 2424832,
+          "size": 4,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z12emu_GammaSeth",
+          "address": 2436324,
+          "size": 36,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glEndInternalv",
+          "address": 2393324,
+          "size": 584,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_ShutdownImmv",
+          "address": 2411868,
+          "size": 128,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z30_rpMatFXOpenGLAllInOneRenderCBP10RwResEntryPvhj",
+          "address": 2455760,
+          "size": 492,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z35RxOpenGLAllInOneSetInstanceCallBackP14RxPipelineNodePFiPvP24RxOpenGLMeshInstanceDataiiE",
+          "address": 2939596,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z12emu_Shutdownv",
+          "address": 2436360,
+          "size": 24,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z25emu_TexturingSetTrilinearh",
+          "address": 2424536,
+          "size": 24,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glNormal3baaa",
+          "address": 2410100,
+          "size": 212,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor3ubhhh",
+          "address": 2395964,
+          "size": 220,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z27emu_InternalSkinGetMatricesv",
+          "address": 2443732,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z24emu_DisableAlphaModulatev",
+          "address": 2414596,
+          "size": 48,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z28emu_DistanceFogGetParametersv",
+          "address": 2436280,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z9emu_glEndv",
+          "address": 2393908,
+          "size": 308,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glColor4ubvPKh",
+          "address": 2400072,
+          "size": 380,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "emu_cameraPosition",
+          "address": 8982892,
+          "size": 12,
+          "type": 1,
+          "section": 19
+        },
+        {
+          "name": "_Z19emu_glColorMaterialjj",
+          "address": 2411864,
+          "size": 4,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z12emu_glLightfjjf",
+          "address": 2412700,
+          "size": 52,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor4dvPKd",
+          "address": 2397940,
+          "size": 328,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z21emu_SetCameraPositionPf",
+          "address": 2435952,
+          "size": 92,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord2ddd",
+          "address": 2402364,
+          "size": 200,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_ArraysDeletey",
+          "address": 2426328,
+          "size": 56,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_SetWaterTimef",
+          "address": 2392316,
+          "size": 36,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z29emu_InternalSkinMatricesDirtyv",
+          "address": 2443700,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z34RxOpenGLAllInOneSetInstanceDLandVAP14RxPipelineNodei",
+          "address": 2939692,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_ResolveShadowTargetf",
+          "address": 2420344,
+          "size": 1740,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "emu_fogdistances",
+          "address": 8724920,
+          "size": 12,
+          "type": 1,
+          "section": 18
+        },
+        {
+          "name": "_Z14emu_glVertex2ddd",
+          "address": 2406232,
+          "size": 200,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord1dd",
+          "address": 2401224,
+          "size": 192,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glLightModeliji",
+          "address": 2412532,
+          "size": 4,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z22emu_DistanceFogIsDirtyv",
+          "address": 2436292,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_ArraysResetv",
+          "address": 2425388,
+          "size": 20,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glVertex4dvPKd",
+          "address": 2408976,
+          "size": 228,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glRotatefffff",
+          "address": 2415776,
+          "size": 304,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glColor3baaa",
+          "address": 2394216,
+          "size": 220,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord4fffff",
+          "address": 2405336,
+          "size": 220,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glColor4usvPKt",
+          "address": 2400840,
+          "size": 384,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "emu_InternalBlendEnabled",
+          "address": 8982904,
+          "size": 1,
+          "type": 1,
+          "section": 19
+        },
+        {
+          "name": "_Z17emu_glMultMatrixfPKf",
+          "address": 2415352,
+          "size": 104,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTranslateffff",
+          "address": 2416552,
+          "size": 68,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord1svPKs",
+          "address": 2402176,
+          "size": 188,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glColor4fffff",
+          "address": 2398268,
+          "size": 320,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z22emu_SetAltRenderTargetii",
+          "address": 2419560,
+          "size": 456,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glMaterialfvjjPKf",
+          "address": 2414072,
+          "size": 424,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glLightivjjPKi",
+          "address": 2413840,
+          "size": 196,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor3bvPKa",
+          "address": 2394436,
+          "size": 220,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord4dvPKd",
+          "address": 2405108,
+          "size": 228,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z32_rxOpenGLDefaultAllInOneRenderCBP10RwResEntryPvhj",
+          "address": 2938684,
+          "size": 496,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glViewportiiii",
+          "address": 2419124,
+          "size": 220,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z19emu_ShutdownShadersv",
+          "address": 2443160,
+          "size": 96,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z39RxNodeDefinitionGetOpenGLAtomicAllInOnev",
+          "address": 2930132,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z29emu_DebugDrawWhenBlendEnabledh",
+          "address": 2392640,
+          "size": 32,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z20emu_ArraysDrawStoredyj",
+          "address": 2425784,
+          "size": 4,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z19emu_ArraysSetUseGPUh",
+          "address": 2426392,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z12emu_glScaleffff",
+          "address": 2416244,
+          "size": 152,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glNormal3dvPKd",
+          "address": 2410740,
+          "size": 224,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord3dvPKd",
+          "address": 2403796,
+          "size": 224,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z30emu_TexturingSet4444Conversionh",
+          "address": 2424752,
+          "size": 28,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glLightfvjjPKf",
+          "address": 2412752,
+          "size": 1032,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glScissoriiii",
+          "address": 2419500,
+          "size": 4,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glVertex4sssss",
+          "address": 2409636,
+          "size": 232,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_DistanceFogGetColorv",
+          "address": 2436268,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_SetAltTargetTexturev",
+          "address": 2420280,
+          "size": 32,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_ZN25CCustomBuildingDNPipeline18CustomPipeRenderCBEP10RwResEntryPvhj",
+          "address": 3718392,
+          "size": 600,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glColor3ssss",
+          "address": 2395516,
+          "size": 224,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glIsEnabledj",
+          "address": 2418832,
+          "size": 188,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor3fvPKf",
+          "address": 2395312,
+          "size": 204,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor3svPKs",
+          "address": 2395740,
+          "size": 224,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z18emu_glLightModelivjPKi",
+          "address": 2412536,
+          "size": 164,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord3ssss",
+          "address": 2404440,
+          "size": 224,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glVertex4fvPKf",
+          "address": 2409424,
+          "size": 212,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glVertex4ddddd",
+          "address": 2408756,
+          "size": 220,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z12emu_glScaledddd",
+          "address": 2416080,
+          "size": 164,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z42_rxOpenGLAllInOneAtomicInstanceVertexArrayP24RxOpenGLMeshInstanceDataPK8RpAtomicPK10RpGeometry14RpGeometryFlagiiPhP6RwRGBASA_",
+          "address": 2930720,
+          "size": 1036,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glColor3ubvPKh",
+          "address": 2396184,
+          "size": 220,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord3dddd",
+          "address": 2403580,
+          "size": 216,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z24emu_FlushAltRenderTargetv",
+          "address": 2422200,
+          "size": 1612,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glColor3usvPKt",
+          "address": 2396628,
+          "size": 224,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_EnableAlphaModulatef",
+          "address": 2414644,
+          "size": 56,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z26emu_SetShadowTargetTexturev",
+          "address": 2420312,
+          "size": 32,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glMaterialfjjf",
+          "address": 2414036,
+          "size": 36,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glColor3ffff",
+          "address": 2395096,
+          "size": 216,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord1dvPKd",
+          "address": 2401416,
+          "size": 196,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_BindAltRenderTargetv",
+          "address": 2422084,
+          "size": 116,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z18emu_glClearStencili",
+          "address": 2419488,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord4ddddd",
+          "address": 2404888,
+          "size": 220,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_DropAltRenderTargetv",
+          "address": 2424060,
+          "size": 76,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord2sss",
+          "address": 2403164,
+          "size": 208,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord3svPKs",
+          "address": 2404664,
+          "size": 224,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord2fvPKf",
+          "address": 2402968,
+          "size": 196,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord1ss",
+          "address": 2401988,
+          "size": 188,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z11emu_glClearj",
+          "address": 2419392,
+          "size": 60,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z25emu_CameraPositionIsDirtyv",
+          "address": 2436056,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z19emu_CustomShaderSetPv",
+          "address": 2392188,
+          "size": 48,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_CustomShaderUniformPvjiPf",
+          "address": 2392252,
+          "size": 28,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glPushMatrixv",
+          "address": 2414856,
+          "size": 88,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glVertex2sss",
+          "address": 2407032,
+          "size": 208,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_ResetEnvMapv",
+          "address": 2435848,
+          "size": 32,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_ArraysShareResourceh",
+          "address": 2426408,
+          "size": 128,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glVertex3ssss",
+          "address": 2408308,
+          "size": 224,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z26emu_CameraPositionSetDirtyh",
+          "address": 2436072,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glDisablej",
+          "address": 2418168,
+          "size": 664,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glVertex4fffff",
+          "address": 2409204,
+          "size": 220,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z29_rxOpenGLAllInOnePipelineInitP14RxPipelineNode",
+          "address": 2939180,
+          "size": 248,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z28emu_ArraysDrawStoredSeparateyyjjj",
+          "address": 2426016,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "emu_fogcolor",
+          "address": 8724932,
+          "size": 12,
+          "type": 1,
+          "section": 18
+        },
+        {
+          "name": "_Z14emu_glNormal3ffff",
+          "address": 2410964,
+          "size": 216,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z21emu_ArraysDrawCurrentj",
+          "address": 2426304,
+          "size": 24,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glVertex3ffff",
+          "address": 2407888,
+          "size": 216,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z35RxOpenGLAllInOneGetInstanceCallBackP14RxPipelineNode",
+          "address": 2939608,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z12emu_SetWaterh",
+          "address": 2392280,
+          "size": 36,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_ArraysUnlocky",
+          "address": 2425768,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glVertex4svPKs",
+          "address": 2409868,
+          "size": 232,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z25emu_SetCameraBasedNormalsh",
+          "address": 2435916,
+          "size": 36,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord3fvPKf",
+          "address": 2404236,
+          "size": 204,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glColor4sssss",
+          "address": 2398900,
+          "size": 388,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z19emu_GetCustomShaderv",
+          "address": 2392236,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_SetEnvMapPvfi",
+          "address": 2435664,
+          "size": 184,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor4fvPKf",
+          "address": 2398588,
+          "size": 312,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z24emu_SetSecondVertexColorhf",
+          "address": 2392352,
+          "size": 56,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor3dvPKd",
+          "address": 2394872,
+          "size": 224,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_ArraysStorehh",
+          "address": 2425636,
+          "size": 76,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z30emu_InternalSkinGetVectorCountv",
+          "address": 2443744,
+          "size": 20,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z19emu_SetAltRTGradingRK8RQVectorS1_S1_",
+          "address": 2423976,
+          "size": 68,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z11emu_glOrthodddddd",
+          "address": 2416828,
+          "size": 200,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z20emu_DistanceFogSetupfffff",
+          "address": 2436088,
+          "size": 144,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z24emu_LightingSetBackLighth",
+          "address": 2414496,
+          "size": 84,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_ArraysIndicesPvjj",
+          "address": 2425408,
+          "size": 72,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord1fvPKf",
+          "address": 2401804,
+          "size": 184,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z27emu_ShutdownAltRenderTargetv",
+          "address": 2424368,
+          "size": 168,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_DistanceFogSetDirtyh",
+          "address": 2436308,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord2fff",
+          "address": 2402768,
+          "size": 200,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z22emu_CustomShaderCreatePKcS0_",
+          "address": 2392064,
+          "size": 68,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glNormal3dddd",
+          "address": 2410524,
+          "size": 216,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z37RxOpenGLAllInOneGetReinstanceCallBackP14RxPipelineNode",
+          "address": 2939632,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glVertex2fff",
+          "address": 2406636,
+          "size": 200,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord1ff",
+          "address": 2401612,
+          "size": 192,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glReadPixelsiiiijjPv",
+          "address": 2391704,
+          "size": 360,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord2dvPKd",
+          "address": 2402564,
+          "size": 204,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "emu_fogdirty",
+          "address": 8724944,
+          "size": 1,
+          "type": 1,
+          "section": 18
+        },
+        {
+          "name": "_Z16emu_glMatrixModej",
+          "address": 2414812,
+          "size": 44,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z25emu_DebugAlphaTestEnabledh",
+          "address": 2392624,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glNormal3ssss",
+          "address": 2411384,
+          "size": 224,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z18emu_glLoadIdentityv",
+          "address": 2415152,
+          "size": 80,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "emu_cameraPositionDirty",
+          "address": 8724916,
+          "size": 1,
+          "type": 1,
+          "section": 18
+        },
+        {
+          "name": "_Z17emu_glTexCoord4fvPKf",
+          "address": 2405556,
+          "size": 212,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z35RxOpenGLAllInOneGetLightingCallBackP14RxPipelineNode",
+          "address": 2939656,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glVertex2dvPKd",
+          "address": 2406432,
+          "size": 204,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glMultMatrixdPKd",
+          "address": 2415232,
+          "size": 120,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z34_rxOpenGLDefaultAtomicAllInOneNodeP14RxPipelineNodePK19RxPipelineNodeParam",
+          "address": 2930144,
+          "size": 488,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z24emu_DebugLightingEnabledh",
+          "address": 2392592,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_ZN23CCustomBuildingPipeline18CustomPipeRenderCBEP10RwResEntryPvhj",
+          "address": 3721616,
+          "size": 380,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z24emu_ClearAltRenderTargetfff",
+          "address": 2420016,
+          "size": 108,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z21emu_ShaderListCompilePjj",
+          "address": 2441312,
+          "size": 1848,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z22emu_ShaderGetCurSourcePcS_",
+          "address": 2441044,
+          "size": 132,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z25emu_DebugTexturingEnabledh",
+          "address": 2392608,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glRotateddddd",
+          "address": 2415456,
+          "size": 320,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z27emu_SetTextureMatrixEnabledPfh",
+          "address": 2392408,
+          "size": 168,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glLightModelfjf",
+          "address": 2412288,
+          "size": 120,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z27emu_TextureSetDetailTexturePvj",
+          "address": 2424616,
+          "size": 136,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glFrustumdddddd",
+          "address": 2416620,
+          "size": 208,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z33RxOpenGLAllInOneSetRenderCallBackP14RxPipelineNodePFvP10RwResEntryPvhjE",
+          "address": 2939668,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glPopMatrixv",
+          "address": 2415104,
+          "size": 48,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z19emu_SkinSetMatricesPfi",
+          "address": 2443764,
+          "size": 84,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_ZN24CCustomCarEnvMapPipeline18CustomPipeRenderCBEP10RwResEntryPvhj",
+          "address": 3723728,
+          "size": 1536,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor4ustttt",
+          "address": 2400452,
+          "size": 388,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z33RxOpenGLAllInOneGetRenderCallBackP14RxPipelineNode",
+          "address": 2939680,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z12emu_glLightijji",
+          "address": 2413784,
+          "size": 56,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z40_rxOpenGLDefaultAllInOneAtomicLightingCBPv",
+          "address": 2931756,
+          "size": 340,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z30emu_TexturingSetEnhancedDetailh",
+          "address": 2424560,
+          "size": 36,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z21emu_GetCameraPositionv",
+          "address": 2436044,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z30emu_TexturingGetEnhancedDetailv",
+          "address": 2424596,
+          "size": 20,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor3usttt",
+          "address": 2396404,
+          "size": 224,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z26emu_InternalSkinClearDirtyv",
+          "address": 2443716,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z26emu_ArraysGetShareResourcev",
+          "address": 2426536,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glNormal3svPKs",
+          "address": 2411608,
+          "size": 224,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "emu_TrilinearEnabled",
+          "address": 8724904,
+          "size": 1,
+          "type": 1,
+          "section": 18
+        },
+        {
+          "name": "_Z15emu_ArraysGetIDy",
+          "address": 2426384,
+          "size": 8,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord4sssss",
+          "address": 2405768,
+          "size": 232,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor4bvPKa",
+          "address": 2397236,
+          "size": 384,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glClearDepthd",
+          "address": 2419472,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z44RxNodeDefinitionGetOpenGLWorldSectorAllInOnev",
+          "address": 2932664,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTranslatedddd",
+          "address": 2416396,
+          "size": 156,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z29_rxOpenGLAllInOnePipelineTermP14RxPipelineNode",
+          "address": 2939428,
+          "size": 168,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glVertex3dvPKd",
+          "address": 2407664,
+          "size": 224,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z12emu_glEnablej",
+          "address": 2417524,
+          "size": 644,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z20emu_SetAltRTContrastffffff",
+          "address": 2423812,
+          "size": 164,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_ArraysVertexPvjjj",
+          "address": 2425480,
+          "size": 52,
+          "type": 2,
+          "section": 9
+        }
+      ]
+    },
+    "arm64-v8a/libmultiplayer.so": {
+      "sha256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+      "selectedBodies": [
+        {
+          "name": "_ZN8RQShader11BuildSourceEjPPKcS2_",
+          "address": 1809040,
+          "size": 172,
+          "type": 2,
+          "section": 14,
+          "codeSHA256": "f87b47eefe2e71ac4c3e0f37dafe67ca17e898f934f440fb7b5546da990ffba7",
+          "instructions": [
+            {
+              "address": "0x1b9a90",
+              "op": "stp",
+              "args": "x29, x30, [sp, #-0x40]!"
+            },
+            {
+              "address": "0x1b9a94",
+              "op": "str",
+              "args": "x23, [sp, #0x10]"
+            },
+            {
+              "address": "0x1b9a98",
+              "op": "stp",
+              "args": "x22, x21, [sp, #0x20]"
+            },
+            {
+              "address": "0x1b9a9c",
+              "op": "stp",
+              "args": "x20, x19, [sp, #0x30]"
+            },
+            {
+              "address": "0x1b9aa0",
+              "op": "mov",
+              "args": "x29, sp"
+            },
+            {
+              "address": "0x1b9aa4",
+              "op": "adrp",
+              "args": "x22, #0x3a5000"
+            },
+            {
+              "address": "0x1b9aa8",
+              "op": "adrp",
+              "args": "x23, #0x3a5000"
+            },
+            {
+              "address": "0x1b9aac",
+              "op": "mov",
+              "args": "x19, x2"
+            },
+            {
+              "address": "0x1b9ab0",
+              "op": "ldr",
+              "args": "x22, [x22, #0xbc8]"
+            },
+            {
+              "address": "0x1b9ab4",
+              "op": "ldr",
+              "args": "x23, [x23, #0xbd0]"
+            },
+            {
+              "address": "0x1b9ab8",
+              "op": "mov",
+              "args": "x20, x1"
+            },
+            {
+              "address": "0x1b9abc",
+              "op": "strb",
+              "args": "wzr, [x22]"
+            },
+            {
+              "address": "0x1b9ac0",
+              "op": "strb",
+              "args": "wzr, [x23]"
+            },
+            {
+              "address": "0x1b9ac4",
+              "op": "tbz",
+              "args": "w0, #0x13, #0x1b9b0c"
+            },
+            {
+              "address": "0x1b9ac8",
+              "op": "adrp",
+              "args": "x8, #0x3a5000"
+            },
+            {
+              "address": "0x1b9acc",
+              "op": "ldr",
+              "args": "x8, [x8, #0x660]"
+            },
+            {
+              "address": "0x1b9ad0",
+              "op": "ldrb",
+              "args": "w8, [x8]"
+            },
+            {
+              "address": "0x1b9ad4",
+              "op": "cbz",
+              "args": "w8, #0x1b9b0c"
+            },
+            {
+              "address": "0x1b9ad8",
+              "op": "adrp",
+              "args": "x0, #0x3a5000"
+            },
+            {
+              "address": "0x1b9adc",
+              "op": "adrp",
+              "args": "x1, #0xf7000"
+            },
+            {
+              "address": "0x1b9ae0",
+              "op": "add",
+              "args": "x1, x1, #0xd2d"
+            },
+            {
+              "address": "0x1b9ae4",
+              "op": "ldr",
+              "args": "x0, [x0, #0xbd0]"
+            },
+            {
+              "address": "0x1b9ae8",
+              "op": "mov",
+              "args": "w2, #0x714"
+            },
+            {
+              "address": "0x1b9aec",
+              "op": "bl",
+              "args": "#0x37d130"
+            },
+            {
+              "address": "0x1b9af0",
+              "op": "adrp",
+              "args": "x0, #0x3a5000"
+            },
+            {
+              "address": "0x1b9af4",
+              "op": "adrp",
+              "args": "x1, #0xfb000"
+            },
+            {
+              "address": "0x1b9af8",
+              "op": "add",
+              "args": "x1, x1, #0x6f9"
+            },
+            {
+              "address": "0x1b9afc",
+              "op": "ldr",
+              "args": "x0, [x0, #0xbc8]"
+            },
+            {
+              "address": "0x1b9b00",
+              "op": "mov",
+              "args": "w2, #0x4ec"
+            },
+            {
+              "address": "0x1b9b04",
+              "op": "bl",
+              "args": "#0x37d130"
+            },
+            {
+              "address": "0x1b9b08",
+              "op": "b",
+              "args": "#0x1b9b1c"
+            },
+            {
+              "address": "0x1b9b0c",
+              "op": "mov",
+              "args": "w21, w0"
+            },
+            {
+              "address": "0x1b9b10",
+              "op": "bl",
+              "args": "#0x37f390"
+            },
+            {
+              "address": "0x1b9b14",
+              "op": "mov",
+              "args": "w0, w21"
+            },
+            {
+              "address": "0x1b9b18",
+              "op": "bl",
+              "args": "#0x37f3a0"
+            },
+            {
+              "address": "0x1b9b1c",
+              "op": "str",
+              "args": "x23, [x20]"
+            },
+            {
+              "address": "0x1b9b20",
+              "op": "mov",
+              "args": "w0, #1"
+            },
+            {
+              "address": "0x1b9b24",
+              "op": "str",
+              "args": "x22, [x19]"
+            },
+            {
+              "address": "0x1b9b28",
+              "op": "ldp",
+              "args": "x20, x19, [sp, #0x30]"
+            },
+            {
+              "address": "0x1b9b2c",
+              "op": "ldr",
+              "args": "x23, [sp, #0x10]"
+            },
+            {
+              "address": "0x1b9b30",
+              "op": "ldp",
+              "args": "x22, x21, [sp, #0x20]"
+            },
+            {
+              "address": "0x1b9b34",
+              "op": "ldp",
+              "args": "x29, x30, [sp], #0x40"
+            },
+            {
+              "address": "0x1b9b38",
+              "op": "ret",
+              "args": ""
+            }
+          ]
+        }
+      ],
+      "adjacentSymbolNames": [
+        {
+          "name": "_ZN24CCustomCarEnvMapPipeline18CustomPipeRenderCBEP10RwResEntryPvhj",
+          "address": 1805148,
+          "size": 128,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "openglWorldSectorAllInOnePipelineInit",
+          "address": 19988176,
+          "size": 8,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "rxOpenGLDefaultAllInOneRenderCB",
+          "address": 20992456,
+          "size": 8,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_Z22emu_SetRenderingSpherePfh",
+          "address": 1793284,
+          "size": 108,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "_Z33RxOpenGLAllInOneSetRenderCallBackP14RxPipelineNodePFvP10RwResEntryPvhjE",
+          "address": 1805452,
+          "size": 104,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "_Z39RxNodeDefinitionGetOpenGLAtomicAllInOnev",
+          "address": 1805276,
+          "size": 72,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "emu__DistanceFogSetup",
+          "address": 20993152,
+          "size": 8,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_Z36rxOpenGLDefaultAllInOneRenderCB_hookP10RwResEntryPvhj",
+          "address": 1950744,
+          "size": 28,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "_Z26emu__DistanceFogSetup_hookfffff",
+          "address": 1963868,
+          "size": 64,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "emu_ArraysGetID",
+          "address": 20992856,
+          "size": 8,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_Z39openglAtomicAllInOnePipelineInit_hookedP14RxPipelineNode",
+          "address": 1804156,
+          "size": 60,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "openglAtomicAllInOnePipelineInit",
+          "address": 19988168,
+          "size": 8,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "CCustomBuildingDNPipeline__CustomPipeRenderCB",
+          "address": 20992464,
+          "size": 8,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_Z44openglWorldSectorAllInOnePipelineInit_hookedP14RxPipelineNode",
+          "address": 1804216,
+          "size": 60,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "_Z35RxOpenGLAllInOneSetInstanceCallBackP14RxPipelineNodePFiPvP24RxOpenGLMeshInstanceDataiiE",
+          "address": 1805348,
+          "size": 104,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "_Z20emu_ArraysGetID_hookm",
+          "address": 1957200,
+          "size": 12,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "_Z50CCustomBuildingDNPipeline__CustomPipeRenderCB_hookP10RwResEntryPvhj",
+          "address": 1950772,
+          "size": 28,
+          "type": 2,
+          "section": 14
+        }
+      ]
+    },
+    "armeabi-v7a/libGame.so": {
+      "sha256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "selectedBodies": [
+        {
+          "name": "_Z11UseSkinningPK10RpGeometry",
+          "address": 1866313,
+          "size": 52,
+          "type": 2,
+          "section": 9,
+          "codeSHA256": "72c49cb451c219d7363dc1b24d6c3570faf4b91e485f4d9e489530b8877ee8e0",
+          "instructions": [
+            {
+              "address": "0x1c7a48",
+              "op": "push",
+              "args": "{r7, lr}"
+            },
+            {
+              "address": "0x1c7a4a",
+              "op": "mov",
+              "args": "r7, sp"
+            },
+            {
+              "address": "0x1c7a4c",
+              "op": "blx",
+              "args": "#0x18b888"
+            },
+            {
+              "address": "0x1c7a50",
+              "op": "cbz",
+              "args": "r0, #0x1c7a60"
+            },
+            {
+              "address": "0x1c7a52",
+              "op": "ldr",
+              "args": "r1, [pc, #0x20]"
+            },
+            {
+              "address": "0x1c7a54",
+              "op": "ldr",
+              "args": "r0, [r0]"
+            },
+            {
+              "address": "0x1c7a56",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x1c7a58",
+              "op": "ldr",
+              "args": "r1, [r1]"
+            },
+            {
+              "address": "0x1c7a5a",
+              "op": "ldr",
+              "args": "r1, [r1]"
+            },
+            {
+              "address": "0x1c7a5c",
+              "op": "cmp",
+              "args": "r0, r1"
+            },
+            {
+              "address": "0x1c7a5e",
+              "op": "ble",
+              "args": "#0x1c7a64"
+            },
+            {
+              "address": "0x1c7a60",
+              "op": "movs",
+              "args": "r0, #0"
+            },
+            {
+              "address": "0x1c7a62",
+              "op": "pop",
+              "args": "{r7, pc}"
+            },
+            {
+              "address": "0x1c7a64",
+              "op": "ldr",
+              "args": "r0, [pc, #0x10]"
+            },
+            {
+              "address": "0x1c7a66",
+              "op": "add",
+              "args": "r0, pc"
+            },
+            {
+              "address": "0x1c7a68",
+              "op": "ldr",
+              "args": "r0, [r0]"
+            },
+            {
+              "address": "0x1c7a6a",
+              "op": "ldr",
+              "args": "r0, [r0]"
+            },
+            {
+              "address": "0x1c7a6c",
+              "op": "cmp",
+              "args": "r0, #0"
+            },
+            {
+              "address": "0x1c7a6e",
+              "op": "it",
+              "args": "ne"
+            },
+            {
+              "address": "0x1c7a70",
+              "op": "movne",
+              "args": "r0, #1"
+            },
+            {
+              "address": "0x1c7a72",
+              "op": "pop",
+              "args": "{r7, pc}"
+            },
+            {
+              "address": "0x1c7a74",
+              "op": "asrs",
+              "args": "r2, r3, #0x20"
+            },
+            {
+              "address": "0x1c7a76",
+              "op": "lsls",
+              "args": "r3, r1, #1"
+            },
+            {
+              "address": "0x1c7a78",
+              "op": "adds",
+              "args": "r2, r1, #2"
+            },
+            {
+              "address": "0x1c7a7a",
+              "op": "lsls",
+              "args": "r3, r1, #1"
+            }
+          ]
+        },
+        {
+          "name": "_Z27_rpGeometryNeedsPreciseSkinPK10RpGeometryP6RpSkin",
+          "address": 2226309,
+          "size": 168,
+          "type": 2,
+          "section": 9,
+          "codeSHA256": "10db494ea52686bcd9eaa097f9b2c4614a0d0290303e14c44d55d414ccd1cf2c",
+          "instructions": [
+            {
+              "address": "0x21f884",
+              "op": "push",
+              "args": "{r4, r6, r7, lr}"
+            },
+            {
+              "address": "0x21f886",
+              "op": "add",
+              "args": "r7, sp, #8"
+            },
+            {
+              "address": "0x21f888",
+              "op": "mov",
+              "args": "r4, r0"
+            },
+            {
+              "address": "0x21f88a",
+              "op": "ldr",
+              "args": "r0, [r1, #0x10]"
+            },
+            {
+              "address": "0x21f88c",
+              "op": "cmp",
+              "args": "r0, #4"
+            },
+            {
+              "address": "0x21f88e",
+              "op": "bne",
+              "args": "#0x21f8f4"
+            },
+            {
+              "address": "0x21f890",
+              "op": "mov",
+              "args": "r0, r4"
+            },
+            {
+              "address": "0x21f892",
+              "op": "blx",
+              "args": "#0x18b888"
+            },
+            {
+              "address": "0x21f896",
+              "op": "blx",
+              "args": "#0x189fdc"
+            },
+            {
+              "address": "0x21f89a",
+              "op": "ldr",
+              "args": "r3, [r4, #0x14]"
+            },
+            {
+              "address": "0x21f89c",
+              "op": "cbz",
+              "args": "r3, #0x21f8f4"
+            },
+            {
+              "address": "0x21f89e",
+              "op": "vldr",
+              "args": "s0, [pc, #0x84]"
+            },
+            {
+              "address": "0x21f8a2",
+              "op": "cmp",
+              "args": "r3, #4"
+            },
+            {
+              "address": "0x21f8a4",
+              "op": "blo",
+              "args": "#0x21f8f8"
+            },
+            {
+              "address": "0x21f8a6",
+              "op": "ands",
+              "args": "r1, r3, #3"
+            },
+            {
+              "address": "0x21f8aa",
+              "op": "it",
+              "args": "eq"
+            },
+            {
+              "address": "0x21f8ac",
+              "op": "moveq",
+              "args": "r1, #4"
+            },
+            {
+              "address": "0x21f8ae",
+              "op": "subs",
+              "args": "r2, r3, r1"
+            },
+            {
+              "address": "0x21f8b0",
+              "op": "beq",
+              "args": "#0x21f8f8"
+            },
+            {
+              "address": "0x21f8b2",
+              "op": "vmov.i32",
+              "args": "q8, #0"
+            },
+            {
+              "address": "0x21f8b6",
+              "op": "add.w",
+              "args": "r2, r0, r2, lsl #4"
+            },
+            {
+              "address": "0x21f8ba",
+              "op": "adds",
+              "args": "r0, #0xc"
+            },
+            {
+              "address": "0x21f8bc",
+              "op": "vld4.32",
+              "args": "{d18, d20, d22, d24}, [r0]!"
+            },
+            {
+              "address": "0x21f8c0",
+              "op": "subs",
+              "args": "r3, #4"
+            },
+            {
+              "address": "0x21f8c2",
+              "op": "cmp",
+              "args": "r1, r3"
+            },
+            {
+              "address": "0x21f8c4",
+              "op": "vld4.32",
+              "args": "{d19, d21, d23, d25}, [r0]!"
+            },
+            {
+              "address": "0x21f8c8",
+              "op": "vmax.f32",
+              "args": "q8, q9, q8"
+            },
+            {
+              "address": "0x21f8cc",
+              "op": "bne",
+              "args": "#0x21f8bc"
+            },
+            {
+              "address": "0x21f8ce",
+              "op": "vext.64",
+              "args": "q9, q8, q8, #1"
+            },
+            {
+              "address": "0x21f8d2",
+              "op": "vmax.f32",
+              "args": "q0, q8, q9"
+            },
+            {
+              "address": "0x21f8d6",
+              "op": "vdup.32",
+              "args": "q8, d0[1]"
+            },
+            {
+              "address": "0x21f8da",
+              "op": "vcgt.f32",
+              "args": "q8, q0, q8"
+            },
+            {
+              "address": "0x21f8de",
+              "op": "vmovn.i32",
+              "args": "d16, q8"
+            },
+            {
+              "address": "0x21f8e2",
+              "op": "vmov.u16",
+              "args": "r0, d16[0]"
+            },
+            {
+              "address": "0x21f8e6",
+              "op": "lsls",
+              "args": "r0, r0, #0x1f"
+            },
+            {
+              "address": "0x21f8e8",
+              "op": "it",
+              "args": "ne"
+            },
+            {
+              "address": "0x21f8ea",
+              "op": "vmovne.f32",
+              "args": "s1, s0"
+            },
+            {
+              "address": "0x21f8ee",
+              "op": "vmov.f32",
+              "args": "s0, s1"
+            },
+            {
+              "address": "0x21f8f2",
+              "op": "b",
+              "args": "#0x21f8fc"
+            },
+            {
+              "address": "0x21f8f4",
+              "op": "movs",
+              "args": "r0, #0"
+            },
+            {
+              "address": "0x21f8f6",
+              "op": "pop",
+              "args": "{r4, r6, r7, pc}"
+            },
+            {
+              "address": "0x21f8f8",
+              "op": "mov",
+              "args": "r1, r3"
+            },
+            {
+              "address": "0x21f8fa",
+              "op": "mov",
+              "args": "r2, r0"
+            },
+            {
+              "address": "0x21f8fc",
+              "op": "add.w",
+              "args": "r0, r2, #0xc"
+            },
+            {
+              "address": "0x21f900",
+              "op": "vldr",
+              "args": "s2, [r0]"
+            },
+            {
+              "address": "0x21f904",
+              "op": "adds",
+              "args": "r0, #0x10"
+            },
+            {
+              "address": "0x21f906",
+              "op": "subs",
+              "args": "r1, #1"
+            },
+            {
+              "address": "0x21f908",
+              "op": "vmax.f32",
+              "args": "d0, d1, d0"
+            },
+            {
+              "address": "0x21f90c",
+              "op": "bne",
+              "args": "#0x21f900"
+            },
+            {
+              "address": "0x21f90e",
+              "op": "vldr",
+              "args": "s2, [pc, #0x18]"
+            },
+            {
+              "address": "0x21f912",
+              "op": "movs",
+              "args": "r0, #0"
+            },
+            {
+              "address": "0x21f914",
+              "op": "vcmpe.f32",
+              "args": "s0, s2"
+            },
+            {
+              "address": "0x21f918",
+              "op": "vmrs",
+              "args": "apsr_nzcv, fpscr"
+            },
+            {
+              "address": "0x21f91c",
+              "op": "it",
+              "args": "ge"
+            },
+            {
+              "address": "0x21f91e",
+              "op": "movge",
+              "args": "r0, #1"
+            },
+            {
+              "address": "0x21f920",
+              "op": "pop",
+              "args": "{r4, r6, r7, pc}"
+            },
+            {
+              "address": "0x21f922",
+              "op": "nop",
+              "args": ""
+            },
+            {
+              "address": "0x21f924",
+              "op": "movs",
+              "args": "r0, r0"
+            },
+            {
+              "address": "0x21f926",
+              "op": "movs",
+              "args": "r0, r0"
+            },
+            {
+              "address": "0x21f928",
+              "op": "ldrb",
+              "args": "r1, [r5, r0]"
+            },
+            {
+              "address": "0x21f92a",
+              "op": "subs",
+              "args": "r5, #0x8f"
+            }
+          ]
+        },
+        {
+          "name": "_Z38_rpSkinOpenGLSkinPlatformGetMaxWeightsPK6RpSkin",
+          "address": 1869293,
+          "size": 4,
+          "type": 2,
+          "section": 9,
+          "codeSHA256": "4364c4e11050cbae18db57d41eb4a01bcbfb92ca9c17bbe77fa0a68c3b4f3a3e",
+          "instructions": [
+            {
+              "address": "0x1c85ec",
+              "op": "ldr",
+              "args": "r0, [r0, #0x1c]"
+            },
+            {
+              "address": "0x1c85ee",
+              "op": "bx",
+              "args": "lr"
+            }
+          ]
+        },
+        {
+          "name": "_Z19emu_SkinSetMatricesPfi",
+          "address": 1843037,
+          "size": 56,
+          "type": 2,
+          "section": 9,
+          "codeSHA256": "d1665211190e15bf40acab0888fa09aa6c97adceb2b90855b66617bcf9278ecb",
+          "instructions": [
+            {
+              "address": "0x1c1f5c",
+              "op": "push",
+              "args": "{r4, r6, r7, lr}"
+            },
+            {
+              "address": "0x1c1f5e",
+              "op": "add",
+              "args": "r7, sp, #8"
+            },
+            {
+              "address": "0x1c1f60",
+              "op": "mov",
+              "args": "r4, r1"
+            },
+            {
+              "address": "0x1c1f62",
+              "op": "mov",
+              "args": "r1, r0"
+            },
+            {
+              "address": "0x1c1f64",
+              "op": "ldr",
+              "args": "r0, [pc, #0x20]"
+            },
+            {
+              "address": "0x1c1f66",
+              "op": "add.w",
+              "args": "r2, r4, r4, lsl #1"
+            },
+            {
+              "address": "0x1c1f6a",
+              "op": "add",
+              "args": "r0, pc"
+            },
+            {
+              "address": "0x1c1f6c",
+              "op": "lsls",
+              "args": "r2, r2, #4"
+            },
+            {
+              "address": "0x1c1f6e",
+              "op": "ldr",
+              "args": "r0, [r0]"
+            },
+            {
+              "address": "0x1c1f70",
+              "op": "blx",
+              "args": "#0x19b5e4"
+            },
+            {
+              "address": "0x1c1f74",
+              "op": "ldr",
+              "args": "r0, [pc, #0x14]"
+            },
+            {
+              "address": "0x1c1f76",
+              "op": "movs",
+              "args": "r2, #1"
+            },
+            {
+              "address": "0x1c1f78",
+              "op": "ldr",
+              "args": "r1, [pc, #0x14]"
+            },
+            {
+              "address": "0x1c1f7a",
+              "op": "add",
+              "args": "r0, pc"
+            },
+            {
+              "address": "0x1c1f7c",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x1c1f7e",
+              "op": "ldr",
+              "args": "r0, [r0]"
+            },
+            {
+              "address": "0x1c1f80",
+              "op": "ldr",
+              "args": "r1, [r1]"
+            },
+            {
+              "address": "0x1c1f82",
+              "op": "strb",
+              "args": "r2, [r0]"
+            },
+            {
+              "address": "0x1c1f84",
+              "op": "str",
+              "args": "r4, [r1]"
+            },
+            {
+              "address": "0x1c1f86",
+              "op": "pop",
+              "args": "{r4, r6, r7, pc}"
+            },
+            {
+              "address": "0x1c1f88",
+              "op": "strb",
+              "args": "r2, [r3, #0x1c]"
+            },
+            {
+              "address": "0x1c1f8a",
+              "op": "lsls",
+              "args": "r3, r1, #1"
+            },
+            {
+              "address": "0x1c1f8c",
+              "op": "ldrsb",
+              "args": "r2, [r4, r2]"
+            },
+            {
+              "address": "0x1c1f8e",
+              "op": "lsls",
+              "args": "r3, r1, #1"
+            },
+            {
+              "address": "0x1c1f90",
+              "op": "lsrs",
+              "args": "r0, r5"
+            },
+            {
+              "address": "0x1c1f92",
+              "op": "lsls",
+              "args": "r3, r1, #1"
+            }
+          ]
+        },
+        {
+          "name": "_Z27emu_InternalSkinGetMatricesv",
+          "address": 1843005,
+          "size": 12,
+          "type": 2,
+          "section": 9,
+          "codeSHA256": "644ea511a457ea1a49e5658f3bb108441423bf0abb8922d0ae5be0c4ee49b2fc",
+          "instructions": [
+            {
+              "address": "0x1c1f3c",
+              "op": "ldr",
+              "args": "r0, [pc, #4]"
+            },
+            {
+              "address": "0x1c1f3e",
+              "op": "add",
+              "args": "r0, pc"
+            },
+            {
+              "address": "0x1c1f40",
+              "op": "ldr",
+              "args": "r0, [r0]"
+            },
+            {
+              "address": "0x1c1f42",
+              "op": "bx",
+              "args": "lr"
+            },
+            {
+              "address": "0x1c1f44",
+              "op": "strb",
+              "args": "r6, [r0, #0x1d]"
+            },
+            {
+              "address": "0x1c1f46",
+              "op": "lsls",
+              "args": "r3, r1, #1"
+            }
+          ]
+        },
+        {
+          "name": "_Z30emu_InternalSkinGetVectorCountv",
+          "address": 1843017,
+          "size": 20,
+          "type": 2,
+          "section": 9,
+          "codeSHA256": "250341e9d17ac325c60b4b403e4a952dfc9160e7e0a4ca4321bf68c5fac5c19f",
+          "instructions": [
+            {
+              "address": "0x1c1f48",
+              "op": "ldr",
+              "args": "r0, [pc, #0xc]"
+            },
+            {
+              "address": "0x1c1f4a",
+              "op": "add",
+              "args": "r0, pc"
+            },
+            {
+              "address": "0x1c1f4c",
+              "op": "ldr",
+              "args": "r0, [r0]"
+            },
+            {
+              "address": "0x1c1f4e",
+              "op": "ldr",
+              "args": "r0, [r0]"
+            },
+            {
+              "address": "0x1c1f50",
+              "op": "add.w",
+              "args": "r0, r0, r0, lsl #1"
+            },
+            {
+              "address": "0x1c1f54",
+              "op": "bx",
+              "args": "lr"
+            },
+            {
+              "address": "0x1c1f56",
+              "op": "nop",
+              "args": ""
+            },
+            {
+              "address": "0x1c1f58",
+              "op": "asrs",
+              "args": "r2, r3"
+            },
+            {
+              "address": "0x1c1f5a",
+              "op": "lsls",
+              "args": "r3, r1, #1"
+            }
+          ]
+        },
+        {
+          "name": "_ZN9ES2Shader16SetBonesConstantEiPKf",
+          "address": 1888677,
+          "size": 324,
+          "type": 2,
+          "section": 9,
+          "codeSHA256": "a168ca6c5a875c2f8f1b88d58a71505943be68c2231a1b1a39d805061c9308e4",
+          "instructions": [
+            {
+              "address": "0x1cd1a4",
+              "op": "push",
+              "args": "{r4, r5, r6, r7, lr}"
+            },
+            {
+              "address": "0x1cd1a6",
+              "op": "add",
+              "args": "r7, sp, #0xc"
+            },
+            {
+              "address": "0x1cd1a8",
+              "op": "push.w",
+              "args": "{r8, sb, fp}"
+            },
+            {
+              "address": "0x1cd1ac",
+              "op": "mov",
+              "args": "sb, r0"
+            },
+            {
+              "address": "0x1cd1ae",
+              "op": "ldr",
+              "args": "r0, [pc, #0x12c]"
+            },
+            {
+              "address": "0x1cd1b0",
+              "op": "mov",
+              "args": "r8, r2"
+            },
+            {
+              "address": "0x1cd1b2",
+              "op": "mov",
+              "args": "r6, r1"
+            },
+            {
+              "address": "0x1cd1b4",
+              "op": "add",
+              "args": "r0, pc"
+            },
+            {
+              "address": "0x1cd1b6",
+              "op": "lsls",
+              "args": "r5, r6, #4"
+            },
+            {
+              "address": "0x1cd1b8",
+              "op": "ldr",
+              "args": "r0, [r0]"
+            },
+            {
+              "address": "0x1cd1ba",
+              "op": "ldr",
+              "args": "r0, [r0]"
+            },
+            {
+              "address": "0x1cd1bc",
+              "op": "ldr.w",
+              "args": "r2, [r0, #0x270]"
+            },
+            {
+              "address": "0x1cd1c0",
+              "op": "ldr.w",
+              "args": "r1, [r0, #0x264]"
+            },
+            {
+              "address": "0x1cd1c4",
+              "op": "add.w",
+              "args": "r2, r2, r6, lsl #4"
+            },
+            {
+              "address": "0x1cd1c8",
+              "op": "adds",
+              "args": "r2, #0x43"
+            },
+            {
+              "address": "0x1cd1ca",
+              "op": "cmp",
+              "args": "r2, r1"
+            },
+            {
+              "address": "0x1cd1cc",
+              "op": "bls",
+              "args": "#0x1cd1da"
+            },
+            {
+              "address": "0x1cd1ce",
+              "op": "blx",
+              "args": "#0x1a1490"
+            },
+            {
+              "address": "0x1cd1d2",
+              "op": "ldr",
+              "args": "r0, [pc, #0x10c]"
+            },
+            {
+              "address": "0x1cd1d4",
+              "op": "add",
+              "args": "r0, pc"
+            },
+            {
+              "address": "0x1cd1d6",
+              "op": "ldr",
+              "args": "r0, [r0]"
+            },
+            {
+              "address": "0x1cd1d8",
+              "op": "ldr",
+              "args": "r0, [r0]"
+            },
+            {
+              "address": "0x1cd1da",
+              "op": "ldr",
+              "args": "r1, [pc, #0x108]"
+            },
+            {
+              "address": "0x1cd1dc",
+              "op": "ldr.w",
+              "args": "r2, [r0, #0x274]"
+            },
+            {
+              "address": "0x1cd1e0",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x1cd1e2",
+              "op": "ldr",
+              "args": "r4, [r1]"
+            },
+            {
+              "address": "0x1cd1e4",
+              "op": "movs",
+              "args": "r1, #0x11"
+            },
+            {
+              "address": "0x1cd1e6",
+              "op": "str.w",
+              "args": "r1, [r0, #0x278]"
+            },
+            {
+              "address": "0x1cd1ea",
+              "op": "str",
+              "args": "r1, [r2]"
+            },
+            {
+              "address": "0x1cd1ec",
+              "op": "movs",
+              "args": "r2, #6"
+            },
+            {
+              "address": "0x1cd1ee",
+              "op": "ldr.w",
+              "args": "r1, [r0, #0x274]"
+            },
+            {
+              "address": "0x1cd1f2",
+              "op": "adds",
+              "args": "r1, #4"
+            },
+            {
+              "address": "0x1cd1f4",
+              "op": "str.w",
+              "args": "r1, [r0, #0x274]"
+            },
+            {
+              "address": "0x1cd1f8",
+              "op": "ldr",
+              "args": "r0, [r4]"
+            },
+            {
+              "address": "0x1cd1fa",
+              "op": "ldr.w",
+              "args": "r1, [r0, #0x274]"
+            },
+            {
+              "address": "0x1cd1fe",
+              "op": "str.w",
+              "args": "sb, [r1]"
+            },
+            {
+              "address": "0x1cd202",
+              "op": "ldr.w",
+              "args": "r1, [r0, #0x274]"
+            },
+            {
+              "address": "0x1cd206",
+              "op": "adds",
+              "args": "r1, #4"
+            },
+            {
+              "address": "0x1cd208",
+              "op": "str.w",
+              "args": "r1, [r0, #0x274]"
+            },
+            {
+              "address": "0x1cd20c",
+              "op": "ldr",
+              "args": "r0, [r4]"
+            },
+            {
+              "address": "0x1cd20e",
+              "op": "ldr.w",
+              "args": "r1, [r0, #0x274]"
+            },
+            {
+              "address": "0x1cd212",
+              "op": "str",
+              "args": "r2, [r1]"
+            },
+            {
+              "address": "0x1cd214",
+              "op": "mov",
+              "args": "r2, r5"
+            },
+            {
+              "address": "0x1cd216",
+              "op": "ldr.w",
+              "args": "r1, [r0, #0x274]"
+            },
+            {
+              "address": "0x1cd21a",
+              "op": "adds",
+              "args": "r1, #4"
+            },
+            {
+              "address": "0x1cd21c",
+              "op": "str.w",
+              "args": "r1, [r0, #0x274]"
+            },
+            {
+              "address": "0x1cd220",
+              "op": "ldr",
+              "args": "r0, [r4]"
+            },
+            {
+              "address": "0x1cd222",
+              "op": "ldr.w",
+              "args": "r1, [r0, #0x274]"
+            },
+            {
+              "address": "0x1cd226",
+              "op": "str",
+              "args": "r6, [r1]"
+            },
+            {
+              "address": "0x1cd228",
+              "op": "ldr.w",
+              "args": "r1, [r0, #0x274]"
+            },
+            {
+              "address": "0x1cd22c",
+              "op": "adds",
+              "args": "r1, #4"
+            },
+            {
+              "address": "0x1cd22e",
+              "op": "str.w",
+              "args": "r1, [r0, #0x274]"
+            },
+            {
+              "address": "0x1cd232",
+              "op": "ldr",
+              "args": "r6, [r4]"
+            },
+            {
+              "address": "0x1cd234",
+              "op": "mov",
+              "args": "r1, r8"
+            },
+            {
+              "address": "0x1cd236",
+              "op": "ldr.w",
+              "args": "r0, [r6, #0x274]"
+            },
+            {
+              "address": "0x1cd23a",
+              "op": "adds",
+              "args": "r0, #3"
+            },
+            {
+              "address": "0x1cd23c",
+              "op": "bic",
+              "args": "r0, r0, #3"
+            },
+            {
+              "address": "0x1cd240",
+              "op": "str.w",
+              "args": "r0, [r6, #0x274]"
+            },
+            {
+              "address": "0x1cd244",
+              "op": "blx",
+              "args": "#0x19ea9c"
+            },
+            {
+              "address": "0x1cd248",
+              "op": "ldr.w",
+              "args": "r0, [r6, #0x274]"
+            },
+            {
+              "address": "0x1cd24c",
+              "op": "movs",
+              "args": "r2, #8"
+            },
+            {
+              "address": "0x1cd24e",
+              "op": "add",
+              "args": "r0, r5"
+            },
+            {
+              "address": "0x1cd250",
+              "op": "str.w",
+              "args": "r0, [r6, #0x274]"
+            },
+            {
+              "address": "0x1cd254",
+              "op": "ldr",
+              "args": "r0, [r4]"
+            },
+            {
+              "address": "0x1cd256",
+              "op": "ldr.w",
+              "args": "r1, [r0, #0x274]"
+            },
+            {
+              "address": "0x1cd25a",
+              "op": "str",
+              "args": "r2, [r1]"
+            },
+            {
+              "address": "0x1cd25c",
+              "op": "ldr.w",
+              "args": "r1, [r0, #0x274]"
+            },
+            {
+              "address": "0x1cd260",
+              "op": "adds",
+              "args": "r1, #4"
+            },
+            {
+              "address": "0x1cd262",
+              "op": "str.w",
+              "args": "r1, [r0, #0x274]"
+            },
+            {
+              "address": "0x1cd266",
+              "op": "ldr",
+              "args": "r4, [r4]"
+            },
+            {
+              "address": "0x1cd268",
+              "op": "ldrb.w",
+              "args": "r0, [r4, #0x259]"
+            },
+            {
+              "address": "0x1cd26c",
+              "op": "cmp",
+              "args": "r0, #0"
+            },
+            {
+              "address": "0x1cd26e",
+              "op": "itt",
+              "args": "ne"
+            },
+            {
+              "address": "0x1cd270",
+              "op": "ldrne.w",
+              "args": "r0, [r4, #0x25c]"
+            },
+            {
+              "address": "0x1cd274",
+              "op": "blxne",
+              "args": "#0x18e1b4"
+            },
+            {
+              "address": "0x1cd278",
+              "op": "ldrd",
+              "args": "r1, r2, [r4, #0x270]"
+            },
+            {
+              "address": "0x1cd27c",
+              "op": "add.w",
+              "args": "r0, r4, #0x270"
+            },
+            {
+              "address": "0x1cd280",
+              "op": "dmb",
+              "args": "ish"
+            },
+            {
+              "address": "0x1cd284",
+              "op": "subs",
+              "args": "r1, r2, r1"
+            },
+            {
+              "address": "0x1cd286",
+              "op": "ldrex",
+              "args": "r2, [r0]"
+            },
+            {
+              "address": "0x1cd28a",
+              "op": "add",
+              "args": "r2, r1"
+            },
+            {
+              "address": "0x1cd28c",
+              "op": "strex",
+              "args": "r3, r2, [r0]"
+            },
+            {
+              "address": "0x1cd290",
+              "op": "cmp",
+              "args": "r3, #0"
+            },
+            {
+              "address": "0x1cd292",
+              "op": "bne",
+              "args": "#0x1cd286"
+            },
+            {
+              "address": "0x1cd294",
+              "op": "dmb",
+              "args": "ish"
+            },
+            {
+              "address": "0x1cd298",
+              "op": "ldrb.w",
+              "args": "r0, [r4, #0x259]"
+            },
+            {
+              "address": "0x1cd29c",
+              "op": "cmp",
+              "args": "r0, #0"
+            },
+            {
+              "address": "0x1cd29e",
+              "op": "itt",
+              "args": "ne"
+            },
+            {
+              "address": "0x1cd2a0",
+              "op": "ldrne.w",
+              "args": "r0, [r4, #0x25c]"
+            },
+            {
+              "address": "0x1cd2a4",
+              "op": "blxne",
+              "args": "#0x18cef4"
+            },
+            {
+              "address": "0x1cd2a8",
+              "op": "ldrb.w",
+              "args": "r0, [r4, #0x258]"
+            },
+            {
+              "address": "0x1cd2ac",
+              "op": "cmp",
+              "args": "r0, #0"
+            },
+            {
+              "address": "0x1cd2ae",
+              "op": "itt",
+              "args": "eq"
+            },
+            {
+              "address": "0x1cd2b0",
+              "op": "moveq",
+              "args": "r0, r4"
+            },
+            {
+              "address": "0x1cd2b2",
+              "op": "blxeq",
+              "args": "#0x19a85c"
+            },
+            {
+              "address": "0x1cd2b6",
+              "op": "ldr.w",
+              "args": "r1, [r4, #0x270]"
+            },
+            {
+              "address": "0x1cd2ba",
+              "op": "ldr.w",
+              "args": "r0, [r4, #0x264]"
+            },
+            {
+              "address": "0x1cd2be",
+              "op": "add.w",
+              "args": "r1, r1, #0x400"
+            },
+            {
+              "address": "0x1cd2c2",
+              "op": "cmp",
+              "args": "r1, r0"
+            },
+            {
+              "address": "0x1cd2c4",
+              "op": "bls",
+              "args": "#0x1cd2d4"
+            },
+            {
+              "address": "0x1cd2c6",
+              "op": "mov",
+              "args": "r0, r4"
+            },
+            {
+              "address": "0x1cd2c8",
+              "op": "pop.w",
+              "args": "{r8, sb, fp}"
+            },
+            {
+              "address": "0x1cd2cc",
+              "op": "pop.w",
+              "args": "{r4, r5, r6, r7, lr}"
+            },
+            {
+              "address": "0x1cd2d0",
+              "op": "b.w",
+              "args": "#0x1a148c"
+            },
+            {
+              "address": "0x1cd2d4",
+              "op": "pop.w",
+              "args": "{r8, sb, fp}"
+            },
+            {
+              "address": "0x1cd2d8",
+              "op": "pop",
+              "args": "{r4, r5, r6, r7, pc}"
+            },
+            {
+              "address": "0x1cd2da",
+              "op": "nop",
+              "args": ""
+            },
+            {
+              "address": "0x1cd2dc",
+              "op": "adr",
+              "args": "r6, #0x3d0"
+            },
+            {
+              "address": "0x1cd2de",
+              "op": "lsls",
+              "args": "r2, r1, #1"
+            },
+            {
+              "address": "0x1cd2e0",
+              "op": "adr",
+              "args": "r6, #0x350"
+            },
+            {
+              "address": "0x1cd2e2",
+              "op": "lsls",
+              "args": "r2, r1, #1"
+            },
+            {
+              "address": "0x1cd2e4",
+              "op": "adr",
+              "args": "r6, #0x320"
+            },
+            {
+              "address": "0x1cd2e6",
+              "op": "lsls",
+              "args": "r2, r1, #1"
+            }
+          ]
+        },
+        {
+          "name": "_Z32_rpSkinOpenGLPrepareAtomicMatrixP8RpAtomicP6RpSkinP16RpHAnimHierarchy",
+          "address": 1869157,
+          "size": 136,
+          "type": 2,
+          "section": 9,
+          "codeSHA256": "b9eb857071dc6a7e375370696da8c42eefd3184077300e1d953cd57428dfc0c6",
+          "instructions": [
+            {
+              "address": "0x1c8564",
+              "op": "push",
+              "args": "{r4, r6, r7, lr}"
+            },
+            {
+              "address": "0x1c8566",
+              "op": "add",
+              "args": "r7, sp, #8"
+            },
+            {
+              "address": "0x1c8568",
+              "op": "mov",
+              "args": "r4, r2"
+            },
+            {
+              "address": "0x1c856a",
+              "op": "ldr",
+              "args": "r2, [pc, #0x64]"
+            },
+            {
+              "address": "0x1c856c",
+              "op": "add",
+              "args": "r2, pc"
+            },
+            {
+              "address": "0x1c856e",
+              "op": "ldr",
+              "args": "r2, [r2]"
+            },
+            {
+              "address": "0x1c8570",
+              "op": "ldr",
+              "args": "r2, [r2, #0x34]"
+            },
+            {
+              "address": "0x1c8572",
+              "op": "cmp",
+              "args": "r2, r4"
+            },
+            {
+              "address": "0x1c8574",
+              "op": "bne",
+              "args": "#0x1c858c"
+            },
+            {
+              "address": "0x1c8576",
+              "op": "ldr",
+              "args": "r2, [pc, #0x5c]"
+            },
+            {
+              "address": "0x1c8578",
+              "op": "ldr",
+              "args": "r3, [pc, #0x5c]"
+            },
+            {
+              "address": "0x1c857a",
+              "op": "add",
+              "args": "r2, pc"
+            },
+            {
+              "address": "0x1c857c",
+              "op": "add",
+              "args": "r3, pc"
+            },
+            {
+              "address": "0x1c857e",
+              "op": "ldr",
+              "args": "r2, [r2]"
+            },
+            {
+              "address": "0x1c8580",
+              "op": "ldr",
+              "args": "r3, [r3]"
+            },
+            {
+              "address": "0x1c8582",
+              "op": "ldr",
+              "args": "r2, [r2]"
+            },
+            {
+              "address": "0x1c8584",
+              "op": "ldr",
+              "args": "r3, [r3, #0x38]"
+            },
+            {
+              "address": "0x1c8586",
+              "op": "ldrh",
+              "args": "r2, [r2, #8]"
+            },
+            {
+              "address": "0x1c8588",
+              "op": "cmp",
+              "args": "r3, r2"
+            },
+            {
+              "address": "0x1c858a",
+              "op": "beq",
+              "args": "#0x1c85c6"
+            },
+            {
+              "address": "0x1c858c",
+              "op": "mov",
+              "args": "r2, r4"
+            },
+            {
+              "address": "0x1c858e",
+              "op": "blx",
+              "args": "#0x1940f0"
+            },
+            {
+              "address": "0x1c8592",
+              "op": "ldr",
+              "args": "r0, [r4, #4]"
+            },
+            {
+              "address": "0x1c8594",
+              "op": "cmp",
+              "args": "r0, #1"
+            },
+            {
+              "address": "0x1c8596",
+              "op": "blt",
+              "args": "#0x1c85b2"
+            },
+            {
+              "address": "0x1c8598",
+              "op": "ldr",
+              "args": "r0, [pc, #0x40]"
+            },
+            {
+              "address": "0x1c859a",
+              "op": "movs",
+              "args": "r1, #0"
+            },
+            {
+              "address": "0x1c859c",
+              "op": "movs",
+              "args": "r2, #0"
+            },
+            {
+              "address": "0x1c859e",
+              "op": "add",
+              "args": "r0, pc"
+            },
+            {
+              "address": "0x1c85a0",
+              "op": "ldr",
+              "args": "r0, [r0]"
+            },
+            {
+              "address": "0x1c85a2",
+              "op": "ldr",
+              "args": "r0, [r0, #0xc]"
+            },
+            {
+              "address": "0x1c85a4",
+              "op": "adds",
+              "args": "r0, #0xc"
+            },
+            {
+              "address": "0x1c85a6",
+              "op": "str",
+              "args": "r1, [r0], #0x40"
+            },
+            {
+              "address": "0x1c85aa",
+              "op": "adds",
+              "args": "r2, #1"
+            },
+            {
+              "address": "0x1c85ac",
+              "op": "ldr",
+              "args": "r3, [r4, #4]"
+            },
+            {
+              "address": "0x1c85ae",
+              "op": "cmp",
+              "args": "r2, r3"
+            },
+            {
+              "address": "0x1c85b0",
+              "op": "blt",
+              "args": "#0x1c85a6"
+            },
+            {
+              "address": "0x1c85b2",
+              "op": "ldr",
+              "args": "r1, [pc, #0x30]"
+            },
+            {
+              "address": "0x1c85b4",
+              "op": "ldr",
+              "args": "r0, [pc, #0x28]"
+            },
+            {
+              "address": "0x1c85b6",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x1c85b8",
+              "op": "add",
+              "args": "r0, pc"
+            },
+            {
+              "address": "0x1c85ba",
+              "op": "ldr",
+              "args": "r1, [r1]"
+            },
+            {
+              "address": "0x1c85bc",
+              "op": "ldr",
+              "args": "r0, [r0]"
+            },
+            {
+              "address": "0x1c85be",
+              "op": "ldr",
+              "args": "r1, [r1]"
+            },
+            {
+              "address": "0x1c85c0",
+              "op": "str",
+              "args": "r4, [r0, #0x34]"
+            },
+            {
+              "address": "0x1c85c2",
+              "op": "ldrh",
+              "args": "r1, [r1, #8]"
+            },
+            {
+              "address": "0x1c85c4",
+              "op": "str",
+              "args": "r1, [r0, #0x38]"
+            },
+            {
+              "address": "0x1c85c6",
+              "op": "ldr",
+              "args": "r0, [pc, #0x20]"
+            },
+            {
+              "address": "0x1c85c8",
+              "op": "add",
+              "args": "r0, pc"
+            },
+            {
+              "address": "0x1c85ca",
+              "op": "ldr",
+              "args": "r0, [r0]"
+            },
+            {
+              "address": "0x1c85cc",
+              "op": "ldr",
+              "args": "r0, [r0, #0xc]"
+            },
+            {
+              "address": "0x1c85ce",
+              "op": "pop",
+              "args": "{r4, r6, r7, pc}"
+            }
+          ]
+        },
+        {
+          "name": "_ZN8RQShader11BuildSourceEjPPKcS2_",
+          "address": 1898937,
+          "size": 72,
+          "type": 2,
+          "section": 9,
+          "codeSHA256": "dadc23306cf3fffd98ab5602b8d86c9c4429d8a8b30943aed2c6a24ba04b0219",
+          "instructions": [
+            {
+              "address": "0x1cf9b8",
+              "op": "push",
+              "args": "{r4, r5, r6, r7, lr}"
+            },
+            {
+              "address": "0x1cf9ba",
+              "op": "add",
+              "args": "r7, sp, #0xc"
+            },
+            {
+              "address": "0x1cf9bc",
+              "op": "push.w",
+              "args": "{r8, sb, fp}"
+            },
+            {
+              "address": "0x1cf9c0",
+              "op": "ldr.w",
+              "args": "r8, [pc, #0x34]"
+            },
+            {
+              "address": "0x1cf9c4",
+              "op": "mov",
+              "args": "r6, r0"
+            },
+            {
+              "address": "0x1cf9c6",
+              "op": "ldr.w",
+              "args": "sb, [pc, #0x34]"
+            },
+            {
+              "address": "0x1cf9ca",
+              "op": "movs",
+              "args": "r0, #0"
+            },
+            {
+              "address": "0x1cf9cc",
+              "op": "add",
+              "args": "r8, pc"
+            },
+            {
+              "address": "0x1cf9ce",
+              "op": "mov",
+              "args": "r4, r2"
+            },
+            {
+              "address": "0x1cf9d0",
+              "op": "add",
+              "args": "sb, pc"
+            },
+            {
+              "address": "0x1cf9d2",
+              "op": "mov",
+              "args": "r5, r1"
+            },
+            {
+              "address": "0x1cf9d4",
+              "op": "strb.w",
+              "args": "r0, [r8]"
+            },
+            {
+              "address": "0x1cf9d8",
+              "op": "strb.w",
+              "args": "r0, [sb]"
+            },
+            {
+              "address": "0x1cf9dc",
+              "op": "mov",
+              "args": "r0, r6"
+            },
+            {
+              "address": "0x1cf9de",
+              "op": "blx",
+              "args": "#0x18fbe8"
+            },
+            {
+              "address": "0x1cf9e2",
+              "op": "mov",
+              "args": "r0, r6"
+            },
+            {
+              "address": "0x1cf9e4",
+              "op": "blx",
+              "args": "#0x195288"
+            },
+            {
+              "address": "0x1cf9e8",
+              "op": "str.w",
+              "args": "sb, [r5]"
+            },
+            {
+              "address": "0x1cf9ec",
+              "op": "movs",
+              "args": "r0, #1"
+            },
+            {
+              "address": "0x1cf9ee",
+              "op": "str.w",
+              "args": "r8, [r4]"
+            },
+            {
+              "address": "0x1cf9f2",
+              "op": "pop.w",
+              "args": "{r8, sb, fp}"
+            },
+            {
+              "address": "0x1cf9f6",
+              "op": "pop",
+              "args": "{r4, r5, r6, r7, pc}"
+            },
+            {
+              "address": "0x1cf9f8",
+              "op": "sxth",
+              "args": "r1, r3"
+            },
+            {
+              "address": "0x1cf9fa",
+              "op": "lsls",
+              "args": "r6, r1, #1"
+            },
+            {
+              "address": "0x1cf9fc",
+              "op": "str",
+              "args": "r2, [sp, #0x50]"
+            },
+            {
+              "address": "0x1cf9fe",
+              "op": "lsls",
+              "args": "r6, r1, #1"
+            }
+          ]
+        }
+      ],
+      "adjacentSymbolNames": [
+        {
+          "name": "_Z21emu_ShaderListGetListPj",
+          "address": 1840677,
+          "size": 108,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glVertex2fvPKf",
+          "address": 1803925,
+          "size": 188,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glGetFloatvjPf",
+          "address": 1816273,
+          "size": 98,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z30emu_TexturingGet4444Conversionv",
+          "address": 1821641,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z22emu_CustomShaderDeletePv",
+          "address": 1789281,
+          "size": 22,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_glPushAndLoadMatrixPf",
+          "address": 1812281,
+          "size": 164,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glNormal3fvPKf",
+          "address": 1808057,
+          "size": 196,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord3ffff",
+          "address": 1801217,
+          "size": 208,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z25emu_DistanceFogSetEnabledh",
+          "address": 1836797,
+          "size": 28,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z35RxOpenGLAllInOneSetLightingCallBackP14RxPipelineNodePFvPvE",
+          "address": 2240417,
+          "size": 6,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_IsAltDrawingv",
+          "address": 1816725,
+          "size": 56,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z24emu_GetEnvMapCoefficientv",
+          "address": 1836189,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glClearColorffff",
+          "address": 1816669,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord4svPKs",
+          "address": 1803101,
+          "size": 212,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glGetErrorv",
+          "address": 1814937,
+          "size": 4,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord2svPKs",
+          "address": 1800593,
+          "size": 192,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z37RxOpenGLAllInOneSetReinstanceCallBackP14RxPipelineNodePFiPvP10RwResEntryPK12RpMeshHeaderiPFiS1_P24RxOpenGLMeshInstanceDataiiEE",
+          "address": 2240405,
+          "size": 6,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glVertex3dddd",
+          "address": 1804493,
+          "size": 220,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glVertex2svPKs",
+          "address": 1804301,
+          "size": 192,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glVertex3svPKs",
+          "address": 1805533,
+          "size": 208,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_ArraysGetIDj",
+          "address": 1822731,
+          "size": 4,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z22emu_ArraysVertexAttribjijhi",
+          "address": 1822197,
+          "size": 76,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z25emu_DebugDrawCallsEnabledh",
+          "address": 1789685,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glColor4ddddd",
+          "address": 1794757,
+          "size": 356,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor4ubhhhh",
+          "address": 1796929,
+          "size": 380,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor4svPKs",
+          "address": 1796521,
+          "size": 408,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z21emu_IsAltRenderTargetv",
+          "address": 1816565,
+          "size": 44,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glColor3dddd",
+          "address": 1791913,
+          "size": 220,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_SetAltBlurAmtf",
+          "address": 1820973,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glNormal3bvPKa",
+          "address": 1807217,
+          "size": 200,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "emu_4444Conversion",
+          "address": 6791541,
+          "size": 1,
+          "type": 1,
+          "section": 18
+        },
+        {
+          "name": "_Z34RxOpenGLAllInOneGetInstanceDLandVAP14RxPipelineNode",
+          "address": 2240447,
+          "size": 6,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z26emu_BindShadowRenderTargetv",
+          "address": 1821089,
+          "size": 152,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z18emu_glLightModelfvjPKf",
+          "address": 1809277,
+          "size": 120,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_SwapAltRenderTargetv",
+          "address": 1821045,
+          "size": 44,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z11emu_glBeginj",
+          "address": 1789993,
+          "size": 164,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z22emu_SetRenderingSpherePfh",
+          "address": 1836369,
+          "size": 28,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glColor4baaaa",
+          "address": 1793973,
+          "size": 380,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glVertex3fvPKf",
+          "address": 1805133,
+          "size": 196,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z22emu_ArraysProcessQueueh",
+          "address": 1821681,
+          "size": 2,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z12emu_GammaSeth",
+          "address": 1836881,
+          "size": 28,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glEndInternalv",
+          "address": 1790553,
+          "size": 604,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_ShutdownImmv",
+          "address": 1808689,
+          "size": 168,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z30_rpMatFXOpenGLAllInOneRenderCBP10RwResEntryPvhj",
+          "address": 1853565,
+          "size": 400,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z35RxOpenGLAllInOneSetInstanceCallBackP14RxPipelineNodePFiPvP24RxOpenGLMeshInstanceDataiiE",
+          "address": 2240393,
+          "size": 6,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z12emu_Shutdownv",
+          "address": 1836909,
+          "size": 20,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z25emu_TexturingSetTrilinearh",
+          "address": 1821441,
+          "size": 20,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glNormal3baaa",
+          "address": 1807021,
+          "size": 196,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor3ubhhh",
+          "address": 1793161,
+          "size": 200,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z27emu_InternalSkinGetMatricesv",
+          "address": 1843005,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z24emu_DisableAlphaModulatev",
+          "address": 1811949,
+          "size": 40,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z28emu_DistanceFogGetParametersv",
+          "address": 1836837,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z9emu_glEndv",
+          "address": 1791157,
+          "size": 352,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glColor4ubvPKh",
+          "address": 1797309,
+          "size": 396,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "emu_cameraPosition",
+          "address": 7029096,
+          "size": 12,
+          "type": 1,
+          "section": 19
+        },
+        {
+          "name": "_Z19emu_glColorMaterialjj",
+          "address": 1808685,
+          "size": 2,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z12emu_glLightfjjf",
+          "address": 1809533,
+          "size": 30,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor4dvPKd",
+          "address": 1795113,
+          "size": 344,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z21emu_SetCameraPositionPf",
+          "address": 1836425,
+          "size": 124,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord2ddd",
+          "address": 1799605,
+          "size": 208,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_SetWaterTimef",
+          "address": 1789425,
+          "size": 32,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z29emu_InternalSkinMatricesDirtyv",
+          "address": 1842973,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z34RxOpenGLAllInOneSetInstanceDLandVAP14RxPipelineNodei",
+          "address": 2240441,
+          "size": 6,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_ResolveShadowTargetf",
+          "address": 1817453,
+          "size": 1604,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "emu_fogdistances",
+          "address": 6791556,
+          "size": 12,
+          "type": 1,
+          "section": 18
+        },
+        {
+          "name": "_Z14emu_glVertex2ddd",
+          "address": 1803313,
+          "size": 208,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord1dd",
+          "address": 1798481,
+          "size": 196,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glLightModeliji",
+          "address": 1809397,
+          "size": 2,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z22emu_DistanceFogIsDirtyv",
+          "address": 1836849,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_ArraysResetv",
+          "address": 1822053,
+          "size": 24,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glVertex4dvPKd",
+          "address": 1805973,
+          "size": 220,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_ArraysUnlockj",
+          "address": 1822337,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glRotatefffff",
+          "address": 1813193,
+          "size": 324,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glColor3baaa",
+          "address": 1791509,
+          "size": 200,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord4fffff",
+          "address": 1802485,
+          "size": 220,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glColor4usvPKt",
+          "address": 1798085,
+          "size": 396,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "emu_InternalBlendEnabled",
+          "address": 7029108,
+          "size": 1,
+          "type": 1,
+          "section": 19
+        },
+        {
+          "name": "_Z17emu_glMultMatrixfPKf",
+          "address": 1812757,
+          "size": 96,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTranslateffff",
+          "address": 1814029,
+          "size": 100,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord1svPKs",
+          "address": 1799425,
+          "size": 180,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glColor4fffff",
+          "address": 1795457,
+          "size": 340,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z22emu_SetAltRenderTargetii",
+          "address": 1816781,
+          "size": 444,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glMaterialfvjjPKf",
+          "address": 1811065,
+          "size": 800,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glLightivjjPKi",
+          "address": 1810885,
+          "size": 160,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor3bvPKa",
+          "address": 1791709,
+          "size": 204,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z20emu_ArraysDrawStoredjj",
+          "address": 1822353,
+          "size": 2,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord4dvPKd",
+          "address": 1802265,
+          "size": 220,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z32_rxOpenGLDefaultAllInOneRenderCBP10RwResEntryPvhj",
+          "address": 2239569,
+          "size": 400,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glViewportiiii",
+          "address": 1816373,
+          "size": 192,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z19emu_ShutdownShadersv",
+          "address": 1842485,
+          "size": 84,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z39RxNodeDefinitionGetOpenGLAtomicAllInOnev",
+          "address": 2231973,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z29emu_DebugDrawWhenBlendEnabledh",
+          "address": 1789749,
+          "size": 28,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z19emu_ArraysSetUseGPUh",
+          "address": 1822737,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z12emu_glScaleffff",
+          "address": 1813725,
+          "size": 188,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glNormal3dvPKd",
+          "address": 1807637,
+          "size": 212,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord3dvPKd",
+          "address": 1801005,
+          "size": 212,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z30emu_TexturingSet4444Conversionh",
+          "address": 1821621,
+          "size": 20,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glLightfvjjPKf",
+          "address": 1809565,
+          "size": 1280,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glScissoriiii",
+          "address": 1816721,
+          "size": 2,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glVertex4sssss",
+          "address": 1806605,
+          "size": 204,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_DistanceFogGetColorv",
+          "address": 1836825,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_SetAltTargetTexturev",
+          "address": 1817405,
+          "size": 24,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_ZN25CCustomBuildingDNPipeline18CustomPipeRenderCBEP10RwResEntryPvhj",
+          "address": 2926685,
+          "size": 560,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glColor3ssss",
+          "address": 1792749,
+          "size": 204,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glIsEnabledj",
+          "address": 1816121,
+          "size": 152,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor3fvPKf",
+          "address": 1792553,
+          "size": 196,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor3svPKs",
+          "address": 1792953,
+          "size": 208,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z18emu_glLightModelivjPKi",
+          "address": 1809401,
+          "size": 132,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord3ssss",
+          "address": 1801621,
+          "size": 204,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glVertex4fvPKf",
+          "address": 1806413,
+          "size": 192,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glVertex4ddddd",
+          "address": 1805741,
+          "size": 232,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z12emu_glScaledddd",
+          "address": 1813517,
+          "size": 208,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z42_rxOpenGLAllInOneAtomicInstanceVertexArrayP24RxOpenGLMeshInstanceDataPK8RpAtomicPK10RpGeometry14RpGeometryFlagiiPhP6RwRGBASA_",
+          "address": 2232417,
+          "size": 928,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glColor3ubvPKh",
+          "address": 1793361,
+          "size": 204,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord3dddd",
+          "address": 1800785,
+          "size": 220,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z24emu_FlushAltRenderTargetv",
+          "address": 1819149,
+          "size": 1504,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glColor3usvPKt",
+          "address": 1793765,
+          "size": 208,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_EnableAlphaModulatef",
+          "address": 1811989,
+          "size": 52,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z26emu_SetShadowTargetTexturev",
+          "address": 1817429,
+          "size": 24,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glMaterialfjjf",
+          "address": 1811045,
+          "size": 18,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glColor3ffff",
+          "address": 1792345,
+          "size": 208,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord1dvPKd",
+          "address": 1798677,
+          "size": 196,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_BindAltRenderTargetv",
+          "address": 1819057,
+          "size": 92,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z18emu_glClearStencili",
+          "address": 1816709,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord4ddddd",
+          "address": 1802033,
+          "size": 232,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_DropAltRenderTargetv",
+          "address": 1820989,
+          "size": 56,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord2sss",
+          "address": 1800405,
+          "size": 188,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord3svPKs",
+          "address": 1801825,
+          "size": 208,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord2fvPKf",
+          "address": 1800217,
+          "size": 188,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord1ss",
+          "address": 1799245,
+          "size": 180,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z11emu_glClearj",
+          "address": 1816609,
+          "size": 60,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_ArraysDeletej",
+          "address": 1822709,
+          "size": 22,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z25emu_CameraPositionIsDirtyv",
+          "address": 1836561,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z19emu_CustomShaderSetPv",
+          "address": 1789305,
+          "size": 52,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_CustomShaderUniformPvjiPf",
+          "address": 1789373,
+          "size": 24,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glPushMatrixv",
+          "address": 1812173,
+          "size": 108,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glVertex2sss",
+          "address": 1804113,
+          "size": 188,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_ResetEnvMapv",
+          "address": 1836341,
+          "size": 28,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_ArraysShareResourceh",
+          "address": 1822753,
+          "size": 108,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glVertex3ssss",
+          "address": 1805329,
+          "size": 204,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z26emu_CameraPositionSetDirtyh",
+          "address": 1836577,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glDisablej",
+          "address": 1815529,
+          "size": 592,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glVertex4fffff",
+          "address": 1806193,
+          "size": 220,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z29_rxOpenGLAllInOnePipelineInitP14RxPipelineNode",
+          "address": 2239969,
+          "size": 260,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "emu_fogcolor",
+          "address": 6791568,
+          "size": 12,
+          "type": 1,
+          "section": 18
+        },
+        {
+          "name": "_Z14emu_glNormal3ffff",
+          "address": 1807849,
+          "size": 208,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z21emu_ArraysDrawCurrentj",
+          "address": 1822693,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glVertex3ffff",
+          "address": 1804925,
+          "size": 208,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z35RxOpenGLAllInOneGetInstanceCallBackP14RxPipelineNode",
+          "address": 2240399,
+          "size": 6,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z12emu_SetWaterh",
+          "address": 1789397,
+          "size": 28,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glVertex4svPKs",
+          "address": 1806809,
+          "size": 212,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z25emu_SetCameraBasedNormalsh",
+          "address": 1836397,
+          "size": 28,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord3fvPKf",
+          "address": 1801425,
+          "size": 196,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glColor4sssss",
+          "address": 1796137,
+          "size": 384,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z19emu_GetCustomShaderv",
+          "address": 1789357,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_SetEnvMapPvfi",
+          "address": 1836205,
+          "size": 136,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor4fvPKf",
+          "address": 1795797,
+          "size": 340,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z24emu_SetSecondVertexColorhf",
+          "address": 1789457,
+          "size": 72,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor3dvPKd",
+          "address": 1792133,
+          "size": 212,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_ArraysStorehh",
+          "address": 1822273,
+          "size": 36,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z30emu_InternalSkinGetVectorCountv",
+          "address": 1843017,
+          "size": 20,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z19emu_SetAltRTGradingRK8RQVectorS1_S1_",
+          "address": 1820897,
+          "size": 76,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z11emu_glOrthodddddd",
+          "address": 1814345,
+          "size": 216,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z20emu_DistanceFogSetupfffff",
+          "address": 1836593,
+          "size": 204,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z24emu_LightingSetBackLighth",
+          "address": 1811865,
+          "size": 68,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_ArraysIndicesPvjj",
+          "address": 1822077,
+          "size": 60,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord1fvPKf",
+          "address": 1799065,
+          "size": 180,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z27emu_ShutdownAltRenderTargetv",
+          "address": 1821241,
+          "size": 200,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z23emu_DistanceFogSetDirtyh",
+          "address": 1836865,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord2fff",
+          "address": 1800017,
+          "size": 200,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z22emu_CustomShaderCreatePKcS0_",
+          "address": 1789257,
+          "size": 24,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glNormal3dddd",
+          "address": 1807417,
+          "size": 220,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z28emu_ArraysDrawStoredSeparatejjjjj",
+          "address": 1822509,
+          "size": 8,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z37RxOpenGLAllInOneGetReinstanceCallBackP14RxPipelineNode",
+          "address": 2240411,
+          "size": 6,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glVertex2fff",
+          "address": 1803725,
+          "size": 200,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTexCoord1ff",
+          "address": 1798873,
+          "size": 192,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glReadPixelsiiiijjPv",
+          "address": 1788961,
+          "size": 296,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glTexCoord2dvPKd",
+          "address": 1799813,
+          "size": 204,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "emu_fogdirty",
+          "address": 6791580,
+          "size": 1,
+          "type": 1,
+          "section": 18
+        },
+        {
+          "name": "_Z16emu_glMatrixModej",
+          "address": 1812137,
+          "size": 36,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z25emu_DebugAlphaTestEnabledh",
+          "address": 1789733,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glNormal3ssss",
+          "address": 1808253,
+          "size": 204,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z18emu_glLoadIdentityv",
+          "address": 1812485,
+          "size": 92,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "emu_cameraPositionDirty",
+          "address": 6791552,
+          "size": 1,
+          "type": 1,
+          "section": 18
+        },
+        {
+          "name": "_Z17emu_glTexCoord4fvPKf",
+          "address": 1802705,
+          "size": 192,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z35RxOpenGLAllInOneGetLightingCallBackP14RxPipelineNode",
+          "address": 2240423,
+          "size": 6,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glVertex2dvPKd",
+          "address": 1803521,
+          "size": 204,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glMultMatrixdPKd",
+          "address": 1812577,
+          "size": 180,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z34_rxOpenGLDefaultAtomicAllInOneNodeP14RxPipelineNodePK19RxPipelineNodeParam",
+          "address": 2231985,
+          "size": 356,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z24emu_DebugLightingEnabledh",
+          "address": 1789701,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_ZN23CCustomBuildingPipeline18CustomPipeRenderCBEP10RwResEntryPvhj",
+          "address": 2929385,
+          "size": 308,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z24emu_ClearAltRenderTargetfff",
+          "address": 1817225,
+          "size": 68,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z21emu_ShaderListCompilePjj",
+          "address": 1840785,
+          "size": 1700,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_ArraysLockj",
+          "address": 1822309,
+          "size": 28,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z22emu_ShaderGetCurSourcePcS_",
+          "address": 1840597,
+          "size": 80,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z25emu_DebugTexturingEnabledh",
+          "address": 1789717,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glRotateddddd",
+          "address": 1812853,
+          "size": 340,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z27emu_SetTextureMatrixEnabledPfh",
+          "address": 1789529,
+          "size": 156,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z17emu_glLightModelfjf",
+          "address": 1809129,
+          "size": 148,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z27emu_TextureSetDetailTexturePvj",
+          "address": 1821509,
+          "size": 112,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z13emu_glFrustumdddddd",
+          "address": 1814129,
+          "size": 216,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z33RxOpenGLAllInOneSetRenderCallBackP14RxPipelineNodePFvP10RwResEntryPvhjE",
+          "address": 2240429,
+          "size": 6,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glPopMatrixv",
+          "address": 1812445,
+          "size": 40,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z19emu_SkinSetMatricesPfi",
+          "address": 1843037,
+          "size": 56,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_ZN24CCustomCarEnvMapPipeline18CustomPipeRenderCBEP10RwResEntryPvhj",
+          "address": 2931201,
+          "size": 1408,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor4ustttt",
+          "address": 1797705,
+          "size": 380,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z33RxOpenGLAllInOneGetRenderCallBackP14RxPipelineNode",
+          "address": 2240435,
+          "size": 6,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z12emu_glLightijji",
+          "address": 1810845,
+          "size": 40,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z40_rxOpenGLDefaultAllInOneAtomicLightingCBPv",
+          "address": 2233345,
+          "size": 272,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z30emu_TexturingSetEnhancedDetailh",
+          "address": 1821461,
+          "size": 28,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z21emu_GetCameraPositionv",
+          "address": 1836549,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z30emu_TexturingGetEnhancedDetailv",
+          "address": 1821489,
+          "size": 20,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor3usttt",
+          "address": 1793565,
+          "size": 200,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z26emu_InternalSkinClearDirtyv",
+          "address": 1842989,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z26emu_ArraysGetShareResourcev",
+          "address": 1822861,
+          "size": 16,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glNormal3svPKs",
+          "address": 1808457,
+          "size": 208,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "emu_TrilinearEnabled",
+          "address": 6791540,
+          "size": 1,
+          "type": 1,
+          "section": 18
+        },
+        {
+          "name": "_Z16emu_glTexCoord4sssss",
+          "address": 1802897,
+          "size": 204,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z14emu_glColor4bvPKa",
+          "address": 1794353,
+          "size": 404,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glClearDepthd",
+          "address": 1816685,
+          "size": 24,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z44RxNodeDefinitionGetOpenGLWorldSectorAllInOnev",
+          "address": 2234025,
+          "size": 12,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_glTranslatedddd",
+          "address": 1813913,
+          "size": 116,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z29_rxOpenGLAllInOnePipelineTermP14RxPipelineNode",
+          "address": 2240229,
+          "size": 164,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z15emu_glVertex3dvPKd",
+          "address": 1804713,
+          "size": 212,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z12emu_glEnablej",
+          "address": 1814941,
+          "size": 588,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z20emu_SetAltRTContrastffffff",
+          "address": 1820653,
+          "size": 244,
+          "type": 2,
+          "section": 9
+        },
+        {
+          "name": "_Z16emu_ArraysVertexPvjjj",
+          "address": 1822137,
+          "size": 60,
+          "type": 2,
+          "section": 9
+        }
+      ]
+    },
+    "armeabi-v7a/libmultiplayer.so": {
+      "sha256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907",
+      "selectedBodies": [
+        {
+          "name": "_ZN8RQShader11BuildSourceEjPPKcS2_",
+          "address": 1220373,
+          "size": 124,
+          "type": 2,
+          "section": 14,
+          "codeSHA256": "f4f26d3dc23d07a52367fcacd9dfc5f80a6e3649342cd35eb8f4ec4376f29d67",
+          "instructions": [
+            {
+              "address": "0x129f14",
+              "op": "push",
+              "args": "{r4, r5, r6, r7, lr}"
+            },
+            {
+              "address": "0x129f16",
+              "op": "add",
+              "args": "r7, sp, #0xc"
+            },
+            {
+              "address": "0x129f18",
+              "op": "push.w",
+              "args": "{r8, sb, fp}"
+            },
+            {
+              "address": "0x129f1c",
+              "op": "mov",
+              "args": "r8, r2"
+            },
+            {
+              "address": "0x129f1e",
+              "op": "mov",
+              "args": "sb, r1"
+            },
+            {
+              "address": "0x129f20",
+              "op": "ldr",
+              "args": "r1, [pc, #0x58]"
+            },
+            {
+              "address": "0x129f22",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x129f24",
+              "op": "ldr",
+              "args": "r2, [pc, #0x58]"
+            },
+            {
+              "address": "0x129f26",
+              "op": "add",
+              "args": "r2, pc"
+            },
+            {
+              "address": "0x129f28",
+              "op": "ldr",
+              "args": "r6, [r1]"
+            },
+            {
+              "address": "0x129f2a",
+              "op": "ldr",
+              "args": "r4, [r2]"
+            },
+            {
+              "address": "0x129f2c",
+              "op": "movs",
+              "args": "r1, #0"
+            },
+            {
+              "address": "0x129f2e",
+              "op": "strb",
+              "args": "r1, [r6]"
+            },
+            {
+              "address": "0x129f30",
+              "op": "strb",
+              "args": "r1, [r4]"
+            },
+            {
+              "address": "0x129f32",
+              "op": "lsls",
+              "args": "r1, r0, #0xc"
+            },
+            {
+              "address": "0x129f34",
+              "op": "bpl",
+              "args": "#0x129f5e"
+            },
+            {
+              "address": "0x129f36",
+              "op": "ldr",
+              "args": "r1, [pc, #0x4c]"
+            },
+            {
+              "address": "0x129f38",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x129f3a",
+              "op": "ldr",
+              "args": "r1, [r1]"
+            },
+            {
+              "address": "0x129f3c",
+              "op": "ldrb",
+              "args": "r1, [r1]"
+            },
+            {
+              "address": "0x129f3e",
+              "op": "cbz",
+              "args": "r1, #0x129f5e"
+            },
+            {
+              "address": "0x129f40",
+              "op": "ldr",
+              "args": "r1, [pc, #0x44]"
+            },
+            {
+              "address": "0x129f42",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x129f44",
+              "op": "mov",
+              "args": "r0, r6"
+            },
+            {
+              "address": "0x129f46",
+              "op": "movw",
+              "args": "r2, #0x714"
+            },
+            {
+              "address": "0x129f4a",
+              "op": "blx",
+              "args": "#0x27b704"
+            },
+            {
+              "address": "0x129f4e",
+              "op": "ldr",
+              "args": "r1, [pc, #0x3c]"
+            },
+            {
+              "address": "0x129f50",
+              "op": "add",
+              "args": "r1, pc"
+            },
+            {
+              "address": "0x129f52",
+              "op": "mov",
+              "args": "r0, r4"
+            },
+            {
+              "address": "0x129f54",
+              "op": "movw",
+              "args": "r2, #0x4ec"
+            },
+            {
+              "address": "0x129f58",
+              "op": "blx",
+              "args": "#0x27b704"
+            },
+            {
+              "address": "0x129f5c",
+              "op": "b",
+              "args": "#0x129f6a"
+            },
+            {
+              "address": "0x129f5e",
+              "op": "mov",
+              "args": "r5, r0"
+            },
+            {
+              "address": "0x129f60",
+              "op": "blx",
+              "args": "#0x282020"
+            },
+            {
+              "address": "0x129f64",
+              "op": "mov",
+              "args": "r0, r5"
+            },
+            {
+              "address": "0x129f66",
+              "op": "blx",
+              "args": "#0x282030"
+            },
+            {
+              "address": "0x129f6a",
+              "op": "str.w",
+              "args": "r6, [sb]"
+            },
+            {
+              "address": "0x129f6e",
+              "op": "str.w",
+              "args": "r4, [r8]"
+            },
+            {
+              "address": "0x129f72",
+              "op": "movs",
+              "args": "r0, #1"
+            },
+            {
+              "address": "0x129f74",
+              "op": "pop.w",
+              "args": "{r8, sb, fp}"
+            },
+            {
+              "address": "0x129f78",
+              "op": "pop",
+              "args": "{r4, r5, r6, r7, pc}"
+            },
+            {
+              "address": "0x129f7a",
+              "op": "nop",
+              "args": ""
+            },
+            {
+              "address": "0x129f7c",
+              "op": "str",
+              "args": "r7, [sp, #0x88]"
+            },
+            {
+              "address": "0x129f7e",
+              "op": "movs",
+              "args": "r6, r2"
+            },
+            {
+              "address": "0x129f80",
+              "op": "str",
+              "args": "r7, [sp, #0x88]"
+            },
+            {
+              "address": "0x129f82",
+              "op": "movs",
+              "args": "r6, r2"
+            },
+            {
+              "address": "0x129f84",
+              "op": "str",
+              "args": "r4, [sp, #0x180]"
+            },
+            {
+              "address": "0x129f86",
+              "op": "movs",
+              "args": "r6, r2"
+            },
+            {
+              "address": "0x129f88",
+              "op": "bkpt",
+              "args": "#0xd2"
+            },
+            {
+              "address": "0x129f8a",
+              "op": "vqshrun.s64",
+              "args": "d28, q10, #5"
+            }
+          ]
+        }
+      ],
+      "adjacentSymbolNames": [
+        {
+          "name": "rxOpenGLDefaultAllInOneRenderCB",
+          "address": 18660764,
+          "size": 4,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_Z20emu_ArraysGetID_hookj",
+          "address": 1339973,
+          "size": 10,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "_Z50CCustomBuildingDNPipeline__CustomPipeRenderCB_hookP10RwResEntryPvhj",
+          "address": 1335005,
+          "size": 32,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "CCustomBuildingDNPipeline__CustomPipeRenderCB",
+          "address": 18660768,
+          "size": 4,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_Z36rxOpenGLDefaultAllInOneRenderCB_hookP10RwResEntryPvhj",
+          "address": 1334973,
+          "size": 32,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "openglWorldSectorAllInOnePipelineInit",
+          "address": 17835696,
+          "size": 4,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "openglAtomicAllInOnePipelineInit",
+          "address": 17835692,
+          "size": 4,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_Z39RxNodeDefinitionGetOpenGLAtomicAllInOnev",
+          "address": 1217265,
+          "size": 64,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "emu__DistanceFogSetup",
+          "address": 18661172,
+          "size": 4,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_Z44openglWorldSectorAllInOnePipelineInit_hookedP14RxPipelineNode",
+          "address": 1216489,
+          "size": 36,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "_Z33RxOpenGLAllInOneSetRenderCallBackP14RxPipelineNodePFvP10RwResEntryPvhjE",
+          "address": 1217401,
+          "size": 72,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "_Z22emu_SetRenderingSpherePfh",
+          "address": 1207617,
+          "size": 80,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "_Z26emu__DistanceFogSetup_hookfffff",
+          "address": 1345677,
+          "size": 84,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "emu_ArraysGetID",
+          "address": 18661028,
+          "size": 4,
+          "type": 1,
+          "section": 25
+        },
+        {
+          "name": "_Z39openglAtomicAllInOnePipelineInit_hookedP14RxPipelineNode",
+          "address": 1216453,
+          "size": 36,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "_ZN24CCustomCarEnvMapPipeline18CustomPipeRenderCBEP10RwResEntryPvhj",
+          "address": 1217177,
+          "size": 88,
+          "type": 2,
+          "section": 14
+        },
+        {
+          "name": "_Z35RxOpenGLAllInOneSetInstanceCallBackP14RxPipelineNodePFiPvP24RxOpenGLMeshInstanceDataiiE",
+          "address": 1217329,
+          "size": 72,
+          "type": 2,
+          "section": 14
+        }
+      ]
+    }
+  }
+}

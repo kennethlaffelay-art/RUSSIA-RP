@@ -1,0 +1,76 @@
+{
+  "schema": "rrp-current-game-passive-material-consumer-calls-v1",
+  "createdUTC": "2026-12-09T03:14:25.596128+00:00",
+  "status": "bounded_static_direct_call_witness",
+  "tool": {
+    "path": "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\llvm-objdump.exe",
+    "bytes": 18311320,
+    "sha256": "09a8a63b9e0dacca49f5a7b3c51a95790162a303533e0b77ca0c72ae51e2c22a",
+    "versionFirstLine": "LLVM (http://llvm.org/):"
+  },
+  "source": {
+    "path": "work/interior-native-audit/arm64-v8a/libGame.so",
+    "bytes": 8978056,
+    "sha256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+    "matchesCurrentAPKMemberHash": true
+  },
+  "functions": [
+    {
+      "symbol": "_ZN24CCustomCarEnvMapPipeline24pluginEnvMatStreamReadCBEP8RwStreamiPvii",
+      "bodyBytes": 352,
+      "bodySHA256": "cc06528b506c07b313cb7606bd59661f6cf47f9ba133158caef62d055ca4f154",
+      "instructionsDecoded": 88,
+      "directNamedCalls": [
+        "_Z12RwStreamReadP8RwStreamPvj@plt",
+        "memcmp@plt"
+      ],
+      "indirectCalls": 0,
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "symbol": "_ZN24CCustomCarEnvMapPipeline25pluginSpecMatStreamReadCBEP8RwStreamiPvii",
+      "bodyBytes": 312,
+      "bodySHA256": "f6ae39bc7b6428bf3a7335c641fb83c31d260e6556e74e0584dea1b7ae06260e",
+      "instructionsDecoded": 78,
+      "directNamedCalls": [
+        "_Z12RwStreamReadP8RwStreamPvj@plt",
+        "_ZN22TextureDatabaseRuntime11GetDatabaseEPKc@plt",
+        "_ZN22TextureDatabaseRuntime8RegisterEPS_@plt",
+        "_Z13RwTextureReadPKcS0_@plt",
+        "__stack_chk_fail@plt"
+      ],
+      "indirectCalls": 0,
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "symbol": "_ZN24CCustomCarEnvMapPipeline14RegisterPluginEv",
+      "bodyBytes": 356,
+      "bodySHA256": "7edb3b150a8ea53764d81c6ddfbbccd5ba57b4a39d3ba936d8fd96b53c27bf37",
+      "instructionsDecoded": 89,
+      "directNamedCalls": [
+        "_Z24RpMaterialRegisterPluginijPFPvS_iiES1_PFS_S_PKviiE@plt",
+        "_Z30RpMaterialRegisterPluginStreamjPFP8RwStreamS0_iPviiEPFS0_S0_iPKviiEPFiS5_iiE@plt",
+        "_Z22RpAtomicRegisterPluginijPFPvS_iiES1_PFS_S_PKviiE@plt",
+        "_Z24RpMaterialRegisterPluginijPFPvS_iiES1_PFS_S_PKviiE@plt",
+        "_Z30RpMaterialRegisterPluginStreamjPFP8RwStreamS0_iPviiEPFS0_S0_iPKviiEPFiS5_iiE@plt"
+      ],
+      "indirectCalls": 0,
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    }
+  ],
+  "totalFunctionBytesDisassembled": 1020,
+  "limits": [
+    "Only three arm64 functions observed statically; no native callback, Game, plugin, VM, emulator or GPU executed.",
+    "Named calls in an existing callback body do not establish callback registration or actual invocation in a loaded scene.",
+    "RegisterPlugin body calling registration APIs does not establish that startup reached it or that a particular plugin ID/handler was registered.",
+    "RwTextureRead/GetDatabase/Register call names are consumer-interface witnesses only; bank lookup/order/pixels are not studied here.",
+    "No float-field unit interpretation, PBR parameter mapping, selected shader, VBO binding, or physical runtime result claimed.",
+    "Raw disassembly, source addresses, numeric operands and binary bytes are not exported."
+  ]
+}

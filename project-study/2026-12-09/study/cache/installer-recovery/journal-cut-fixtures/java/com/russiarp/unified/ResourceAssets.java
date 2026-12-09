@@ -1,0 +1,1 @@
+package com.russiarp.unified; import org.json.JSONObject; public class ResourceAssets {public static JSONObject step(JSONObject j){throw new AssertionError("recipe forbidden");}public static long packSize(JSONObject j){throw new AssertionError("recipe forbidden");}}

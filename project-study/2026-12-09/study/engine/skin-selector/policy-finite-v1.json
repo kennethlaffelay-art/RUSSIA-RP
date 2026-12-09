@@ -1,0 +1,684 @@
+{
+  "schema": "rrp-skin-policy-finite-v1",
+  "createdUTC": "2026-12-09T03:25:29.892015+00:00",
+  "status": "passed",
+  "scriptSHA256": "274163328213d30b0690a1351c7353381b1c0288ab3e6912ae4625514b02ebd8",
+  "VMSourceSHA256": "93d70957f860281273f71007093fc7e9648271f75b1688b6392fcd7b45f47133",
+  "scope": {
+    "VMBytesPerABI": 67108864,
+    "syntheticGeometrySkinAndWeights": true,
+    "actualNativeLeafInstructions": true,
+    "actualMeshShaderFlagsOrDrawSelectionProven": false,
+    "AndroidOrGameProcess": false,
+    "GLDriverOrShaderExecution": false,
+    "runtimeHooks": false
+  },
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "thresholdFloat32": 0.07000000029802322,
+      "thresholdBits": "0x3d8f5c29",
+      "thresholdDataVA": "0x710ae8",
+      "syntheticLayout": {
+        "geometryPluginOffset": 128,
+        "geometryVertexCountOffset": 28,
+        "skinPreciseEligibilityWordOffset": 24,
+        "skinWeightsPointerOffset": 40
+      },
+      "undefinedExternalEntryHits": [],
+      "cases": [
+        {
+          "function": "UseSkinning",
+          "case": "no-skin",
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "UseSkinning",
+          "case": "32-of-32-on",
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "UseSkinning",
+          "case": "33-of-32-on",
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "UseSkinning",
+          "case": "32-of-64-on",
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "UseSkinning",
+          "case": "32-of-32-off",
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "zero",
+          "vertices": 0,
+          "maxFourthWeight": null,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "below-literal",
+          "vertices": 0,
+          "maxFourthWeight": null,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "at-literal",
+          "vertices": 0,
+          "maxFourthWeight": null,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "above-literal",
+          "vertices": 0,
+          "maxFourthWeight": null,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "fourth-0.22865",
+          "vertices": 0,
+          "maxFourthWeight": null,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "zero",
+          "vertices": 1,
+          "maxFourthWeight": 0.0,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "below-literal",
+          "vertices": 1,
+          "maxFourthWeight": 0.06999999284744263,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "at-literal",
+          "vertices": 1,
+          "maxFourthWeight": 0.07000000029802322,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "above-literal",
+          "vertices": 1,
+          "maxFourthWeight": 0.07000000774860382,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "fourth-0.22865",
+          "vertices": 1,
+          "maxFourthWeight": 0.22865,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "zero",
+          "vertices": 7,
+          "maxFourthWeight": 0.0,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "below-literal",
+          "vertices": 7,
+          "maxFourthWeight": 0.06999999284744263,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "at-literal",
+          "vertices": 7,
+          "maxFourthWeight": 0.07000000029802322,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "above-literal",
+          "vertices": 7,
+          "maxFourthWeight": 0.07000000774860382,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "fourth-0.22865",
+          "vertices": 7,
+          "maxFourthWeight": 0.22865,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "zero",
+          "vertices": 8,
+          "maxFourthWeight": 0.0,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "below-literal",
+          "vertices": 8,
+          "maxFourthWeight": 0.06999999284744263,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "at-literal",
+          "vertices": 8,
+          "maxFourthWeight": 0.07000000029802322,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "above-literal",
+          "vertices": 8,
+          "maxFourthWeight": 0.07000000774860382,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "fourth-0.22865",
+          "vertices": 8,
+          "maxFourthWeight": 0.22865,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "zero",
+          "vertices": 9,
+          "maxFourthWeight": 0.0,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "below-literal",
+          "vertices": 9,
+          "maxFourthWeight": 0.06999999284744263,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "at-literal",
+          "vertices": 9,
+          "maxFourthWeight": 0.07000000029802322,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "above-literal",
+          "vertices": 9,
+          "maxFourthWeight": 0.07000000774860382,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "fourth-0.22865",
+          "vertices": 9,
+          "maxFourthWeight": 0.22865,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "zero",
+          "vertices": 16,
+          "maxFourthWeight": 0.0,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "below-literal",
+          "vertices": 16,
+          "maxFourthWeight": 0.06999999284744263,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "at-literal",
+          "vertices": 16,
+          "maxFourthWeight": 0.07000000029802322,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "above-literal",
+          "vertices": 16,
+          "maxFourthWeight": 0.07000000774860382,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "fourth-0.22865",
+          "vertices": 16,
+          "maxFourthWeight": 0.22865,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "zero",
+          "vertices": 17,
+          "maxFourthWeight": 0.0,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "below-literal",
+          "vertices": 17,
+          "maxFourthWeight": 0.06999999284744263,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "at-literal",
+          "vertices": 17,
+          "maxFourthWeight": 0.07000000029802322,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "above-literal",
+          "vertices": 17,
+          "maxFourthWeight": 0.07000000774860382,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "fourth-0.22865",
+          "vertices": 17,
+          "maxFourthWeight": 0.22865,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "eligibility-word-3",
+          "actual": false,
+          "passed": true
+        }
+      ],
+      "caseCount": 41,
+      "passed": true
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "thresholdFloat32": 0.07000000029802322,
+      "thresholdBits": "0x3d8f5c29",
+      "thresholdDataVA": "0x21f928",
+      "syntheticLayout": {
+        "geometryPluginOffset": 128,
+        "geometryVertexCountOffset": 20,
+        "skinPreciseEligibilityWordOffset": 16,
+        "skinWeightsPointerOffset": 24
+      },
+      "undefinedExternalEntryHits": [],
+      "cases": [
+        {
+          "function": "UseSkinning",
+          "case": "no-skin",
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "UseSkinning",
+          "case": "32-of-32-on",
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "UseSkinning",
+          "case": "33-of-32-on",
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "UseSkinning",
+          "case": "32-of-64-on",
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "UseSkinning",
+          "case": "32-of-32-off",
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "zero",
+          "vertices": 0,
+          "maxFourthWeight": null,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "below-literal",
+          "vertices": 0,
+          "maxFourthWeight": null,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "at-literal",
+          "vertices": 0,
+          "maxFourthWeight": null,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "above-literal",
+          "vertices": 0,
+          "maxFourthWeight": null,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "fourth-0.22865",
+          "vertices": 0,
+          "maxFourthWeight": null,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "zero",
+          "vertices": 1,
+          "maxFourthWeight": 0.0,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "below-literal",
+          "vertices": 1,
+          "maxFourthWeight": 0.06999999284744263,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "at-literal",
+          "vertices": 1,
+          "maxFourthWeight": 0.07000000029802322,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "above-literal",
+          "vertices": 1,
+          "maxFourthWeight": 0.07000000774860382,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "fourth-0.22865",
+          "vertices": 1,
+          "maxFourthWeight": 0.22865,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "zero",
+          "vertices": 7,
+          "maxFourthWeight": 0.0,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "below-literal",
+          "vertices": 7,
+          "maxFourthWeight": 0.06999999284744263,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "at-literal",
+          "vertices": 7,
+          "maxFourthWeight": 0.07000000029802322,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "above-literal",
+          "vertices": 7,
+          "maxFourthWeight": 0.07000000774860382,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "fourth-0.22865",
+          "vertices": 7,
+          "maxFourthWeight": 0.22865,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "zero",
+          "vertices": 8,
+          "maxFourthWeight": 0.0,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "below-literal",
+          "vertices": 8,
+          "maxFourthWeight": 0.06999999284744263,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "at-literal",
+          "vertices": 8,
+          "maxFourthWeight": 0.07000000029802322,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "above-literal",
+          "vertices": 8,
+          "maxFourthWeight": 0.07000000774860382,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "fourth-0.22865",
+          "vertices": 8,
+          "maxFourthWeight": 0.22865,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "zero",
+          "vertices": 9,
+          "maxFourthWeight": 0.0,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "below-literal",
+          "vertices": 9,
+          "maxFourthWeight": 0.06999999284744263,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "at-literal",
+          "vertices": 9,
+          "maxFourthWeight": 0.07000000029802322,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "above-literal",
+          "vertices": 9,
+          "maxFourthWeight": 0.07000000774860382,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "fourth-0.22865",
+          "vertices": 9,
+          "maxFourthWeight": 0.22865,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "zero",
+          "vertices": 16,
+          "maxFourthWeight": 0.0,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "below-literal",
+          "vertices": 16,
+          "maxFourthWeight": 0.06999999284744263,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "at-literal",
+          "vertices": 16,
+          "maxFourthWeight": 0.07000000029802322,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "above-literal",
+          "vertices": 16,
+          "maxFourthWeight": 0.07000000774860382,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "fourth-0.22865",
+          "vertices": 16,
+          "maxFourthWeight": 0.22865,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "zero",
+          "vertices": 17,
+          "maxFourthWeight": 0.0,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "below-literal",
+          "vertices": 17,
+          "maxFourthWeight": 0.06999999284744263,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "at-literal",
+          "vertices": 17,
+          "maxFourthWeight": 0.07000000029802322,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "above-literal",
+          "vertices": 17,
+          "maxFourthWeight": 0.07000000774860382,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "fourth-0.22865",
+          "vertices": 17,
+          "maxFourthWeight": 0.22865,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "function": "NeedsPreciseSkin",
+          "case": "eligibility-word-3",
+          "actual": false,
+          "passed": true
+        }
+      ],
+      "caseCount": 41,
+      "passed": true
+    }
+  }
+}

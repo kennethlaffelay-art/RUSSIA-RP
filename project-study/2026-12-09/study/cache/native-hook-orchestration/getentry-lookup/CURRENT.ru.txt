@@ -1,0 +1,95 @@
+ПРАВИЛО РАЗРЕШЕНИЯ ИМЁН ТЕКСТУР: INSTANCE, REGISTRY, ALIAS И PARENT
+2026-12-09. Append-only дополнение к запечатанному hook orchestration.
+
+В точном оригинальном Game из APK 2.4.3 поиск имени внутри одного банка и выбор
+банка из registered array — разные операции. В обеих ABI ограниченные CPU VM
+подтвердили поведение на валидных synthetic hash tables. Настоящие банковые файлы,
+материалы, текстуры, GPU, Android и hooks в этих проверках не загружались.
+
+1. Instance GetEntry
+
+Game TextureDatabaseRuntime::GetEntry(this, name, bool&) работает внутри банка,
+на который указывает this. Он ищет по native HashString и таблице bucket bounds,
+возвращает внутренний entry index либо -1. Этот индекс не является model ID сервера
+и не объявляется номером строки внешнего TXT.
+
+В проверенных случаях entry flag bit1 добавляет 1 к bool-output через OR с прежним
+значением, а flag bit2 перенаправляет поиск на alias name внутри того же банка.
+Проверен один валидный переход chrome → envmap. Политика циклических aliases,
+повреждённых таблиц и произвольных hash collisions не исследовалась. Проверенные
+chrome и Chrome дают разные native hashes, поэтому этот конкретный lookup
+не выполняет case folding. Это не отрицание возможного изменения имён парсером
+или другими вызывающими частями вне этого scope.
+
+Подтверждённый MP GetEntry replacement добавляет только null-this guard: при null
+возвращает -1, иначе передаёт исходные три аргумента через original function pointer.
+Он сам не определяет порядок банков. Реальный trampoline и установленный hook
+на телефоне здесь не наблюдались.
+
+2. Game GetTexture и registered array
+
+При пустом curParentName / без запроса parent pass оригинальный Game GetTexture
+проходит registered[] от индекса 0 до count-1 и сохраняет ПОСЛЕДНИЙ успешный match.
+После прохода вызывает GetRWTexture только для выбранного bank/entry. В finite
+fixture, где GetRWTexture этого последнего bank возвращал null, функция вернула
+null; ранний matching bank повторно не загружался как fallback.
+
+Это доказанный алгоритм по уже сформированному registered array. Это не готовое
+утверждение о приоритете loader_car, loader_skin, txd или другого current bank:
+фактический registry наших объектов, порядок регистрации/удаления и interposition
+символа registered на телефоне неизвестны. Текстовый порядок в CFG и порядок
+объектов в loaded array нельзя автоматически приравнять к registered order.
+
+3. Отдельный parent pass
+
+Если у любого найденного base entry был flag bit1 и curParentName непустой, после
+обычного прохода выполняется поиск имени по шаблону "%s_%s": например chrome_parent.
+Этот второй проход снова сохраняет последний успешный match. Найденный parent
+variant может переопределить base-name result даже в банке, который стоял раньше
+последнего base-name банка. Если parent variant не найден, сохраняется прежний
+base-name result. При пустом curParentName второй проход не выполняется.
+
+Поэтому правило «последний банк всегда выигрывает» корректно только с указанием
+прохода и зарегистрированного массива. Actual metadata flags и curParentName
+нужны для решения о конкретной texture reference. Нельзя вывести их значения
+из одного имени chrome или наличия записи в TXT.
+
+4. Register и Unregister
+
+Точный Game Register добавляет ранее отсутствующий bank pointer в конец массива.
+Повторная регистрация того же exact pointer не меняет порядок и не повышает
+приоритет. Unregister убирает exact pointer, сохраняя порядок остальных;
+ненайденный pointer ничего не меняет. Повторный Register после удаления добавляет
+объект в конец. Проверена и initial capacity growth через bounded allocator.
+Это процедура структуры данных в VM, а не указание менять текущий runtime.
+
+При будущей адаптации override-bank нельзя предполагать, что повторный Register
+уже зарегистрированного объекта обновит его приоритет. Решения о lifetime и
+снятии регистрации требуют отдельной проверки владения объектом и references.
+
+Что это означает для MatFX и донорских ресурсов
+
+Наличие nested texture name в target-pinned TXT доказывает только наличие имени
+в этом каталоге. Успешный lookup требует правильного зарегистрированного объекта,
+нужного порядка и прохода, соответствующих hash/alias/parent metadata, а затем
+успешного GetRWTexture. Этот scope останавливается на GetRWTexture boundary.
+Следовательно, фактическое разрешение chrome/envmap/vehicleenvmap128/xvehicleenv128
+и vehiclespecdot64 в current scene остаётся UNKNOWN. Никакого MatFX pixel result
+или текущей ошибки ресурсов из этих fixtures не выводится.
+
+Проверки и воспроизводимость
+
+На каждую ABI: 12 valid GetTexture fixtures, 8 registry operations,
+5 direct instance GetEntry fixtures, 2 MP delegate fixtures. Итого 27 на ABI.
+Game HashString инструкции выполнялись; strlen, snprintf, allocator и memory
+operations заданы ограниченными прозрачными моделями. ARM32 divmod отмечен
+явной арифметической моделью ARM EABI. GetRWTexture только записывает аргументы
+и выдаёт controlled pointer/null; загрузка реальной текстуры не происходит.
+Динамическая межбиблиотечная привязка моделируется как original Game self bindings.
+
+Canonical: proof-v2.json + entry-delegate-proof-v1.json + два lookup ABI parts v2.
+Исторический lookup-arm64-v8a-v1.json — частичный первый A64 проход; после него
+ARM32 остановился из-за отсутствовавшей bounded memclr модели. JSON-смысл этого
+A64 partial совпадает с canonical v2; различие байтов — CRLF/LF. V1 не является
+успешным отчётом по обеим ABI. Никакие production/SDK/cache/ELF файлы не менялись.
+curated.json закрепляет SHA и явно сохраняет это происхождение.

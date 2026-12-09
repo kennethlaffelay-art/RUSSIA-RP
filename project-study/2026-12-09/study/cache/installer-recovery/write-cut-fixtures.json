@@ -1,0 +1,87 @@
+{
+  "schema": "rrp-owned-backend-write-cut-host-fixtures-v1",
+  "createdUTC": "2026-12-09T03:18:58.090634+00:00",
+  "passed": true,
+  "sourceClassfiles": [
+    {
+      "path": "work/engine-upgrade-20261208/assets/client-patch/classes/com/russiarp/unified/BackendBridge.class",
+      "bytes": 23999,
+      "sha256": "46d2df288ef3e2b1ea6a2d850ef9f0acc40b006118b3bc9c4c0c77ebd163bb7d"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/client-patch/classes/com/russiarp/unified/BackendBridge$LimitedInputStream.class",
+      "bytes": 911,
+      "sha256": "cd5c074a177cdfad138861a08b031ce0dc7c0533cf1baa1cc5cfc2f85417b4df"
+    },
+    {
+      "path": "work/engine-upgrade-20261208/assets/client-patch/classes/com/russiarp/unified/CacheGate$Progress.class",
+      "bytes": 254,
+      "sha256": "19e75fc345e5197c5ada40c4a4ce583f417b9edee6d0f918da9111660c539f7d"
+    }
+  ],
+  "driver": {
+    "path": "work/project-study-20261209/study/cache/installer-recovery/WriteCutProbe.java",
+    "bytes": 7702,
+    "sha256": "763018b1228480ec831a84df84e31aca9e6020495d0c967cb7e46d2bbcac5952"
+  },
+  "jsonJar": {
+    "path": "work/unified-launch-20261206/cache/java-qa/json-20240303.jar",
+    "bytes": 78332,
+    "sha256": "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+  },
+  "runner": {
+    "path": "work/project-study-20261209/study/cache/installer-recovery/probe_write_cuts.py",
+    "bytes": 5465,
+    "sha256": "86da039437b18d5355aa965180c78e26bf2a04ca09407cf0afc5319ce54b38b9"
+  },
+  "actualMethod": "BackendBridge.writeVerified(InputStream,File,long,String), existing pinned production classfile",
+  "ordinaryCases": [
+    {
+      "name": "verified success replaces previous staged target",
+      "passed": true
+    },
+    {
+      "name": "stream IOException preserves previous target and removes part",
+      "passed": true
+    },
+    {
+      "name": "short EOF preserves previous target and removes part",
+      "passed": true
+    },
+    {
+      "name": "oversize stream preserves previous target and removes part",
+      "passed": true
+    },
+    {
+      "name": "digest mismatch preserves previous target and removes part",
+      "passed": true
+    },
+    {
+      "name": "preexisting interrupt preserves target and interrupt flag",
+      "passed": true
+    },
+    {
+      "name": "mid-stream interrupt preserves target and interrupt flag",
+      "passed": true
+    }
+  ],
+  "abruptProcessCase": {
+    "passed": true,
+    "onlyOwnChildKilled": true,
+    "priorTargetPreserved": true,
+    "orphanTemporaryBytes": 4,
+    "orphanTemporarySHA256": "800064c5aa8e7c1bb96a01cd94ca553a4981d2f3baf9e53bcf462234a97f175e",
+    "finallyExecuted": false
+  },
+  "totalCases": 8,
+  "actualAndroidExecuted": false,
+  "networkUsed": false,
+  "GameStarted": false,
+  "externalRMLTOrPhoneWakeTouched": false,
+  "limits": [
+    "Host JVM and Windows filesystem; Android types are inert resolution stubs, no methods called.",
+    "Only the byte-stream write helper executes; no CacheGate.prepare/recovery, stock HTTP/Range, materialize or launch call.",
+    "Killed JVM tests process death while blocking on an owned stream; not sudden power loss, FUSE durability or Android lifecycle.",
+    "The4-byte orphan is retained for review; this fixture does not establish automatic cleanup/resume of orphan parts."
+  ]
+}

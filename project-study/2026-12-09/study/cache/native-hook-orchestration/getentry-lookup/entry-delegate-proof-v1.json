@@ -1,0 +1,551 @@
+{
+  "schema": "rrp-native-per-bank-entry-and-MP-delegate-v1",
+  "createdUTC": "2026-12-09T03:22:39.724918+00:00",
+  "status": "passed",
+  "AndroidHooksOrRealBankOrGLExecuted": false,
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "MPSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+      "directGameEntryCases": [
+        {
+          "phase": "per-bank-GetEntry",
+          "events": [
+            {
+              "boundary": "Actual-Game-GetEntry-entry",
+              "bankPointer": "0x6000000",
+              "name": "chrome"
+            },
+            {
+              "boundary": "Actual-Game-HashString-entry",
+              "input": "chrome"
+            }
+          ],
+          "returnValue": 0,
+          "stopped": "Sentinel return",
+          "fixture": "plain-hit",
+          "inputEntries": [
+            [
+              "chrome",
+              0,
+              null
+            ]
+          ],
+          "query": "chrome",
+          "initialOutputBool": 0,
+          "finalOutputBool": 0,
+          "expectedEntryIndex": 0
+        },
+        {
+          "phase": "per-bank-GetEntry",
+          "events": [
+            {
+              "boundary": "Actual-Game-GetEntry-entry",
+              "bankPointer": "0x6000000",
+              "name": "chrome"
+            },
+            {
+              "boundary": "Actual-Game-HashString-entry",
+              "input": "chrome"
+            }
+          ],
+          "returnValue": 4294967295,
+          "stopped": "Sentinel return",
+          "fixture": "plain-miss",
+          "inputEntries": [
+            [
+              "envmap",
+              0,
+              null
+            ]
+          ],
+          "query": "chrome",
+          "initialOutputBool": 0,
+          "finalOutputBool": 0,
+          "expectedEntryIndex": -1
+        },
+        {
+          "phase": "per-bank-GetEntry",
+          "events": [
+            {
+              "boundary": "Actual-Game-GetEntry-entry",
+              "bankPointer": "0x6000000",
+              "name": "chrome"
+            },
+            {
+              "boundary": "Actual-Game-HashString-entry",
+              "input": "chrome"
+            },
+            {
+              "boundary": "Actual-Game-HashString-entry",
+              "input": "envmap"
+            }
+          ],
+          "returnValue": 1,
+          "stopped": "Sentinel return",
+          "fixture": "alias-hit",
+          "inputEntries": [
+            [
+              "chrome",
+              4,
+              "envmap"
+            ],
+            [
+              "envmap",
+              0,
+              null
+            ]
+          ],
+          "query": "chrome",
+          "initialOutputBool": 0,
+          "finalOutputBool": 0,
+          "expectedEntryIndex": 1
+        },
+        {
+          "phase": "per-bank-GetEntry",
+          "events": [
+            {
+              "boundary": "Actual-Game-GetEntry-entry",
+              "bankPointer": "0x6000000",
+              "name": "chrome"
+            },
+            {
+              "boundary": "Actual-Game-HashString-entry",
+              "input": "chrome"
+            }
+          ],
+          "returnValue": 0,
+          "stopped": "Sentinel return",
+          "fixture": "flag-bit1-updates-output",
+          "inputEntries": [
+            [
+              "chrome",
+              2,
+              null
+            ]
+          ],
+          "query": "chrome",
+          "initialOutputBool": 0,
+          "finalOutputBool": 1,
+          "expectedEntryIndex": 0
+        },
+        {
+          "phase": "per-bank-GetEntry",
+          "events": [
+            {
+              "boundary": "Actual-Game-GetEntry-entry",
+              "bankPointer": "0x6000000",
+              "name": "chrome"
+            },
+            {
+              "boundary": "Actual-Game-HashString-entry",
+              "input": "chrome"
+            }
+          ],
+          "returnValue": 0,
+          "stopped": "Sentinel return",
+          "fixture": "preexisting-output-retained",
+          "inputEntries": [
+            [
+              "chrome",
+              0,
+              null
+            ]
+          ],
+          "query": "chrome",
+          "initialOutputBool": 1,
+          "finalOutputBool": 1,
+          "expectedEntryIndex": 0
+        }
+      ],
+      "MPDelegateCases": [
+        {
+          "phase": "GetEntry-replacement",
+          "events": [],
+          "returnValue": 4294967295,
+          "stopped": "Sentinel return",
+          "fixture": "null-this-return-minus1",
+          "outputBool": 0
+        },
+        {
+          "phase": "GetEntry-replacement",
+          "events": [
+            {
+              "boundary": "Original-GetEntry-trampoline-recording-stub",
+              "arguments": [
+                100794368,
+                100663296,
+                100728832
+              ]
+            }
+          ],
+          "returnValue": 17,
+          "stopped": "Sentinel return",
+          "fixture": "valid-this-delegates",
+          "outputBool": 1
+        }
+      ],
+      "MPReplacementStatic": {
+        "sha256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+        "motionBlurRelocations": [],
+        "functions": {
+          "_Z38CTextureDatabaseRuntime__GetEntry_hookmPKcPb": {
+            "name": "_Z38CTextureDatabaseRuntime__GetEntry_hookmPKcPb",
+            "address": 1950604,
+            "size": 28,
+            "type": 2,
+            "section": 14,
+            "disassembly": [
+              {
+                "address": "0x1dc38c",
+                "op": "cbz",
+                "args": "x0, #0x1dc3a0"
+              },
+              {
+                "address": "0x1dc390",
+                "op": "adrp",
+                "args": "x8, #0x3a6000"
+              },
+              {
+                "address": "0x1dc394",
+                "op": "ldr",
+                "args": "x8, [x8, #0x628]"
+              },
+              {
+                "address": "0x1dc398",
+                "op": "ldr",
+                "args": "x3, [x8]"
+              },
+              {
+                "address": "0x1dc39c",
+                "op": "br",
+                "args": "x3"
+              },
+              {
+                "address": "0x1dc3a0",
+                "op": "mov",
+                "args": "w0, #-1"
+              },
+              {
+                "address": "0x1dc3a4",
+                "op": "ret",
+                "args": ""
+              }
+            ],
+            "calls": []
+          }
+        }
+      }
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "MPSHA256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907",
+      "directGameEntryCases": [
+        {
+          "phase": "per-bank-GetEntry",
+          "events": [
+            {
+              "boundary": "Actual-Game-GetEntry-entry",
+              "bankPointer": "0x6000000",
+              "name": "chrome"
+            },
+            {
+              "boundary": "Actual-Game-HashString-entry",
+              "input": "chrome"
+            },
+            {
+              "boundary": "Transparent-ARM-EABI-uint-divmod-model",
+              "numerator": 4127022369,
+              "denominator": 1,
+              "quotient": 4127022369,
+              "remainder": 0
+            }
+          ],
+          "returnValue": 0,
+          "stopped": "Sentinel return",
+          "fixture": "plain-hit",
+          "inputEntries": [
+            [
+              "chrome",
+              0,
+              null
+            ]
+          ],
+          "query": "chrome",
+          "initialOutputBool": 0,
+          "finalOutputBool": 0,
+          "expectedEntryIndex": 0
+        },
+        {
+          "phase": "per-bank-GetEntry",
+          "events": [
+            {
+              "boundary": "Actual-Game-GetEntry-entry",
+              "bankPointer": "0x6000000",
+              "name": "chrome"
+            },
+            {
+              "boundary": "Actual-Game-HashString-entry",
+              "input": "chrome"
+            },
+            {
+              "boundary": "Transparent-ARM-EABI-uint-divmod-model",
+              "numerator": 4127022369,
+              "denominator": 1,
+              "quotient": 4127022369,
+              "remainder": 0
+            }
+          ],
+          "returnValue": 4294967295,
+          "stopped": "Sentinel return",
+          "fixture": "plain-miss",
+          "inputEntries": [
+            [
+              "envmap",
+              0,
+              null
+            ]
+          ],
+          "query": "chrome",
+          "initialOutputBool": 0,
+          "finalOutputBool": 0,
+          "expectedEntryIndex": -1
+        },
+        {
+          "phase": "per-bank-GetEntry",
+          "events": [
+            {
+              "boundary": "Actual-Game-GetEntry-entry",
+              "bankPointer": "0x6000000",
+              "name": "chrome"
+            },
+            {
+              "boundary": "Actual-Game-HashString-entry",
+              "input": "chrome"
+            },
+            {
+              "boundary": "Transparent-ARM-EABI-uint-divmod-model",
+              "numerator": 4127022369,
+              "denominator": 1,
+              "quotient": 4127022369,
+              "remainder": 0
+            },
+            {
+              "boundary": "Actual-Game-HashString-entry",
+              "input": "envmap"
+            },
+            {
+              "boundary": "Transparent-ARM-EABI-uint-divmod-model",
+              "numerator": 4215222601,
+              "denominator": 1,
+              "quotient": 4215222601,
+              "remainder": 0
+            }
+          ],
+          "returnValue": 1,
+          "stopped": "Sentinel return",
+          "fixture": "alias-hit",
+          "inputEntries": [
+            [
+              "chrome",
+              4,
+              "envmap"
+            ],
+            [
+              "envmap",
+              0,
+              null
+            ]
+          ],
+          "query": "chrome",
+          "initialOutputBool": 0,
+          "finalOutputBool": 0,
+          "expectedEntryIndex": 1
+        },
+        {
+          "phase": "per-bank-GetEntry",
+          "events": [
+            {
+              "boundary": "Actual-Game-GetEntry-entry",
+              "bankPointer": "0x6000000",
+              "name": "chrome"
+            },
+            {
+              "boundary": "Actual-Game-HashString-entry",
+              "input": "chrome"
+            },
+            {
+              "boundary": "Transparent-ARM-EABI-uint-divmod-model",
+              "numerator": 4127022369,
+              "denominator": 1,
+              "quotient": 4127022369,
+              "remainder": 0
+            }
+          ],
+          "returnValue": 0,
+          "stopped": "Sentinel return",
+          "fixture": "flag-bit1-updates-output",
+          "inputEntries": [
+            [
+              "chrome",
+              2,
+              null
+            ]
+          ],
+          "query": "chrome",
+          "initialOutputBool": 0,
+          "finalOutputBool": 1,
+          "expectedEntryIndex": 0
+        },
+        {
+          "phase": "per-bank-GetEntry",
+          "events": [
+            {
+              "boundary": "Actual-Game-GetEntry-entry",
+              "bankPointer": "0x6000000",
+              "name": "chrome"
+            },
+            {
+              "boundary": "Actual-Game-HashString-entry",
+              "input": "chrome"
+            },
+            {
+              "boundary": "Transparent-ARM-EABI-uint-divmod-model",
+              "numerator": 4127022369,
+              "denominator": 1,
+              "quotient": 4127022369,
+              "remainder": 0
+            }
+          ],
+          "returnValue": 0,
+          "stopped": "Sentinel return",
+          "fixture": "preexisting-output-retained",
+          "inputEntries": [
+            [
+              "chrome",
+              0,
+              null
+            ]
+          ],
+          "query": "chrome",
+          "initialOutputBool": 1,
+          "finalOutputBool": 1,
+          "expectedEntryIndex": 0
+        }
+      ],
+      "MPDelegateCases": [
+        {
+          "phase": "GetEntry-replacement",
+          "events": [],
+          "returnValue": 4294967295,
+          "stopped": "Sentinel return",
+          "fixture": "null-this-return-minus1",
+          "outputBool": 0
+        },
+        {
+          "phase": "GetEntry-replacement",
+          "events": [
+            {
+              "boundary": "Original-GetEntry-trampoline-recording-stub",
+              "arguments": [
+                100794368,
+                100663296,
+                100728832
+              ]
+            }
+          ],
+          "returnValue": 17,
+          "stopped": "Sentinel return",
+          "fixture": "valid-this-delegates",
+          "outputBool": 1
+        }
+      ],
+      "MPReplacementStatic": {
+        "sha256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907",
+        "motionBlurRelocations": [],
+        "functions": {
+          "_Z38CTextureDatabaseRuntime__GetEntry_hookjPKcPb": {
+            "name": "_Z38CTextureDatabaseRuntime__GetEntry_hookjPKcPb",
+            "address": 1334853,
+            "size": 24,
+            "type": 2,
+            "section": 14,
+            "disassembly": [
+              {
+                "address": "0x145e44",
+                "op": "cmp",
+                "args": "r0, #0"
+              },
+              {
+                "address": "0x145e46",
+                "op": "itt",
+                "args": "eq"
+              },
+              {
+                "address": "0x145e48",
+                "op": "moveq.w",
+                "args": "r0, #-1"
+              },
+              {
+                "address": "0x145e4c",
+                "op": "bxeq",
+                "args": "lr"
+              },
+              {
+                "address": "0x145e4e",
+                "op": "ldr",
+                "args": "r3, [pc, #8]"
+              },
+              {
+                "address": "0x145e50",
+                "op": "add",
+                "args": "r3, pc"
+              },
+              {
+                "address": "0x145e52",
+                "op": "ldr",
+                "args": "r3, [r3]"
+              },
+              {
+                "address": "0x145e54",
+                "op": "ldr",
+                "args": "r3, [r3]"
+              },
+              {
+                "address": "0x145e56",
+                "op": "bx",
+                "args": "r3"
+              },
+              {
+                "address": "0x145e58",
+                "op": "ble",
+                "args": "#0x145ea4"
+              },
+              {
+                "address": "0x145e5a",
+                "op": "movs",
+                "args": "r4, r2"
+              }
+            ],
+            "calls": []
+          }
+        }
+      }
+    }
+  },
+  "limits": [
+    "Actual per-bank Game GetEntry is distinct from Game GetTexture registered-array selection; no real bank is parsed or texture loaded.",
+    "MP replacement only guards null this and delegates unchanged arguments through the controlled original-function pointer. The real ShadowHook trampoline address, installation and invocation are not observed.",
+    "Per-bank hash/alias fixtures use the same explicit arithmetic/string models as probe_lookup.py; no alias-cycle or malformed-table behavior is tested."
+  ],
+  "dependencies": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-hook-orchestration/getentry-lookup/probe_entry_delegate.py",
+      "sha256": "a4654acc992a488d36716f79d6377202b24d8024ff7e48bc165663bce366c918"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-hook-orchestration/getentry-lookup/probe_lookup.py",
+      "sha256": "1ab54b925ceddb9e88d0610661d50096dc0f83fe028f572ed489c3b0c94a9918"
+    }
+  ]
+}

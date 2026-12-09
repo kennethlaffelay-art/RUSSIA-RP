@@ -1,0 +1,52 @@
+{
+  "schema": "rrp-native-bank-lookup-order-finite-v2",
+  "createdUTC": "2026-12-09T03:20:34.217173+00:00",
+  "status": "passed",
+  "AndroidGameOrRealBankOrGLExecuted": false,
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "lookupCases": 12,
+      "registryOperationCases": 8,
+      "report": {
+        "path": "work/project-study-20261209/study/cache/native-hook-orchestration/getentry-lookup/lookup-arm64-v8a-v2.json",
+        "bytes": 69053,
+        "sha256": "dcff59cc1e1f2b47774fa9e9d54b05c28eee614582c6f534fc5cc56f5d1eb5d2"
+      }
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "lookupCases": 12,
+      "registryOperationCases": 8,
+      "report": {
+        "path": "work/project-study-20261209/study/cache/native-hook-orchestration/getentry-lookup/lookup-armeabi-v7a-v2.json",
+        "bytes": 81944,
+        "sha256": "474615fa023efe9576b5864be03987bc00ec37b715a378cdc85f6cca21c82eb2"
+      }
+    }
+  },
+  "findings": [
+    "Under original Game self bindings and a controlled valid registered array, GetTexture scans all banks in increasing array order and retains the last successful entry lookup. It invokes GetRWTexture only for that selected bank.",
+    "A null GetRWTexture result from the selected last match does not cause this function to load an earlier matching bank.",
+    "An entry flag bit1 seen in any matching base entry, together with nonempty curParentName, enables a second search for name_parent. A match in that second pass overrides the retained base-name result, again retaining the last successful variant match.",
+    "Register appends a previously absent exact bank pointer; registering the same pointer is a no-op and does not promote it. Unregister removes an exact pointer and preserves the remaining order.",
+    "The tested native hash lookup is case-sensitive and supports the tested one-hop alias flag bit2. These are numeric hash table fixtures, not proof of actual material lookup or every name/collision policy."
+  ],
+  "limits": [
+    "Synthetic valid bank hash tables and registry pointers; actual phone bank registration order, current namespace bindings, physical extras and per-entry metadata are not observed.",
+    "GetRWTexture is a recording boundary; no actual texture loading, RLE, raster, queue, GPU or nested MatFX lookup occurs.",
+    "Actual Game HashString instructions execute with bounded strlen; ARM32 uint divmod is an explicitly recorded ARM EABI arithmetic model, snprintf and memory/allocator calls are bounded transparent models.",
+    "Only the listed valid alias/parent/name cases are exercised; alias cycles, malformed tables and all possible flags are not tested.",
+    "The proven order is for the registered array, not the loaded array or CFG textual order. Do not equate loading a bank with registration or successful material resolution."
+  ],
+  "dependencies": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-hook-orchestration/getentry-lookup/probe_lookup.py",
+      "sha256": "1ab54b925ceddb9e88d0610661d50096dc0f83fe028f572ed489c3b0c94a9918"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-hook-orchestration/probe_resolution.py",
+      "sha256": "68cd891caf581568a55bda452090fe5888d0b34c10caa6bf2061b9a56c20034f"
+    }
+  ]
+}

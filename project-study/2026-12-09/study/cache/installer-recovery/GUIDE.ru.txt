@@ -1,0 +1,259 @@
+Установщик кэша RUSSIA RP 2.4.3 / code 97
+Исследование 9 декабря 2026 года. Production, APK, кэш и разрешения не менялись.
+
+1. Точная версия и источник истины
+
+Текущий CacheGate находится здесь:
+work/engine-upgrade-20261208/assets/client-patch/src/main/java/com/russiarp/unified/CacheGate.java
+SHA256: 25509362747d82f3e839e5fd1c0cb7b76210c33d6dbc59d2443b5e5d4eb6e993.
+Старый одноимённый файл в resource-import не содержит текущий PIN и полный
+current recovery route. Его нельзя брать единственным образцом 2.4.3.
+
+Fresh classes15.dex из APK имеет SHA256
+72e0f1ae335cdac104090bc21e4975cde5f12d084fa84f209fc24c1171a645d7.
+Он побайтно совпал с candidate DEX существующего patch receipt. Этот receipt
+связывает source / compiler snapshot / narrow change: только CacheGate current
+PIN и route восстановления предыдущего resource-каталога; остальные 121 класса
+смали сохранились. В этом проходе APK / DEX не пересобирались.
+
+Текущий PIN:
+9a88fe5a5e0cf2b7e7d9bfe466b789a2f0265cbf7d671a86317e373cd6d9c784.
+Это SHA-256 точных bytes встроенного target-manifest.json, не пароль и не
+самостоятельная криптографическая подпись издателя. Каталог содержит ровно 313
+записей, суммарно 3 754 691 254 bytes целевых файлов. Проверяется schema, count,
+пути, отсутствие LOCAL-файлов, формат hash / size и уникальность без учёта регистра.
+Каждый перечисленный файл затем проверяется по размеру и SHA-256.
+
+Count 313 не означает «все возможные файлы runtime». Он описывает закреплённый
+набор установщика. Изменять только count / PIN недостаточно: нужны согласованные
+target manifest, source plan, рецепты и payload hashes, DEX/source lineage и
+legacy recovery route. Актуальный генератор и frozen build recipe важнее места,
+где случайно лежит Java-файл с тем же именем.
+
+2. Два независимых доступа: Wake и RMLT
+
+Wake — источник через SAF. Launcher просит ACTION_OPEN_DOCUMENT_TREE с READ,
+PERSISTABLE и PREFIX flags; сохраняет только предложенный READ grant и URI
+в preferences. Сам CacheGate использует query / openInputStream, не пишет в Wake.
+Внешняя папка может называться Wake или Weik: решает структура файлов, а не имя.
+Поиск ограничен глубиной 2, 64 directory candidates и 5 000 детьми одной папки.
+Нужны шесть signature paths; затем содержимое каждого импортируемого файла
+принимается только как target либо как точно закреплённая base-версия.
+
+SAF grant не даёт native доступ к произвольному filesystem path. Назначение
+остаётся общим каталогом RMLT и обычными File API. prepareCache проверяет:
+  API >= 30: Environment.isExternalStorageManager();
+  API 26–29: WRITE_EXTERNAL_STORAGE grant.
+Manifest 2.4.3 содержит MANAGE_EXTERNAL_STORAGE, READ / WRITE_EXTERNAL_STORAGE;
+minSdk 26, targetSdk 36. READ_MEDIA_* не заменяют доступ к этому набору файлов.
+requestLegacyExternalStorage не является обходом scoped storage на API >= 30
+при таком targetSdk. onResume обновляет UI разрешения, не запускает установку.
+
+Первичные Android docs различают эти механизмы. SAF также ограничивает выбор
+storage root / Download / Android/data / Android/obb на новых Android. Сохранённый
+URI не гарантирует доступ после перемещения, удаления или отзыва grant.
+MANAGE_EXTERNAL_STORAGE не открывает чужие app-specific Android/data каталоги.
+Наличие разрешения отдельно не доказывает mounted / writable storage и место.
+
+Если sourceTree != null, findWake вызывается до сравнения установленных файлов.
+Поэтому stale / недоступный сохранённый URI может остановить prepare даже при
+имеющемся RMLT. При sourceTree == null работа идёт без SAF и недостающие данные
+могут загружаться из закреплённых источников. В этом исследовании выбор папки,
+grant и файлы телефона не запрашивались и не менялись.
+
+3. Совпадение Java и native root
+
+Settings.<clinit> в actual classes.dex строит GAME_PATH из
+Environment.getExternalStorageDirectory() + "/RMLT/"; word offsets @0073–@0083.
+BackendBridge.cacheRoot читает это поле и canonicalizes File. CacheGate.prepare
+дополнительно требует точное совпадение с absolute / canonical Environment/RMLT.
+Путь не переключается на source Wake и не берётся из одного SAF URI.
+
+Sealed bootstrap study подтверждает другую native границу: NvUtilInit_hook
+записывает /storage/emulated/0/RMLT/ после original NvUtilInit и обновляет
+StorageRootBuffer / g_pszStorage. Это статическая цепь / bounded fixture, при
+допущении успешной установки соответствующего hook, а не observed Game launch.
+
+На обычном primary user 0 ожидается одно назначение. Android docs устанавливают
+отдельное shared storage для разных пользователей. Java Environment gate сам по
+себе не доказывает совпадение с hardcoded native user 0 на work profile, clone,
+secondary user или другой storage topology. Перенос одного GAME_PATH либо выдача
+SAF grant эту native строку не изменяет. Совместимость таких сред здесь не заявлена.
+
+4. Подготовка и повторное использование файлов
+
+prepare — static synchronized; тяжёлая работа запрещена в main Looper.
+Это сериализация внутри одного процесса / class loader, не interprocess file lock.
+
+Последовательность:
+  1. Проверить встроенный каталог / PIN, план bases и canonical root.
+  2. Восстановить известный legacy journal, затем current journal.
+  3. Проверить каждый из 313 installed files; готовые сохранить.
+  4. Для missing / different файлов проверить staged target или pinned base.
+  5. Прочитать подходящий installed base / Wake файл либо догрузить недостающее.
+  6. Проверить все needed staged files по target SHA-256 до активации.
+
+Stage и backup находятся рядом с RMLT:
+  .RMLT-rrp-stage-9a88fe5a5e0c
+  .RMLT-rrp-backup-9a88fe5a5e0c
+Journal находится в app-private filesDir/unified-cache-journal.json.
+Canonical checks удерживают paths в ожидаемых каталогах. На Android rename
+требует права и одинаковый mount point; return value в CacheGate проверяется.
+
+copyChecked пишет соседний .rrp-copy, считает hash / size, выполняет fd.sync,
+принимает только target или pinned stock/base, затем переименовывает в stage.
+Несовпадение Wake приводит к догрузке соответствующего файла, а не изменению Wake.
+Перед копированием и материализацией проверяется свободное место: сумма нужного
+stage, максимальный scratch, archive reserve и запас 64 MiB. Это не фиксированные
+«ещё 3.75 GB для каждого запуска»: уже верные файлы и валидный stage используются.
+Фактические peak storage / производительность телефона здесь не измерялись.
+
+5. Journal prepared → committed и граница rollback
+
+Перед первым изменением root сохраняется journal phase="prepared": только needed
+paths и hadOld. Далее каждый existing root file уходит в backup, stage переезжает
+в root. После этого все 313 root files повторно проходят SHA-256.
+Затем создаются отсутствующие local defaults и применяется graphics profile.
+После успешного шага пишется phase="committed", ready marker, удаляются backup
+files и journal. Если needed пуст, activation journal не создаётся, но итоговая
+проверка и local defaults / graphics / marker всё равно выполняются.
+
+Recover читает ограниченный JSON и ожидаемый manifest PIN. Для незавершённой
+активации идёт по ops в обратном порядке:
+  backup exists → удалить текущую замену при необходимости и вернуть backup;
+  hadOld=false, backup absent, root file exists → удалить только если он точно
+    совпадает с соответствующим target hash / size;
+  hadOld=true, backup absent → уже неизменённый / восстановленный root не трогать.
+Для committed сохраняет новые root files и удаляет оставшиеся backups.
+После recover prepare заново проверяет весь target set; committed cleanup сам
+не является такой проверкой. Неизвестный manifest не превращается в «готово».
+
+Rollback относится к перечисленным cache files. LOCAL defaults, graphics profile,
+preferences, download archives и любые сторонние файлы не входят в этот journal.
+Не обещать «отмена откатывает всё состояние приложения». Допустимая прежняя
+копия также не обязана уже соответствовать новому target: rollback сохраняет
+предыдущее содержимое, а следующий prepare решает, что нужно обновить.
+
+Известные legacy catalog PIN сохраняются отдельно:
+  93fd078a... → legacy-target-manifest.json;
+  45df4c8a... → legacy-hd-target-manifest.json;
+  c0654031... → legacy-scene-target-manifest.json;
+  cdac9214... → legacy-resource-target-manifest.json.
+Их actual embedded hashes / count 313 сверены. Не удалять старый route только
+потому, что текущий target уже другой: journal мог остаться до обновления APK.
+
+6. Обычная отмена, смерть процесса и питание — разные гарантии
+
+Launcher имеет PreparationJob с generation, identity и состояниями QUEUED /
+RUNNING / FINISHED / CANCELLED_BEFORE_START. Отмена queued выигрывает CAS до I/O.
+Для running job выставляется cancelRequested и посылается один interrupt.
+Повторный interrupt не отправляется, чтобы не оборвать recovery. CacheGate при
+ошибке активации снимает interrupt flag перед recover и затем восстанавливает его.
+Для отмены UI ждёт конечного состояния job; обычный success callback возможен
+только после возврата CacheGate.prepare. Применение результатов проверяет owner,
+generation, destroyed, isFinishing / isDestroyed. Это не синхронный join потока.
+
+onDestroy просит отмену и shutdown для активной подготовки. Это не механизм
+выживания worker после смерти процесса: Android может закончить весь процесс,
+а finally / onDestroy не являются гарантированной точкой восстановления.
+При следующем явном prepare читается оставшийся journal и переиспользуется
+проверенный stage. Автоматический фоновый resume / persistent download job
+в этой launcher-цепи не установлен.
+
+atomicText использует .pending, fd.sync и renameTo. Код делает файловый sync,
+но в выбранном Java не найден отдельный directory fsync. Документация sync
+относится к конкретному descriptor; same-mount rename / успешный return не равны
+сертификации durability всего протокола при внезапном отключении питания.
+Не переносить результаты обычного exception / process-stop теста на power loss,
+FUSE / vendor filesystem и cross-volume semantics без отдельного основания.
+
+7. Загрузка и что доказали новые небольшие fixtures
+
+Source plan содержит 313 рецептов: stock 248, graphics_pack 27, resource_pack 13,
+apk 13, channel20 8, legacy_defaults 2, ws14_patch 2. Backend ставит данные в stage,
+не активирует отдельный root file до общего CacheGate commit protocol.
+
+stock требует точные HTTP 206 и Content-Range закреплённого ZIP диапазона.
+writeVerified использует bounded buffer, временный .part, size / SHA-256 и sync,
+после проверки заменяет staged target. Простая ошибка сети не означает успешный
+файл; предыдущие verified stage files и проверенные archives могут использоваться
+в следующей попытке. Byte-offset resume недописанного .part здесь не найден.
+Фактическая доступность GitHub, HTTP redirects / timeout поведение на Android
+и live download в этом проходе не тестировались.
+
+Повторно не запускались прежние закрытые проверки: current PIN/count и 12
+legacy recovery cases уже имеют host JVM и ART API 30 receipts. Отдельные более
+старые 313-file component reports относятся к другим APK / catalog PIN; они
+сохранены с этими границами и не объявлены полным тестом 2.4.3.
+
+Новые проверки закрывают другие небольшие вопросы:
+  8 cases для actual pinned BackendBridge.writeVerified classfile на host JVM:
+    verified replacement; stream IOException; short EOF; oversize; wrong hash;
+    interrupt до / во время чтения; остановка только созданного child JVM.
+    Для обычных exceptions прежний target сохранён, .part удалён. После остановки
+    child target сохранён, 4-byte orphan .part остался: finally не выполнялся.
+  5 cases для unchanged current CacheGate.recover, host-compiled с rejecting stubs:
+    середина multi-file activation, old moved без new, все active до commit,
+    частично выполненный rollback и частично выполненный committed cleanup.
+    Это три tiny synthetic entries и заданные filesystem states, не timed Android
+    rename failure и не полная prepare с 313 реальными файлами.
+
+Android framework / JNI / Game / HTTP / production cache в новых fixtures не
+вызывались. Исполнялись только выбранные owned Java helpers в своей scratch-папке.
+
+8. Переход к игре
+
+После успешного prepare worker ещё проверяет cancel / interrupt, а main callback
+может выставить readyRoot только действующему job. readyRoot — память текущей
+Activity, не постоянное разрешение запускать игру. onCreate не восстанавливает
+его из ready marker; после пересоздания нужна новая проверка.
+
+play требует !busy, readyRoot и допустимый nickname. BackendBridge.launchGame
+снова проверяет canonical root и directory, применяет graphics, проверяет
+ShadowHook через preflight, подготавливает plates / settings / nickname и создаёт
+Intent на RenderGameActivity без eager initialization этого класса в worker.
+startActivity передаётся в UI thread с проверкой состояния Activity.
+
+launchGame сам не перечитывает 313 SHA, PIN / ready marker или storage grant.
+Он опирается на предыдущий gate canonical launcher. Внешнее изменение файлов
+или разрешений между prepare и play не покрыто предыдущим результатом.
+Marker .rrp-cache-ready-v1 содержит PIN + newline и пишется после verify / commit;
+его одно наличие не является ни единственным launch gate, ни доказательством Game.
+
+Preflight / готовый кэш / queued Intent не означают, что Android открыл Activity,
+native hooks установились, объекты загрузились или появился игровой кадр.
+Эти этапы требуют самостоятельных runtime gates, описанных в bootstrap / engine
+study. В этом проходе новый APK не ставился и Game не запускалась.
+
+9. Практические правила дальнейшей работы
+
+Сохранять единый target generation и raw manifest PIN вместе с source plan /
+рецептами / migration catalogs. Сначала полностью проверить stage, затем journal,
+затем activation. Не заменять последовательность проверкой папки или процента UI.
+Сохранять current / legacy journal до завершённого recovery и учитывать, какие
+local files намеренно исключены из rollback. Нужен один installer writer.
+
+При изменении root согласовать Java Settings / CacheGate / native storage hook;
+при изменении permissions отдельно проверить SAF source и direct-path destination.
+При изменении lifecycle сохранить job ownership, single interrupt и окончание
+recovery до разблокировки UI. Для новых background guarantees нужен отдельный
+проектный контракт, а не обещание, что Activity worker не будет остановлен ОС.
+
+10. Файлы доказательств и первичные источники
+
+installer-contract.json — компактный итог с source / method / receipt pins.
+installer-index.json / installer-evidence-raw.json / installer-bytecode.txt —
+actual DEX, embedded catalogs и квалифицированные исторические receipts.
+write-cut-fixtures.json / journal-cut-fixtures.json — новые ограниченные проверки.
+Полный источник native hardcoded root: sealed study/ui/bootstrap/bootstrap-contract.json.
+Ранее запечатанные UI / bootstrap / lifecycle / resource-resolution файлы не менялись.
+
+Первичные документы прочитаны 9 декабря 2026 года:
+https://developer.android.com/training/data-storage/manage-all-files
+https://developer.android.com/training/data-storage/shared/documents-files
+https://developer.android.com/about/versions/11/privacy/storage
+https://developer.android.com/reference/android/os/Environment#getExternalStorageDirectory()
+https://developer.android.com/reference/java/io/File#renameTo(java.io.File)
+https://developer.android.com/reference/java/io/FileDescriptor#sync()
+https://developer.android.com/reference/android/util/AtomicFile
+https://developer.android.com/guide/components/activities/process-lifecycle
