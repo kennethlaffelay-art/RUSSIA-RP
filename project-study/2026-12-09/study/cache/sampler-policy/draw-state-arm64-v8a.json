@@ -1,0 +1,1023 @@
+{
+  "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+  "functions": {
+    "_ZN10ArrayState14SetupDrawStateEv": {
+      "name": "_ZN10ArrayState14SetupDrawStateEv",
+      "address": 2427592,
+      "size": 248,
+      "type": 2,
+      "section": 9,
+      "disassembly": [
+        {
+          "address": "0x250ac8",
+          "op": "ldrb",
+          "args": "w8, [x0, #0x5c]"
+        },
+        {
+          "address": "0x250acc",
+          "op": "cbz",
+          "args": "w8, #0x250b08"
+        },
+        {
+          "address": "0x250ad0",
+          "op": "adrp",
+          "args": "x9, #0x850000"
+        },
+        {
+          "address": "0x250ad4",
+          "op": "ldr",
+          "args": "x9, [x9, #0x668]"
+        },
+        {
+          "address": "0x250ad8",
+          "op": "ldr",
+          "args": "w10, [x0, #0x60]"
+        },
+        {
+          "address": "0x250adc",
+          "op": "ldr",
+          "args": "w8, [x9]"
+        },
+        {
+          "address": "0x250ae0",
+          "op": "cmp",
+          "args": "w10, #4"
+        },
+        {
+          "address": "0x250ae4",
+          "op": "and",
+          "args": "w11, w8, #0xfffbffff"
+        },
+        {
+          "address": "0x250ae8",
+          "op": "orr",
+          "args": "w8, w8, #0x40000"
+        },
+        {
+          "address": "0x250aec",
+          "op": "csel",
+          "args": "w8, w8, w11, eq"
+        },
+        {
+          "address": "0x250af0",
+          "op": "str",
+          "args": "w8, [x9]"
+        },
+        {
+          "address": "0x250af4",
+          "op": "ldr",
+          "args": "w9, [x0, #0x6c]"
+        },
+        {
+          "address": "0x250af8",
+          "op": "cmp",
+          "args": "w9, #3"
+        },
+        {
+          "address": "0x250afc",
+          "op": "b.ne",
+          "args": "#0x250b1c"
+        },
+        {
+          "address": "0x250b00",
+          "op": "orr",
+          "args": "w10, w8, #0x20000"
+        },
+        {
+          "address": "0x250b04",
+          "op": "b",
+          "args": "#0x250b20"
+        },
+        {
+          "address": "0x250b08",
+          "op": "adrp",
+          "args": "x9, #0x850000"
+        },
+        {
+          "address": "0x250b0c",
+          "op": "ldr",
+          "args": "x9, [x9, #0x668]"
+        },
+        {
+          "address": "0x250b10",
+          "op": "ldr",
+          "args": "w8, [x9]"
+        },
+        {
+          "address": "0x250b14",
+          "op": "and",
+          "args": "w8, w8, #0xfffbffff"
+        },
+        {
+          "address": "0x250b18",
+          "op": "str",
+          "args": "w8, [x9]"
+        },
+        {
+          "address": "0x250b1c",
+          "op": "and",
+          "args": "w10, w8, #0xfffdffff"
+        },
+        {
+          "address": "0x250b20",
+          "op": "adrp",
+          "args": "x8, #0x850000"
+        },
+        {
+          "address": "0x250b24",
+          "op": "ldr",
+          "args": "x8, [x8, #0x668]"
+        },
+        {
+          "address": "0x250b28",
+          "op": "str",
+          "args": "w10, [x8]"
+        },
+        {
+          "address": "0x250b2c",
+          "op": "ldrb",
+          "args": "w9, [x0, #0x70]"
+        },
+        {
+          "address": "0x250b30",
+          "op": "cbz",
+          "args": "w9, #0x250b48"
+        },
+        {
+          "address": "0x250b34",
+          "op": "ldr",
+          "args": "w11, [x0, #0x80]"
+        },
+        {
+          "address": "0x250b38",
+          "op": "cmp",
+          "args": "w11, #2"
+        },
+        {
+          "address": "0x250b3c",
+          "op": "b.ne",
+          "args": "#0x250b48"
+        },
+        {
+          "address": "0x250b40",
+          "op": "orr",
+          "args": "w10, w10, #0x400000"
+        },
+        {
+          "address": "0x250b44",
+          "op": "b",
+          "args": "#0x250b4c"
+        },
+        {
+          "address": "0x250b48",
+          "op": "and",
+          "args": "w10, w10, #0xffbfffff"
+        },
+        {
+          "address": "0x250b4c",
+          "op": "str",
+          "args": "w10, [x8]"
+        },
+        {
+          "address": "0x250b50",
+          "op": "adrp",
+          "args": "x11, #0x84d000"
+        },
+        {
+          "address": "0x250b54",
+          "op": "ldrb",
+          "args": "w13, [x0, #0x84]"
+        },
+        {
+          "address": "0x250b58",
+          "op": "ldr",
+          "args": "x11, [x11, #0x568]"
+        },
+        {
+          "address": "0x250b5c",
+          "op": "ldr",
+          "args": "w12, [x11]"
+        },
+        {
+          "address": "0x250b60",
+          "op": "cbz",
+          "args": "w13, #0x250b74"
+        },
+        {
+          "address": "0x250b64",
+          "op": "orr",
+          "args": "w12, w12, #0x800000"
+        },
+        {
+          "address": "0x250b68",
+          "op": "str",
+          "args": "w12, [x11]"
+        },
+        {
+          "address": "0x250b6c",
+          "op": "and",
+          "args": "w10, w10, #0xffdfffff"
+        },
+        {
+          "address": "0x250b70",
+          "op": "b",
+          "args": "#0x250b80"
+        },
+        {
+          "address": "0x250b74",
+          "op": "and",
+          "args": "w12, w12, #0xff7fffff"
+        },
+        {
+          "address": "0x250b78",
+          "op": "orr",
+          "args": "w10, w10, #0x200000"
+        },
+        {
+          "address": "0x250b7c",
+          "op": "str",
+          "args": "w12, [x11]"
+        },
+        {
+          "address": "0x250b80",
+          "op": "and",
+          "args": "w10, w10, #0xfffffe7f"
+        },
+        {
+          "address": "0x250b84",
+          "op": "str",
+          "args": "w10, [x8]"
+        },
+        {
+          "address": "0x250b88",
+          "op": "ldrb",
+          "args": "w11, [x0, #0xac]"
+        },
+        {
+          "address": "0x250b8c",
+          "op": "cbz",
+          "args": "w11, #0x250bb4"
+        },
+        {
+          "address": "0x250b90",
+          "op": "ldrb",
+          "args": "w11, [x0, #0x98]"
+        },
+        {
+          "address": "0x250b94",
+          "op": "cbz",
+          "args": "w11, #0x250bb4"
+        },
+        {
+          "address": "0x250b98",
+          "op": "ldr",
+          "args": "w11, [x0, #0x9c]"
+        },
+        {
+          "address": "0x250b9c",
+          "op": "mov",
+          "args": "w12, #0x80"
+        },
+        {
+          "address": "0x250ba0",
+          "op": "cmp",
+          "args": "w11, #4"
+        },
+        {
+          "address": "0x250ba4",
+          "op": "mov",
+          "args": "w11, #0x100"
+        },
+        {
+          "address": "0x250ba8",
+          "op": "csel",
+          "args": "w11, w11, w12, eq"
+        },
+        {
+          "address": "0x250bac",
+          "op": "orr",
+          "args": "w10, w11, w10"
+        },
+        {
+          "address": "0x250bb0",
+          "op": "str",
+          "args": "w10, [x8]"
+        },
+        {
+          "address": "0x250bb4",
+          "op": "cmp",
+          "args": "w9, #0"
+        },
+        {
+          "address": "0x250bb8",
+          "op": "cset",
+          "args": "w0, ne"
+        },
+        {
+          "address": "0x250bbc",
+          "op": "b",
+          "args": "#0x22bb70"
+        }
+      ],
+      "calls": [
+        {
+          "pc": "0x250bbc",
+          "symbol": "_ZN9EmuShader12AssignShaderEb",
+          "slot": "0x846e68",
+          "PLT": "0x22bb70"
+        }
+      ]
+    },
+    "_ZN10ArrayState4DrawEj": {
+      "name": "_ZN10ArrayState4DrawEj",
+      "address": 2425788,
+      "size": 228,
+      "type": 2,
+      "section": 9,
+      "disassembly": [
+        {
+          "address": "0x2503bc",
+          "op": "stp",
+          "args": "x20, x19, [sp, #-0x20]!"
+        },
+        {
+          "address": "0x2503c0",
+          "op": "stp",
+          "args": "x29, x30, [sp, #0x10]"
+        },
+        {
+          "address": "0x2503c4",
+          "op": "add",
+          "args": "x29, sp, #0x10"
+        },
+        {
+          "address": "0x2503c8",
+          "op": "adrp",
+          "args": "x8, #0x84b000"
+        },
+        {
+          "address": "0x2503cc",
+          "op": "ldr",
+          "args": "x8, [x8, #0x9c0]"
+        },
+        {
+          "address": "0x2503d0",
+          "op": "mov",
+          "args": "w20, w1"
+        },
+        {
+          "address": "0x2503d4",
+          "op": "mov",
+          "args": "x19, x0"
+        },
+        {
+          "address": "0x2503d8",
+          "op": "ldrb",
+          "args": "w8, [x8]"
+        },
+        {
+          "address": "0x2503dc",
+          "op": "cbz",
+          "args": "w8, #0x2503ec"
+        },
+        {
+          "address": "0x2503e0",
+          "op": "ldp",
+          "args": "x29, x30, [sp, #0x10]"
+        },
+        {
+          "address": "0x2503e4",
+          "op": "ldp",
+          "args": "x20, x19, [sp], #0x20"
+        },
+        {
+          "address": "0x2503e8",
+          "op": "ret",
+          "args": ""
+        },
+        {
+          "address": "0x2503ec",
+          "op": "ldr",
+          "args": "w8, [x19, #0xc]"
+        },
+        {
+          "address": "0x2503f0",
+          "op": "mov",
+          "args": "x0, x19"
+        },
+        {
+          "address": "0x2503f4",
+          "op": "mov",
+          "args": "x1, x19"
+        },
+        {
+          "address": "0x2503f8",
+          "op": "cmp",
+          "args": "w8, #0"
+        },
+        {
+          "address": "0x2503fc",
+          "op": "cset",
+          "args": "w2, ne"
+        },
+        {
+          "address": "0x250400",
+          "op": "bl",
+          "args": "#0x2509e4"
+        },
+        {
+          "address": "0x250404",
+          "op": "mov",
+          "args": "x0, x19"
+        },
+        {
+          "address": "0x250408",
+          "op": "bl",
+          "args": "#0x250ac8"
+        },
+        {
+          "address": "0x25040c",
+          "op": "ldr",
+          "args": "w2, [x19, #0xc]"
+        },
+        {
+          "address": "0x250410",
+          "op": "cbz",
+          "args": "w2, #0x250448"
+        },
+        {
+          "address": "0x250414",
+          "op": "adrp",
+          "args": "x9, #0x84a000"
+        },
+        {
+          "address": "0x250418",
+          "op": "ldr",
+          "args": "x8, [x19, #0x30]"
+        },
+        {
+          "address": "0x25041c",
+          "op": "ldr",
+          "args": "x9, [x9, #0xc20]"
+        },
+        {
+          "address": "0x250420",
+          "op": "ldr",
+          "args": "x0, [x9]"
+        },
+        {
+          "address": "0x250424",
+          "op": "sub",
+          "args": "w9, w20, #1"
+        },
+        {
+          "address": "0x250428",
+          "op": "cmp",
+          "args": "w9, #6"
+        },
+        {
+          "address": "0x25042c",
+          "op": "b.hi",
+          "args": "#0x250470"
+        },
+        {
+          "address": "0x250430",
+          "op": "adrp",
+          "args": "x10, #0x70c000"
+        },
+        {
+          "address": "0x250434",
+          "op": "add",
+          "args": "x10, x10, #0x1c0"
+        },
+        {
+          "address": "0x250438",
+          "op": "ldr",
+          "args": "w1, [x10, w9, sxtw #2]"
+        },
+        {
+          "address": "0x25043c",
+          "op": "cbz",
+          "args": "x8, #0x250478"
+        },
+        {
+          "address": "0x250440",
+          "op": "ldr",
+          "args": "x3, [x19, #0x40]"
+        },
+        {
+          "address": "0x250444",
+          "op": "b",
+          "args": "#0x25047c"
+        },
+        {
+          "address": "0x250448",
+          "op": "adrp",
+          "args": "x8, #0x84a000"
+        },
+        {
+          "address": "0x25044c",
+          "op": "ldr",
+          "args": "x8, [x8, #0xc20]"
+        },
+        {
+          "address": "0x250450",
+          "op": "ldr",
+          "args": "x0, [x8]"
+        },
+        {
+          "address": "0x250454",
+          "op": "sub",
+          "args": "w8, w20, #1"
+        },
+        {
+          "address": "0x250458",
+          "op": "cmp",
+          "args": "w8, #6"
+        },
+        {
+          "address": "0x25045c",
+          "op": "b.hi",
+          "args": "#0x250488"
+        },
+        {
+          "address": "0x250460",
+          "op": "adrp",
+          "args": "x9, #0x70c000"
+        },
+        {
+          "address": "0x250464",
+          "op": "add",
+          "args": "x9, x9, #0x1c0"
+        },
+        {
+          "address": "0x250468",
+          "op": "ldr",
+          "args": "w1, [x9, w8, sxtw #2]"
+        },
+        {
+          "address": "0x25046c",
+          "op": "b",
+          "args": "#0x25048c"
+        },
+        {
+          "address": "0x250470",
+          "op": "mov",
+          "args": "w1, wzr"
+        },
+        {
+          "address": "0x250474",
+          "op": "cbnz",
+          "args": "x8, #0x250440"
+        },
+        {
+          "address": "0x250478",
+          "op": "mov",
+          "args": "x3, xzr"
+        },
+        {
+          "address": "0x25047c",
+          "op": "ldp",
+          "args": "x29, x30, [sp, #0x10]"
+        },
+        {
+          "address": "0x250480",
+          "op": "ldp",
+          "args": "x20, x19, [sp], #0x20"
+        },
+        {
+          "address": "0x250484",
+          "op": "b",
+          "args": "#0x2242c0"
+        },
+        {
+          "address": "0x250488",
+          "op": "mov",
+          "args": "w1, wzr"
+        },
+        {
+          "address": "0x25048c",
+          "op": "ldr",
+          "args": "w3, [x19, #0x24]"
+        },
+        {
+          "address": "0x250490",
+          "op": "ldp",
+          "args": "x29, x30, [sp, #0x10]"
+        },
+        {
+          "address": "0x250494",
+          "op": "mov",
+          "args": "w2, wzr"
+        },
+        {
+          "address": "0x250498",
+          "op": "ldp",
+          "args": "x20, x19, [sp], #0x20"
+        },
+        {
+          "address": "0x25049c",
+          "op": "b",
+          "args": "#0x220b70"
+        }
+      ],
+      "calls": [
+        {
+          "pc": "0x250400",
+          "symbol": "_ZN10ArrayState16SetupVertexStateEPS_b",
+          "direct": true
+        },
+        {
+          "pc": "0x250408",
+          "symbol": "_ZN10ArrayState14SetupDrawStateEv",
+          "direct": true
+        },
+        {
+          "pc": "0x250484",
+          "symbol": "_Z13RQDrawIndexedP8RQShader10RQDrawModejPv",
+          "slot": "0x843210",
+          "PLT": "0x2242c0"
+        },
+        {
+          "pc": "0x25049c",
+          "symbol": "_Z16RQDrawNonIndexedP8RQShader10RQDrawModejj",
+          "slot": "0x841668",
+          "PLT": "0x220b70"
+        }
+      ]
+    },
+    "_ZN10ArrayState13DrawWithIndexEPS_jjj": {
+      "name": "_ZN10ArrayState13DrawWithIndexEPS_jjj",
+      "address": 2426032,
+      "size": 272,
+      "type": 2,
+      "section": 9,
+      "disassembly": [
+        {
+          "address": "0x2504b0",
+          "op": "str",
+          "args": "x23, [sp, #-0x40]!"
+        },
+        {
+          "address": "0x2504b4",
+          "op": "stp",
+          "args": "x22, x21, [sp, #0x10]"
+        },
+        {
+          "address": "0x2504b8",
+          "op": "stp",
+          "args": "x20, x19, [sp, #0x20]"
+        },
+        {
+          "address": "0x2504bc",
+          "op": "stp",
+          "args": "x29, x30, [sp, #0x30]"
+        },
+        {
+          "address": "0x2504c0",
+          "op": "add",
+          "args": "x29, sp, #0x30"
+        },
+        {
+          "address": "0x2504c4",
+          "op": "adrp",
+          "args": "x8, #0x84b000"
+        },
+        {
+          "address": "0x2504c8",
+          "op": "ldr",
+          "args": "x8, [x8, #0x9c0]"
+        },
+        {
+          "address": "0x2504cc",
+          "op": "mov",
+          "args": "w19, w4"
+        },
+        {
+          "address": "0x2504d0",
+          "op": "mov",
+          "args": "w20, w3"
+        },
+        {
+          "address": "0x2504d4",
+          "op": "mov",
+          "args": "w23, w2"
+        },
+        {
+          "address": "0x2504d8",
+          "op": "ldrb",
+          "args": "w8, [x8]"
+        },
+        {
+          "address": "0x2504dc",
+          "op": "mov",
+          "args": "x21, x1"
+        },
+        {
+          "address": "0x2504e0",
+          "op": "mov",
+          "args": "x22, x0"
+        },
+        {
+          "address": "0x2504e4",
+          "op": "cbz",
+          "args": "w8, #0x2504fc"
+        },
+        {
+          "address": "0x2504e8",
+          "op": "ldp",
+          "args": "x29, x30, [sp, #0x30]"
+        },
+        {
+          "address": "0x2504ec",
+          "op": "ldp",
+          "args": "x20, x19, [sp, #0x20]"
+        },
+        {
+          "address": "0x2504f0",
+          "op": "ldp",
+          "args": "x22, x21, [sp, #0x10]"
+        },
+        {
+          "address": "0x2504f4",
+          "op": "ldr",
+          "args": "x23, [sp], #0x40"
+        },
+        {
+          "address": "0x2504f8",
+          "op": "ret",
+          "args": ""
+        },
+        {
+          "address": "0x2504fc",
+          "op": "mov",
+          "args": "w2, #1"
+        },
+        {
+          "address": "0x250500",
+          "op": "mov",
+          "args": "x0, x22"
+        },
+        {
+          "address": "0x250504",
+          "op": "mov",
+          "args": "x1, x21"
+        },
+        {
+          "address": "0x250508",
+          "op": "bl",
+          "args": "#0x2509e4"
+        },
+        {
+          "address": "0x25050c",
+          "op": "mov",
+          "args": "x0, x22"
+        },
+        {
+          "address": "0x250510",
+          "op": "bl",
+          "args": "#0x250ac8"
+        },
+        {
+          "address": "0x250514",
+          "op": "cbz",
+          "args": "x21, #0x250554"
+        },
+        {
+          "address": "0x250518",
+          "op": "adrp",
+          "args": "x9, #0x84a000"
+        },
+        {
+          "address": "0x25051c",
+          "op": "ldr",
+          "args": "x8, [x21, #0x30]"
+        },
+        {
+          "address": "0x250520",
+          "op": "ldr",
+          "args": "x9, [x9, #0xc20]"
+        },
+        {
+          "address": "0x250524",
+          "op": "ldr",
+          "args": "x0, [x9]"
+        },
+        {
+          "address": "0x250528",
+          "op": "sub",
+          "args": "w9, w23, #1"
+        },
+        {
+          "address": "0x25052c",
+          "op": "cmp",
+          "args": "w9, #6"
+        },
+        {
+          "address": "0x250530",
+          "op": "b.hi",
+          "args": "#0x25057c"
+        },
+        {
+          "address": "0x250534",
+          "op": "adrp",
+          "args": "x10, #0x70c000"
+        },
+        {
+          "address": "0x250538",
+          "op": "add",
+          "args": "x10, x10, #0x1c0"
+        },
+        {
+          "address": "0x25053c",
+          "op": "ldr",
+          "args": "w1, [x10, w9, sxtw #2]"
+        },
+        {
+          "address": "0x250540",
+          "op": "cbz",
+          "args": "x8, #0x250584"
+        },
+        {
+          "address": "0x250544",
+          "op": "ldr",
+          "args": "x8, [x21, #0x40]"
+        },
+        {
+          "address": "0x250548",
+          "op": "lsl",
+          "args": "w9, w20, #1"
+        },
+        {
+          "address": "0x25054c",
+          "op": "add",
+          "args": "x3, x8, x9"
+        },
+        {
+          "address": "0x250550",
+          "op": "b",
+          "args": "#0x250588"
+        },
+        {
+          "address": "0x250554",
+          "op": "adrp",
+          "args": "x8, #0x84a000"
+        },
+        {
+          "address": "0x250558",
+          "op": "ldr",
+          "args": "x8, [x8, #0xc20]"
+        },
+        {
+          "address": "0x25055c",
+          "op": "ldr",
+          "args": "x0, [x8]"
+        },
+        {
+          "address": "0x250560",
+          "op": "sub",
+          "args": "w8, w23, #1"
+        },
+        {
+          "address": "0x250564",
+          "op": "cmp",
+          "args": "w8, #6"
+        },
+        {
+          "address": "0x250568",
+          "op": "b.hi",
+          "args": "#0x2505a0"
+        },
+        {
+          "address": "0x25056c",
+          "op": "adrp",
+          "args": "x9, #0x70c000"
+        },
+        {
+          "address": "0x250570",
+          "op": "add",
+          "args": "x9, x9, #0x1c0"
+        },
+        {
+          "address": "0x250574",
+          "op": "ldr",
+          "args": "w1, [x9, w8, sxtw #2]"
+        },
+        {
+          "address": "0x250578",
+          "op": "b",
+          "args": "#0x2505a4"
+        },
+        {
+          "address": "0x25057c",
+          "op": "mov",
+          "args": "w1, wzr"
+        },
+        {
+          "address": "0x250580",
+          "op": "cbnz",
+          "args": "x8, #0x250544"
+        },
+        {
+          "address": "0x250584",
+          "op": "lsl",
+          "args": "w3, w20, #1"
+        },
+        {
+          "address": "0x250588",
+          "op": "mov",
+          "args": "w2, w19"
+        },
+        {
+          "address": "0x25058c",
+          "op": "ldp",
+          "args": "x29, x30, [sp, #0x30]"
+        },
+        {
+          "address": "0x250590",
+          "op": "ldp",
+          "args": "x20, x19, [sp, #0x20]"
+        },
+        {
+          "address": "0x250594",
+          "op": "ldp",
+          "args": "x22, x21, [sp, #0x10]"
+        },
+        {
+          "address": "0x250598",
+          "op": "ldr",
+          "args": "x23, [sp], #0x40"
+        },
+        {
+          "address": "0x25059c",
+          "op": "b",
+          "args": "#0x2242c0"
+        },
+        {
+          "address": "0x2505a0",
+          "op": "mov",
+          "args": "w1, wzr"
+        },
+        {
+          "address": "0x2505a4",
+          "op": "ldr",
+          "args": "w3, [x22, #0x24]"
+        },
+        {
+          "address": "0x2505a8",
+          "op": "ldp",
+          "args": "x29, x30, [sp, #0x30]"
+        },
+        {
+          "address": "0x2505ac",
+          "op": "ldp",
+          "args": "x20, x19, [sp, #0x20]"
+        },
+        {
+          "address": "0x2505b0",
+          "op": "ldp",
+          "args": "x22, x21, [sp, #0x10]"
+        },
+        {
+          "address": "0x2505b4",
+          "op": "mov",
+          "args": "w2, wzr"
+        },
+        {
+          "address": "0x2505b8",
+          "op": "ldr",
+          "args": "x23, [sp], #0x40"
+        },
+        {
+          "address": "0x2505bc",
+          "op": "b",
+          "args": "#0x220b70"
+        }
+      ],
+      "calls": [
+        {
+          "pc": "0x250508",
+          "symbol": "_ZN10ArrayState16SetupVertexStateEPS_b",
+          "direct": true
+        },
+        {
+          "pc": "0x250510",
+          "symbol": "_ZN10ArrayState14SetupDrawStateEv",
+          "direct": true
+        },
+        {
+          "pc": "0x25059c",
+          "symbol": "_Z13RQDrawIndexedP8RQShader10RQDrawModejPv",
+          "slot": "0x843210",
+          "PLT": "0x2242c0"
+        },
+        {
+          "pc": "0x2505bc",
+          "symbol": "_Z16RQDrawNonIndexedP8RQShader10RQDrawModejj",
+          "slot": "0x841668",
+          "PLT": "0x220b70"
+        }
+      ]
+    }
+  }
+}

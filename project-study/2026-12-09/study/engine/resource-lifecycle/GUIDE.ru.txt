@@ -1,0 +1,65 @@
+Владение ресурсами рендера и восстановление контекста
+
+Это статический обзор шести точных source files из сборки2.4.3. Каждый SHA
+сверён с scene-build-report.json. Старые native/GPU fixtures не повторялись,
+живые hooks и перезапуск GL context не выполнялись. Контракт отдельных
+компонентов не удостоверяет общий lifecycle Game на физическом телефоне.
+
+Material link adapter работает с программой, принадлежащей Game/caller.
+Он создаёт временные vertex/fragment clones с RAII cleanup, восстанавливает
+исходные attachments и при неуспехе candidate link пытается relink оригинала.
+Перед candidate требуется ненулевой current context; текущая программа и
+объекты с pending delete пропускаются. В выбранном body нет собственного
+persistent cache программ, texture или FBO. Поэтому его владение отличается
+от пула shadow maps и ресурсов самого Game.
+
+В этом же пути уже есть optional normal adapter. Полное уточнение находится
+в normal-contract/adapter-followup. Наличие improvedPrograms не удостоверяет
+покрытие normal correction: optional bool отдельно не учитывается счётчиком.
+
+Shadow core закрепляет owner thread на первом managerEnter. На другом
+thread он выключает обработку и не освобождает объекты чужим владельцем.
+managerEpochs означает принятый update scope shadow manager; это не номер
+EGL context, не завершение GPU и не измеренный игровой кадр.
+
+Пул ограничен двумя entries, у каждого два1024×1024 targets. Key — исходный
+RW raster pointer. afterShadowEnd инвалидирует существующий результат;
+наблюдаемый rasterWillBeDestroyed убирает pending reference и освобождает
+соответствующие owned targets при подходящем owner/camera состоянии.
+Эти source правила требуют отдельно подтвердить покрытие всех relevant
+destroy/recreate путей в реальной игре.
+
+disable сначала меняет флаг. На следующем подходящем owner managerEnter
+выполняется guarded cleanup, если нет begun camera и filter не находится
+внутри операции. Немедленное освобождение из произвольного caller этим
+не гарантируется. resetForFixture находится под testing guard и не является
+доказанным production reset API.
+
+Core Api не содержит EGL context identity или context generation. Это
+ограниченный факт выбранных Api/core файлов, а не утверждение об отсутствии
+внешнего восстановления у Game. Thread ownership, manager epoch, RW object
+lifetime и EGL lifetime нужно связывать отдельными свидетельствами.
+
+Snapshot восстанавливает заданные десять native render states: сначала
+отвязывает raster, затем возвращает остальные состояния, caller raster —
+последним. Этот список не является доказательством сохранения всех GL states,
+FBO и viewport скрытого backend. Enqueue CPU budget2ms не является GPU timer
+или гарантией FPS. Literal16MiB описывает только base RGBA8 арифметику
+дополнительных targets; общая VRAM/residency им не измерены.
+
+Первичные Android материалы поясняют необходимость восстановления потерянных
+ресурсов при EGL context loss. Документация GLSurfaceView используется здесь
+как справочник, не как доказательство, что данный Game вызывает её Renderer.
+EGL1.5 отдельно описывает current context на thread и lifetime общих объектов
+при нескольких контекстах. Поэтому потерю context и исчезновение всей share
+group нельзя сводить к одному CPU pointer или одному counter.
+
+Для следующей квалификации нужны реальные thread/context/surface identity,
+покрытие native raster destruction/recreation, сохранение ресурсов после
+pause/resume и counters выбранного компонента. Проверять отдельно material
+selection, shadow core enabled, wrapper installation и результаты обработки.
+Combined enabled в scene_dispatch является OR четырёх install results;
+он не означает успешную работу всех эффектов или физически проверенный кадр.
+
+Артефакты: ownership-static-v1.json, SOURCES.json и HANDOFF.json.
+Runtime, APK, кэш и shared sources этим обзором не изменялись.

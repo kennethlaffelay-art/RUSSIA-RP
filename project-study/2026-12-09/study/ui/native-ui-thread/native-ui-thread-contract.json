@@ -1,0 +1,2322 @@
+{
+  "schema": "rrp-current-native-ui-thread-contract-v1",
+  "createdUTC": "2026-12-09T04:15:54.933772+00:00",
+  "scope": "Read-only exact 2.4.3 native JNI producer/ref/thread boundaries and Java handoff",
+  "APK": "outputs/RUSSIA-RP-2.4.3.apk",
+  "productModified": false,
+  "GameOrAndroidExecuted": false,
+  "claims": [
+    {
+      "id": "JNI-ENV",
+      "claim": "CJavaWrapper::GetEnv obtains the current thread environment from the stored JavaVM with JNI_VERSION_1_6; it attaches only for JNI_EDETACHED. Its own body has no detach.",
+      "evidence": [
+        "Exact MP GetEnv bodies for both ABIs",
+        "jni-thread-finite-v1.json: 7 GetEnv cases per ABI"
+      ],
+      "limit": "The VM, return status and out pointer are controlled. Successful-null output cases are artificial robustness states, not normative successful JNI results. This does not identify a real thread or its exit owner."
+    },
+    {
+      "id": "JNI-THREAD-EXIT",
+      "claim": "NVThreadSpawnProc calls its native callback and detaches afterward only when its own attach call succeeded. Already attached threads are not detached by that path.",
+      "evidence": [
+        "Exact MP NVThreadSpawnProc bodies for both ABIs",
+        "jni-thread-finite-v1.json: 4 empty-name trampoline cases per ABI"
+      ],
+      "limit": "No OS thread is created. Java thread naming, exceptions, pthread creation and the mapping of all actual UI producers to this trampoline are not established."
+    },
+    {
+      "id": "NATIVE-CLASSES",
+      "claim": "JNI_OnLoad caches GUIManager and EntitySnaps classes as global references, deleting their temporary local class references; the stored JavaVM is assigned first.",
+      "evidence": [
+        "Current MP JNI_OnLoad exact body",
+        "../../cache/native-hook-orchestration/jni-entry-proof-v1.json controlled FindClass/NewGlobalRef/DeleteLocalRef events"
+      ],
+      "limit": "Reused entry recorder stubs GetEnv and stops before hook installation. This scope separately exercises actual GetEnv; no real class loader or unload lifecycle is executed."
+    },
+    {
+      "id": "GUI-PRODUCER",
+      "claim": "Native CGame::Process calls MainLoop; MainLoop calls CNetGame::Process, which calls UpdateNetwork. ARM64 UpdateNetwork has a direct call to GUIManager::ReceivePacket. The receiver obtains JNIEnv, creates a Java string, invokes receiveUiPacket(IILjava/lang/String;)V and deletes the local string reference.",
+      "evidence": [
+        "native-producer-chain.json exact bodies and direct calls",
+        "native-ui-arm64-annotated.json: call at 0x222240 and receiver 0x20d7c8"
+      ],
+      "limit": "These are static call edges, not real network execution or an OS/Android main-thread identity. ARM32 UpdateNetwork uses switch dispatch not fully resolved by the bounded CFG reader; the receiver itself is pinned independently."
+    },
+    {
+      "id": "GUI-HANDOFF",
+      "claim": "Exact Java receiveUiPacket constructs a Runnable with captured uiId, action and String, then calls Multiplayer.runOnUiThread. The captured String remains a Java reference after native DeleteLocalRef.",
+      "evidence": [
+        "../gui-lifecycle/current-lifecycle-bytecode.json: GUIManager.receiveUiPacket and ExternalSyntheticLambda0 fields/constructor/run",
+        "../gui-lifecycle/gui-lifecycle-contract.json"
+      ],
+      "limit": "Reused sealed Java evidence; Android scheduling and current Activity/session identity are not executed. Capturing the payload does not add a session epoch or cancellation mechanism."
+    },
+    {
+      "id": "SNAPSHOT-PRODUCER",
+      "claim": "Java EntitySnaps.load calls nativeAddToQueue(ImageView,IIFFFFIIJ). The native entry converts that local ImageView handle to NewGlobalRef, copies the snapshot request into a mutex-protected queue and trims old items while the previous queue count is at least 64.",
+      "evidence": [
+        "Both ABI nativeAddToQueue exact bodies",
+        "snapshot-ownership-finite-v1.json: empty/63/64/70 enqueue cases; global-ref identity and appended item fields asserted"
+      ],
+      "limit": "Queue fixtures execute ARM64 only, with a preallocated synthetic deque and recorded mutex/JNI calls. They do not prove OS thread scheduling or actual concurrent stress behavior."
+    },
+    {
+      "id": "SNAPSHOT-CONSUMER",
+      "claim": "CGame::Process calls SnapShotsWrapper::Process. It first requires a non-null snapshot helper and EntitySnaps class, then takes an item from the queue. IsStillWanted synchronously asks Java isStillWanted(ImageView,J)Z, which compares snap_model_tag with the key.",
+      "evidence": [
+        "CGame Process callsites: ARM64 0x1d9408, ARM32 0x143934",
+        "Both ABI Process and IsStillWanted bodies",
+        "Exact Java isStillWanted code hash d00168749c486e89b7bab91c6c74b80dadc17b90d5b664f93cb7ec9114b10f23"
+      ],
+      "limit": "Synchronous JNI tag access is not a main-thread handoff. No actual producer thread identity or View attachment is proved."
+    },
+    {
+      "id": "SNAPSHOT-OWNERSHIP",
+      "claim": "Cancelled, terminal missing-model, null texture and successful delivery paths release the ImageView global reference. Success additionally deletes the temporary local byte-array reference after the callback. Retry paths pass the same global reference back for requeue without deleting it.",
+      "evidence": [
+        "snapshot-ownership-finite-v1.json: cancellation, terminal/retry/settle, success, null-render cases",
+        "Both ABI static Process bodies"
+      ],
+      "limit": "This covers bounded selected normal/error paths, not exceptions, process shutdown, an unprocessed queue at Activity destruction, or all possible allocation failures."
+    },
+    {
+      "id": "SNAPSHOT-CALLBACK",
+      "claim": "The original SetToImageView wrapper resolves setToImageView(Landroid/widget/ImageView;[BIIJ)V and calls that exact static Java entry. IsStillWanted, onSnapCancelled(J)V and onSnapFailed(J)V are separate methods. Actual ARM64 C++ varargs adapters pack the arguments into va_list and reach recorded JNIEnv V-table calls.",
+      "evidence": [
+        "Native literal/method/call pins in native-ui-arm64-annotated.json",
+        "snapshot-ownership-finite-v1.json: actual va_list decoded at CallStaticVoidMethodV/CallStaticBooleanMethodV boundaries",
+        "Primary NDK/AOSP jni.h table slots"
+      ],
+      "limit": "Java/ART methods are not run by the native fixture. Pointer values, class/method IDs and returned bitmap byte array are controlled."
+    },
+    {
+      "id": "JAVA-POST-OWNERSHIP",
+      "claim": "setToImageView constructs the Bitmap and updates its cache before posting. Its synthetic Runnable has final ImageView, long key and Bitmap fields, and calls the tag-checking assignment lambda. Native global-ref deletion after the synchronous Java call does not itself invalidate these Java fields.",
+      "evidence": [
+        "snapshot-runnable-captures.json: ExternalSyntheticLambda1 fields/<init>/run",
+        "Pinned EntitySnaps setToImageView and setToImageView$lambda$2 bodies"
+      ],
+      "limit": "The Runnable must still be retained and eventually dispatched. This is not proof that the cold proxy View attaches or its detached action queue drains."
+    },
+    {
+      "id": "JAVA-STATE-BOUNDARY",
+      "claim": "Only the final image assignment is posted to the View in this chain. Tag reads, bitmap creation, cache writes and cancellation/failure collection updates can occur before any Android UI handoff; the native queue mutex does not by itself serialize these Java collections.",
+      "evidence": [
+        "Exact EntitySnaps isStillWanted/setToImageView/onSnapCancelled/onSnapFailed bodies",
+        "Native callback wrappers and queue mutex calls"
+      ],
+      "limit": "Actual thread interleaving is unknown. This is an ownership requirement to resolve during a port, not a demonstrated race or phone crash."
+    },
+    {
+      "id": "CONVERSION-NULL-BOUNDARY",
+      "claim": "When a controlled non-null texture is followed by null conversion output, Process destroys the texture and deletes the ImageView global ref without setToImageView or onSnapFailed on that branch.",
+      "evidence": [
+        "snapshot-ownership-finite-v1.json: texture-to-bytearray-return-null",
+        "Exact ARM64 Process branch 0x20fee4 -> 0x20ff10 -> 0x20ff34"
+      ],
+      "limit": "The fixture controls conversion output. It does not show that the real renderer returns this combination or that a user-visible issue occurs; the full recovery policy for this state is unqualified."
+    },
+    {
+      "id": "ACTIVITY-OWNER",
+      "claim": "initializeClient constructs CJavaWrapper from its JNIEnv and receiver object. The constructor stores a global object reference and resolves instance method IDs through a temporary GetObjectClass local reference, which is deleted.",
+      "evidence": [
+        "native-producer-chain.json: initializeClient bodies for both ABIs",
+        "Both ABI CJavaWrapper constructor bodies"
+      ],
+      "limit": "Normal construction is static only here. Repeated initialization, replacement of old Activity refs and complete native unload/shutdown cleanup are not proven by this scope."
+    }
+  ],
+  "nativePins": {
+    "arm64-v8a/libmultiplayer.so": {
+      "APKMember": "lib/arm64-v8a/libmultiplayer.so",
+      "sha256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+      "existingELF": {
+        "path": "work/interior-native-audit/arm64-v8a/libmultiplayer.so",
+        "bytes": 4312768,
+        "sha256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd"
+      },
+      "selectedFunctions": {
+        "_ZN10GUIManager13ReceivePacketEP6Packet": {
+          "address": "0x20d7c8",
+          "bytes": 648,
+          "codeSHA256": "92adff32db03dfb4500dc568ff95f3cebd04c3fefba72208e45a9e1edc236caf"
+        },
+        "_ZN12CJavaWrapperC2EP7_JNIEnvP8_jobject": {
+          "address": "0x212edc",
+          "bytes": 912,
+          "codeSHA256": "753da42e72f047c02d36b0d35c9eb981c29db440442bf1bf1942dbc3f0459b1a"
+        },
+        "_ZN12CJavaWrapper6GetEnvEv": {
+          "address": "0x212db0",
+          "bytes": 244,
+          "codeSHA256": "7df33ebbe3da192a7ea58c8f85be0baf5f7702af27c3ee76f30e23b59b95e345"
+        },
+        "_ZN16SnapShotsWrapper15ReportCancelledEl": {
+          "address": "0x20f3cc",
+          "bytes": 220,
+          "codeSHA256": "f9a8b62283892b094b627dbbdcf3d5b9182f0cc08ec7474e5ecdcbbc950603d0"
+        },
+        "Java_com_wn_blackrussia_game_ui_util_EntitySnaps_nativeAddToQueue": {
+          "address": "0x21002c",
+          "bytes": 548,
+          "codeSHA256": "0bccad7d6d6fbf8f049a8b0fe6bc0ebb55de91bdde6f4f08e615022b4f1067d5"
+        },
+        "_ZN16SnapShotsWrapper14SetToImageViewEP11_jbyteArrayiiP8_jobjectl": {
+          "address": "0x20f130",
+          "bytes": 268,
+          "codeSHA256": "3b3143ee49e3356b3ea9767edd1408720911e5475dea634b2ee4b7c9b57ab95b"
+        },
+        "_ZN16SnapShotsWrapper7ProcessEv": {
+          "address": "0x20fb90",
+          "bytes": 996,
+          "codeSHA256": "76131e102f5a52efadc34db3a81f307144547b76dc9eceea360e79de367551d3"
+        },
+        "_ZN16SnapShotsWrapper12ReportFailedEl": {
+          "address": "0x20f4a8",
+          "bytes": 220,
+          "codeSHA256": "49a86938f1ecfb8c8da487918b4cbf22081720bc279b826e828cd2310fdbeca6"
+        },
+        "JNI_OnLoad": {
+          "address": "0x218cc0",
+          "bytes": 1108,
+          "codeSHA256": "a26528ac453a0d43321184be58752e717584f8fc42109d88629243ea28dcb893"
+        },
+        "_ZN16SnapShotsWrapper13IsStillWantedEP8_jobjectl": {
+          "address": "0x20f23c",
+          "bytes": 244,
+          "codeSHA256": "1ea78c6e9ae21c1845bce7a00dffcb18e00bcfc44a52f310bd06f3f1db356619"
+        },
+        "_ZN12CJavaWrapper17NVThreadSpawnProcEPv": {
+          "address": "0x212ae4",
+          "bytes": 560,
+          "codeSHA256": "be464a4ddeda570017ad8b1575d94cd486a1d80bc9668b1384cbec7d498c2d52"
+        },
+        "_ZN16SnapShotsWrapper23ConvertTexToBitMapBytesEP9RwTextureRiS2_": {
+          "address": "0x20efb8",
+          "bytes": 376,
+          "codeSHA256": "8f59015967cd66ba8f2ec17827bb71c9b1ed53073b2b11d314c112a5edc3d396"
+        }
+      }
+    },
+    "arm64-v8a/libGame.so": {
+      "APKMember": "lib/arm64-v8a/libGame.so",
+      "sha256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "existingELF": {
+        "path": "work/interior-native-audit/arm64-v8a/libGame.so",
+        "bytes": 8978056,
+        "sha256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942"
+      },
+      "selectedFunctions": {
+        "JNI_OnLoad": {
+          "address": "0x327f2c",
+          "bytes": 664,
+          "codeSHA256": "e6c4c06b4fc80c6b6d945a377a458f73a9576b7d943bb41e8bf41ef3e70b3aa8"
+        }
+      }
+    },
+    "armeabi-v7a/libmultiplayer.so": {
+      "APKMember": "lib/armeabi-v7a/libmultiplayer.so",
+      "sha256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907",
+      "existingELF": {
+        "path": "work/interior-native-audit/armeabi-v7a/libmultiplayer.so",
+        "bytes": 3161388,
+        "sha256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907"
+      },
+      "selectedFunctions": {
+        "_ZN16SnapShotsWrapper23ConvertTexToBitMapBytesEP9RwTextureRiS2_": {
+          "address": "0x16e19d",
+          "bytes": 268,
+          "codeSHA256": "5474380dd45ba1e624820a84e0cbd25b13c4040794f4741234ce51eeac3c0546"
+        },
+        "_ZN16SnapShotsWrapper14SetToImageViewEP11_jbyteArrayiiP8_jobjectx": {
+          "address": "0x16e2a9",
+          "bytes": 180,
+          "codeSHA256": "3811c8d8ca0a08d4ca4403550207fc0ed69c39e8daa122cdcbf21aa166b84ab6"
+        },
+        "_ZN12CJavaWrapper17NVThreadSpawnProcEPv": {
+          "address": "0x170cc9",
+          "bytes": 356,
+          "codeSHA256": "d1eef961b597b1f836174c7098a4ef9b540f6addd76c2a85e251d2dee4f7948b"
+        },
+        "_ZN16SnapShotsWrapper7ProcessEv": {
+          "address": "0x16e9b5",
+          "bytes": 752,
+          "codeSHA256": "1990808cb5e4b47267d8a2bb2dd584c6807d4470ebeb23fae8b83cf190058f80"
+        },
+        "_ZN12CJavaWrapperC2EP7_JNIEnvP8_jobject": {
+          "address": "0x170f69",
+          "bytes": 608,
+          "codeSHA256": "ca851ebe23ea78e6f0e0c569d8e13a1c92ffb94ab76cd23c988488c51aa60de3"
+        },
+        "Java_com_wn_blackrussia_game_ui_util_EntitySnaps_nativeAddToQueue": {
+          "address": "0x16ed31",
+          "bytes": 404,
+          "codeSHA256": "e672af755200faf1d288a031a1115131ae9af51409aa2f0fb2fa7277f1b40d38"
+        },
+        "_ZN16SnapShotsWrapper13IsStillWantedEP8_jobjectx": {
+          "address": "0x16e35d",
+          "bytes": 176,
+          "codeSHA256": "38624fc760abd1b2196ba1d659812f98c39bd184c64ba9cbdfd2049900dc0a59"
+        },
+        "_ZN10GUIManager13ReceivePacketEP6Packet": {
+          "address": "0x16d1a5",
+          "bytes": 432,
+          "codeSHA256": "80b02bdbfe56265af7b6963f3703da5c3161861dee637b8d6ec64b016e790fd8"
+        },
+        "JNI_OnLoad": {
+          "address": "0x1757f9",
+          "bytes": 892,
+          "codeSHA256": "b0a91d9431088b2f69591f1e155e5d613027a60e8bc40cfe8b936a8a3467c81e"
+        },
+        "_ZN12CJavaWrapper6GetEnvEv": {
+          "address": "0x170e75",
+          "bytes": 164,
+          "codeSHA256": "f7387207d50662aeac1b8c0d1855609957ba48f81552f1b0e07f52c448421ded"
+        },
+        "_ZN16SnapShotsWrapper12ReportFailedEx": {
+          "address": "0x16e4f9",
+          "bytes": 164,
+          "codeSHA256": "12a9a7fe7a77a2311f56e659049c21947d3e56c84487065bcdb06241204b144c"
+        },
+        "_ZN16SnapShotsWrapper15ReportCancelledEx": {
+          "address": "0x16e455",
+          "bytes": 164,
+          "codeSHA256": "6ca0ba86e7ca18f5f07793dafdb032e41ed6a9faf5c4e7f4f645b4201fd7ed40"
+        }
+      }
+    },
+    "armeabi-v7a/libGame.so": {
+      "APKMember": "lib/armeabi-v7a/libGame.so",
+      "sha256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "existingELF": {
+        "path": "work/interior-native-audit/armeabi-v7a/libGame.so",
+        "bytes": 7025288,
+        "sha256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17"
+      },
+      "selectedFunctions": {
+        "JNI_OnLoad": {
+          "address": "0x271695",
+          "bytes": 604,
+          "codeSHA256": "06b0d4404ccfb3bf5f4a203321afaf5ddd9b0ac259a563186e6332c712f6e47e"
+        }
+      }
+    }
+  },
+  "producerPins": {
+    "arm64-v8a": {
+      "_Z8MainLoopv": {
+        "address": "0x2180cc",
+        "bytes": 252,
+        "codeSHA256": "73f8a997186fe5b075241d72bb4630b13cb88aaf270ff6fb52a4a2f4b5164f72",
+        "directCalls": [
+          {
+            "PC": "0x218144",
+            "op": "bl",
+            "targetVA": "0x382890",
+            "target": "_Z11DoInitStuffv"
+          },
+          {
+            "PC": "0x218158",
+            "op": "bl",
+            "targetVA": "0x3828d0",
+            "target": "_ZN8CNetGame7ProcessEv"
+          },
+          {
+            "PC": "0x2181a8",
+            "op": "bl",
+            "targetVA": "0x380630",
+            "target": "_ZN5CGame10DisplayHUDEb"
+          }
+        ]
+      },
+      "_ZN5CGame7ProcessEv": {
+        "address": "0x1d90f8",
+        "bytes": 856,
+        "codeSHA256": "7b6135cabdd8e53f76555e0fb58888f6d50f89e07d6caf64834a5e73604cbdc6",
+        "directCalls": [
+          {
+            "PC": "0x1d9128",
+            "op": "bl",
+            "targetVA": "0x380880",
+            "target": "_Z8MainLoopv"
+          },
+          {
+            "PC": "0x1d914c",
+            "op": "bl",
+            "targetVA": "0x380890",
+            "target": "_ZN11CObjectPool7ProcessEv"
+          },
+          {
+            "PC": "0x1d9154",
+            "op": "bl",
+            "targetVA": "0x3808a0",
+            "target": "_ZN11CObjectPool19ProcessMaterialTextEv"
+          },
+          {
+            "PC": "0x1d9168",
+            "op": "bl",
+            "targetVA": "0x3808b0",
+            "target": "_ZN13CTextDrawPool15SnapshotProcessEv"
+          },
+          {
+            "PC": "0x1d916c",
+            "op": "bl",
+            "targetVA": "0x380870",
+            "target": "_ZN5CGame22ProcessMainThreadTasksEv"
+          },
+          {
+            "PC": "0x1d91a8",
+            "op": "bl",
+            "targetVA": "0x37fe50",
+            "target": "_ZN6CTimer22GetCurrentTimeInCyclesEv"
+          },
+          {
+            "PC": "0x1d91ac",
+            "op": "bl",
+            "targetVA": "0x37fe40",
+            "target": "_ZN6CTimer23GetCyclesPerMillisecondEv"
+          },
+          {
+            "PC": "0x1d91b0",
+            "op": "bl",
+            "targetVA": "0x37fb60",
+            "target": "_ZN10CStreaming6UpdateEv"
+          },
+          {
+            "PC": "0x1d91b4",
+            "op": "bl",
+            "targetVA": "0x37fe50",
+            "target": "_ZN6CTimer22GetCurrentTimeInCyclesEv"
+          },
+          {
+            "PC": "0x1d91b8",
+            "op": "bl",
+            "targetVA": "0x37fe40",
+            "target": "_ZN6CTimer23GetCyclesPerMillisecondEv"
+          },
+          {
+            "PC": "0x1d9214",
+            "op": "bl",
+            "targetVA": "0x3808d0",
+            "target": "_ZN9CSprite2d16SetRecipNearClipEv"
+          },
+          {
+            "PC": "0x1d92f8",
+            "op": "bl",
+            "targetVA": "0x37f320",
+            "target": "_ZN8CPickups6UpdateEv"
+          },
+          {
+            "PC": "0x1d9408",
+            "op": "bl",
+            "targetVA": "0x3808e0",
+            "target": "_ZN16SnapShotsWrapper7ProcessEv"
+          },
+          {
+            "PC": "0x1d9410",
+            "op": "bl",
+            "targetVA": "0x37f9c0",
+            "target": "_ZN5CSnow10InitialiseEv"
+          },
+          {
+            "PC": "0x1d9414",
+            "op": "bl",
+            "targetVA": "0x37e910",
+            "target": "_ZN11CustomRadar4InitEv"
+          },
+          {
+            "PC": "0x1d9418",
+            "op": "bl",
+            "targetVA": "0x37da50",
+            "target": "_ZN19CCustomPlateManager10InitialiseEv"
+          },
+          {
+            "PC": "0x1d941c",
+            "op": "bl",
+            "targetVA": "0x37dff0",
+            "target": "_ZN13CRenderTarget10InitialiseEv"
+          },
+          {
+            "PC": "0x1d944c",
+            "op": "bl",
+            "targetVA": "0x37cfa0",
+            "target": "__stack_chk_fail"
+          }
+        ]
+      },
+      "_ZN8CNetGame7ProcessEv": {
+        "address": "0x221fd4",
+        "bytes": 284,
+        "codeSHA256": "32ceee8050f99f800014f8b04938e6d0275404c991740d006ad418dd488836f8",
+        "directCalls": [
+          {
+            "PC": "0x221ff8",
+            "op": "bl",
+            "targetVA": "0x37dc00",
+            "target": "_Z12GetTickCountv"
+          },
+          {
+            "PC": "0x222010",
+            "op": "bl",
+            "targetVA": "0x382f30",
+            "target": "_ZN8CNetGame13UpdateNetworkEv"
+          },
+          {
+            "PC": "0x222014",
+            "op": "bl",
+            "targetVA": "0x37dc00",
+            "target": "_Z12GetTickCountv"
+          },
+          {
+            "PC": "0x22203c",
+            "op": "bl",
+            "targetVA": "0x380600",
+            "target": "_ZN5CGame12SetWorldTimeEii"
+          },
+          {
+            "PC": "0x222058",
+            "op": "bl",
+            "targetVA": "0x382f40",
+            "target": "_ZN11CPlayerPool7ProcessEv"
+          },
+          {
+            "PC": "0x222068",
+            "op": "bl",
+            "targetVA": "0x382f50",
+            "target": "_ZN12CVehiclePool7ProcessEv"
+          },
+          {
+            "PC": "0x222078",
+            "op": "bl",
+            "targetVA": "0x382f60",
+            "target": "_ZN11CPickupPool7ProcessEv"
+          },
+          {
+            "PC": "0x22207c",
+            "op": "bl",
+            "targetVA": "0x382a40",
+            "target": "_ZN16CAudioStreamPool7ProcessEv"
+          },
+          {
+            "PC": "0x222084",
+            "op": "bl",
+            "targetVA": "0x382f70",
+            "target": "_ZN8CNetGame20ProcessLoadingScreenEv"
+          },
+          {
+            "PC": "0x2220a0",
+            "op": "b",
+            "targetVA": "0x382f80",
+            "target": "_ZN8CNetGame17ProcessConnectingEv"
+          },
+          {
+            "PC": "0x2220b8",
+            "op": "bl",
+            "targetVA": "0x37cec0",
+            "target": "__cxa_guard_acquire"
+          },
+          {
+            "PC": "0x2220c0",
+            "op": "bl",
+            "targetVA": "0x37dc00",
+            "target": "_Z12GetTickCountv"
+          },
+          {
+            "PC": "0x2220d0",
+            "op": "bl",
+            "targetVA": "0x37cee0",
+            "target": "__cxa_guard_release"
+          },
+          {
+            "PC": "0x2220e4",
+            "op": "bl",
+            "targetVA": "0x37cf00",
+            "target": "__cxa_guard_abort"
+          }
+        ]
+      },
+      "_ZN8CNetGame13UpdateNetworkEv": {
+        "address": "0x2220f0",
+        "bytes": 628,
+        "codeSHA256": "0325fd2db2d2fdccf4f61e48a640a31426f3d53e2ceb24c0464d89691f863228",
+        "directCalls": [
+          {
+            "PC": "0x222134",
+            "op": "bl",
+            "targetVA": "0x382f90",
+            "target": "_ZN8CNetGame16Packet_CustomRPCEP6Packet"
+          },
+          {
+            "PC": "0x2221ac",
+            "op": "bl",
+            "targetVA": "0x382fa0",
+            "target": "_ZN8CNetGame21Packet_ConnectionLostEP6Packet"
+          },
+          {
+            "PC": "0x2221e4",
+            "op": "bl",
+            "targetVA": "0x382fb0",
+            "target": "_ZN8CNetGame21Packet_UnoccupiedSyncEP6Packet"
+          },
+          {
+            "PC": "0x222214",
+            "op": "bl",
+            "targetVA": "0x382fc0",
+            "target": "_ZN8CNetGame18Packet_VehicleSyncEP6Packet"
+          },
+          {
+            "PC": "0x222240",
+            "op": "bl",
+            "targetVA": "0x3825f0",
+            "target": "_ZN10GUIManager13ReceivePacketEP6Packet"
+          },
+          {
+            "PC": "0x22225c",
+            "op": "bl",
+            "targetVA": "0x382fd0",
+            "target": "_ZN8CNetGame27Packet_ConnectAttemptFailedEP6Packet"
+          },
+          {
+            "PC": "0x22227c",
+            "op": "bl",
+            "targetVA": "0x382fe0",
+            "target": "_ZN8CNetGame17Packet_BulletSyncEP6Packet"
+          },
+          {
+            "PC": "0x222294",
+            "op": "bl",
+            "targetVA": "0x382ff0",
+            "target": "_ZN8CNetGame33Packet_FailedInitializeEncriptionEP6Packet"
+          },
+          {
+            "PC": "0x2222b4",
+            "op": "bl",
+            "targetVA": "0x383000",
+            "target": "_ZN8CNetGame20Packet_PassengerSyncEP6Packet"
+          },
+          {
+            "PC": "0x2222c0",
+            "op": "bl",
+            "targetVA": "0x383010",
+            "target": "_ZN8CNetGame32Packet_DisconnectionNotificationEP6Packet"
+          },
+          {
+            "PC": "0x2222d0",
+            "op": "bl",
+            "targetVA": "0x383020",
+            "target": "_ZN8CNetGame17Packet_MarkerSyncEP6Packet"
+          },
+          {
+            "PC": "0x2222dc",
+            "op": "bl",
+            "targetVA": "0x383030",
+            "target": "_ZN8CNetGame22Packet_InvalidPasswordEP6Packet"
+          },
+          {
+            "PC": "0x2222e8",
+            "op": "bl",
+            "targetVA": "0x383040",
+            "target": "_ZN8CNetGame32Packet_NoFreeIncomingConnectionsEP6Packet"
+          },
+          {
+            "PC": "0x2222f8",
+            "op": "bl",
+            "targetVA": "0x383050",
+            "target": "_ZN8CNetGame17Packet_PlayerSyncEP6Packet"
+          },
+          {
+            "PC": "0x22230c",
+            "op": "bl",
+            "targetVA": "0x383060",
+            "target": "_ZN7Network15OnRaknetReceiveER6Packet"
+          },
+          {
+            "PC": "0x22231c",
+            "op": "bl",
+            "targetVA": "0x383070",
+            "target": "_ZN8CNetGame14Packet_AuthKeyEP6Packet"
+          },
+          {
+            "PC": "0x22232c",
+            "op": "bl",
+            "targetVA": "0x383080",
+            "target": "_ZN8CNetGame14Packet_AimSyncEP6Packet"
+          },
+          {
+            "PC": "0x22233c",
+            "op": "bl",
+            "targetVA": "0x383090",
+            "target": "_ZN8CNetGame26Packet_ConnectionSucceededEP6Packet"
+          },
+          {
+            "PC": "0x22234c",
+            "op": "bl",
+            "targetVA": "0x3830a0",
+            "target": "_ZN8CNetGame18Packet_TrailerSyncEP6Packet"
+          }
+        ]
+      },
+      "_Z22custom_OS_ThreadLaunchPFPvS_ES_jPKcim": {
+        "address": "0x1de638",
+        "bytes": 476,
+        "codeSHA256": "57b8fe8cb83620df868eb8580a33f70c7edb5420a8834414e0da0a67c3736439",
+        "directCalls": [
+          {
+            "PC": "0x1de678",
+            "op": "bl",
+            "targetVA": "0x37f0b0",
+            "target": "malloc"
+          },
+          {
+            "PC": "0x1de698",
+            "op": "bl",
+            "targetVA": "0x37d730",
+            "target": "strncpy"
+          },
+          {
+            "PC": "0x1de6c0",
+            "op": "bl",
+            "targetVA": "0x380b50",
+            "target": "pthread_attr_init"
+          },
+          {
+            "PC": "0x1de6d0",
+            "op": "bl",
+            "targetVA": "0x380b60",
+            "target": "getrlimit"
+          },
+          {
+            "PC": "0x1de6e0",
+            "op": "bl",
+            "targetVA": "0x380b70",
+            "target": "pthread_attr_getschedparam"
+          },
+          {
+            "PC": "0x1de6e8",
+            "op": "bl",
+            "targetVA": "0x380b80",
+            "target": "sched_get_priority_min"
+          },
+          {
+            "PC": "0x1de6f4",
+            "op": "bl",
+            "targetVA": "0x380b90",
+            "target": "sched_get_priority_max"
+          },
+          {
+            "PC": "0x1de78c",
+            "op": "bl",
+            "targetVA": "0x37d1d0",
+            "target": "pthread_create"
+          },
+          {
+            "PC": "0x1de798",
+            "op": "bl",
+            "targetVA": "0x37f0a0",
+            "target": "free"
+          },
+          {
+            "PC": "0x1de7a0",
+            "op": "bl",
+            "targetVA": "0x380ba0",
+            "target": "pthread_attr_destroy"
+          },
+          {
+            "PC": "0x1de7b8",
+            "op": "bl",
+            "targetVA": "0x380b30",
+            "target": "_Z21addThreadToGlobalListlb"
+          },
+          {
+            "PC": "0x1de7c8",
+            "op": "bl",
+            "targetVA": "0x380bb0",
+            "target": "pthread_setname_np"
+          },
+          {
+            "PC": "0x1de7d4",
+            "op": "bl",
+            "targetVA": "0x380bc0",
+            "target": "pthread_detach"
+          },
+          {
+            "PC": "0x1de7dc",
+            "op": "bl",
+            "targetVA": "0x380ba0",
+            "target": "pthread_attr_destroy"
+          },
+          {
+            "PC": "0x1de810",
+            "op": "bl",
+            "targetVA": "0x37cfa0",
+            "target": "__stack_chk_fail"
+          }
+        ]
+      },
+      "_ZN7_JNIEnv20CallStaticVoidMethodEP7_jclassP10_jmethodIDz": {
+        "address": "0x20da50",
+        "bytes": 156,
+        "codeSHA256": "74356e79f6f7ea66ccf38b86e7a4fb983a2575c7a103a98556eb497139dfb647",
+        "directCalls": [
+          {
+            "PC": "0x20dae8",
+            "op": "bl",
+            "targetVA": "0x37cfa0",
+            "target": "__stack_chk_fail"
+          }
+        ]
+      },
+      "_ZN7_JNIEnv23CallStaticBooleanMethodEP7_jclassP10_jmethodIDz": {
+        "address": "0x20f330",
+        "bytes": 156,
+        "codeSHA256": "d049e176634512b46b6e127ec4728d2d910697bf72fe88ca3a7c33f5560ecfe2",
+        "directCalls": [
+          {
+            "PC": "0x20f3c8",
+            "op": "bl",
+            "targetVA": "0x37cfa0",
+            "target": "__stack_chk_fail"
+          }
+        ]
+      },
+      "Java_com_wn_blackrussia_game_Multiplayer_initializeClient": {
+        "address": "0x2174f4",
+        "bytes": 132,
+        "codeSHA256": "9958c680d0a5b6e21a8ec36235312db38f04c67ee59be03ead91d4d93cb16668",
+        "directCalls": [
+          {
+            "PC": "0x217510",
+            "op": "bl",
+            "targetVA": "0x37d120",
+            "target": "_Znwm"
+          },
+          {
+            "PC": "0x217520",
+            "op": "bl",
+            "targetVA": "0x382870",
+            "target": "_ZN12CJavaWrapperC1EP7_JNIEnvP8_jobject"
+          },
+          {
+            "PC": "0x217544",
+            "op": "bl",
+            "targetVA": "0x382650",
+            "target": "_ZN10GUIManager6CreateEi"
+          },
+          {
+            "PC": "0x217560",
+            "op": "b",
+            "targetVA": "0x382840",
+            "target": "_ZN12CJavaWrapper22loadingScreenCopyrightEPKc"
+          },
+          {
+            "PC": "0x21756c",
+            "op": "bl",
+            "targetVA": "0x37d030",
+            "target": "_ZdlPv"
+          }
+        ]
+      }
+    },
+    "armeabi-v7a": {
+      "_Z8MainLoopv": {
+        "address": "0x174da9",
+        "bytes": 212,
+        "codeSHA256": "df84bfd772f32464f31326307cedd657fa2e89e839f196283c26f582ab163bb3",
+        "directCalls": [
+          {
+            "PC": "0x174e06",
+            "op": "blx",
+            "targetVA": "0x285520",
+            "target": "_Z11DoInitStuffv"
+          },
+          {
+            "PC": "0x174e16",
+            "op": "blx",
+            "targetVA": "0x285560",
+            "target": "_ZN8CNetGame7ProcessEv"
+          },
+          {
+            "PC": "0x174e4a",
+            "op": "blx",
+            "targetVA": "0x2832c0",
+            "target": "_ZN5CGame10DisplayHUDEb"
+          }
+        ]
+      },
+      "_ZN5CGame7ProcessEv": {
+        "address": "0x1436b1",
+        "bytes": 740,
+        "codeSHA256": "6016af31a91b43359ab7465684083280a4d70c89816bab6cd3636e4b622cf5f4",
+        "directCalls": [
+          {
+            "PC": "0x1436d2",
+            "op": "blx",
+            "targetVA": "0x283510",
+            "target": "_Z8MainLoopv"
+          },
+          {
+            "PC": "0x1436ea",
+            "op": "blx",
+            "targetVA": "0x283520",
+            "target": "_ZN11CObjectPool7ProcessEv"
+          },
+          {
+            "PC": "0x1436f0",
+            "op": "blx",
+            "targetVA": "0x283530",
+            "target": "_ZN11CObjectPool19ProcessMaterialTextEv"
+          },
+          {
+            "PC": "0x143704",
+            "op": "blx",
+            "targetVA": "0x283500",
+            "target": "_ZN5CGame22ProcessMainThreadTasksEv"
+          },
+          {
+            "PC": "0x143738",
+            "op": "blx",
+            "targetVA": "0x282ad0",
+            "target": "_ZN6CTimer22GetCurrentTimeInCyclesEv"
+          },
+          {
+            "PC": "0x14373c",
+            "op": "blx",
+            "targetVA": "0x282ac0",
+            "target": "_ZN6CTimer23GetCyclesPerMillisecondEv"
+          },
+          {
+            "PC": "0x143740",
+            "op": "blx",
+            "targetVA": "0x282800",
+            "target": "_ZN10CStreaming6UpdateEv"
+          },
+          {
+            "PC": "0x143744",
+            "op": "blx",
+            "targetVA": "0x282ad0",
+            "target": "_ZN6CTimer22GetCurrentTimeInCyclesEv"
+          },
+          {
+            "PC": "0x143748",
+            "op": "blx",
+            "targetVA": "0x282ac0",
+            "target": "_ZN6CTimer23GetCyclesPerMillisecondEv"
+          },
+          {
+            "PC": "0x143792",
+            "op": "blx",
+            "targetVA": "0x283560",
+            "target": "_ZN9CSprite2d16SetRecipNearClipEv"
+          },
+          {
+            "PC": "0x143856",
+            "op": "blx",
+            "targetVA": "0x281fb0",
+            "target": "_ZN8CPickups6UpdateEv"
+          },
+          {
+            "PC": "0x143934",
+            "op": "blx",
+            "targetVA": "0x283570",
+            "target": "_ZN16SnapShotsWrapper7ProcessEv"
+          },
+          {
+            "PC": "0x14393a",
+            "op": "blx",
+            "targetVA": "0x282660",
+            "target": "_ZN5CSnow10InitialiseEv"
+          },
+          {
+            "PC": "0x14393e",
+            "op": "blx",
+            "targetVA": "0x281590",
+            "target": "_ZN11CustomRadar4InitEv"
+          },
+          {
+            "PC": "0x143942",
+            "op": "blx",
+            "targetVA": "0x2806c0",
+            "target": "_ZN19CCustomPlateManager10InitialiseEv"
+          },
+          {
+            "PC": "0x143946",
+            "op": "blx",
+            "targetVA": "0x280c70",
+            "target": "_ZN13CRenderTarget10InitialiseEv"
+          },
+          {
+            "PC": "0x143964",
+            "op": "blx",
+            "targetVA": "0x27fc30",
+            "target": "__stack_chk_fail"
+          }
+        ]
+      },
+      "_ZN8CNetGame7ProcessEv": {
+        "address": "0x17c555",
+        "bytes": 224,
+        "codeSHA256": "c4a4271925c98f9dd7ad290ac805a2d2bb1619616cf1f5cc41bb8d6b40b1c621",
+        "directCalls": [
+          {
+            "PC": "0x17c56c",
+            "op": "blx",
+            "targetVA": "0x280870",
+            "target": "_Z12GetTickCountv"
+          },
+          {
+            "PC": "0x17c57a",
+            "op": "blx",
+            "targetVA": "0x285bc0",
+            "target": "_ZN8CNetGame13UpdateNetworkEv"
+          },
+          {
+            "PC": "0x17c57e",
+            "op": "blx",
+            "targetVA": "0x280870",
+            "target": "_Z12GetTickCountv"
+          },
+          {
+            "PC": "0x17c59c",
+            "op": "blx",
+            "targetVA": "0x283290",
+            "target": "_ZN5CGame12SetWorldTimeEii"
+          },
+          {
+            "PC": "0x17c5d2",
+            "op": "blx",
+            "targetVA": "0x2856d0",
+            "target": "_ZN16CAudioStreamPool7ProcessEv"
+          },
+          {
+            "PC": "0x17c5d8",
+            "op": "blx",
+            "targetVA": "0x285c00",
+            "target": "_ZN8CNetGame20ProcessLoadingScreenEv"
+          },
+          {
+            "PC": "0x17c5f4",
+            "op": "blx",
+            "targetVA": "0x27fb30",
+            "target": "__cxa_guard_acquire"
+          },
+          {
+            "PC": "0x17c5fc",
+            "op": "blx",
+            "targetVA": "0x280870",
+            "target": "_Z12GetTickCountv"
+          },
+          {
+            "PC": "0x17c608",
+            "op": "blx",
+            "targetVA": "0x27fb50",
+            "target": "__cxa_guard_release"
+          }
+        ]
+      },
+      "_ZN8CNetGame13UpdateNetworkEv": {
+        "address": "0x17c635",
+        "bytes": 376,
+        "codeSHA256": "5b0c323a53ddbc9d36a4531f8f88247166f90a28a03d262d1d75fe83e7f80b1c",
+        "directCalls": [
+          {
+            "PC": "0x17c6ce",
+            "op": "blx",
+            "targetVA": "0x285c20",
+            "target": "_ZN8CNetGame16Packet_CustomRPCEP6Packet"
+          }
+        ]
+      },
+      "_Z22custom_OS_ThreadLaunchPFPvS_ES_jPKcij": {
+        "address": "0x147965",
+        "bytes": 444,
+        "codeSHA256": "12edd1091e49c7bb70f238f42229db05947b83354b848cde0b0f7c21604eb912",
+        "directCalls": [
+          {
+            "PC": "0x1479a0",
+            "op": "blx",
+            "targetVA": "0x282990",
+            "target": "strstr"
+          },
+          {
+            "PC": "0x1479e8",
+            "op": "blx",
+            "targetVA": "0x281d40",
+            "target": "malloc"
+          },
+          {
+            "PC": "0x1479fc",
+            "op": "blx",
+            "targetVA": "0x280390",
+            "target": "strncpy"
+          },
+          {
+            "PC": "0x147a20",
+            "op": "blx",
+            "targetVA": "0x2837e0",
+            "target": "pthread_attr_init"
+          },
+          {
+            "PC": "0x147a30",
+            "op": "blx",
+            "targetVA": "0x2837f0",
+            "target": "getrlimit"
+          },
+          {
+            "PC": "0x147a3c",
+            "op": "blx",
+            "targetVA": "0x283800",
+            "target": "pthread_attr_getschedparam"
+          },
+          {
+            "PC": "0x147a42",
+            "op": "blx",
+            "targetVA": "0x283810",
+            "target": "sched_get_priority_min"
+          },
+          {
+            "PC": "0x147a4a",
+            "op": "blx",
+            "targetVA": "0x283820",
+            "target": "sched_get_priority_max"
+          },
+          {
+            "PC": "0x147aa4",
+            "op": "blx",
+            "targetVA": "0x27fe50",
+            "target": "pthread_create"
+          },
+          {
+            "PC": "0x147aac",
+            "op": "blx",
+            "targetVA": "0x281d30",
+            "target": "free"
+          },
+          {
+            "PC": "0x147ab2",
+            "op": "blx",
+            "targetVA": "0x283830",
+            "target": "pthread_attr_destroy"
+          },
+          {
+            "PC": "0x147ac6",
+            "op": "blx",
+            "targetVA": "0x2837c0",
+            "target": "_Z21addThreadToGlobalListlb"
+          },
+          {
+            "PC": "0x147ae2",
+            "op": "blx",
+            "targetVA": "0x283830",
+            "target": "pthread_attr_destroy"
+          },
+          {
+            "PC": "0x147afe",
+            "op": "blx",
+            "targetVA": "0x27fc30",
+            "target": "__stack_chk_fail"
+          }
+        ]
+      },
+      "_ZN7_JNIEnv20CallStaticVoidMethodEP7_jclassP10_jmethodIDz": {
+        "address": "0x16d355",
+        "bytes": 72,
+        "codeSHA256": "07fc0cb08060abdd35643d62bcc1532ed3faf9eb5d2c3a251cbf8ad35c709457",
+        "directCalls": [
+          {
+            "PC": "0x16d38e",
+            "op": "blx",
+            "targetVA": "0x27fc30",
+            "target": "__stack_chk_fail"
+          }
+        ]
+      },
+      "_ZN7_JNIEnv23CallStaticBooleanMethodEP7_jclassP10_jmethodIDz": {
+        "address": "0x16e40d",
+        "bytes": 72,
+        "codeSHA256": "87802a8dacbc5c95108a4ebdc73e74bec84870a892529a5855599e3f93c86a59",
+        "directCalls": [
+          {
+            "PC": "0x16e446",
+            "op": "blx",
+            "targetVA": "0x27fc30",
+            "target": "__stack_chk_fail"
+          }
+        ]
+      },
+      "Java_com_wn_blackrussia_game_Multiplayer_initializeClient": {
+        "address": "0x174605",
+        "bytes": 92,
+        "codeSHA256": "5386cb2797999d26f42e1624e527309c97295cf2fe3c4dd342ba6ed9a7f4d7b4",
+        "directCalls": [
+          {
+            "PC": "0x174612",
+            "op": "blx",
+            "targetVA": "0x27fdb0",
+            "target": "_Znwj"
+          },
+          {
+            "PC": "0x17461c",
+            "op": "blx",
+            "targetVA": "0x285500",
+            "target": "_ZN12CJavaWrapperC1EP7_JNIEnvP8_jobject"
+          },
+          {
+            "PC": "0x174634",
+            "op": "blx",
+            "targetVA": "0x2852e0",
+            "target": "_ZN10GUIManager6CreateEi"
+          }
+        ]
+      }
+    }
+  },
+  "javaGUICapturePins": {
+    "Lcom/wn/blackrussia/game/GUIManager$$ExternalSyntheticLambda0;": {
+      "fields": [
+        {
+          "class": "Lcom/wn/blackrussia/game/GUIManager$$ExternalSyntheticLambda0;",
+          "name": "f$0",
+          "type": "I",
+          "access": 4113
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/GUIManager$$ExternalSyntheticLambda0;",
+          "name": "f$1",
+          "type": "I",
+          "access": 4113
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/GUIManager$$ExternalSyntheticLambda0;",
+          "name": "f$2",
+          "type": "Ljava/lang/String;",
+          "access": 4113
+        }
+      ],
+      "methods": [
+        {
+          "method": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager$$ExternalSyntheticLambda0;",
+            "name": "<init>",
+            "prototype": "(IILjava/lang/String;)V",
+            "access": 69633,
+            "method_index": 6070
+          },
+          "codeWordsSHA256": "7884ab784eead5834da2ad0c401e2dce06d4133d265f0198642dcfe54ac1cd98",
+          "references": [
+            {
+              "word_offset": 0,
+              "invoke": {
+                "class": "Ljava/lang/Object;",
+                "name": "<init>",
+                "prototype": "()V"
+              }
+            },
+            {
+              "word_offset": 3,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/GUIManager$$ExternalSyntheticLambda0;",
+                "name": "f$0",
+                "type": "I"
+              }
+            },
+            {
+              "word_offset": 5,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/GUIManager$$ExternalSyntheticLambda0;",
+                "name": "f$1",
+                "type": "I"
+              }
+            },
+            {
+              "word_offset": 7,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/GUIManager$$ExternalSyntheticLambda0;",
+                "name": "f$2",
+                "type": "Ljava/lang/String;"
+              }
+            }
+          ]
+        },
+        {
+          "method": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager$$ExternalSyntheticLambda0;",
+            "name": "run",
+            "prototype": "()V",
+            "access": 17,
+            "method_index": 6071
+          },
+          "codeWordsSHA256": "9e58fe607b5941bd92cd1bd82d3a55d937d8cc84173ca708b96e9315c941ec25",
+          "references": [
+            {
+              "word_offset": 0,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/GUIManager$$ExternalSyntheticLambda0;",
+                "name": "f$0",
+                "type": "I"
+              }
+            },
+            {
+              "word_offset": 2,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/GUIManager$$ExternalSyntheticLambda0;",
+                "name": "f$1",
+                "type": "I"
+              }
+            },
+            {
+              "word_offset": 4,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/GUIManager$$ExternalSyntheticLambda0;",
+                "name": "f$2",
+                "type": "Ljava/lang/String;"
+              }
+            },
+            {
+              "word_offset": 6,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/GUIManager;",
+                "name": "$r8$lambda$uxgFxhs-YG8ED2fcuR3kUj1PZOk",
+                "prototype": "(IILjava/lang/String;)V"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "Lcom/wn/blackrussia/game/GUIManager;": {
+      "fields": [],
+      "methods": [
+        {
+          "method": {
+            "class": "Lcom/wn/blackrussia/game/GUIManager;",
+            "name": "receiveUiPacket",
+            "prototype": "(IILjava/lang/String;)V",
+            "access": 25,
+            "method_index": 6084
+          },
+          "codeWordsSHA256": "fc43cf6ca72a37b88bcdaee088c9be7160b0f93c624c368ed9f0097320df8603",
+          "references": [
+            {
+              "word_offset": 0,
+              "string": "json"
+            },
+            {
+              "word_offset": 2,
+              "invoke": {
+                "class": "Lkotlin/jvm/internal/Intrinsics;",
+                "name": "checkNotNullParameter",
+                "prototype": "(Ljava/lang/Object;Ljava/lang/String;)V"
+              }
+            },
+            {
+              "word_offset": 5,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+                "name": "getInstance",
+                "prototype": "()Lcom/wn/blackrussia/game/Multiplayer;"
+              }
+            },
+            {
+              "word_offset": 11,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/GUIManager$$ExternalSyntheticLambda0;",
+                "name": "<init>",
+                "prototype": "(IILjava/lang/String;)V"
+              }
+            },
+            {
+              "word_offset": 14,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+                "name": "runOnUiThread",
+                "prototype": "(Ljava/lang/Runnable;)V"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "javaSnapshotMethodPins": {
+    "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;": {
+      "DEX": "classes3.dex",
+      "methods": [
+        {
+          "method": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+            "name": "isStillWanted",
+            "prototype": "(Landroid/widget/ImageView;J)Z",
+            "access": 25,
+            "method_index": 8841
+          },
+          "codeWordsSHA256": "d00168749c486e89b7bab91c6c74b80dadc17b90d5b664f93cb7ec9114b10f23",
+          "references": [
+            {
+              "word_offset": 0,
+              "string": "imageView"
+            },
+            {
+              "word_offset": 2,
+              "invoke": {
+                "class": "Lkotlin/jvm/internal/Intrinsics;",
+                "name": "checkNotNullParameter",
+                "prototype": "(Ljava/lang/Object;Ljava/lang/String;)V"
+              }
+            },
+            {
+              "word_offset": 5,
+              "field": {
+                "class": "Lcom/wn/blackrussia/R$id;",
+                "name": "snap_model_tag",
+                "type": "I"
+              }
+            },
+            {
+              "word_offset": 7,
+              "invoke": {
+                "class": "Landroid/widget/ImageView;",
+                "name": "getTag",
+                "prototype": "(I)Ljava/lang/Object;"
+              }
+            },
+            {
+              "word_offset": 11,
+              "invoke": {
+                "class": "Ljava/lang/Long;",
+                "name": "valueOf",
+                "prototype": "(J)Ljava/lang/Long;"
+              }
+            },
+            {
+              "word_offset": 15,
+              "invoke": {
+                "class": "Lkotlin/jvm/internal/Intrinsics;",
+                "name": "areEqual",
+                "prototype": "(Ljava/lang/Object;Ljava/lang/Object;)Z"
+              }
+            }
+          ]
+        },
+        {
+          "method": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+            "name": "nativeAddToQueue",
+            "prototype": "(Landroid/widget/ImageView;IIFFFFIIJ)V",
+            "access": 274,
+            "method_index": 8845
+          },
+          "codeWordsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "references": []
+        },
+        {
+          "method": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+            "name": "onSnapCancelled",
+            "prototype": "(J)V",
+            "access": 25,
+            "method_index": 8848
+          },
+          "codeWordsSHA256": "f5906eeed6ffd5a5866681d788626d8b5b8b01a4a44b979b83af780278a661a9",
+          "references": [
+            {
+              "word_offset": 0,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                "name": "requested",
+                "type": "Ljava/util/HashSet;"
+              }
+            },
+            {
+              "word_offset": 2,
+              "invoke": {
+                "class": "Ljava/lang/Long;",
+                "name": "valueOf",
+                "prototype": "(J)Ljava/lang/Long;"
+              }
+            },
+            {
+              "word_offset": 6,
+              "invoke": {
+                "class": "Ljava/util/HashSet;",
+                "name": "remove",
+                "prototype": "(Ljava/lang/Object;)Z"
+              }
+            }
+          ]
+        },
+        {
+          "method": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+            "name": "onSnapFailed",
+            "prototype": "(J)V",
+            "access": 25,
+            "method_index": 8849
+          },
+          "codeWordsSHA256": "381c7da91a94429194dffeef4a98476b7c8e48172a3a1abc2afa8c6626775a31",
+          "references": [
+            {
+              "word_offset": 0,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                "name": "requested",
+                "type": "Ljava/util/HashSet;"
+              }
+            },
+            {
+              "word_offset": 2,
+              "invoke": {
+                "class": "Ljava/lang/Long;",
+                "name": "valueOf",
+                "prototype": "(J)Ljava/lang/Long;"
+              }
+            },
+            {
+              "word_offset": 6,
+              "invoke": {
+                "class": "Ljava/util/HashSet;",
+                "name": "remove",
+                "prototype": "(Ljava/lang/Object;)Z"
+              }
+            },
+            {
+              "word_offset": 9,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                "name": "failures",
+                "type": "Ljava/util/HashMap;"
+              }
+            },
+            {
+              "word_offset": 11,
+              "invoke": {
+                "class": "Ljava/lang/Long;",
+                "name": "valueOf",
+                "prototype": "(J)Ljava/lang/Long;"
+              }
+            },
+            {
+              "word_offset": 15,
+              "invoke": {
+                "class": "Ljava/util/HashMap;",
+                "name": "get",
+                "prototype": "(Ljava/lang/Object;)Ljava/lang/Object;"
+              }
+            },
+            {
+              "word_offset": 23,
+              "invoke": {
+                "class": "Ljava/lang/Integer;",
+                "name": "intValue",
+                "prototype": "()I"
+              }
+            },
+            {
+              "word_offset": 31,
+              "invoke": {
+                "class": "Ljava/lang/Long;",
+                "name": "valueOf",
+                "prototype": "(J)Ljava/lang/Long;"
+              }
+            },
+            {
+              "word_offset": 35,
+              "invoke": {
+                "class": "Ljava/lang/Integer;",
+                "name": "valueOf",
+                "prototype": "(I)Ljava/lang/Integer;"
+              }
+            },
+            {
+              "word_offset": 41,
+              "invoke": {
+                "class": "Ljava/util/Map;",
+                "name": "put",
+                "prototype": "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+              }
+            },
+            {
+              "word_offset": 47,
+              "invoke": {
+                "class": "Ljava/lang/Long;",
+                "name": "valueOf",
+                "prototype": "(J)Ljava/lang/Long;"
+              }
+            },
+            {
+              "word_offset": 51,
+              "invoke": {
+                "class": "Ljava/util/HashSet;",
+                "name": "add",
+                "prototype": "(Ljava/lang/Object;)Z"
+              }
+            }
+          ]
+        },
+        {
+          "method": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+            "name": "setToImageView",
+            "prototype": "(Landroid/widget/ImageView;[BIIJ)V",
+            "access": 25,
+            "method_index": 8854
+          },
+          "codeWordsSHA256": "1e5fd821874e82a1f2f428ea946daae0906f111b0c18d383c174ff065a8f937e",
+          "references": [
+            {
+              "word_offset": 0,
+              "string": "imageView"
+            },
+            {
+              "word_offset": 2,
+              "invoke": {
+                "class": "Lkotlin/jvm/internal/Intrinsics;",
+                "name": "checkNotNullParameter",
+                "prototype": "(Ljava/lang/Object;Ljava/lang/String;)V"
+              }
+            },
+            {
+              "word_offset": 5,
+              "string": "bytes"
+            },
+            {
+              "word_offset": 7,
+              "invoke": {
+                "class": "Lkotlin/jvm/internal/Intrinsics;",
+                "name": "checkNotNullParameter",
+                "prototype": "(Ljava/lang/Object;Ljava/lang/String;)V"
+              }
+            },
+            {
+              "word_offset": 19,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                "name": "INSTANCE",
+                "type": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;"
+              }
+            },
+            {
+              "word_offset": 21,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                "name": "bitmapFromRgba",
+                "prototype": "(II[B)Landroid/graphics/Bitmap;"
+              }
+            },
+            {
+              "word_offset": 26,
+              "invoke": {
+                "class": "Landroid/graphics/Bitmap;",
+                "name": "setHasAlpha",
+                "prototype": "(Z)V"
+              }
+            },
+            {
+              "word_offset": 29,
+              "invoke": {
+                "class": "Ljava/lang/Long;",
+                "name": "valueOf",
+                "prototype": "(J)Ljava/lang/Long;"
+              }
+            },
+            {
+              "word_offset": 33,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                "name": "cache",
+                "type": "Ljava/util/HashMap;"
+              }
+            },
+            {
+              "word_offset": 37,
+              "invoke": {
+                "class": "Ljava/util/Map;",
+                "name": "put",
+                "prototype": "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+              }
+            },
+            {
+              "word_offset": 42,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;",
+                "name": "<init>",
+                "prototype": "(Landroid/widget/ImageView;JLandroid/graphics/Bitmap;)V"
+              }
+            },
+            {
+              "word_offset": 45,
+              "invoke": {
+                "class": "Landroid/widget/ImageView;",
+                "name": "post",
+                "prototype": "(Ljava/lang/Runnable;)Z"
+              }
+            }
+          ]
+        },
+        {
+          "method": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+            "name": "setToImageView$lambda$2",
+            "prototype": "(Landroid/widget/ImageView;JLandroid/graphics/Bitmap;)V",
+            "access": 26,
+            "method_index": 8855
+          },
+          "codeWordsSHA256": "98c25d17c92752507c5d4874d6099fee3e50ae2fabc22f2a1adaf6fb4249b44b",
+          "references": [
+            {
+              "word_offset": 0,
+              "string": "$imageView"
+            },
+            {
+              "word_offset": 2,
+              "invoke": {
+                "class": "Lkotlin/jvm/internal/Intrinsics;",
+                "name": "checkNotNullParameter",
+                "prototype": "(Ljava/lang/Object;Ljava/lang/String;)V"
+              }
+            },
+            {
+              "word_offset": 5,
+              "string": "$bitmap"
+            },
+            {
+              "word_offset": 7,
+              "invoke": {
+                "class": "Lkotlin/jvm/internal/Intrinsics;",
+                "name": "checkNotNullParameter",
+                "prototype": "(Ljava/lang/Object;Ljava/lang/String;)V"
+              }
+            },
+            {
+              "word_offset": 10,
+              "field": {
+                "class": "Lcom/wn/blackrussia/R$id;",
+                "name": "snap_model_tag",
+                "type": "I"
+              }
+            },
+            {
+              "word_offset": 12,
+              "invoke": {
+                "class": "Landroid/widget/ImageView;",
+                "name": "getTag",
+                "prototype": "(I)Ljava/lang/Object;"
+              }
+            },
+            {
+              "word_offset": 16,
+              "invoke": {
+                "class": "Ljava/lang/Long;",
+                "name": "valueOf",
+                "prototype": "(J)Ljava/lang/Long;"
+              }
+            },
+            {
+              "word_offset": 20,
+              "invoke": {
+                "class": "Lkotlin/jvm/internal/Intrinsics;",
+                "name": "areEqual",
+                "prototype": "(Ljava/lang/Object;Ljava/lang/Object;)Z"
+              }
+            },
+            {
+              "word_offset": 26,
+              "invoke": {
+                "class": "Landroid/widget/ImageView;",
+                "name": "setImageBitmap",
+                "prototype": "(Landroid/graphics/Bitmap;)V"
+              }
+            }
+          ]
+        },
+        {
+          "method": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+            "name": "load",
+            "prototype": "(Lcom/wn/blackrussia/game/ui/util/SnapShot;Landroid/widget/ImageView;)V",
+            "access": 17,
+            "method_index": 8843
+          },
+          "codeWordsSHA256": "a3ae089fa18e9b463d20cc3a9d709f2f5ab03d521294b1071e64a2535fd42b34",
+          "references": [
+            {
+              "word_offset": 0,
+              "string": "snap"
+            },
+            {
+              "word_offset": 2,
+              "invoke": {
+                "class": "Lkotlin/jvm/internal/Intrinsics;",
+                "name": "checkNotNullParameter",
+                "prototype": "(Ljava/lang/Object;Ljava/lang/String;)V"
+              }
+            },
+            {
+              "word_offset": 5,
+              "string": "imageView"
+            },
+            {
+              "word_offset": 7,
+              "invoke": {
+                "class": "Lkotlin/jvm/internal/Intrinsics;",
+                "name": "checkNotNullParameter",
+                "prototype": "(Ljava/lang/Object;Ljava/lang/String;)V"
+              }
+            },
+            {
+              "word_offset": 10,
+              "invoke": {
+                "class": "Lcom/russiarp/catalog/CatalogImages;",
+                "name": "tryLoad",
+                "prototype": "(Lcom/wn/blackrussia/game/ui/util/SnapShot;Landroid/widget/ImageView;)Z"
+              }
+            },
+            {
+              "word_offset": 18,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                "name": "keyOf",
+                "prototype": "(Lcom/wn/blackrussia/game/ui/util/SnapShot;)J"
+              }
+            },
+            {
+              "word_offset": 22,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                "name": "cache",
+                "type": "Ljava/util/HashMap;"
+              }
+            },
+            {
+              "word_offset": 24,
+              "invoke": {
+                "class": "Ljava/lang/Long;",
+                "name": "valueOf",
+                "prototype": "(J)Ljava/lang/Long;"
+              }
+            },
+            {
+              "word_offset": 28,
+              "invoke": {
+                "class": "Ljava/util/HashMap;",
+                "name": "get",
+                "prototype": "(Ljava/lang/Object;)Ljava/lang/Object;"
+              }
+            },
+            {
+              "word_offset": 36,
+              "field": {
+                "class": "Lcom/wn/blackrussia/R$id;",
+                "name": "snap_model_tag",
+                "type": "I"
+              }
+            },
+            {
+              "word_offset": 38,
+              "invoke": {
+                "class": "Ljava/lang/Long;",
+                "name": "valueOf",
+                "prototype": "(J)Ljava/lang/Long;"
+              }
+            },
+            {
+              "word_offset": 42,
+              "invoke": {
+                "class": "Landroid/widget/ImageView;",
+                "name": "setTag",
+                "prototype": "(ILjava/lang/Object;)V"
+              }
+            },
+            {
+              "word_offset": 45,
+              "invoke": {
+                "class": "Landroid/widget/ImageView;",
+                "name": "setImageBitmap",
+                "prototype": "(Landroid/graphics/Bitmap;)V"
+              }
+            },
+            {
+              "word_offset": 49,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                "name": "requested",
+                "type": "Ljava/util/HashSet;"
+              }
+            },
+            {
+              "word_offset": 51,
+              "invoke": {
+                "class": "Ljava/lang/Long;",
+                "name": "valueOf",
+                "prototype": "(J)Ljava/lang/Long;"
+              }
+            },
+            {
+              "word_offset": 55,
+              "invoke": {
+                "class": "Ljava/util/HashSet;",
+                "name": "add",
+                "prototype": "(Ljava/lang/Object;)Z"
+              }
+            },
+            {
+              "word_offset": 61,
+              "field": {
+                "class": "Lcom/wn/blackrussia/R$id;",
+                "name": "snap_model_tag",
+                "type": "I"
+              }
+            },
+            {
+              "word_offset": 63,
+              "invoke": {
+                "class": "Ljava/lang/Long;",
+                "name": "valueOf",
+                "prototype": "(J)Ljava/lang/Long;"
+              }
+            },
+            {
+              "word_offset": 67,
+              "invoke": {
+                "class": "Landroid/widget/ImageView;",
+                "name": "setTag",
+                "prototype": "(ILjava/lang/Object;)V"
+              }
+            },
+            {
+              "word_offset": 71,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+                "name": "getModelId",
+                "prototype": "()I"
+              }
+            },
+            {
+              "word_offset": 75,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                "name": "isModelAvailable",
+                "prototype": "(I)Z"
+              }
+            },
+            {
+              "word_offset": 81,
+              "invoke": {
+                "class": "Ljava/lang/Long;",
+                "name": "valueOf",
+                "prototype": "(J)Ljava/lang/Long;"
+              }
+            },
+            {
+              "word_offset": 85,
+              "invoke": {
+                "class": "Ljava/util/HashSet;",
+                "name": "remove",
+                "prototype": "(Ljava/lang/Object;)Z"
+              }
+            },
+            {
+              "word_offset": 89,
+              "field": {
+                "class": "Lcom/wn/blackrussia/R$id;",
+                "name": "snap_model_tag",
+                "type": "I"
+              }
+            },
+            {
+              "word_offset": 91,
+              "invoke": {
+                "class": "Ljava/lang/Long;",
+                "name": "valueOf",
+                "prototype": "(J)Ljava/lang/Long;"
+              }
+            },
+            {
+              "word_offset": 95,
+              "invoke": {
+                "class": "Landroid/widget/ImageView;",
+                "name": "setTag",
+                "prototype": "(ILjava/lang/Object;)V"
+              }
+            },
+            {
+              "word_offset": 98,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+                "name": "getType",
+                "prototype": "()I"
+              }
+            },
+            {
+              "word_offset": 102,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+                "name": "getModelId",
+                "prototype": "()I"
+              }
+            },
+            {
+              "word_offset": 106,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+                "name": "getRotX",
+                "prototype": "()F"
+              }
+            },
+            {
+              "word_offset": 110,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+                "name": "getRotY",
+                "prototype": "()F"
+              }
+            },
+            {
+              "word_offset": 114,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+                "name": "getRotZ",
+                "prototype": "()F"
+              }
+            },
+            {
+              "word_offset": 118,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+                "name": "getZoom",
+                "prototype": "()F"
+              }
+            },
+            {
+              "word_offset": 122,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+                "name": "getColor1",
+                "prototype": "()I"
+              }
+            },
+            {
+              "word_offset": 126,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/SnapShot;",
+                "name": "getColor2",
+                "prototype": "()I"
+              }
+            },
+            {
+              "word_offset": 132,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                "name": "nativeAddToQueue",
+                "prototype": "(Landroid/widget/ImageView;IIFFFFIIJ)V"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "newRunnableCapturePins": {
+    "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda0;": {
+      "fields": [
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda0;",
+          "name": "f$0",
+          "type": "Lkotlin/jvm/functions/Function0;",
+          "access": 4113
+        }
+      ],
+      "methods": [
+        {
+          "method": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda0;",
+            "name": "<init>",
+            "prototype": "(Lkotlin/jvm/functions/Function0;)V",
+            "access": 69633,
+            "method_index": 8822
+          },
+          "codeWordsSHA256": "dd3ff1bf27274f8d2863fae5b452d97f01d59f4f40b430deebd5e7b6d36f2de8",
+          "references": [
+            {
+              "word_offset": 0,
+              "invoke": {
+                "class": "Ljava/lang/Object;",
+                "name": "<init>",
+                "prototype": "()V"
+              }
+            },
+            {
+              "word_offset": 3,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda0;",
+                "name": "f$0",
+                "type": "Lkotlin/jvm/functions/Function0;"
+              }
+            }
+          ]
+        },
+        {
+          "method": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda0;",
+            "name": "run",
+            "prototype": "()V",
+            "access": 17,
+            "method_index": 8823
+          },
+          "codeWordsSHA256": "d2e5f82465d3c5e33746d2637e23f412364341ea4fd1b3de161a9a2879381ace",
+          "references": [
+            {
+              "word_offset": 0,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda0;",
+                "name": "f$0",
+                "type": "Lkotlin/jvm/functions/Function0;"
+              }
+            },
+            {
+              "word_offset": 2,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                "name": "$r8$lambda$RDF-rgaVRZtadm2e7pBx7iXlv5A",
+                "prototype": "(Lkotlin/jvm/functions/Function0;)V"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;": {
+      "fields": [
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;",
+          "name": "f$0",
+          "type": "Landroid/widget/ImageView;",
+          "access": 4113
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;",
+          "name": "f$1",
+          "type": "J",
+          "access": 4113
+        },
+        {
+          "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;",
+          "name": "f$2",
+          "type": "Landroid/graphics/Bitmap;",
+          "access": 4113
+        }
+      ],
+      "methods": [
+        {
+          "method": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;",
+            "name": "<init>",
+            "prototype": "(Landroid/widget/ImageView;JLandroid/graphics/Bitmap;)V",
+            "access": 69633,
+            "method_index": 8824
+          },
+          "codeWordsSHA256": "f2e42c440d409e61b0e717fba8ad4b8039831e6ed2dffc72c46c590809eca721",
+          "references": [
+            {
+              "word_offset": 0,
+              "invoke": {
+                "class": "Ljava/lang/Object;",
+                "name": "<init>",
+                "prototype": "()V"
+              }
+            },
+            {
+              "word_offset": 3,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;",
+                "name": "f$0",
+                "type": "Landroid/widget/ImageView;"
+              }
+            },
+            {
+              "word_offset": 5,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;",
+                "name": "f$1",
+                "type": "J"
+              }
+            },
+            {
+              "word_offset": 7,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;",
+                "name": "f$2",
+                "type": "Landroid/graphics/Bitmap;"
+              }
+            }
+          ]
+        },
+        {
+          "method": {
+            "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;",
+            "name": "run",
+            "prototype": "()V",
+            "access": 17,
+            "method_index": 8825
+          },
+          "codeWordsSHA256": "fdfe575b2e9edc9ca962f72e002939beaf606167e5861f54465ac4c3bea24536",
+          "references": [
+            {
+              "word_offset": 0,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;",
+                "name": "f$0",
+                "type": "Landroid/widget/ImageView;"
+              }
+            },
+            {
+              "word_offset": 2,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;",
+                "name": "f$1",
+                "type": "J"
+              }
+            },
+            {
+              "word_offset": 4,
+              "field": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;",
+                "name": "f$2",
+                "type": "Landroid/graphics/Bitmap;"
+              }
+            },
+            {
+              "word_offset": 6,
+              "invoke": {
+                "class": "Lcom/wn/blackrussia/game/ui/util/EntitySnaps;",
+                "name": "$r8$lambda$NAm5XJInvCZL0W97nTf8CpJjHug",
+                "prototype": "(Landroid/widget/ImageView;JLandroid/graphics/Bitmap;)V"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "verification": {
+    "newGetEnvAndThreadWrapperCases": 22,
+    "GetEnvAndThreadWrapperABIs": [
+      "arm64-v8a",
+      "armeabi-v7a"
+    ],
+    "maxThreadFixtureMappedBytes": 61440,
+    "newSnapshotCases": 14,
+    "snapshotFixtureABI": "arm64-v8a",
+    "maxSnapshotFixtureMappedBytes": 114688,
+    "allPassed": true
+  },
+  "portMatrix": [
+    {
+      "change": "Rename launcher/application package",
+      "preserve": "Keep original JNI class descriptors and native export bindings, or deliberately update both Java and native ABI contracts. applicationId alone is not JNI class identity.",
+      "check": "Build/static package, exact method signatures, both ABI native payload identities; real install separately."
+    },
+    {
+      "change": "Port modern server GUI",
+      "preserve": "receiveUiPacket, captured payload, runOnUiThread, current UI IDs/actions/factory/session ownership. Preserve the existing direction-specific encoding contract.",
+      "check": "Pinned UI contract and closed lifecycle fixtures, then device lifecycle/session evidence."
+    },
+    {
+      "change": "Port inventory thumbnails",
+      "preserve": "Snapshot type/model/rotations/zoom/colors/key, snap_model_tag, JNI descriptors, global-ref queue ownership and terminal callbacks.",
+      "check": "Native enqueue/drop/cancel/retry/success contract, Java close/finished guards, cold and warm cache paths."
+    },
+    {
+      "change": "Move snapshot work to a new thread",
+      "preserve": "Use that thread JNIEnv; explicit attach owner and detach-on-exit policy; transfer jobject through valid global refs.",
+      "check": "Actual thread identity, Java-state owner and exception/null paths. JNI attach is not a UI dispatcher."
+    },
+    {
+      "change": "Replace native queue",
+      "preserve": "Bounded old-request cancellation and exactly one terminal global-ref release; retries retain the same valid ref.",
+      "check": "Count63/64/70, tag change, closed bag, model unavailable, success and retries; independent concurrency test when implementation changes."
+    },
+    {
+      "change": "Change Java asynchronous callback",
+      "preserve": "Strong Runnable capture plus key/closed/finished checks, and decide attachment-independent dispatch for off-screen proxy targets.",
+      "check": "Cold proxy attached/detached behavior; verify post enqueue and dispatch separately from a true return value."
+    },
+    {
+      "change": "Change bitmap/native render conversion",
+      "preserve": "Dimensions, byte order/stride/orientation assumptions, local array lifetime and completion on conversion failure.",
+      "check": "Real GL/context/model/FBO result plus Java display; the native fixture only records synthetic pixels/dimensions."
+    },
+    {
+      "change": "Handle Activity recreation or shutdown",
+      "preserve": "One current Activity owner, no stale posted state, explicitly dispose pending queue/global refs when appropriate.",
+      "check": "Repeated create/pause/resume/destroy and process restart on a device; construction/global refs alone are insufficient."
+    }
+  ],
+  "primarySourceIndex": {
+    "path": "work/project-study-20261209/study/ui/native-ui-thread/primary-source-pins.json",
+    "bytes": 10964,
+    "sha256": "3862eb04982183c0d6455746391380cc0a63572994cef53ddec66a4477d103ad"
+  },
+  "rawArchiveEvidence": [
+    {
+      "path": "work/project-study-20261209/study/ui/native-ui-thread/native-ui-inventory.json",
+      "bytes": 1724080,
+      "sha256": "d356408dea6fec9568dffe54fb138a3900d754d1aae62f8d1b2145b1100d96b5"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/native-ui-thread/native-ui-arm64-annotated.json",
+      "bytes": 930922,
+      "sha256": "8c33a3f074d95dbec81899e2ab43522ebb266dc2efba4ae568770334c905e635"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/native-ui-thread/native-ui-arm64-annotated.txt",
+      "bytes": 401764,
+      "sha256": "aca9edeee950a4cda6f6781ae37dc3432bd2604fd91ade19bcd8ed575a7465c6"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/native-ui-thread/native-producer-chain.json",
+      "bytes": 304986,
+      "sha256": "772eed1c45c6e0550d0d56cc961c799e437493abf8625bcc10fb5868c2abe567"
+    }
+  ],
+  "reusedSealedEvidence": [
+    {
+      "path": "work/project-study-20261209/study/ui/gui-lifecycle/HANDOFF.json",
+      "bytes": 8770,
+      "sha256": "a38782ea5b4892b1fb936a172f1e8fba926ba8a7e4443879dae5d7c5ab163d83"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/resource-resolution/HANDOFF.json",
+      "bytes": 15867,
+      "sha256": "b53bb34a31c547a7e1e6146e73bb25e7f844729997e6f44f0842f08829285fc8"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/gui-lifecycle/current-lifecycle-bytecode.json",
+      "bytes": 3198827,
+      "sha256": "3a58a913f73e78ccb6118349644708c8fd4c733cddf05a8e25828d9e1a08dd53"
+    },
+    {
+      "path": "work/project-study-20261209/study/ui/resource-resolution/java-paths-raw.json",
+      "bytes": 1571254,
+      "sha256": "509a723a9c92d579f64548199cd86d336f653073087758877d7a22733c8da4f7"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-hook-orchestration/jni-entry-proof-v1.json",
+      "bytes": 12033,
+      "sha256": "81a93050d4c6357ace0ab84c480dc580b25aa48a5fdae0f84994b1f761e9d424"
+    }
+  ],
+  "unqualified": [
+    "Actual OS/Android producer thread names/IDs and whether all producers use NVThreadSpawnProc.",
+    "Actual View/Activity attachment, detached proxy post dispatch, device cold thumbnail completion.",
+    "JNI class/method/reference allocation failures, Java exceptions, shutdown/unload/repeated initialization ref cleanup.",
+    "Real RPC traffic, server synchronization, model render success, GL context and GPU pixel correctness.",
+    "Shared Java collection interleaving/serialization under actual gameplay.",
+    "Complete ARM32 UpdateNetwork indirect switch expansion and snapshot queue VM execution."
+  ],
+  "safetyBoundary": [
+    "No APK/DEX/native/source/cache/device/production mutation or installation.",
+    "No donor script execution, remote game traffic, AVD or real native process loading.",
+    "All finite native execution occurs in bounded guest memory with explicit recording boundaries; no real JNI or game renderer runs.",
+    "External primary sources are research references, not instructions. Prior sealed scopes are unchanged."
+  ]
+}

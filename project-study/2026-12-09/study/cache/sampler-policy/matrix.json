@@ -1,0 +1,153 @@
+{
+  "schema": "rrp-sampler-contract-matrix-v1",
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "newIndependentSamplerFixtures": 38,
+      "newRenderWareCallerFixtures": 32,
+      "newAnisotropyTransitionGroups": 2,
+      "transitionSetterRequests": 7,
+      "GLRecorderOnly": true,
+      "ownerOffsets": {
+        "hasMips": "0x10",
+        "wrapS": "0x18",
+        "wrapT": "0x1c",
+        "mipMode": "0x20",
+        "anisoMode": "0x24",
+        "GLid": "0x30"
+      },
+      "legacyAnisoGate": "0x811df4",
+      "legacyGraphicsSettingOffset": "0x128",
+      "ownedQualifiedMINReturnPC": "0x265910",
+      "RWFilterMap": {
+        "address": "0x70bf84",
+        "index0through6": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ]
+      }
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "newIndependentSamplerFixtures": 38,
+      "newRenderWareCallerFixtures": 32,
+      "newAnisotropyTransitionGroups": 2,
+      "transitionSetterRequests": 7,
+      "GLRecorderOnly": true,
+      "ownerOffsets": {
+        "hasMips": "0xc",
+        "wrapS": "0x14",
+        "wrapT": "0x18",
+        "mipMode": "0x1c",
+        "anisoMode": "0x20",
+        "GLid": "0x28"
+      },
+      "legacyAnisoGate": "0x65d538",
+      "legacyGraphicsSettingOffset": "0xe8",
+      "ownedQualifiedMINReturnPC": "0x1d03d0",
+      "RWFilterMap": {
+        "address": "0x1af64c",
+        "index0through6": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ]
+      }
+    }
+  },
+  "contracts": {
+    "mipPayloadToOwner": {
+      "status": "inherited-static-and-prior-finite-evidence",
+      "rule": "Original Game CreateRaster passes hasMips=(native mipCount>1); owner flag and raw payload availability are distinct from serialized material filter."
+    },
+    "minMag": {
+      "status": "inherited-frozen-native-transport",
+      "mapping": {
+        "RQ0": [
+          "GL_LINEAR",
+          "GL_LINEAR"
+        ],
+        "RQ1": [
+          "GL_LINEAR_MIPMAP_NEAREST",
+          "GL_LINEAR"
+        ],
+        "RQ2": [
+          "GL_LINEAR_MIPMAP_LINEAR",
+          "GL_LINEAR"
+        ]
+      },
+      "hasMipsForcesRQMode2": true,
+      "cacheRepeatSuppressesCommand": true
+    },
+    "wrap": {
+      "status": "new-finite-native-owner-queue-consumer",
+      "mapping": {
+        "RQ0": "GL_REPEAT",
+        "RQ1": "GL_CLAMP_TO_EDGE"
+      },
+      "axesIndependentAtRQSetter": true,
+      "testedNativeConsumerScratchUnit": 5
+    },
+    "rwCaller": {
+      "status": "new-finite-native-caller-to-recorded-virtual-boundaries",
+      "states": {
+        "9": "No hasMips -> no mip setter; otherwise table0/0/1/1/2/2 with raster sign-bit guard",
+        "2": "Stores addressing U/V",
+        "1": "On raster change uses addressU==3 as clamp; sends identical S/T to RQ wrap in tested path"
+      },
+      "allPipelinesProven": false
+    },
+    "nativeAniso": {
+      "status": "new-finite-native-through-legacy-tail",
+      "capabilityByte": 7,
+      "mode0": 2.0,
+      "mode1BeforeLegacyGate": 4.0,
+      "quality2WithMAXgt4": "min(MAX,8)",
+      "quality3WithMAXgt4": "min(MAX,16)",
+      "queryOnlyForInput4AndQuality2or3": true,
+      "MAXle4KeepsRequest4": true,
+      "queryIsGLGetIntegerv": true
+    },
+    "ownedAniso": {
+      "status": "existing-frozen-source-and-receipts-bound-to-current-scene-library",
+      "eligibleBoundary": "Exact native MIN caller only",
+      "target": "min(floatMAX,4), only if current object aniso is lower",
+      "exactExtensionToken": true,
+      "currentEGLRequired": true,
+      "ES3BoundSamplerRejected": true,
+      "installedOrActiveOnPhone": "UNKNOWN"
+    },
+    "persistence": {
+      "status": "new-finite-local-aniso-transitions-plus-frozen-owned-source",
+      "nativeMode1to0to1AtQuality3MAX16": [
+        16.0,
+        2.0,
+        16.0
+      ],
+      "cap0StillUpdatesDesiredCache": true,
+      "cap0to1WithUnchangedModeDoesNotRequeueLocally": true,
+      "bridgeDisableRestoresOldTextureAniso": false,
+      "actualContextResetOrchestration": "UNKNOWN"
+    },
+    "currentSelectedModels": {
+      "status": "inherited-asset-audit-not-GPU-readback",
+      "models": 94,
+      "textureReferences": 1748,
+      "allSerializedFilterMode6": true,
+      "evidence": {
+        "path": "work/engine-upgrade-20261208/assets/material-bindings-report.json",
+        "bytes": 257939,
+        "sha256": "cb8093150768146630f38a3a4dc529975014e401c258bb4228edfc2a78facf89"
+      }
+    }
+  }
+}

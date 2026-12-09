@@ -1,0 +1,763 @@
+{
+  "schema": "rrp-native-snapshot-ownership-finite-v1",
+  "createdUTC": "2026-12-09T04:13:53.679898+00:00",
+  "ABI": "arm64-v8a",
+  "MPSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+  "AndroidOrJavaVMExecuted": false,
+  "GLOrGameRendererExecuted": false,
+  "ActualThreadCreated": false,
+  "cases": [
+    {
+      "fixture": {
+        "label": "enqueue-empty",
+        "add": true,
+        "queueCount": 0
+      },
+      "events": [
+        {
+          "boundary": "JNIEnv.NewGlobalRef",
+          "input": "fixture ImageView local ref",
+          "output": "distinct fixture global ref"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "lock"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "unlock"
+        }
+      ],
+      "mappedBytes": 77824,
+      "instructionsIncludingRecorders": 84,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "enqueue-count63",
+        "add": true,
+        "queueCount": 63
+      },
+      "events": [
+        {
+          "boundary": "JNIEnv.NewGlobalRef",
+          "input": "fixture ImageView local ref",
+          "output": "distinct fixture global ref"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "lock"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "unlock"
+        }
+      ],
+      "mappedBytes": 77824,
+      "instructionsIncludingRecorders": 84,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "enqueue-count64-drops-one",
+        "add": true,
+        "queueCount": 64
+      },
+      "events": [
+        {
+          "boundary": "JNIEnv.NewGlobalRef",
+          "input": "fixture ImageView local ref",
+          "output": "distinct fixture global ref"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "lock"
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.GetStaticMethodID",
+          "method": "onSnapCancelled",
+          "signature": "(J)V"
+        },
+        {
+          "boundary": "JNIEnv.CallStaticVoidMethodV",
+          "method": "onSnapCancelled",
+          "signature": "(J)V",
+          "actualNativeVaListDecoded": true,
+          "key": "0x1122334455667788"
+        },
+        {
+          "boundary": "JNIEnv.DeleteGlobalRef",
+          "reference": "0x7101100"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "unlock"
+        }
+      ],
+      "mappedBytes": 102400,
+      "instructionsIncludingRecorders": 216,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "enqueue-count70-drops-seven",
+        "add": true,
+        "queueCount": 70
+      },
+      "events": [
+        {
+          "boundary": "JNIEnv.NewGlobalRef",
+          "input": "fixture ImageView local ref",
+          "output": "distinct fixture global ref"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "lock"
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.GetStaticMethodID",
+          "method": "onSnapCancelled",
+          "signature": "(J)V"
+        },
+        {
+          "boundary": "JNIEnv.CallStaticVoidMethodV",
+          "method": "onSnapCancelled",
+          "signature": "(J)V",
+          "actualNativeVaListDecoded": true,
+          "key": "0x1122334455667788"
+        },
+        {
+          "boundary": "JNIEnv.DeleteGlobalRef",
+          "reference": "0x7101100"
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.CallStaticVoidMethodV",
+          "method": "onSnapCancelled",
+          "signature": "(J)V",
+          "actualNativeVaListDecoded": true,
+          "key": "0x1122334455667789"
+        },
+        {
+          "boundary": "JNIEnv.DeleteGlobalRef",
+          "reference": "0x7101108"
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.CallStaticVoidMethodV",
+          "method": "onSnapCancelled",
+          "signature": "(J)V",
+          "actualNativeVaListDecoded": true,
+          "key": "0x112233445566778a"
+        },
+        {
+          "boundary": "JNIEnv.DeleteGlobalRef",
+          "reference": "0x7101110"
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.CallStaticVoidMethodV",
+          "method": "onSnapCancelled",
+          "signature": "(J)V",
+          "actualNativeVaListDecoded": true,
+          "key": "0x112233445566778b"
+        },
+        {
+          "boundary": "JNIEnv.DeleteGlobalRef",
+          "reference": "0x7101118"
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.CallStaticVoidMethodV",
+          "method": "onSnapCancelled",
+          "signature": "(J)V",
+          "actualNativeVaListDecoded": true,
+          "key": "0x112233445566778c"
+        },
+        {
+          "boundary": "JNIEnv.DeleteGlobalRef",
+          "reference": "0x7101120"
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.CallStaticVoidMethodV",
+          "method": "onSnapCancelled",
+          "signature": "(J)V",
+          "actualNativeVaListDecoded": true,
+          "key": "0x112233445566778d"
+        },
+        {
+          "boundary": "JNIEnv.DeleteGlobalRef",
+          "reference": "0x7101128"
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.CallStaticVoidMethodV",
+          "method": "onSnapCancelled",
+          "signature": "(J)V",
+          "actualNativeVaListDecoded": true,
+          "key": "0x112233445566778e"
+        },
+        {
+          "boundary": "JNIEnv.DeleteGlobalRef",
+          "reference": "0x7101130"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "unlock"
+        }
+      ],
+      "mappedBytes": 102400,
+      "instructionsIncludingRecorders": 786,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "process-empty",
+        "queueCount": 0
+      },
+      "events": [
+        {
+          "boundary": "ProcessVinyls-body-not-executed"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "lock"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "unlock"
+        }
+      ],
+      "mappedBytes": 77824,
+      "instructionsIncludingRecorders": 46,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "process-no-class",
+        "noClass": true
+      },
+      "events": [],
+      "mappedBytes": 73728,
+      "instructionsIncludingRecorders": 25,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "process-no-helper",
+        "noHelper": true
+      },
+      "events": [],
+      "mappedBytes": 73728,
+      "instructionsIncludingRecorders": 21,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "process-tag-cancelled",
+        "wanted": false
+      },
+      "events": [
+        {
+          "boundary": "ProcessVinyls-body-not-executed"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "lock"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "unlock"
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.GetStaticMethodID",
+          "method": "isStillWanted",
+          "signature": "(Landroid/widget/ImageView;J)Z"
+        },
+        {
+          "boundary": "JNIEnv.CallStaticBooleanMethodV",
+          "method": "isStillWanted",
+          "signature": "(Landroid/widget/ImageView;J)Z",
+          "actualNativeVaListDecoded": true,
+          "imageReference": "0x7101000",
+          "key": "0x1122334455667788",
+          "controlledResult": false
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.GetStaticMethodID",
+          "method": "onSnapCancelled",
+          "signature": "(J)V"
+        },
+        {
+          "boundary": "JNIEnv.CallStaticVoidMethodV",
+          "method": "onSnapCancelled",
+          "signature": "(J)V",
+          "actualNativeVaListDecoded": true,
+          "key": "0x1122334455667788"
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.DeleteGlobalRef",
+          "reference": "0x7101000"
+        }
+      ],
+      "mappedBytes": 102400,
+      "instructionsIncludingRecorders": 283,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "missing-model-terminal",
+        "model": 0,
+        "missingAttempts": 30
+      },
+      "events": [
+        {
+          "boundary": "ProcessVinyls-body-not-executed"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "lock"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "unlock"
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.GetStaticMethodID",
+          "method": "isStillWanted",
+          "signature": "(Landroid/widget/ImageView;J)Z"
+        },
+        {
+          "boundary": "JNIEnv.CallStaticBooleanMethodV",
+          "method": "isStillWanted",
+          "signature": "(Landroid/widget/ImageView;J)Z",
+          "actualNativeVaListDecoded": true,
+          "imageReference": "0x7101000",
+          "key": "0x1122334455667788",
+          "controlledResult": true
+        },
+        {
+          "boundary": "Log-recording-stub",
+          "format": "SnapShotsWrapper: \u043c\u043e\u0434\u0435\u043b\u044c %d \u0442\u0430\u043a \u0438 \u043d\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u043b\u0430\u0441\u044c"
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.GetStaticMethodID",
+          "method": "onSnapFailed",
+          "signature": "(J)V"
+        },
+        {
+          "boundary": "JNIEnv.CallStaticVoidMethodV",
+          "method": "onSnapFailed",
+          "signature": "(J)V",
+          "actualNativeVaListDecoded": true,
+          "key": "0x1122334455667788"
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.DeleteGlobalRef",
+          "reference": "0x7101000"
+        }
+      ],
+      "mappedBytes": 106496,
+      "instructionsIncludingRecorders": 295,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "missing-model-requeues",
+        "model": 0,
+        "missingAttempts": 29,
+        "requeue": true
+      },
+      "events": [
+        {
+          "boundary": "ProcessVinyls-body-not-executed"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "lock"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "unlock"
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.GetStaticMethodID",
+          "method": "isStillWanted",
+          "signature": "(Landroid/widget/ImageView;J)Z"
+        },
+        {
+          "boundary": "JNIEnv.CallStaticBooleanMethodV",
+          "method": "isStillWanted",
+          "signature": "(Landroid/widget/ImageView;J)Z",
+          "actualNativeVaListDecoded": true,
+          "imageReference": "0x7101000",
+          "key": "0x1122334455667788",
+          "controlledResult": true
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "lock"
+        },
+        {
+          "boundary": "std-deque-reappend-body-not-executed",
+          "retainedGlobalRef": "0x7101000",
+          "missingAttempts": 30,
+          "readyAttempts": 0
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "unlock"
+        }
+      ],
+      "mappedBytes": 94208,
+      "instructionsIncludingRecorders": 201,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "ready-settle-requeues",
+        "readyAttempts": 7,
+        "requeue": true
+      },
+      "events": [
+        {
+          "boundary": "ProcessVinyls-body-not-executed"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "lock"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "unlock"
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.GetStaticMethodID",
+          "method": "isStillWanted",
+          "signature": "(Landroid/widget/ImageView;J)Z"
+        },
+        {
+          "boundary": "JNIEnv.CallStaticBooleanMethodV",
+          "method": "isStillWanted",
+          "signature": "(Landroid/widget/ImageView;J)Z",
+          "actualNativeVaListDecoded": true,
+          "imageReference": "0x7101000",
+          "key": "0x1122334455667788",
+          "controlledResult": true
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "lock"
+        },
+        {
+          "boundary": "std-deque-reappend-body-not-executed",
+          "retainedGlobalRef": "0x7101000",
+          "missingAttempts": 0,
+          "readyAttempts": 8
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "unlock"
+        }
+      ],
+      "mappedBytes": 94208,
+      "instructionsIncludingRecorders": 222,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "object-success"
+      },
+      "events": [
+        {
+          "boundary": "ProcessVinyls-body-not-executed"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "lock"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "unlock"
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.GetStaticMethodID",
+          "method": "isStillWanted",
+          "signature": "(Landroid/widget/ImageView;J)Z"
+        },
+        {
+          "boundary": "JNIEnv.CallStaticBooleanMethodV",
+          "method": "isStillWanted",
+          "signature": "(Landroid/widget/ImageView;J)Z",
+          "actualNativeVaListDecoded": true,
+          "imageReference": "0x7101000",
+          "key": "0x1122334455667788",
+          "controlledResult": true
+        },
+        {
+          "boundary": "CreateObjectSnapShot-body-not-executed",
+          "model": 1,
+          "controlledTexture": true
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "ConvertTexToBitMapBytes-body-not-executed",
+          "controlledByteArray": true,
+          "controlledDimensions": [
+            80,
+            100
+          ]
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.GetStaticMethodID",
+          "method": "setToImageView",
+          "signature": "(Landroid/widget/ImageView;[BIIJ)V"
+        },
+        {
+          "boundary": "JNIEnv.CallStaticVoidMethodV",
+          "method": "setToImageView",
+          "signature": "(Landroid/widget/ImageView;[BIIJ)V",
+          "actualNativeVaListDecoded": true,
+          "imageReference": "0x7101000",
+          "byteArray": "0x7301000",
+          "width": 80,
+          "height": 100,
+          "key": "0x1122334455667788"
+        },
+        {
+          "boundary": "JNIEnv.DeleteLocalRef",
+          "reference": "0x7301000"
+        },
+        {
+          "boundary": "RwTextureDestroy-recording-stub",
+          "reference": "0x7300000"
+        },
+        {
+          "boundary": "JNIEnv.DeleteGlobalRef",
+          "reference": "0x7101000"
+        }
+      ],
+      "mappedBytes": 114688,
+      "instructionsIncludingRecorders": 366,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "object-render-return-null",
+        "textureNull": true
+      },
+      "events": [
+        {
+          "boundary": "ProcessVinyls-body-not-executed"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "lock"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "unlock"
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.GetStaticMethodID",
+          "method": "isStillWanted",
+          "signature": "(Landroid/widget/ImageView;J)Z"
+        },
+        {
+          "boundary": "JNIEnv.CallStaticBooleanMethodV",
+          "method": "isStillWanted",
+          "signature": "(Landroid/widget/ImageView;J)Z",
+          "actualNativeVaListDecoded": true,
+          "imageReference": "0x7101000",
+          "key": "0x1122334455667788",
+          "controlledResult": true
+        },
+        {
+          "boundary": "CreateObjectSnapShot-body-not-executed",
+          "model": 1,
+          "controlledTexture": false
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.GetStaticMethodID",
+          "method": "onSnapFailed",
+          "signature": "(J)V"
+        },
+        {
+          "boundary": "JNIEnv.CallStaticVoidMethodV",
+          "method": "onSnapFailed",
+          "signature": "(J)V",
+          "actualNativeVaListDecoded": true,
+          "key": "0x1122334455667788"
+        },
+        {
+          "boundary": "JNIEnv.DeleteGlobalRef",
+          "reference": "0x7101000"
+        }
+      ],
+      "mappedBytes": 110592,
+      "instructionsIncludingRecorders": 330,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "texture-to-bytearray-return-null",
+        "conversionNull": true
+      },
+      "events": [
+        {
+          "boundary": "ProcessVinyls-body-not-executed"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "lock"
+        },
+        {
+          "boundary": "mutex-recording-stub",
+          "operation": "unlock"
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "JNIEnv.GetStaticMethodID",
+          "method": "isStillWanted",
+          "signature": "(Landroid/widget/ImageView;J)Z"
+        },
+        {
+          "boundary": "JNIEnv.CallStaticBooleanMethodV",
+          "method": "isStillWanted",
+          "signature": "(Landroid/widget/ImageView;J)Z",
+          "actualNativeVaListDecoded": true,
+          "imageReference": "0x7101000",
+          "key": "0x1122334455667788",
+          "controlledResult": true
+        },
+        {
+          "boundary": "CreateObjectSnapShot-body-not-executed",
+          "model": 1,
+          "controlledTexture": true
+        },
+        {
+          "boundary": "GetEnv-recording-stub",
+          "controlledNonNull": true
+        },
+        {
+          "boundary": "ConvertTexToBitMapBytes-body-not-executed",
+          "controlledByteArray": false,
+          "controlledDimensions": [
+            80,
+            100
+          ]
+        },
+        {
+          "boundary": "RwTextureDestroy-recording-stub",
+          "reference": "0x7300000"
+        },
+        {
+          "boundary": "JNIEnv.DeleteGlobalRef",
+          "reference": "0x7101000"
+        }
+      ],
+      "mappedBytes": 102400,
+      "instructionsIncludingRecorders": 249,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "limits": [
+    "The original selected native queue/callback wrapper control flow executes against synthetic queue/model readiness/global pointers; no real models, scene, JNI or GPU is touched.",
+    "GetEnv is a recording boundary here; its original implementation is separately exercised by jni-thread-finite-v1.json for both ABIs.",
+    "The original C++ JNI varargs adapters execute and their actual AArch64 va_list is decoded at recording JNIEnv.CallStaticVoidMethodV/CallStaticBooleanMethodV boundaries; no ART or Java methods execute.",
+    "Render helpers, RGBA conversion, texture destruction, mutexes, and reappend body are recording stubs. Requeue fixtures establish retained ref and updated counters passed into that body, not a complete std::deque stress test.",
+    "The conversion-null fixture is controlled failure-path reachability, not evidence that a phone produces that state or that a user-visible defect occurs.",
+    "ARM32 snapshot ownership/callback paths have static instruction evidence only; these queue fixtures execute ARM64 only."
+  ],
+  "scriptPin": {
+    "path": "work/project-study-20261209/study/ui/native-ui-thread/probe_snapshot_queue.py",
+    "bytes": 15072,
+    "sha256": "94c9bcf1dc00363d318f88acf6d179348e97c7a5c1b737189df519fa4596fa0a"
+  }
+}

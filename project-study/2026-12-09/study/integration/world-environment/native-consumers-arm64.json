@@ -1,0 +1,3993 @@
+{
+  "schema": "rrp-world-environment-passive-arm64-consumers-v1",
+  "createdUTC": "2026-12-09T04:08:19.566951+00:00",
+  "status": "bounded_static_recipes_not_executed_paths",
+  "tool": {
+    "path": "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\llvm-objdump.exe",
+    "bytes": 18311320,
+    "sha256": "09a8a63b9e0dacca49f5a7b3c51a95790162a303533e0b77ca0c72ae51e2c22a"
+  },
+  "parser": {
+    "path": "work/project-study-20261209/study/integration/world-environment/elf_view.py",
+    "bytes": 2683,
+    "sha256": "563b28d7b8b4b398a3bc0fe9c3bbd3e265c23968de88cd2b39757f148e7636af"
+  },
+  "inputs": [
+    {
+      "path": "work/interior-native-audit/arm64-v8a/libGame.so",
+      "APKMember": "lib/arm64-v8a/libGame.so",
+      "bytes": 8978056,
+      "sha256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "ELFbits": 64,
+      "machine": 183
+    },
+    {
+      "path": "work/interior-native-audit/arm64-v8a/libmultiplayer.so",
+      "APKMember": "lib/arm64-v8a/libmultiplayer.so",
+      "bytes": 4312768,
+      "sha256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+      "ELFbits": 64,
+      "machine": 183
+    }
+  ],
+  "functions": [
+    {
+      "library": "libmultiplayer.so",
+      "symbol": "_Z9WorldTimeP13RPCParameters",
+      "bodyBytes": 592,
+      "bodySHA256": "87636b65aff2a131fc0921678b0ff565b5929127a89ac26738571bdafffcb3fb",
+      "instructionsDecoded": 148,
+      "conditionalBranches": 15,
+      "linearReferenceObservations": [
+        {
+          "instruction": 49,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "a9a78cca07158ad04ad15c220dd1988182f5ba645589c77d6b5d6c8b7a6ea913",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 50,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "9d37e282dff85f7c8fffc4daf3461561337a4a9da281111f2dbf927b7a99db77",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 89,
+          "operation": "GOT_reference",
+          "symbol": "pNetGame"
+        },
+        {
+          "instruction": 91,
+          "operation": "read_symbol_storage",
+          "symbol": "pNetGame",
+          "widthBytes": 8
+        }
+      ],
+      "namedCalls": [
+        {
+          "instruction": 12,
+          "kind": "direct_call",
+          "symbol": "strlen@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 23,
+          "kind": "tail_or_branch",
+          "symbol": "WorldTime(RPCParameters*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 31,
+          "kind": "direct_call",
+          "symbol": "_Znwm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 41,
+          "kind": "direct_call",
+          "symbol": "memcpy@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 44,
+          "kind": "direct_call",
+          "symbol": "_ZN3Log13traceLastFuncERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 48,
+          "kind": "direct_call",
+          "symbol": "_ZdlPv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 58,
+          "kind": "direct_call",
+          "symbol": "_ZN6RakNet9BitStreamC1EPhjb@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 63,
+          "kind": "direct_call",
+          "symbol": "_ZN6RakNet9BitStream8ReadBitsEPhib@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 66,
+          "kind": "direct_call",
+          "symbol": "strlen@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 81,
+          "kind": "direct_call",
+          "symbol": "memcpy@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 86,
+          "kind": "direct_call",
+          "symbol": "_ZdlPv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 94,
+          "kind": "direct_call",
+          "symbol": "_ZN6RakNet9BitStreamD1Ev@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 112,
+          "kind": "direct_call",
+          "symbol": "_Znwm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 118,
+          "kind": "tail_or_branch",
+          "symbol": "WorldTime(RPCParameters*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 124,
+          "kind": "direct_call",
+          "symbol": "CAudioStream::Process(RwMatrixTag*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 130,
+          "kind": "direct_call",
+          "symbol": "CAudioStream::Process(RwMatrixTag*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 131,
+          "kind": "tail_or_branch",
+          "symbol": "WorldTime(RPCParameters*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 136,
+          "kind": "direct_call",
+          "symbol": "_ZdlPv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 137,
+          "kind": "tail_or_branch",
+          "symbol": "WorldTime(RPCParameters*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 140,
+          "kind": "direct_call",
+          "symbol": "_ZN6RakNet9BitStreamD1Ev@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 146,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 147,
+          "kind": "direct_call",
+          "symbol": "__stack_chk_fail@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        }
+      ],
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "library": "libmultiplayer.so",
+      "symbol": "_Z9SetTimeExP13RPCParameters",
+      "bodyBytes": 820,
+      "bodySHA256": "c965fdf845811114d1ef291f95b8bbfa3db09507b000e5a87a9e989cbec638cd",
+      "instructionsDecoded": 205,
+      "conditionalBranches": 21,
+      "linearReferenceObservations": [
+        {
+          "instruction": 49,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "a9a78cca07158ad04ad15c220dd1988182f5ba645589c77d6b5d6c8b7a6ea913",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 50,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "9d37e282dff85f7c8fffc4daf3461561337a4a9da281111f2dbf927b7a99db77",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 116,
+          "operation": "GOT_reference",
+          "symbol": "pGame"
+        },
+        {
+          "instruction": 119,
+          "operation": "read_symbol_storage",
+          "symbol": "pGame",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 123,
+          "operation": "GOT_reference",
+          "symbol": "pNetGame"
+        },
+        {
+          "instruction": 126,
+          "operation": "read_symbol_storage",
+          "symbol": "pNetGame",
+          "widthBytes": 8
+        }
+      ],
+      "namedCalls": [
+        {
+          "instruction": 12,
+          "kind": "direct_call",
+          "symbol": "strlen@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 23,
+          "kind": "tail_or_branch",
+          "symbol": "SetTimeEx(RPCParameters*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 31,
+          "kind": "direct_call",
+          "symbol": "_Znwm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 41,
+          "kind": "direct_call",
+          "symbol": "memcpy@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 44,
+          "kind": "direct_call",
+          "symbol": "_ZN3Log13traceLastFuncERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 48,
+          "kind": "direct_call",
+          "symbol": "_ZdlPv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 58,
+          "kind": "direct_call",
+          "symbol": "_ZN6RakNet9BitStreamC1EPhjb@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 63,
+          "kind": "direct_call",
+          "symbol": "_ZN6RakNet9BitStream8ReadBitsEPhib@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 68,
+          "kind": "direct_call",
+          "symbol": "_ZN6RakNet9BitStream8ReadBitsEPhib@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 71,
+          "kind": "direct_call",
+          "symbol": "strlen@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 86,
+          "kind": "direct_call",
+          "symbol": "memcpy@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 91,
+          "kind": "direct_call",
+          "symbol": "_ZdlPv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 94,
+          "kind": "direct_call",
+          "symbol": "strlen@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 109,
+          "kind": "direct_call",
+          "symbol": "memcpy@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 114,
+          "kind": "direct_call",
+          "symbol": "_ZdlPv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 120,
+          "kind": "direct_call",
+          "symbol": "_ZN5CGame12SetWorldTimeEii@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 130,
+          "kind": "direct_call",
+          "symbol": "_ZN6RakNet9BitStreamD1Ev@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 148,
+          "kind": "direct_call",
+          "symbol": "_Znwm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 154,
+          "kind": "tail_or_branch",
+          "symbol": "SetTimeEx(RPCParameters*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 162,
+          "kind": "direct_call",
+          "symbol": "_Znwm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 168,
+          "kind": "tail_or_branch",
+          "symbol": "SetTimeEx(RPCParameters*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 174,
+          "kind": "direct_call",
+          "symbol": "CAudioStream::Process(RwMatrixTag*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 180,
+          "kind": "direct_call",
+          "symbol": "CAudioStream::Process(RwMatrixTag*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 186,
+          "kind": "direct_call",
+          "symbol": "CAudioStream::Process(RwMatrixTag*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 191,
+          "kind": "direct_call",
+          "symbol": "_ZdlPv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 192,
+          "kind": "tail_or_branch",
+          "symbol": "SetTimeEx(RPCParameters*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 193,
+          "kind": "tail_or_branch",
+          "symbol": "SetTimeEx(RPCParameters*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 194,
+          "kind": "tail_or_branch",
+          "symbol": "SetTimeEx(RPCParameters*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 197,
+          "kind": "direct_call",
+          "symbol": "_ZN6RakNet9BitStreamD1Ev@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 203,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 204,
+          "kind": "direct_call",
+          "symbol": "__stack_chk_fail@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        }
+      ],
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "library": "libmultiplayer.so",
+      "symbol": "_Z7WeatherP13RPCParameters",
+      "bodyBytes": 608,
+      "bodySHA256": "832d9615295a74b601b39c63ffd5cd54284b993fae3f0754d59033cdaab0a051",
+      "instructionsDecoded": 152,
+      "conditionalBranches": 15,
+      "linearReferenceObservations": [
+        {
+          "instruction": 49,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "a9a78cca07158ad04ad15c220dd1988182f5ba645589c77d6b5d6c8b7a6ea913",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 50,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "9d37e282dff85f7c8fffc4daf3461561337a4a9da281111f2dbf927b7a99db77",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 89,
+          "operation": "GOT_reference",
+          "symbol": "pNetGame"
+        },
+        {
+          "instruction": 90,
+          "operation": "read_symbol_storage",
+          "symbol": "pNetGame",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 91,
+          "operation": "GOT_reference",
+          "symbol": "pGame"
+        },
+        {
+          "instruction": 94,
+          "operation": "read_symbol_storage",
+          "symbol": "pGame",
+          "widthBytes": 8
+        }
+      ],
+      "namedCalls": [
+        {
+          "instruction": 12,
+          "kind": "direct_call",
+          "symbol": "strlen@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 23,
+          "kind": "tail_or_branch",
+          "symbol": "Weather(RPCParameters*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 31,
+          "kind": "direct_call",
+          "symbol": "_Znwm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 41,
+          "kind": "direct_call",
+          "symbol": "memcpy@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 44,
+          "kind": "direct_call",
+          "symbol": "_ZN3Log13traceLastFuncERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 48,
+          "kind": "direct_call",
+          "symbol": "_ZdlPv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 58,
+          "kind": "direct_call",
+          "symbol": "_ZN6RakNet9BitStreamC1EPhjb@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 63,
+          "kind": "direct_call",
+          "symbol": "_ZN6RakNet9BitStream8ReadBitsEPhib@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 66,
+          "kind": "direct_call",
+          "symbol": "strlen@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 81,
+          "kind": "direct_call",
+          "symbol": "memcpy@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 86,
+          "kind": "direct_call",
+          "symbol": "_ZdlPv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 96,
+          "kind": "direct_call",
+          "symbol": "_ZN5CGame15SetWorldWeatherEi@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 98,
+          "kind": "direct_call",
+          "symbol": "_ZN6RakNet9BitStreamD1Ev@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 116,
+          "kind": "direct_call",
+          "symbol": "_Znwm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 122,
+          "kind": "tail_or_branch",
+          "symbol": "Weather(RPCParameters*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 128,
+          "kind": "direct_call",
+          "symbol": "CAudioStream::Process(RwMatrixTag*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 134,
+          "kind": "direct_call",
+          "symbol": "CAudioStream::Process(RwMatrixTag*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 139,
+          "kind": "direct_call",
+          "symbol": "_ZdlPv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 140,
+          "kind": "tail_or_branch",
+          "symbol": "Weather(RPCParameters*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 141,
+          "kind": "tail_or_branch",
+          "symbol": "Weather(RPCParameters*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 144,
+          "kind": "direct_call",
+          "symbol": "_ZN6RakNet9BitStreamD1Ev@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 150,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 151,
+          "kind": "direct_call",
+          "symbol": "__stack_chk_fail@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        }
+      ],
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "library": "libmultiplayer.so",
+      "symbol": "_ZN5CGame12SetWorldTimeEii",
+      "bodyBytes": 48,
+      "bodySHA256": "3aa02c6fcb68f326c7f93126d8b2dce6f8d9d094e34249e53e208f9a755fc84c",
+      "instructionsDecoded": 12,
+      "conditionalBranches": 0,
+      "linearReferenceObservations": [
+        {
+          "instruction": 4,
+          "operation": "GOT_reference",
+          "symbol": "g_libGTASA"
+        },
+        {
+          "instruction": 6,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 8,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock20ms_nGameClockMinutesE",
+          "widthBytes": 1,
+          "sourceArgument": 2
+        },
+        {
+          "instruction": 9,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 10,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock18ms_nGameClockHoursE",
+          "widthBytes": 1,
+          "sourceArgument": 1
+        }
+      ],
+      "namedCalls": [
+        {
+          "instruction": 11,
+          "kind": "tail_or_branch",
+          "symbol": "_Z13ScriptCommandPK15ScriptCommand_tz@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        }
+      ],
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "library": "libmultiplayer.so",
+      "symbol": "_ZN5CGame12GetWorldTimeEPiS0_",
+      "bodyBytes": 40,
+      "bodySHA256": "15ab9db6d6be126445b7672bcab9c7550ced8501765805da9f20afb45aa46f11",
+      "instructionsDecoded": 10,
+      "conditionalBranches": 0,
+      "linearReferenceObservations": [
+        {
+          "instruction": 1,
+          "operation": "GOT_reference",
+          "symbol": "g_libGTASA"
+        },
+        {
+          "instruction": 2,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 5,
+          "operation": "read_Game_symbol",
+          "symbol": "_ZN6CClock20ms_nGameClockMinutesE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 6,
+          "operation": "write_object_member",
+          "argumentBase": 2,
+          "memberFingerprint": "4f587985365974596c591d42327562722ad50b1ae78f28ecc413891e7b85f1e5",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 7,
+          "operation": "read_Game_symbol",
+          "symbol": "_ZN6CClock18ms_nGameClockHoursE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 8,
+          "operation": "write_object_member",
+          "argumentBase": 1,
+          "memberFingerprint": "e348257ed6d00ef430391febb897b529694897eefec945a8e16f20bcee055a74",
+          "widthBytes": 4
+        }
+      ],
+      "namedCalls": [],
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "library": "libmultiplayer.so",
+      "symbol": "_ZN5CGame15SetWorldWeatherEi",
+      "bodyBytes": 96,
+      "bodySHA256": "219edced75dc1611d994a00fd311a0cdd0d0a06f74567c845634415b7734346c",
+      "instructionsDecoded": 24,
+      "conditionalBranches": 1,
+      "linearReferenceObservations": [
+        {
+          "instruction": 7,
+          "operation": "GOT_reference",
+          "symbol": "g_libGTASA"
+        },
+        {
+          "instruction": 9,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 13,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "a87ed6015f92e6f56ee23ccc896228ac5968b075d2a01b1e0ee9623708e4fe7e",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 15,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 18,
+          "operation": "write_named_storage",
+          "symbol": "_ZN8CWeather14NewWeatherTypeE",
+          "widthBytes": 2,
+          "sourceArgument": 1
+        },
+        {
+          "instruction": 19,
+          "operation": "write_named_storage",
+          "symbol": "_ZN8CWeather14OldWeatherTypeE",
+          "widthBytes": 2,
+          "sourceArgument": 1
+        }
+      ],
+      "namedCalls": [
+        {
+          "instruction": 12,
+          "kind": "resolved_Game_relative_call",
+          "symbol": "_ZN8CWeather15ForceWeatherNowEs",
+          "labelIsExactSymbol": true,
+          "classification": "calculated_relative_target_matches_Game_symbol"
+        }
+      ],
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "library": "libmultiplayer.so",
+      "symbol": "_ZN5CGame11EnableClockEb",
+      "bodyBytes": 280,
+      "bodySHA256": "e2b5707f5bd2d3d9f69a025cdbc81a24e795f1aacda3fcf40ce7caa1217ca0b5",
+      "instructionsDecoded": 70,
+      "conditionalBranches": 2,
+      "linearReferenceObservations": [
+        {
+          "instruction": 7,
+          "operation": "GOT_reference",
+          "symbol": "g_libGTASA"
+        },
+        {
+          "instruction": 11,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 15,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 25,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock6UpdateEv",
+          "widthBytes": 4,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 27,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 32,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "a87ed6015f92e6f56ee23ccc896228ac5968b075d2a01b1e0ee9623708e4fe7e",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 41,
+          "operation": "GOT_reference",
+          "symbol": "_ZN5CHook3libE"
+        },
+        {
+          "instruction": 42,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN5CHook3libE",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 54,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 55,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "a87ed6015f92e6f56ee23ccc896228ac5968b075d2a01b1e0ee9623708e4fe7e",
+          "widthBytes": 1
+        }
+      ],
+      "namedCalls": [
+        {
+          "instruction": 13,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 20,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 26,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 37,
+          "kind": "tail_or_branch",
+          "symbol": "CGame::EnableClock(bool)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 43,
+          "kind": "direct_call",
+          "symbol": "dlsym@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 47,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 53,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 67,
+          "kind": "direct_call",
+          "symbol": "_Z3LogPKcz@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 69,
+          "kind": "direct_call",
+          "symbol": "exit@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        }
+      ],
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "library": "libmultiplayer.so",
+      "symbol": "_ZN6CClock11InjectHooksEv",
+      "bodyBytes": 228,
+      "bodySHA256": "6909645baa75607df9e44bd286f145c8f3fdb1d8cb4473e51cc4d25df8b4be00",
+      "instructionsDecoded": 57,
+      "conditionalBranches": 0,
+      "linearReferenceObservations": [
+        {
+          "instruction": 7,
+          "operation": "GOT_reference",
+          "symbol": "g_libGTASA"
+        },
+        {
+          "instruction": 9,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 16,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock20ms_nGameClockSecondsE"
+        },
+        {
+          "instruction": 19,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 27,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock20ms_nGameClockMinutesE"
+        },
+        {
+          "instruction": 30,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 39,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock18ms_nGameClockHoursE"
+        },
+        {
+          "instruction": 42,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 50,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock17ms_nGameClockDaysE"
+        }
+      ],
+      "namedCalls": [
+        {
+          "instruction": 12,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 18,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 23,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 29,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 35,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 41,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 47,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 56,
+          "kind": "tail_or_branch",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        }
+      ],
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "library": "libmultiplayer.so",
+      "symbol": "_ZN8CWeather11InjectHooksEv",
+      "bodyBytes": 652,
+      "bodySHA256": "3eba46bc9d4c06f965d3e3d311080e870831a6d1b80de2f456013b47ad22df83",
+      "instructionsDecoded": 163,
+      "conditionalBranches": 0,
+      "linearReferenceObservations": [
+        {
+          "instruction": 8,
+          "operation": "GOT_reference",
+          "symbol": "g_libGTASA"
+        },
+        {
+          "instruction": 10,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 17,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather4WindE"
+        },
+        {
+          "instruction": 20,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 29,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather7WindDirE"
+        },
+        {
+          "instruction": 32,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 42,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather9FoggynessE"
+        },
+        {
+          "instruction": 45,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 53,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather13CloudCoverageE"
+        },
+        {
+          "instruction": 56,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 64,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather7RainbowE"
+        },
+        {
+          "instruction": 67,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 77,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather14ExtraSunnynessE"
+        },
+        {
+          "instruction": 80,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 88,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather23TrafficLightsBrightnessE"
+        },
+        {
+          "instruction": 91,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 99,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather8SunGlareE"
+        },
+        {
+          "instruction": 102,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 110,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather4RainE"
+        },
+        {
+          "instruction": 113,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 121,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather14UnderWaternessE"
+        },
+        {
+          "instruction": 124,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 134,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather14OldWeatherTypeE"
+        },
+        {
+          "instruction": 137,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 145,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather14NewWeatherTypeE"
+        },
+        {
+          "instruction": 148,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 156,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather17ForcedWeatherTypeE"
+        }
+      ],
+      "namedCalls": [
+        {
+          "instruction": 13,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 19,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 25,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 31,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 38,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 44,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 49,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 55,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 60,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 66,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 73,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 79,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 84,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 90,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 95,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 101,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 106,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 112,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 117,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 123,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 130,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 136,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 141,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 147,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 152,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 162,
+          "kind": "tail_or_branch",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        }
+      ],
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "library": "libmultiplayer.so",
+      "symbol": "_ZN10CTimeCycle11InjectHooksEv",
+      "bodyBytes": 132,
+      "bodySHA256": "6b6f1f17cc2a82ff1e08d8da9275d02e251d72c97b920ff53a02c4ce5511903b",
+      "instructionsDecoded": 33,
+      "conditionalBranches": 0,
+      "linearReferenceObservations": [
+        {
+          "instruction": 7,
+          "operation": "GOT_reference",
+          "symbol": "g_libGTASA"
+        },
+        {
+          "instruction": 9,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 16,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle16m_CurrentColoursE"
+        },
+        {
+          "instruction": 19,
+          "operation": "read_symbol_storage",
+          "symbol": "g_libGTASA",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 27,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle18m_BelowHorizonGreyE"
+        }
+      ],
+      "namedCalls": [
+        {
+          "instruction": 12,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 18,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 23,
+          "kind": "direct_call",
+          "symbol": "_ZN5CHook6UnFuckEmm@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 32,
+          "kind": "tail_or_branch",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        }
+      ],
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "library": "libmultiplayer.so",
+      "symbol": "_ZN7CSkyBox19UpdateFromGameClockEv",
+      "bodyBytes": 208,
+      "bodySHA256": "91d0200856c53ee5a2febcfea6d2b1cdb162f3683b4cd0f74414a9e4b1ea749b",
+      "instructionsDecoded": 52,
+      "conditionalBranches": 3,
+      "linearReferenceObservations": [
+        {
+          "instruction": 3,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock18ms_nGameClockHoursE"
+        },
+        {
+          "instruction": 4,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock18ms_nGameClockHoursE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 5,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock20ms_nGameClockMinutesE"
+        },
+        {
+          "instruction": 6,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock20ms_nGameClockMinutesE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 33,
+          "operation": "GOT_reference",
+          "symbol": "_ZN7CSkyBox10m_iSkyTypeE"
+        },
+        {
+          "instruction": 34,
+          "operation": "write_named_storage",
+          "symbol": "_ZN7CSkyBox10m_iSkyTypeE",
+          "widthBytes": 4,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 49,
+          "operation": "GOT_reference",
+          "symbol": "_ZN7CSkyBox13m_fSkyMixCoefE"
+        },
+        {
+          "instruction": 50,
+          "operation": "write_named_storage",
+          "symbol": "_ZN7CSkyBox13m_fSkyMixCoefE",
+          "widthBytes": 4,
+          "sourceArgument": null
+        }
+      ],
+      "namedCalls": [],
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "library": "libmultiplayer.so",
+      "symbol": "_ZN8CNetGame7ProcessEv",
+      "bodyBytes": 284,
+      "bodySHA256": "32ceee8050f99f800014f8b04938e6d0275404c991740d006ad418dd488836f8",
+      "instructionsDecoded": 71,
+      "conditionalBranches": 9,
+      "linearReferenceObservations": [
+        {
+          "instruction": 18,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "fb8f2b53c19b68bfa4b6c3b76714c3af2e72386c019499ca24ba6a94d363cb6b",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 22,
+          "operation": "GOT_reference",
+          "symbol": "pGame"
+        },
+        {
+          "instruction": 25,
+          "operation": "read_symbol_storage",
+          "symbol": "pGame",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 27,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "2c8b9b7dd1c86d4145ed983db9f622f2c46d3a6dd10896e7796bb5211f5e6666",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 30,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "68623c28ad19876578a48863d0f6e4ba43b7736a64bc4e9ac2d7a9a00b0c8ab1",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 34,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "68623c28ad19876578a48863d0f6e4ba43b7736a64bc4e9ac2d7a9a00b0c8ab1",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 38,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "68623c28ad19876578a48863d0f6e4ba43b7736a64bc4e9ac2d7a9a00b0c8ab1",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 45,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "2c8b9b7dd1c86d4145ed983db9f622f2c46d3a6dd10896e7796bb5211f5e6666",
+          "widthBytes": 4
+        }
+      ],
+      "namedCalls": [
+        {
+          "instruction": 9,
+          "kind": "direct_call",
+          "symbol": "_Z12GetTickCountv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 15,
+          "kind": "direct_call",
+          "symbol": "_ZN8CNetGame13UpdateNetworkEv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 16,
+          "kind": "direct_call",
+          "symbol": "_Z12GetTickCountv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 26,
+          "kind": "direct_call",
+          "symbol": "_ZN5CGame12SetWorldTimeEii@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 33,
+          "kind": "direct_call",
+          "symbol": "_ZN11CPlayerPool7ProcessEv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 37,
+          "kind": "direct_call",
+          "symbol": "_ZN12CVehiclePool7ProcessEv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 41,
+          "kind": "direct_call",
+          "symbol": "_ZN11CPickupPool7ProcessEv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 42,
+          "kind": "direct_call",
+          "symbol": "_ZN16CAudioStreamPool7ProcessEv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 43,
+          "kind": "tail_or_branch",
+          "symbol": "CNetGame::Process()",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 44,
+          "kind": "direct_call",
+          "symbol": "_ZN8CNetGame20ProcessLoadingScreenEv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 51,
+          "kind": "tail_or_branch",
+          "symbol": "_ZN8CNetGame17ProcessConnectingEv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 57,
+          "kind": "direct_call",
+          "symbol": "__cxa_guard_acquire@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 59,
+          "kind": "direct_call",
+          "symbol": "_Z12GetTickCountv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 63,
+          "kind": "direct_call",
+          "symbol": "__cxa_guard_release@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 64,
+          "kind": "tail_or_branch",
+          "symbol": "CNetGame::Process()",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 68,
+          "kind": "direct_call",
+          "symbol": "__cxa_guard_abort@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 70,
+          "kind": "direct_call",
+          "symbol": "__emutls_get_address",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        }
+      ],
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "library": "libGame.so",
+      "symbol": "_ZN8CWeather12ForceWeatherEs",
+      "bodyBytes": 16,
+      "bodySHA256": "13b196600b1b3a40100e1681e70d97e7dc87543daaf2e534f13734502984fe35",
+      "instructionsDecoded": 4,
+      "conditionalBranches": 0,
+      "linearReferenceObservations": [
+        {
+          "instruction": 1,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather17ForcedWeatherTypeE"
+        },
+        {
+          "instruction": 2,
+          "operation": "write_named_storage",
+          "symbol": "_ZN8CWeather17ForcedWeatherTypeE",
+          "widthBytes": 2,
+          "sourceArgument": 0
+        }
+      ],
+      "namedCalls": [],
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "library": "libGame.so",
+      "symbol": "_ZN8CWeather15ForceWeatherNowEs",
+      "bodyBytes": 40,
+      "bodySHA256": "a831d012536c3bd401b8ff2d92f27b2168c7ba7f9e99759aba6d5eabb44e178d",
+      "instructionsDecoded": 10,
+      "conditionalBranches": 0,
+      "linearReferenceObservations": [
+        {
+          "instruction": 3,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather17ForcedWeatherTypeE"
+        },
+        {
+          "instruction": 4,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather14OldWeatherTypeE"
+        },
+        {
+          "instruction": 5,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather14NewWeatherTypeE"
+        },
+        {
+          "instruction": 6,
+          "operation": "write_named_storage",
+          "symbol": "_ZN8CWeather17ForcedWeatherTypeE",
+          "widthBytes": 2,
+          "sourceArgument": 0
+        },
+        {
+          "instruction": 7,
+          "operation": "write_named_storage",
+          "symbol": "_ZN8CWeather14OldWeatherTypeE",
+          "widthBytes": 2,
+          "sourceArgument": 0
+        },
+        {
+          "instruction": 8,
+          "operation": "write_named_storage",
+          "symbol": "_ZN8CWeather14NewWeatherTypeE",
+          "widthBytes": 2,
+          "sourceArgument": 0
+        }
+      ],
+      "namedCalls": [],
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "library": "libGame.so",
+      "symbol": "_ZN6CClock12SetGameClockEhhh",
+      "bodyBytes": 320,
+      "bodySHA256": "e954ab06f0df4b9f9b49795bead1871f5b13ce4477b5cfb8be1c7ec10892ad5c",
+      "instructionsDecoded": 80,
+      "conditionalBranches": 5,
+      "linearReferenceObservations": [
+        {
+          "instruction": 1,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CTimer22m_snTimeInMillisecondsE"
+        },
+        {
+          "instruction": 3,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock17ms_nLastClockTickE"
+        },
+        {
+          "instruction": 5,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CTimer22m_snTimeInMillisecondsE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 7,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock18ms_nGameClockHoursE"
+        },
+        {
+          "instruction": 8,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock20ms_nGameClockMinutesE"
+        },
+        {
+          "instruction": 10,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock17ms_nLastClockTickE",
+          "widthBytes": 4,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 11,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock18ms_nGameClockHoursE",
+          "widthBytes": 1,
+          "sourceArgument": 0
+        },
+        {
+          "instruction": 12,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock20ms_nGameClockMinutesE",
+          "widthBytes": 1,
+          "sourceArgument": 1
+        },
+        {
+          "instruction": 15,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock17ms_nGameClockDaysE"
+        },
+        {
+          "instruction": 17,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock17ms_nGameClockDaysE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 18,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock10CurrentDayE"
+        },
+        {
+          "instruction": 20,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock10CurrentDayE",
+          "widthBytes": 1,
+          "sourceArgument": 2
+        },
+        {
+          "instruction": 21,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock17ms_nGameClockDaysE",
+          "widthBytes": 1,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 23,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock20ms_nGameClockSecondsE"
+        },
+        {
+          "instruction": 26,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock20ms_nGameClockSecondsE",
+          "widthBytes": 2,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 38,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock20ms_nGameClockMinutesE",
+          "widthBytes": 1,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 39,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock18ms_nGameClockHoursE",
+          "widthBytes": 1,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 41,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock17ms_nGameClockDaysE"
+        },
+        {
+          "instruction": 44,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock17ms_nGameClockDaysE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 62,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock17ms_nGameClockDaysE",
+          "widthBytes": 1,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 63,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock18ms_nGameClockHoursE",
+          "widthBytes": 1,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 65,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock19ms_nGameClockMonthsE"
+        },
+        {
+          "instruction": 68,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock19ms_nGameClockMonthsE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 72,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock19ms_nGameClockMonthsE",
+          "widthBytes": 1,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 73,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock17ms_nGameClockDaysE",
+          "widthBytes": 1,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 78,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock19ms_nGameClockMonthsE",
+          "widthBytes": 1,
+          "sourceArgument": null
+        }
+      ],
+      "namedCalls": [],
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "library": "libGame.so",
+      "symbol": "_ZN6CClock6UpdateEv",
+      "bodyBytes": 376,
+      "bodySHA256": "70163479d110f3f637ba24f1faef28cda5971aa4f3d7799ce71210bb87332516",
+      "instructionsDecoded": 94,
+      "conditionalBranches": 5,
+      "linearReferenceObservations": [
+        {
+          "instruction": 9,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CTimer22m_snTimeInMillisecondsE"
+        },
+        {
+          "instruction": 10,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock17ms_nLastClockTickE"
+        },
+        {
+          "instruction": 11,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock29ms_nMillisecondsPerGameMinuteE"
+        },
+        {
+          "instruction": 12,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CCheat15m_aCheatsActiveE"
+        },
+        {
+          "instruction": 13,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CTimer22m_snTimeInMillisecondsE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 14,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock17ms_nLastClockTickE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 15,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock29ms_nMillisecondsPerGameMinuteE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 27,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock20ms_nGameClockMinutesE"
+        },
+        {
+          "instruction": 31,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock20ms_nGameClockMinutesE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 32,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock17ms_nLastClockTickE",
+          "widthBytes": 4,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 36,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock20ms_nGameClockMinutesE",
+          "widthBytes": 1,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 39,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock18ms_nGameClockHoursE"
+        },
+        {
+          "instruction": 40,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock20ms_nGameClockMinutesE",
+          "widthBytes": 1,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 41,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock18ms_nGameClockHoursE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 45,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock18ms_nGameClockHoursE",
+          "widthBytes": 1,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 49,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock17ms_nGameClockDaysE"
+        },
+        {
+          "instruction": 50,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock10CurrentDayE"
+        },
+        {
+          "instruction": 51,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock18ms_nGameClockHoursE",
+          "widthBytes": 1,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 53,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock17ms_nGameClockDaysE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 54,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock10CurrentDayE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 59,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock17ms_nGameClockDaysE",
+          "widthBytes": 1,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 61,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock10CurrentDayE",
+          "widthBytes": 1,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 64,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock19ms_nGameClockMonthsE"
+        },
+        {
+          "instruction": 66,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock17ms_nGameClockDaysE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 67,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock19ms_nGameClockMonthsE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 68,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock11daysInMonthE"
+        },
+        {
+          "instruction": 77,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock17ms_nGameClockDaysE",
+          "widthBytes": 1,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 78,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock19ms_nGameClockMonthsE",
+          "widthBytes": 1,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 79,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CTimer22m_snTimeInMillisecondsE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 80,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock17ms_nLastClockTickE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 81,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock29ms_nMillisecondsPerGameMinuteE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 85,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock20ms_nGameClockSecondsE"
+        },
+        {
+          "instruction": 91,
+          "operation": "write_named_storage",
+          "symbol": "_ZN6CClock20ms_nGameClockSecondsE",
+          "widthBytes": 2,
+          "sourceArgument": null
+        }
+      ],
+      "namedCalls": [
+        {
+          "instruction": 62,
+          "kind": "direct_call",
+          "symbol": "_ZN6CStats13IncrementStatEtf@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        }
+      ],
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "library": "libGame.so",
+      "symbol": "_ZN10CTimeCycle6UpdateEv",
+      "bodyBytes": 48,
+      "bodySHA256": "f3b55cb1cb4f84239f5b4465e848c4a1ea8c9588de4a5a09b2bf1ecef25386cc",
+      "instructionsDecoded": 12,
+      "conditionalBranches": 0,
+      "linearReferenceObservations": [
+        {
+          "instruction": 1,
+          "operation": "GOT_reference",
+          "symbol": "TheCamera"
+        },
+        {
+          "instruction": 10,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle16m_CurrentColoursE"
+        }
+      ],
+      "namedCalls": [
+        {
+          "instruction": 11,
+          "kind": "tail_or_branch",
+          "symbol": "CTimeCycle::CalcColoursForPoint(CVector, CColourSet*)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        }
+      ],
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "library": "libGame.so",
+      "symbol": "_ZN10CTimeCycle19CalcColoursForPointE7CVectorP10CColourSet",
+      "bodyBytes": 4940,
+      "bodySHA256": "2bd1aa2da0fd482fca304c3f8fb2cdd281d455b5fa33855b47a1a4f975b3f154",
+      "instructionsDecoded": 1235,
+      "conditionalBranches": 54,
+      "linearReferenceObservations": [
+        {
+          "instruction": 75,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock18ms_nGameClockHoursE"
+        },
+        {
+          "instruction": 76,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock20ms_nGameClockMinutesE"
+        },
+        {
+          "instruction": 77,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock20ms_nGameClockSecondsE"
+        },
+        {
+          "instruction": 81,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock20ms_nGameClockSecondsE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 82,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock18ms_nGameClockHoursE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 83,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock20ms_nGameClockMinutesE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 108,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather18InterpolationValueE"
+        },
+        {
+          "instruction": 112,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN8CWeather18InterpolationValueE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 143,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather14OldWeatherTypeE"
+        },
+        {
+          "instruction": 147,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN8CWeather14OldWeatherTypeE",
+          "widthBytes": 2
+        },
+        {
+          "instruction": 158,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN8CWeather14OldWeatherTypeE",
+          "widthBytes": 2
+        },
+        {
+          "instruction": 163,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather14NewWeatherTypeE"
+        },
+        {
+          "instruction": 166,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN8CWeather14NewWeatherTypeE",
+          "widthBytes": 2
+        },
+        {
+          "instruction": 168,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN8CWeather14NewWeatherTypeE",
+          "widthBytes": 2
+        },
+        {
+          "instruction": 173,
+          "operation": "GOT_reference",
+          "symbol": "TheCamera"
+        },
+        {
+          "instruction": 191,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN8CWeather14OldWeatherTypeE",
+          "widthBytes": 2
+        },
+        {
+          "instruction": 235,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN8CWeather14NewWeatherTypeE",
+          "widthBytes": 2
+        },
+        {
+          "instruction": 300,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CCoronas10LightsMultE"
+        },
+        {
+          "instruction": 301,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "74451f3f8f3a5cf2dc3941d53d19b02a9f6348e60d805145c566db630e489f4e",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 302,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "045fcf3eff8484ba51a8da05eba6d17f7f3f6d2273498645f7afa2b76d718b7c",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 304,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN8CCoronas10LightsMultE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 305,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "d28e1688806156211fa896ac0f1f6e5035d8d6ed028a1303a782beaf56222dd9",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 307,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "1256ff829af28e6d3885d902080f11f073cebe0cf44ea131bfefe5a07e3b3989",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 310,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "95c92ce9320646cfc6096a494542817ac838722b28ab4a6f60fc92f8340174dc",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 313,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "99091e2ad4269786b8001a01869389df4f0d7669b9ed4caf5561f450f834db4d",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 332,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "74451f3f8f3a5cf2dc3941d53d19b02a9f6348e60d805145c566db630e489f4e",
+          "widthBytes": 2
+        },
+        {
+          "instruction": 337,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "045fcf3eff8484ba51a8da05eba6d17f7f3f6d2273498645f7afa2b76d718b7c",
+          "widthBytes": 2
+        },
+        {
+          "instruction": 341,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "d28e1688806156211fa896ac0f1f6e5035d8d6ed028a1303a782beaf56222dd9",
+          "widthBytes": 2
+        },
+        {
+          "instruction": 344,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "1256ff829af28e6d3885d902080f11f073cebe0cf44ea131bfefe5a07e3b3989",
+          "widthBytes": 2
+        },
+        {
+          "instruction": 347,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "95c92ce9320646cfc6096a494542817ac838722b28ab4a6f60fc92f8340174dc",
+          "widthBytes": 2
+        },
+        {
+          "instruction": 349,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "99091e2ad4269786b8001a01869389df4f0d7669b9ed4caf5561f450f834db4d",
+          "widthBytes": 2
+        },
+        {
+          "instruction": 351,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle14m_FogReductionE"
+        },
+        {
+          "instruction": 352,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN10CTimeCycle14m_FogReductionE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 356,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "555ad43c98179d43c12fa16f532cd8f6be702488a3339073217ba6d2dfb8b03a",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 360,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "555ad43c98179d43c12fa16f532cd8f6be702488a3339073217ba6d2dfb8b03a",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 363,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle20m_CurrentStoredValueE"
+        },
+        {
+          "instruction": 364,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock20ms_nGameClockMinutesE"
+        },
+        {
+          "instruction": 368,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock20ms_nGameClockMinutesE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 369,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CClock18ms_nGameClockHoursE"
+        },
+        {
+          "instruction": 370,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock20ms_nGameClockSecondsE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 371,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN10CTimeCycle20m_CurrentStoredValueE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 372,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CClock18ms_nGameClockHoursE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 381,
+          "operation": "write_named_storage",
+          "symbol": "_ZN10CTimeCycle20m_CurrentStoredValueE",
+          "widthBytes": 4,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 392,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle13m_VectorToSunE"
+        },
+        {
+          "instruction": 409,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle12m_nSkyTopRedE"
+        },
+        {
+          "instruction": 419,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "74451f3f8f3a5cf2dc3941d53d19b02a9f6348e60d805145c566db630e489f4e",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 427,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "74451f3f8f3a5cf2dc3941d53d19b02a9f6348e60d805145c566db630e489f4e",
+          "widthBytes": 2
+        },
+        {
+          "instruction": 429,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle14m_nSkyTopGreenE"
+        },
+        {
+          "instruction": 430,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "045fcf3eff8484ba51a8da05eba6d17f7f3f6d2273498645f7afa2b76d718b7c",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 434,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle13m_nSkyTopBlueE"
+        },
+        {
+          "instruction": 441,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "045fcf3eff8484ba51a8da05eba6d17f7f3f6d2273498645f7afa2b76d718b7c",
+          "widthBytes": 2
+        },
+        {
+          "instruction": 443,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "d28e1688806156211fa896ac0f1f6e5035d8d6ed028a1303a782beaf56222dd9",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 449,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "d28e1688806156211fa896ac0f1f6e5035d8d6ed028a1303a782beaf56222dd9",
+          "widthBytes": 2
+        },
+        {
+          "instruction": 451,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle15m_nSkyBottomRedE"
+        },
+        {
+          "instruction": 457,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "1256ff829af28e6d3885d902080f11f073cebe0cf44ea131bfefe5a07e3b3989",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 465,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "1256ff829af28e6d3885d902080f11f073cebe0cf44ea131bfefe5a07e3b3989",
+          "widthBytes": 2
+        },
+        {
+          "instruction": 467,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle17m_nSkyBottomGreenE"
+        },
+        {
+          "instruction": 468,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "95c92ce9320646cfc6096a494542817ac838722b28ab4a6f60fc92f8340174dc",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 472,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle16m_nSkyBottomBlueE"
+        },
+        {
+          "instruction": 479,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "95c92ce9320646cfc6096a494542817ac838722b28ab4a6f60fc92f8340174dc",
+          "widthBytes": 2
+        },
+        {
+          "instruction": 481,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "99091e2ad4269786b8001a01869389df4f0d7669b9ed4caf5561f450f834db4d",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 487,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "99091e2ad4269786b8001a01869389df4f0d7669b9ed4caf5561f450f834db4d",
+          "widthBytes": 2
+        },
+        {
+          "instruction": 489,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle11m_fWaterRedE"
+        },
+        {
+          "instruction": 497,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle13m_fWaterGreenE"
+        },
+        {
+          "instruction": 504,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "b33608831d6b06c025a3fa64ac19c4d7238552d081ccb5f2edb36d5e9cce4479",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 507,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle12m_fWaterBlueE"
+        },
+        {
+          "instruction": 512,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "0b214aab5d520aa84ee255daa9d49769d037fc1f632d6f7f93d03dabd77612bd",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 516,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle13m_fWaterAlphaE"
+        },
+        {
+          "instruction": 520,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "f6dbf50ea25cf630eb508610af82fff17fb299d79167e8ecfbe18b98bce3ea8f",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 526,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "3e62674e6165cc86c3d6b257e6b77f37b4c4b3a61a3aa9853705724965f45172",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 528,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle13m_nAmbientRedE"
+        },
+        {
+          "instruction": 536,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle15m_nAmbientGreenE"
+        },
+        {
+          "instruction": 543,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "9d37e282dff85f7c8fffc4daf3461561337a4a9da281111f2dbf927b7a99db77",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 546,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle14m_nAmbientBlueE"
+        },
+        {
+          "instruction": 547,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "a9a78cca07158ad04ad15c220dd1988182f5ba645589c77d6b5d6c8b7a6ea913",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 551,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "f6f253fd9d30f213a522926d6e530eeeff1c06ac2389ece36b3ca70c98a3f0e4",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 557,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "a9a78cca07158ad04ad15c220dd1988182f5ba645589c77d6b5d6c8b7a6ea913",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 559,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle17m_nAmbientRed_ObjE"
+        },
+        {
+          "instruction": 567,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle19m_nAmbientGreen_ObjE"
+        },
+        {
+          "instruction": 574,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "f08391924c5657cd059daad871870c95901e3ce59cd61e473d9b26a8fa8fa445",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 577,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle18m_nAmbientBlue_ObjE"
+        },
+        {
+          "instruction": 578,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "aa98553464d65b8be21dd9f99444bf9f6a05627ec485ac361d326e678a24e079",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 582,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "1c641cc6ff8522459adadd1a140177c798b1cd98dd7c87fb88f1753e669c60a5",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 588,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "aa98553464d65b8be21dd9f99444bf9f6a05627ec485ac361d326e678a24e079",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 590,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle10m_fFarClipE"
+        },
+        {
+          "instruction": 597,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "555ad43c98179d43c12fa16f532cd8f6be702488a3339073217ba6d2dfb8b03a",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 603,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "555ad43c98179d43c12fa16f532cd8f6be702488a3339073217ba6d2dfb8b03a",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 605,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle11m_fFogStartE"
+        },
+        {
+          "instruction": 611,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "a6c862f9cb3ad82ad2679b18a5a58d6cb05d28be41c7a6cf1bee1d4030f8870e",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 616,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "a6c862f9cb3ad82ad2679b18a5a58d6cb05d28be41c7a6cf1bee1d4030f8870e",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 618,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle13m_fPostFx1RedE"
+        },
+        {
+          "instruction": 626,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle15m_fPostFx1GreenE"
+        },
+        {
+          "instruction": 633,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "bc7e4e7a619d4e36ee77ace922485fc135af3af4fdbd9a35bba9488f0487277b",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 636,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle14m_fPostFx1BlueE"
+        },
+        {
+          "instruction": 641,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "e25660f1d23f9e1ed88b0190085f596ef16435cf79468024a3c9100da8924402",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 645,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle15m_fPostFx1AlphaE"
+        },
+        {
+          "instruction": 649,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "5ea9383d2b0541cfab54041945272bcbde43d6b16f6a9f2395d9e2d33073c06b",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 655,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "3b3e07e97afff133df713cd374254fdf882315758866d11c64d3c147d6a2bf78",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 657,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle13m_fPostFx2RedE"
+        },
+        {
+          "instruction": 665,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle15m_fPostFx2GreenE"
+        },
+        {
+          "instruction": 672,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "d3a8c45cfa3fa49274d463151526d7feb0a64f7e1056f03b295535971e0753e2",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 675,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle14m_fPostFx2BlueE"
+        },
+        {
+          "instruction": 680,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "105191854e7a94edf42822e3f0496f6576f57dfc00ade53bbbeb290b5ec42db9",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 684,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle15m_fPostFx2AlphaE"
+        },
+        {
+          "instruction": 688,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "8aec1263a5133f342163ff401552572b21433b6739433a22041ad1968b659bef",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 694,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "03221e0082079ba68c3a425aff5f5851ba78445b027a6a7e05d401fac72ff451",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 700,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle11m_vRedGradeE"
+        },
+        {
+          "instruction": 717,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle13m_vGreenGradeE"
+        },
+        {
+          "instruction": 735,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle12m_vBlueGradeE"
+        },
+        {
+          "instruction": 758,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "ef4dff7dda57891ca751545fa5b44777fc6c3a2c96d5ac44a2201b5bb64211a4",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 764,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "ef4dff7dda57891ca751545fa5b44777fc6c3a2c96d5ac44a2201b5bb64211a4",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 768,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "555ad43c98179d43c12fa16f532cd8f6be702488a3339073217ba6d2dfb8b03a",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 776,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "555ad43c98179d43c12fa16f532cd8f6be702488a3339073217ba6d2dfb8b03a",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 779,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "555ad43c98179d43c12fa16f532cd8f6be702488a3339073217ba6d2dfb8b03a",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 787,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "555ad43c98179d43c12fa16f532cd8f6be702488a3339073217ba6d2dfb8b03a",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 791,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle16m_bExtraColourOnE"
+        },
+        {
+          "instruction": 792,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle18m_ExtraColourInterE"
+        },
+        {
+          "instruction": 793,
+          "operation": "GOT_reference",
+          "symbol": "_ZN6CTimer12ms_fTimeStepE"
+        },
+        {
+          "instruction": 796,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN10CTimeCycle16m_bExtraColourOnE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 797,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN6CTimer12ms_fTimeStepE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 798,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN10CTimeCycle18m_ExtraColourInterE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 805,
+          "operation": "write_named_storage",
+          "symbol": "_ZN10CTimeCycle18m_ExtraColourInterE",
+          "widthBytes": 4,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 811,
+          "operation": "write_named_storage",
+          "symbol": "_ZN10CTimeCycle18m_ExtraColourInterE",
+          "widthBytes": 4,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 814,
+          "operation": "write_named_storage",
+          "symbol": "_ZN10CTimeCycle18m_ExtraColourInterE",
+          "widthBytes": 4,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 819,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle13m_ExtraColourE"
+        },
+        {
+          "instruction": 820,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle24m_ExtraColourWeatherTypeE"
+        },
+        {
+          "instruction": 823,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN10CTimeCycle13m_ExtraColourE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 824,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN10CTimeCycle24m_ExtraColourWeatherTypeE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 829,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle12m_nSkyTopRedE"
+        },
+        {
+          "instruction": 831,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN10CTimeCycle18m_ExtraColourInterE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 837,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle14m_nSkyTopGreenE"
+        },
+        {
+          "instruction": 851,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather14UnderWaternessE"
+        },
+        {
+          "instruction": 852,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN8CWeather14UnderWaternessE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 875,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN8CWeather14UnderWaternessE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 884,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather12InTunnelnessE"
+        },
+        {
+          "instruction": 885,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN8CWeather12InTunnelnessE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 896,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle12m_nSkyTopRedE"
+        },
+        {
+          "instruction": 897,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle14m_nSkyTopGreenE"
+        },
+        {
+          "instruction": 902,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle13m_nSkyTopBlueE"
+        },
+        {
+          "instruction": 903,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN8CWeather12InTunnelnessE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 914,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "9d37e282dff85f7c8fffc4daf3461561337a4a9da281111f2dbf927b7a99db77",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 930,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle15m_fShadowFrontXE"
+        },
+        {
+          "instruction": 931,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "9d37e282dff85f7c8fffc4daf3461561337a4a9da281111f2dbf927b7a99db77",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 933,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN10CTimeCycle20m_CurrentStoredValueE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 935,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle15m_fShadowFrontYE"
+        },
+        {
+          "instruction": 943,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle14m_fShadowSideXE"
+        },
+        {
+          "instruction": 944,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle14m_fShadowSideYE"
+        },
+        {
+          "instruction": 947,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle22m_fShadowDisplacementXE"
+        },
+        {
+          "instruction": 953,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle22m_fShadowDisplacementYE"
+        },
+        {
+          "instruction": 957,
+          "operation": "GOT_reference",
+          "symbol": "TheCamera"
+        },
+        {
+          "instruction": 963,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN10CTimeCycle14m_FogReductionE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 970,
+          "operation": "GOT_reference",
+          "symbol": "_ZN8CWeather17bScriptsForceRainE"
+        },
+        {
+          "instruction": 971,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN8CWeather17bScriptsForceRainE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 973,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN10CTimeCycle14m_FogReductionE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 977,
+          "operation": "write_named_storage",
+          "symbol": "_ZN10CTimeCycle14m_FogReductionE",
+          "widthBytes": 4,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 989,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "555ad43c98179d43c12fa16f532cd8f6be702488a3339073217ba6d2dfb8b03a",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 1007,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "555ad43c98179d43c12fa16f532cd8f6be702488a3339073217ba6d2dfb8b03a",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 1012,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN8CWeather14UnderWaternessE",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 1013,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle16m_CurrentColoursE"
+        },
+        {
+          "instruction": 1034,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle18m_BelowHorizonGreyE"
+        },
+        {
+          "instruction": 1040,
+          "operation": "write_named_storage",
+          "symbol": "_ZN10CTimeCycle18m_BelowHorizonGreyE",
+          "widthBytes": 1,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 1046,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "a9a78cca07158ad04ad15c220dd1988182f5ba645589c77d6b5d6c8b7a6ea913",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 1049,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "a8200e5a980d73776ac23e9578091b129121519e43fd5356f9c8f7c6ce153d0f",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 1050,
+          "operation": "GOT_reference",
+          "symbol": "_ZN14MobileSettings8settingsE"
+        },
+        {
+          "instruction": 1084,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "a9a78cca07158ad04ad15c220dd1988182f5ba645589c77d6b5d6c8b7a6ea913",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 1104,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "a9a78cca07158ad04ad15c220dd1988182f5ba645589c77d6b5d6c8b7a6ea913",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 1112,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "9d37e282dff85f7c8fffc4daf3461561337a4a9da281111f2dbf927b7a99db77",
+          "widthBytes": 8
+        },
+        {
+          "instruction": 1120,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "a9a78cca07158ad04ad15c220dd1988182f5ba645589c77d6b5d6c8b7a6ea913",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 1124,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle29m_BrightnessAddedToAmbientRedE"
+        },
+        {
+          "instruction": 1125,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle31m_BrightnessAddedToAmbientGreenE"
+        },
+        {
+          "instruction": 1126,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle30m_BrightnessAddedToAmbientBlueE"
+        },
+        {
+          "instruction": 1130,
+          "operation": "write_named_storage",
+          "symbol": "_ZN10CTimeCycle29m_BrightnessAddedToAmbientRedE",
+          "widthBytes": 4,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 1131,
+          "operation": "write_named_storage",
+          "symbol": "_ZN10CTimeCycle31m_BrightnessAddedToAmbientGreenE",
+          "widthBytes": 4,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 1132,
+          "operation": "write_named_storage",
+          "symbol": "_ZN10CTimeCycle30m_BrightnessAddedToAmbientBlueE",
+          "widthBytes": 4,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 1167,
+          "operation": "read_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "ef4dff7dda57891ca751545fa5b44777fc6c3a2c96d5ac44a2201b5bb64211a4",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 1169,
+          "operation": "write_object_member",
+          "argumentBase": 0,
+          "memberFingerprint": "ef4dff7dda57891ca751545fa5b44777fc6c3a2c96d5ac44a2201b5bb64211a4",
+          "widthBytes": 4
+        },
+        {
+          "instruction": 1173,
+          "operation": "GOT_reference",
+          "symbol": "_ZN12CPostEffects14m_bNightVisionE"
+        },
+        {
+          "instruction": 1174,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN12CPostEffects14m_bNightVisionE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 1186,
+          "operation": "write_named_storage",
+          "symbol": "_ZN10CTimeCycle16m_CurrentColoursE",
+          "widthBytes": 4,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 1189,
+          "operation": "GOT_reference",
+          "symbol": "_ZN12CPostEffects17m_bInfraredVisionE"
+        },
+        {
+          "instruction": 1190,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN12CPostEffects17m_bInfraredVisionE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 1204,
+          "operation": "write_named_storage",
+          "symbol": "_ZN10CTimeCycle16m_CurrentColoursE",
+          "widthBytes": 4,
+          "sourceArgument": null
+        },
+        {
+          "instruction": 1223,
+          "operation": "GOT_reference",
+          "symbol": "_ZN12CCutsceneMgr10ms_runningE"
+        },
+        {
+          "instruction": 1224,
+          "operation": "read_symbol_storage",
+          "symbol": "_ZN12CCutsceneMgr10ms_runningE",
+          "widthBytes": 1
+        },
+        {
+          "instruction": 1228,
+          "operation": "GOT_reference",
+          "symbol": "_ZN10CTimeCycle13m_nSkyTopBlueE"
+        }
+      ],
+      "namedCalls": [
+        {
+          "instruction": 21,
+          "kind": "direct_call",
+          "symbol": "CTimeCycle::FindTimeCycleBox(CVector, CTimeCycleBox**, float*, bool, bool, CTimeCycleBox*)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 32,
+          "kind": "direct_call",
+          "symbol": "CTimeCycle::FindTimeCycleBox(CVector, CTimeCycleBox**, float*, bool, bool, CTimeCycleBox*)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 42,
+          "kind": "direct_call",
+          "symbol": "CTimeCycle::FindTimeCycleBox(CVector, CTimeCycleBox**, float*, bool, bool, CTimeCycleBox*)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 58,
+          "kind": "tail_or_branch",
+          "symbol": "CTimeCycle::CalcColoursForPoint(CVector, CColourSet*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 71,
+          "kind": "direct_call",
+          "symbol": "CTimeCycle::FindTimeCycleBox(CVector, CTimeCycleBox**, float*, bool, bool, CTimeCycleBox*)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 137,
+          "kind": "tail_or_branch",
+          "symbol": "CTimeCycle::CalcColoursForPoint(CVector, CColourSet*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 157,
+          "kind": "direct_call",
+          "symbol": "CColourSet::CColourSet(int, int)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 161,
+          "kind": "direct_call",
+          "symbol": "CColourSet::CColourSet(int, int)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 167,
+          "kind": "direct_call",
+          "symbol": "CColourSet::CColourSet(int, int)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 171,
+          "kind": "direct_call",
+          "symbol": "CColourSet::CColourSet(int, int)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 201,
+          "kind": "direct_call",
+          "symbol": "CColourSet::CColourSet(int, int)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 208,
+          "kind": "direct_call",
+          "symbol": "CColourSet::Interpolate(CColourSet*, CColourSet*, float, float, bool)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 212,
+          "kind": "tail_or_branch",
+          "symbol": "CTimeCycle::CalcColoursForPoint(CVector, CColourSet*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 216,
+          "kind": "direct_call",
+          "symbol": "CColourSet::CColourSet(int, int)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 223,
+          "kind": "direct_call",
+          "symbol": "CColourSet::Interpolate(CColourSet*, CColourSet*, float, float, bool)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 227,
+          "kind": "direct_call",
+          "symbol": "CColourSet::CColourSet(int, int)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 234,
+          "kind": "direct_call",
+          "symbol": "CColourSet::Interpolate(CColourSet*, CColourSet*, float, float, bool)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 243,
+          "kind": "direct_call",
+          "symbol": "CColourSet::CColourSet(int, int)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 250,
+          "kind": "direct_call",
+          "symbol": "CColourSet::Interpolate(CColourSet*, CColourSet*, float, float, bool)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 254,
+          "kind": "tail_or_branch",
+          "symbol": "CTimeCycle::CalcColoursForPoint(CVector, CColourSet*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 258,
+          "kind": "direct_call",
+          "symbol": "CColourSet::CColourSet(int, int)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 265,
+          "kind": "direct_call",
+          "symbol": "CColourSet::Interpolate(CColourSet*, CColourSet*, float, float, bool)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 269,
+          "kind": "direct_call",
+          "symbol": "CColourSet::CColourSet(int, int)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 276,
+          "kind": "direct_call",
+          "symbol": "CColourSet::Interpolate(CColourSet*, CColourSet*, float, float, bool)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 284,
+          "kind": "direct_call",
+          "symbol": "CColourSet::Interpolate(CColourSet*, CColourSet*, float, float, bool)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 291,
+          "kind": "direct_call",
+          "symbol": "CColourSet::Interpolate(CColourSet*, CColourSet*, float, float, bool)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 298,
+          "kind": "direct_call",
+          "symbol": "CColourSet::Interpolate(CColourSet*, CColourSet*, float, float, bool)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 384,
+          "kind": "direct_call",
+          "symbol": "sinf@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 389,
+          "kind": "direct_call",
+          "symbol": "cosf@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 402,
+          "kind": "direct_call",
+          "symbol": "_ZN7CVector9NormaliseEv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 807,
+          "kind": "tail_or_branch",
+          "symbol": "CTimeCycle::CalcColoursForPoint(CVector, CColourSet*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 812,
+          "kind": "tail_or_branch",
+          "symbol": "CTimeCycle::CalcColoursForPoint(CVector, CColourSet*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 825,
+          "kind": "direct_call",
+          "symbol": "CColourSet::CColourSet(int, int)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 849,
+          "kind": "direct_call",
+          "symbol": "CColourSet::Interpolate(CColourSet*, CColourSet*, float, float, bool)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 858,
+          "kind": "direct_call",
+          "symbol": "CColourSet::CColourSet(int, int)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 862,
+          "kind": "direct_call",
+          "symbol": "CColourSet::CColourSet(int, int)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 874,
+          "kind": "direct_call",
+          "symbol": "CColourSet::Interpolate(CColourSet*, CColourSet*, float, float, bool)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 882,
+          "kind": "direct_call",
+          "symbol": "CColourSet::Interpolate(CColourSet*, CColourSet*, float, float, bool)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 893,
+          "kind": "direct_call",
+          "symbol": "CColourSet::CColourSet(int, int)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 912,
+          "kind": "direct_call",
+          "symbol": "CColourSet::Interpolate(CColourSet*, CColourSet*, float, float, bool)",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 955,
+          "kind": "direct_call",
+          "symbol": "_ZN8CShadows19CalcPedShadowValuesE7CVectorPfS1_S1_S1_S1_S1_@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 968,
+          "kind": "tail_or_branch",
+          "symbol": "CTimeCycle::CalcColoursForPoint(CVector, CColourSet*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 995,
+          "kind": "tail_or_branch",
+          "symbol": "CTimeCycle::CalcColoursForPoint(CVector, CColourSet*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 1066,
+          "kind": "tail_or_branch",
+          "symbol": "CTimeCycle::CalcColoursForPoint(CVector, CColourSet*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 1138,
+          "kind": "tail_or_branch",
+          "symbol": "CTimeCycle::CalcColoursForPoint(CVector, CColourSet*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 1150,
+          "kind": "tail_or_branch",
+          "symbol": "CTimeCycle::CalcColoursForPoint(CVector, CColourSet*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 1165,
+          "kind": "tail_or_branch",
+          "symbol": "CTimeCycle::CalcColoursForPoint(CVector, CColourSet*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 1170,
+          "kind": "direct_call",
+          "symbol": "_ZN12CPostEffects16IsVisionFXActiveEv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 1218,
+          "kind": "direct_call",
+          "symbol": "_ZN10CCullZones12PlayerNoRainEv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 1220,
+          "kind": "direct_call",
+          "symbol": "_ZN10CCullZones9CamNoRainEv@plt",
+          "labelIsExactSymbol": true,
+          "relativeOffsetRedacted": false,
+          "classification": "exact_named_symbol_label"
+        },
+        {
+          "instruction": 1226,
+          "kind": "tail_or_branch",
+          "symbol": "CTimeCycle::CalcColoursForPoint(CVector, CColourSet*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        },
+        {
+          "instruction": 1234,
+          "kind": "tail_or_branch",
+          "symbol": "CTimeCycle::CalcColoursForPoint(CVector, CColourSet*)",
+          "labelIsExactSymbol": false,
+          "relativeOffsetRedacted": true,
+          "classification": "nearest_symbol_anchor_actual_target_unqualified"
+        }
+      ],
+      "branchConditionsExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    }
+  ],
+  "limits": [
+    "Only trusted host disassembler executed; project Game/MP, callbacks, AMX, VM/emulator/GPU and network not executed.",
+    "Linear symbolic observations are not a full CFG/dataflow proof. Branches/indirect calls may invalidate inferred registers; qualify individual claims separately.",
+    "Named GOT/relative targets do not establish active registration, native alias ownership or current phone rendering path.",
+    "Raw disassembly, absolute addresses and numeric Game offsets are not published."
+  ],
+  "withheldCallerDetail": "Clock output-buffer concern is a defensive contract review; caller operands/path details are intentionally excluded."
+}

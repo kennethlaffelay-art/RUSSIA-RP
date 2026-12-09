@@ -1,0 +1,185 @@
+SAMPLER POLICY: APK 2.4.3, исследование 09.12.2026
+
+Это руководство объясняет существующий код. В production, APK, SDK, кэш,
+текстуры и общий рендер изменения не вносились. Реальная игра, Android,
+GL-драйвер и GPU не запускались. Unicorn исполнял ограниченные функции
+оригинального Game только в памяти гостя; GL был явным recorder stub.
+
+1. Какие источники относятся к текущему APK
+
+pinned-inputs.json связывает Game и multiplayer обеих ARM ABI с точным
+outputs/RUSSIA-RP-2.4.3.apk. APK SHA256:
+b5c6f4ab04ee4e341cadcdb9c397a53315a3acdc10baf9f705470b56af1086ae.
+Фактические librrpshadows.so из APK побайтно совпали с замороженным
+work/engine-late-20261208/build/scene-build-report.json. Там находится
+owned sampler adapter. Это не librrprender.so. Проверены sourceSHA256
+sampler core, bridge и scene_dispatch из этого build receipt.
+
+Build flag GameBridgeEnabled=false не отключает sampler: JNI scene_dispatch
+отдельно вызывает rrp_sampler_bridge::install(). Общий результат install
+объединяет несколько независимых компонентов через OR. Поэтому enabled=true
+и успешный общий JNI install не доказывают nativeSampler.active=true.
+Установку и фактическую активность на телефоне это исследование не проверяло.
+
+2. Не смешивать четыре вида состояния
+
+А. DFF/TXD RwTexture хранит filter/addressing word. Предыдущий неизменённый
+material-bindings-report.json содержит 1748 ссылок в 94 выбранных DFF:
+все имеют filter mode6. Это данные исходных моделей и отдельная стадия
+передачи материалов; они не являются GPU readback.
+
+Б. TextureListing описывает реальные размеры, формат и mip payload.
+Оригинальный CreateRaster передаёт в RQTexture::Create bool=(mipCount>1).
+В ARM64 owner это байт+0x10, в ARM32 +0x0c. Он означает наличие цепочки,
+а не запрет mipmap. Для положительных NPOT размеров CreateRaster также
+вызывает virtual SetWrap(1,1), то есть CLAMP_TO_EDGE; последующие изменения
+sampler state могут это состояние заменить.
+
+В. RQTexture хранит кеш желаемого sampler state. ARM64 wrapS/T:+0x18/+0x1c,
+mipMode:+0x20, anisoMode:+0x24, GL id:+0x30. ARM32 соответственно
++0x14/+0x18, +0x1c, +0x20, GL id:+0x28. Изменённое состояние упаковывается
+в RenderQueue. Повтор того же значения обычно не создаёт команду.
+
+Г. GL texture object хранит фактические MIN/MAG/wrap/aniso. Consumer
+выбирает служебный texture unit5, привязывает texture id и меняет объект.
+Это не доказывает состояние sampler objects на последующих draw units.
+В ES3 bound sampler object имеет приоритет над texture sampler state.
+
+3. Реальные фильтры и addressing
+
+RQ mip mode0: MIN=GL_LINEAR; mode1: GL_LINEAR_MIPMAP_NEAREST;
+mode2: GL_LINEAR_MIPMAP_LINEAR. Во всех трёх случаях MAG=GL_LINEAR.
+SetMipMode принудительно заменяет запрос на mode2, если owner.hasMips!=0.
+Это уже проверено frozen sampler transport receipt; suite не повторялся.
+Поэтому менять только числовой filter в DFF недостаточно для произвольной
+новой политики point sampling или отключения mipmap у этой цепочки.
+
+Новые finite caller fixtures исполнили _rwOpenGLSetRenderState:
+numeric state9 (texture filter) без owner.hasMips не вызывает mip setter.
+При hasMips он передаёт virtual SetMipMode по таблице:
+Rw filter1/2 -> RQ0; 3/4 -> RQ1; 5/6 -> RQ2.
+Если sign bit отдельного raster flags byte сброшен, этот caller сначала
+сводит Rw3/4 к1, а5/6 к2. Таблица и этот flags byte не равны owner.hasMips.
+Следующий настоящий RQ setter всё равно имеет описанную force-mode2 логику.
+Fixture у границы virtual setter записывал аргументы и не исполнял его
+повторно. Это композиция отдельных доказательств, не полный кадр игры.
+
+RQ wrap0 -> REPEAT; wrap1 -> CLAMP_TO_EDGE для каждой оси независимо.
+Новые owner -> queue -> consumer fixtures подтвердили все четыре пары.
+В проверенном RW caller state2 сохраняет addressing U/V. Последующий
+state1 при смене raster передаёт одинаковые S/T: RW address3 -> RQ1,
+RW address1/2/4 -> RQ0. Это ограничение именно этого пути. Нельзя обещать
+MIRRORED_REPEAT или BORDER только по значению в donor DFF. Семантика иных
+pipeline, UV и более поздних записей отдельно не установлена.
+
+4. Три разные политики anisotropy
+
+Первоначальный native rqInitTexture ставит MIN/MAG=LINEAR и wrap=CLAMP.
+При RQCaps[7] он запрашивает anisotropy2. RQTexture::SetAniso при смене
+mode обновляет owner cache, затем проверяет RQCaps[7]; при нуле команды нет.
+Consumer mode0 запрашивает2.0, mode1 исходно4.0. Это не GLES enum values.
+
+В точном APK consumer проходит существующий legacy executable tail.
+Для входа4.0 и graphics setting2/3 он спрашивает integer MAX_ANISOTROPY.
+Если MAX>4, запрос становится min(MAX,8) для level2 или min(MAX,16)
+для level3; иначе остаётся4.0. Вход2.0 идёт без такого query/uplift.
+Обе ABI проверены native CPU recorder fixtures при level0..3/MAX2,4,8,16.
+ARM64 tail читает MobileSettings+0x128, ARM32 +0xe8. Это layout фактического
+ELF, а не утверждение о текущем значении настройки на устройстве.
+
+Owned frozen sampler core работает на другой границе: точный native
+MIN-filter call return PC 0x265910 ARM64 / 0x1d03d0 ARM32. Он сначала
+вызывает original glTexParameteri, затем только при mip MIN filter,
+валидном current EGL context и ES version, точном EXT token и конечном
+MAX>=2 запрашивает min(MAX,4). При уже достаточном существующем aniso
+ничего не понижает. При bound sampler object в ES3 пропускает добавку.
+Native legacy8/16 и owned conditional4 — разные уровни, не новая единая
+настройка16x. Не нужно поверх них добавлять ещё один глобальный override.
+
+EXT_texture_filter_anisotropic допускает clamp запроса выше MAX самим
+драйвером. Следовательно native4 при queried MAX2 само по себе не доказывает
+GL_INVALID_VALUE. Запрос>=1, а extension гарантирует MAX как минимум2.
+Большой MAX не подтверждает качество и скорость. Спецификация не задаёт
+универсальный алгоритм anisotropy для всех GPU.
+
+5. Cache, момент установки и ownership
+
+Повторные одинаковые RQ mode не порождают новое MIN событие. Frozen
+transport показывает один event на1000 одинаковых запросов. Это уменьшает
+частоту GL queries, но поздняя установка bridge не гарантирует повторную
+обработку уже настроенных текстур. Нового perpetual4x/per-frame proof нет.
+Источник cache считает, что desired state уже применён; GL readback у него
+не является источником истины для каждой новой команды.
+
+Новая последовательность native mode1 ->0 ->1 при controlled level3/MAX16
+дала recorder16 ->2 ->16. Поэтому будущая native запись может изменить
+состояние после owned adapter. Отдельная fixture byte7=0 сначала сохраняет
+mode1 без enqueue; назначение byte7=1 и повтор mode1 также не enqueue.
+Это локальное условие кеша, не доказанный дефект context loss: внешний
+owner может очищать caches или пересоздавать объекты, live порядок неизвестен.
+
+Bridge сверяет SHA обоих ELF, точный consumer, live code и ожидаемые GOT
+owners; перед дополнительными queries ещё раз проверяет ownership.
+Fail-closed проверки и TLS reentrancy guard существуют уже в frozen source.
+disable выключает добавку, но ранее выставленное texture state остаётся.
+Он не восстанавливает старые anisotropy values и не выгружает forwarder.
+Сохранённая installationStats активность, реальный контекст и владение
+слотами на телефоне остаются UNKNOWN.
+
+lastCoreReason ограничен как диагностика: native MIN сразу сопровождается
+MAG из другого caller, который обычно заменяет reason на Ineligible.
+Использовать nativeSampler.applied/skipped/ownershipFailures вместе с
+active/reason, не считать один последний reason доказательством отказа.
+Это ранее принятый frozen diagnostic limit, здесь он не исправлялся.
+
+6. Правила переноса ресурсов и следующей проверки
+
+1) До изменения texdb проверить текущие APK SHA, target manifest и конкретный
+record. Формат по имени .etc не выводить. Сохранять правильные размеры
+каждого mip и блоков, alpha, порядок и полный payload. Флаг mip без цепочки
+не создаёт данные. Header/producer/queue/upload/completeness — разные gates.
+
+2) MIN с mipmap требует необходимых уровней. Core ES2 NPOT без соответствующей
+поддержки допускает CLAMP_TO_EDGE и немиповый MIN; OES_texture_npot снимает
+ограничения. Аппаратный GLES maximum, запрошенный context, текущая версия,
+advertised extension и native RQCaps не подменяют друг друга. Сам по себе
+producer clamp не закрывает последующие wrap/filter перезаписи.
+
+3) У новых donor materials сравнить намерение фильтра/UV с реальным caller.
+Для pixel art, интерфейсов, decal atlas и MIRROR не делать blanket override.
+Не связывать имя текстуры с ролью UI/HUD: в текущем owned core role gate нет.
+Решение о новом sampler policy должно опираться на конкретные pipeline и
+texture objects; текущий study не устанавливает runtime hooks.
+
+4) При разрешённом physical test сохранить индивидуальный nativeSampler
+status, фактическую EGL/GL version/extensions/MAX, texture id/active unit,
+реальные mip levels и sampler binding каждого используемого draw unit.
+Сравнить одинаковую сцену, дистанцию и ракурс, GPU time/температуру/память.
+Не называть recorder glTexParameterf успешной фильтрацией или ускорением.
+
+5) Любая будущая правка делается в новой candidate source/build с pin receipts,
+проверкой обеих ABI и rollback. Не менять существующие sealed reports,
+замороженный APK, manifests и кэш ради выводов этого исследования.
+
+7. Откуда взяты правила и что осталось неизвестным
+
+Primary sources, версии, URL, дата чтения и SHA скачанных в память документов
+сохранены в primary-sources.json. Документы целиком сюда не копировались.
+ES2.0.25 (2010-11-02), ES3.0.6 (2019-11-01), EXT anisotropy (2018-05-23),
+OES NPOT revision3 (2011-03-07). Локальный fakerw header использован для
+названий numeric RW enum; его поведение не подменяет actual Game инструкции.
+
+UNKNOWN: кто во всех оставшихся pipeline выбирает initial aniso mode,
+все indirect callers, выбранные phone banks и реальная mip availability,
+установка bridge, текущий GL driver, draw-time sampler objects, контекстные
+сбросы, полнота lifetime/state ownership и результат на Mali/Adreno.
+emu_TexturingSetTrilinear действительно пишет emu_TrilinearEnabled;
+ограниченный direct GOT scan не доказал дальнейшего consumer. Это не повод
+называть поле неиспользуемым или обещать, что оно управляет всем рендером.
+
+Canonical native tail modes находятся в policy-static-v2.json. Старый
+edges-armeabi-v7a.json содержит exploratory wrong-mode linear disassembly
+смешанного Thumb/ARM участка; он не является sampler control-flow proof.
+Actual v1 native fixtures исполнили правильный CPU mode switch. Никаких
+выводов об отсутствии кода по отсутствию SHDR не делалось: tail file-backed
+через PT_LOAD. Наличие PF_X само по себе не делает все байты инструкциями.

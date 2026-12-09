@@ -1,0 +1,73 @@
+{
+  "schema": "rrp-clock-typed-output-static-v1",
+  "createdUTC": "2026-12-09T04:13:41.894826+00:00",
+  "outputs": [
+    {
+      "ABI": "armeabi-v7a",
+      "memberSHA256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907",
+      "calleeSymbol": "_ZN5CGame12GetWorldTimeEPiS0_",
+      "bodyBytes": 36,
+      "bodySHA256": "981e887cf1f18f148f7ce906e47fe54b72799b33e96a0c7d032bc7b2491a86cc",
+      "outputStoreWidthsBytes": [
+        4,
+        4
+      ],
+      "outputRepresentation": "C++ int* outputs; independent valid int32 storage required",
+      "staticWidthOnly": true,
+      "nativeExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    },
+    {
+      "ABI": "arm64-v8a",
+      "memberSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+      "calleeSymbol": "_ZN5CGame12GetWorldTimeEPiS0_",
+      "bodyBytes": 40,
+      "bodySHA256": "15ab9db6d6be126445b7672bcab9c7550ced8501765805da9f20afb45aa46f11",
+      "outputStoreWidthsBytes": [
+        4,
+        4
+      ],
+      "outputRepresentation": "C++ int* outputs; independent valid int32 storage required",
+      "staticWidthOnly": true,
+      "nativeExecuted": false,
+      "rawDisassemblySaved": false,
+      "addressesSaved": false
+    }
+  ],
+  "safeModelCases": [
+    {
+      "hour": 0,
+      "minute": 0,
+      "independentInt32Buffers": true,
+      "passed": true
+    },
+    {
+      "hour": 23,
+      "minute": 59,
+      "independentInt32Buffers": true,
+      "passed": true
+    },
+    {
+      "hour": 12,
+      "minute": 30,
+      "independentInt32Buffers": true,
+      "passed": true
+    },
+    {
+      "hour": 8,
+      "minute": 45,
+      "independentInt32Buffers": true,
+      "passed": true
+    }
+  ],
+  "callerOperandsIncluded": false,
+  "mismatchFixtureCreated": false,
+  "nativeGetterCalled": false,
+  "runtimeImpactEstablished": false,
+  "defensiveRule": "Use valid independent int32 output storage, then explicitly validate/convert into narrower cache fields.",
+  "limits": [
+    "Output width evidence does not establish any live caller/storage failure or its reachability.",
+    "Clock consumer layout requires a separate private defensive review; no trigger sequence, field offsets or mismatch reproduction published."
+  ]
+}

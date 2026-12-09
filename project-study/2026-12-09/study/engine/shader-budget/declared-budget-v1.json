@@ -1,0 +1,5195 @@
+{
+  "schema": "rrp-declared-skin-uniform-budget-v1",
+  "createdUTC": "2026-12-09T04:05:33.654271+00:00",
+  "scriptSHA256": "1ed98f1dc4265baa01dc687b022f8aa2fdc0bbf2547f9e18cb096c74284828e8",
+  "scope": {
+    "staticSourceAndArithmeticOnly": true,
+    "declarationRowsConservativeOnePerScalarVector": true,
+    "matrixColumnsCountedSeparately": true,
+    "samplersExplicitlyIncludedAndReportedSeparately": true,
+    "activeUniformLivenessPackingOrLinkerAllocationKnown": false,
+    "newNativeInitializationBuilderCompilerOrGPUExecution": false,
+    "actualPhoneLimitsOrDrawKnown": false
+  },
+  "relatedEvidence": [
+    {
+      "path": "work/project-study-20261209/study/engine/skin-variants/profile-influences-v1.json",
+      "bytes": 24019,
+      "sha256": "9a173db6dfb4d0ca3b9ec728e574a9de1564733492cc533221e8dfdf2ed86013"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/curated.json",
+      "bytes": 16322,
+      "sha256": "e0df1b0271f0309abba9c1b39c18500cf980c6a666dcdd7c65682f4f75bc482d"
+    },
+    {
+      "path": "work/engine-late-20261208/build/scene-build-report.json",
+      "bytes": 7063,
+      "sha256": "704cdb997ec940ece2498737b41caf15ae46d0f7cad2105a09f56478a4684b1e"
+    }
+  ],
+  "sourceHeader": {
+    "path": "work/engine-late-20261208/lighting/known_skin_profiles.h",
+    "bytes": 98770,
+    "sha256": "19007578680f256431c4237bf624fccec7fdaa27e98a3e7303aa8b38111c4e67"
+  },
+  "sourceTransform": {
+    "path": "work/engine-late-20261208/lighting/skin_transform.cpp",
+    "bytes": 10117,
+    "sha256": "103507640f2065f415fd9d054bf060b3cf2f86ff400b06a206d6c8b9b9d5119f"
+  },
+  "canonicalBonesPolicy": {
+    "numericVectorBoundsInclusive": [
+      3,
+      768
+    ],
+    "mustBeMultipleOf": 3,
+    "decimalNoLeadingZero": true,
+    "normalizationIsTemporaryTokenMatchOnly": true,
+    "matchedOutputRetainsOriginalUniformBound": "Static source edit-flow review; prior fixture source contains the same assertion but was not executed or rebound here"
+  },
+  "canonicalBonesFunctionRegionSHA256": "f08595d3cb46954bd8184020e9174f736dbf1536e28d177ec7e627ace655e424",
+  "nativeBudgetFormulaReused": "min(128, trunc((N-32)/3))",
+  "profiles": [
+    {
+      "name": "0x20c2-quality0",
+      "vertexSHA256": "b4ca3075ad5ab5e2b8c1a64f29805d51402417199ca1a1ab82e836dc125ab0e4",
+      "fragmentSHA256": "80e3dfefd9a7dfb109ddae6b915351a46dc06f67022f06e7ab3914c35df1292c",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 21,
+      "fragmentConservativeRowsIncludingSamplers": 2,
+      "fragmentSamplerDeclarations": 1,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 117,
+          "arithmeticHeadroomToSyntheticLimit": 11,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 243,
+          "arithmeticHeadroomToSyntheticLimit": 13,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 107,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 619,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x2142-quality0",
+      "vertexSHA256": "0a0414f3248e81b787b1b13632cdee984f87d20dc3b6a8193273afb724c3ea18",
+      "fragmentSHA256": "80e3dfefd9a7dfb109ddae6b915351a46dc06f67022f06e7ab3914c35df1292c",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 21,
+      "fragmentConservativeRowsIncludingSamplers": 2,
+      "fragmentSamplerDeclarations": 1,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 117,
+          "arithmeticHeadroomToSyntheticLimit": 11,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 243,
+          "arithmeticHeadroomToSyntheticLimit": 13,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 107,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 619,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x20e2-quality0",
+      "vertexSHA256": "46096f8e9b8e00362916491d1f5194e6ec600fca8a0f66ca402fcf55fa57c262",
+      "fragmentSHA256": "07162807343534bf68372d6fb143029519b8386ce15f28462b8875484d374343",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 21,
+      "fragmentConservativeRowsIncludingSamplers": 3,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 117,
+          "arithmeticHeadroomToSyntheticLimit": 11,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 243,
+          "arithmeticHeadroomToSyntheticLimit": 13,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 107,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 619,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x20e2-quality1",
+      "vertexSHA256": "c54776227f0e30fa523bd84bd7644302d386d1d04c672590e9bef7198f16cf84",
+      "fragmentSHA256": "f8325a1d152f44682baec434aa22c07cdfb58e74901ff0902538a6826fd7e3dd",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 21,
+      "fragmentConservativeRowsIncludingSamplers": 3,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 117,
+          "arithmeticHeadroomToSyntheticLimit": 11,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 243,
+          "arithmeticHeadroomToSyntheticLimit": 13,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 107,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 619,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x20e2-quality2",
+      "vertexSHA256": "c54776227f0e30fa523bd84bd7644302d386d1d04c672590e9bef7198f16cf84",
+      "fragmentSHA256": "6ef9892c2fd1ab906c5e431b9095a581eb35fdf5bce2ce8ac58980e35022901e",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 21,
+      "fragmentConservativeRowsIncludingSamplers": 3,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 117,
+          "arithmeticHeadroomToSyntheticLimit": 11,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 243,
+          "arithmeticHeadroomToSyntheticLimit": 13,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 107,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 619,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x20e2-quality3",
+      "vertexSHA256": "c54776227f0e30fa523bd84bd7644302d386d1d04c672590e9bef7198f16cf84",
+      "fragmentSHA256": "7bf52294476bfc3c94e3682d0a11c48b5becc00efeea838c71b7e5ef01dd8901",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 21,
+      "fragmentConservativeRowsIncludingSamplers": 3,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 117,
+          "arithmeticHeadroomToSyntheticLimit": 11,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 243,
+          "arithmeticHeadroomToSyntheticLimit": 13,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 107,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 619,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x2162-quality0",
+      "vertexSHA256": "42457c857cceda60f392c3d6e17361e8baef2a4f8e9e43bb048b81287689888b",
+      "fragmentSHA256": "07162807343534bf68372d6fb143029519b8386ce15f28462b8875484d374343",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 21,
+      "fragmentConservativeRowsIncludingSamplers": 3,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 117,
+          "arithmeticHeadroomToSyntheticLimit": 11,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 243,
+          "arithmeticHeadroomToSyntheticLimit": 13,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 107,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 619,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x2162-quality1",
+      "vertexSHA256": "77bfaa9f11485614f6f04dbdf33bee46f6debcaa1c05e3792feb40e9a8fb402d",
+      "fragmentSHA256": "f8325a1d152f44682baec434aa22c07cdfb58e74901ff0902538a6826fd7e3dd",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 21,
+      "fragmentConservativeRowsIncludingSamplers": 3,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 117,
+          "arithmeticHeadroomToSyntheticLimit": 11,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 243,
+          "arithmeticHeadroomToSyntheticLimit": 13,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 107,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 619,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x2162-quality2",
+      "vertexSHA256": "77bfaa9f11485614f6f04dbdf33bee46f6debcaa1c05e3792feb40e9a8fb402d",
+      "fragmentSHA256": "6ef9892c2fd1ab906c5e431b9095a581eb35fdf5bce2ce8ac58980e35022901e",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 21,
+      "fragmentConservativeRowsIncludingSamplers": 3,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 117,
+          "arithmeticHeadroomToSyntheticLimit": 11,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 243,
+          "arithmeticHeadroomToSyntheticLimit": 13,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 107,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 619,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x2162-quality3",
+      "vertexSHA256": "77bfaa9f11485614f6f04dbdf33bee46f6debcaa1c05e3792feb40e9a8fb402d",
+      "fragmentSHA256": "7bf52294476bfc3c94e3682d0a11c48b5becc00efeea838c71b7e5ef01dd8901",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 21,
+      "fragmentConservativeRowsIncludingSamplers": 3,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 117,
+          "arithmeticHeadroomToSyntheticLimit": 11,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 243,
+          "arithmeticHeadroomToSyntheticLimit": 13,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 107,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 619,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x24c2-quality0",
+      "vertexSHA256": "36af9b15a593d0caffaf0958e92837144c8631f90899819d540a7dfb40e9473a",
+      "fragmentSHA256": "57b92d3dbc71b235f747470abcf7dc4aef4162e4f3f8a73b05922d504511013b",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogDistances",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 22,
+      "fragmentConservativeRowsIncludingSamplers": 3,
+      "fragmentSamplerDeclarations": 1,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 118,
+          "arithmeticHeadroomToSyntheticLimit": 10,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 244,
+          "arithmeticHeadroomToSyntheticLimit": 12,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 106,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 618,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x2542-quality0",
+      "vertexSHA256": "e26375d75d0b8333c294ab9368e8a8e1cef7825e61e5346664815dc2f5df22d3",
+      "fragmentSHA256": "57b92d3dbc71b235f747470abcf7dc4aef4162e4f3f8a73b05922d504511013b",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogDistances",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 22,
+      "fragmentConservativeRowsIncludingSamplers": 3,
+      "fragmentSamplerDeclarations": 1,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 118,
+          "arithmeticHeadroomToSyntheticLimit": 10,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 244,
+          "arithmeticHeadroomToSyntheticLimit": 12,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 106,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 618,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x24e2-quality0",
+      "vertexSHA256": "727920efad8a07ef64bd9d6d9cd2c6330f4911f90134c149a7575373bc28724f",
+      "fragmentSHA256": "deb67405a48b65c04f7737a37f9faa9acb88ae6a8b60b0f20999bb4cde99cf8b",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogDistances",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 22,
+      "fragmentConservativeRowsIncludingSamplers": 4,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 118,
+          "arithmeticHeadroomToSyntheticLimit": 10,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 244,
+          "arithmeticHeadroomToSyntheticLimit": 12,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 106,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 618,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x24e2-quality1",
+      "vertexSHA256": "5f4253128df66be8cc76c1f052c329bbe24187b1ce4042e74b89dcc80739b50b",
+      "fragmentSHA256": "4820ec326ac0ea00f6753e54fc578da23cd81cadfef85494f13efcfb6a945f7d",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogDistances",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 22,
+      "fragmentConservativeRowsIncludingSamplers": 4,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 118,
+          "arithmeticHeadroomToSyntheticLimit": 10,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 244,
+          "arithmeticHeadroomToSyntheticLimit": 12,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 106,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 618,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x24e2-quality2",
+      "vertexSHA256": "5f4253128df66be8cc76c1f052c329bbe24187b1ce4042e74b89dcc80739b50b",
+      "fragmentSHA256": "274d85337b541c8ef1faae4e2fc7383c04c2f141ce5af1f8032635d277321b95",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogDistances",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 22,
+      "fragmentConservativeRowsIncludingSamplers": 4,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 118,
+          "arithmeticHeadroomToSyntheticLimit": 10,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 244,
+          "arithmeticHeadroomToSyntheticLimit": 12,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 106,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 618,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x24e2-quality3",
+      "vertexSHA256": "5f4253128df66be8cc76c1f052c329bbe24187b1ce4042e74b89dcc80739b50b",
+      "fragmentSHA256": "7ccad1be490ae41589f4340400345b9c9c3d47d754390f2f7b9f303da45d191b",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogDistances",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 22,
+      "fragmentConservativeRowsIncludingSamplers": 4,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 118,
+          "arithmeticHeadroomToSyntheticLimit": 10,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 244,
+          "arithmeticHeadroomToSyntheticLimit": 12,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 106,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 618,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x2562-quality0",
+      "vertexSHA256": "89898e7401fda7fa5dc3fbdddf3a59ebe8f3bfe665c0e3e85cfafd2f56497a34",
+      "fragmentSHA256": "deb67405a48b65c04f7737a37f9faa9acb88ae6a8b60b0f20999bb4cde99cf8b",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogDistances",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 22,
+      "fragmentConservativeRowsIncludingSamplers": 4,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 118,
+          "arithmeticHeadroomToSyntheticLimit": 10,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 244,
+          "arithmeticHeadroomToSyntheticLimit": 12,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 106,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 618,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x2562-quality1",
+      "vertexSHA256": "0c240173cf9819a36893407118842ce7cc02ae41779132744821c8bab847c0ab",
+      "fragmentSHA256": "4820ec326ac0ea00f6753e54fc578da23cd81cadfef85494f13efcfb6a945f7d",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogDistances",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 22,
+      "fragmentConservativeRowsIncludingSamplers": 4,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 118,
+          "arithmeticHeadroomToSyntheticLimit": 10,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 244,
+          "arithmeticHeadroomToSyntheticLimit": 12,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 106,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 618,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x2562-quality2",
+      "vertexSHA256": "0c240173cf9819a36893407118842ce7cc02ae41779132744821c8bab847c0ab",
+      "fragmentSHA256": "274d85337b541c8ef1faae4e2fc7383c04c2f141ce5af1f8032635d277321b95",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogDistances",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 22,
+      "fragmentConservativeRowsIncludingSamplers": 4,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 118,
+          "arithmeticHeadroomToSyntheticLimit": 10,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 244,
+          "arithmeticHeadroomToSyntheticLimit": 12,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 106,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 618,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x2562-quality3",
+      "vertexSHA256": "0c240173cf9819a36893407118842ce7cc02ae41779132744821c8bab847c0ab",
+      "fragmentSHA256": "7ccad1be490ae41589f4340400345b9c9c3d47d754390f2f7b9f303da45d191b",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogDistances",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 22,
+      "fragmentConservativeRowsIncludingSamplers": 4,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 118,
+          "arithmeticHeadroomToSyntheticLimit": 10,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 244,
+          "arithmeticHeadroomToSyntheticLimit": 12,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 106,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 618,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x2166-quality0",
+      "vertexSHA256": "42457c857cceda60f392c3d6e17361e8baef2a4f8e9e43bb048b81287689888b",
+      "fragmentSHA256": "3030708bae25d44182bee0b866b16e43686a173e1f97472716df5074d6a53636",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "AlphaModulate",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 21,
+      "fragmentConservativeRowsIncludingSamplers": 4,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 117,
+          "arithmeticHeadroomToSyntheticLimit": 11,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 243,
+          "arithmeticHeadroomToSyntheticLimit": 13,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 107,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 619,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x2166-quality1",
+      "vertexSHA256": "77bfaa9f11485614f6f04dbdf33bee46f6debcaa1c05e3792feb40e9a8fb402d",
+      "fragmentSHA256": "6c711b02c1bfd4723dfaeedf8203d3013e22c2b2c8b44abf2fd9428f099c81c9",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "AlphaModulate",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 21,
+      "fragmentConservativeRowsIncludingSamplers": 4,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 117,
+          "arithmeticHeadroomToSyntheticLimit": 11,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 243,
+          "arithmeticHeadroomToSyntheticLimit": 13,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 107,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 619,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x2166-quality2",
+      "vertexSHA256": "77bfaa9f11485614f6f04dbdf33bee46f6debcaa1c05e3792feb40e9a8fb402d",
+      "fragmentSHA256": "de6ea75373cadc8d02eda44832c8bb3c49effc968ca2d4264233f6973cdc9b52",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "AlphaModulate",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 21,
+      "fragmentConservativeRowsIncludingSamplers": 4,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 117,
+          "arithmeticHeadroomToSyntheticLimit": 11,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 243,
+          "arithmeticHeadroomToSyntheticLimit": 13,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 107,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 619,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x2166-quality3",
+      "vertexSHA256": "77bfaa9f11485614f6f04dbdf33bee46f6debcaa1c05e3792feb40e9a8fb402d",
+      "fragmentSHA256": "e9b9e1f0aad36b9de9383f5b74a5f8007cb51587165c301dd60485007bead401",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "AlphaModulate",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 21,
+      "fragmentConservativeRowsIncludingSamplers": 4,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 117,
+          "arithmeticHeadroomToSyntheticLimit": 11,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 243,
+          "arithmeticHeadroomToSyntheticLimit": 13,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 107,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 405,
+          "arithmeticHeadroomToSyntheticLimit": 619,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x2566-quality0",
+      "vertexSHA256": "89898e7401fda7fa5dc3fbdddf3a59ebe8f3bfe665c0e3e85cfafd2f56497a34",
+      "fragmentSHA256": "4b982403408cf0413fefdb9352c8a6e0c41f1b3c624740eb02e2ddad15099067",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogDistances",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "AlphaModulate",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 22,
+      "fragmentConservativeRowsIncludingSamplers": 5,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 118,
+          "arithmeticHeadroomToSyntheticLimit": 10,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 244,
+          "arithmeticHeadroomToSyntheticLimit": 12,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 106,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 618,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x2566-quality1",
+      "vertexSHA256": "0c240173cf9819a36893407118842ce7cc02ae41779132744821c8bab847c0ab",
+      "fragmentSHA256": "fcecb4c97a4f6abc08b5301d93df85d290aeb373b9e628a5bf5eaf1637895022",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogDistances",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "AlphaModulate",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 22,
+      "fragmentConservativeRowsIncludingSamplers": 5,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 118,
+          "arithmeticHeadroomToSyntheticLimit": 10,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 244,
+          "arithmeticHeadroomToSyntheticLimit": 12,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 106,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 618,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x2566-quality2",
+      "vertexSHA256": "0c240173cf9819a36893407118842ce7cc02ae41779132744821c8bab847c0ab",
+      "fragmentSHA256": "51446679b7217ad37d58f06af710a3914d0edb2d5bbfd607084d17934b427b1a",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogDistances",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "AlphaModulate",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 22,
+      "fragmentConservativeRowsIncludingSamplers": 5,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 118,
+          "arithmeticHeadroomToSyntheticLimit": 10,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 244,
+          "arithmeticHeadroomToSyntheticLimit": 12,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 106,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 618,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    },
+    {
+      "name": "0x2566-quality3",
+      "vertexSHA256": "0c240173cf9819a36893407118842ce7cc02ae41779132744821c8bab847c0ab",
+      "fragmentSHA256": "0f3ebe2ae1a884b8fbeb455de5f660551a86e14d64a39a8786fa092702ab7f0a",
+      "vertexDeclarations": [
+        {
+          "name": "ProjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ViewMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "ObjMatrix",
+          "type": "mat4",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 4,
+          "sampler": false
+        },
+        {
+          "name": "AmbientLightColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialEmissive",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialAmbient",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "MaterialDiffuse",
+          "type": "vec4",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDiffuseColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "DirBackLightDirection",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "Bones",
+          "type": "vec4",
+          "precision": "highp",
+          "arrayLength": 96,
+          "conservativeRows": 96,
+          "sampler": false
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "CameraPosition",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogDistances",
+          "type": "vec3",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "fragmentDeclarations": [
+        {
+          "name": "Diffuse",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMap",
+          "type": "sampler2D",
+          "precision": null,
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": true
+        },
+        {
+          "name": "EnvMapCoefficient",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "FogColor",
+          "type": "vec3",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        },
+        {
+          "name": "AlphaModulate",
+          "type": "float",
+          "precision": "lowp",
+          "arrayLength": 1,
+          "conservativeRows": 1,
+          "sampler": false
+        }
+      ],
+      "vertexNonBonesConservativeRows": 22,
+      "fragmentConservativeRowsIncludingSamplers": 5,
+      "fragmentSamplerDeclarations": 2,
+      "projectedVertexCases": [
+        {
+          "syntheticVertexUniformVectors": 128,
+          "nativeRQMaxBonesFromSealedProof": 32,
+          "projectedBonesVec4": 96,
+          "declaredConservativeRowsIncludingSamplers": 118,
+          "arithmeticHeadroomToSyntheticLimit": 10,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 256,
+          "nativeRQMaxBonesFromSealedProof": 74,
+          "projectedBonesVec4": 222,
+          "declaredConservativeRowsIncludingSamplers": 244,
+          "arithmeticHeadroomToSyntheticLimit": 12,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 512,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 106,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        },
+        {
+          "syntheticVertexUniformVectors": 1024,
+          "nativeRQMaxBonesFromSealedProof": 128,
+          "projectedBonesVec4": 384,
+          "declaredConservativeRowsIncludingSamplers": 406,
+          "arithmeticHeadroomToSyntheticLimit": 618,
+          "thisIsNotNewBuilderOrDriverExecution": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "profiles": 28,
+    "vertexNonBonesRowsMinMax": [
+      21,
+      22
+    ],
+    "fragmentRowsMinMax": [
+      2,
+      5
+    ],
+    "minimumProjectedArithmeticHeadroom": 10
+  }
+}

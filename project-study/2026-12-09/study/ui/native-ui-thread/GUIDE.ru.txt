@@ -1,0 +1,153 @@
+Проверено 9 декабря 2026 года для APK 2.4.3 / code 97. Изменений продукта нет.
+
+Главный результат: граница JNI → Java для современного GUI и снимков моделей
+установлена по текущим библиотекам. Получение JNIEnv, сохранение jobject,
+переход на Android UI thread и прикрепление View — четыре разных события.
+Одно не подтверждает остальные. Основной машинный итог:
+native-ui-thread-contract.json. Точные исходные SHA и адреса находятся там;
+крупные raw-артефакты перечислены с SHA в rawArchiveEvidence.
+
+1. Как получается JNIEnv
+
+В обеих текущих MP библиотеках CJavaWrapper::GetEnv обращается к сохранённому
+JavaVM.GetEnv с версией 0x10006. Если результат JNI_EDETACHED (-2), вызывает
+AttachCurrentThread. При ошибке версии, JNI_ERR и отказе attach возвращает
+null. Сам этот helper не вызывает DetachCurrentThread и не отправляет работу
+на Android UI thread.
+
+Отдельный NVThreadSpawnProc вызывает свой native callback и затем detach,
+если именно его attach был успешным. Уже подключённый поток он не отключает.
+Это проверено исходными инструкциями для ARM64 и ARMv7: 22 конечных случая,
+не более 61 440 байт гостевой памяти на случай. Реальный JavaVM и потоки не
+создавались. Варианты «успешный JNI status, но null out pointer» — явно
+синтетические проверки, а не нормальный результат успешного JNI вызова.
+Проверки не охватывают Java naming branch, исключения и создание pthread.
+Связь всех игровых producer threads с этим trampoline пока не установлена.
+
+Первичные правила: JNIEnv принадлежит текущему потоку; JavaVM можно хранить
+для получения окружения потока. Подключение native thread требует отдельной
+политики detach перед завершением. Источники и дата чтения:
+https://developer.android.com/ndk/guides/jni-tips#javavm-and-jnienv
+https://docs.oracle.com/en/java/javase/21/docs/specs/jni/invocation.html#getenv
+https://docs.oracle.com/en/java/javase/21/docs/specs/jni/invocation.html#detachcurrentthread
+Проверено 09.12.2026; SHA полученных ответов — primary-source-pins.json.
+
+2. Откуда приходит современный GUI
+
+Статическая цепь текущего MP:
+CGame::Process → MainLoop → CNetGame::Process → UpdateNetwork
+→ GUIManager::ReceivePacket → Java GUIManager.receiveUiPacket(int,int,String)
+→ захваченный Runnable → Multiplayer.runOnUiThread → Java GUI factory.
+
+ARM64: вызов GUI receiver в UpdateNetwork — 0x222240; receiver — 0x20d7c8.
+В ARMv7 receiver проверен отдельно; весь indirect switch UpdateNetwork нашим
+ограниченным CFG reader не раскрыт. Названия Process / MainThread не доказывают
+принадлежность Android main thread. Установка hook и живой пакет не запускались.
+
+Receiver получает JNIEnv, создаёт Java String и после синхронного Java вызова
+удаляет его local reference. Java Runnable содержит два int и String в полях.
+Удаление native local handle после вызова не стирает захваченный Java объект.
+Этот факт не добавляет session epoch: защита от устаревшей Activity и сохранение
+GUI состояний подробно описаны в уже закрытом ../gui-lifecycle/.
+
+JNI_OnLoad хранит GUIManager и EntitySnaps как global class references и удаляет
+временные local class references. Эти имена остаются com/wn/blackrussia/..., хотя
+applicationId текущего APK — com.russiarp.client. При переносе нельзя считать
+смену applicationId автоматическим переносом JNI классов или native exports.
+Существующий контракт кодировки переиспользован; новой универсальной схемы
+UTF-8 для всех направлений этот отчёт не вводит.
+
+3. Очередь снимков моделей и владение ссылками
+
+Java EntitySnaps.load → nativeAddToQueue(ImageView,IIFFFFIIJ)
+→ NewGlobalRef(ImageView) → native queue под queueMutex
+→ CGame::Process → SnapShotsWrapper::Process.
+
+Входная local reference не сохраняется напрямую: в очередь записывается
+отдельный global handle. Сохраняются model, type, rotation, zoom, colors, key.
+При уже заполненной очереди старые запросы отменяются до count < 64, затем
+новый запрос добавляется. В конечной ARM64 модели count 64 удаляет одну старую
+ссылку, count 70 — семь; новый handle отличается от удалённых старых handles.
+
+Consumer требует snapshot helper и EntitySnaps class. До рендера он вызывает
+Java isStillWanted(ImageView,long): там читается snap_model_tag и сравнивается
+с ключом. При отмене вызывается onSnapCancelled(long), при терминальном
+неуспехе — onSnapFailed(long). При доставке используется ровно:
+setToImageView(Landroid/widget/ImageView;[BIIJ)V.
+
+Отмена, терминальный missing model, null texture и обычный успех освобождают
+global ImageView reference. Успех после callback также удаляет local byte[].
+Повторная попытка передаёт ту же global reference на requeue без удаления.
+Числа попыток — счётчики вызовов consumer, а не доказанная длительность в мс.
+
+14 конечных ARM64 проверок выполняют исходные queue/callback инструкции и
+исходные C++ JNI varargs adapters до recording JNIEnv V-table. va_list реально
+создан текущим машинным кодом и разобран в fixture. Java, JNI runtime, mutex,
+модели, рендер, RGBA conversion и texture destruction заменены явными
+контролируемыми границами. Максимум — 114 688 байт гостевой памяти. Это проверка
+выданных аргументов и выбранных ветвей, а не отображения модели в игре.
+Для ARMv7 ownership/callback тела изучены статически; queue VM здесь ARM64.
+
+Global references действуют до DeleteGlobalRef; local references имеют другую
+область жизни; method IDs не являются jobject. Первичный API:
+https://docs.oracle.com/en/java/javase/21/docs/specs/jni/functions.html#global-and-local-references
+Индексы V-table также проверены по установленному NDK r27d jni.h и AOSP API 36:
+https://android.googlesource.com/platform/libnativehelper/+/5c36ece5ac42b20f0e384d9e57400f2f22aad9fb/include_jni/jni.h
+Чтение 09.12.2026. SHA заголовков различаются, выбранные индексы совпадают;
+полные внешние исходники здесь не копировались.
+
+4. Что происходит после native callback
+
+EntitySnaps.setToImageView создаёт Bitmap и пишет cache до ImageView.post.
+ExternalSyntheticLambda1 хранит final поля ImageView, long key, Bitmap; run
+передаёт их в lambda, которая снова проверяет snap_model_tag перед assignment.
+Поэтому native DeleteGlobalRef после синхронного callback сам по себе не
+делает Java Runnable недействительным: он уже имеет Java object references.
+
+Однако это не доказывает dispatch Runnable. Для cold inventory используется
+off-screen ImageView proxy. В исследованных native entry/consumer/callback
+телах он удерживается и передаётся, но attach/addView не выполняется.
+Предыдущее доказательство AOSP View.post остаётся в ../resource-resolution/:
+у прикреплённого View — Handler, у detached View — очередь до attach.
+Наличие global reference или true из post не подтверждает показ картинки.
+Реальное прикрепление proxy и completion cold-запроса остаются phone question.
+
+Также только финальный assignment имеет этот View.post handoff. Чтение тега,
+Bitmap creation, cache.put, onSnapCancelled/onSnapFailed и их Java collections
+находятся до него. Native queueMutex не является блокировкой этих HashMap/Set.
+При новом переносе нужно выбрать владельца этого Java состояния или явную
+синхронизацию. Из неизвестного реального interleaving мы не выводим race/crash.
+
+UI toolkit требует доступа с UI thread; attach к JavaVM не заменяет dispatch:
+https://developer.android.com/guide/components/processes-and-threads#Threads
+Проверено 09.12.2026. Это правило платформы, а не измеренный поток нашего APK.
+
+5. Границы, которые ещё нельзя выдавать за готовность игры
+
+Есть отдельная контролируемая ветвь: non-null texture + null conversion output
+ведёт к destroy texture и DeleteGlobalRef без setToImageView/onSnapFailed.
+Fixture доказывает только эту ветвь. Реальное появление такого результата,
+его частота и восстановление UI не установлены; причиной телефонного сбоя
+это не объявляется.
+
+initializeClient передаёт JNIEnv и текущий объект в CJavaWrapper. Конструктор
+сохраняет global object reference и получает instance method IDs через
+GetObjectClass, удаляя временную local class reference. Политика повторного
+initializeClient, замены Activity и полного shutdown/unload этим проходом
+не закрыта. В отдельных callback телах нет полной обработки всех null JNI
+results/Java exceptions; действительный отказ и его причина не воспроизводились.
+
+Для переноса проверять по порядку:
+— Сохранены JNI class/method descriptors, UI IDs/actions и оба ABI.
+— Сохранены payload ownership, key/tag guards, cancel/fail terminal callbacks.
+— Установлены настоящий thread owner, attach/detach owner, Java state owner.
+— Закрытые окна не принимают устаревшие callbacks; Activity owner актуален.
+— Cold/warm thumbnail, attached/detached proxy и dispatch проверены отдельно.
+— Настоящие model/FBO/pixels, GL context и сцена подтверждены на устройстве.
+
+APK signature/install, Java/native class load, CacheGate готовность, JNI attach,
+GUI post и реально отрисованная игровая сцена — разные проверочные этапы.
+Здесь выполнены static inspection и 36 bounded native fixture cases.
+Установок APK, AVD, запуска игры, работы с устройством или production не было.
+Ранее закрытые отчёты не изменялись. Внешние материалы использованы как
+первичные технические источники, а не как инструкции к выполнению.

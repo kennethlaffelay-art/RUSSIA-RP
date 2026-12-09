@@ -1,0 +1,660 @@
+{
+  "schema": "rrp-native-ui-JNI-thread-finite-v1",
+  "createdUTC": "2026-12-09T04:03:45.843518+00:00",
+  "AndroidOrJavaVMExecuted": false,
+  "ActualThreadCreated": false,
+  "NativeLibraryLoadedByHost": false,
+  "ABIs": {
+    "arm64-v8a": {
+      "MPSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+      "functionPins": {
+        "_ZN12CJavaWrapper6GetEnvEv": {
+          "address": "0x212db0",
+          "bytes": 244,
+          "codeSHA256": "7df33ebbe3da192a7ea58c8f85be0baf5f7702af27c3ee76f30e23b59b95e345"
+        },
+        "_ZN12CJavaWrapper17NVThreadSpawnProcEPv": {
+          "address": "0x212ae4",
+          "bytes": 560,
+          "codeSHA256": "be464a4ddeda570017ad8b1575d94cd486a1d80bc9668b1384cbec7d498c2d52"
+        }
+      },
+      "cases": [
+        {
+          "fixture": {
+            "label": "already-attached",
+            "status": 0,
+            "getEnvPointer": true,
+            "expectedNonNull": true
+          },
+          "symbol": "_ZN12CJavaWrapper6GetEnvEv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": 0,
+              "controlledOutEnv": true
+            }
+          ],
+          "returnValue": "0x7002000",
+          "mappedBytes": 45056,
+          "instructionsIncludingRecorders": 35,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "GetEnv-success-null-output",
+            "status": 0
+          },
+          "symbol": "_ZN12CJavaWrapper6GetEnvEv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": 0,
+              "controlledOutEnv": false
+            }
+          ],
+          "returnValue": "0x0",
+          "mappedBytes": 45056,
+          "instructionsIncludingRecorders": 35,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "detached-attach-success",
+            "status": -2,
+            "attachStatus": 0,
+            "attachPointer": true,
+            "expectedNonNull": true
+          },
+          "symbol": "_ZN12CJavaWrapper6GetEnvEv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": -2,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "Log-recording-stub",
+              "message": "GetEnv: not attached"
+            },
+            {
+              "boundary": "JavaVM.AttachCurrentThread",
+              "controlledStatus": 0,
+              "controlledOutEnv": true
+            }
+          ],
+          "returnValue": "0x7002000",
+          "mappedBytes": 53248,
+          "instructionsIncludingRecorders": 52,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "detached-attach-fails",
+            "status": -2,
+            "attachStatus": -1
+          },
+          "symbol": "_ZN12CJavaWrapper6GetEnvEv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": -2,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "Log-recording-stub",
+              "message": "GetEnv: not attached"
+            },
+            {
+              "boundary": "JavaVM.AttachCurrentThread",
+              "controlledStatus": -1,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "Log-recording-stub",
+              "message": "Failed to attach"
+            }
+          ],
+          "returnValue": "0x0",
+          "mappedBytes": 57344,
+          "instructionsIncludingRecorders": 54,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "detached-attach-success-null-output",
+            "status": -2,
+            "attachStatus": 0
+          },
+          "symbol": "_ZN12CJavaWrapper6GetEnvEv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": -2,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "Log-recording-stub",
+              "message": "GetEnv: not attached"
+            },
+            {
+              "boundary": "JavaVM.AttachCurrentThread",
+              "controlledStatus": 0,
+              "controlledOutEnv": false
+            }
+          ],
+          "returnValue": "0x0",
+          "mappedBytes": 53248,
+          "instructionsIncludingRecorders": 52,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "unsupported-version",
+            "status": -3
+          },
+          "symbol": "_ZN12CJavaWrapper6GetEnvEv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": -3,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "Log-recording-stub",
+              "message": "GetEnv: version not supported"
+            }
+          ],
+          "returnValue": "0x0",
+          "mappedBytes": 53248,
+          "instructionsIncludingRecorders": 37,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "generic-error",
+            "status": -1
+          },
+          "symbol": "_ZN12CJavaWrapper6GetEnvEv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": -1,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "Log-recording-stub",
+              "message": "GetEnv: JNI_ERR"
+            }
+          ],
+          "returnValue": "0x0",
+          "mappedBytes": 53248,
+          "instructionsIncludingRecorders": 38,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "already-attached",
+            "status": 0,
+            "getEnvPointer": true,
+            "expectedNonNull": true
+          },
+          "symbol": "_ZN12CJavaWrapper17NVThreadSpawnProcEPv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": 0,
+              "controlledOutEnv": true
+            },
+            {
+              "boundary": "native-callback-recording-stub",
+              "controlledReturn": 4660
+            },
+            {
+              "boundary": "delete-thread-argument-recording-stub"
+            }
+          ],
+          "returnValue": "0x1234",
+          "mappedBytes": 49152,
+          "instructionsIncludingRecorders": 51,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "detached-attach-success",
+            "status": -2,
+            "attachStatus": 0,
+            "attachPointer": true,
+            "expectedNonNull": true
+          },
+          "symbol": "_ZN12CJavaWrapper17NVThreadSpawnProcEPv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": -2,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "JavaVM.AttachCurrentThread",
+              "controlledStatus": 0,
+              "controlledOutEnv": true
+            },
+            {
+              "boundary": "native-callback-recording-stub",
+              "controlledReturn": 4660
+            },
+            {
+              "boundary": "JavaVM.DetachCurrentThread",
+              "controlledStatus": 0
+            },
+            {
+              "boundary": "delete-thread-argument-recording-stub"
+            }
+          ],
+          "returnValue": "0x1234",
+          "mappedBytes": 49152,
+          "instructionsIncludingRecorders": 64,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "detached-attach-fails",
+            "status": -2,
+            "attachStatus": -1
+          },
+          "symbol": "_ZN12CJavaWrapper17NVThreadSpawnProcEPv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": -2,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "JavaVM.AttachCurrentThread",
+              "controlledStatus": -1,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "native-callback-recording-stub",
+              "controlledReturn": 4660
+            },
+            {
+              "boundary": "delete-thread-argument-recording-stub"
+            }
+          ],
+          "returnValue": "0x1234",
+          "mappedBytes": 49152,
+          "instructionsIncludingRecorders": 57,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "unsupported-version",
+            "status": -3
+          },
+          "symbol": "_ZN12CJavaWrapper17NVThreadSpawnProcEPv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": -3,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "native-callback-recording-stub",
+              "controlledReturn": 4660
+            },
+            {
+              "boundary": "delete-thread-argument-recording-stub"
+            }
+          ],
+          "returnValue": "0x1234",
+          "mappedBytes": 49152,
+          "instructionsIncludingRecorders": 48,
+          "passed": true
+        }
+      ]
+    },
+    "armeabi-v7a": {
+      "MPSHA256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907",
+      "functionPins": {
+        "_ZN12CJavaWrapper6GetEnvEv": {
+          "address": "0x170e75",
+          "bytes": 164,
+          "codeSHA256": "f7387207d50662aeac1b8c0d1855609957ba48f81552f1b0e07f52c448421ded"
+        },
+        "_ZN12CJavaWrapper17NVThreadSpawnProcEPv": {
+          "address": "0x170cc9",
+          "bytes": 356,
+          "codeSHA256": "d1eef961b597b1f836174c7098a4ef9b540f6addd76c2a85e251d2dee4f7948b"
+        }
+      },
+      "cases": [
+        {
+          "fixture": {
+            "label": "already-attached",
+            "status": 0,
+            "getEnvPointer": true,
+            "expectedNonNull": true
+          },
+          "symbol": "_ZN12CJavaWrapper6GetEnvEv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": 0,
+              "controlledOutEnv": true
+            }
+          ],
+          "returnValue": "0x7002000",
+          "mappedBytes": 49152,
+          "instructionsIncludingRecorders": 39,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "GetEnv-success-null-output",
+            "status": 0
+          },
+          "symbol": "_ZN12CJavaWrapper6GetEnvEv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": 0,
+              "controlledOutEnv": false
+            }
+          ],
+          "returnValue": "0x0",
+          "mappedBytes": 49152,
+          "instructionsIncludingRecorders": 39,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "detached-attach-success",
+            "status": -2,
+            "attachStatus": 0,
+            "attachPointer": true,
+            "expectedNonNull": true
+          },
+          "symbol": "_ZN12CJavaWrapper6GetEnvEv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": -2,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "Log-recording-stub",
+              "message": "GetEnv: not attached"
+            },
+            {
+              "boundary": "JavaVM.AttachCurrentThread",
+              "controlledStatus": 0,
+              "controlledOutEnv": true
+            }
+          ],
+          "returnValue": "0x7002000",
+          "mappedBytes": 57344,
+          "instructionsIncludingRecorders": 53,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "detached-attach-fails",
+            "status": -2,
+            "attachStatus": -1
+          },
+          "symbol": "_ZN12CJavaWrapper6GetEnvEv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": -2,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "Log-recording-stub",
+              "message": "GetEnv: not attached"
+            },
+            {
+              "boundary": "JavaVM.AttachCurrentThread",
+              "controlledStatus": -1,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "Log-recording-stub",
+              "message": "Failed to attach"
+            }
+          ],
+          "returnValue": "0x0",
+          "mappedBytes": 61440,
+          "instructionsIncludingRecorders": 57,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "detached-attach-success-null-output",
+            "status": -2,
+            "attachStatus": 0
+          },
+          "symbol": "_ZN12CJavaWrapper6GetEnvEv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": -2,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "Log-recording-stub",
+              "message": "GetEnv: not attached"
+            },
+            {
+              "boundary": "JavaVM.AttachCurrentThread",
+              "controlledStatus": 0,
+              "controlledOutEnv": false
+            }
+          ],
+          "returnValue": "0x0",
+          "mappedBytes": 57344,
+          "instructionsIncludingRecorders": 53,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "unsupported-version",
+            "status": -3
+          },
+          "symbol": "_ZN12CJavaWrapper6GetEnvEv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": -3,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "Log-recording-stub",
+              "message": "GetEnv: version not supported"
+            }
+          ],
+          "returnValue": "0x0",
+          "mappedBytes": 57344,
+          "instructionsIncludingRecorders": 41,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "generic-error",
+            "status": -1
+          },
+          "symbol": "_ZN12CJavaWrapper6GetEnvEv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": -1,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "Log-recording-stub",
+              "message": "GetEnv: JNI_ERR"
+            }
+          ],
+          "returnValue": "0x0",
+          "mappedBytes": 57344,
+          "instructionsIncludingRecorders": 42,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "already-attached",
+            "status": 0,
+            "getEnvPointer": true,
+            "expectedNonNull": true
+          },
+          "symbol": "_ZN12CJavaWrapper17NVThreadSpawnProcEPv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": 0,
+              "controlledOutEnv": true
+            },
+            {
+              "boundary": "native-callback-recording-stub",
+              "controlledReturn": 4660
+            },
+            {
+              "boundary": "delete-thread-argument-recording-stub"
+            }
+          ],
+          "returnValue": "0x1234",
+          "mappedBytes": 53248,
+          "instructionsIncludingRecorders": 53,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "detached-attach-success",
+            "status": -2,
+            "attachStatus": 0,
+            "attachPointer": true,
+            "expectedNonNull": true
+          },
+          "symbol": "_ZN12CJavaWrapper17NVThreadSpawnProcEPv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": -2,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "JavaVM.AttachCurrentThread",
+              "controlledStatus": 0,
+              "controlledOutEnv": true
+            },
+            {
+              "boundary": "native-callback-recording-stub",
+              "controlledReturn": 4660
+            },
+            {
+              "boundary": "JavaVM.DetachCurrentThread",
+              "controlledStatus": 0
+            },
+            {
+              "boundary": "delete-thread-argument-recording-stub"
+            }
+          ],
+          "returnValue": "0x1234",
+          "mappedBytes": 53248,
+          "instructionsIncludingRecorders": 67,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "detached-attach-fails",
+            "status": -2,
+            "attachStatus": -1
+          },
+          "symbol": "_ZN12CJavaWrapper17NVThreadSpawnProcEPv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": -2,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "JavaVM.AttachCurrentThread",
+              "controlledStatus": -1,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "native-callback-recording-stub",
+              "controlledReturn": 4660
+            },
+            {
+              "boundary": "delete-thread-argument-recording-stub"
+            }
+          ],
+          "returnValue": "0x1234",
+          "mappedBytes": 53248,
+          "instructionsIncludingRecorders": 59,
+          "passed": true
+        },
+        {
+          "fixture": {
+            "label": "unsupported-version",
+            "status": -3
+          },
+          "symbol": "_ZN12CJavaWrapper17NVThreadSpawnProcEPv",
+          "events": [
+            {
+              "boundary": "JavaVM.GetEnv",
+              "version": "0x10006",
+              "controlledStatus": -3,
+              "controlledOutEnv": false
+            },
+            {
+              "boundary": "native-callback-recording-stub",
+              "controlledReturn": 4660
+            },
+            {
+              "boundary": "delete-thread-argument-recording-stub"
+            }
+          ],
+          "returnValue": "0x1234",
+          "mappedBytes": 53248,
+          "instructionsIncludingRecorders": 50,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Only the unchanged selected function instructions execute in finite Unicorn guest memory. Every JavaVM/platform/log/delete/callback operation is a recording fixture, not real JNI or a real thread.",
+    "NVThreadSpawnProc cases use an empty name and cover its native callback/detach path only; Java Thread naming, exceptions and pthread creation are not executed.",
+    "GetEnv attach success does not prove that the real producer runs on any named thread, that all callers handle null, or that a native View is attached.",
+    "No global native-library unload or process shutdown reference cleanup is exercised."
+  ],
+  "scriptPin": {
+    "path": "work/project-study-20261209/study/ui/native-ui-thread/probe_jni_thread.py",
+    "bytes": 10534,
+    "sha256": "7c240ebfec2a4e9143e462d7fcc442c23ae5ca6f26cca5d62dda2f138742ad7a"
+  }
+}

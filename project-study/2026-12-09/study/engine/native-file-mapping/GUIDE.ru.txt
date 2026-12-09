@@ -1,0 +1,56 @@
+Как правильно читать native ELF проекта
+
+Проверены четыре текущих члена APK2.4.3: Game и multiplayer для ARM32/ARM64.
+Каждый member заново прочитан и сверён с закреплённым SHA. Выполнены только
+file metadata / byte reads: библиотеки не загружались в процесс и инструкции
+не исполнялись. Raw .so не извлекались на диск и не включались в этот scope.
+
+Program headers описывают сегменты, нужные загрузчику. Section headers дают
+другую карту содержимого. Отсутствие section, покрывающей адрес, не доказывает
+отсутствие file-backed bytes по PT_LOAD. Для этого проекта различие практически
+важно: sampler-policy отдельно исследовал реальные переходы в участок,
+не представленный обычными section headers.
+
+В file-backed PF_X диапазонах число байт без согласованного покрытия
+allocated file sections получилось:
+
+  ARM64 Game:7829; multiplayer:655.
+  ARM32 Game:8703; multiplayer:431.
+
+Эти числа не являются объёмом неизвестного кода. В исполнимом сегменте могут
+находиться headers, padding, данные и служебные структуры. Конкретный код
+нужно квалифицировать по проверенному входному переходу и instruction mode.
+Сам PF_X или удобная дизассемблировка не устанавливают reachability.
+
+Новый локальный FileMap.raw читает только диапазон, целиком представленный
+file-backed PT_LOAD, с проверкой размеров ELF, таблиц и перекрытий. Он не
+подменяет memory-only tail фиктивными байтами файла. Выделение zero-fill при
+настоящей загрузке принадлежит отдельному loader/VM контракту.
+Поддерживаются обычные ELF32/ELF64 little-endian таблицы текущих файлов;
+extended table indices и произвольные ELF variants не заявлены.
+
+ARM32 data VA сохраняется точно, включая bit0. Thumb marker относится к
+квалифицированному code pointer. Снимать его у каждого адреса данных нельзя.
+Для выбранного кода mode ARM/Thumb должен задаваться по действительному
+переходу; простое продолжение Thumb-декодирования за bx pc не является
+достоверным разбором ARM участка.
+
+Выполнены246 сверок границ allocated sections между независимыми program
+и section таблицами и32 чтения строк dynstr по нечётным VA. Все совпали
+с соответствующими file bytes. Это consistency checks точных четырёх ELF,
+а не fuzz qualification универсального ELF parser.
+
+Прежние root linear .text scans были явно ограничены кандидатами direct/PLT
+переходов. Их нельзя использовать для отрицательного вывода о всём native
+call graph: остаются indirect callbacks, inlining, смешанный instruction mode,
+unsectioned ranges и live redirects. Уже закрытые leaf VM результаты относятся
+к своим точным entry points; эта карта их не расширяет до actual Game path.
+
+Самостоятельный PHDR raw/disasm helper sampler-policy решает конкретный
+sampler вопрос. Его sealed curated guide определяет точные tail edges;
+exploratory wrong-mode ARM32 listing не заменяет финальный witness.
+Этот scope не повторяет sampler fixtures и не исправляет общие старые helpers.
+
+Primary ELF gABI и Arm AAELF32 закреплены в SOURCES.json. Фактические Android
+load addresses, library namespaces, текущие GOT targets и runtime patches
+в этой file-карте не наблюдались.

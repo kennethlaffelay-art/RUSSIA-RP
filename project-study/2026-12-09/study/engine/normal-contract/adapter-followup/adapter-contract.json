@@ -1,0 +1,76 @@
+{
+  "schema": "rrp-existing-normal-adapter-static-contract-v1",
+  "createdUTC": "2026-12-09T04:07:53.909079+00:00",
+  "scriptSHA256": "2d68834b28020d184dc52a0597c3af927513428d1737405dbde80d63ffa879fd",
+  "buildReport": {
+    "path": "work/engine-late-20261208/build/scene-build-report.json",
+    "bytes": 7063,
+    "sha256": "704cdb997ec940ece2498737b41caf15ae46d0f7cad2105a09f56478a4684b1e"
+  },
+  "sourcePins": [
+    {
+      "path": "work/engine-late-20261208/normal_math/normal_adapter.cpp",
+      "bytes": 2196,
+      "sha256": "17bc773370769c38ec486ebb68a9c75c81ee5354f32ef880bce23d34a9206fc4",
+      "matchesBuildReport": true
+    },
+    {
+      "path": "work/engine-late-20261208/materials/material_link.cpp",
+      "bytes": 7286,
+      "sha256": "5c005a008893558e2fc5841825863162e69cdceec6fb80ac7bbeb87ed59de8cb",
+      "matchesBuildReport": true
+    },
+    {
+      "path": "work/engine-late-20261208/materials/material_link.h",
+      "bytes": 576,
+      "sha256": "d07978520159e7f746ac9ae7366534d99b19af616f427c17dc4813c49408be85",
+      "matchesBuildReport": true
+    },
+    {
+      "path": "work/engine-late-20261208/integration/scene_dispatch.cpp",
+      "bytes": 2531,
+      "sha256": "e2b672924adec8e1d8f37eee56dc122f348af639633bf9df3bc33223c0a94f1e",
+      "matchesBuildReport": true
+    }
+  ],
+  "precedingMathStudySeal": {
+    "path": "work/project-study-20261209/study/engine/normal-contract/HANDOFF.json",
+    "bytes": 2000,
+    "sha256": "9b461b3e18638c00c8aff7662ba96f3a5b70bd998e32034db324bc34967da20f"
+  },
+  "clarification": "The earlier math study inventories original captured profiles, not the final linked candidate. A normal adapter already exists in the frozen 2.4.3 source.",
+  "existingAdapter": {
+    "callOrder": "known material candidate ready -> optional improveNormalMatrix -> clone compile/link",
+    "optionalReturnConsumedByLinkResult": false,
+    "eligibleFamilies": [
+      "rrpM_",
+      "rrpL_",
+      "rrpS_"
+    ],
+    "exactlyOneFamilyRequired": true,
+    "refusesCommentsPriorHelperOversizedOrEmptyVertexSource": true,
+    "matchingRules": [
+      "one exact unskinned WorldNormal form",
+      "one exact skinned WorldNormal form"
+    ],
+    "boneExpressionPreserved": "Normal*mat3(Btl)",
+    "newUniformVaryingSamplerOrNativeHookAddedByAdapter": false,
+    "math": "common positive scale normalization, cofactor columns, determinant sign; singular fallback uses scaled legacy direction",
+    "actualAppliedCoverageOrGPUPixelsMeasured": false
+  },
+  "materialLinkOwnership": {
+    "currentContextRequiredForCandidate": true,
+    "skipsCurrentProgramAndPendingDeleteShadersOrProgram": true,
+    "temporaryCloneShadersRAIIOwned": true,
+    "originalAttachmentsRestoredAfterCandidateLink": true,
+    "failedCandidateLinkAttemptsOriginalAttachmentsRelink": true,
+    "noPersistentGLProgramTextureOrFBOCacheInSelectedMaterialLinkBody": true,
+    "doesNotEstablishShadowOrGameGlobalContextLifecycle": true
+  },
+  "scope": {
+    "staticSourceOnly": true,
+    "newExperimentsOrRuntimeFixes": false,
+    "liveBridgeInstallationOrCandidateSelectionKnown": false,
+    "precedingSealModified": false
+  }
+}

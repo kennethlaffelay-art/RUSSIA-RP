@@ -1,0 +1,95 @@
+{
+  "schema": "rrp-world-environment-passive-RPC-contract-v1",
+  "createdUTC": "2026-12-09T04:16:58.395117+00:00",
+  "status": "static_valid_payload_recipe_only",
+  "memberSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+  "bodies": [
+    {
+      "symbol": "_Z9WorldTimeP13RPCParameters",
+      "bodyBytes": 592,
+      "bodySHA256": "87636b65aff2a131fc0921678b0ff565b5929127a89ac26738571bdafffcb3fb"
+    },
+    {
+      "symbol": "_Z9SetTimeExP13RPCParameters",
+      "bodyBytes": 820,
+      "bodySHA256": "c965fdf845811114d1ef291f95b8bbfa3db09507b000e5a87a9e989cbec638cd"
+    },
+    {
+      "symbol": "_Z7WeatherP13RPCParameters",
+      "bodyBytes": 608,
+      "bodySHA256": "832d9615295a74b601b39c63ffd5cd54284b993fae3f0754d59033cdaab0a051"
+    },
+    {
+      "symbol": "_ZN8CNetGame7ProcessEv",
+      "bodyBytes": 284,
+      "bodySHA256": "32ceee8050f99f800014f8b04938e6d0275404c991740d006ad418dd488836f8"
+    }
+  ],
+  "RPCs": [
+    {
+      "RPC": 94,
+      "handler": "WorldTime",
+      "validPayloadFields": [
+        "u8 hour"
+      ],
+      "bitReadWidths": [
+        8
+      ],
+      "writes": [
+        "NetSettings.hour:u8"
+      ],
+      "immediateGameSetterObserved": false
+    },
+    {
+      "RPC": 29,
+      "handler": "SetTimeEx",
+      "validPayloadFields": [
+        "u8 hour",
+        "u8 minute"
+      ],
+      "bitReadWidths": [
+        8,
+        8
+      ],
+      "writes": [
+        "Game time through CGame setter",
+        "NetSettings.hour:u8",
+        "NetSettings.minute:u8"
+      ],
+      "immediateGameSetterObserved": true,
+      "argumentOrderConfirmed": [
+        "hour",
+        "minute"
+      ]
+    },
+    {
+      "RPC": 152,
+      "handler": "Weather",
+      "validPayloadFields": [
+        "u8 weather"
+      ],
+      "bitReadWidths": [
+        8
+      ],
+      "writes": [
+        "NetSettings.weather:u8",
+        "Game weather through CGame setter"
+      ],
+      "immediateGameSetterObserved": true
+    }
+  ],
+  "cacheOwnership": {
+    "owner": "CNetGame referenced settings object",
+    "hourMinuteWeatherAreSeparateU8Fields": true,
+    "WorldTimeAndSetTimeExShareHourCache": true,
+    "ProcessReadsSameHourMinuteCacheForCGameSetter": true,
+    "ProcessClockHoldBranchSeenSeparately": true,
+    "runtimeInvocationOrNativeBindingProven": false
+  },
+  "limits": [
+    "Only valid one/two-byte payload semantics traced statically; no traffic, malformed payload tests, Game/VM/native or player commands.",
+    "RPC numbers are dispatcher identifiers, not a claim that raw transport packet byte0 equals that number.",
+    "Source/registration/frame scheduling and actual phone path are separate evidence; this is not end-to-end network execution.",
+    "Clock-control caller, storage offsets and defensive ABI concern details intentionally excluded."
+  ]
+}

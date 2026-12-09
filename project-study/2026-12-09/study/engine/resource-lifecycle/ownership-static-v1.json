@@ -1,0 +1,119 @@
+{
+  "schema": "rrp-render-resource-lifecycle-source-v1",
+  "createdUTC": "2026-12-09T04:11:06.788626+00:00",
+  "scriptSHA256": "dd92441eddfb0570bb83bf43021107a936b954083cd986f2d0c0bc4d9c1c910e",
+  "buildReport": {
+    "path": "work/engine-late-20261208/build/scene-build-report.json",
+    "bytes": 7063,
+    "sha256": "704cdb997ec940ece2498737b41caf15ae46d0f7cad2105a09f56478a4684b1e"
+  },
+  "sourcePins": [
+    {
+      "path": "work/engine-late-20261208/materials/material_link.cpp",
+      "bytes": 7286,
+      "sha256": "5c005a008893558e2fc5841825863162e69cdceec6fb80ac7bbeb87ed59de8cb",
+      "matchesBuildReport": true
+    },
+    {
+      "path": "work/engine-late-20261208/materials/material_link.h",
+      "bytes": 576,
+      "sha256": "d07978520159e7f746ac9ae7366534d99b19af616f427c17dc4813c49408be85",
+      "matchesBuildReport": true
+    },
+    {
+      "path": "work/engine-late-20261208/shadows/shadow_filter.cpp",
+      "bytes": 12474,
+      "sha256": "c67cd9af78ebd14e1818e746ba6a1ce7fe4ad7b1fdf1de190f928b92f3d58333",
+      "matchesBuildReport": true
+    },
+    {
+      "path": "work/engine-late-20261208/shadows/shadow_filter.h",
+      "bytes": 1393,
+      "sha256": "105cbb2c37f13ca6c2319e5e020b7c002d7f54a1554876a54ad6ff39b301b401",
+      "matchesBuildReport": true
+    },
+    {
+      "path": "work/engine-late-20261208/shadows/shadow_v2.cpp",
+      "bytes": 13153,
+      "sha256": "d462b77a6991a3f17dca23240c4ed42bf454df4d99355aaa6ea8ed38ea30dc74",
+      "matchesBuildReport": true
+    },
+    {
+      "path": "work/engine-late-20261208/integration/scene_dispatch.cpp",
+      "bytes": 2531,
+      "sha256": "e2b672924adec8e1d8f37eee56dc122f348af639633bf9df3bc33223c0a94f1e",
+      "matchesBuildReport": true
+    }
+  ],
+  "scope": {
+    "sourceOnly": true,
+    "newNativeGLOrGameExecution": false,
+    "liveInstallCallbackCoverageOrContextResetKnown": false,
+    "runtimeOrSharedSourceModified": false
+  },
+  "materialLink": {
+    "candidateNeedsNonNullCurrentContext": true,
+    "candidateSkipsCurrentProgramAndPendingDeletion": true,
+    "ownerOfPersistentProgram": "Game / caller; selected adapter does not create/delete programs",
+    "ownedObjects": "temporary vertex/fragment clone shaders",
+    "originalAttachmentsRestored": true,
+    "failedCandidateLinkAttemptsOriginalAttachmentsRelink": true,
+    "perProgramPersistentCacheInSelectedBody": false,
+    "normalAdapterOptionalAndReturnNotCountedSeparately": true
+  },
+  "shadowCore": {
+    "ownerThreadEstablishedBy": "first managerEnter native thread ID",
+    "threadChangePolicy": "disable core processing; do not free from foreign thread",
+    "managerEpochMeaning": "accepted outer managerEnter update scope, not EGL identity or GPU frame completion",
+    "maximumEntries": 2,
+    "targetsPerEntry": 2,
+    "targetDimensions": [
+      1024,
+      1024
+    ],
+    "entryKey": "original RW raster pointer",
+    "entryInvalidation": [
+      "afterShadowEnd marks existing entry invalid",
+      "rasterWillBeDestroyed removes pending reference and destroys matching owned entry on owner thread when camera idle",
+      "stop clears valid flags and schedules guarded cleanup"
+    ],
+    "cleanupGates": [
+      "owner thread",
+      "not inside filter",
+      "current camera callback exists and returns null"
+    ],
+    "disableMeaning": "flag change; next eligible owner managerEnter attempts guarded cleanup",
+    "immediateCleanupOnArbitraryDisableCallerGuaranteed": false,
+    "resetForFixtureCompiledUnderTestingGuardOnly": true,
+    "EGLIdentityOrContextGenerationInSuppliedApi": false,
+    "fullGameContextLossOrNativeImplicitRasterRecreationQualified": false,
+    "maximumExtraBaseRGBA8BytesLiteral": 16777216,
+    "thatLiteralIsTotalVRAMMeasurement": false,
+    "enqueueCpuBudgetMilliseconds": 2.0,
+    "GPUTimeOrFPSMeasuredByThisCounter": false,
+    "snapshotNativeStates": [
+      1,
+      2,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      20
+    ],
+    "restoreOrder": "unbind raster -> restore remaining native states -> restore caller raster last",
+    "allGLStateOrFBOOwnershipProvenByNativeStateList": false
+  },
+  "componentStatus": {
+    "combinedEnabled": "OR of four installation results, not every effect or frame qualification",
+    "shadowAttachedActiveCoreEnabledAndFilteredCountersAreDifferent": true
+  },
+  "nextQualification": [
+    "actual thread / context / surface ownership and lifetime evidence",
+    "native raster destruction/recreation coverage under real pause/resume and context reset",
+    "per-component selection and result counters interpreted at their own layer",
+    "physical supported-device scene and frame timing if evaluating stability or performance"
+  ]
+}

@@ -56,6 +56,11 @@ Texture acquire/release и database baseline
 Граница: Полный GPU/free lifetime и реальные consumer ownership не доказаны.
   study/cache/native-texture-ownership/CURRENT.ru.txt
 
+MIN/MAG, wrap, mip presence и разные anisotropy policies
+Уровень: finite native CPU / GL call recorder / frozen source bindings
+Граница: Записанные параметры не являются измерением live driver, sampler bindings или context reset.
+  study/cache/sampler-policy/RULES.ru.txt
+
 94 DFF: геометрия, skin, UV и legacy материалы
 Уровень: bounded asset decoding / pinned source comparison
 Граница: Наличие атрибутов не квалифицирует TBN, PBR или вид конкретного draw.
@@ -77,6 +82,11 @@ GUI / dialog / inventory lifecycle и resource lookup
 Граница: Native producer thread и actual view attachment остаются отдельными условиями.
   study/ui/gui-lifecycle/GUIDE.ru.txt
   study/ui/resource-resolution/GUIDE.ru.txt
+
+Native GUI producer, JNI и snapshot queue ownership
+Уровень: static / bounded JNI recorder fixtures
+Граница: JNI attach не является Android UI dispatch; actual View attachment, GPU snapshot и OS thread identity неизвестны.
+  study/ui/native-ui-thread/GUIDE.ru.txt
 
 CP1251, UTF-8 и JNI Modified UTF-8
 Уровень: source / synthetic host byte fixtures
@@ -112,8 +122,24 @@ Bone ID/tag/index и offset/scale attachments
 
 Освещение при nonuniform scale / shear / reflection
 Уровень: pinned profile expressions / conditional CPU geometry
-Граница: Математический пример не доказывает текущий визуальный баг или исправление.
+Граница: Математический пример не доказывает текущий визуальный баг; существующий optional adapter описан отдельно.
   study/engine/normal-contract/GUIDE.ru.txt
+  study/engine/normal-contract/adapter-followup/GUIDE.ru.txt
+
+RQMaxBones, matcher и объявленные uniform budgets
+Уровень: sealed native scalar formula reused / static source arithmetic
+Граница: Declared rows и синтаксический matcher не квалифицируют actual linked program или новый skeleton.
+  study/engine/shader-budget/GUIDE.ru.txt
+
+Владение material clones, shadow maps и context lifetime
+Уровень: frozen source review / primary Android and EGL references
+Граница: Manager epoch не равен EGL generation; реальные context loss/recovery не проверены.
+  study/engine/resource-lifecycle/GUIDE.ru.txt
+
+PT_LOAD, section inventory и точные code/data адреса
+Уровень: current ELF metadata / bounded file-byte consistency checks
+Граница: PF_X gaps не объявлены кодом; .text scan не устанавливает полный live call graph.
+  study/engine/native-file-mapping/GUIDE.ru.txt
 
 Логический объём mip payload и бюджет текстур
 Уровень: pinned headers / payload arithmetic
@@ -127,5 +153,5 @@ Bone ID/tag/index и offset/scale attachments
 
 Новые отдельные участки ещё в работе:
 study/integration/world-environment
-study/cache/sampler-policy
-study/ui/native-ui-thread
+study/engine/alpha-contract
+study/ui/snapshot-render

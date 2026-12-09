@@ -1,6 +1,6 @@
 {
   "schema": "rrp-study-contract-navigation-v1",
-  "createdUTC": "2026-12-09T03:55:48.745084+00:00",
+  "createdUTC": "2026-12-09T04:26:36.449033+00:00",
   "baseline": "APK2.4.3 / cache23 / configured FTP files observation 2026-12-09",
   "physicalGameQualified": false,
   "rows": [
@@ -150,6 +150,19 @@
       ]
     },
     {
+      "id": "sampler",
+      "title": "MIN/MAG, wrap, mip presence и разные anisotropy policies",
+      "evidenceLevel": "finite native CPU / GL call recorder / frozen source bindings",
+      "remainingBoundary": "Записанные параметры не являются измерением live driver, sampler bindings или context reset.",
+      "guides": [
+        {
+          "path": "study/cache/sampler-policy/RULES.ru.txt",
+          "bytes": 15373,
+          "sha256": "26a0d01b8eda9658e73fcd14bdc001456afe1a8ab64b120fbc36d5509811a079"
+        }
+      ]
+    },
+    {
       "id": "model-data",
       "title": "94 DFF: геометрия, skin, UV и legacy материалы",
       "evidenceLevel": "bounded asset decoding / pinned source comparison",
@@ -208,6 +221,19 @@
           "path": "study/ui/resource-resolution/GUIDE.ru.txt",
           "bytes": 17906,
           "sha256": "0b88e2761a76152f0434404dfe51b5ef0d6b72e596375836b280e12c31e686e4"
+        }
+      ]
+    },
+    {
+      "id": "native-ui",
+      "title": "Native GUI producer, JNI и snapshot queue ownership",
+      "evidenceLevel": "static / bounded JNI recorder fixtures",
+      "remainingBoundary": "JNI attach не является Android UI dispatch; actual View attachment, GPU snapshot и OS thread identity неизвестны.",
+      "guides": [
+        {
+          "path": "study/ui/native-ui-thread/GUIDE.ru.txt",
+          "bytes": 13215,
+          "sha256": "922cf6446c14d14d13f84546e0ba71c214d1e0a4f0c4e4ad574f2abd286f64ff"
         }
       ]
     },
@@ -303,12 +329,56 @@
       "id": "normals",
       "title": "Освещение при nonuniform scale / shear / reflection",
       "evidenceLevel": "pinned profile expressions / conditional CPU geometry",
-      "remainingBoundary": "Математический пример не доказывает текущий визуальный баг или исправление.",
+      "remainingBoundary": "Математический пример не доказывает текущий визуальный баг; существующий optional adapter описан отдельно.",
       "guides": [
         {
           "path": "study/engine/normal-contract/GUIDE.ru.txt",
           "bytes": 5422,
           "sha256": "afdf1fda415d8999e4a7f859f01cfe671ff5bc978c220b8f0454fbc91db7b04a"
+        },
+        {
+          "path": "study/engine/normal-contract/adapter-followup/GUIDE.ru.txt",
+          "bytes": 3334,
+          "sha256": "b55c14b0ebe807246460cbb323769182ca684ab7653166213186453dba0f6653"
+        }
+      ]
+    },
+    {
+      "id": "shader-budget",
+      "title": "RQMaxBones, matcher и объявленные uniform budgets",
+      "evidenceLevel": "sealed native scalar formula reused / static source arithmetic",
+      "remainingBoundary": "Declared rows и синтаксический matcher не квалифицируют actual linked program или новый skeleton.",
+      "guides": [
+        {
+          "path": "study/engine/shader-budget/GUIDE.ru.txt",
+          "bytes": 5013,
+          "sha256": "0d2408f13b8df048b7cecfab8dafaae2ba836ad22f46cc44b22507e6935b3cca"
+        }
+      ]
+    },
+    {
+      "id": "resource-lifecycle",
+      "title": "Владение material clones, shadow maps и context lifetime",
+      "evidenceLevel": "frozen source review / primary Android and EGL references",
+      "remainingBoundary": "Manager epoch не равен EGL generation; реальные context loss/recovery не проверены.",
+      "guides": [
+        {
+          "path": "study/engine/resource-lifecycle/GUIDE.ru.txt",
+          "bytes": 5791,
+          "sha256": "0525d701cc0addb8775e324d783c265441758e9c7455f82935d7236692b9d006"
+        }
+      ]
+    },
+    {
+      "id": "native-file-map",
+      "title": "PT_LOAD, section inventory и точные code/data адреса",
+      "evidenceLevel": "current ELF metadata / bounded file-byte consistency checks",
+      "remainingBoundary": "PF_X gaps не объявлены кодом; .text scan не устанавливает полный live call graph.",
+      "guides": [
+        {
+          "path": "study/engine/native-file-mapping/GUIDE.ru.txt",
+          "bytes": 4679,
+          "sha256": "3fd4ba866a691554c89cef52313b27b641b38d9e173ba815bcdcd4cea70fa1a2"
         }
       ]
     },
@@ -341,7 +411,7 @@
   ],
   "inProgressSeparateScopes": [
     "study/integration/world-environment",
-    "study/cache/sampler-policy",
-    "study/ui/native-ui-thread"
+    "study/engine/alpha-contract",
+    "study/ui/snapshot-render"
   ]
 }

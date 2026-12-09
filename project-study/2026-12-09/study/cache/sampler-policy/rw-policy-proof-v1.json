@@ -1,0 +1,27 @@
+{
+  "schema": "rrp-renderware-sampler-policy-native-fixtures-v1",
+  "status": "passed",
+  "GLDriverOrAndroidGameExecuted": false,
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "cases": 32,
+      "nativeStateAddress": "0x890120",
+      "unnamedAlphaHelperBoundary": "0x2404c0"
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "cases": 32,
+      "nativeStateAddress": "0x6b3208",
+      "unnamedAlphaHelperBoundary": "0x1aedf4"
+    }
+  },
+  "limits": [
+    "RwRenderState enum labels come from the local donor fakerw header; current binary numeric9/2/1 paths execute unchanged and are the authority for observed policy.",
+    "RQ mip/wrap/select virtual calls are recording boundary stubs. The actual RQ setters/GL consumers have separate proofs; these cases establish caller argument selection, not a single combined rendering run.",
+    "Raster pointers, plugin offset, mip-presence byte and raster flags are explicit valid guest fixtures, not a claim about current phone objects or every resource.",
+    "Unnamed alpha/blend helper and HandleTextureEnhancements are stopped at entry in raster binding fixtures; their rendering/material effects are not tested. No sampler setter is replaced in the separate owner-to-consumer proof.",
+    "No claim that all render pipelines call this exact RenderWare state path, or that emu_TrilinearEnabled controls it. Indirect call reachability and later state writes can differ."
+  ],
+  "sourceSHA256": "7d5ac29242d524fa79a58ac92f3fbace616b75750c95583bd6a964b3c3a97db5"
+}

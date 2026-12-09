@@ -1,0 +1,54 @@
+Как согласовывать число костей и ресурсы shader
+
+Это статический бюджет объявлений выбранных 28 profile pairs и чтение
+закреплённого matcher из источника сборки 2.4.3. GPU, native initializer,
+shader builder и прежние EGL fixtures повторно не запускались.
+
+Формула RQMaxBones уже проверена отдельным caps исследованием на обеих ABI:
+min(128, trunc((N-32)/3)), где N — synthetic GL_MAX_VERTEX_UNIFORM_VECTORS
+в той лаборатории. Сохранённые случаи:128→32,256→74,512/1024→128.
+Фактическое N телефона здесь неизвестно. Вся цепочка нового skeleton —
+indices, hierarchy, palette, animation, shader и storage — остаётся отдельной
+проверкой; scalar formula сама по себе её не квалифицирует.
+
+Наличие Bones[96] в capture не означает безусловный runtime hardcode32.
+В frozen skin_transform.cpp функция canonicalBones нормализует только
+временные tokens для сопоставления: десятичный bound3…768, кратный3,
+без ведущего нуля, сравнивается как96. Изменяемый исходный shader сохраняет
+свой исходный bound по изученному edit flow. Синтаксический диапазон matcher
+не является разрешением импортировать skeleton соответствующего размера
+или доказательством вместимости всех native buffers.
+
+Источник matcher заново сверён с sourceSHA256 scene-build-report.json;
+header сверён с ранее закреплённым published profile inventory. Прежняя
+fixture source содержит assertion сохранения bone bound, но её выполнение
+и её build provenance здесь заново не удостоверялись.
+
+Для выбранных исходных vertex profiles, помимо Bones, получилось21–22
+консервативных единиц строк. Матрицы считаются по столбцам; каждая отдельная
+scalar/vector declaration занимает в этой оценке целую строку. Samplers
+включены в оценку и перечислены отдельно. Это удобная верхняя оценка именно
+объявленных переменных, а не точная раскладка active uniforms компилятором.
+Для исходных fragment profiles получилось2–5 таких единиц. Дополнительно
+добавляемые candidate fragment uniforms этот подсчёт исходных текстов
+не охватывает; не выдавать число2–5 за бюджет финального material shader.
+
+При подстановке четырёх уже проверенных synthetic native budgets остаток
+арифметики vertex declarations составляет не менее10 строк. Эти10 нельзя
+считать гарантированным запасом для дополнительных источников света.
+GLSL ES описывает статически используемые built-ins, packing, literal constants
+и внутренние затраты реализации; итог зависит также от linked executable.
+Нужны реальные limit queries, compile/link status и информация активной программы.
+
+Первичный GLSL ES1.00 revision17 задаёт minimum maximums:128 vertex uniform
+vectors,16 fragment uniform vectors и8 varying vectors. Это требования
+соответствующей спецификации, а не измерения текущего драйвера. Раздел7.4,
+4.3.4 и Appendix A объясняют, почему декларации и фактический linked budget
+следует учитывать раздельно. URL и унаследованный exact PDF SHA — в SOURCES.json.
+
+При переносе нового скина сначала сохранить корректные веса и palette layout,
+затем проверить actual selected shader и все его стадии на целевых limits.
+При добавлении эффекта учитывать vertex и fragment budgets отдельно.
+Изменение числа костей не заменяет оценку varying, sampler и material inputs.
+
+Данные: declared-budget-v1.json. Никакие рабочие исходники или APK не изменены.

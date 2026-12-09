@@ -1,0 +1,36 @@
+Дополнение: коррекция нормалей уже существует в исходнике 2.4.3
+
+Предыдущее normal-contract исследовало исходные captured profile expressions
+и независимую условную геометрию. Оно не описывало конечный linked candidate
+и не доказывало существующий визуальный дефект. Его seal оставлен неизменным.
+
+В frozen normal_math/normal_adapter.cpp уже есть improveNormalMatrix.
+material_link.cpp вызывает её после выбора известного material candidate
+и до compile/link clones. Четыре соответствующих source SHA заново совпали
+с sourceSHA256 authoritative scene-build-report.json. Это существующая часть
+проверенной исходной базы; новый runtime fix в этом исследовании не создавался.
+
+Helper использует общее масштабирование матрицы, cofactor и знак determinant,
+чтобы получить направление inverse-transpose без GLSL inverse/transpose.
+При сингулярном случае он сохраняет масштабированное прежнее направление.
+Это явный fallback, не восстановленная геометрически достоверная нормаль.
+Bone expression Normal*mat3(Btl) сохраняется; новых uniforms, varyings,
+samplers и native hooks этот adapter сам не добавляет.
+
+Коррекция допускает только один из известных material families и точную
+форму WorldNormal. Комментарии, предыдущий helper, неоднозначное совпадение,
+пустой или слишком большой vertex source отвергаются. Возвращаемый bool
+является optional: вызывающий link path не превращает отказ adapter в общий
+отказ material candidate. Поэтому счётчик improvedPrograms не удостоверяет
+число программ с применённой normal correction.
+
+В выбранном material link body GL clone shaders являются временными и имеют
+RAII cleanup. Исходные shader attachments восстанавливаются после попытки
+candidate link; при неуспехе выполняется повторный link исходного набора.
+Persistent program/texture/FBO cache в этом body отсутствует. Это отдельное
+владение от shadow maps, native Game объектов и общего EGL lifecycle.
+
+Следующий полезный шаг — свидетельство реального candidate selection,
+успешной normal eligibility и pixels на нужном GPU, если требуется оценить
+фактический результат. Здесь такие события не наблюдались и не выданы за
+следствие одного только наличия source или собранного APK.

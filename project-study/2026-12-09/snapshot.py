@@ -8,7 +8,8 @@ R=Path(__file__).resolve().parent;W=R.parents[1]
 TEXT={'.py','.json','.txt','.md','.h','.cpp','.glsl','.vert','.frag','.java','.yml','.yaml','.cjs','.log'}
 SKIP={'backup','snapshots','publication','toolchain','__pycache__'}
 PUBLIC_EXCLUDE={'study/cache/native-caps-discovery/bank-selection/mp-selector-proof-v1.json'}
-PUBLIC_EXCLUDE_PREFIX=('study/ui/resource-resolution/platform/',)
+PUBLIC_EXCLUDE_PREFIX=('study/ui/resource-resolution/platform/',
+                       'study/integration/world-environment/') # pending defensive/public review
 def sha(b):return hashlib.sha256(b).hexdigest()
 def gitsha(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
 def main():
@@ -29,6 +30,37 @@ def main():
   # Large raw traces stay complete in the authenticated private recovery ZIP.
   # The source checkpoint carries their hashes; concise curated reports are public.
   if (text or picture) and len(b)<=600000 and name not in PUBLIC_EXCLUDE and not name.startswith(PUBLIC_EXCLUDE_PREFIX):public[name]=b
+ # Respect explicit disposition data from captured owned handoffs. Complete raw
+ # evidence remains in the authenticated private ZIP with its exact member SHA.
+ disposition_excluded=set()
+ def dispositions(node):
+  if isinstance(node,dict):
+   if str(node.get('snapshotDisposition','')).startswith('archive-only')and isinstance(node.get('path'),str):
+    q=(W/node['path']).resolve()
+    if q.is_relative_to(R.resolve()):disposition_excluded.add(q.relative_to(R.resolve()).as_posix())
+   for value in node.values():dispositions(value)
+  elif isinstance(node,list):
+   for value in node:dispositions(value)
+ for name,b in files.items():
+  if Path(name).name=='HANDOFF.json':dispositions(json.loads(b.decode('utf8')))
+ # Root-reviewed safe preseal subset. Future world files stay archive-only
+ # until separately reviewed; this immutable allowlist cannot silently expand.
+ world_prefix='study/integration/world-environment/'
+ reviewed_name=world_prefix+'PUBLIC-ALLOWLIST-v1.json'
+ reviewed_count=0
+ if reviewed_name in files:
+  reviewed=files[reviewed_name]
+  assert sha(reviewed)=='126ba104dc943c26eecf06507ae165f50fd23295c21326ad444db11e6bb5833f'
+  allow=json.loads(reviewed.decode('utf8'))
+  assert not allow['clockConcernCallerDetailIncluded']and not allow['mismatchFixtureIncluded']
+  for row in allow['files']:
+   leaf=row['name'];assert leaf==Path(leaf).name and leaf not in('', '.', '..')
+   name=world_prefix+leaf;b=files[name]
+   assert len(b)==row['bytes']and sha(b)==row['sha256']and len(b)<=600000
+   assert Path(name).suffix in TEXT
+   public[name]=b;reviewed_count+=1
+  public[reviewed_name]=reviewed
+ for name in disposition_excluded:public.pop(name,None)
  assert sum(map(len,files.values()))<=64*1024**2,'Study snapshot budget exceeded'
  cfg=configparser.ConfigParser();cfg.read(W/'work/unified-launch-20261206/server/private/maze-db.cfg',encoding='utf-8-sig')
  ftp=json.loads((W/'work/unified-launch-20261206/server/private/maze-ftp.json').read_text('utf-8-sig'))
@@ -59,7 +91,7 @@ def main():
  if local.exists():known.update(json.loads(local.read_text('utf8'))['gitBlobSHA1'])
  payload={'files':[{'path':n,'bytes':len(b),'sha256':sha(b),'gitBlobSHA1':gitsha(b),'encoding':'base64'if n.endswith('.png')else'utf-8','knownGitBlob':gitsha(b)in known,**({'content':base64.b64encode(b).decode()if n.endswith('.png')else b.decode('utf8')}if gitsha(b)not in known else{})}for n,b in sorted(public.items())]}
  (R/'source-checkpoint-public.json').write_text(json.dumps(payload,ensure_ascii=False),encoding='utf8')
- receipt={'schema':'rrp-study-snapshot-input-v1','privateZIP':str(target),'bytes':target.stat().st_size,'sha256':sha(target.read_bytes()),'members':len(files)+1,'publicFiles':len(public),'JSONFilesParsed':json_checked,'allMembersVerified':True,'secretCanaryPassed':True,'keyIncluded':False,'plaintextUploaded':False}
+ receipt={'schema':'rrp-study-snapshot-input-v1','privateZIP':str(target),'bytes':target.stat().st_size,'sha256':sha(target.read_bytes()),'members':len(files)+1,'publicFiles':len(public),'JSONFilesParsed':json_checked,'explicitArchiveOnlyDispositions':len(disposition_excluded),'reviewedWorldPublicAllowlistFiles':reviewed_count,'allMembersVerified':True,'secretCanaryPassed':True,'keyIncluded':False,'plaintextUploaded':False}
  backup=R/'backup';backup.mkdir(exist_ok=True);(backup/('input-'+stamp+'.json')).write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf8')
  print(json.dumps(receipt),flush=True)
 if __name__=='__main__':main()

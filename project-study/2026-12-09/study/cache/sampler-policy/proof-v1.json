@@ -1,0 +1,42 @@
+{
+  "schema": "rrp-sampler-wrap-aniso-native-fixtures-v1",
+  "createdUTC": "2026-12-09T04:14:26.230049+00:00",
+  "status": "passed",
+  "GLDriverOrAndroidGameExecuted": false,
+  "nativeHostLibraryLoaded": false,
+  "actualQueueThreadsExecuted": false,
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "cases": 38,
+      "ownerToGLCases": 36
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "cases": 38,
+      "ownerToGLCases": 36
+    }
+  },
+  "limits": [
+    "Unchanged native setters, queue memory publication, consumers and legacy anisotropy gate execute only in fresh Unicorn guest memory. GL calls are recording stubs, not a driver.",
+    "Queue fixture is 1 MiB, asynchronous mode1, mutex disabled and ample unused space. No scheduling, Flush, Process, thread or real-time property is claimed. Earlier sealed queue invariant evidence remains separate.",
+    "Graphics setting and max anisotropy are controlled inputs. RQCaps byte7 is deliberately assigned, not queried or claimed as a physical capability.",
+    "Each consumer uses native scratch texture unit5 and actual owned texture ID77 in the fixture. The recorder does not prove subsequent draw-unit bindings or any sampler-object state.",
+    "SetMipMode and owned sampler core/adapter were already independently qualified in frozen receipts and are not rerun here.",
+    "Only valid RQWrapMode0/1 and RQAnisoMode0/1 are tested. Whole RenderWare state orchestration and later external writes are separately scoped."
+  ],
+  "dependencies": [
+    {
+      "path": "work/project-study-20261209/study/cache/sampler-policy/probe_sampler.py",
+      "sha256": "2abf9c3ae056ad788a13670c602860df1582c2fe0f1e8d286daa281da4e613ed"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/sampler-policy/inspect_sampler.py",
+      "sha256": "329ecb92ac4bcdec7dad028332d812e81f8af0e01dcb67fb4b033d8bce26bd86"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/probe_chain.py",
+      "sha256": "ad7600f4c3b5cd357576afcaa91ec5d78dccb21f46658577e136721598bff397"
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "schema": "rrp-native-ui-JNI-primary-source-pins-v1",
+  "retrievedUTC": "2026-12-09T04:12:30.819213+00:00",
+  "upstreamBodiesRetained": false,
+  "primaryDocs": [
+    {
+      "title": "Android JNI tips",
+      "url": "https://developer.android.com/ndk/guides/jni-tips",
+      "anchors": [
+        "#javavm-and-jnienv",
+        "#threads",
+        "#local-and-global-references"
+      ],
+      "readDate": "2026-12-09",
+      "role": "Primary platform/specification guidance, not current app runtime evidence",
+      "resolvedURL": "https://developer.android.com/ndk/guides/jni-tips",
+      "status": 200,
+      "etag": null,
+      "lastModified": "Fri, 23 Oct 2026 23:22:48 GMT",
+      "responseBytes": 355178,
+      "responseSHA256": "ade0ebd65c8ee4c63dc6d150ac49cf3eec016dc0ac37cf1e7f17640e6152d44a",
+      "bodyStored": false
+    },
+    {
+      "title": "JNI Invocation API, Java SE 21",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/jni/invocation.html",
+      "anchors": [
+        "#attachcurrentthread",
+        "#detachcurrentthread",
+        "#getenv"
+      ],
+      "readDate": "2026-12-09",
+      "role": "Primary platform/specification guidance, not current app runtime evidence",
+      "resolvedURL": "https://docs.oracle.com/en/java/javase/21/docs/specs/jni/invocation.html",
+      "status": 200,
+      "etag": "\"f62aa744ef69ac9836af3cc637b3efcd:1768914492.186801\"",
+      "lastModified": null,
+      "responseBytes": 33779,
+      "responseSHA256": "850e4ce2c05157cffe7710b17e6c43d337b8b7b9e15379b39b5b1ad7bc912c68",
+      "bodyStored": false
+    },
+    {
+      "title": "JNI Functions, Java SE 21",
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/jni/functions.html",
+      "anchors": [
+        "#global-and-local-references",
+        "#interface-function-table"
+      ],
+      "readDate": "2026-12-09",
+      "role": "Primary platform/specification guidance, not current app runtime evidence",
+      "resolvedURL": "https://docs.oracle.com/en/java/javase/21/docs/specs/jni/functions.html",
+      "status": 200,
+      "etag": "\"95c36e27614d8faa17900e205adbfcf7:1768914492.067534\"",
+      "lastModified": null,
+      "responseBytes": 176652,
+      "responseSHA256": "55689cecbe457c480c16f2596955ee735a7e54b04b35a0861d616372b31f2534",
+      "bodyStored": false
+    },
+    {
+      "title": "Android processes and threads",
+      "url": "https://developer.android.com/guide/components/processes-and-threads",
+      "anchors": [
+        "#Threads"
+      ],
+      "readDate": "2026-12-09",
+      "role": "Primary platform/specification guidance, not current app runtime evidence",
+      "resolvedURL": "https://developer.android.com/guide/components/processes-and-threads",
+      "status": 200,
+      "etag": null,
+      "lastModified": "Fri, 28 Aug 2026 20:59:58 GMT",
+      "responseBytes": 320442,
+      "responseSHA256": "73d080daea777cc45450093f396efffcf01f707188fad5dc0acf63f8b9fe9525",
+      "bodyStored": false
+    }
+  ],
+  "trustedLocalNDKHeader": {
+    "path": "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\sysroot\\usr\\include\\jni.h",
+    "bytes": 52236,
+    "sha256": "5df9074457c041b372f2c68ff646d6e8600cd673a223885e8df21c44c94ec667",
+    "tables": {
+      "JNINativeInterface": {
+        "totalFieldsParsed": 233,
+        "selected": {
+          "NewGlobalRef": {
+            "index": 21,
+            "offsetARM64": 168,
+            "offsetARM32": 84,
+            "line": 182
+          },
+          "DeleteGlobalRef": {
+            "index": 22,
+            "offsetARM64": 176,
+            "offsetARM32": 88,
+            "line": 183
+          },
+          "DeleteLocalRef": {
+            "index": 23,
+            "offsetARM64": 184,
+            "offsetARM32": 92,
+            "line": 184
+          },
+          "GetStaticMethodID": {
+            "index": 113,
+            "offsetARM64": 904,
+            "offsetARM32": 452,
+            "line": 313
+          },
+          "CallStaticBooleanMethodV": {
+            "index": 118,
+            "offsetARM64": 944,
+            "offsetARM32": 472,
+            "line": 319
+          },
+          "CallStaticVoidMethodV": {
+            "index": 142,
+            "offsetARM64": 1136,
+            "offsetARM32": 568,
+            "line": 344
+          },
+          "NewStringUTF": {
+            "index": 167,
+            "offsetARM64": 1336,
+            "offsetARM32": 668,
+            "line": 374
+          },
+          "NewByteArray": {
+            "index": 176,
+            "offsetARM64": 1408,
+            "offsetARM32": 704,
+            "line": 385
+          },
+          "SetByteArrayRegion": {
+            "index": 208,
+            "offsetARM64": 1664,
+            "offsetARM32": 832,
+            "line": 439
+          }
+        }
+      },
+      "JNIInvokeInterface": {
+        "totalFieldsParsed": 8,
+        "selected": {
+          "AttachCurrentThread": {
+            "index": 4,
+            "offsetARM64": 32,
+            "offsetARM32": 16,
+            "line": 1042
+          },
+          "DetachCurrentThread": {
+            "index": 5,
+            "offsetARM64": 40,
+            "offsetARM32": 20,
+            "line": 1043
+          },
+          "GetEnv": {
+            "index": 6,
+            "offsetARM64": 48,
+            "offsetARM32": 24,
+            "line": 1044
+          }
+        }
+      }
+    },
+    "role": "Exact installed NDK r27d header used to identify ABI vtable slots; not actual ART execution"
+  },
+  "primaryAOSPHeader": {
+    "tag": "android-16.0.0_r1",
+    "tagMetadataURL": "https://android.googlesource.com/platform/libnativehelper/+/refs/tags/android-16.0.0_r1?format=JSON",
+    "path": "include_jni/jni.h",
+    "browserNote": "web.open source pages returned internal errors; HTTPS Gitiles retrieval is recorded separately.",
+    "commit": "5c36ece5ac42b20f0e384d9e57400f2f22aad9fb",
+    "tagMetadataSHA256": "3a3cf263c7290a45722cba142a5a8c7a56bc87a70a3ba2b94cbeaaf3f3da7c71",
+    "url": "https://android.googlesource.com/platform/libnativehelper/+/5c36ece5ac42b20f0e384d9e57400f2f22aad9fb/include_jni/jni.h",
+    "decodedBytes": 52385,
+    "decodedSHA256": "2a3cea5e4306872202592406593f6465f07b848d75ed03ad07e2936479867f0a",
+    "tables": {
+      "JNINativeInterface": {
+        "totalFieldsParsed": 233,
+        "selected": {
+          "NewGlobalRef": {
+            "index": 21,
+            "offsetARM64": 168,
+            "offsetARM32": 84,
+            "line": 182
+          },
+          "DeleteGlobalRef": {
+            "index": 22,
+            "offsetARM64": 176,
+            "offsetARM32": 88,
+            "line": 183
+          },
+          "DeleteLocalRef": {
+            "index": 23,
+            "offsetARM64": 184,
+            "offsetARM32": 92,
+            "line": 184
+          },
+          "GetStaticMethodID": {
+            "index": 113,
+            "offsetARM64": 904,
+            "offsetARM32": 452,
+            "line": 313
+          },
+          "CallStaticBooleanMethodV": {
+            "index": 118,
+            "offsetARM64": 944,
+            "offsetARM32": 472,
+            "line": 319
+          },
+          "CallStaticVoidMethodV": {
+            "index": 142,
+            "offsetARM64": 1136,
+            "offsetARM32": 568,
+            "line": 344
+          },
+          "NewStringUTF": {
+            "index": 167,
+            "offsetARM64": 1336,
+            "offsetARM32": 668,
+            "line": 374
+          },
+          "NewByteArray": {
+            "index": 176,
+            "offsetARM64": 1408,
+            "offsetARM32": 704,
+            "line": 385
+          },
+          "SetByteArrayRegion": {
+            "index": 208,
+            "offsetARM64": 1664,
+            "offsetARM32": 832,
+            "line": 439
+          }
+        }
+      },
+      "JNIInvokeInterface": {
+        "totalFieldsParsed": 8,
+        "selected": {
+          "AttachCurrentThread": {
+            "index": 4,
+            "offsetARM64": 32,
+            "offsetARM32": 16,
+            "line": 1043
+          },
+          "DetachCurrentThread": {
+            "index": 5,
+            "offsetARM64": 40,
+            "offsetARM32": 20,
+            "line": 1044
+          },
+          "GetEnv": {
+            "index": 6,
+            "offsetARM64": 48,
+            "offsetARM32": 24,
+            "line": 1045
+          }
+        }
+      }
+    },
+    "sameBytesAsLocalNDK": false
+  },
+  "reusedAOSPViewPost": {
+    "origin": "work/project-study-20261209/study/ui/resource-resolution/primary-source-pins.json",
+    "originSHA256": "d04a40e973c685f308b0210580f80d325816595991dece18249e164c964253f9",
+    "commit": "99b01a65cc4c104933788b3143285ab6bae65827",
+    "files": [
+      {
+        "upstreamPath": "core/java/android/view/View.java",
+        "url": "https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/core/java/android/view/View.java",
+        "path": "work/project-study-20261209/study/ui/resource-resolution/platform/View.java",
+        "bytes": 1418192,
+        "sha256": "ceb24df845d5304ba82422d828f0bd3af8f9da93c33ce898935850df875c7ac2",
+        "lineCount": 34513,
+        "anchors": [
+          {
+            "literal": "public boolean post(Runnable action)",
+            "lines": [
+              21350
+            ]
+          },
+          {
+            "literal": "void dispatchAttachedToWindow(",
+            "lines": [
+              23080
+            ]
+          },
+          {
+            "literal": "mRunQueue.executeActions",
+            "lines": [
+              23101
+            ]
+          },
+          {
+            "literal": "HandlerActionQueue getRunQueue(",
+            "lines": [
+              21309
+            ]
+          }
+        ]
+      },
+      {
+        "upstreamPath": "core/java/android/view/HandlerActionQueue.java",
+        "url": "https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/core/java/android/view/HandlerActionQueue.java",
+        "path": "work/project-study-20261209/study/ui/resource-resolution/platform/HandlerActionQueue.java",
+        "bytes": 3658,
+        "sha256": "840bb6b79b4e22f52354b0790911045dc35216b088aa6e25d663907b199f4280",
+        "lineCount": 125,
+        "anchors": [
+          {
+            "literal": "void post(Runnable action)",
+            "lines": [
+              32
+            ]
+          },
+          {
+            "literal": "void executeActions(Handler handler)",
+            "lines": [
+              80
+            ]
+          }
+        ]
+      }
+    ],
+    "role": "Already sealed API 36 reference path; no repeated AOSP source downloads or View execution"
+  }
+}

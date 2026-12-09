@@ -1,0 +1,679 @@
+{
+  "schema": "rrp-sampler-policy-static-v2",
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "legacyTail": [
+        {
+          "address": "0x8114ac",
+          "bytes": 4,
+          "Thumb": false,
+          "codeSHA256": "ace2753a9edcaf0d3f4b0ed4272696cba953cfa261888f8c82ef4eab45a47d34",
+          "instructions": [
+            {
+              "address": "0x8114ac",
+              "op": "b",
+              "args": "#0x811df4"
+            }
+          ]
+        },
+        {
+          "address": "0x811478",
+          "bytes": 40,
+          "Thumb": false,
+          "codeSHA256": "cc15d64aff60da815661a8f4401cae209502c89c5efb90a80311916cb3663d57",
+          "instructions": [
+            {
+              "address": "0x811478",
+              "op": "adrp",
+              "args": "x16, #0x843000"
+            },
+            {
+              "address": "0x81147c",
+              "op": "ldr",
+              "args": "x16, [x16, #0x488]"
+            },
+            {
+              "address": "0x811480",
+              "op": "br",
+              "args": "x16"
+            },
+            {
+              "address": "0x811484",
+              "op": "adrp",
+              "args": "x16, #0x841000"
+            },
+            {
+              "address": "0x811488",
+              "op": "ldr",
+              "args": "x16, [x16, #0xc0]"
+            },
+            {
+              "address": "0x81148c",
+              "op": "br",
+              "args": "x16"
+            },
+            {
+              "address": "0x811490",
+              "op": "adrp",
+              "args": "x0, #0x851000"
+            },
+            {
+              "address": "0x811494",
+              "op": "ldr",
+              "args": "x0, [x0, #0x498]"
+            },
+            {
+              "address": "0x811498",
+              "op": "ldr",
+              "args": "w0, [x0, #0x128]"
+            },
+            {
+              "address": "0x81149c",
+              "op": "ret",
+              "args": ""
+            }
+          ]
+        },
+        {
+          "address": "0x811df4",
+          "bytes": 160,
+          "Thumb": false,
+          "codeSHA256": "81210dcd91a43e532557946aeb298898f11fa3d8d3debc871f8239e2d82dee9c",
+          "instructions": [
+            {
+              "address": "0x811df4",
+              "op": "sub",
+              "args": "sp, sp, #0x30"
+            },
+            {
+              "address": "0x811df8",
+              "op": "mov",
+              "args": "w8, #0x84fe"
+            },
+            {
+              "address": "0x811dfc",
+              "op": "stp",
+              "args": "x20, x19, [sp, #0x20]"
+            },
+            {
+              "address": "0x811e00",
+              "op": "mov",
+              "args": "w19, w1"
+            },
+            {
+              "address": "0x811e04",
+              "op": "cmp",
+              "args": "w1, w8"
+            },
+            {
+              "address": "0x811e08",
+              "op": "mov",
+              "args": "w20, w0"
+            },
+            {
+              "address": "0x811e0c",
+              "op": "stp",
+              "args": "x30, x21, [sp, #0x10]"
+            },
+            {
+              "address": "0x811e10",
+              "op": "b.ne",
+              "args": "#0x811e78"
+            },
+            {
+              "address": "0x811e14",
+              "op": "fmov",
+              "args": "s1, #4.00000000"
+            },
+            {
+              "address": "0x811e18",
+              "op": "fcmp",
+              "args": "s0, s1"
+            },
+            {
+              "address": "0x811e1c",
+              "op": "b.ne",
+              "args": "#0x811e78"
+            },
+            {
+              "address": "0x811e20",
+              "op": "bl",
+              "args": "#0x811490"
+            },
+            {
+              "address": "0x811e24",
+              "op": "fmov",
+              "args": "s0, #4.00000000"
+            },
+            {
+              "address": "0x811e28",
+              "op": "and",
+              "args": "w8, w0, #0xfffffffe"
+            },
+            {
+              "address": "0x811e2c",
+              "op": "cmp",
+              "args": "w8, #2"
+            },
+            {
+              "address": "0x811e30",
+              "op": "b.ne",
+              "args": "#0x811e78"
+            },
+            {
+              "address": "0x811e34",
+              "op": "mov",
+              "args": "w21, w0"
+            },
+            {
+              "address": "0x811e38",
+              "op": "mov",
+              "args": "w8, #1"
+            },
+            {
+              "address": "0x811e3c",
+              "op": "add",
+              "args": "x1, sp, #0xc"
+            },
+            {
+              "address": "0x811e40",
+              "op": "mov",
+              "args": "w0, #0x84ff"
+            },
+            {
+              "address": "0x811e44",
+              "op": "str",
+              "args": "w8, [sp, #0xc]"
+            },
+            {
+              "address": "0x811e48",
+              "op": "bl",
+              "args": "#0x811478"
+            },
+            {
+              "address": "0x811e4c",
+              "op": "cmp",
+              "args": "w21, #3"
+            },
+            {
+              "address": "0x811e50",
+              "op": "mov",
+              "args": "w8, #8"
+            },
+            {
+              "address": "0x811e54",
+              "op": "mov",
+              "args": "w9, #0x10"
+            },
+            {
+              "address": "0x811e58",
+              "op": "ldr",
+              "args": "w10, [sp, #0xc]"
+            },
+            {
+              "address": "0x811e5c",
+              "op": "csel",
+              "args": "w8, w9, w8, eq"
+            },
+            {
+              "address": "0x811e60",
+              "op": "fmov",
+              "args": "s1, #4.00000000"
+            },
+            {
+              "address": "0x811e64",
+              "op": "cmp",
+              "args": "w10, w8"
+            },
+            {
+              "address": "0x811e68",
+              "op": "csel",
+              "args": "w8, w10, w8, lt"
+            },
+            {
+              "address": "0x811e6c",
+              "op": "cmp",
+              "args": "w10, #4"
+            },
+            {
+              "address": "0x811e70",
+              "op": "scvtf",
+              "args": "s0, w8"
+            },
+            {
+              "address": "0x811e74",
+              "op": "fcsel",
+              "args": "s0, s0, s1, gt"
+            },
+            {
+              "address": "0x811e78",
+              "op": "mov",
+              "args": "w0, w20"
+            },
+            {
+              "address": "0x811e7c",
+              "op": "mov",
+              "args": "w1, w19"
+            },
+            {
+              "address": "0x811e80",
+              "op": "bl",
+              "args": "#0x811484"
+            },
+            {
+              "address": "0x811e84",
+              "op": "ldp",
+              "args": "x20, x19, [sp, #0x20]"
+            },
+            {
+              "address": "0x811e88",
+              "op": "ldp",
+              "args": "x30, x21, [sp, #0x10]"
+            },
+            {
+              "address": "0x811e8c",
+              "op": "add",
+              "args": "sp, sp, #0x30"
+            },
+            {
+              "address": "0x811e90",
+              "op": "ret",
+              "args": ""
+            }
+          ]
+        }
+      ],
+      "filterMappingTable": {
+        "address": "0x70bf84",
+        "index0through6": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      "MobileSettingsQualityFieldOffset": "0x128",
+      "trilinearDirectGOTCandidates": {
+        "symbol": "emu_TrilinearEnabled",
+        "GOTSlots": [
+          "0x851758"
+        ],
+        "references": [
+          {
+            "function": "_Z25emu_TexturingSetTrilinearh",
+            "pc": "0x24fedc",
+            "GOTSlot": "0x851758",
+            "register": "x9"
+          }
+        ],
+        "scope": "Conservative direct ADRP+LDR GOT candidates in defined ARM64 dynamic function ranges; not branch-sensitive whole-program reachability."
+      }
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "legacyTail": [
+        {
+          "address": "0x65c9a4",
+          "bytes": 4,
+          "Thumb": true,
+          "codeSHA256": "c4c82931e72be722386e1c14ae8f7a82c791cbe95f0646bcf2da50adee174864",
+          "instructions": [
+            {
+              "address": "0x65c9a4",
+              "op": "bx",
+              "args": "pc"
+            },
+            {
+              "address": "0x65c9a6",
+              "op": "nop",
+              "args": ""
+            }
+          ]
+        },
+        {
+          "address": "0x65c9a8",
+          "bytes": 4,
+          "Thumb": false,
+          "codeSHA256": "a2ef8ee217cad18ba220e17eb6b6ddb47e3c7dcfedd80b4d4da8ab6e9027a5d0",
+          "instructions": [
+            {
+              "address": "0x65c9a8",
+              "op": "b",
+              "args": "#0x65d538"
+            }
+          ]
+        },
+        {
+          "address": "0x65c960",
+          "bytes": 12,
+          "Thumb": true,
+          "codeSHA256": "b6459b6c36015b2d55614e1936dc39a94c4347d679974521ef1ffb526c28adbb",
+          "instructions": [
+            {
+              "address": "0x65c960",
+              "op": "ldr.w",
+              "args": "ip, [pc, #8]"
+            },
+            {
+              "address": "0x65c964",
+              "op": "add",
+              "args": "ip, pc"
+            },
+            {
+              "address": "0x65c966",
+              "op": "ldr.w",
+              "args": "ip, [ip]"
+            },
+            {
+              "address": "0x65c96a",
+              "op": "bx",
+              "args": "ip"
+            }
+          ]
+        },
+        {
+          "address": "0x65c970",
+          "bytes": 12,
+          "Thumb": true,
+          "codeSHA256": "b6459b6c36015b2d55614e1936dc39a94c4347d679974521ef1ffb526c28adbb",
+          "instructions": [
+            {
+              "address": "0x65c970",
+              "op": "ldr.w",
+              "args": "ip, [pc, #8]"
+            },
+            {
+              "address": "0x65c974",
+              "op": "add",
+              "args": "ip, pc"
+            },
+            {
+              "address": "0x65c976",
+              "op": "ldr.w",
+              "args": "ip, [ip]"
+            },
+            {
+              "address": "0x65c97a",
+              "op": "bx",
+              "args": "ip"
+            }
+          ]
+        },
+        {
+          "address": "0x65c980",
+          "bytes": 14,
+          "Thumb": true,
+          "codeSHA256": "f4e67d71ea46cfef66ebf00332ed71b670a5e44e9761ad1ef5b3814daef2e07e",
+          "instructions": [
+            {
+              "address": "0x65c980",
+              "op": "ldr",
+              "args": "r0, [pc, #0xc]"
+            },
+            {
+              "address": "0x65c982",
+              "op": "nop",
+              "args": ""
+            },
+            {
+              "address": "0x65c984",
+              "op": "add",
+              "args": "r0, pc"
+            },
+            {
+              "address": "0x65c986",
+              "op": "ldr",
+              "args": "r0, [r0]"
+            },
+            {
+              "address": "0x65c988",
+              "op": "ldr.w",
+              "args": "r0, [r0, #0xe8]"
+            },
+            {
+              "address": "0x65c98c",
+              "op": "bx",
+              "args": "lr"
+            }
+          ]
+        },
+        {
+          "address": "0x65d538",
+          "bytes": 168,
+          "Thumb": false,
+          "codeSHA256": "6b018b7ee3a0659212d83a94cf63c83d3a794c260e09477b0661ed90cc116d8d",
+          "instructions": [
+            {
+              "address": "0x65d538",
+              "op": "push",
+              "args": "{r4, r5, r6, lr}"
+            },
+            {
+              "address": "0x65d53c",
+              "op": "vpush",
+              "args": "{d8}"
+            },
+            {
+              "address": "0x65d540",
+              "op": "sub",
+              "args": "sp, sp, #8"
+            },
+            {
+              "address": "0x65d544",
+              "op": "mov",
+              "args": "r5, r0"
+            },
+            {
+              "address": "0x65d548",
+              "op": "movw",
+              "args": "r0, #0x84fe"
+            },
+            {
+              "address": "0x65d54c",
+              "op": "mov",
+              "args": "r4, r1"
+            },
+            {
+              "address": "0x65d550",
+              "op": "vmov",
+              "args": "s0, r2"
+            },
+            {
+              "address": "0x65d554",
+              "op": "cmp",
+              "args": "r1, r0"
+            },
+            {
+              "address": "0x65d558",
+              "op": "bne",
+              "args": "#0x65d5c4"
+            },
+            {
+              "address": "0x65d55c",
+              "op": "vmov.f32",
+              "args": "s16, #4.000000e+00"
+            },
+            {
+              "address": "0x65d560",
+              "op": "vcmp.f32",
+              "args": "s0, s16"
+            },
+            {
+              "address": "0x65d564",
+              "op": "vmrs",
+              "args": "apsr_nzcv, fpscr"
+            },
+            {
+              "address": "0x65d568",
+              "op": "bne",
+              "args": "#0x65d5c4"
+            },
+            {
+              "address": "0x65d56c",
+              "op": "blx",
+              "args": "#0x65c980"
+            },
+            {
+              "address": "0x65d570",
+              "op": "mov",
+              "args": "r6, r0"
+            },
+            {
+              "address": "0x65d574",
+              "op": "bic",
+              "args": "r0, r0, #1"
+            },
+            {
+              "address": "0x65d578",
+              "op": "cmp",
+              "args": "r0, #2"
+            },
+            {
+              "address": "0x65d57c",
+              "op": "vmov.f32",
+              "args": "s0, s16"
+            },
+            {
+              "address": "0x65d580",
+              "op": "bne",
+              "args": "#0x65d5c4"
+            },
+            {
+              "address": "0x65d584",
+              "op": "mov",
+              "args": "r0, #1"
+            },
+            {
+              "address": "0x65d588",
+              "op": "add",
+              "args": "r1, sp, #4"
+            },
+            {
+              "address": "0x65d58c",
+              "op": "str",
+              "args": "r0, [sp, #4]"
+            },
+            {
+              "address": "0x65d590",
+              "op": "movw",
+              "args": "r0, #0x84ff"
+            },
+            {
+              "address": "0x65d594",
+              "op": "blx",
+              "args": "#0x65c960"
+            },
+            {
+              "address": "0x65d598",
+              "op": "ldr",
+              "args": "r1, [sp, #4]"
+            },
+            {
+              "address": "0x65d59c",
+              "op": "cmp",
+              "args": "r6, #3"
+            },
+            {
+              "address": "0x65d5a0",
+              "op": "mov",
+              "args": "r0, #8"
+            },
+            {
+              "address": "0x65d5a4",
+              "op": "movweq",
+              "args": "r0, #0x10"
+            },
+            {
+              "address": "0x65d5a8",
+              "op": "cmp",
+              "args": "r1, r0"
+            },
+            {
+              "address": "0x65d5ac",
+              "op": "movlt",
+              "args": "r0, r1"
+            },
+            {
+              "address": "0x65d5b0",
+              "op": "cmp",
+              "args": "r1, #4"
+            },
+            {
+              "address": "0x65d5b4",
+              "op": "vmov",
+              "args": "s0, r0"
+            },
+            {
+              "address": "0x65d5b8",
+              "op": "vcvt.f32.s32",
+              "args": "s2, s0"
+            },
+            {
+              "address": "0x65d5bc",
+              "op": "vmov.f32",
+              "args": "s0, #4.000000e+00"
+            },
+            {
+              "address": "0x65d5c0",
+              "op": "vmovgt.f32",
+              "args": "s0, s2"
+            },
+            {
+              "address": "0x65d5c4",
+              "op": "vmov",
+              "args": "r2, s0"
+            },
+            {
+              "address": "0x65d5c8",
+              "op": "mov",
+              "args": "r0, r5"
+            },
+            {
+              "address": "0x65d5cc",
+              "op": "mov",
+              "args": "r1, r4"
+            },
+            {
+              "address": "0x65d5d0",
+              "op": "blx",
+              "args": "#0x65c970"
+            },
+            {
+              "address": "0x65d5d4",
+              "op": "add",
+              "args": "sp, sp, #8"
+            },
+            {
+              "address": "0x65d5d8",
+              "op": "vpop",
+              "args": "{d8}"
+            },
+            {
+              "address": "0x65d5dc",
+              "op": "pop",
+              "args": "{r4, r5, r6, pc}"
+            }
+          ]
+        }
+      ],
+      "filterMappingTable": {
+        "address": "0x1af64c",
+        "index0through6": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      "MobileSettingsQualityFieldOffset": "0xe8"
+    }
+  },
+  "priorExplorationCorrection": "edges-armeabi-v7a.json legacyExecutableTail is exploratory and noncanonical: 65c9a4 mixes Thumb/ARM, and 65d064 was an unqualified range, not a sampler entry. This v2 records exact code modes and actual branch-selected gate. Other evidence in the earlier file remains data inventory, not runtime proof."
+}

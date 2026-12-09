@@ -1,0 +1,728 @@
+{
+  "schema": "rrp-offscreen-target-bookkeeping-finite-v1",
+  "createdUTC": "2026-12-09T04:25:24.962765+00:00",
+  "ABI": "arm64-v8a",
+  "MPSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+  "RealCameraRasterTextureOrGLCreated": false,
+  "GameOrAndroidExecuted": false,
+  "cases": [
+    {
+      "fixture": {
+        "label": "not-ready",
+        "width": 512,
+        "height": 512,
+        "notReady": true
+      },
+      "events": [],
+      "afterBegin": {
+        "cachedDepthWidth": 256,
+        "depthRaster": "0x7001000",
+        "cameraColorRaster": "0x0",
+        "cameraDepthRaster": "0x7001000",
+        "successfulFlag": 0
+      },
+      "EndOpaqueReturn": "0x0",
+      "afterEndColorRaster": "0x0",
+      "SceneCameraFieldUnchanged": true,
+      "mappedBytes": 45056,
+      "instructionsIncludingRecorders": 30,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "same-width-square",
+        "oldWidth": 256,
+        "oldDepthDimensions": [
+          256,
+          256
+        ],
+        "width": 256,
+        "height": 256
+      },
+      "events": [
+        {
+          "boundary": "RwRasterCreate-recording-stub",
+          "width": 256,
+          "height": 256,
+          "depth": 32,
+          "flags": "0x505",
+          "opaqueResult": "0x7003000"
+        },
+        {
+          "boundary": "SetRenderWareCamera-body-not-executed",
+          "opaqueCamera": "0x7000000"
+        },
+        {
+          "boundary": "RwCameraClear-recording-stub",
+          "RGBABytes": [
+            17,
+            34,
+            51,
+            0
+          ],
+          "flags": 3
+        },
+        {
+          "boundary": "RwCameraBeginUpdate-recording-stub",
+          "opaqueCamera": "0x7000000",
+          "controlledSuccess": true
+        },
+        {
+          "boundary": "world-light-recording-stub",
+          "operation": "add"
+        },
+        {
+          "boundary": "DefinedState-body-not-executed",
+          "mode": "3d"
+        },
+        {
+          "boundary": "RwRenderStateSet-recording-stub",
+          "state": 9,
+          "value": 2
+        },
+        {
+          "boundary": "RwCameraEndUpdate-recording-stub"
+        },
+        {
+          "boundary": "world-light-recording-stub",
+          "operation": "remove"
+        },
+        {
+          "boundary": "RwTextureCreate-recording-stub",
+          "opaqueRaster": "0x7003000",
+          "opaqueResult": "0x7004000"
+        },
+        {
+          "boundary": "Game-RwTextureSetName-body-not-executed",
+          "opaqueTexture": "0x7004000",
+          "name": "rtarget"
+        }
+      ],
+      "afterBegin": {
+        "cachedDepthWidth": 256,
+        "depthRaster": "0x7001000",
+        "cameraColorRaster": "0x7003000",
+        "cameraDepthRaster": "0x7001000",
+        "successfulFlag": 1
+      },
+      "EndOpaqueReturn": "0x7004000",
+      "afterEndColorRaster": "0x0",
+      "SceneCameraFieldUnchanged": true,
+      "mappedBytes": 65536,
+      "instructionsIncludingRecorders": 116,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "same-width-ped-height",
+        "oldWidth": 256,
+        "oldDepthDimensions": [
+          256,
+          256
+        ],
+        "width": 256,
+        "height": 512
+      },
+      "events": [
+        {
+          "boundary": "RwRasterCreate-recording-stub",
+          "width": 256,
+          "height": 512,
+          "depth": 32,
+          "flags": "0x505",
+          "opaqueResult": "0x7003000"
+        },
+        {
+          "boundary": "SetRenderWareCamera-body-not-executed",
+          "opaqueCamera": "0x7000000"
+        },
+        {
+          "boundary": "RwCameraClear-recording-stub",
+          "RGBABytes": [
+            17,
+            34,
+            51,
+            0
+          ],
+          "flags": 3
+        },
+        {
+          "boundary": "RwCameraBeginUpdate-recording-stub",
+          "opaqueCamera": "0x7000000",
+          "controlledSuccess": true
+        },
+        {
+          "boundary": "world-light-recording-stub",
+          "operation": "add"
+        },
+        {
+          "boundary": "DefinedState-body-not-executed",
+          "mode": "3d"
+        },
+        {
+          "boundary": "RwRenderStateSet-recording-stub",
+          "state": 9,
+          "value": 2
+        },
+        {
+          "boundary": "RwCameraEndUpdate-recording-stub"
+        },
+        {
+          "boundary": "world-light-recording-stub",
+          "operation": "remove"
+        },
+        {
+          "boundary": "RwTextureCreate-recording-stub",
+          "opaqueRaster": "0x7003000",
+          "opaqueResult": "0x7004000"
+        },
+        {
+          "boundary": "Game-RwTextureSetName-body-not-executed",
+          "opaqueTexture": "0x7004000",
+          "name": "rtarget"
+        }
+      ],
+      "afterBegin": {
+        "cachedDepthWidth": 256,
+        "depthRaster": "0x7001000",
+        "cameraColorRaster": "0x7003000",
+        "cameraDepthRaster": "0x7001000",
+        "successfulFlag": 1
+      },
+      "EndOpaqueReturn": "0x7004000",
+      "afterEndColorRaster": "0x0",
+      "SceneCameraFieldUnchanged": true,
+      "mappedBytes": 65536,
+      "instructionsIncludingRecorders": 116,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "changed-width-square",
+        "oldWidth": 256,
+        "oldDepthDimensions": [
+          256,
+          256
+        ],
+        "width": 512,
+        "height": 512
+      },
+      "events": [
+        {
+          "boundary": "RwRasterCreate-recording-stub",
+          "width": 512,
+          "height": 512,
+          "depth": 0,
+          "flags": "0x1",
+          "opaqueResult": "0x7002000"
+        },
+        {
+          "boundary": "RwRasterDestroy-recording-stub",
+          "opaqueRaster": "0x7001000"
+        },
+        {
+          "boundary": "RwRasterCreate-recording-stub",
+          "width": 512,
+          "height": 512,
+          "depth": 32,
+          "flags": "0x505",
+          "opaqueResult": "0x7003000"
+        },
+        {
+          "boundary": "SetRenderWareCamera-body-not-executed",
+          "opaqueCamera": "0x7000000"
+        },
+        {
+          "boundary": "RwCameraClear-recording-stub",
+          "RGBABytes": [
+            17,
+            34,
+            51,
+            0
+          ],
+          "flags": 3
+        },
+        {
+          "boundary": "RwCameraBeginUpdate-recording-stub",
+          "opaqueCamera": "0x7000000",
+          "controlledSuccess": true
+        },
+        {
+          "boundary": "world-light-recording-stub",
+          "operation": "add"
+        },
+        {
+          "boundary": "DefinedState-body-not-executed",
+          "mode": "3d"
+        },
+        {
+          "boundary": "RwRenderStateSet-recording-stub",
+          "state": 9,
+          "value": 2
+        },
+        {
+          "boundary": "RwCameraEndUpdate-recording-stub"
+        },
+        {
+          "boundary": "world-light-recording-stub",
+          "operation": "remove"
+        },
+        {
+          "boundary": "RwTextureCreate-recording-stub",
+          "opaqueRaster": "0x7003000",
+          "opaqueResult": "0x7004000"
+        },
+        {
+          "boundary": "Game-RwTextureSetName-body-not-executed",
+          "opaqueTexture": "0x7004000",
+          "name": "rtarget"
+        }
+      ],
+      "afterBegin": {
+        "cachedDepthWidth": 512,
+        "depthRaster": "0x7002000",
+        "cameraColorRaster": "0x7003000",
+        "cameraDepthRaster": "0x7002000",
+        "successfulFlag": 1
+      },
+      "EndOpaqueReturn": "0x7004000",
+      "afterEndColorRaster": "0x0",
+      "SceneCameraFieldUnchanged": true,
+      "mappedBytes": 65536,
+      "instructionsIncludingRecorders": 143,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "changed-width-ped",
+        "oldWidth": 512,
+        "oldDepthDimensions": [
+          512,
+          512
+        ],
+        "width": 256,
+        "height": 512
+      },
+      "events": [
+        {
+          "boundary": "RwRasterCreate-recording-stub",
+          "width": 256,
+          "height": 512,
+          "depth": 0,
+          "flags": "0x1",
+          "opaqueResult": "0x7002000"
+        },
+        {
+          "boundary": "RwRasterDestroy-recording-stub",
+          "opaqueRaster": "0x7001000"
+        },
+        {
+          "boundary": "RwRasterCreate-recording-stub",
+          "width": 256,
+          "height": 512,
+          "depth": 32,
+          "flags": "0x505",
+          "opaqueResult": "0x7003000"
+        },
+        {
+          "boundary": "SetRenderWareCamera-body-not-executed",
+          "opaqueCamera": "0x7000000"
+        },
+        {
+          "boundary": "RwCameraClear-recording-stub",
+          "RGBABytes": [
+            17,
+            34,
+            51,
+            0
+          ],
+          "flags": 3
+        },
+        {
+          "boundary": "RwCameraBeginUpdate-recording-stub",
+          "opaqueCamera": "0x7000000",
+          "controlledSuccess": true
+        },
+        {
+          "boundary": "world-light-recording-stub",
+          "operation": "add"
+        },
+        {
+          "boundary": "DefinedState-body-not-executed",
+          "mode": "3d"
+        },
+        {
+          "boundary": "RwRenderStateSet-recording-stub",
+          "state": 9,
+          "value": 2
+        },
+        {
+          "boundary": "RwCameraEndUpdate-recording-stub"
+        },
+        {
+          "boundary": "world-light-recording-stub",
+          "operation": "remove"
+        },
+        {
+          "boundary": "RwTextureCreate-recording-stub",
+          "opaqueRaster": "0x7003000",
+          "opaqueResult": "0x7004000"
+        },
+        {
+          "boundary": "Game-RwTextureSetName-body-not-executed",
+          "opaqueTexture": "0x7004000",
+          "name": "rtarget"
+        }
+      ],
+      "afterBegin": {
+        "cachedDepthWidth": 256,
+        "depthRaster": "0x7002000",
+        "cameraColorRaster": "0x7003000",
+        "cameraDepthRaster": "0x7002000",
+        "successfulFlag": 1
+      },
+      "EndOpaqueReturn": "0x7004000",
+      "afterEndColorRaster": "0x0",
+      "SceneCameraFieldUnchanged": true,
+      "mappedBytes": 65536,
+      "instructionsIncludingRecorders": 143,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "depth-allocation-fails",
+        "oldWidth": 256,
+        "width": 512,
+        "height": 512,
+        "depthAllocFails": true
+      },
+      "events": [
+        {
+          "boundary": "RwRasterCreate-recording-stub",
+          "width": 512,
+          "height": 512,
+          "depth": 0,
+          "flags": "0x1",
+          "opaqueResult": "0x0"
+        },
+        {
+          "boundary": "RwRasterCreate-recording-stub",
+          "width": 512,
+          "height": 512,
+          "depth": 32,
+          "flags": "0x505",
+          "opaqueResult": "0x7003000"
+        },
+        {
+          "boundary": "SetRenderWareCamera-body-not-executed",
+          "opaqueCamera": "0x7000000"
+        },
+        {
+          "boundary": "RwCameraClear-recording-stub",
+          "RGBABytes": [
+            17,
+            34,
+            51,
+            0
+          ],
+          "flags": 3
+        },
+        {
+          "boundary": "RwCameraBeginUpdate-recording-stub",
+          "opaqueCamera": "0x7000000",
+          "controlledSuccess": true
+        },
+        {
+          "boundary": "world-light-recording-stub",
+          "operation": "add"
+        },
+        {
+          "boundary": "DefinedState-body-not-executed",
+          "mode": "3d"
+        },
+        {
+          "boundary": "RwRenderStateSet-recording-stub",
+          "state": 9,
+          "value": 2
+        },
+        {
+          "boundary": "RwCameraEndUpdate-recording-stub"
+        },
+        {
+          "boundary": "world-light-recording-stub",
+          "operation": "remove"
+        },
+        {
+          "boundary": "RwTextureCreate-recording-stub",
+          "opaqueRaster": "0x7003000",
+          "opaqueResult": "0x7004000"
+        },
+        {
+          "boundary": "Game-RwTextureSetName-body-not-executed",
+          "opaqueTexture": "0x7004000",
+          "name": "rtarget"
+        }
+      ],
+      "afterBegin": {
+        "cachedDepthWidth": 256,
+        "depthRaster": "0x7001000",
+        "cameraColorRaster": "0x7003000",
+        "cameraDepthRaster": "0x7001000",
+        "successfulFlag": 1
+      },
+      "EndOpaqueReturn": "0x7004000",
+      "afterEndColorRaster": "0x0",
+      "SceneCameraFieldUnchanged": true,
+      "mappedBytes": 65536,
+      "instructionsIncludingRecorders": 127,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "begin-update-fails",
+        "oldWidth": 256,
+        "width": 512,
+        "height": 512,
+        "beginUpdateFails": true
+      },
+      "events": [
+        {
+          "boundary": "RwRasterCreate-recording-stub",
+          "width": 512,
+          "height": 512,
+          "depth": 0,
+          "flags": "0x1",
+          "opaqueResult": "0x7002000"
+        },
+        {
+          "boundary": "RwRasterDestroy-recording-stub",
+          "opaqueRaster": "0x7001000"
+        },
+        {
+          "boundary": "RwRasterCreate-recording-stub",
+          "width": 512,
+          "height": 512,
+          "depth": 32,
+          "flags": "0x505",
+          "opaqueResult": "0x7003000"
+        },
+        {
+          "boundary": "SetRenderWareCamera-body-not-executed",
+          "opaqueCamera": "0x7000000"
+        },
+        {
+          "boundary": "RwCameraClear-recording-stub",
+          "RGBABytes": [
+            17,
+            34,
+            51,
+            0
+          ],
+          "flags": 3
+        },
+        {
+          "boundary": "RwCameraBeginUpdate-recording-stub",
+          "opaqueCamera": "0x7000000",
+          "controlledSuccess": false
+        },
+        {
+          "boundary": "RwTextureCreate-recording-stub",
+          "opaqueRaster": "0x7003000",
+          "opaqueResult": "0x7004000"
+        },
+        {
+          "boundary": "Game-RwTextureSetName-body-not-executed",
+          "opaqueTexture": "0x7004000",
+          "name": "rtarget"
+        }
+      ],
+      "afterBegin": {
+        "cachedDepthWidth": 512,
+        "depthRaster": "0x7002000",
+        "cameraColorRaster": "0x7003000",
+        "cameraDepthRaster": "0x7002000",
+        "successfulFlag": 0
+      },
+      "EndOpaqueReturn": "0x7004000",
+      "afterEndColorRaster": "0x0",
+      "SceneCameraFieldUnchanged": true,
+      "mappedBytes": 65536,
+      "instructionsIncludingRecorders": 114,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "color-allocation-and-update-fail",
+        "oldWidth": 256,
+        "width": 512,
+        "height": 512,
+        "colorAllocFails": true,
+        "beginUpdateFails": true
+      },
+      "events": [
+        {
+          "boundary": "RwRasterCreate-recording-stub",
+          "width": 512,
+          "height": 512,
+          "depth": 0,
+          "flags": "0x1",
+          "opaqueResult": "0x7002000"
+        },
+        {
+          "boundary": "RwRasterDestroy-recording-stub",
+          "opaqueRaster": "0x7001000"
+        },
+        {
+          "boundary": "RwRasterCreate-recording-stub",
+          "width": 512,
+          "height": 512,
+          "depth": 32,
+          "flags": "0x505",
+          "opaqueResult": "0x0"
+        },
+        {
+          "boundary": "SetRenderWareCamera-body-not-executed",
+          "opaqueCamera": "0x7000000"
+        },
+        {
+          "boundary": "RwCameraClear-recording-stub",
+          "RGBABytes": [
+            17,
+            34,
+            51,
+            0
+          ],
+          "flags": 3
+        },
+        {
+          "boundary": "RwCameraBeginUpdate-recording-stub",
+          "opaqueCamera": "0x7000000",
+          "controlledSuccess": false
+        },
+        {
+          "boundary": "RwTextureCreate-recording-stub",
+          "opaqueRaster": "0x0",
+          "opaqueResult": "0x0"
+        },
+        {
+          "boundary": "Game-RwTextureSetName-body-not-executed",
+          "opaqueTexture": "0x0",
+          "name": "rtarget"
+        }
+      ],
+      "afterBegin": {
+        "cachedDepthWidth": 512,
+        "depthRaster": "0x7002000",
+        "cameraColorRaster": "0x0",
+        "cameraDepthRaster": "0x7002000",
+        "successfulFlag": 0
+      },
+      "EndOpaqueReturn": "0x0",
+      "afterEndColorRaster": "0x0",
+      "SceneCameraFieldUnchanged": true,
+      "mappedBytes": 65536,
+      "instructionsIncludingRecorders": 114,
+      "passed": true
+    },
+    {
+      "fixture": {
+        "label": "two-dimensional-state",
+        "oldWidth": 256,
+        "width": 256,
+        "height": 256,
+        "twoD": 1
+      },
+      "events": [
+        {
+          "boundary": "RwRasterCreate-recording-stub",
+          "width": 256,
+          "height": 256,
+          "depth": 32,
+          "flags": "0x505",
+          "opaqueResult": "0x7003000"
+        },
+        {
+          "boundary": "SetRenderWareCamera-body-not-executed",
+          "opaqueCamera": "0x7000000"
+        },
+        {
+          "boundary": "RwCameraClear-recording-stub",
+          "RGBABytes": [
+            17,
+            34,
+            51,
+            0
+          ],
+          "flags": 3
+        },
+        {
+          "boundary": "RwCameraBeginUpdate-recording-stub",
+          "opaqueCamera": "0x7000000",
+          "controlledSuccess": true
+        },
+        {
+          "boundary": "world-light-recording-stub",
+          "operation": "add"
+        },
+        {
+          "boundary": "DefinedState-body-not-executed",
+          "mode": "2d"
+        },
+        {
+          "boundary": "RwRenderStateSet-recording-stub",
+          "state": 9,
+          "value": 2
+        },
+        {
+          "boundary": "RwCameraEndUpdate-recording-stub"
+        },
+        {
+          "boundary": "world-light-recording-stub",
+          "operation": "remove"
+        },
+        {
+          "boundary": "RwTextureCreate-recording-stub",
+          "opaqueRaster": "0x7003000",
+          "opaqueResult": "0x7004000"
+        },
+        {
+          "boundary": "Game-RwTextureSetName-body-not-executed",
+          "opaqueTexture": "0x7004000",
+          "name": "rtarget"
+        }
+      ],
+      "afterBegin": {
+        "cachedDepthWidth": 256,
+        "depthRaster": "0x7001000",
+        "cameraColorRaster": "0x7003000",
+        "cameraDepthRaster": "0x7001000",
+        "successfulFlag": 1
+      },
+      "EndOpaqueReturn": "0x7004000",
+      "afterEndColorRaster": "0x0",
+      "SceneCameraFieldUnchanged": true,
+      "mappedBytes": 65536,
+      "instructionsIncludingRecorders": 117,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "findings": [
+    "Begin uses m_zBufferSize as a width-only key; a changed requested height with the same width does not request a new depth raster in these instructions. No previous-height field is inspected.",
+    "A controlled failed BeginUpdate suppresses world-light add/remove and camera EndUpdate, but End still requests a texture from the color raster when ready is true.",
+    "End clears the offscreen camera color-raster field. Neither selected method reads/writes the Scene camera field or requests SetRenderWareCamera with a saved/main camera.",
+    "The opaque return handle is not proof of valid GPU pixels or completed rendering."
+  ],
+  "limits": [
+    "Every camera/raster/texture/world/render-state operation is an explicit recorder with controlled return handles. No graphics resource exists; this is selected native bookkeeping, not a graphics API implementation.",
+    "oldDepthDimensions is fixture metadata tied to the initializer static request; actual framebuffer completeness and underlying driver behavior are not tested.",
+    "Scene camera field remaining unchanged is distinct from restoring CVisibilityPlugins internal camera globals; that Game method body is not executed here.",
+    "Null texture naming and allocation failure paths are recorded before Game naming body. The fixture does not establish crash behavior or a complete allocation/exception recovery policy.",
+    "ARM32 target methods are statically pinned but not executed by this fixture."
+  ],
+  "scriptPin": {
+    "path": "work/project-study-20261209/study/ui/snapshot-render/probe_target_contract.py",
+    "bytes": 11525,
+    "sha256": "9cbe1c53f435b23c162cb79779b0c3fd59c50705714ef4e906115bc1408089e5"
+  }
+}
