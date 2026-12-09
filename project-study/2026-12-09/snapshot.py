@@ -21,7 +21,9 @@ def main():
   assert p.stat().st_size<=4*1024**2,'Oversized study input: '+str(rel)
   b=p.read_bytes();name=rel.as_posix();files[name]=b
   if text:b.decode('utf8')
-  if text or picture:public[name]=b
+  # Large raw traces stay complete in the authenticated private recovery ZIP.
+  # The source checkpoint carries their hashes; concise curated reports are public.
+  if (text or picture) and len(b)<=600000:public[name]=b
  assert sum(map(len,files.values()))<=64*1024**2,'Study snapshot budget exceeded'
  cfg=configparser.ConfigParser();cfg.read(W/'work/unified-launch-20261206/server/private/maze-db.cfg',encoding='utf-8-sig')
  ftp=json.loads((W/'work/unified-launch-20261206/server/private/maze-ftp.json').read_text('utf-8-sig'))
@@ -44,7 +46,7 @@ def main():
   z.writestr('RECOVERY-MANIFEST.json',json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
  with zipfile.ZipFile(target)as z:assert z.testzip()is None
  for n,b in files.items():assert (R/n).read_bytes()==b,'Study input raced archive: '+n
- pmanifest={'schema':'rrp-project-study-source-v1','createdUTC':manifest['createdUTC'],'secretCanaryPassed':True,'originalGameBinaryOrTextureBankIncluded':False,'members':[{'path':n,'bytes':len(b),'sha256':sha(b)}for n,b in sorted(public.items())]}
+ pmanifest={'schema':'rrp-project-study-source-v1','createdUTC':manifest['createdUTC'],'secretCanaryPassed':True,'originalGameBinaryOrTextureBankIncluded':False,'members':[{'path':n,'bytes':len(b),'sha256':sha(b)}for n,b in sorted(public.items())],'archiveOnlyMembers':[{'path':n,'bytes':len(b),'sha256':sha(b),'reason':'large raw trace or binary; complete in encrypted recovery ZIP'}for n,b in sorted(files.items())if n not in public]}
  public['SOURCE-CHECKPOINT.json']=(json.dumps(pmanifest,ensure_ascii=False,indent=2)+'\n').encode()
  known=set();old=W/'work/engine-late-20261208/source-checkpoint-public.json'
  if old.exists():known.update(f['gitBlobSHA1']for f in json.loads(old.read_text('utf8'))['files'])

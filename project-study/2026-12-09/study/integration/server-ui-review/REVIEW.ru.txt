@@ -1,0 +1,178 @@
+Независимая сверка server → UI → resource catalog, 9 декабря 2026
+
+Проверка ограниченных статических контрактов завершилась PASS. Это результат
+сопоставления конкретных файлов, а не утверждение о запуске Game, покупке,
+выдаче прав, исправлении финансового учёта или отсутствии всех ошибок.
+Исходник, APK, кэш, БД и sealed-руководства не изменялись. Новые файлы находятся
+только в study/integration/server-ui-review. Сеть использовалась для чтения
+трёх первичных API-документов; FTP, SQL и production-действий не было.
+
+Точная основа и воспроизведение
+
+Сверены 195 sourcePins из
+work/resource-import-20261207/shop-restore/purchase-review/final-service-handoff-lock.json
+SHA256 2ff573802e6bc9c16ef33b70fb241a9c55fbc1c1de5a243a6d7031a158925f01.
+Его candidateRoot:
+work/resource-import-20261207/shop-restore/purchase-review/final-services-server.
+gamemodes/reBR.pwn имеет SHA256
+70009a2b7bc99c2e0e25faaca3577f43cf5ddbc14f7e9206f0f2a7ed0e7824ba.
+Соответствующий AMX07d997... совпал с FTP-наблюдением root от01:02:55UTC;
+в этом проходе FTP не дублировался, память серверного процесса не проверялась.
+Проверка195хешей не заменяет полный препроцессорный include closure.
+
+Клиент: outputs/RUSSIA-RP-2.4.3.apk. Полный SHA унаследован из опубликованного
+receipt; выбранные DEX/classes3 и classes15 повторно хешированы потоково,
+каталоги и43WEBP прочитаны и хешированы из самого APK. Изменяемые Java-исходники
+сверены с sealed source-provenance UI-аудита. SHA/размеры всех этих входов
+находятся в contracts.json и catalog-loader-sites.json.
+
+Запуск из корня workspace штатным Python3:
+python work/project-study-20261209/study/integration/server-ui-review/check_contracts.py
+python work/project-study-20261209/study/integration/server-ui-review/inspect_catalog_loaders.py
+
+Обе программы читают локальные входы и записывают только свою директорию.
+Первая заканчивается ненулевым кодом при несовпадении проверяемых контрактов
+или неподдерживаемой грамматике literal-таблицы. Это узкие парсеры, а не Pawn
+или Java-компиляторы. Они не загружают AMX/DEX/SO и не посылают игровые пакеты.
+Вторая сохраняет метаданные/слова DEX-кода выбранных методов для независимого
+анализа; ссылки на методы сами по себе не доказывают их вызов в живом Game.
+
+Что подтверждено
+
+1. 371 строка normal assets/json/donate-items.json совпадает с актуальным
+   pawno/include/brdonatedata.inc по порядку, internalId/gameId/type,
+   basePrice/count/modelId/money/rubles, contains/values и двум colors.
+   Проверены340 contains и239 values. Цены показаны как базовые статические
+   поля. Динамические скидки/остатки/сроки/валюта списания/владение/права не
+   выводятся из равенства этих таблиц.
+
+2. Normal assets/json/black-pass.json совпадает с brblackpassdata.inc по
+   числовым полям75обычных,75премиальных,14марафонских наград,85заданий и
+   LevelPrices150. Это не проверка фактического прогресса и выдачи наград.
+
+3. Все43 пары snapshotType/modelID из CatalogImageMap существуют в
+   production-selection94;21skin и22car. Все43WEBP присутствуют в текущем APK,
+   совпадают по точным SHA с approved-art-map.json. Проверка не оценивает
+   геометрию, анимацию, визуальную похожесть или фактический runtime fallback.
+   Карта охватывает43 выбранные позиции, а не все94модели и не весь донат.
+
+4. Все43 ID из usesRussiarpUI в DialogModel разрешаются в действующих
+   объявлениях server700. INVALID_DIALOG_ID=0 и закомментированные enum
+   элементы учтены. Таблица contracts.json содержит каждую пару ID↔symbol.
+   Read-only acknowledgement29918/29921 соответствует отдельным информационным
+   таблицам. Авторизация1/2 и inventory29560 этой allowlist не охватываются.
+   Совпадение ID не означает проверку всех callback/style/row/state ветвей.
+
+5. Для32 прямых BR_SendGui/CreateGui/DestroyGui вызовов в main и шести явно
+   included мобильных модулях есть зарегистрированная client factory.
+   Текущие registered IDs:0,1,2,3,22,25,27,28. UI_ID_BLACKPASS=35 определён на
+   сервере, но текущий BlackPass посылается через UI_ID_DONATE22. Поэтому
+   отсутствие factory35 само по себе не является найденной неисправностью.
+   Динамические wrappers/indirect calls и полный payload schema не проверены.
+
+Подлинное уточнение:371строка ≠371уникальный internalId
+
+И server700, и текущий normal APK содержат370уникальных internalId.
+В brdonatedata.inc строки243/244 имеют internalId174, type=-1, basePrice0:
+«Тройной EXP в PayDay» и «Тюнинг дешевле на50%». Это две информационные строки,
+а не две доказанно покупаемые услуги. Дубликат уже присутствует с обеих сторон;
+это не новый semantic drift после перехода с73d на07d.
+
+В actual classes3.dex DonateCatalog.load word45 получает getInternalId,
+word49 содержит проверку отрицательного ID, word51 читает byId,
+word55 снова получает internalId, word63 вызывает Map.put. По контракту
+Map.put повторный ключ заменяет прежнее значение. Поэтому общий byId не может
+одновременно представлять обе записи174. DonateCatalog.get/contentsOf также
+читают byId. Из-за этого правило «любая UI-строка однозначно задаётся
+internalId» неверно для текущего набора. Полный код выбранных методов и
+references сохранён в catalog-loader-sites.json, actualDEX SHA там же.
+
+Четыре type9 offer136–139 ссылаются на174 в contains. Это предмет отдельной
+проверки отображаемого состава VIP. Исследование не доказывает неверную цену,
+выдачу или финансовую уязвимость. Изменять ID автоматически нельзя: сначала
+нужно определить ожидаемый набор преимуществ, проверить все ссылки и сделать
+согласованную версионированную миграцию данных/UI. В этом проходе не изменено.
+
+Какие каталоги фактически читает обнаруженный Java-путь
+
+В APK есть donate-items-test.json392строки и black-pass-test.json с отличиями
+от нормальных таблиц. Само присутствие тестового asset не доказывает его
+включение. Среди15DEX literal filename references найдены только два метода:
+DonateCatalog.load word7→json/donate-items.json;
+BlackPassCatalog.load word7→json/black-pass.json.
+Оба вызывают AssetsJson.read word9. AssetsJson.read→text, а text обращается к
+Multiplayer.getAssets→AssetManager.open и InputStreamReader с UTF_8.
+Это статически подтверждает обычный bundled assets путь этих методов.
+Literal -test имён в15DEX не найдено; конструируемые/native имена, другой
+загрузчик или runtime override этой проверкой полностью не исключаются.
+Не следует называть392строки тестового набора активной экономикой проекта.
+
+Отдельные пространства данных нельзя смешивать
+
+SnapshotType1=skin/2=car относится к превью. DONATE_TYPE_SKIN=2/CAR=7 относится
+к серверным товарам. internalId товара не является modelID, entityID, Android
+viewId, classic dialogID, UI254ID или уровнем администратора. assets/json/
+admins-list.json пуст в этом APK; это не описание действующих администраторов.
+Видимость пункта, его картинка, название или цена в JSON не предоставляют
+SupremeAuth/SupremeAllowed, packagebits, CareerTier или права владения.
+
+Конкретные границы RPC и состояния
+
+brgui.inc SHA6aeae340... и rrp_gui_codec.inc SHA3104b31f... совпадают с первым
+server-аудитом. Packet254 имеет13байтовый header; classic dialogRPC62 имеет
+другой wire contract. Входящий254 с action=-5 очищает open-bit без business
+dispatch. Равенство wire-формата само по себе не доказывает доступность товара.
+
+В brradialcar.inc:180–205 общий BR_OnGuiPacket отделяет spawn до входа,
+для остальных требует IsPlayerLogged, для donate дополнительно проверяет
+BR_IsGuiOpen; BlackPass идёт через donate22 и t=-1. Сами business permissions
+и владение должны проверяться каждым обработчиком; общий decoder их не выдаёт.
+
+Направления кодировок различаются. Server GUI JSON CP1251 преобразуется native
+кодом перед Java; Java→NativeGui String использует JNI ModifiedUTF8, byte[]
+передаёт заданные bytes. Classic DialogModel кодирует именно windows1251 и
+ограничивает input255байт. Нельзя объявить «весь проект UTF8» или преобразовать
+весь payload дважды. Проверка ASCII numeric selectors не доказывает полный
+Unicode/NUL/non-BMP roundtrip. Не найден конкретный современный business flow,
+которому в этом проходе доказано требуется произвольное Unicode-поле; поэтому
+это граница доказательств, а не объявленная существующая ошибка.
+
+Рецензия трёх sealed-руководств и следующие реальные проверки
+
+Изучены актуальные server/ui/cache RULES и их inventories/provenance.
+Подтверждённого ложного заявления о live Game или полной совместимости в
+проверенных разделах не обнаружено. Они различают configured disk и process
+memory, nativeformats и суффиксы файлов, ограниченные static proofs и runtime.
+Этот review уточняет прежде не проверенный стык catalog↔server700, duplicate174
+и выбранный Java asset path. Руководства не переписывались задним числом.
+
+Следующие проверки до переноса новой функции:
+— Связать enum/function/handler/state/byte encoding на обоих концах каждого
+  конкретного UI-события. Полный schema не заменяется списком JSON key sites.
+— Изолированно проверить сохранение P_LAST_DIALOG/captured last_dialog и
+  session generation при замене окна/disconnect; не считать UI AtomicBoolean
+  серверной защитой от повторного действия.
+— Делать directional offline fixtures с точными CP1251/ModifiedUTF8 байтами,
+  пустым вводом, отменой, пределом255 и сменой окна. Не подключать эти проверки
+  к production и не включать неподтверждённый legacy251 codec.
+— Сохранить проверку multiplicity ID и ссылок contains/values; для duplicate174
+  отдельно проверить ожидаемые информационные преимущества и текущий renderer.
+— Для новых preview удостоверять type/modelID, SHA изображения, registry/cache
+  namespace и fallback отдельно от прав, наличия модели и её физики.
+— Для мира/интерьера требуются отдельные доказательства stream visibility,
+  world/interior и владельца перехода. Числовая совместимость catalog этого
+  не устанавливает. Native frame/GPU и телефонная Wake здесь не проверялись.
+— Экономические вопросы первого аудита остаются задачами атомарности,
+  идемпотентности и сверки состояния; этот static PASS их не исправляет.
+
+Первичные документы прочитаны09.12.2026
+
+[Android Map.put](https://developer.android.com/reference/java/util/Map#put(K,%20V)):
+повторный ключ заменяет предыдущее значение; это основание для вывода о byId174.
+[Android AssetManager.open](https://developer.android.com/reference/android/content/res/AssetManager#open(java.lang.String)):
+открывает bundled assets; это не чтение игрового cache/Wake по filesystem path.
+[JNI GetStringUTFChars](https://docs.oracle.com/en/java/javase/21/docs/specs/jni/functions.html#getstringutfchars):
+возвращает ModifiedUTF8, что нельзя безоговорочно отождествлять с UTF8/CP1251.
+
+Полные локальные path/SHA/строковые якоря: contracts.json,
+catalog-loader-sites.json; первый server набор — study/server/local-evidence.json.

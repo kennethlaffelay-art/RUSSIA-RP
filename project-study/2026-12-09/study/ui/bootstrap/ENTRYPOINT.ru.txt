@@ -1,0 +1,55 @@
+Bootstrap кэша в точном APK 2.4.3/code97 — 9 декабря 2026
+
+Статически установлена цепочка, объясняющая 94 модели, которых нет в прямых IDE
+строках gta.dat. Game сначала читает DATA\DEFAULT.DAT, затем DATA\GTA.DAT.
+В настоящем default.dat поколения23 есть три IDE строки в порядке:
+DATA\DEFAULT.IDE → DATA\VEHICLES.IDE → DATA\PEDS.IDE.
+
+MP подключает замену Game NvFOpen из JNI_OnLoad через InstallSpecialHooks.
+В замене '\' нормализуется в '/', сравнение известных имён — strncasecmp:
+DATA/PEDS.IDE → root+SAMP/peds.ide;
+DATA/VEHICLES.IDE → root+SAMP/vehicles.ide;
+DATA/GTA.DAT → root+SAMP/gta.dat.
+DATA/DEFAULT.DAT и DEFAULT.IDE не перенаправляются этим правилом.
+Это совпадает по статической цепочке обеих ABI; конечный runtime зависит от
+успешной установки hooks, валидного root, доступа и наличия файлов.
+
+Если эта цепочка выполнена, кандидат списка IDE состоит из37 уникальных файлов:
+data/default.ide, SAMP/vehicles.ide, SAMP/peds.ide и34 IDE из SAMP/gta.dat.
+Все94 ожидаемых замен машины/скина есть в этом списке по ID+имени.
+Предыдущий registry-profiles.json намеренно изучал только явные gta.dat строки;
+его выводы не переписаны. Новый bootstrap-contract.json добавляет недостающее
+условное основание, не выдавая статический анализ за кадр на телефоне.
+
+17 конечных VM fixtures ARM64 исполнили пути исходной функции NvFOpen размером
+2176байт при синтетических root/libc/file/format dependencies. Записанные fopen
+подтверждают три перенаправления с разным регистром букв/слешами, сохранение case неизвестного
+пути, вызов FindGameFile после отказа и повторное открытие controlled result.
+Максимум mapped guest memory151552байта; никаких обращений guest к диску.
+FindGameFile сам исследован статически: component walk с opendir/readdir/
+strcasecmp/closedir. Его настоящий обход каталога в VM не исполнялся.
+Сравнения известных имён используют длину префикса, а не проверку строки целиком:
+DATA/GTA.DAT.extra тоже даёт SAMP/gta.dat в VM. Отсутствие SAMP-файла не даёт
+основания предполагать автоматическое возвращение к data/gta.dat.
+
+По duplicate ID установлено более узкое правило: AddAtomicModel записывает новый
+указатель в ms_modelInfoPtrs[ID]. Три VM-вызова (1377,1377,1378) с constructor/init
+stubs подтвердили смену lookup slot1377 на второй объект. Предыдущий объект этот
+метод не освобождает. Это объясняет возможность намеренного override вроде
+ContainerCrane_01 → E_Aks_Arbalet; не объявлять все дубли ошибкой. Полный порядок
+name/TXD/LOD/streaming state и capacity/failure пути этим тестом не подтверждены.
+
+Главные файлы:
+bootstrap-contract.json — claims, порядок, SHA payloads/default.dat,94 bindings,
+строковые якоря и явно указанные границы;
+bootstrap-annotated.txt — ARM64 disassembly/call/import/literal annotations;
+bootstrap-arm32.txt — отдельный ARM32 Thumb CFG через inline literal pools;
+nvfopen-finite-vm.json —17 synthetic path fixtures с записанными fopen/comparisons;
+model-slot-finite-vm.json — bounded numeric lookup override fixture;
+HANDOFF.json — контрольный список файлов и SHA для передачи.
+
+Ни APK, DEX, SO, сервер, кэш, подпись, ни телефон не менялись. Hook installation
+не выполнялась; Game/Android/AVD не запускались. Не подтверждены настоящая Wake,
+вход/спавн/интерьер/рендер, успешный filesystem lookup, IMG/COL/DFF загрузка,
+отсутствие рестартов и полное владение старыми объектами после override.
+Ранее sealed UI RULES/reports сохранены побайтно. Это отдельное дополнение.

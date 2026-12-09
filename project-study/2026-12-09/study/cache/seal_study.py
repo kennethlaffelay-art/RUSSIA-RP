@@ -27,7 +27,9 @@ def main():
   ('native-format-fallback','open-integration-research','Determine real GetRQFormat→RQ dispatcher→GL/direct or decode/alternate path under capability combinations.', ['native-format-samples.json'],'No defect inferred merely from BC1 in ETC-named bank; root researches actual native dispatcher.'),
   ('mip-tail','historical-native-instruction-proof','Pinned GameARM32/64 minimumBCblock pointer reuse requires special repeated constantBC1tail.', ['RULES.ru.txt'],'Prior report uses controlled allocation/virtual API stubs; no Game/driver proof.'),
   ('alpha','preserved-unactivated-scope','G23 changes243opaque textures/317variantrecords;47alpha+2headlight textures not activated.', ['evidence.json'],'No arbitraryalpha-cutout thresholds or newmaterialroles inferred.'),
-  ('model-index','open-native-load-order-question','Manifest contains45IDE; two GTA.DAT profiles differ. Old43IDE registry is a candidate index, not definitive active load order.', ['evidence.json'],'Nativebootstrap, pathcase handling and duplicate registration remain separate proofs.'),
+  ('model-index','executed-declarative-profile-audit','All 45 IDE and 22 IPL payloads match actual APK target hashes: 10267610 bytes. Old 43 IDE registry omits BRWinter and trees_map. Explicit DATA/SAMP declarations contain 17278/17491 unique IDs and 15/14 IDs with different names.', ['registry-profiles.json','inspect_registry_profiles.py'],'Native bootstrap, implicit core preloads, path case handling and duplicate precedence remain separate proofs.'),
+  ('model-core-preload','open-native-load-order-question','All 94 selected vehicle/skin names exist in standalone core IDE definitions, but none is declared explicitly by either GTA.DAT profile.', ['registry-profiles.json'],'Do not add duplicate core declarations blindly: actual native implicit preload path is unproved here.'),
+  ('IPL-ID-LOD','executed-bounded-text-audit','No active IPL model ID is absent from explicit IDEs; local text LOD indices are within file arrays. DATA/SAMP have 38/43 IPL name versus IDE name disagreements.', ['registry-profiles.json'],'Name disagreements are audit witnesses, not asserted defects; native ID/name authority and combined streaming arrays require proof.'),
   ('world-interior','historical-exact-native-and-server-findings','Pinned CPhysical Add bounds and stream create/destroy churn explain distinct prior failures.', ['RULES.ru.txt'],'No current physicalphone reproduction; conservative bounds are not universalPCworld-limits.'),
   ('new-file-count','observed-client-code-gate','CacheGate.targets() requires313 entries; g23 resourcebuilder pins13rows/6changes.', ['RULES.ru.txt'],'New files/generations require coordinateddecoder/migration/test updates.'),
   ('namespace','observed-importer-code-policy','TXT/DAT hash16/DFFmaterial/TMB/affiliate dependencies must change together; special plate/remap/light names preserved.', ['RULES.ru.txt'],'No generalrenameornewID support assumed.'),
@@ -42,7 +44,7 @@ def main():
   {'priority':'P2-validation','task':'Materialize nextgeneration into a fresh isolated workspace, runbounded recoverytests and validate on supported physicalAndroidGPU/profile without touching sourceWake.'}]
  anchors={
   'work/engine-upgrade-20261208/assets/client-patch/src/main/java/com/russiarp/unified/CacheGate.java':['a.length()==313','private static final String PIN','legacy-resource-target-manifest.json','j.put("phase","committed")','atomicText(ready'],
-  'work/engine-upgrade-20261208/assets/prepare_overlay_plan.py':['Unexpected nested resource baseline','len(proof) != 13','g23','Generation23'],
+  'work/engine-upgrade-20261208/assets/prepare_overlay_plan.py':['Unexpected nested resource baseline','len(proof) != 13',"'cacheGeneration': 23",'Generation23'],
   'work/engine-upgrade-20261208/assets/texture_mips.py':['FORMATS =','def parse_record','shared_min_block','PROTECTED ='],
   'work/resource-import-20261207/models-audit/inspect_texdb.py':['def hash16','def load','Dangling/cyclic alias'],
   'work/resource-import-20261207/models-audit/inspect_dff.py':['def chunks','def inspect','RwMatrix is four'],
@@ -53,7 +55,7 @@ def main():
   p=WS/name;text=p.read_text('utf8');ls=text.splitlines()
   lines.append({**binding(p),'anchors':{n:[i+1 for i,l in enumerate(ls)if n in l]for n in needles}})
  result={'schema':'rrp-cache-study-fact-matrix-v1','createdUTC':datetime.now(timezone.utc).isoformat(),'status':'study-complete-read-only','factsAndLimits':matrix,'priorities':priorities,'localCodeAnchors':lines,
-  'artifacts':[binding(OUT/n)for n in('RULES.ru.txt','evidence.json','native-format-samples.json','semantic-drift.json','upstream-sources.json','inspect_contract.py','locate_native_samples.py','semantic_drift.py')],
+  'artifacts':[binding(OUT/n)for n in('RULES.ru.txt','evidence.json','native-format-samples.json','semantic-drift.json','registry-profiles.json','upstream-sources.json','inspect_contract.py','locate_native_samples.py','semantic_drift.py','inspect_registry_profiles.py','migration-receipt.json')],
   'cacheModified':False,'serverModified':False,'APKModified':False,'GameExecuted':False,'physicalPhoneInspected':False,'largeCacheReconstructed':False,'secretsCopied':False,'sealScriptSHA256':sha(__file__)}
  p=OUT/'matrix.json';p.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8');print(json.dumps({'facts':len(matrix),'priorities':len(priorities),'artifacts':len(result['artifacts']),'matrixSHA256':sha(p),'rulesSHA256':sha(OUT/'RULES.ru.txt')}))
 if __name__=='__main__':main()

@@ -1,0 +1,1116 @@
+{
+  "schema": "rrp-readonly-server-ui-contract-review-v1",
+  "createdUTC": "2026-12-09T01:35:01.223891+00:00",
+  "serverFileIdentity": {
+    "configuredPWN_SHA256": "70009a2b7bc99c2e0e25faaca3577f43cf5ddbc14f7e9206f0f2a7ed0e7824ba",
+    "configuredAMX_SHA256": "07d9974528dd02aefed5482340b5df504631f38c975dd5affd2ff11f69a98dc4",
+    "claim": "Matches parent FTP file witness 2026-12-09T01:02:55Z; process memory NOT observed."
+  },
+  "inputs": {
+    "sourceLock": {
+      "path": "work/resource-import-20261207/shop-restore/purchase-review/final-service-handoff-lock.json",
+      "bytes": 30506,
+      "sha256": "2ff573802e6bc9c16ef33b70fb241a9c55fbc1c1de5a243a6d7031a158925f01"
+    },
+    "sourcePinsVerified": 195,
+    "UIProvenance": {
+      "path": "work/project-study-20261209/study/ui/source-provenance.json",
+      "bytes": 15944,
+      "sha256": "d1847b345803f4cee53ed6b97579e26e737a1bd8a7ef90ec7b9c63d7b47f957d"
+    },
+    "Java": [
+      {
+        "path": "work/resource-import-20261207/client/src/main/java/com/russiarp/catalog/CatalogImageMap.java",
+        "bytes": 3597,
+        "sha256": "40d528a4438fcc160c1dc1658822801fa129388735634aef675a84420156b04c"
+      },
+      {
+        "path": "work/resource-import-20261207/client/src/main/java/com/russiarp/catalog/CatalogImages.java",
+        "bytes": 7558,
+        "sha256": "825693bfbfbca90ad0cc6a4cf32a7cf70cf4d04a887ff85554cf16ba7045ca84"
+      },
+      {
+        "path": "work/resource-import-20261207/client/src/main/java/com/russiarp/interfacebridge/DialogModel.java",
+        "bytes": 5845,
+        "sha256": "801edc6dd3c86ffefc9ffd43d92ae8266088e7a36d9100ad531175903e1af608"
+      }
+    ],
+    "script": {
+      "path": "work/project-study-20261209/study/integration/server-ui-review/check_contracts.py",
+      "bytes": 17944,
+      "sha256": "3089ddf74c5ef4aeef7fc85e96f865393de108cb9c6289bb983a4afc3a482eea"
+    }
+  },
+  "checks": [
+    {
+      "name": "371 normal catalog base records match server700",
+      "passed": true
+    },
+    {
+      "name": "normal BlackPass numeric reward/task tables match server700",
+      "passed": true
+    },
+    {
+      "name": "43 thumbnail assets exist and model IDs are within selected94",
+      "passed": true
+    },
+    {
+      "name": "all custom DialogModel IDs resolve to current server declarations",
+      "passed": true
+    },
+    {
+      "name": "narrow current GUI direct call sites have registered factories",
+      "passed": true
+    }
+  ],
+  "APK": {
+    "path": "outputs/RUSSIA-RP-2.4.3.apk",
+    "bytes": 374865217,
+    "fullBodyRehashed": false,
+    "expectedFullSHA256": "b5c6f4ab04ee4e341cadcdb9c397a53315a3acdc10baf9f705470b56af1086ae"
+  },
+  "APKSelectedDEXRehashed": [
+    {
+      "entry": "classes3.dex",
+      "bytes": 9201184,
+      "sha256": "6bfe13c7b84750f2ede9c6586d380c051a360eac41a52e7c28db5ef168dfbfa1"
+    },
+    {
+      "entry": "classes15.dex",
+      "bytes": 190848,
+      "sha256": "72e0f1ae335cdac104090bc21e4975cde5f12d084fa84f209fc24c1171a645d7"
+    }
+  ],
+  "shippedAdminList": {
+    "empty": false,
+    "meaning": "Only bundled asset is empty. This neither describes live administrators nor changes server-side authentication/rank/package permissions."
+  },
+  "donateCatalog": {
+    "source": {
+      "path": "work/resource-import-20261207/shop-restore/purchase-review/final-services-server/pawno/include/brdonatedata.inc",
+      "bytes": 30174,
+      "sha256": "79e937d06d6317f960fd6a2f01faf8ed54ebabff8c4af49b8146286d246c4684"
+    },
+    "rows": 371,
+    "containsValues": 340,
+    "values": 239,
+    "uniqueServerIDs": 370,
+    "uniqueClientIDs": 370,
+    "serverClientIDMultiplicityEqual": true,
+    "duplicateRecords": [
+      {
+        "sourceIndex": 209,
+        "internalId": 174,
+        "type": -1,
+        "basePrice": 0,
+        "name": "Тройной EXP в PayDay",
+        "line": 243
+      },
+      {
+        "sourceIndex": 210,
+        "internalId": 174,
+        "type": -1,
+        "basePrice": 0,
+        "name": "Тюнинг дешевле на 50%",
+        "line": 244
+      }
+    ],
+    "duplicateRecordMeaning": "Both current ID174 rows are non-purchasable informational type=-1/basePrice=0. Do not infer a payment bug. Do not collapse all UI records into a unique internalId dictionary.",
+    "normalStaticFieldMismatches": [],
+    "testRows": 392,
+    "testStaticPositionalMismatchCount": 365,
+    "testDatasetActivation": "Not established here. An APK file existing does not prove which loader/runtime selection uses it.",
+    "scope": "Literal base fields/contains/values/colors only. Dynamic price, discount, expiry, stock, ownership, permissions and transaction correctness not established."
+  },
+  "blackPassCatalog": {
+    "source": {
+      "path": "work/resource-import-20261207/shop-restore/purchase-review/final-services-server/pawno/include/brblackpassdata.inc",
+      "bytes": 10256,
+      "sha256": "e5e072fadea6eebf8a4f0922d51bad0753f9c8324111f965db19b89c98cea9ff"
+    },
+    "counts": {
+      "StandartLevel": 75,
+      "PremiumLevel": 75,
+      "MarathonLevel": 14,
+      "Tasks": 85
+    },
+    "normalStaticFieldMismatches": [],
+    "testStaticFieldMismatchCount": 169,
+    "levelPrice": 150,
+    "limits": "Reward/task numeric table equality only; activation, task progress hooks and runtime UI rendering not established."
+  },
+  "catalogArt": {
+    "selection": {
+      "path": "work/resource-import-20261207/models-audit/production-selection.json",
+      "bytes": 239257,
+      "sha256": "49a0b2a417f25aa7310423ffcbdd61e56cb5692e05b5d5d705cbff59be91e5ae"
+    },
+    "approvedMap": {
+      "path": "work/resource-import-20261207/shop-restore/approved-art-map.json",
+      "bytes": 39318,
+      "sha256": "d76991fd3b0660f8aa8eec4136977dfdaef02758c308f4d861cba15cac74b100"
+    },
+    "approvedImageIdentityVerified": true,
+    "count": 43,
+    "skinCount": 21,
+    "carCount": 22,
+    "entries": [
+      {
+        "snapshotType": 1,
+        "modelID": 11,
+        "asset": "assets/catalog/media/skins/vbfycrp.webp",
+        "sha256": "890872030d8c558bf80823216afef1d5baaf4cc6a10b4ea9a682ab3ac603c183",
+        "selectedTarget": "vbfycrp.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 29,
+        "asset": "assets/catalog/media/skins/wmydrug.webp",
+        "sha256": "5a7b958f019886a036bcbe857dd628d2f54732b3e9b375b41884c061002fbfa0",
+        "selectedTarget": "wmydrug.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 30,
+        "asset": "assets/catalog/media/skins/hmydrug.webp",
+        "sha256": "8547c01e0a2cd070c36efdafef0d3a5ae07d1ce5101ffb7c87ded020c404e76a",
+        "selectedTarget": "hmydrug.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 40,
+        "asset": "assets/catalog/media/skins/hfyri.webp",
+        "sha256": "babaa1741cadbf01f6163af28dd927b329e8574ef632ebb9e60144a08c3efdd1",
+        "selectedTarget": "hfyri.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 43,
+        "asset": "assets/catalog/media/skins/hmori.webp",
+        "sha256": "c065d6504fa574be5ca6501c5609d3535a3e2e344c49f9ad2d3c13f6c5df13ec",
+        "selectedTarget": "hmori.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 60,
+        "asset": "assets/catalog/media/skins/omyst.webp",
+        "sha256": "04ceb7863818107f82a796b6b68954f0041dc45e57684871da5e2a7130071e96",
+        "selectedTarget": "omyst.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 67,
+        "asset": "assets/catalog/media/skins/bmypol2.webp",
+        "sha256": "dc05d88303df1bd5948f104b9e1f076dd460e5da621cbdc878a08b51f19a382e",
+        "selectedTarget": "bmypol2.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 85,
+        "asset": "assets/catalog/media/skins/vwfypro.webp",
+        "sha256": "d343ef966b81398bb4ad5b50dedb117420723b1430e8f282ff572ad9b947b7d3",
+        "selectedTarget": "vwfypro.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 101,
+        "asset": "assets/catalog/media/skins/wmyst.webp",
+        "sha256": "12ce43027d4531fd18c78b66d60f52e52a4b55bccf93e59838b024fbb7eb3248",
+        "selectedTarget": "wmyst.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 144,
+        "asset": "assets/catalog/media/skins/bmycg.webp",
+        "sha256": "199c085cdce815e4baf1974544f09d888ffb4800751c8e88279619c2a720b6cd",
+        "selectedTarget": "bmycg.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 182,
+        "asset": "assets/catalog/media/skins/vbmocd.webp",
+        "sha256": "ba288a9ba77807c2a6e6f18854e3c3314a16d3a4eb851477d41c0a523860d173",
+        "selectedTarget": "vbmocd.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 185,
+        "asset": "assets/catalog/media/skins/sbmyri.webp",
+        "sha256": "cea7ef3358583ef407a2b8554224fd91e03ad1bc3caf4705d0fbf49a50330dbe",
+        "selectedTarget": "sbmyri.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 189,
+        "asset": "assets/catalog/media/skins/wmyva.webp",
+        "sha256": "7129dba56535eef2aa716c8b588d7e8b7e4654c5f8b154c93fd5c03184b81532",
+        "selectedTarget": "wmyva.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 203,
+        "asset": "assets/catalog/media/skins/omykara.webp",
+        "sha256": "9e84e71e4c801071a3caf9d24ed60b169c06c213af2180b5fa8781bb50c74cf6",
+        "selectedTarget": "omykara.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 211,
+        "asset": "assets/catalog/media/skins/wfyclot.webp",
+        "sha256": "e48725a72cfa5600f12725f56bc87d3bd56b8fad742c45ee0e26f80b734ac353",
+        "selectedTarget": "wfyclot.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 213,
+        "asset": "assets/catalog/media/skins/vwmotr2.webp",
+        "sha256": "21920d21c9974bbeece9167a87d31fbac2500d7a281d56dd2f0395e4342cf908",
+        "selectedTarget": "vwmotr2.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 214,
+        "asset": "assets/catalog/media/skins/vwfywai.webp",
+        "sha256": "2b11976d5bdfff4319d5d50fd3d4159a6352af7c112ef4be38b7de770b9f4431",
+        "selectedTarget": "vwfywai.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 219,
+        "asset": "assets/catalog/media/skins/sbfyri.webp",
+        "sha256": "34513d45f727798009a0229c9772033c62650028805dd3bed30c03547c0b675b",
+        "selectedTarget": "sbfyri.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 222,
+        "asset": "assets/catalog/media/skins/sbmost.webp",
+        "sha256": "82519b13e6bae047af548e752c5b4dc11de8a1b20ef620fe2563f5c9b8ab068e",
+        "selectedTarget": "sbmost.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 233,
+        "asset": "assets/catalog/media/skins/swfyst.webp",
+        "sha256": "f6a3001511cda88a7cc62a8e88ed471137b9b1af3c741ff46ca1c527d2264324",
+        "selectedTarget": "swfyst.dff"
+      },
+      {
+        "snapshotType": 1,
+        "modelID": 247,
+        "asset": "assets/catalog/media/skins/bikera.webp",
+        "sha256": "85eda2a6e565762e0e96c66427f58d7347d32f8cca1652b16ad077345280e6d6",
+        "selectedTarget": "bikera.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 401,
+        "asset": "assets/catalog/media/cars/VAZ 2101.webp",
+        "sha256": "2c8073c9aa77a56a58dc19ccdbcc9523e14a28593c6d0def1ac392175597481d",
+        "selectedTarget": "bravura.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 411,
+        "asset": "assets/catalog/media/cars/ASTON MARTIN DB11.webp",
+        "sha256": "b564d33171de9b0516c2319a8aa9edff426db3b7f9da82fd47cbf6d935c143d5",
+        "selectedTarget": "infernus.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 419,
+        "asset": "assets/catalog/media/cars/Mercedes-Benz E420 W210.webp",
+        "sha256": "a14037d59c6f6e860222200695e217615f06be04c13599352734995ee7568867",
+        "selectedTarget": "esperant.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 451,
+        "asset": "assets/catalog/media/cars/McLAREN 600LT.webp",
+        "sha256": "4659820df8b618234255d78fccce95ad93b35de4bdc2520cc07b072a77693055",
+        "selectedTarget": "turismo.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 458,
+        "asset": "assets/catalog/media/cars/VAZ 2114.webp",
+        "sha256": "f6940bc7d5521374925d693c9d688f0481426ac0bc9b5570b9caf42583c17856",
+        "selectedTarget": "solair.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 466,
+        "asset": "assets/catalog/media/cars/BMW M5 F90.webp",
+        "sha256": "2f204351c53e14a9e6ba4c47bdf179cec305f58a8b53c25cdccb3699f0885800",
+        "selectedTarget": "glendale.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 477,
+        "asset": "assets/catalog/media/cars/Mazda RX-7.webp",
+        "sha256": "bb7d7919ada4dfe80883d0a8b593e2a771f0f807cfbcc86b1301f76a1fe7bead",
+        "selectedTarget": "zr350.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 479,
+        "asset": "assets/catalog/media/cars/GAZ Volga 2410.webp",
+        "sha256": "630bf5c021a28807202f188c4f8baa36067cc4ed5bbd03b3f498e2d5a0a7e736",
+        "selectedTarget": "regina.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 480,
+        "asset": "assets/catalog/media/cars/BMW Z4 M40i.webp",
+        "sha256": "6b79440317f77697aaa7ae0cab860dd53ab88508bd6feb7c67343dcaaffc9629",
+        "selectedTarget": "comet.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 490,
+        "asset": "assets/catalog/media/cars/Range Rover SVR.webp",
+        "sha256": "9051098a1b0ab3f00188a6c38e3b1796a67f5d4f8b9f5b938f715aa9258c7ec8",
+        "selectedTarget": "fbiranch.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 496,
+        "asset": "assets/catalog/media/cars/Volkswagen Golf GTI 2.webp",
+        "sha256": "67028d5bda83b2927091cecb904346745a0e11610a4bdd90a281f3fbd9727140",
+        "selectedTarget": "blistac.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 502,
+        "asset": "assets/catalog/media/cars/Nissan GT-R R35.webp",
+        "sha256": "7c4112f1dca3a6b4ca3a1da862b9c1646961f365ee8909f38b607407e6c2d9da",
+        "selectedTarget": "hotrina.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 503,
+        "asset": "assets/catalog/media/cars/DODGE DEMON SRT.webp",
+        "sha256": "05cfae29864d5dbdc65abfe13e3242592e1209b14c3cdfe24374ff5712be4a8a",
+        "selectedTarget": "hotrinb.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 505,
+        "asset": "assets/catalog/media/cars/CADILLAC ESCALADE.webp",
+        "sha256": "c6283c864577f1966f8dd6dba9997068cd6b89efb053ad44ecfa941d23c53d1e",
+        "selectedTarget": "rnchlure.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 516,
+        "asset": "assets/catalog/media/cars/Volkswagen Polo.webp",
+        "sha256": "4c27e39aa087aa58ec05da5566905b67afbe43ceec1be129c92949f9fb958bfa",
+        "selectedTarget": "nebula.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 527,
+        "asset": "assets/catalog/media/cars/BMW M3 E46.webp",
+        "sha256": "0c80383f7e23fc5e664b480dc8215e752b0dcbd5cb1e731a45869a25ad113395",
+        "selectedTarget": "cadrona.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 534,
+        "asset": "assets/catalog/media/cars/BMW M3 E30.webp",
+        "sha256": "7a2d5ffc6d263e28a3ffd2cc3466fcc14fd465eb577dfa90a96092217ab17792",
+        "selectedTarget": "remingtn.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 536,
+        "asset": "assets/catalog/media/cars/VOLVO 242DL.webp",
+        "sha256": "25ee1dba7e6d75cb938dc59b5e84237e2b94d197c2c2b7413a107137eaf1d0b8",
+        "selectedTarget": "blade.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 540,
+        "asset": "assets/catalog/media/cars/MAZDA SEDAN 3.webp",
+        "sha256": "4bd5cefcbc278283fffbb2ce1105f03c53dfe39aa7565cad4166b804aaa533cb",
+        "selectedTarget": "vincent.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 541,
+        "asset": "assets/catalog/media/cars/FERRARI 488 GTB.webp",
+        "sha256": "f684d6c8776a24f0cf7aa9e8b05158ff5558efd45640a5014734e3eeb9521b61",
+        "selectedTarget": "bullet.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 549,
+        "asset": "assets/catalog/media/cars/VAZ 1111.webp",
+        "sha256": "b46e32c59cd00ca3700d9717ba9a247720baa770433afa6667dead422ec32528",
+        "selectedTarget": "tampa.dff"
+      },
+      {
+        "snapshotType": 2,
+        "modelID": 565,
+        "asset": "assets/catalog/media/cars/Mercedes-Benz A45 AMG.webp",
+        "sha256": "8cc627b273ca27931cadcda277832315fc57ee9ee30eccfe59c28c2c712d34f4",
+        "selectedTarget": "flash.dff"
+      }
+    ],
+    "notAuthority": "SnapshotType1=skin/2=car is a separate namespace from DONATE_TYPE_SKIN=2/CAR=7. Artwork grants no rights and changes no model geometry."
+  },
+  "APKSelectedEntries": {
+    "assets/json/donate-items.json": {
+      "bytes": 149303,
+      "sha256": "1b2783e812a4d730cf8960a54b6d840b87344a89a6a2bc2f503e7e5d3d8e3dd7"
+    },
+    "assets/json/donate-items-test.json": {
+      "bytes": 147871,
+      "sha256": "a7aa2b8150e9cdffc9cac32475b8488950c93ca6fabc51a599ab2324eb47ef53"
+    },
+    "assets/json/black-pass.json": {
+      "bytes": 50371,
+      "sha256": "3598c5f9a7f25fea02eb0e25f8177134ea016d4546bc7965a17d5a5cabac4eb3"
+    },
+    "assets/json/black-pass-test.json": {
+      "bytes": 49085,
+      "sha256": "07c4c74ef3db10f0a56d47ed691f45bbff1a1a6730e80d930e6b7d72b09edd5d"
+    },
+    "assets/json/admins-list.json": {
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "assets/catalog/media/skins/vbfycrp.webp": {
+      "bytes": 36550,
+      "sha256": "890872030d8c558bf80823216afef1d5baaf4cc6a10b4ea9a682ab3ac603c183"
+    },
+    "assets/catalog/media/skins/wmydrug.webp": {
+      "bytes": 34128,
+      "sha256": "5a7b958f019886a036bcbe857dd628d2f54732b3e9b375b41884c061002fbfa0"
+    },
+    "assets/catalog/media/skins/hmydrug.webp": {
+      "bytes": 213752,
+      "sha256": "8547c01e0a2cd070c36efdafef0d3a5ae07d1ce5101ffb7c87ded020c404e76a"
+    },
+    "assets/catalog/media/skins/hfyri.webp": {
+      "bytes": 165902,
+      "sha256": "babaa1741cadbf01f6163af28dd927b329e8574ef632ebb9e60144a08c3efdd1"
+    },
+    "assets/catalog/media/skins/hmori.webp": {
+      "bytes": 164248,
+      "sha256": "c065d6504fa574be5ca6501c5609d3535a3e2e344c49f9ad2d3c13f6c5df13ec"
+    },
+    "assets/catalog/media/skins/omyst.webp": {
+      "bytes": 149928,
+      "sha256": "04ceb7863818107f82a796b6b68954f0041dc45e57684871da5e2a7130071e96"
+    },
+    "assets/catalog/media/skins/bmypol2.webp": {
+      "bytes": 107354,
+      "sha256": "dc05d88303df1bd5948f104b9e1f076dd460e5da621cbdc878a08b51f19a382e"
+    },
+    "assets/catalog/media/skins/vwfypro.webp": {
+      "bytes": 143756,
+      "sha256": "d343ef966b81398bb4ad5b50dedb117420723b1430e8f282ff572ad9b947b7d3"
+    },
+    "assets/catalog/media/skins/wmyst.webp": {
+      "bytes": 156088,
+      "sha256": "12ce43027d4531fd18c78b66d60f52e52a4b55bccf93e59838b024fbb7eb3248"
+    },
+    "assets/catalog/media/skins/bmycg.webp": {
+      "bytes": 139634,
+      "sha256": "199c085cdce815e4baf1974544f09d888ffb4800751c8e88279619c2a720b6cd"
+    },
+    "assets/catalog/media/skins/vbmocd.webp": {
+      "bytes": 221156,
+      "sha256": "ba288a9ba77807c2a6e6f18854e3c3314a16d3a4eb851477d41c0a523860d173"
+    },
+    "assets/catalog/media/skins/sbmyri.webp": {
+      "bytes": 163386,
+      "sha256": "cea7ef3358583ef407a2b8554224fd91e03ad1bc3caf4705d0fbf49a50330dbe"
+    },
+    "assets/catalog/media/skins/wmyva.webp": {
+      "bytes": 142182,
+      "sha256": "7129dba56535eef2aa716c8b588d7e8b7e4654c5f8b154c93fd5c03184b81532"
+    },
+    "assets/catalog/media/skins/omykara.webp": {
+      "bytes": 156458,
+      "sha256": "9e84e71e4c801071a3caf9d24ed60b169c06c213af2180b5fa8781bb50c74cf6"
+    },
+    "assets/catalog/media/skins/wfyclot.webp": {
+      "bytes": 164034,
+      "sha256": "e48725a72cfa5600f12725f56bc87d3bd56b8fad742c45ee0e26f80b734ac353"
+    },
+    "assets/catalog/media/skins/vwmotr2.webp": {
+      "bytes": 130090,
+      "sha256": "21920d21c9974bbeece9167a87d31fbac2500d7a281d56dd2f0395e4342cf908"
+    },
+    "assets/catalog/media/skins/vwfywai.webp": {
+      "bytes": 117254,
+      "sha256": "2b11976d5bdfff4319d5d50fd3d4159a6352af7c112ef4be38b7de770b9f4431"
+    },
+    "assets/catalog/media/skins/sbfyri.webp": {
+      "bytes": 168878,
+      "sha256": "34513d45f727798009a0229c9772033c62650028805dd3bed30c03547c0b675b"
+    },
+    "assets/catalog/media/skins/sbmost.webp": {
+      "bytes": 131168,
+      "sha256": "82519b13e6bae047af548e752c5b4dc11de8a1b20ef620fe2563f5c9b8ab068e"
+    },
+    "assets/catalog/media/skins/swfyst.webp": {
+      "bytes": 149396,
+      "sha256": "f6a3001511cda88a7cc62a8e88ed471137b9b1af3c741ff46ca1c527d2264324"
+    },
+    "assets/catalog/media/skins/bikera.webp": {
+      "bytes": 145680,
+      "sha256": "85eda2a6e565762e0e96c66427f58d7347d32f8cca1652b16ad077345280e6d6"
+    },
+    "assets/catalog/media/cars/VAZ 2101.webp": {
+      "bytes": 65828,
+      "sha256": "2c8073c9aa77a56a58dc19ccdbcc9523e14a28593c6d0def1ac392175597481d"
+    },
+    "assets/catalog/media/cars/ASTON MARTIN DB11.webp": {
+      "bytes": 157728,
+      "sha256": "b564d33171de9b0516c2319a8aa9edff426db3b7f9da82fd47cbf6d935c143d5"
+    },
+    "assets/catalog/media/cars/Mercedes-Benz E420 W210.webp": {
+      "bytes": 43324,
+      "sha256": "a14037d59c6f6e860222200695e217615f06be04c13599352734995ee7568867"
+    },
+    "assets/catalog/media/cars/McLAREN 600LT.webp": {
+      "bytes": 249712,
+      "sha256": "4659820df8b618234255d78fccce95ad93b35de4bdc2520cc07b072a77693055"
+    },
+    "assets/catalog/media/cars/VAZ 2114.webp": {
+      "bytes": 46262,
+      "sha256": "f6940bc7d5521374925d693c9d688f0481426ac0bc9b5570b9caf42583c17856"
+    },
+    "assets/catalog/media/cars/BMW M5 F90.webp": {
+      "bytes": 53902,
+      "sha256": "2f204351c53e14a9e6ba4c47bdf179cec305f58a8b53c25cdccb3699f0885800"
+    },
+    "assets/catalog/media/cars/Mazda RX-7.webp": {
+      "bytes": 45988,
+      "sha256": "bb7d7919ada4dfe80883d0a8b593e2a771f0f807cfbcc86b1301f76a1fe7bead"
+    },
+    "assets/catalog/media/cars/GAZ Volga 2410.webp": {
+      "bytes": 40406,
+      "sha256": "630bf5c021a28807202f188c4f8baa36067cc4ed5bbd03b3f498e2d5a0a7e736"
+    },
+    "assets/catalog/media/cars/BMW Z4 M40i.webp": {
+      "bytes": 40846,
+      "sha256": "6b79440317f77697aaa7ae0cab860dd53ab88508bd6feb7c67343dcaaffc9629"
+    },
+    "assets/catalog/media/cars/Range Rover SVR.webp": {
+      "bytes": 242830,
+      "sha256": "9051098a1b0ab3f00188a6c38e3b1796a67f5d4f8b9f5b938f715aa9258c7ec8"
+    },
+    "assets/catalog/media/cars/Volkswagen Golf GTI 2.webp": {
+      "bytes": 54676,
+      "sha256": "67028d5bda83b2927091cecb904346745a0e11610a4bdd90a281f3fbd9727140"
+    },
+    "assets/catalog/media/cars/Nissan GT-R R35.webp": {
+      "bytes": 46098,
+      "sha256": "7c4112f1dca3a6b4ca3a1da862b9c1646961f365ee8909f38b607407e6c2d9da"
+    },
+    "assets/catalog/media/cars/DODGE DEMON SRT.webp": {
+      "bytes": 49880,
+      "sha256": "05cfae29864d5dbdc65abfe13e3242592e1209b14c3cdfe24374ff5712be4a8a"
+    },
+    "assets/catalog/media/cars/CADILLAC ESCALADE.webp": {
+      "bytes": 249450,
+      "sha256": "c6283c864577f1966f8dd6dba9997068cd6b89efb053ad44ecfa941d23c53d1e"
+    },
+    "assets/catalog/media/cars/Volkswagen Polo.webp": {
+      "bytes": 45480,
+      "sha256": "4c27e39aa087aa58ec05da5566905b67afbe43ceec1be129c92949f9fb958bfa"
+    },
+    "assets/catalog/media/cars/BMW M3 E46.webp": {
+      "bytes": 286916,
+      "sha256": "0c80383f7e23fc5e664b480dc8215e752b0dcbd5cb1e731a45869a25ad113395"
+    },
+    "assets/catalog/media/cars/BMW M3 E30.webp": {
+      "bytes": 229356,
+      "sha256": "7a2d5ffc6d263e28a3ffd2cc3466fcc14fd465eb577dfa90a96092217ab17792"
+    },
+    "assets/catalog/media/cars/VOLVO 242DL.webp": {
+      "bytes": 58596,
+      "sha256": "25ee1dba7e6d75cb938dc59b5e84237e2b94d197c2c2b7413a107137eaf1d0b8"
+    },
+    "assets/catalog/media/cars/MAZDA SEDAN 3.webp": {
+      "bytes": 44206,
+      "sha256": "4bd5cefcbc278283fffbb2ce1105f03c53dfe39aa7565cad4166b804aaa533cb"
+    },
+    "assets/catalog/media/cars/FERRARI 488 GTB.webp": {
+      "bytes": 239766,
+      "sha256": "f684d6c8776a24f0cf7aa9e8b05158ff5558efd45640a5014734e3eeb9521b61"
+    },
+    "assets/catalog/media/cars/VAZ 1111.webp": {
+      "bytes": 48066,
+      "sha256": "b46e32c59cd00ca3700d9717ba9a247720baa770433afa6667dead422ec32528"
+    },
+    "assets/catalog/media/cars/Mercedes-Benz A45 AMG.webp": {
+      "bytes": 38622,
+      "sha256": "8cc627b273ca27931cadcda277832315fc57ee9ee30eccfe59c28c2c712d34f4"
+    }
+  },
+  "dialogs": {
+    "count": 43,
+    "resolved": [
+      {
+        "id": 29,
+        "symbol": "DIALOG_HELPADM"
+      },
+      {
+        "id": 30,
+        "symbol": "DIALOG_CMD_ADM"
+      },
+      {
+        "id": 69,
+        "symbol": "DIALOG_HELP"
+      },
+      {
+        "id": 70,
+        "symbol": "DIALOG_HELP_SECTION"
+      },
+      {
+        "id": 365,
+        "symbol": "DIALOG_SERVICES_HOME"
+      },
+      {
+        "id": 366,
+        "symbol": "DIALOG_SERVICES_ROLES"
+      },
+      {
+        "id": 367,
+        "symbol": "DIALOG_SERVICES_HELPER"
+      },
+      {
+        "id": 368,
+        "symbol": "DIALOG_SERVICES_SKILLS"
+      },
+      {
+        "id": 369,
+        "symbol": "DIALOG_TOOLS_LIST"
+      },
+      {
+        "id": 370,
+        "symbol": "DIALOG_TOOLS_INFO"
+      },
+      {
+        "id": 371,
+        "symbol": "DIALOG_TOOLS_BUY"
+      },
+      {
+        "id": 372,
+        "symbol": "DIALOG_TOOLS_STYLE"
+      },
+      {
+        "id": 373,
+        "symbol": "DIALOG_TOOLS_LAYOUT"
+      },
+      {
+        "id": 374,
+        "symbol": "DIALOG_TOOLS_REMODEL"
+      },
+      {
+        "id": 375,
+        "symbol": "DIALOG_CAREER_SHOP"
+      },
+      {
+        "id": 376,
+        "symbol": "DIALOG_CAREER_BUY"
+      },
+      {
+        "id": 377,
+        "symbol": "DIALOG_CAREER_BACK"
+      },
+      {
+        "id": 378,
+        "symbol": "DIALOG_CAREER_GUIDE"
+      },
+      {
+        "id": 379,
+        "symbol": "DIALOG_CAREER_HELPBACK"
+      },
+      {
+        "id": 380,
+        "symbol": "DIALOG_CAREER_TAG"
+      },
+      {
+        "id": 381,
+        "symbol": "DIALOG_CAREER_EXTRA"
+      },
+      {
+        "id": 382,
+        "symbol": "DIALOG_CAREER_BRIEF"
+      },
+      {
+        "id": 383,
+        "symbol": "DIALOG_CAREER_GIFT"
+      },
+      {
+        "id": 384,
+        "symbol": "DIALOG_CAREER_CORE"
+      },
+      {
+        "id": 29910,
+        "symbol": "RRP_DIALOG_JOBS"
+      },
+      {
+        "id": 29911,
+        "symbol": "RRP_DIALOG_ELECTRIC"
+      },
+      {
+        "id": 29912,
+        "symbol": "RRP_DIALOG_WIRES"
+      },
+      {
+        "id": 29913,
+        "symbol": "RRP_DIALOG_DRAGY"
+      },
+      {
+        "id": 29914,
+        "symbol": "RRP_DIALOG_JOB_INFO"
+      },
+      {
+        "id": 29915,
+        "symbol": "RRP_DIALOG_CALL_KIND"
+      },
+      {
+        "id": 29916,
+        "symbol": "RRP_DIALOG_CALL_NOTE"
+      },
+      {
+        "id": 29917,
+        "symbol": "RRP_DIALOG_CALL_LIST"
+      },
+      {
+        "id": 29918,
+        "symbol": "RRP_DIALOG_STAFF_INFO"
+      },
+      {
+        "id": 29919,
+        "symbol": "RRP_DIALOG_PUBLIC_INFO"
+      },
+      {
+        "id": 29920,
+        "symbol": "RRPV2_DIALOG_MEDCARD"
+      },
+      {
+        "id": 29921,
+        "symbol": "RRPV2_DIALOG_INFO"
+      },
+      {
+        "id": 30400,
+        "symbol": "SA_DIALOG_HELP"
+      },
+      {
+        "id": 30401,
+        "symbol": "SA_DIALOG_DETAIL"
+      },
+      {
+        "id": 30402,
+        "symbol": "SA_DIALOG_RANKS"
+      },
+      {
+        "id": 30403,
+        "symbol": "SA_DIALOG_RANK_BUY"
+      },
+      {
+        "id": 30404,
+        "symbol": "SA_DIALOG_PACKS"
+      },
+      {
+        "id": 30405,
+        "symbol": "SA_DIALOG_PACK_BUY"
+      },
+      {
+        "id": 30406,
+        "symbol": "SA_DIALOG_INFO"
+      }
+    ],
+    "readOnlyAcknowledgement": [
+      {
+        "id": 29918,
+        "symbol": "RRP_DIALOG_STAFF_INFO"
+      },
+      {
+        "id": 29921,
+        "symbol": "RRPV2_DIALOG_INFO"
+      }
+    ],
+    "unknownIDs": [],
+    "limits": "Declarations resolved from main literal enum and four known module declarations. Name/ID equality alone does not establish exact callback route, style, text, permissions or line/item semantics."
+  },
+  "GUIRegistry": {
+    "server": {
+      "path": "work/resource-import-20261207/shop-restore/purchase-review/final-services-server/pawno/include/brgui.inc",
+      "bytes": 4700,
+      "sha256": "6aeae34051b952659329a61ca45a3ec334bbe35c1773296634b6e80189ff2b74"
+    },
+    "clientRegistry": {
+      "path": "work/project-study-20261209/study/ui/gui-registry-provenance.json",
+      "bytes": 3401,
+      "sha256": "61828afa5ad5618e996b57fdcd8125178767950ef8564d7e34c052ebea73f76c"
+    },
+    "registeredIDs": [
+      0,
+      1,
+      2,
+      3,
+      22,
+      25,
+      27,
+      28
+    ],
+    "serverDefines": {
+      "UI_ID_HUD": 0,
+      "UI_ID_SELECTSERVER": 1,
+      "UI_ID_HUD_MENU": 2,
+      "UI_ID_SPAWN": 3,
+      "UI_ID_DONATE": 22,
+      "UI_ID_PLAYERS_LIST": 25,
+      "UI_ID_RADIAL_CAR": 27,
+      "UI_ID_BLACKPASS": 35,
+      "UI_ID_TUNING": 28
+    },
+    "narrowDirectCallSites": [
+      {
+        "path": "pawno/include/brspawn.inc",
+        "line": 119,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_SPAWN",
+        "id": 3
+      },
+      {
+        "path": "pawno/include/brspawn.inc",
+        "line": 120,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_SPAWN",
+        "id": 3
+      },
+      {
+        "path": "pawno/include/brspawn.inc",
+        "line": 126,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_HUD",
+        "id": 0
+      },
+      {
+        "path": "pawno/include/brspawn.inc",
+        "line": 142,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_SPAWN",
+        "id": 3
+      },
+      {
+        "path": "pawno/include/brspawn.inc",
+        "line": 143,
+        "function": "BR_DestroyGui",
+        "symbol": "UI_ID_SPAWN",
+        "id": 3
+      },
+      {
+        "path": "pawno/include/brspawn.inc",
+        "line": 151,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_HUD",
+        "id": 0
+      },
+      {
+        "path": "pawno/include/brspawn.inc",
+        "line": 161,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_SPAWN",
+        "id": 3
+      },
+      {
+        "path": "pawno/include/brspawn.inc",
+        "line": 250,
+        "function": "BR_DestroyGui",
+        "symbol": "UI_ID_SPAWN",
+        "id": 3
+      },
+      {
+        "path": "pawno/include/brplayerslist.inc",
+        "line": 40,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_PLAYERS_LIST",
+        "id": 25
+      },
+      {
+        "path": "pawno/include/brdonate.inc",
+        "line": 269,
+        "function": "BR_DestroyGui",
+        "symbol": "UI_ID_DONATE",
+        "id": 22
+      },
+      {
+        "path": "pawno/include/brdonate.inc",
+        "line": 301,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_DONATE",
+        "id": 22
+      },
+      {
+        "path": "pawno/include/brdonate.inc",
+        "line": 430,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_DONATE",
+        "id": 22
+      },
+      {
+        "path": "pawno/include/brdonate.inc",
+        "line": 444,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_DONATE",
+        "id": 22
+      },
+      {
+        "path": "pawno/include/brdonate.inc",
+        "line": 847,
+        "function": "BR_DestroyGui",
+        "symbol": "UI_ID_DONATE",
+        "id": 22
+      },
+      {
+        "path": "pawno/include/brdonate.inc",
+        "line": 948,
+        "function": "BR_DestroyGui",
+        "symbol": "UI_ID_DONATE",
+        "id": 22
+      },
+      {
+        "path": "pawno/include/brdonate.inc",
+        "line": 1428,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_DONATE",
+        "id": 22
+      },
+      {
+        "path": "pawno/include/brdonate.inc",
+        "line": 1449,
+        "function": "BR_DestroyGui",
+        "symbol": "UI_ID_DONATE",
+        "id": 22
+      },
+      {
+        "path": "pawno/include/brdonate.inc",
+        "line": 1455,
+        "function": "BR_DestroyGui",
+        "symbol": "UI_ID_DONATE",
+        "id": 22
+      },
+      {
+        "path": "pawno/include/brblackpass.inc",
+        "line": 603,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_DONATE",
+        "id": 22
+      },
+      {
+        "path": "pawno/include/brblackpass.inc",
+        "line": 678,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_DONATE",
+        "id": 22
+      },
+      {
+        "path": "pawno/include/brblackpass.inc",
+        "line": 710,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_DONATE",
+        "id": 22
+      },
+      {
+        "path": "pawno/include/brblackpass.inc",
+        "line": 758,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_DONATE",
+        "id": 22
+      },
+      {
+        "path": "pawno/include/brblackpass.inc",
+        "line": 1214,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_DONATE",
+        "id": 22
+      },
+      {
+        "path": "pawno/include/brradialcar.inc",
+        "line": 62,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_RADIAL_CAR",
+        "id": 27
+      },
+      {
+        "path": "pawno/include/brradialcar.inc",
+        "line": 86,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_RADIAL_CAR",
+        "id": 27
+      },
+      {
+        "path": "pawno/include/brradialcar.inc",
+        "line": 110,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_RADIAL_CAR",
+        "id": 27
+      },
+      {
+        "path": "pawno/include/brradialcar.inc",
+        "line": 111,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_RADIAL_CAR",
+        "id": 27
+      },
+      {
+        "path": "pawno/include/brradialcar.inc",
+        "line": 141,
+        "function": "BR_DestroyGui",
+        "symbol": "UI_ID_RADIAL_CAR",
+        "id": 27
+      },
+      {
+        "path": "pawno/include/brradialcar.inc",
+        "line": 148,
+        "function": "BR_DestroyGui",
+        "symbol": "UI_ID_RADIAL_CAR",
+        "id": 27
+      },
+      {
+        "path": "pawno/include/brtuning.inc",
+        "line": 640,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_TUNING",
+        "id": 28
+      },
+      {
+        "path": "pawno/include/brtuning.inc",
+        "line": 795,
+        "function": "BR_SendGui",
+        "symbol": "UI_ID_TUNING",
+        "id": 28
+      },
+      {
+        "path": "pawno/include/brtuning.inc",
+        "line": 1107,
+        "function": "BR_DestroyGui",
+        "symbol": "UI_ID_TUNING",
+        "id": 28
+      }
+    ],
+    "unsupportedDirectCallSites": [],
+    "unusedDefinedIDs": [
+      35
+    ],
+    "limits": "Only direct constant call sites in main and six explicitly included mobile GUI modules. Dynamic wrappers/indirect calls and full payload schemas not established. UI35 definition alone is not evidence that current BlackPass requests UI35."
+  },
+  "status": "passed_bounded_static_contracts",
+  "limits": [
+    "No full compiler preprocessor/include closure proof; 195 frozen source hashes verified only.",
+    "No network, FTP, SQL, live purchases, Game, Android, native or AMX execution.",
+    "No complete RPC schema validation and no enforcement/permission proof from static data equality.",
+    "No files outside this review directory modified. Selected APK entries rehashed; full APK body hash inherited."
+  ]
+}

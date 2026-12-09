@@ -1,0 +1,1084 @@
+{
+  "schema": "rrp-native-queue-slack-invariant-probe-v1",
+  "createdUTC": "2026-12-09T01:41:44.691412+00:00",
+  "status": "passed",
+  "GLDriverOrAndroidGameExecuted": false,
+  "actualOSSemaphoresOrThreadsCreated": false,
+  "wholeProgramSingleProducerInvariantProven": false,
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "actualConstructors": [
+        {
+          "lowSpecFixture": false,
+          "state": {
+            "bufferBase": 51380224,
+            "bufferEnd": 52428800,
+            "capacity": 1048576,
+            "published": 51380224,
+            "pending": 51380224,
+            "read": 51380224,
+            "flushFlag": 0,
+            "threadMode": 1,
+            "mutexMode": 1
+          },
+          "stubs": [
+            {
+              "stub": "_Z14OS_MutexCreatePKc",
+              "returned": 42991616
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 0
+            },
+            {
+              "stub": "malloc",
+              "bytes": 1048576,
+              "returned": 51380224
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 0
+            }
+          ]
+        },
+        {
+          "lowSpecFixture": true,
+          "state": {
+            "bufferBase": 51380224,
+            "bufferEnd": 51904512,
+            "capacity": 524288,
+            "published": 51380224,
+            "pending": 51380224,
+            "read": 51380224,
+            "flushFlag": 0,
+            "threadMode": 1,
+            "mutexMode": 1
+          },
+          "stubs": [
+            {
+              "stub": "_Z14OS_MutexCreatePKc",
+              "returned": 42991616
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 1
+            },
+            {
+              "stub": "malloc",
+              "bytes": 524288,
+              "returned": 51380224
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 1
+            }
+          ]
+        }
+      ],
+      "UploadBoundaryCases": [
+        {
+          "capacity": 524288,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 8,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 1,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 16,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 1,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 953,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 1,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 954,
+          "expectedCopyCondition": false,
+          "observedQueueCopied": false,
+          "flushBoundaryCalls": 2,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 957,
+          "expectedCopyCondition": false,
+          "observedQueueCopied": false,
+          "flushBoundaryCalls": 2,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 958,
+          "expectedCopyCondition": false,
+          "observedQueueCopied": false,
+          "flushBoundaryCalls": 2,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 1024,
+          "expectedCopyCondition": false,
+          "observedQueueCopied": false,
+          "flushBoundaryCalls": 2,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 8,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 16,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 953,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 954,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 957,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 958,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 1024,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 524288,
+          "sizeFromActualGetMipSize": 8,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 524288,
+          "sizeFromActualGetMipSize": 16,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 524288,
+          "sizeFromActualGetMipSize": 953,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 524288,
+          "sizeFromActualGetMipSize": 954,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 524288,
+          "sizeFromActualGetMipSize": 957,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 524288,
+          "sizeFromActualGetMipSize": 958,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 524288,
+          "sizeFromActualGetMipSize": 1024,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 8,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 1,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 16,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 1,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 953,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 1,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 954,
+          "expectedCopyCondition": false,
+          "observedQueueCopied": false,
+          "flushBoundaryCalls": 2,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 957,
+          "expectedCopyCondition": false,
+          "observedQueueCopied": false,
+          "flushBoundaryCalls": 2,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 958,
+          "expectedCopyCondition": false,
+          "observedQueueCopied": false,
+          "flushBoundaryCalls": 2,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 1024,
+          "expectedCopyCondition": false,
+          "observedQueueCopied": false,
+          "flushBoundaryCalls": 2,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 8,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 16,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 953,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 954,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 957,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 958,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 1024,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1048576,
+          "sizeFromActualGetMipSize": 8,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1048576,
+          "sizeFromActualGetMipSize": 16,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1048576,
+          "sizeFromActualGetMipSize": 953,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1048576,
+          "sizeFromActualGetMipSize": 954,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1048576,
+          "sizeFromActualGetMipSize": 957,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1048576,
+          "sizeFromActualGetMipSize": 958,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1048576,
+          "sizeFromActualGetMipSize": 1024,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        }
+      ],
+      "flushAck": {
+        "fixture": "Explicit non-paused/non-killed state and modeled semaphore handles. Already-drained published/read/pending at base+128, actual mode1 Flush to wait boundary, then one actual GraphicsThread empty-drain flush iteration to post boundary.",
+        "wait": [
+          {
+            "stub": "_Z16OS_SemaphoreWaitPv",
+            "semaphore": 42991872,
+            "stateAtWait": {
+              "bufferBase": 51380224,
+              "bufferEnd": 52428800,
+              "capacity": 1048576,
+              "published": 51380352,
+              "pending": 51380352,
+              "read": 51380352,
+              "flushFlag": 1,
+              "threadMode": 1,
+              "mutexMode": 1
+            }
+          }
+        ],
+        "ack": [
+          {
+            "stub": "_Z20OS_ThreadMakeCurrentv"
+          },
+          {
+            "stub": "_Z17OS_ThreadSetValuePv"
+          },
+          {
+            "stub": "_Z14OS_MutexObtainPv"
+          },
+          {
+            "stub": "_Z15OS_MutexReleasePv"
+          },
+          {
+            "stub": "_Z14OS_MutexObtainPv"
+          },
+          {
+            "stub": "_Z15OS_MutexReleasePv"
+          },
+          {
+            "stub": "_ZN13RQIndexBuffer7SetSafeEv"
+          },
+          {
+            "stub": "_ZN14RQVertexBuffer7SetSafeEv"
+          },
+          {
+            "stub": "_Z14OS_MutexObtainPv"
+          },
+          {
+            "stub": "_Z15OS_MutexReleasePv"
+          },
+          {
+            "stub": "_Z16OS_SemaphorePostPv",
+            "semaphore": 42991872,
+            "stateBeforePost": {
+              "bufferBase": 51380224,
+              "bufferEnd": 52428800,
+              "capacity": 1048576,
+              "published": 51380224,
+              "pending": 51380224,
+              "read": 51380224,
+              "flushFlag": 0,
+              "threadMode": 1,
+              "mutexMode": 1
+            }
+          }
+        ],
+        "sameSemaphoreWaitAndPost": true,
+        "resetBeforePost": true,
+        "actualConcurrentSchedulingExecuted": false
+      }
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "actualConstructors": [
+        {
+          "lowSpecFixture": false,
+          "state": {
+            "bufferBase": 51380224,
+            "bufferEnd": 52428800,
+            "capacity": 1048576,
+            "published": 51380224,
+            "pending": 51380224,
+            "read": 51380224,
+            "flushFlag": 0,
+            "threadMode": 1,
+            "mutexMode": 1
+          },
+          "stubs": [
+            {
+              "stub": "_Z14OS_MutexCreatePKc",
+              "returned": 42991616
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 0
+            },
+            {
+              "stub": "malloc",
+              "bytes": 1048576,
+              "returned": 51380224
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 0
+            }
+          ]
+        },
+        {
+          "lowSpecFixture": true,
+          "state": {
+            "bufferBase": 51380224,
+            "bufferEnd": 51904512,
+            "capacity": 524288,
+            "published": 51380224,
+            "pending": 51380224,
+            "read": 51380224,
+            "flushFlag": 0,
+            "threadMode": 1,
+            "mutexMode": 1
+          },
+          "stubs": [
+            {
+              "stub": "_Z14OS_MutexCreatePKc",
+              "returned": 42991616
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 1
+            },
+            {
+              "stub": "malloc",
+              "bytes": 524288,
+              "returned": 51380224
+            },
+            {
+              "stub": "_Z15IsLowSpecDevicev",
+              "returned": 1
+            }
+          ]
+        }
+      ],
+      "UploadBoundaryCases": [
+        {
+          "capacity": 524288,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 8,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 1,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 16,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 1,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 953,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 1,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 954,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 1,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 957,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 1,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 958,
+          "expectedCopyCondition": false,
+          "observedQueueCopied": false,
+          "flushBoundaryCalls": 2,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 1024,
+          "expectedCopyCondition": false,
+          "observedQueueCopied": false,
+          "flushBoundaryCalls": 2,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 8,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 16,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 953,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 954,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 957,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 958,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 1024,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 524288,
+          "sizeFromActualGetMipSize": 8,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 524288,
+          "sizeFromActualGetMipSize": 16,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 524288,
+          "sizeFromActualGetMipSize": 953,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 524288,
+          "sizeFromActualGetMipSize": 954,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 524288,
+          "sizeFromActualGetMipSize": 957,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 524288,
+          "sizeFromActualGetMipSize": 958,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 524288,
+          "startSlack": 524288,
+          "sizeFromActualGetMipSize": 1024,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 8,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 1,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 16,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 1,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 953,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 1,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 954,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 1,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 957,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 1,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 958,
+          "expectedCopyCondition": false,
+          "observedQueueCopied": false,
+          "flushBoundaryCalls": 2,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1024,
+          "sizeFromActualGetMipSize": 1024,
+          "expectedCopyCondition": false,
+          "observedQueueCopied": false,
+          "flushBoundaryCalls": 2,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 8,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 16,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 953,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 954,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 957,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 958,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 4096,
+          "sizeFromActualGetMipSize": 1024,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1048576,
+          "sizeFromActualGetMipSize": 8,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1048576,
+          "sizeFromActualGetMipSize": 16,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1048576,
+          "sizeFromActualGetMipSize": 953,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1048576,
+          "sizeFromActualGetMipSize": 954,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1048576,
+          "sizeFromActualGetMipSize": 957,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1048576,
+          "sizeFromActualGetMipSize": 958,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        },
+        {
+          "capacity": 1048576,
+          "startSlack": 1048576,
+          "sizeFromActualGetMipSize": 1024,
+          "expectedCopyCondition": true,
+          "observedQueueCopied": true,
+          "flushBoundaryCalls": 0,
+          "preCall1024SlackInvariant": true
+        }
+      ],
+      "flushAck": {
+        "fixture": "Explicit non-paused/non-killed state and modeled semaphore handles. Already-drained published/read/pending at base+128, actual mode1 Flush to wait boundary, then one actual GraphicsThread empty-drain flush iteration to post boundary.",
+        "wait": [
+          {
+            "stub": "_Z16OS_SemaphoreWaitPv",
+            "semaphore": 42991872,
+            "stateAtWait": {
+              "bufferBase": 51380224,
+              "bufferEnd": 52428800,
+              "capacity": 1048576,
+              "published": 51380352,
+              "pending": 51380352,
+              "read": 51380352,
+              "flushFlag": 1,
+              "threadMode": 1,
+              "mutexMode": 1
+            }
+          }
+        ],
+        "ack": [
+          {
+            "stub": "_Z20OS_ThreadMakeCurrentv"
+          },
+          {
+            "stub": "_Z17OS_ThreadSetValuePv"
+          },
+          {
+            "stub": "_Z14OS_MutexObtainPv"
+          },
+          {
+            "stub": "_Z15OS_MutexReleasePv"
+          },
+          {
+            "stub": "_Z14OS_MutexObtainPv"
+          },
+          {
+            "stub": "_Z15OS_MutexReleasePv"
+          },
+          {
+            "stub": "_ZN13RQIndexBuffer7SetSafeEv"
+          },
+          {
+            "stub": "_ZN14RQVertexBuffer7SetSafeEv"
+          },
+          {
+            "stub": "_Z14OS_MutexObtainPv"
+          },
+          {
+            "stub": "_Z15OS_MutexReleasePv"
+          },
+          {
+            "stub": "_Z16OS_SemaphorePostPv",
+            "semaphore": 42991872,
+            "stateBeforePost": {
+              "bufferBase": 51380224,
+              "bufferEnd": 52428800,
+              "capacity": 1048576,
+              "published": 51380224,
+              "pending": 51380224,
+              "read": 51380224,
+              "flushFlag": 0,
+              "threadMode": 1,
+              "mutexMode": 1
+            }
+          }
+        ],
+        "sameSemaphoreWaitAndPost": true,
+        "resetBeforePost": true,
+        "actualConcurrentSchedulingExecuted": false
+      }
+    }
+  },
+  "inference": {
+    "UploadCopyOverheadARM64": 71,
+    "UploadCopyOverheadARM32": 67,
+    "postPublicationFlushMarginBothABIs": 1024,
+    "minimumBCPayloadSizes": [
+      8,
+      16
+    ],
+    "minimumBCTailFitsIf1024SlackInvariantHolds": true,
+    "forcedTinyCapacityAliasFixtureViolatesThisInvariant": true,
+    "conclusion": "The prior forced-pointer minimum-tail alias fixture is not evidence that a compliant normal single-producer queue takes this branch for 8/16-byte tails. Actual whole-program threading/pointer integrity remains outside this finite proof."
+  },
+  "limits": [
+    "Actual constructor, UploadMip/GetMipSize, mode1 Flush and one empty-drain GraphicsThread reset/ack iteration execute unchanged instructions.",
+    "Allocators, mutex/thread context, semaphore wait/post and unrelated buffer safe markers are recorded finite stubs; no actual concurrency or GL context exists.",
+    "Boundary fixtures use explicit near-end positions and luminance descriptors to vary actual mip byte count; they do not activate texture assets or establish runtime texture budgets.",
+    "OS semaphore errors, unsolicited external writers, unexamined queue producers and modified hook ordering are not modeled."
+  ],
+  "dependencies": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/probe_queue_invariant.py",
+      "sha256": "2335d5b036ca06d7ebd8a476a908ef7062e345b5404ea85393446f5def50d5b9"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/probe_chain.py",
+      "sha256": "ad7600f4c3b5cd357576afcaa91ec5d78dccb21f46658577e136721598bff397"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-upload-chain/queue-lifecycle-static-v2.json",
+      "sha256": "36016dbde0f23e28d53cb7955f8094cfbefec150ce9af4a2f633e86e5742f44a"
+    }
+  ]
+}

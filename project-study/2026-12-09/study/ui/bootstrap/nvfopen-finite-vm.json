@@ -1,0 +1,1977 @@
+{
+  "schema": "rrp-nvfopen-finite-vm-v1",
+  "createdUTC": "2026-12-09T01:34:08.139537+00:00",
+  "ABI": "arm64-v8a",
+  "MP_SHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+  "symbol": "_Z7NvFOpenPKcS0_ii",
+  "actualAndroidGameExecuted": false,
+  "hostNativeGameLoaded": false,
+  "hooksInstalled": false,
+  "guestFilesystemAccess": false,
+  "scope": "Exact original NvFOpen instructions; string/libc/format/file/decrypt helpers stubbed. Last case controls FindGameFile output, not its real directory scan.",
+  "testCount": 17,
+  "cases": [
+    {
+      "case": {
+        "label": "redirect DATA\\GTA.DAT",
+        "input": "DATA\\GTA.DAT",
+        "expectedOpens": [
+          "/fixture/RMLT/SAMP/gta.dat"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/SAMP/gta.dat",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": "",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": "",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 414,
+      "mappedBytes": 147456,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd2ac",
+        "0x1dd350",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "redirect data/gta.dat",
+        "input": "data/gta.dat",
+        "expectedOpens": [
+          "/fixture/RMLT/SAMP/gta.dat"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/SAMP/gta.dat",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": "",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": "",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "data/gta.dat",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "data/gta.dat",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "data/gta.dat",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "data/gta.dat",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "data/gta.dat",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "data/gta.dat",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "data/gta.dat",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "data/gta.dat",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "data/gta.dat",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/gta.dat",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/gta.dat",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/gta.dat",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/gta.dat",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/gta.dat",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "data/gta.dat",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 412,
+      "mappedBytes": 147456,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd2ac",
+        "0x1dd350",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "redirect DaTa/gta.dat",
+        "input": "DaTa/gta.dat",
+        "expectedOpens": [
+          "/fixture/RMLT/SAMP/gta.dat"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/SAMP/gta.dat",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": "",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": "",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "DaTa/gta.dat",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "DaTa/gta.dat",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "DaTa/gta.dat",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "DaTa/gta.dat",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "DaTa/gta.dat",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "DaTa/gta.dat",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DaTa/gta.dat",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DaTa/gta.dat",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "DaTa/gta.dat",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "DaTa/gta.dat",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DaTa/gta.dat",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DaTa/gta.dat",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "DaTa/gta.dat",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "DaTa/gta.dat",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "DaTa/gta.dat",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 412,
+      "mappedBytes": 147456,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd2ac",
+        "0x1dd350",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "redirect DATA\\PEDS.IDE",
+        "input": "DATA\\PEDS.IDE",
+        "expectedOpens": [
+          "/fixture/RMLT/SAMP/peds.ide"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/SAMP/peds.ide",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": "E",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": "E",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "DATA/PEDS.IDE",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "DATA/PEDS.IDE",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "DATA/PEDS.IDE",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "DATA/PEDS.IDE",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "DATA/PEDS.IDE",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "DATA/PEDS.IDE",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/PEDS.IDE",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/PEDS.IDE",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "DATA/PEDS.IDE",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/PEDS.IDE",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/PEDS.IDE",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/PEDS.IDE",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/PEDS.IDE",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/PEDS.IDE",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "DATA/PEDS.IDE",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 420,
+      "mappedBytes": 147456,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd2ac",
+        "0x1dd350",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "redirect data/peds.ide",
+        "input": "data/peds.ide",
+        "expectedOpens": [
+          "/fixture/RMLT/SAMP/peds.ide"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/SAMP/peds.ide",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": "e",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": "e",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "data/peds.ide",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "data/peds.ide",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "data/peds.ide",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "data/peds.ide",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "data/peds.ide",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "data/peds.ide",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "data/peds.ide",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "data/peds.ide",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "data/peds.ide",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/peds.ide",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/peds.ide",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/peds.ide",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/peds.ide",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/peds.ide",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "data/peds.ide",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 418,
+      "mappedBytes": 147456,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd2ac",
+        "0x1dd350",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "redirect DaTa/peds.ide",
+        "input": "DaTa/peds.ide",
+        "expectedOpens": [
+          "/fixture/RMLT/SAMP/peds.ide"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/SAMP/peds.ide",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": "e",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": "e",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "DaTa/peds.ide",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "DaTa/peds.ide",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "DaTa/peds.ide",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "DaTa/peds.ide",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "DaTa/peds.ide",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "DaTa/peds.ide",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DaTa/peds.ide",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DaTa/peds.ide",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "DaTa/peds.ide",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "DaTa/peds.ide",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DaTa/peds.ide",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DaTa/peds.ide",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "DaTa/peds.ide",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "DaTa/peds.ide",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "DaTa/peds.ide",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 418,
+      "mappedBytes": 147456,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd2ac",
+        "0x1dd350",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "redirect DATA\\VEHICLES.IDE",
+        "input": "DATA\\VEHICLES.IDE",
+        "expectedOpens": [
+          "/fixture/RMLT/SAMP/vehicles.ide"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/SAMP/vehicles.ide",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": "S.IDE",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": "S.IDE",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "DATA/VEHICLES.IDE",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "DATA/VEHICLES.IDE",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "DATA/VEHICLES.IDE",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "DATA/VEHICLES.IDE",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "DATA/VEHICLES.IDE",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "DATA/VEHICLES.IDE",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/VEHICLES.IDE",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/VEHICLES.IDE",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "DATA/VEHICLES.IDE",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/VEHICLES.IDE",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/VEHICLES.IDE",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/VEHICLES.IDE",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/VEHICLES.IDE",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/VEHICLES.IDE",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "DATA/VEHICLES.IDE",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 444,
+      "mappedBytes": 151552,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd2ac",
+        "0x1dd350",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "redirect data/vehicles.ide",
+        "input": "data/vehicles.ide",
+        "expectedOpens": [
+          "/fixture/RMLT/SAMP/vehicles.ide"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/SAMP/vehicles.ide",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": "s.ide",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": "s.ide",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "data/vehicles.ide",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "data/vehicles.ide",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "data/vehicles.ide",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "data/vehicles.ide",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "data/vehicles.ide",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "data/vehicles.ide",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "data/vehicles.ide",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "data/vehicles.ide",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "data/vehicles.ide",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/vehicles.ide",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/vehicles.ide",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/vehicles.ide",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/vehicles.ide",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/vehicles.ide",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "data/vehicles.ide",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 442,
+      "mappedBytes": 151552,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd2ac",
+        "0x1dd350",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "redirect DaTa/vehicles.ide",
+        "input": "DaTa/vehicles.ide",
+        "expectedOpens": [
+          "/fixture/RMLT/SAMP/vehicles.ide"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/SAMP/vehicles.ide",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": "s.ide",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": "s.ide",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "DaTa/vehicles.ide",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "DaTa/vehicles.ide",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "DaTa/vehicles.ide",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "DaTa/vehicles.ide",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "DaTa/vehicles.ide",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "DaTa/vehicles.ide",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DaTa/vehicles.ide",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DaTa/vehicles.ide",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "DaTa/vehicles.ide",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "DaTa/vehicles.ide",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DaTa/vehicles.ide",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DaTa/vehicles.ide",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "DaTa/vehicles.ide",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "DaTa/vehicles.ide",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "DaTa/vehicles.ide",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 442,
+      "mappedBytes": 151552,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd2ac",
+        "0x1dd350",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "unchanged DATA\\DEFAULT.DAT",
+        "input": "DATA\\DEFAULT.DAT",
+        "expectedOpens": [
+          "/fixture/RMLT/DATA/DEFAULT.DAT"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/DATA/DEFAULT.DAT",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": ".DAT",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": ".DAT",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "DATA/DEFAULT.DAT",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "DATA/DEFAULT.DAT",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "DATA/DEFAULT.DAT",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "DATA/DEFAULT.DAT",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "DATA/DEFAULT.DAT",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "DATA/DEFAULT.DAT",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/DEFAULT.DAT",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/DEFAULT.DAT",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "DATA/DEFAULT.DAT",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/DEFAULT.DAT",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/DEFAULT.DAT",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/DEFAULT.DAT",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/DEFAULT.DAT",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/DEFAULT.DAT",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "DATA/DEFAULT.DAT",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 428,
+      "mappedBytes": 147456,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd350",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "unchanged DATA\\DEFAULT.IDE",
+        "input": "DATA\\DEFAULT.IDE",
+        "expectedOpens": [
+          "/fixture/RMLT/DATA/DEFAULT.IDE"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/DATA/DEFAULT.IDE",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": ".IDE",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": ".IDE",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 428,
+      "mappedBytes": 147456,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd350",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "unchanged data/maps/BRWinter.IDE",
+        "input": "data/maps/BRWinter.IDE",
+        "expectedOpens": [
+          "/fixture/RMLT/data/maps/BRWinter.IDE"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/data/maps/BRWinter.IDE",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": "Winter.IDE",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": "Winter.IDE",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "data/maps/BRWinter.IDE",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "data/maps/BRWinter.IDE",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "data/maps/BRWinter.IDE",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "data/maps/BRWinter.IDE",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "data/maps/BRWinter.IDE",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "data/maps/BRWinter.IDE",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "data/maps/BRWinter.IDE",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "data/maps/BRWinter.IDE",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "data/maps/BRWinter.IDE",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/maps/BRWinter.IDE",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/maps/BRWinter.IDE",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/maps/BRWinter.IDE",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/maps/BRWinter.IDE",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/maps/BRWinter.IDE",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "data/maps/BRWinter.IDE",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 462,
+      "mappedBytes": 147456,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd350",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "unchanged data/maps/Unknown.ide",
+        "input": "data/maps/Unknown.ide",
+        "expectedOpens": [
+          "/fixture/RMLT/data/maps/Unknown.ide"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/data/maps/Unknown.ide",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": "known.ide",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": "known.ide",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "data/maps/Unknown.ide",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "data/maps/Unknown.ide",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "data/maps/Unknown.ide",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "data/maps/Unknown.ide",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "data/maps/Unknown.ide",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "data/maps/Unknown.ide",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "data/maps/Unknown.ide",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "data/maps/Unknown.ide",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "data/maps/Unknown.ide",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/maps/Unknown.ide",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/maps/Unknown.ide",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/maps/Unknown.ide",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/maps/Unknown.ide",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "data/maps/Unknown.ide",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "data/maps/Unknown.ide",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 456,
+      "mappedBytes": 147456,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd350",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "controlled lookup after miss",
+        "input": "DATA\\DEFAULT.IDE",
+        "failFirstOpen": true,
+        "resolvedFixture": "/fixture/RMLT/data/default.ide",
+        "expectedOpens": [
+          "/fixture/RMLT/DATA/DEFAULT.IDE",
+          "/fixture/RMLT/data/default.ide"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/DATA/DEFAULT.IDE",
+          "mode": "rb"
+        },
+        {
+          "path": "/fixture/RMLT/data/default.ide",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": ".IDE",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": ".IDE",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "DATA/DEFAULT.IDE",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [
+        {
+          "root": "/fixture/RMLT/",
+          "relative": "DATA/DEFAULT.IDE"
+        }
+      ],
+      "instructionsIncludingStubEntries": 465,
+      "mappedBytes": 151552,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1c6348",
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd350",
+        "0x37d030",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb00",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "known redirect comparison is prefix length",
+        "input": "DATA/GTA.DAT.extra",
+        "expectedOpens": [
+          "/fixture/RMLT/SAMP/gta.dat"
+        ]
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/SAMP/gta.dat",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": ".extra",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": ".extra",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "DATA/GTA.DAT.extra",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "DATA/GTA.DAT.extra",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "DATA/GTA.DAT.extra",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "DATA/GTA.DAT.extra",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "DATA/GTA.DAT.extra",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "DATA/GTA.DAT.extra",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/GTA.DAT.extra",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/GTA.DAT.extra",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "DATA/GTA.DAT.extra",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/GTA.DAT.extra",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/GTA.DAT.extra",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/GTA.DAT.extra",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/GTA.DAT.extra",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/GTA.DAT.extra",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "DATA/GTA.DAT.extra",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 448,
+      "mappedBytes": 147456,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd2ac",
+        "0x1dd350",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0b0",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "controlled redirected file absent",
+        "input": "DATA/GTA.DAT",
+        "failFirstOpen": true,
+        "resolvedFixture": "",
+        "expectedOpens": [
+          "/fixture/RMLT/SAMP/gta.dat"
+        ],
+        "success": false
+      },
+      "observedFopen": [
+        {
+          "path": "/fixture/RMLT/SAMP/gta.dat",
+          "mode": "rb"
+        }
+      ],
+      "caseInsensitiveComparisons": [
+        {
+          "input": "",
+          "literal": "mainV1.scm",
+          "length": 10
+        },
+        {
+          "input": "",
+          "literal": "SCRIPTV1.IMG",
+          "length": 12
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/PEDS.IDE",
+          "length": 13
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/VEHICLES.IDE",
+          "length": 17
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/GTA.DAT",
+          "length": 12
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/HANDLING.CFG",
+          "length": 17
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/HANDLING-COMFORT.CFG",
+          "length": 25
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/HANDLING-DRIFT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/HANDLING-SPORT.CFG",
+          "length": 23
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/HANDLING-PLUS.CFG",
+          "length": 22
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/WEAPON.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/FONTS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/PEDSTATS.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/TIMECYC.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "DATA/POPCYCLE.DAT",
+          "length": 15
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "MINFO.BIN",
+          "length": 9
+        },
+        {
+          "input": "DATA/GTA.DAT",
+          "literal": "CINFO.BIN",
+          "length": 9
+        }
+      ],
+      "controlledFindGameFileCalls": [
+        {
+          "root": "/fixture/RMLT/",
+          "relative": "SAMP/gta.dat"
+        }
+      ],
+      "instructionsIncludingStubEntries": 436,
+      "mappedBytes": 151552,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1c6348",
+        "0x1dd128",
+        "0x1dd1cc",
+        "0x1dd2ac",
+        "0x37d130",
+        "0x37d290",
+        "0x37d2f0",
+        "0x37d750",
+        "0x37dc80",
+        "0x37f0a0",
+        "0x37f0b0",
+        "0x37fb00",
+        "0x37fb10",
+        "0x380ab0"
+      ]
+    },
+    {
+      "case": {
+        "label": "absolute path rejected by replacement",
+        "input": "/fixture/RMLT/data/gta.dat",
+        "expectedOpens": [],
+        "success": false
+      },
+      "observedFopen": [],
+      "caseInsensitiveComparisons": [],
+      "controlledFindGameFileCalls": [],
+      "instructionsIncludingStubEntries": 263,
+      "mappedBytes": 77824,
+      "passed": true,
+      "foreignCallsStubbed": [
+        "0x1dd128",
+        "0x37d030",
+        "0x37d120",
+        "0x37d130",
+        "0x37d2f0"
+      ]
+    }
+  ],
+  "passed": true
+}

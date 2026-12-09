@@ -1,6 +1,6 @@
 {
   "schema": "rrp-cache-study-fact-matrix-v1",
-  "createdUTC": "2026-12-09T01:17:51.417606+00:00",
+  "createdUTC": "2026-12-09T01:26:19.607326+00:00",
   "status": "study-complete-read-only",
   "factsAndLimits": [
     {
@@ -71,12 +71,31 @@
     },
     {
       "id": "model-index",
-      "status": "open-native-load-order-question",
-      "finding": "Manifest contains45IDE; two GTA.DAT profiles differ. Old43IDE registry is a candidate index, not definitive active load order.",
+      "status": "executed-declarative-profile-audit",
+      "finding": "All 45 IDE and 22 IPL payloads match actual APK target hashes: 10267610 bytes. Old 43 IDE registry omits BRWinter and trees_map. Explicit DATA/SAMP declarations contain 17278/17491 unique IDs and 15/14 IDs with different names.",
       "evidence": [
-        "evidence.json"
+        "registry-profiles.json",
+        "inspect_registry_profiles.py"
       ],
-      "limits": "Nativebootstrap, pathcase handling and duplicate registration remain separate proofs."
+      "limits": "Native bootstrap, implicit core preloads, path case handling and duplicate precedence remain separate proofs."
+    },
+    {
+      "id": "model-core-preload",
+      "status": "open-native-load-order-question",
+      "finding": "All 94 selected vehicle/skin names exist in standalone core IDE definitions, but none is declared explicitly by either GTA.DAT profile.",
+      "evidence": [
+        "registry-profiles.json"
+      ],
+      "limits": "Do not add duplicate core declarations blindly: actual native implicit preload path is unproved here."
+    },
+    {
+      "id": "IPL-ID-LOD",
+      "status": "executed-bounded-text-audit",
+      "finding": "No active IPL model ID is absent from explicit IDEs; local text LOD indices are within file arrays. DATA/SAMP have 38/43 IPL name versus IDE name disagreements.",
+      "evidence": [
+        "registry-profiles.json"
+      ],
+      "limits": "Name disagreements are audit witnesses, not asserted defects; native ID/name authority and combined streaming arrays require proof."
     },
     {
       "id": "world-interior",
@@ -181,7 +200,9 @@
         "len(proof) != 13": [
           187
         ],
-        "g23": [],
+        "'cacheGeneration': 23": [
+          227
+        ],
         "Generation23": [
           207
         ]
@@ -281,44 +302,59 @@
   ],
   "artifacts": [
     {
-      "path": "work/engine-morning-20261209/study/cache/RULES.ru.txt",
-      "bytes": 24463,
-      "sha256": "fc34b0b30ced9b3ff75083dc350132ef53f0ec026f691725520bf9e6cf39854f"
+      "path": "work/project-study-20261209/study/cache/RULES.ru.txt",
+      "bytes": 27285,
+      "sha256": "9f575b1f0a33bbebe352c5d6b90321e84d1096bbb1dadb325b6aeda804182fc3"
     },
     {
-      "path": "work/engine-morning-20261209/study/cache/evidence.json",
+      "path": "work/project-study-20261209/study/cache/evidence.json",
       "bytes": 69108,
       "sha256": "880eb98d97c2af7b9a019595c4b4ab403d30485e661dc9e2eca5a3d25712e6b6"
     },
     {
-      "path": "work/engine-morning-20261209/study/cache/native-format-samples.json",
+      "path": "work/project-study-20261209/study/cache/native-format-samples.json",
       "bytes": 3397,
       "sha256": "0a2c572eea71b3ed02ca01340854cf23a368698b2fea9baf3403836100fee8f0"
     },
     {
-      "path": "work/engine-morning-20261209/study/cache/semantic-drift.json",
+      "path": "work/project-study-20261209/study/cache/semantic-drift.json",
       "bytes": 31016,
       "sha256": "6213d4a02707ef3284ad99e044ca932fb57ff6d9b58480280cd73620d0565d27"
     },
     {
-      "path": "work/engine-morning-20261209/study/cache/upstream-sources.json",
+      "path": "work/project-study-20261209/study/cache/registry-profiles.json",
+      "bytes": 141524,
+      "sha256": "b314e02d537d3b917b0df522515244485eeaf2681a311f81bcc95dd575a8e4a2"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/upstream-sources.json",
       "bytes": 4265,
       "sha256": "e9dc4e97c4f7188afc755d2cbf0cb6b2a23616a06f5adb529d6d9df03266b56d"
     },
     {
-      "path": "work/engine-morning-20261209/study/cache/inspect_contract.py",
+      "path": "work/project-study-20261209/study/cache/inspect_contract.py",
       "bytes": 9182,
       "sha256": "0953fec3d7eca722526764545b97c12c62fc772f9b44782130038fb6ae0a54bf"
     },
     {
-      "path": "work/engine-morning-20261209/study/cache/locate_native_samples.py",
+      "path": "work/project-study-20261209/study/cache/locate_native_samples.py",
       "bytes": 2844,
       "sha256": "98346b3bed43d3811ae64b676458ef80fdc16281577550fbf81321edaabbff21"
     },
     {
-      "path": "work/engine-morning-20261209/study/cache/semantic_drift.py",
+      "path": "work/project-study-20261209/study/cache/semantic_drift.py",
       "bytes": 8875,
       "sha256": "694a7fa1786f13226e6e31f7f41ffd622061c3da6ccdd692abf3c99f44ff6f83"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/inspect_registry_profiles.py",
+      "bytes": 10953,
+      "sha256": "c94c686c1bba5bda1bcee8b420c009340a34f1287d63cf97a7469a97548091b0"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/migration-receipt.json",
+      "bytes": 1937,
+      "sha256": "26da3e6b3f0956588d59c3207b7fba5a156074cf321a18fbe44bf9a57ec0c60c"
     }
   ],
   "cacheModified": false,
@@ -328,5 +364,5 @@
   "physicalPhoneInspected": false,
   "largeCacheReconstructed": false,
   "secretsCopied": false,
-  "sealScriptSHA256": "491cf8e5926a9193743a20d1c9406ce96629481d5134c9567d320a5334ce6aa9"
+  "sealScriptSHA256": "ee69d070668cc205462bc3c86a741a73e571c1ce1670670606279f40e6527ae1"
 }

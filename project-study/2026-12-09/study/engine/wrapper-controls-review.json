@@ -1,0 +1,69 @@
+{
+  "schema": "rrp-morning-wrapper-fixed-controls-review-v1",
+  "createdUTC": "2026-12-09T01:37:30.539689+00:00",
+  "status": "passed_with_explicit_pixel_scope_limits",
+  "reportSHA256": "8f1f6a252a39e2ab3460990f92e1553e092e8621ecf7023eb7f7f8045466c74c",
+  "probeScriptSHA256": "93d70957f860281273f71007093fc7e9648271f75b1688b6392fcd7b45f47133",
+  "reviewScriptSHA256": "7a913cb8e3bee991ddbb8c1c2ce9c72e3ed6925684df5ec51579bb2a6c5c2445",
+  "checks": [
+    "arm64-v8a: DXT opaque compressed input identity",
+    "arm64-v8a: DXT onebit-alpha compressed input identity",
+    "arm64-v8a: DXT BC3-opaque compressed input identity",
+    "arm64-v8a: RAW16 opaque endpoint/alpha control",
+    "arm64-v8a: RAW16 onebit-alpha endpoint/alpha control",
+    "arm64-v8a: RAW16 BC3-opaque endpoint/alpha control",
+    "arm64-v8a: DXT-preferred opaque compressed input identity",
+    "arm64-v8a: DXT-preferred onebit-alpha compressed input identity",
+    "arm64-v8a: DXT-preferred BC3-opaque compressed input identity",
+    "armeabi-v7a: DXT opaque compressed input identity",
+    "armeabi-v7a: DXT onebit-alpha compressed input identity",
+    "armeabi-v7a: DXT BC3-opaque compressed input identity",
+    "armeabi-v7a: RAW16 opaque endpoint/alpha control",
+    "armeabi-v7a: RAW16 onebit-alpha endpoint/alpha control",
+    "armeabi-v7a: RAW16 BC3-opaque endpoint/alpha control",
+    "armeabi-v7a: DXT-preferred opaque compressed input identity",
+    "armeabi-v7a: DXT-preferred onebit-alpha compressed input identity",
+    "armeabi-v7a: DXT-preferred BC3-opaque compressed input identity"
+  ],
+  "checkCount": 18,
+  "observations": [
+    {
+      "abi": "arm64-v8a",
+      "case": "standalone BC1A ATC conversion",
+      "outputFormat": "ATC_RGB_AMD",
+      "alphaPreservationQualified": false,
+      "notAClaimAboutActualRQConsumer": true
+    },
+    {
+      "abi": "arm64-v8a",
+      "case": "transparent BC1A raw5551",
+      "alphaBitsAllZero": true,
+      "nonzeroRGBUnderZeroAlpha": true,
+      "RGBBlackNotClaimed": true
+    },
+    {
+      "abi": "armeabi-v7a",
+      "case": "standalone BC1A ATC conversion",
+      "outputFormat": "ATC_RGB_AMD",
+      "alphaPreservationQualified": false,
+      "notAClaimAboutActualRQConsumer": true
+    },
+    {
+      "abi": "armeabi-v7a",
+      "case": "transparent BC1A raw5551",
+      "alphaBitsAllZero": true,
+      "nonzeroRGBUnderZeroAlpha": true,
+      "RGBBlackNotClaimed": true
+    }
+  ],
+  "VMRerun": false,
+  "GLDriverExecuted": false,
+  "pixelQualityGloballyQualified": false,
+  "limits": [
+    "The producer report passed branch/API dispatch assertions, not general texture or alpha correctness.",
+    "Fixed4x4 endpoint controls only; no spatially varying texture oracle or actual hardware decoder.",
+    "ATC source-buffer mutation belongs to this standalone wrapper. Actual queue copies/pointer branches and different consumer converters need separate proof.",
+    "The native RQ consumer can have a different capability priority and converter than this wrapper.",
+    "No Game, phone, real GPU capability detection or runtime hook activation claim."
+  ]
+}

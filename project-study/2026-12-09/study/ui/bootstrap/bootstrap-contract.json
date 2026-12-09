@@ -1,0 +1,1878 @@
+{
+  "schema": "rrp-bootstrap-contract-study-v1",
+  "createdUTC": "2026-12-09T01:41:56.148440+00:00",
+  "artifact": "outputs/RUSSIA-RP-2.4.3.apk",
+  "APKWholeBodyRehashed": false,
+  "nativePayloadSHA256FreshFromActualAPK": {
+    "libGame.so": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+    "libmultiplayer.so": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd"
+  },
+  "staticAnalysisABIs": [
+    "arm64-v8a",
+    "armeabi-v7a"
+  ],
+  "finiteVM_ABI": "arm64-v8a",
+  "ARM32NativePayloadSHA256FreshFromActualAPK": {
+    "libGame.so": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+    "libmultiplayer.so": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907"
+  },
+  "GameExecuted": false,
+  "hooksInstalled": false,
+  "productModified": false,
+  "defaultDat": {
+    "logicalPath": "data/default.dat",
+    "recipeSourceArchive": "work/unified-launch-20261206/cache/downloads/Weik-090aaaf02b2697e8a6945cf4e0a82aa28c459a85d426f7a3a038e0aa8871050b.zip",
+    "member": "Weik/data/default.dat",
+    "bytes": 577,
+    "sha256": "3abbdd89a94c73c93efa95b1657e339ba25f51e84787ff63e5b5c443951fecab",
+    "directives": [
+      {
+        "line": 11,
+        "text": "IDE DATA\\DEFAULT.IDE"
+      },
+      {
+        "line": 12,
+        "text": "IDE DATA\\VEHICLES.IDE"
+      },
+      {
+        "line": 13,
+        "text": "IDE DATA\\PEDS.IDE"
+      },
+      {
+        "line": 29,
+        "text": "COLFILE 0 MODELS\\COLL\\WEAPONS.COL"
+      }
+    ]
+  },
+  "coreIDEPayloadPins": [
+    {
+      "path": "SAMP/peds.ide",
+      "size": 37160,
+      "sha256": "6b2c7ea813bf7d4ff691f695d284c7f7fc2b7575cb6af1ee9d9d99c8935fff0f",
+      "source": "stock",
+      "sourceMember": "Weik/SAMP/peds.ide"
+    },
+    {
+      "path": "SAMP/vehicles.ide",
+      "size": 21192,
+      "sha256": "ad83b34f9669fa06ee8909ad0a2a0f4c1eff1e3d74d25916590e7bb4fdf8d601",
+      "source": "stock",
+      "sourceMember": "Weik/SAMP/vehicles.ide"
+    },
+    {
+      "path": "data/default.ide",
+      "size": 4679,
+      "sha256": "3aea4d74891f77602e1e7e32e3dfd6716fcccf257e87f7ab43c57f64339ff8c2",
+      "source": "stock",
+      "sourceMember": "Weik/data/default.ide"
+    }
+  ],
+  "SAMPgtaDAT": {
+    "bytes": 1533,
+    "sha256": "21f8c1d65e402331febd183433e5a158f33eb950f90e249e464d645f47b4e5bc"
+  },
+  "candidateSequence": [
+    {
+      "stage": 1,
+      "call": "InitialiseGame → CGame::Initialise(\"DATA\\GTA.DAT\")",
+      "authority": "exact-Game-static-call/literal"
+    },
+    {
+      "stage": 2,
+      "call": "CGame::Initialise → LoadLevel(\"DATA\\DEFAULT.DAT\") before LoadLevel(argument)",
+      "authority": "exact-Game-static-ordered-call"
+    },
+    {
+      "stage": 3,
+      "call": "default.dat line IDE DATA\\DEFAULT.IDE stays core; DATA\\VEHICLES.IDE / DATA\\PEDS.IDE redirect to SAMP counterparts",
+      "authority": "actual-target-payload + exact-MP-static + finite-VM with stubs"
+    },
+    {
+      "stage": 4,
+      "call": "DATA\\GTA.DAT redirects to SAMP/gta.dat after default.dat returns",
+      "authority": "exact-Game-static-order + exact-MP-static + finite-VM with stubs"
+    }
+  ],
+  "installEdges": [
+    "MP JNI_OnLoad0x218ec8→InstallSpecialHooks",
+    "InstallSpecialHooks0x1deda4→InjectHooks",
+    "dlsym NvFOpen0x1def50 + shadowhook0x1def68",
+    "OS_FileOpen dlsym0x1dee88 + shadowhook0x1deea0"
+  ],
+  "candidate37IDEProfile": {
+    "condition": "Replacement hook installed successfully, this Game bootstrap reached, root/permissions/required files valid, no competing redirects.",
+    "orderedCoreIDE": [
+      "data/default.ide",
+      "SAMP/vehicles.ide",
+      "SAMP/peds.ide"
+    ],
+    "explicitSAMPIDE": [
+      "data/maps/generic/vegepart.ide",
+      "data/maps/generic/dynamic.ide",
+      "data/maps/generic/dynamic2.ide",
+      "data/maps/generic/multiobj.ide",
+      "data/maps/generic/procobj.ide",
+      "data/maps/leveldes/levelxre.ide",
+      "data/maps/Lutkarino.ide",
+      "data/maps/Mount.ide",
+      "data/maps/Arzamas.ide",
+      "data/maps/Batyrevo.ide",
+      "data/maps/Yjniy.ide",
+      "data/maps/rip1.1.ide",
+      "data/maps/rip1.2.ide",
+      "data/maps/rip1.3.ide",
+      "data/maps/rip1.ide",
+      "data/maps/rip2.ide",
+      "data/maps/rip3.ide",
+      "data/maps/rip4.ide",
+      "data/maps/rip5.ide",
+      "data/maps/rip6.ide",
+      "data/maps/rip7.ide",
+      "data/maps/rip8.ide",
+      "data/maps/rip9.ide",
+      "data/maps/rip10.ide",
+      "data/maps/rip11.ide",
+      "data/maps/trees_map.ide",
+      "data/maps/rip12.ide",
+      "data/maps/rip13.ide",
+      "data/maps/skybox.ide",
+      "data/maps/LOD.ide",
+      "data/maps/Props.ide",
+      "data/maps/SAMP.ide",
+      "data/maps/acsnew.ide",
+      "data/maps/veh_mods/veh_mods.ide"
+    ],
+    "uniqueIDECount": 37,
+    "selected94ExpectedNamesMissing": [],
+    "selected94": [
+      {
+        "modelID": 11,
+        "expected": "vbfycrp",
+        "candidateDeclarations": [
+          {
+            "modelID": 11,
+            "modelName": "VBFYCRP",
+            "TXD": "VBFYCRP",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 13
+          }
+        ]
+      },
+      {
+        "modelID": 29,
+        "expected": "wmydrug",
+        "candidateDeclarations": [
+          {
+            "modelID": 29,
+            "modelName": "WMYDRUG",
+            "TXD": "WMYdrug",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 31
+          }
+        ]
+      },
+      {
+        "modelID": 30,
+        "expected": "hmydrug",
+        "candidateDeclarations": [
+          {
+            "modelID": 30,
+            "modelName": "HMYDRUG",
+            "TXD": "HMYdrug",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 32
+          }
+        ]
+      },
+      {
+        "modelID": 40,
+        "expected": "hfyri",
+        "candidateDeclarations": [
+          {
+            "modelID": 40,
+            "modelName": "HFYRI",
+            "TXD": "HFYRI",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 42
+          }
+        ]
+      },
+      {
+        "modelID": 43,
+        "expected": "hmori",
+        "candidateDeclarations": [
+          {
+            "modelID": 43,
+            "modelName": "HMORI",
+            "TXD": "HMORI",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 45
+          }
+        ]
+      },
+      {
+        "modelID": 60,
+        "expected": "omyst",
+        "candidateDeclarations": [
+          {
+            "modelID": 60,
+            "modelName": "OMYST",
+            "TXD": "OMYST",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 62
+          }
+        ]
+      },
+      {
+        "modelID": 67,
+        "expected": "bmypol2",
+        "candidateDeclarations": [
+          {
+            "modelID": 67,
+            "modelName": "BMYPOL2",
+            "TXD": "BMYpol2",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 69
+          }
+        ]
+      },
+      {
+        "modelID": 85,
+        "expected": "vwfypro",
+        "candidateDeclarations": [
+          {
+            "modelID": 85,
+            "modelName": "VWFYPRO",
+            "TXD": "VWFYPRO",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 86
+          }
+        ]
+      },
+      {
+        "modelID": 101,
+        "expected": "wmyst",
+        "candidateDeclarations": [
+          {
+            "modelID": 101,
+            "modelName": "WMYST",
+            "TXD": "WMYST",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 102
+          }
+        ]
+      },
+      {
+        "modelID": 144,
+        "expected": "bmycg",
+        "candidateDeclarations": [
+          {
+            "modelID": 144,
+            "modelName": "BMYCG",
+            "TXD": "bmycg",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 145
+          }
+        ]
+      },
+      {
+        "modelID": 182,
+        "expected": "vbmocd",
+        "candidateDeclarations": [
+          {
+            "modelID": 182,
+            "modelName": "VBMOCD",
+            "TXD": "VBMOCD",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 183
+          }
+        ]
+      },
+      {
+        "modelID": 185,
+        "expected": "sbmyri",
+        "candidateDeclarations": [
+          {
+            "modelID": 185,
+            "modelName": "SBMYRI",
+            "TXD": "SBMYRI",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 186
+          }
+        ]
+      },
+      {
+        "modelID": 189,
+        "expected": "wmyva",
+        "candidateDeclarations": [
+          {
+            "modelID": 189,
+            "modelName": "WMYVA",
+            "TXD": "WMYVA",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 190
+          }
+        ]
+      },
+      {
+        "modelID": 203,
+        "expected": "omykara",
+        "candidateDeclarations": [
+          {
+            "modelID": 203,
+            "modelName": "OMYKARA",
+            "TXD": "OMYKARA",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 204
+          }
+        ]
+      },
+      {
+        "modelID": 211,
+        "expected": "wfyclot",
+        "candidateDeclarations": [
+          {
+            "modelID": 211,
+            "modelName": "WFYCLOT",
+            "TXD": "WFYCLOT",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 212
+          }
+        ]
+      },
+      {
+        "modelID": 213,
+        "expected": "vwmotr2",
+        "candidateDeclarations": [
+          {
+            "modelID": 213,
+            "modelName": "VWMOTR2",
+            "TXD": "VWMOTR2",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 214
+          }
+        ]
+      },
+      {
+        "modelID": 214,
+        "expected": "vwfywai",
+        "candidateDeclarations": [
+          {
+            "modelID": 214,
+            "modelName": "VWFYWAI",
+            "TXD": "VWFYWAI",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 215
+          }
+        ]
+      },
+      {
+        "modelID": 219,
+        "expected": "sbfyri",
+        "candidateDeclarations": [
+          {
+            "modelID": 219,
+            "modelName": "SBFYRI",
+            "TXD": "SBFYRI",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 220
+          }
+        ]
+      },
+      {
+        "modelID": 222,
+        "expected": "sbmost",
+        "candidateDeclarations": [
+          {
+            "modelID": 222,
+            "modelName": "SBMOST",
+            "TXD": "SBMOST",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 223
+          }
+        ]
+      },
+      {
+        "modelID": 233,
+        "expected": "swfyst",
+        "candidateDeclarations": [
+          {
+            "modelID": 233,
+            "modelName": "SWFYST",
+            "TXD": "SWFYST",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 234
+          }
+        ]
+      },
+      {
+        "modelID": 247,
+        "expected": "bikera",
+        "candidateDeclarations": [
+          {
+            "modelID": 247,
+            "modelName": "BIKERA",
+            "TXD": "BIKERA",
+            "section": "peds",
+            "path": "SAMP/peds.ide",
+            "line": 248
+          }
+        ]
+      },
+      {
+        "modelID": 401,
+        "expected": "bravura",
+        "candidateDeclarations": [
+          {
+            "modelID": 401,
+            "modelName": "bravura",
+            "TXD": "bravura",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 14
+          }
+        ]
+      },
+      {
+        "modelID": 411,
+        "expected": "infernus",
+        "candidateDeclarations": [
+          {
+            "modelID": 411,
+            "modelName": "infernus",
+            "TXD": "infernus",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 24
+          }
+        ]
+      },
+      {
+        "modelID": 412,
+        "expected": "voodoo",
+        "candidateDeclarations": [
+          {
+            "modelID": 412,
+            "modelName": "voodoo",
+            "TXD": "voodoo",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 25
+          }
+        ]
+      },
+      {
+        "modelID": 417,
+        "expected": "leviathn",
+        "candidateDeclarations": [
+          {
+            "modelID": 417,
+            "modelName": "leviathn",
+            "TXD": "leviathn",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 30
+          }
+        ]
+      },
+      {
+        "modelID": 419,
+        "expected": "esperant",
+        "candidateDeclarations": [
+          {
+            "modelID": 419,
+            "modelName": "esperant",
+            "TXD": "esperant",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 32
+          }
+        ]
+      },
+      {
+        "modelID": 425,
+        "expected": "hunter",
+        "candidateDeclarations": [
+          {
+            "modelID": 425,
+            "modelName": "hunter",
+            "TXD": "hunter",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 38
+          }
+        ]
+      },
+      {
+        "modelID": 432,
+        "expected": "rhino",
+        "candidateDeclarations": [
+          {
+            "modelID": 432,
+            "modelName": "rhino",
+            "TXD": "rhino",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 45
+          }
+        ]
+      },
+      {
+        "modelID": 435,
+        "expected": "artict1",
+        "candidateDeclarations": [
+          {
+            "modelID": 435,
+            "modelName": "artict1",
+            "TXD": "artict1",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 48
+          }
+        ]
+      },
+      {
+        "modelID": 441,
+        "expected": "rcbandit",
+        "candidateDeclarations": [
+          {
+            "modelID": 441,
+            "modelName": "rcbandit",
+            "TXD": "rcbandit",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 54
+          }
+        ]
+      },
+      {
+        "modelID": 442,
+        "expected": "romero",
+        "candidateDeclarations": [
+          {
+            "modelID": 442,
+            "modelName": "romero",
+            "TXD": "romero",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 55
+          }
+        ]
+      },
+      {
+        "modelID": 447,
+        "expected": "seaspar",
+        "candidateDeclarations": [
+          {
+            "modelID": 447,
+            "modelName": "seaspar",
+            "TXD": "seaspar",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 60
+          }
+        ]
+      },
+      {
+        "modelID": 451,
+        "expected": "turismo",
+        "candidateDeclarations": [
+          {
+            "modelID": 451,
+            "modelName": "turismo",
+            "TXD": "turismo",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 64
+          }
+        ]
+      },
+      {
+        "modelID": 458,
+        "expected": "solair",
+        "candidateDeclarations": [
+          {
+            "modelID": 458,
+            "modelName": "solair",
+            "TXD": "solair",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 71
+          }
+        ]
+      },
+      {
+        "modelID": 464,
+        "expected": "rcbaron",
+        "candidateDeclarations": [
+          {
+            "modelID": 464,
+            "modelName": "rcbaron",
+            "TXD": "rcbaron",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 77
+          }
+        ]
+      },
+      {
+        "modelID": 465,
+        "expected": "rcraider",
+        "candidateDeclarations": [
+          {
+            "modelID": 465,
+            "modelName": "rcraider",
+            "TXD": "rcraider",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 78
+          }
+        ]
+      },
+      {
+        "modelID": 466,
+        "expected": "glendale",
+        "candidateDeclarations": [
+          {
+            "modelID": 466,
+            "modelName": "glendale",
+            "TXD": "glendale",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 79
+          }
+        ]
+      },
+      {
+        "modelID": 469,
+        "expected": "sparrow",
+        "candidateDeclarations": [
+          {
+            "modelID": 469,
+            "modelName": "sparrow",
+            "TXD": "sparrow",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 82
+          }
+        ]
+      },
+      {
+        "modelID": 471,
+        "expected": "quad",
+        "candidateDeclarations": [
+          {
+            "modelID": 471,
+            "modelName": "quad",
+            "TXD": "quad",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 84
+          }
+        ]
+      },
+      {
+        "modelID": 476,
+        "expected": "rustler",
+        "candidateDeclarations": [
+          {
+            "modelID": 476,
+            "modelName": "rustler",
+            "TXD": "rustler",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 89
+          }
+        ]
+      },
+      {
+        "modelID": 477,
+        "expected": "zr350",
+        "candidateDeclarations": [
+          {
+            "modelID": 477,
+            "modelName": "zr350",
+            "TXD": "zr350",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 90
+          }
+        ]
+      },
+      {
+        "modelID": 479,
+        "expected": "regina",
+        "candidateDeclarations": [
+          {
+            "modelID": 479,
+            "modelName": "regina",
+            "TXD": "regina",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 92
+          }
+        ]
+      },
+      {
+        "modelID": 480,
+        "expected": "comet",
+        "candidateDeclarations": [
+          {
+            "modelID": 480,
+            "modelName": "comet",
+            "TXD": "comet",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 93
+          }
+        ]
+      },
+      {
+        "modelID": 481,
+        "expected": "bmx",
+        "candidateDeclarations": [
+          {
+            "modelID": 481,
+            "modelName": "bmx",
+            "TXD": "bmx",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 94
+          }
+        ]
+      },
+      {
+        "modelID": 487,
+        "expected": "maverick",
+        "candidateDeclarations": [
+          {
+            "modelID": 487,
+            "modelName": "maverick",
+            "TXD": "maverick",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 100
+          }
+        ]
+      },
+      {
+        "modelID": 488,
+        "expected": "vcnmav",
+        "candidateDeclarations": [
+          {
+            "modelID": 488,
+            "modelName": "vcnmav",
+            "TXD": "vcnmav",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 101
+          }
+        ]
+      },
+      {
+        "modelID": 489,
+        "expected": "rancher",
+        "candidateDeclarations": [
+          {
+            "modelID": 489,
+            "modelName": "rancher",
+            "TXD": "rancher",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 102
+          }
+        ]
+      },
+      {
+        "modelID": 490,
+        "expected": "fbiranch",
+        "candidateDeclarations": [
+          {
+            "modelID": 490,
+            "modelName": "fbiranch",
+            "TXD": "fbiranch",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 103
+          }
+        ]
+      },
+      {
+        "modelID": 492,
+        "expected": "greenwoo",
+        "candidateDeclarations": [
+          {
+            "modelID": 492,
+            "modelName": "greenwoo",
+            "TXD": "greenwoo",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 105
+          }
+        ]
+      },
+      {
+        "modelID": 494,
+        "expected": "hotring",
+        "candidateDeclarations": [
+          {
+            "modelID": 494,
+            "modelName": "hotring",
+            "TXD": "hotring",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 107
+          }
+        ]
+      },
+      {
+        "modelID": 496,
+        "expected": "blistac",
+        "candidateDeclarations": [
+          {
+            "modelID": 496,
+            "modelName": "blistac",
+            "TXD": "blistac",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 109
+          }
+        ]
+      },
+      {
+        "modelID": 497,
+        "expected": "polmav",
+        "candidateDeclarations": [
+          {
+            "modelID": 497,
+            "modelName": "polmav",
+            "TXD": "polmav",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 110
+          }
+        ]
+      },
+      {
+        "modelID": 501,
+        "expected": "rcgoblin",
+        "candidateDeclarations": [
+          {
+            "modelID": 501,
+            "modelName": "rcgoblin",
+            "TXD": "rcgoblin",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 114
+          }
+        ]
+      },
+      {
+        "modelID": 502,
+        "expected": "hotrina",
+        "candidateDeclarations": [
+          {
+            "modelID": 502,
+            "modelName": "hotrina",
+            "TXD": "hotrina",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 115
+          }
+        ]
+      },
+      {
+        "modelID": 503,
+        "expected": "hotrinb",
+        "candidateDeclarations": [
+          {
+            "modelID": 503,
+            "modelName": "hotrinb",
+            "TXD": "hotrinb",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 116
+          }
+        ]
+      },
+      {
+        "modelID": 505,
+        "expected": "rnchlure",
+        "candidateDeclarations": [
+          {
+            "modelID": 505,
+            "modelName": "rnchlure",
+            "TXD": "rnchlure",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 118
+          }
+        ]
+      },
+      {
+        "modelID": 509,
+        "expected": "bike",
+        "candidateDeclarations": [
+          {
+            "modelID": 509,
+            "modelName": "bike",
+            "TXD": "bike",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 122
+          }
+        ]
+      },
+      {
+        "modelID": 511,
+        "expected": "beagle",
+        "candidateDeclarations": [
+          {
+            "modelID": 511,
+            "modelName": "beagle",
+            "TXD": "beagle",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 124
+          }
+        ]
+      },
+      {
+        "modelID": 512,
+        "expected": "cropdust",
+        "candidateDeclarations": [
+          {
+            "modelID": 512,
+            "modelName": "cropdust",
+            "TXD": "cropdust",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 125
+          }
+        ]
+      },
+      {
+        "modelID": 513,
+        "expected": "stunt",
+        "candidateDeclarations": [
+          {
+            "modelID": 513,
+            "modelName": "stunt",
+            "TXD": "stunt",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 126
+          }
+        ]
+      },
+      {
+        "modelID": 516,
+        "expected": "nebula",
+        "candidateDeclarations": [
+          {
+            "modelID": 516,
+            "modelName": "nebula",
+            "TXD": "nebula",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 129
+          }
+        ]
+      },
+      {
+        "modelID": 519,
+        "expected": "shamal",
+        "candidateDeclarations": [
+          {
+            "modelID": 519,
+            "modelName": "shamal",
+            "TXD": "shamal",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 132
+          }
+        ]
+      },
+      {
+        "modelID": 520,
+        "expected": "hydra",
+        "candidateDeclarations": [
+          {
+            "modelID": 520,
+            "modelName": "hydra",
+            "TXD": "hydra",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 133
+          }
+        ]
+      },
+      {
+        "modelID": 526,
+        "expected": "fortune",
+        "candidateDeclarations": [
+          {
+            "modelID": 526,
+            "modelName": "fortune",
+            "TXD": "fortune",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 139
+          }
+        ]
+      },
+      {
+        "modelID": 527,
+        "expected": "cadrona",
+        "candidateDeclarations": [
+          {
+            "modelID": 527,
+            "modelName": "cadrona",
+            "TXD": "cadrona",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 140
+          }
+        ]
+      },
+      {
+        "modelID": 533,
+        "expected": "feltzer",
+        "candidateDeclarations": [
+          {
+            "modelID": 533,
+            "modelName": "feltzer",
+            "TXD": "feltzer",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 146
+          }
+        ]
+      },
+      {
+        "modelID": 534,
+        "expected": "remingtn",
+        "candidateDeclarations": [
+          {
+            "modelID": 534,
+            "modelName": "remingtn",
+            "TXD": "remingtn",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 147
+          }
+        ]
+      },
+      {
+        "modelID": 536,
+        "expected": "blade",
+        "candidateDeclarations": [
+          {
+            "modelID": 536,
+            "modelName": "blade",
+            "TXD": "blade",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 149
+          }
+        ]
+      },
+      {
+        "modelID": 537,
+        "expected": "freight",
+        "candidateDeclarations": [
+          {
+            "modelID": 537,
+            "modelName": "freight",
+            "TXD": "freight",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 150
+          }
+        ]
+      },
+      {
+        "modelID": 538,
+        "expected": "streak",
+        "candidateDeclarations": [
+          {
+            "modelID": 538,
+            "modelName": "streak",
+            "TXD": "streak",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 151
+          }
+        ]
+      },
+      {
+        "modelID": 539,
+        "expected": "vortex",
+        "candidateDeclarations": [
+          {
+            "modelID": 539,
+            "modelName": "vortex",
+            "TXD": "vortex",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 152
+          }
+        ]
+      },
+      {
+        "modelID": 540,
+        "expected": "vincent",
+        "candidateDeclarations": [
+          {
+            "modelID": 540,
+            "modelName": "vincent",
+            "TXD": "vincent",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 153
+          }
+        ]
+      },
+      {
+        "modelID": 541,
+        "expected": "bullet",
+        "candidateDeclarations": [
+          {
+            "modelID": 541,
+            "modelName": "bullet",
+            "TXD": "bullet",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 154
+          }
+        ]
+      },
+      {
+        "modelID": 548,
+        "expected": "cargobob",
+        "candidateDeclarations": [
+          {
+            "modelID": 548,
+            "modelName": "cargobob",
+            "TXD": "cargobob",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 161
+          }
+        ]
+      },
+      {
+        "modelID": 549,
+        "expected": "tampa",
+        "candidateDeclarations": [
+          {
+            "modelID": 549,
+            "modelName": "tampa",
+            "TXD": "tampa",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 162
+          }
+        ]
+      },
+      {
+        "modelID": 551,
+        "expected": "merit",
+        "candidateDeclarations": [
+          {
+            "modelID": 551,
+            "modelName": "merit",
+            "TXD": "merit",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 164
+          }
+        ]
+      },
+      {
+        "modelID": 553,
+        "expected": "nevada",
+        "candidateDeclarations": [
+          {
+            "modelID": 553,
+            "modelName": "nevada",
+            "TXD": "nevada",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 166
+          }
+        ]
+      },
+      {
+        "modelID": 556,
+        "expected": "monstera",
+        "candidateDeclarations": [
+          {
+            "modelID": 556,
+            "modelName": "monstera",
+            "TXD": "monstera",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 169
+          }
+        ]
+      },
+      {
+        "modelID": 557,
+        "expected": "monsterb",
+        "candidateDeclarations": [
+          {
+            "modelID": 557,
+            "modelName": "monsterb",
+            "TXD": "monsterb",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 170
+          }
+        ]
+      },
+      {
+        "modelID": 562,
+        "expected": "elegy",
+        "candidateDeclarations": [
+          {
+            "modelID": 562,
+            "modelName": "elegy",
+            "TXD": "elegy",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 175
+          }
+        ]
+      },
+      {
+        "modelID": 563,
+        "expected": "raindanc",
+        "candidateDeclarations": [
+          {
+            "modelID": 563,
+            "modelName": "raindanc",
+            "TXD": "raindanc",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 176
+          }
+        ]
+      },
+      {
+        "modelID": 564,
+        "expected": "rctiger",
+        "candidateDeclarations": [
+          {
+            "modelID": 564,
+            "modelName": "rctiger",
+            "TXD": "rctiger",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 177
+          }
+        ]
+      },
+      {
+        "modelID": 565,
+        "expected": "flash",
+        "candidateDeclarations": [
+          {
+            "modelID": 565,
+            "modelName": "flash",
+            "TXD": "flash",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 178
+          }
+        ]
+      },
+      {
+        "modelID": 569,
+        "expected": "freiflat",
+        "candidateDeclarations": [
+          {
+            "modelID": 569,
+            "modelName": "freiflat",
+            "TXD": "freiflat",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 182
+          }
+        ]
+      },
+      {
+        "modelID": 571,
+        "expected": "kart",
+        "candidateDeclarations": [
+          {
+            "modelID": 571,
+            "modelName": "kart",
+            "TXD": "kart",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 184
+          }
+        ]
+      },
+      {
+        "modelID": 577,
+        "expected": "at400",
+        "candidateDeclarations": [
+          {
+            "modelID": 577,
+            "modelName": "at400",
+            "TXD": "at400",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 190
+          }
+        ]
+      },
+      {
+        "modelID": 590,
+        "expected": "freibox",
+        "candidateDeclarations": [
+          {
+            "modelID": 590,
+            "modelName": "freibox",
+            "TXD": "freibox",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 203
+          }
+        ]
+      },
+      {
+        "modelID": 591,
+        "expected": "artict3",
+        "candidateDeclarations": [
+          {
+            "modelID": 591,
+            "modelName": "artict3",
+            "TXD": "artict3",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 204
+          }
+        ]
+      },
+      {
+        "modelID": 592,
+        "expected": "androm",
+        "candidateDeclarations": [
+          {
+            "modelID": 592,
+            "modelName": "androm",
+            "TXD": "androm",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 205
+          }
+        ]
+      },
+      {
+        "modelID": 594,
+        "expected": "rccam",
+        "candidateDeclarations": [
+          {
+            "modelID": 594,
+            "modelName": "rccam",
+            "TXD": "rccam",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 207
+          }
+        ]
+      },
+      {
+        "modelID": 606,
+        "expected": "bagboxa",
+        "candidateDeclarations": [
+          {
+            "modelID": 606,
+            "modelName": "bagboxa",
+            "TXD": "bagboxa",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 221
+          }
+        ]
+      },
+      {
+        "modelID": 607,
+        "expected": "bagboxb",
+        "candidateDeclarations": [
+          {
+            "modelID": 607,
+            "modelName": "bagboxb",
+            "TXD": "bagboxb",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 222
+          }
+        ]
+      },
+      {
+        "modelID": 610,
+        "expected": "farmtr1",
+        "candidateDeclarations": [
+          {
+            "modelID": 610,
+            "modelName": "farmtr1",
+            "TXD": "farmtr1",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 225
+          }
+        ]
+      },
+      {
+        "modelID": 611,
+        "expected": "utiltr1",
+        "candidateDeclarations": [
+          {
+            "modelID": 611,
+            "modelName": "utiltr1",
+            "TXD": "utiltr1",
+            "section": "cars",
+            "path": "SAMP/vehicles.ide",
+            "line": 226
+          }
+        ]
+      }
+    ]
+  },
+  "pathContract": {
+    "separatorNormalization": "backslash to slash",
+    "knownRedirectComparison": "strncasecmp prefix lengths13/17/12 for PEDS/VEHICLES/GTA; not whole-string equality",
+    "unknownPathCase": "preserved in first fopen attempt",
+    "failureFallback": "FindGameFile(root, relative), then second fopen when resolver returns nonempty",
+    "resolverStaticEvidence": "opendir/readdir/strcasecmp/closedir per-component scan",
+    "resolverRealVMExecuted": false,
+    "SAMPToDataGtaFallbackEstablished": false
+  },
+  "duplicateAtomicID": {
+    "authority": "exact AddAtomicModel static store + nominal finite VM with ctor/init stubs",
+    "numericLookupSlot": "later successful AddAtomicModel(ID) overwrites ms_modelInfoPtrs[ID]",
+    "firstObjectFreedInMethod": false,
+    "notProved": [
+      "all name/TXD/LOD/streaming state",
+      "failure/capacity paths",
+      "actual duplicate IDEs loaded on device"
+    ]
+  },
+  "evidence": {
+    "registry": {
+      "path": "work/project-study-20261209/study/cache/registry-profiles.json",
+      "bytes": 141524,
+      "sha256": "b314e02d537d3b917b0df522515244485eeaf2681a311f81bcc95dd575a8e4a2",
+      "anchors": []
+    },
+    "nativeAnnotations": {
+      "path": "work/project-study-20261209/study/ui/bootstrap/bootstrap-annotated.txt",
+      "bytes": 697364,
+      "sha256": "74dad00607b0156bc3eaeecb6f58fddcadaa1742987bf8a96014c27b21d3c5f1",
+      "anchors": [
+        {
+          "literal": "0x4d9404",
+          "lines": [
+            2555
+          ]
+        },
+        {
+          "literal": "0x4d9408",
+          "lines": [
+            2556
+          ]
+        },
+        {
+          "literal": "0x4d5a90",
+          "lines": [
+            1079
+          ]
+        },
+        {
+          "literal": "0x4d5a98",
+          "lines": [
+            1081
+          ]
+        },
+        {
+          "literal": "0x551d40",
+          "lines": [
+            296
+          ]
+        },
+        {
+          "literal": "0x551de8",
+          "lines": [
+            338
+          ]
+        },
+        {
+          "literal": "0x551fc0",
+          "lines": [
+            456
+          ]
+        },
+        {
+          "literal": "0x5525e4",
+          "lines": [
+            1401
+          ]
+        },
+        {
+          "literal": "0x31ba14",
+          "lines": [
+            2848
+          ]
+        },
+        {
+          "literal": "0x31ba30",
+          "lines": [
+            2855
+          ]
+        },
+        {
+          "literal": "0x218ec8",
+          "lines": [
+            6035
+          ]
+        },
+        {
+          "literal": "0x1deda4",
+          "lines": [
+            4613
+          ]
+        },
+        {
+          "literal": "0x1dee88",
+          "lines": [
+            4670
+          ]
+        },
+        {
+          "literal": "0x1deea0",
+          "lines": [
+            4676
+          ]
+        },
+        {
+          "literal": "0x1def50",
+          "lines": [
+            4720
+          ]
+        },
+        {
+          "literal": "0x1def68",
+          "lines": [
+            4726
+          ]
+        },
+        {
+          "literal": "0x1dc9f4",
+          "lines": [
+            9311
+          ]
+        },
+        {
+          "literal": "0x1dc9fc",
+          "lines": [
+            9313
+          ]
+        },
+        {
+          "literal": "0x1dcc0c",
+          "lines": [
+            9445
+          ]
+        },
+        {
+          "literal": "0x1dcc44",
+          "lines": [
+            9459
+          ]
+        },
+        {
+          "literal": "0x1dcc7c",
+          "lines": [
+            9473
+          ]
+        },
+        {
+          "literal": "0x1dcc1c",
+          "lines": [
+            9449
+          ]
+        },
+        {
+          "literal": "0x1dcc54",
+          "lines": [
+            9463
+          ]
+        },
+        {
+          "literal": "0x1dcc8c",
+          "lines": [
+            9477
+          ]
+        },
+        {
+          "literal": "0x1dcf9c",
+          "lines": [
+            9673
+          ]
+        },
+        {
+          "literal": "0x1dcfd0",
+          "lines": [
+            9686
+          ]
+        },
+        {
+          "literal": "0x1dd014",
+          "lines": [
+            9703
+          ]
+        },
+        {
+          "literal": "0x1c7f70",
+          "lines": [
+            7677
+          ]
+        },
+        {
+          "literal": "0x1c7f88",
+          "lines": [
+            7683
+          ]
+        },
+        {
+          "literal": "0x1c7fa8",
+          "lines": [
+            7691
+          ]
+        },
+        {
+          "literal": "0x1c7fc0",
+          "lines": [
+            7697
+          ]
+        },
+        {
+          "literal": "0x1b6980",
+          "lines": [
+            5082
+          ]
+        },
+        {
+          "literal": "0x1b6ab4",
+          "lines": [
+            4586
+          ]
+        },
+        {
+          "literal": "0x1b6ac0",
+          "lines": [
+            4589
+          ]
+        }
+      ]
+    },
+    "ARM32Annotations": {
+      "path": "work/project-study-20261209/study/ui/bootstrap/bootstrap-arm32.txt",
+      "bytes": 283032,
+      "sha256": "565498573328bec47ee38dcff3be0e4efa3f6177df15abcef88eddabbccf6dd9",
+      "anchors": [
+        {
+          "literal": "0x3f37b6",
+          "lines": [
+            667
+          ]
+        },
+        {
+          "literal": "0x3f37b8",
+          "lines": [
+            668
+          ]
+        },
+        {
+          "literal": "0x3f37be",
+          "lines": [
+            670
+          ]
+        },
+        {
+          "literal": "0x3f6ef4",
+          "lines": [
+            1218
+          ]
+        },
+        {
+          "literal": "0x17593e",
+          "lines": [
+            2712
+          ]
+        },
+        {
+          "literal": "0x1480b8",
+          "lines": [
+            3502
+          ]
+        },
+        {
+          "literal": "0x1480ca",
+          "lines": [
+            3509
+          ]
+        },
+        {
+          "literal": "0x1480cc",
+          "lines": [
+            3510
+          ]
+        },
+        {
+          "literal": "0x1480ce",
+          "lines": [
+            3511
+          ]
+        },
+        {
+          "literal": "0x146524",
+          "lines": [
+            1844
+          ]
+        },
+        {
+          "literal": "0x146548",
+          "lines": [
+            1858
+          ]
+        },
+        {
+          "literal": "0x14656c",
+          "lines": [
+            1872
+          ]
+        },
+        {
+          "literal": "0x1467be",
+          "lines": [
+            2089
+          ]
+        },
+        {
+          "literal": "0x135a8a",
+          "lines": [
+            2455
+          ]
+        },
+        {
+          "literal": "0x135a9e",
+          "lines": [
+            2463
+          ]
+        },
+        {
+          "literal": "0x135acc",
+          "lines": [
+            2481
+          ]
+        }
+      ]
+    },
+    "NvFOpenVM": {
+      "path": "work/project-study-20261209/study/ui/bootstrap/nvfopen-finite-vm.json",
+      "bytes": 49458,
+      "sha256": "766056f8ebb7da6ffdf406932c65ae0ab0dcf8cf7c3c562dbc54011957f60c7e",
+      "anchors": []
+    },
+    "modelSlotVM": {
+      "path": "work/project-study-20261209/study/ui/bootstrap/model-slot-finite-vm.json",
+      "bytes": 1703,
+      "sha256": "10bb9168650325dfd9d290fb0d30f662a1769708339e2d252aab5b6559941659",
+      "anchors": []
+    },
+    "inventory": {
+      "path": "work/project-study-20261209/study/ui/bootstrap/bootstrap-inventory.json",
+      "bytes": 1990487,
+      "sha256": "08fb55a67184624ba9d1e3b625383b23fc460be7967b5e45c9ee73322f5d605d",
+      "anchors": []
+    },
+    "sourceScripts": [
+      {
+        "path": "work/project-study-20261209/study/ui/bootstrap/annotate_bootstrap.py",
+        "bytes": 5857,
+        "sha256": "a215bf525cd0abdf11f55efdf145786398b99e34de177f10f15a2ac943c01eca",
+        "anchors": []
+      },
+      {
+        "path": "work/project-study-20261209/study/ui/bootstrap/curate_bootstrap.py",
+        "bytes": 8443,
+        "sha256": "8da2ecfa3eeec0b305995c585c0dc1a9241201457d527ded5fed0a28cdc1bd2c",
+        "anchors": []
+      },
+      {
+        "path": "work/project-study-20261209/study/ui/bootstrap/inspect_bootstrap.py",
+        "bytes": 3800,
+        "sha256": "f68329d1b699918004945274480f74c840d6b84f517c8ac2e2b5c8205cb04419",
+        "anchors": []
+      },
+      {
+        "path": "work/project-study-20261209/study/ui/bootstrap/inspect_bootstrap_arm32.py",
+        "bytes": 8538,
+        "sha256": "fd4dc43c27790916634ff9e35c1f505e175fe3c3ca1350deb8ed0978dfae61d6",
+        "anchors": []
+      },
+      {
+        "path": "work/project-study-20261209/study/ui/bootstrap/probe_model_slot.py",
+        "bytes": 4620,
+        "sha256": "2d0ec06d08683227ba8b6c7c2d3dafd8dcee3fefb3b12c290cecdc84226d5400",
+        "anchors": []
+      },
+      {
+        "path": "work/project-study-20261209/study/ui/bootstrap/probe_nvfopen.py",
+        "bytes": 9388,
+        "sha256": "9c45c151dc645fff64e20924bcea206319394e45d3768199250469ce69475b90",
+        "anchors": []
+      },
+      {
+        "path": "work/project-study-20261209/study/ui/bootstrap/query_bootstrap_symbols.py",
+        "bytes": 1687,
+        "sha256": "c5ddf1924311709ba8de6cf902b9915ee5a4d1d5ef6863c18da266c935d2a89b",
+        "anchors": []
+      }
+    ]
+  },
+  "limits": [
+    "Static edges and finite VM are conditional contract evidence, not successful Android/Game initialization.",
+    "Finite VM tested ARM64 only; ARM32 has separately hashed static Thumb CFG/call/literal evidence and no VM execution.",
+    "VM maps≤151552bytes for NvFOpen,45056bytes for AddAtomicModel; no whole Game or host guest filesystem.",
+    "Case-insensitive directory resolver is disassembled but its opendir/readdir behavior not run in this pass.",
+    "No DFF geometry, COL, IMG existence, renderer, phone Wake or live streaming visibility proof.",
+    "SAMP extra IMG references missing from target-manifest are still a separate resolver/streaming question.",
+    "No product code/cache binaries changed; first-pass UI RULES/reports remain sealed."
+  ]
+}

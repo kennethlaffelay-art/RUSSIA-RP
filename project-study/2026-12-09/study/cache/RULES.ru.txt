@@ -1,7 +1,7 @@
 КАК РАБОТАТЬ С КЭШЕМ И 3D-РЕСУРСАМИ RUSSIA RP
 Исследование 9 декабря 2026 года. Версия правил: study-1.
 
-Область: текущий подписанный APK 2.4.3, кэш поколения23 и сохранённые
+Область: текущий подписанный APK 2.4.3, кэш поколения 23 и сохранённые
 исходники/отчёты проекта. Изменений игрового кэша, APK, моделей или сервера
 это исследование не делает. Наличие файла, корректная структура и успешный
 native CPU-тест — отдельные уровни доказательств, каждый со своими пределами.
@@ -15,12 +15,12 @@ SHA source-plan, поколение кэша, source-lock мода и реаль
 Фактический outputs/RUSSIA-RP-2.4.3.apk:
 SHA256 b5c6f4ab04ee4e341cadcdb9c397a53315a3acdc10baf9f705470b56af1086ae.
 Встроенный assets/unified/target-manifest.json: generation23, 313 файлов,
-3754691254 байт; PIN9a88fe5a5e0cf2b7e7d9bfe466b789a2f0265cbf7d671a86317e373cd6d9c784.
-Source-plan SHA2564f70e31f020594225f9b05e486ef04e076ebb24e639490dac8d7550dabffd522.
+3754691254 байт; PIN 9a88fe5a5e0cf2b7e7d9bfe466b789a2f0265cbf7d671a86317e373cd6d9c784.
+Source-plan SHA256 4f70e31f020594225f9b05e486ef04e076ebb24e639490dac8d7550dabffd522.
 Семейство явно GTA-SA-mobile-Weik. Это не кэш Vice City/reVC.
 См. evidence.json: источник — реальные ZIP members APK, а не название релиза.
 
-Старые сведения о313 файлах остаются полезны, но размер и поколения менялись:
+Старые сведения о 313 файлах остаются полезны, но размер и поколения менялись:
 g20-r2, g21, g22 и g23 нельзя взаимозаменять. Некоторые frozen candidate-отчёты
 и source-plan сохраняют исторические published:false/assembledOrUploaded:false.
 Эти флаги не являются запросом текущего состояния GitHub. Наличие опубликованного
@@ -34,7 +34,7 @@ g20-r2, g21, g22 и g23 нельзя взаимозаменять. Некото�
 COL/physics/LOD и скелет являются самостоятельными зависимостями этой цепочки.
 Успех на одном переходе не подтверждает последующие переходы.
 
-WEBP/PNG карточка в каталоге не создаёт3D-модель, коллизию, ID или право покупки.
+WEBP/PNG карточка в каталоге не создаёт 3D-модель, коллизию, ID или право покупки.
 Регистрация IDE не подтверждает доступную геометрию, а DFF в произвольном IMG
 не подтверждает включение этого архива в native loader. Автомобиль того же имени
 может быть другого поколения/назначения/физического класса. Скин того же ID
@@ -42,23 +42,23 @@ WEBP/PNG карточка в каталоге не создаёт3D-модель
 
 3. Обновлять согласованный набор метаданных
 
-У g23 один content-addressed ресурсный ZIP33933648 байт:
-SHA256bcdd5d09c4e4916665bb486023d5605b775815df85197e007df11b5461215854.
-URL закреплён в релизе russia-rp-v2.4.0, хотя текущий APK имеет версию2.4.3.
+У g23 один content-addressed ресурсный ZIP 33933648 байт:
+SHA256 bcdd5d09c4e4916665bb486023d5605b775815df85197e007df11b5461215854.
+URL закреплён в релизе russia-rp-v2.4.0, хотя текущий APK имеет версию 2.4.3.
 Новый номер APK не требует нового URL для неизменившегося содержимого.
 
-В нём13 HDR2-рецептов и106 tiles. G23 меняет6 DAT/TOC относительноg22,
-но сохраняет единый13-файловый resource layer. Не вкладывать resource_pack
+В нём 13 HDR2-рецептов и 106 tiles. G23 меняет 6 DAT/TOC относительноg22,
+но сохраняет единый 13-файловый resource layer. Не вкладывать resource_pack
 в resource_pack: существующий launcher рассчитан на плоскую последнюю ступень
 над точно заданной pre-resource base. Новый каталог, source-plan, payload hashes,
 CacheGate PIN и legacy recovery catalog должны описывать одну транзакцию.
 Старый immutable asset не заменять другими байтами под тем же URL.
 
-Текущий CacheGate.targets() жёстко требует313 rows. Добавление314-го файла
+Текущий CacheGate.targets() жёстко требует 313 rows. Добавление 314-го файла
 требует изменения согласованной count policy в клиенте и проверок миграции/
 legacy-journal recovery; обновления одного manifest/PIN недостаточно.
-Генератор prepare_overlay_plan также намеренно закреплён на13 resource rows
-и6 изменённыхg23 DAT/TOC. Это версионные ограничения, а не универсальный importer.
+Генератор prepare_overlay_plan также намеренно закреплён на 13 resource rows
+и 6 изменённыхg23 DAT/TOC. Это версионные ограничения, а не универсальный importer.
 
 HDR2 — отдельный двоичный формат. Заголовок >4sQI: magicHDR2, размер исходного
 файла, число замен. Записи >QII32s: offset, old length, new length, SHA256 tile.
@@ -68,23 +68,23 @@ HDR2 — отдельный двоичный формат. Заголовок >4
 
 4. Сохранять IMG и DFF как структурные файлы
 
-В используемых IMG VER2 каталог начинается с8 байт; запись32 байта содержит
-<IHH24s. Смещения/выделения выражены секторами2048 байт. Писать размер PNG или
+В используемых IMG VER2 каталог начинается с 8 байт; запись 32 байта содержит
+<IHH24s. Смещения/выделения выражены секторами 2048 байт. Писать размер PNG или
 невыравненный DFF в секторное поле нельзя. Проверять диапазоны, пересечения,
 совпадающие имена, выделенный размер и реальную длину RenderWare root chunk.
 Нулевой хвост выделения не является частью геометрии, но политика упаковки
 должна быть явной и воспроизводимой. Не менять unreplaced entries между делом.
 
-DFF читается рекурсивно по12-байтовым little-endian chunk headers <III.
+DFF читается рекурсивно по 12-байтовым little-endian chunk headers <III.
 Границы детей должны лежать в родителе, длины массивов согласованы с counts.
 Проверять frame parent graph, finite transform/position/normal, triangle indices,
 material indices, UV sets, morph targets, atomic frame/geometry indices и plugins.
 Формальная распаковка chunk не подтверждает совместимость native geometry plugin.
 
 Матрицы RwMatrix содержат векторные строки и uint32 flags/padding: трактовать
-все16 ячеек как float ошибочно. У стандартных исходных skin-моделей здесь32кости.
-В зафиксированном shader Bones[96] —96 vec4, а не96 костей: индексация bone*3
-выбирает три строки3x4-преобразования. Новое число костей требует проверки всего
+все 16 ячеек как float ошибочно. У стандартных исходных skin-моделей здесь 32 кости.
+В зафиксированном shader Bones[96] —96 vec4, а не 96 костей: индексация bone*3
+выбирает три строки 3x4-преобразования. Новое число костей требует проверки всего
 пути HAnim/indices/palette/uniform capacity, а не изменения одной константы.
 Сохранять skeleton identity, inverse bind matrices, bone indices и весовые суммы.
 Файл с допустимым nb<=255 по парсеру не становится поддерживаемым этим shader.
@@ -98,13 +98,13 @@ material indices, UV sets, morph targets, atomic frame/geometry indices и plugi
 
 В исследуемом TEXDB record header little-endian <HHHHI:
 nameHash16, GL-format, width, height-with-mip-flag, stored payload length.
-Мип-флаг0x8000 находится в height; реальная высота —height&0x7fff.
+Мип-флаг 0x8000 находится в height; реальная высота —height&0x7fff.
 TOC — little-endian32-bit слова: DAT length, затем offsets по порядку TXT rows.
 0xffffffff означает alias; такой slot требует существующего affiliate.
 Проверять циклы и dangling alias, число TXT rows, размеры DAT, границы records
 и соответствие TXT/header name hash, размеров и alpha metadata.
 
-RLE имеет собственный4-байтовый header; нулевой header означает raw payload.
+RLE имеет собственный 4-байтовый header; нулевой header означает raw payload.
 Иначе marker задаёт repeat records соответствующего размера блока. Ограничивать
 декодированный размер, запрещать обрезанные/нулевые runs в новых записях и
 контролировать точный конец. Не нормализовать старые неактивируемые records,
@@ -118,8 +118,8 @@ RLE имеет собственный4-байтовый header; нулевой h
 
 6. Считать формат по записи и native dispatch, а не по суффиксу
 
-Непосредственный inventory g23loader_skin.etc:2457 записей0x83f0(BC1 RGB),
-7 записей0x83f3(BC3 RGBA),3 записи0x8363(RGB565);139aliases не имеют своих records.
+Непосредственный inventory g23 loader_skin.etc:2457 записей 0x83f0 (BC1 RGB),
+7 записей 0x83f3 (BC3 RGBA),3 записи 0x8363 (RGB565);139 aliases не имеют своих records.
 Большая часть BC1 уже baseline, поэтому это не доказательство новой регрессии.
 См. native-format-samples.json — точные offsets/lengths/SHA/headers для CPU-probe.
 
@@ -130,7 +130,7 @@ Android-рекомендация использовать ASTC/ETC2 не раз�
 в существующий кастомный loader без исследования. Имена функций вроде
 CanVideoCardDoDXT сами по себе не доказывают реальную поддержку драйвера.
 
-0x83F0 и0x83F1 различаются alpha semantics: RGB BC1 имеет alpha=1 даже для
+0x83F0 и 0x83F1 различаются alpha semantics: RGB BC1 имеет alpha=1 даже для
 кода, который RGBA BC1 трактует как прозрачный. DDS FourCCDXT1 сам не выбирает
 весь OpenGL-контракт. Для BC3 сохранять straight-alpha storage; при изготовлении
 цветных mip levels не усреднять непрозрачныйRGB из полностью прозрачных texels.
@@ -139,9 +139,9 @@ CanVideoCardDoDXT сами по себе не доказывают реальн�
 
 Для цвета допустимы только исследованные formats/roles; данные normal/roughness/
 metallic/mask/lightmap не обрабатывать как diffuse-sRGB. Формулы размеров должны
-соответствовать enum: BC1 —ceil(w/4)*ceil(h/4)*8 с минимумом1блок,
-BC3 —та же сетка*16; RGB565 —w*h*2. Полная цепочка идёт до1x1 с clamp каждого
-измерения к1. Простой совет «mips добавляют33%» не является точным бюджетом для
+соответствовать enum: BC1 —ceil(w/4)*ceil(h/4)*8 с минимумом 1 блок,
+BC3 —та же сетка*16; RGB565 —w*h*2. Полная цепочка идёт до 1x1 с clamp каждого
+измерения к 1. Простой совет «mips добавляют 33%» не является точным бюджетом для
 маленьких/вытянутых блочных изображений; считать реальные bytes каждого уровня.
 
 В точном Game обоих ABI CreateRaster повторно использует первый минимальный
@@ -150,7 +150,7 @@ BC-блок, когда следующий mip не уменьшает encoded b
 Универсальная DDS-цепочка с разными последними блоками не эквивалентна этому
 потребителю. Сверять native upload offsets и decoded samples по уровням.
 Исходный encoded level0, alpha mode, metadata и TMB дляg23 сохранены.
-Изменены243opaque текстуры/317variant records;47alpha и2headlight texture
+Изменены 243 opaque текстуры/317 variant records;47 alpha и 2 headlight texture
 остались вне активации. Native consumers со stubs не подтверждают GL-driver.
 
 8. Отдельно проверять geometry, collision и материал
@@ -172,11 +172,29 @@ donor model ID/TXD в том обработчике не управляли вы
 В APK два разных gta.dat. У data/gta.dat есть BRWinter.IDE; у SAMP/gta.dat
 есть acsnew.IDE, veh_mods.IDE и включён interior.IPL. Нельзя слепо объединять
 их или выбирать по более длинному файлу. Сначала доказать native bootstrap,
-redirect и порядок обработчиков. В manifest45IDE, старый индекс43IDE не равен
+redirect и порядок обработчиков. В manifest45 IDE, старый индекс 43IDE не равен
 доказанному активному model registry. Совпадения по case-fold полезны для аудита,
 но не удостоверяют нормализацию native fopen на Android. В SAMP/gta.dat два IMG
-пути не входят в313target rows; это исследовательский вопрос, не доказанная
+пути не входят в 313 target rows; это исследовательский вопрос, не доказанная
 поломка без исполнения реального loader/alternate path.
+
+Новый registry-profiles.json проверяет все 45 IDE и 22 IPL непосредственно по
+актуальным recipes:67 payloads, 10267610 байт, все SHA/размеры совпали с APK.
+Старый 43-file registry не содержит data/maps/BRWinter.ide и trees_map.ide.
+Только явные объявления DATA дают 17278 unique IDs и 15 ID с разными именами;
+SAMP —17491 и 14. У IPL нет ID, отсутствующего в явных IDE этого профиля;
+но 38/43 строк имеют name, отличный от объявленных IDE names. Это кандидаты
+для изучения ID authority/override, не доказательство визуальной поломки.
+Все локальные IPL LOD indices в проверенных текстовых inst-массивах в границах.
+Ни один 94 vehicle/skin не объявлен непосредственно в этих GTA.DAT; все 94
+есть в отдельных core peds/vehicles IDE среди 45. Требуется доказать отдельную
+native preload-цепь и её порядок, а не дописать эти IDE в GTA.DAT вслепую.
+
+Не устранять duplicate IDs автоматическим переименованием/перенумерацией:
+пример 1377 — ContainerCrane_01 из generic/dynamic2.ide и E_Aks_Arbalet из
+Props.ide;1378/1379 аналогично пересекаются с E_Aks_RabbitMask/E_Aks_HuntBp.
+Это может быть сознательный replacement. Перед переносом аксессуара сохранить
+именно серверный ID, доказанный порядок IDE/IMG и выбранные DFF/material names.
 
 У текущего loader/imgs.cfg три имени:loader_skin,loader_car,loader_cars;
 loader/texdbs.cfg отдельно перечисляет texture banks. IMG и TEXDB registration
@@ -184,8 +202,8 @@ loader/texdbs.cfg отдельно перечисляет texture banks. IMG и 
 выбранный экземпляр. Папка с файлoм не является регистрацией в loader.
 
 У обычных объектов точного Game CPhysical::Add проверяет четыре XY sector indices
-по bbox; origin5000/6000 привёл к раннему отказу. Нельзя обобщать PC±3000 на все
-пути: рабочее консервативное правило проекта —сцена целиком внутри±2500XY,
+по bbox; origin 5000/6000 привёл к раннему отказу. Нельзя обобщать PC±3000 на все
+пути: рабочее консервативное правило проекта —сцена целиком внутри±2500 XY,
 с проверкой трансформированных bounds и служебных точек. Interior/virtual world
 не расширяет native координатную сетку. Streamer-valid handle не доказывает
 отображение клиента. Переносить согласованно объекты, player/spawn/exit/store/
@@ -195,14 +213,14 @@ rescue/legacy-migration; отдельно проверять membership и со�
 
 Старая selection94 моделей привязана кAMX73d296... . Свежий configured-disk
 witness у root соответствует PWN70009a2b... иAMX07d997... . Выполнен отдельный
-read-only audit двух195-файловых frozen source sets. Пять целевых таблиц
+read-only audit двух 195-файловых frozen source sets. Пять целевых таблиц
 g_organization/g_temp_jobs/g_business_clothing_skins/g_donate_item/g_vehicle_info
-не изменились семантически. Все73 названия машин совпали;21skin остались в
+не изменились семантически. Все 73 названия машин совпали;21skin остались в
 clothing, новых конфликтов с просмотренными paid/faction/job/literal ID нет.
 См. semantic-drift.json. Это закрывает конкретный drift-вопрос, а не доказывает
 все runtime/SQL политики или исполняемый в памяти AMX.
 
-Даже source-lock195 файлов включает отдельные filterscripts и корневой reBR.pwn.
+Даже source-lock 195 файлов включает отдельные filterscripts и корневой reBR.pwn.
 Выбирать таблицы по реальному gamemodes/reBR.pwn и целевым include, а не брать
 первое найденное определение. Чтение всей папки не заменяет preprocessor closure.
 Повторять gate при новой форме/работе/донатном offer/sex catalogue/handling mapping.
@@ -214,12 +232,16 @@ SAF выдаёт URI/provider access, что не равно filesystem path д�
 Проектный backend использует RMLT и отдельный контроль доступа к этому каталогу.
 При переносе storage-модели нужны оба пути: Java import и native чтение игры.
 
-CacheGate сначала сверяет встроенный PIN и target/source contracts, затем
-подготавливает staging. Файлы принимаются только по точным bytes+SHA target
-или известной recipe.base. Применение патча к неизвестным байтам запрещено.
-После staging всех needed outputs проводится глобальная313-file проверка,
-prepared journal, backup/rename, полный readback, committed journal и ready marker.
-Исключённые11локальных путей/settings/logs не включать в публичный кэш.
+CacheGate сначала сверяет SHA встроенного target-manifest с compiled PIN и
+валидирует его rows; source/recipe contracts проверяются соответствующим backend.
+Это не заявление о наличии отдельного compiled PIN для всего source-plan.
+Файлы принимаются только по точным bytes + SHA target или известной recipe.base.
+Применение патча к неизвестным байтам запрещено. После staging проверяются все
+needed outputs, записывается prepared journal, выполняются backup/rename и затем
+полный 313-file readback. После него выполняются local-defaults/graphics steps,
+committed journal и ready marker. Сначала существующие неизменённые targets уже
+проверяются отдельно, но итоговый readback выполняется после активационных rename.
+Исключённые 11 локальных путей/settings/logs не включать в публичный кэш.
 После обрыва восстанавливать журнал соответствующего старого PIN; не удалять
 вслепую backups/staging и не перезаписывать телефонную Wake.
 
@@ -241,15 +263,16 @@ prepared journal, backup/rename, полный readback, committed journal и rea
 8) Только затем активировать согласованный immutable release/manifest и сохранить
    exact source+tool versions+artifact hashes+ограничения+rollback отдельно от ключей.
 
-В этом исследовании реально выполнены пункты идентичности/метаданных,13HDR2/
-106tile integrity и конкретный drift-аудит94моделей. Полный3.75GB cache rebuild,
+В этом исследовании реально выполнены пункты идентичности/метаданных,13 HDR2/
+106 tile integrity и конкретный drift-аудит 94 моделей. Полный 3.75GB cache rebuild,
 телефон, actual server memory, новый GPU fallback и новая активация не выполнялись.
 
 ПЕРВИЧНЫЕ ИСТОЧНИКИ И ПРОВЕРЯЕМЫЕ ФАЙЛЫ
 
-evidence.json —APK/native/cache23 fingerprints,13recipes/106tiles, config profiles.
+evidence.json —APK/native/cache23 fingerprints,13recipes/106 tiles, config profiles.
 native-format-samples.json —pin/offset/header каждого выбранного sample.
-semantic-drift.json —два source-lock,390проверенных source pins,94ID и scope.
+semantic-drift.json —два source-lock,390 проверенных source pins,94 ID и scope.
+registry-profiles.json —67 hash-verified IDE/IPL,94 bindings и границы явных профилей.
 upstream-sources.json —точные URLs, ревизии и область внешних источников.
 Локальные основополагающие файлы и их SHA находятся в evidence.evidenceSources.
 
