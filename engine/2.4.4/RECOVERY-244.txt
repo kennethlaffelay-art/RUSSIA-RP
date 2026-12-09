@@ -1,0 +1,91 @@
+Восстановление RUSSIA RP2.4.4(code98)
+
+Точные конечные SHA256/размеры full и compat берутся из metadata.json,
+qa.json и verification.json одного проверенного выпуска. Не подменяйте эти
+значения результатами другого кандидата. Пока финальные pins не заполнены,
+reconstruct.py отказывает до создания APK. Публикацию выполняет отдельный
+workflow только после восстановления, проверки подписей и всех digest assets.
+
+Побайтное восстановление уже подписанных APK
+
+Нужны reconstruct.py,metadata.json,qa.json,8 перечисленных seals,
+source-backup.json и все перечисленные full/compat/source.part-NNN из
+release/2.4.4 одной Git-ревизии. База — подписанный RUSSIA-RP-2.4.3.apk:
+374865217bytes
+SHA256 b5c6f4ab04ee4e341cadcdb9c397a53315a3acdc10baf9f705470b56af1086ae
+https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/russia-rp-v2.4.3/RUSSIA-RP-2.4.3.apk
+Сертификат SHA256
+464b211cf1e45291464d5cc8454a0e322e615b62744c47bf2a6cf533aa362939
+
+Установите Python zstandard0.25.0 и используйте официальный apksigner.jar.
+Команда: python reconstruct.py BASE243.apk NEW_OUTPUT_DIRECTORY apksigner.jar
+Проверки, версии verifier и его официальные digest закреплены в
+.github/workflows/publish-render-244.yml. Восстановление не переподписывает APK
+и не требует P12, пароля подписи или ключа AES. Каталог вывода должен быть новым.
+
+Кэш поколения23 сохраняется побайтно. Его immutable пакет находится в2.4.0:
+https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/russia-rp-v2.4.0/resources-bcdd5d09c4e4916665bb486023d5605b775815df85197e007df11b5461215854.zip
+33933648bytes
+SHA256 bcdd5d09c4e4916665bb486023d5605b775815df85197e007df11b5461215854
+Не заменяйте этот URL изменяемой ссылкой и не публикуйте тот же пакет заново.
+
+В full меняются2ARM librrpshadows.so, versionName/versionCode и добавляется
+feature244. Compat сохраняет нативные библиотеки полной2.4.3: anisotropy4,
+числовой parser shader-version и skinned multi уже есть в обоих профилях.
+Новые matte/prelit/car/secondary-specular программы относятся только к full.
+Все15DEX,Game/MP,renderer,UI и cache23 остаются исходными. Compat не включает
+новые4семейства; переключение профиля не является откатом кэша или сервера.
+
+Восстановление исходников
+
+source.zip.enc — AES-256-GCM архив. Для расшифровки нужен отдельный приватный
+renderer-source-aes256.key владельца. Он не входит в Git,release,ZIP или GHA.
+Команда: node decrypt_source_backup.cjs source.zip.enc NEW_RECOVERY.zip PRIVATE_KEY_FILE
+Проверяются GCM, исходный SHA256, затем CRC и SHA256 каждого manifest member.
+Отсутствующий ключ нельзя заменить случайным: старый архив им не открыть.
+P12, пароли подписи, masterAES и credentials игрового сервера не включены.
+
+После проверки распакуйте архив в новый пустой каталог. Сохраните корневой
+RECOVERY-MANIFEST.json и вложенный work/engine-graphics-20261209/.
+Не распаковывайте поверх работающего проекта. Затем из восстановленного дерева:
+python work/engine-graphics-20261209/recovery-dependencies/restore_workspace.py --destination NEW_EMPTY_WORKSPACE
+Restorer сначала проверяет все имена, размеры, хеши, Windows aliases и
+file/parent collisions, затем создаёт только новые файлы. Ничего не удаляет
+и не перезаписывает. Лимиты:<=4096 archive members,<=16MiB/file,<=128MiB total.
+Часть исторических зависимостей разворачивается в исходные work/... пути;
+они перечислены в recovery-dependencies/manifest.json с originWorkspacePath.
+
+Активные исходники находятся в work/engine-graphics-20261209/.
+Git-представление того же stage — engine/2.4.4/ в ревизии проверенного выпуска.
+build/scene-build-report.json закрепляет полный активный sourceSHA256 набор,
+команды NDK, ARM32/ARM64 размеры, SHA256,3JNI exports и16KiB alignment.
+Набор может быть больше исторических43/46файлов: используйте точный final report,
+а не старое фиксированное количество. Все headers/.inc/.xml и маленькие LABAPK,
+попавшие в manifest, сохраняются; LAB не доказывает запуск игрового APK.
+
+Официальные SDK/NDK и Python packages перечислены в
+recovery-dependencies/external-prerequisites.json и toolchain/ndk.json.
+Большие toolchain/APK не дублируются в source ZIP. После загрузки точных архивов
+на другом ПК исправляйте только локальные пути в отдельной recovery-копии.
+Для пересборки native используйте build_scene.py, затем build_apk.py --profile
+full либо compat. Новый APK из исходников требует приватного ключа владельца
+для обновления существующего приложения. Без него восстановление готовых
+подписанных APK через capsules по-прежнему работает.
+
+prepare_builder.py и prepare_release_tools.py проверяют закреплённые parent
+inputs из2.4.3. Их небольшие исторические зависимости включены отдельно.
+Bootstrap/isolation scripts сохранены для истории; не запускайте их повторно
+поверх финального дерева и не обращайтесь к параллельному engine-morning stage.
+Старые абсолютные пути в исторических receipts являются provenance, а не
+утверждением нового запуска. Некоторые optional сравнения с прежними ресурсами
+требуют отдельно пиннутый старый выпуск; вся его среда не объявляется bundled.
+
+QAscope
+
+Восемь seals и aggregate различают component GPU, native VM, wrapper,
+Android LAB/static APK и реальный Game. В этом комплекте запуск игрового APK,
+физического телефона и live Game frame не подтверждён; appInstallationVerified
+остаётся false, пока отдельная реальная проверка не докажет обратное.
+Нет нового world/HUD hook, динамических shadow-casters, серверной установки,
+изменений БД или перезапуска игрового сервера. Проверенный callerLR material
+wrapper сам по себе не доказывает live GOT-install или shader-cache warmup.

@@ -1,0 +1,32 @@
+{
+  "schema": "rrp-render244-integrated-material-core-independent-review-v1",
+  "createdUTC": "2026-12-09T02:31:36.420986+00:00",
+  "status": "no-concrete-code-blocker",
+  "reviewer": "miniapp_backend",
+  "sourceSHA256": {
+    "materials/material_link.cpp": "42e78a30bd389c7d3122d5d5e75b0a577af31dd94680c87718ceea2c18137172",
+    "materials/material_link.h": "eb9e90640aee5199b31144a507d14f167da0ceb32b4cc7db6024a4db61426f46",
+    "normal_math/normal_adapter.cpp": "8b584986be89736dc01aaaeb6cff9bb87cfa526ae798a09d15dc859ddbe2a1a4",
+    "materials/material_bridge.cpp": "11e142d02581ab75f95f92ee7f85b504d3b9f618cb718a21b46b801a6822ddb9"
+  },
+  "actualWrapperReport": "validation/android-smoke/wrapper-result-74b2d3d9-29804a6d/report.json",
+  "actualWrapperReportSHA256": "6a58cf29a335aad2a5381446fd72708742f60c25ee22ae3220c37b84cadfbb5b",
+  "actualDriver": "public GLES2 Android Emulator OpenGL ES Translator / SwiftShader; no physical GPU or Game",
+  "reviewFindings": [
+    "Selection short-circuits one baseline transform; gradient capability failure does not publish its candidate. New matte/prelit/car exact families precede legacy lighting/env fallback.",
+    "All relevant varying-budget reasons participate in fallback result; no source is detached before candidate selection/normal adapter/overlay and both clone compiles finish.",
+    "Existing inverse-transpose normal adapter runs before secondary76 fingerprinting. Unknown overlay leaves the chosen baseline unchanged; car/prelit/matte do not silently acquire secondary lobes.",
+    "Original attached source objects are preserved; RAII restores attachments on every post-replacement exit. Clone compile failure forwards original once; clone link failure restores and relinks original.",
+    "Shared shaders/current program/pending deletion/unsupported capabilities retain existing fallbacks, verified by real-driver lifecycle tests.",
+    "New per-component counters increment only after successful candidate link and restoration. Failed clones/unknown/budget paths do not increment; selection flags identify one baseline component, overlay count is separate.",
+    "Legacy environment formula matcher deliberately permits an unused extra vertex function. This differs from strict whole-source new-family matching; V2fixture uses a changed Fresnel coefficient for its semantic-negative check and preserves the harmless helper."
+  ],
+  "blockingFindings": [],
+  "actualReadbackPixelsComparedHere": false,
+  "independentComponentPixelQualificationsSeparate": true,
+  "nativeHookInstalledOrGameExecuted": false,
+  "limits": [
+    "This peer reviews the pure link wrapper and observed offscreen GL state behavior; it does not prove live Game installation or per-part scene activation.",
+    "CPU/driver/context and source-binding coverage is bounded to the pinned inputs; no physical ARM, phone FPS or complete Game frame claim."
+  ]
+}

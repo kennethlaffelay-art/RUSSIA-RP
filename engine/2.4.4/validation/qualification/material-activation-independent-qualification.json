@@ -1,0 +1,85 @@
+{
+  "schema": "rrp-material-activation-independent-qualification-v1",
+  "status": "passed",
+  "createdUTC": "2026-12-09T02:17:01.905993+00:00",
+  "scope": "Bounded exact packaged ARM32/ARM64 native Build\u2192source rewriter\u2192typed glShaderSource\u2192glLink caller evidence plus read-only independent review and stats-only source rebind to current production bridge. Not a live installation or GPU/Game activation claim.",
+  "sourceBinding": {
+    "work/engine-graphics-20261209/validation/activation-independent/rebind_stats.py": "c476ffbc136074ab08078f0c57e5e1e30a2d5cb80d8bdf084276e8c1eebee3e3",
+    "work/engine-graphics-20261209/materials/material_bridge.cpp": "11e142d02581ab75f95f92ee7f85b504d3b9f618cb718a21b46b801a6822ddb9",
+    "work/engine-graphics-20261209/validation/activation-independent/origin/material_bridge.94bc.cpp": "94bc2de4e1e0b197feb2f56d4903e68ba14870e75bfa7d7e94c4b60374e63ce7",
+    "work/engine-graphics-20261209/validation/activation-independent/origin/verify_native_abi.d853.py": "d853847be4aabcc28a59e2eb4e938c67463c190a439b4dc41cbafae251cee41c",
+    "work/engine-graphics-20261209/research/material-activation-audit/probe_activation.py": "a070399d9d64f2ac05354ec0926725c9c67ada7cb6fcd7a8a3b35190c4a15214"
+  },
+  "artifactBinding": {
+    "nativeCallerProof": {
+      "path": "work/engine-graphics-20261209/research/material-activation-audit/activation-proof.json",
+      "sha256": "e370ba3747c0dd0d6f627517844f03d80a8dd45dc040e5ff978fc0d54fbcc974",
+      "bytes": 170212
+    },
+    "nativeCallerHandoff": {
+      "path": "work/engine-graphics-20261209/research/material-activation-audit/handoff.json",
+      "sha256": "01e0fd335f1a07f4c539c864615026bff40f1d492bb1a97b7c1b615d77afdab1",
+      "bytes": 1653
+    },
+    "currentSourceStatsRebind": {
+      "path": "work/engine-graphics-20261209/validation/activation-independent/final-stats-rebind.json",
+      "sha256": "cacec3ecb211b55c73c47f84c5684f669a539fe846c519177c5ffd6ee699c737",
+      "bytes": 4278
+    },
+    "historicalSourceOrigin": {
+      "path": "work/engine-graphics-20261209/validation/activation-independent/origin/material_bridge.94bc.cpp",
+      "sha256": "94bc2de4e1e0b197feb2f56d4903e68ba14870e75bfa7d7e94c4b60374e63ce7",
+      "bytes": 16569
+    },
+    "historicalNativeVMHelperOrigin": {
+      "path": "work/engine-graphics-20261209/validation/activation-independent/origin/verify_native_abi.d853.py",
+      "sha256": "d853847be4aabcc28a59e2eb4e938c67463c190a439b4dc41cbafae251cee41c",
+      "bytes": 7819
+    },
+    "readOnlyPeerReviewHistorical": {
+      "path": "work/engine-graphics-20261209/validation/reviews/material-activation-peer-review.json",
+      "sha256": "4c1d242ecea82fd068ae3932cc1571fdd8984749be9d07864fd9e31127ff9594",
+      "bytes": 2615
+    },
+    "combinedNativeBuild": {
+      "path": "work/engine-graphics-20261209/build/scene-build-report.json",
+      "sha256": "314740203267724b963c6175b49b685d4fed4a2ca1e7e2cc4311389f50d3a217",
+      "bytes": 8632
+    }
+  },
+  "checks": {
+    "nativeCases": 32,
+    "nativeABIs": [
+      "armeabi-v7a",
+      "arm64-v8a"
+    ],
+    "sourceFamilies": 4,
+    "controlledGameQualityLevels": 4,
+    "typedEffectiveShaderSources": 64,
+    "explicitSignedSourceLengthHashesChecked": true,
+    "nativeCallerLRMatchesCurrentRangePredicate": true,
+    "nativeBuildBodyUnchangedBeforeAndAfter": true,
+    "uniquePLTSlotAndDynamicTableChecked": true,
+    "currentGuardInstallerAndForwardingSourceByteExactToOrigin": true,
+    "onlyCurrentChangesFourStatsLines": true,
+    "actualCompiledCppGuardExecuted": false,
+    "actualAndroidInstallerExecuted": false,
+    "actualDriverLinkExecutedInCallerProof": false
+  },
+  "historicalSourceRebinding": "Native proof e370 and peer4c1d stay unchanged with original metadata. Current bridge11e142 differs from historical94bc only four statsJSON lines; exact original source/helper copies are retained locally and explicitly mapped by final-stats-rebind.json.",
+  "actualGame": false,
+  "actualES2Driver": false,
+  "actualAndroidDriver": false,
+  "physicalPhone": false,
+  "appInstallationVerified": false,
+  "productionActivationVerified": false,
+  "productionHooksInstalledByThisReview": false,
+  "limits": [
+    "Native VM import resolution, memory/allocator/quality and successful GL compile-status boundaries are explicit finite stubs. Each64MiB case stops atglLinkProgram before driver.",
+    "Current C++installer/guard is not executed by the historical native caller proof; the unchanged same caller predicate is checked against recorded actual machine returnPC.",
+    "Android loader/dlsym/mprotect/CAS/permission restore, foreign interception and shader-cache warmup timing remain required live conditions.",
+    "Source-build/lifecycle driver qualification of the material wrapper and absentGame JNI smoke are separate seals; neither proves actualGame shading activation.",
+    "Historical proof source metadata is retained rather than silently rewritten. Exact-byte origin aliases and stats-only diff explain its binding to the current bridge.",
+    "No liveGame frame, physical ARM GPU, realheadlight position transport or FPS claim."
+  ]
+}

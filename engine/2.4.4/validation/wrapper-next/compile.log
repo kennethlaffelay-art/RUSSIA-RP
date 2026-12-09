@@ -1,0 +1,4 @@
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-graphics-20261209\validation\wrapper-next\wrapper_fixture_v2.cpp:78:58: error: invalid operands to binary expression ('const char *const' and 'const char[43]')
+   78 |  if(item.family=="env") {std::string extended=item.vertex+"\nfloat qaUnusedFunction(){return .03125;}\n";Item preserved{item.name+"-unused-helper",item.family,extended.c_str(),item.fragment};auto p=create(preserved);check(run(p)==LinkResult::Improved,"legacy known reflection block tolerates unused helper");check(originalCalls==1&&linked(p.p)&&cloneVertex.find("qaUnusedFunction")!=std::string::npos,"legacy unused helper retained, not silently deleted");state(p,preserved);cleanup(p);}
+      |                                               ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.

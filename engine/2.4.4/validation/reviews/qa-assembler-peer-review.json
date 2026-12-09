@@ -1,0 +1,46 @@
+{
+  "schema": "rrp-244-qa-assembler-peer-review-v1",
+  "status": "passed",
+  "createdUTC": "2026-12-09T02:30:14.571841+00:00",
+  "scope": "Read-only source review of explicit reviewed-input gates and comparison of the actual frozen aggregate to all8canonical seals, native/APK metadata and limits; no repeated GPU/ABI/fullAPK payload tests.",
+  "sourceBinding": {
+    "work/engine-graphics-20261209/assemble_qa.py": "4e4530916167e3441e2cd61c529f9c681aebd1627190a1bf3af8ae7c0918ed41"
+  },
+  "artifactBinding": {
+    "actualAggregate": {
+      "path": "work/engine-graphics-20261209/qa.json",
+      "sha256": "c4f21c6f43cb7637dc868de40124d4c91ca62045c54b62fadaa88c39de58a7b6",
+      "bytes": 92830
+    },
+    "reviewedInputPins": {
+      "path": "work/engine-graphics-20261209/reviewed-qa-inputs.json",
+      "sha256": "8155cbd53751cada1ea4b1e3fb7f56d1d90f3bfd30db53dbd8ff1ad336768d97",
+      "bytes": 1999
+    },
+    "nativeBuild": {
+      "path": "work/engine-graphics-20261209/build/scene-build-report.json",
+      "sha256": "314740203267724b963c6175b49b685d4fed4a2ca1e7e2cc4311389f50d3a217",
+      "bytes": 8632
+    }
+  },
+  "checks": {
+    "requiredCanonicalSeals": 8,
+    "actualCanonicalHashesMatchReviewedPins": true,
+    "scopesLimitsAndDeclaredDriverFlagsCopiedExactly": true,
+    "sourceArtifactBindingCountRecomputed": 369,
+    "uniqueVerifiedFilesRecomputed": 256,
+    "assemblerHashCountOrderingCorrected": true,
+    "fullCompatNativeScopeCorrect": true,
+    "GameAppInstallPhysicalFlagsRemainFalse": true,
+    "versionCode": 98,
+    "cacheGeneration": 23
+  },
+  "actualGame": false,
+  "actualGLRerun": false,
+  "APKInstalled": false,
+  "limits": [
+    "The assembler itself verified actual current source/artifact streaming hashes; this peer step independently compared frozen metadata/identities and source logic without rehashing alllargeAPKs.",
+    "Historical failed research receipts and old activation source are intentional bound evidence, not passed runtime tests; current semantic/stats rebind limitations remain explicit.",
+    "Eight component/static/LAB scopes do not establish live Game activation, physical ARM GPU behavior or a mainclient update chain."
+  ]
+}

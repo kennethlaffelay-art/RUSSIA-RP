@@ -1,0 +1,47 @@
+{
+  "schema": "rrp-OFF-world-dynamic-v2-independent-source-review-v1",
+  "createdUTC": "2026-12-09T02:57:23.042976+00:00",
+  "status": "controlled-laboratory-domain-passed-runtime-activation-unproved",
+  "runtimeEnabled": false,
+  "prototypeManifestSHA256": "40efd50a26661967e373980f564816c5316d2c531a6efeda5e68d20611dd501e",
+  "sourceBinding": {
+    "work/engine-graphics-20261209/research/world-dynamic-fragment/prepare_prototype_v2.py": "37915afdd421ee5e52b9f77b1cf9eef4f8dde83f5c213d5d643ceb9572b17478",
+    "work/engine-graphics-20261209/research/world-dynamic-fragment/prepare_prototype.py": "8520e26910b877a80d212c801c05fcf126cee9a04edcc82fecc28b5dfd8af002"
+  },
+  "GPUOracle": {
+    "file": "independent/gpu-oracle-v2.json",
+    "sha256": "36d6e6873ad76b923832e148bdf6dbdd3eaa7d81f203dca5c615edbe4144502c",
+    "pixelComparisons": 110080,
+    "worstRGBErrorByte": 1.1691019970591014,
+    "fixedRGBToleranceByte": 3.0,
+    "disabledByteExactChecks": 256,
+    "SunMaskedUniformChangeByteExactChecks": 12
+  },
+  "reviewFindings": [
+    "Derivative evaluation is nested only under a uniform tag predicate; coverage/mask/normal-dependent branches occur after the derivatives.",
+    "Original post-curve interpolated Out_Color remains the baseline. The oracle separately interpolates pre-curve Base for Curve(Base+D)-Curve(Base); it does not replace baseline with Curve(interpolatedBase).",
+    "Ambient MaterialAmbient.w remains native alpha. The role carrier uses the otherwise unused MaterialEmissive.w in this captured unlit family.",
+    "All27 representable valid/dynamic states require dynamic subset valid. Invalid subset and out-of-range/half-code controls preserve nativeRGBA; nearby arbitrary floats remain outside the fail-closed claim because lowp may quantize them.",
+    "All12 programs have exactly the expected8 additional active fixed uniforms and unchanged active attributes. No source/runtime producer or installation exists.",
+    "Effective coverage weights only the new RGB delta. Standard alpha blend applies its own alpha again; this is intentional conservative weighting, not a fully energy-conserving renderer.",
+    "gl_FrontFacing orientation depends on known CCW state; mirror/singular determinants disable the new branch. Live native winding/primitive policy is still an activation gate.",
+    "Sun exclusion is conditional on correct dynamic-role bits; the shader cannot identify a Sun vector by itself. Controlled mask6 was invariant to changed Dir1SunRGB on all12 programs."
+  ],
+  "inputDomain": [
+    "Finite bounded planar CCW triangles; scalar oracle uses affine world transforms and independent geometric cross product.",
+    "Nonnegative MaterialDiffuse RGB and finite native-like lightRGB; negative material coefficients are not qualified.",
+    "Positive nonuniform/shear matrices plus negative/singular/tiny-determinant disable controls.",
+    "RGBA8 output, constant authored-like texture, per-vertex varied bakedRGB/alpha; no blend plus straight-alpha/ONE blend controls.",
+    "Actual host IntelANGLE GLES3 only; no AndroidES2 or physical GPU/phone claim."
+  ],
+  "remainingActivationBlockers": [
+    "Native scoped point/directional role selection, freshness and queue ownership for this unlit family.",
+    "Scoped fixed-ID uniform carrier producer and restoration/default state on every relevant draw.",
+    "Native front-face/primitive winding and finite bounded world-matrix policy.",
+    "Runtime exact-family gate, derivative/highp checks and owned compile/link/rollback before publication."
+  ],
+  "productionOr244ArtifactsChanged": false,
+  "GameFrame": false,
+  "newPointDistanceConeShadowInput": false,
+  "blockingFindingsForControlledLab": []
+}

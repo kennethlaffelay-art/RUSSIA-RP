@@ -1,13 +1,14 @@
 {
-  "schema": "rrp-render243-external-replay-prerequisites-v1",
+  "schema": "rrp-render244-external-replay-prerequisites-v1",
   "sdkManifest": "recovery-dependencies/original/work/unified-launch-20261206/toolchain/toolchain.json",
   "ndkManifest": "toolchain/ndk.json",
-  "sourceBaseVersion": "2.4.2",
-  "sourceBaseCommit": "9292f649c1efd7faf4c190da326a67838fae656e",
+  "sourceBaseVersion": "2.4.3",
+  "sourceBaseCommit": "b74b6a7ec7ef2693b6e484484874c55e982f97da",
   "runtimeBaseAPK": {
-    "name": "RUSSIA-RP-2.4.2.apk",
-    "sha256": "bfa73b587658a8cba06c7b3a04941eb5733e013d3c426555ac14fe9a4ff7770f",
-    "url": "https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/russia-rp-v2.4.2/RUSSIA-RP-2.4.2.apk"
+    "name": "RUSSIA-RP-2.4.3.apk",
+    "bytes": 374865217,
+    "sha256": "b5c6f4ab04ee4e341cadcdb9c397a53315a3acdc10baf9f705470b56af1086ae",
+    "url": "https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/russia-rp-v2.4.3/RUSSIA-RP-2.4.3.apk"
   },
   "pythonPackagesObserved": {
     "cryptography": "50.0.2",
@@ -24,7 +25,13 @@
     "VM replay requires the exact Game binaries from the pinned base APK. No Game or driver executes in finite VM tests.",
     "Signing keys and source AES master key remain private external owner material, never bundled."
   ],
-  "candidateAPKs": {
+  "pinnedCompressor": {
+    "version": "zstd1.5.7 win64",
+    "sha256": "8076aae03feac7c66b319579e82172eed168deed2a3f25e5e2d3c60f55e84111",
+    "workspacePath": "work/unified-launch-20261206/toolchain/zstd-cli/zstd-v1.5.7-win64/zstd.exe",
+    "scope": "Optional source capsule transport replay; already-signed APK recovery uses pinned Python zstandard0.25.0."
+  },
+  "previousReleaseAPKs": {
     "full": {
       "name": "RUSSIA-RP-2.4.3.apk",
       "bytes": 374865217,
@@ -38,10 +45,6 @@
       "url": "https://github.com/kennethlaffelay-art/RUSSIA-RP/releases/download/russia-rp-v2.4.3/RUSSIA-RP-2.4.3-compat.apk"
     }
   },
-  "pinnedCompressor": {
-    "version": "zstd1.5.7 win64",
-    "sha256": "8076aae03feac7c66b319579e82172eed168deed2a3f25e5e2d3c60f55e84111",
-    "workspacePath": "work/unified-launch-20261206/toolchain/zstd-cli/zstd-v1.5.7-win64/zstd.exe",
-    "scope": "Optional source capsule transport replay; already-signed APK recovery uses pinned Python zstandard0.25.0."
-  }
+  "candidate244Status": "Final APK/source/QA bindings remain pending until parent freeze. No app installation or live Game claim.",
+  "signingAndMasterAESKeysBundled": false
 }

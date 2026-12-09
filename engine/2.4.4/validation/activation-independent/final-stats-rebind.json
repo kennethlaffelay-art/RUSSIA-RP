@@ -1,0 +1,70 @@
+{
+  "schema": "rrp-material-activation-final-stats-rebind-v1",
+  "status": "passed",
+  "createdUTC": "2026-12-09T02:16:17.127054+00:00",
+  "scope": "Historical32case native caller proof rebind to current source by exact whole-file subtraction of four statsJSON-only lines; no VM/GL/installer rerun.",
+  "oldBridge": {
+    "path": "work/engine-graphics-20261209/validation/activation-independent/origin/material_bridge.94bc.cpp",
+    "sha256": "94bc2de4e1e0b197feb2f56d4903e68ba14870e75bfa7d7e94c4b60374e63ce7",
+    "bytes": 16569
+  },
+  "currentBridge": {
+    "path": "work/engine-graphics-20261209/materials/material_bridge.cpp",
+    "sha256": "11e142d02581ab75f95f92ee7f85b504d3b9f618cb718a21b46b801a6822ddb9",
+    "bytes": 16872
+  },
+  "prefixBeforeStatsByteExact": true,
+  "entireFileExactAfterRemovingFourStatsLines": true,
+  "removedStatsLines": [
+    "    const auto successful=successfulMaterialLinks();",
+    "     <<\",\\\"graphicsVersion\\\":\\\"2.4.4\\\",\\\"successfulMatteLinks\\\":\"<<successful.matte",
+    "     <<\",\\\"successfulPrelitLinks\\\":\"<<successful.prelit<<\",\\\"successfulCarLinks\\\":\"<<successful.car",
+    "     <<\",\\\"successfulSecondaryLinks\\\":\"<<successful.secondary"
+  ],
+  "historicalSourceAliases": {
+    "work/engine-graphics-20261209/materials/material_bridge.cpp": {
+      "path": "work/engine-graphics-20261209/validation/activation-independent/origin/material_bridge.94bc.cpp",
+      "sha256": "94bc2de4e1e0b197feb2f56d4903e68ba14870e75bfa7d7e94c4b60374e63ce7",
+      "bytes": 16569
+    },
+    "work/engine-upgrade-20261208/lighting/headlights/verify_native_abi.py": {
+      "path": "work/engine-graphics-20261209/validation/activation-independent/origin/verify_native_abi.d853.py",
+      "sha256": "d853847be4aabcc28a59e2eb4e938c67463c190a439b4dc41cbafae251cee41c",
+      "bytes": 7819
+    }
+  },
+  "sourceBinding": {
+    "work/engine-graphics-20261209/validation/activation-independent/rebind_stats.py": "c476ffbc136074ab08078f0c57e5e1e30a2d5cb80d8bdf084276e8c1eebee3e3",
+    "work/engine-graphics-20261209/materials/material_bridge.cpp": "11e142d02581ab75f95f92ee7f85b504d3b9f618cb718a21b46b801a6822ddb9",
+    "work/engine-graphics-20261209/validation/activation-independent/origin/material_bridge.94bc.cpp": "94bc2de4e1e0b197feb2f56d4903e68ba14870e75bfa7d7e94c4b60374e63ce7",
+    "work/engine-graphics-20261209/validation/activation-independent/origin/verify_native_abi.d853.py": "d853847be4aabcc28a59e2eb4e938c67463c190a439b4dc41cbafae251cee41c",
+    "work/engine-graphics-20261209/research/material-activation-audit/probe_activation.py": "a070399d9d64f2ac05354ec0926725c9c67ada7cb6fcd7a8a3b35190c4a15214"
+  },
+  "artifactBinding": {
+    "historicalNativeProof": {
+      "path": "work/engine-graphics-20261209/research/material-activation-audit/activation-proof.json",
+      "sha256": "e370ba3747c0dd0d6f627517844f03d80a8dd45dc040e5ff978fc0d54fbcc974",
+      "bytes": 170212
+    },
+    "producerHandoff": {
+      "path": "work/engine-graphics-20261209/research/material-activation-audit/handoff.json",
+      "sha256": "01e0fd335f1a07f4c539c864615026bff40f1d492bb1a97b7c1b615d77afdab1",
+      "bytes": 1653
+    },
+    "historicalPeerReview": {
+      "path": "work/engine-graphics-20261209/validation/reviews/material-activation-peer-review.json",
+      "sha256": "4c1d242ecea82fd068ae3932cc1571fdd8984749be9d07864fd9e31127ff9594",
+      "bytes": 2615
+    }
+  },
+  "actualVMRerun": false,
+  "actualGLDriver": false,
+  "actualGame": false,
+  "productionHooksInstalled": false,
+  "limits": [
+    "The historical proof is retained unchanged with its original source metadata. Exact-byte local origin copies resolve that metadata explicitly.",
+    "Only the current stats getter adds a successful-link snapshot, graphicsVersion and four counters; caller/install/forward/body/GOT logic remains byte-identical in source.",
+    "NativeGame bytes, typed shader API source arguments and LR evidence were exercised historically; current compiled C++installer/guard and real Android loader/CAS/cache warmup are not executed here.",
+    "Origin helper copies preserve exact reviewed bytes; this receipt does not claim a portable standalone VM replay runner."
+  ]
+}

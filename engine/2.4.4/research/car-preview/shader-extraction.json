@@ -1,0 +1,69 @@
+{
+  "schema": "rrp-authored-car-preview-exact-shader-extraction-v1",
+  "createdUTC": "2026-12-09T02:36:42.421665+00:00",
+  "profile": "0x0100e022 Gamequality3 static3directional Out_Refl clearbit6 nofog",
+  "before243ActualCandidateReady": false,
+  "beforeUsesExactCapturedNative": true,
+  "afterCarCandidateReady": true,
+  "normalAdapterApplied": true,
+  "baselineGradientCapabilityQueries": 0,
+  "selectionBits": 6,
+  "probeBuildReportSHA256": "c0ea9070170e8792d38ef1f1b71095ba12a39cb62ae5b03d2f6308468b05eec5",
+  "probeSHA256": "024f233024080650fdd23c1101101806ed46fdcf566ff6114f07fe372efd5c62",
+  "extractorSHA256": "3114c59c618d615bc644a07d221d67fddb90fe5f5d396268b7a911d9f6e7af33",
+  "underlyingPureVM_SHA256": "ce87a0963c1ab8191cbef8fd380a69e3f3ef27681b37466eb6152ac0b1d76816",
+  "ELFLoaderSHA256": "d853847be4aabcc28a59e2eb4e938c67463c190a439b4dc41cbafae251cee41c",
+  "boundedVMMapBytes": 67108864,
+  "allocatorHighWaterBytes": 2256560,
+  "allocatorCalls": 1449,
+  "importCalls": {
+    "pthread_mutex_lock": 8,
+    "syscall": 4,
+    "pthread_mutex_unlock": 8,
+    "__cxa_atexit": 4,
+    "malloc": 1449,
+    "memcpy": 18,
+    "memchr": 1008,
+    "memmove": 45480,
+    "free": 1336,
+    "strlen": 153,
+    "memcmp": 451
+  },
+  "stages": {
+    "before.vertex": {
+      "file": "before.vertex.glsl",
+      "bytes": 2078,
+      "sha256": "e8d29fbd1771793103858a8aca8937aa19b2c28e9483813805fd870bebe29833",
+      "equalToFrozenSource": "work/engine-graphics-20261209/research/car-feasibility/rewritten/actual-0100e022-mpq0-gq3.vertex.glsl",
+      "frozenSourceSHA256": "e8d29fbd1771793103858a8aca8937aa19b2c28e9483813805fd870bebe29833"
+    },
+    "before.fragment": {
+      "file": "before.fragment.glsl",
+      "bytes": 1239,
+      "sha256": "897ee3441e415f1ab1e85df24c558df1be00d0e0928af3545f6ae9f0840b4ffe",
+      "equalToFrozenSource": "work/engine-graphics-20261209/research/car-feasibility/rewritten/actual-0100e022-mpq0-gq3.fragment.glsl",
+      "frozenSourceSHA256": "897ee3441e415f1ab1e85df24c558df1be00d0e0928af3545f6ae9f0840b4ffe"
+    },
+    "after.vertex": {
+      "file": "after.vertex.glsl",
+      "bytes": 2255,
+      "sha256": "c04ea408d1c67ad678700ab8922712bde611a286a5a3b30c27c052dd88b95e61",
+      "equalToFrozenSource": "work/engine-graphics-20261209/lighting/car-next/extracted/profile-19-normal.vertex.glsl",
+      "frozenSourceSHA256": "c04ea408d1c67ad678700ab8922712bde611a286a5a3b30c27c052dd88b95e61"
+    },
+    "after.fragment": {
+      "file": "after.fragment.glsl",
+      "bytes": 2697,
+      "sha256": "2e4d20740ae17451cead91822637afb16c5688c9e8881cc5db9bbdf32e8c93da",
+      "equalToFrozenSource": "work/engine-graphics-20261209/lighting/car-next/extracted/profile-19-normal.fragment.glsl",
+      "frozenSourceSHA256": "2e4d20740ae17451cead91822637afb16c5688c9e8881cc5db9bbdf32e8c93da"
+    }
+  },
+  "manualShaderTranslation": false,
+  "driverOrAndroidExecuted": false,
+  "limits": [
+    "The exact243 pure selection expression and its actual functions are executed; whole native GLlink wrapper/driver/context is not executed by this CPU extraction.",
+    "The derivative query boundary is never reached for this Out_Refl input, so it cannot change the baseline fallback decision.",
+    "Allocator/memory/ASCII and single-thread static-init mutex/gettid boundaries are finite stubs; no concurrency or OS claim."
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "schema": "rrp-render244-recovery-closure-audit-v1",
+  "status": "passed-selection-and-preflight",
+  "caseCount": 11,
+  "checks": [
+    {
+      "name": "all-selected-stage-and84-dependency-preflight",
+      "passed": true,
+      "plannedTargets": 2928
+    },
+    {
+      "name": "NUL",
+      "rejected": true
+    },
+    {
+      "name": "control",
+      "rejected": true
+    },
+    {
+      "name": "traversal",
+      "rejected": true
+    },
+    {
+      "name": "absolute",
+      "rejected": true
+    },
+    {
+      "name": "reserved",
+      "rejected": true
+    },
+    {
+      "name": "trailing-dot",
+      "rejected": true
+    },
+    {
+      "name": "file-parent",
+      "rejected": true
+    },
+    {
+      "name": "case-alias",
+      "rejected": true
+    },
+    {
+      "name": "existing-destination-refused",
+      "rejected": true
+    },
+    {
+      "name": "new-empty-tiny-copy",
+      "passed": true,
+      "files": 2,
+      "destination": "validation/recovery/tiny-restore-3910504b50424dc38e6b36b2f648db0d"
+    }
+  ],
+  "selectedMembersObserved": 2844,
+  "selectedBytesObserved": 90129811,
+  "plannedRestoreTargets": 2928,
+  "plannedRestoreBytes": 94640285,
+  "maximumMembers": 4096,
+  "maximumRestoreBytes": 134217728,
+  "dependencyCount": 84,
+  "dependencyBytes": 4510474,
+  "activeBuildReport": {
+    "path": "build/scene-build-report.json",
+    "bytes": 8632,
+    "sha256": "314740203267724b963c6175b49b685d4fed4a2ca1e7e2cc4311389f50d3a217"
+  },
+  "activeSourcePinsObserved": 56,
+  "activeSourcePinMismatchesAtObservation": [],
+  "sourceBinding": {
+    "prepare_builder.py": {
+      "path": "prepare_builder.py",
+      "bytes": 3812,
+      "sha256": "0270e2b5f51198c76e55285b725acd8641d9cd955a38c85e00cd7485c6524237"
+    },
+    "build_apk.py": {
+      "path": "build_apk.py",
+      "bytes": 10952,
+      "sha256": "7e1f8fe8741ceb8cad9d5373f254e0787c7c7884a1ec79570372498dd52b41c9"
+    },
+    "prepare_release_tools.py": {
+      "path": "prepare_release_tools.py",
+      "bytes": 7096,
+      "sha256": "9ccf8ca58efac656cabc678d256f8c351965639af8be98bcf67cc60e953398cb"
+    },
+    "release-tools/reconstruct_release.py": {
+      "path": "release-tools/reconstruct_release.py",
+      "bytes": 16249,
+      "sha256": "638ed13eac8a459b91bd734b3c0d91d4a03c4894806f35f5eb381b55b80b90db"
+    },
+    "release-tools/prepare_publication.py": {
+      "path": "release-tools/prepare_publication.py",
+      "bytes": 10742,
+      "sha256": "0c3355f7b8c4c4c0ba4229fca4da4491998da7506c139dc7920d2e90adc807b5"
+    },
+    "release-tools/create_capsules.py": {
+      "path": "release-tools/create_capsules.py",
+      "bytes": 5039,
+      "sha256": "80f9c9b89bc4e45a58729b3e33b51fc96eec5f51f2ebf42d45abe2976e776188"
+    },
+    "release-tools/publish.template.yml": {
+      "path": "release-tools/publish.template.yml",
+      "bytes": 6660,
+      "sha256": "fbebfa7dee4420d31b6b1cc475409ecbd9469ea39b13d857270d916a411a48c6"
+    },
+    "RECOVERY-244.txt": {
+      "path": "RECOVERY-244.txt",
+      "bytes": 8109,
+      "sha256": "d14addfdca0a35d36610100575bbf9fea38b0df83d6129e282eccbb3c231a264"
+    },
+    "recovery-dependencies/restore_workspace.py": {
+      "path": "recovery-dependencies/restore_workspace.py",
+      "bytes": 4940,
+      "sha256": "39567ca4b6cd58712582e8ef9db618552e663a67ce6eb1fbbedfe6dac2ff9132"
+    }
+  },
+  "dependencyManifest": {
+    "path": "recovery-dependencies/manifest.json",
+    "bytes": 47269,
+    "sha256": "8e39bea9a1ec096d10f47081ea7e7650b215e4157b3cdb75b2d4e8a39e815d5b"
+  },
+  "externalPrerequisites": {
+    "path": "recovery-dependencies/external-prerequisites.json",
+    "bytes": 2520,
+    "sha256": "2f2aed33347cb6916a23520d0f4cd24626f442a9f3460d30d33301a0cd909493"
+  },
+  "auditSource": {
+    "path": "validation/recovery/audit_closure.py",
+    "bytes": 6500,
+    "sha256": "fe719e06957c6a2c4be59f9846d392e0cab96b0bf1349ae7229ecdf4330f4862"
+  },
+  "actualFinalArchiveAuthenticated": false,
+  "secretCanaryRun": false,
+  "actualGame": false,
+  "keysRead": false,
+  "oldStagesModified": false,
+  "limits": [
+    "Current source selection/preflight only; root owns final AES-GCM archive, member/hash/canary verification and publication. Current producer activity can add files or replace the build report after this observation.",
+    "Tiny positive actual restore is2files; full planned recovery is validated entirely in memory and not copied.",
+    "Historical bootstrap/isolation scripts and optional old resource comparisons are provenance, not a promise to reconstruct every previous workspace or private owner environment.",
+    "Official SDK/NDK/packages, the exact243 signed baseline and private signing/AES owner files remain external and listed separately."
+  ]
+}

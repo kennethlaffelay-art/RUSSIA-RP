@@ -1,0 +1,55 @@
+{
+  "schema": "rrp-render244-release-helper-independent-review-v1",
+  "createdUTC": "2026-12-09T02:24:40.395745+00:00",
+  "status": "no-blocking-issue-before-packaging-staging-pending",
+  "reviewer": "miniapp_backend",
+  "sourceSHA256": {
+    "prepare_builder.py": "0270e2b5f51198c76e55285b725acd8641d9cd955a38c85e00cd7485c6524237",
+    "build_apk.py": "7e1f8fe8741ceb8cad9d5373f254e0787c7c7884a1ec79570372498dd52b41c9",
+    "builder-derivation.json": "32cfd387135edf8d1b5e559e96ee85036534575891e94e037535c42c29e2f4a8",
+    "prepare_release_tools.py": "9ccf8ca58efac656cabc678d256f8c351965639af8be98bcf67cc60e953398cb",
+    "release-tools/reconstruct_release.py": "638ed13eac8a459b91bd734b3c0d91d4a03c4894806f35f5eb381b55b80b90db",
+    "release-tools/prepare_publication.py": "0c3355f7b8c4c4c0ba4229fca4da4491998da7506c139dc7920d2e90adc807b5",
+    "release-tools/create_capsules.py": "80f9c9b89bc4e45a58729b3e33b51fc96eec5f51f2ebf42d45abe2976e776188",
+    "release-tools/publish.template.yml": "fbebfa7dee4420d31b6b1cc475409ecbd9469ea39b13d857270d916a411a48c6",
+    "release-tools/derivation-report.json": "bbec8d2f14e1a304efdab81058f90a86c94069448381bff9a716e4fbe9307591",
+    "release-tools/test_templates.py": "3555506a2adfc41f4fc26d9ceab25d976fb1e118586bcd36d6d1bd1aefc0785e",
+    "release-tools/template-checks.json": "f864e0171a61158d966ba0e9008de49ddc4b02fdd801b3e7ebe953886bb4d032"
+  },
+  "readOnlyDerivationEqualityVerified": true,
+  "parentBuilderSHA256": "59eb5e93ab6690d179f47fc4b8b7290632931b26430ed8320e2a2770f58c6b6b",
+  "parentHelperSHA256": {
+    "reconstruct_release.py": "12bd054d1276f42767f6ed72ffdd12fcffe17b3b274c589253f0214098bf142d",
+    "prepare_publication.py": "7380663fe34dfcfcf6dd1378204ef38219fd3a18e8fda0f8469c573534b4ec4c",
+    "create_capsules.py": "a1291d8940127e824b3c4748494ae7b8ee844dba652238303664b1448a829081",
+    "publish.template.yml": "186e7903379fcc42cb72b8a88bc74309df7767ecc01c445266e64ef9bc099f36"
+  },
+  "baseAPK_SHA256": "b5c6f4ab04ee4e341cadcdb9c397a53315a3acdc10baf9f705470b56af1086ae",
+  "baseBytes": 374865217,
+  "version": "2.4.4",
+  "versionCode": 98,
+  "reviewFindings": [
+    "Full replacement scope is AndroidManifest.xml plus exactly two ARM librrpshadows.so entries; compat keeps all native bytes. Both add only render-upgrade-244 feature JSON.",
+    "All15DEX, cacheGate DEX, UI, Game/MP and renderer are compared byte-exact to signed243 baseline. Cache23 SHA/sourceplan/resourceZIP2.4.0 URL remain pinned.",
+    "Source/native input receipt hashes are checked before/after build; actual APK signature/certificate, ZIP CRC/duplicates and16KiB alignment are required.",
+    "All4newfeature toggles are full-only; compat reports native243 capability correctly. Counts96Matte/96Prelit are configuration rows, not60uniqueGPUprograms.",
+    "New helpers reproduce exactly the pinned243-derived semantics without naked numeric substitutions. Decoder cap524288KiB/512MiB and source-part384000B limits remain intact.",
+    "Local capsule verification streams exact signed target bytes through pinnedCLI with count/SHA bounds, kill/wait on overflow and no materialized decoded target.",
+    "Public decoder remains inactive until eight literal freeze markers and exactlyeight named qualified seals bind final APK/source/QA. Privatekey=false/keyUploaded=false and authenticated-source roundtrip/decryption receipt are mandatory.",
+    "Workflow validates reconstructed exact APKs, creates a new tag at GITHUB_SHA, stages draft assets, checks all20 names/sizes/GitHubSHA256digests and resolves tag chain bounded5 before publishing. No clobber/force path.",
+    "appInstallationVerified and physicalARMGameVerified remain false; no Game/newworldhook/truepositionalspotlight claim."
+  ],
+  "blockingFindings": [],
+  "actualAPKBuiltByReviewer": false,
+  "actualStagedReconstructionExecuted": false,
+  "actualGHAExecuted": false,
+  "publicationPerformed": false,
+  "ownerTemplateTestsReadOnlyReviewed": true,
+  "expectedPublicReleaseAssets": 20,
+  "remainingRequiredGates": [
+    "Actual signed full/compat static QA",
+    "Final8evidence/QA/source encryption binding freeze",
+    "Actual staged reconstruction and exact signed APK verification",
+    "Actual GHA and public asset verification after publication"
+  ]
+}

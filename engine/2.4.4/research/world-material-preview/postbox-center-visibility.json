@@ -1,0 +1,36 @@
+{
+  "schema": "rrp-postbox-center-visibility-control-v1",
+  "scope": "Independent CPU two-sided ray/triangle center occlusion check explaining controlled no-delta observation; not a fullpixel visibility proof.",
+  "modelsSHA256": "6db71424ace4b4b83c46da9bd82f33cf109c4d7ba797cdff5d244a0c7d4ee491",
+  "datasetSHA256": "e85154b1da6bc5988d132d79493d6dfca17047a574c704312c208e08d416a9bb",
+  "views": [
+    {
+      "view": "front",
+      "rayTestedTriangleCenters": 132,
+      "visibleTriangleCenters": 86,
+      "centersWithIdealDeltaOverHalfByte": 18,
+      "visibleCentersWithIdealDeltaOverHalfByte": 10,
+      "maximumIdealDeltaAtVisibleCenter": 1.0873700386872471
+    },
+    {
+      "view": "side",
+      "rayTestedTriangleCenters": 132,
+      "visibleTriangleCenters": 86,
+      "centersWithIdealDeltaOverHalfByte": 18,
+      "visibleCentersWithIdealDeltaOverHalfByte": 10,
+      "maximumIdealDeltaAtVisibleCenter": 1.0873700386872471
+    },
+    {
+      "view": "upper",
+      "rayTestedTriangleCenters": 132,
+      "visibleTriangleCenters": 90,
+      "centersWithIdealDeltaOverHalfByte": 18,
+      "visibleCentersWithIdealDeltaOverHalfByte": 12,
+      "maximumIdealDeltaAtVisibleCenter": 1.0873700386872471
+    }
+  ],
+  "limits": [
+    "Only triangle centers are tested, not every covered fragment.",
+    "ActualGPU showed completeRGB equality; sampledcenteranalysis can explain but doesnot replace that actualdriver result."
+  ]
+}

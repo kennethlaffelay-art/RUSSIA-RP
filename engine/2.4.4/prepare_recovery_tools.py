@@ -19,7 +19,7 @@ def main():
   ("('sampler/','validation/')","('sampler/','validation/','research/')")])
  archive=R/'archive_source.py'
  s=archive.read_text('utf8').replace("'.h','.glsl'","'.h','.inc','.xml','.glsl'")
- s=s.replace("  if p.suffix not in ext and not binary and not rendered:continue", "  lab_apk=rel.parts[0]=='validation' and p.suffix=='.apk' and p.stat().st_size<=2*1024**2\n  if p.suffix not in ext and not binary and not rendered and not lab_apk:continue")
+ s=s.replace("  if p.suffix not in ext and not binary and not rendered:continue", "  lab_apk=rel.parts[0]=='validation' and p.suffix=='.apk' and p.stat().st_size<=2*1024**2\n  preview_input=tuple(rel.parts[:2])in(('research','car-preview'),('research','world-material-preview'))and p.suffix in('.dff','.npz','.rgba','.bin')and p.stat().st_size<=4*1024**2\n  if p.suffix not in ext and not binary and not rendered and not lab_apk and not preview_input:continue")
  archive.write_text(s,encoding='utf8',newline='\n')
  copy('prepare_checkpoint.py',[
   ("OLD=R.parent/'engine-evening-20261208'","OLD=R.parent/'engine-late-20261208'"),

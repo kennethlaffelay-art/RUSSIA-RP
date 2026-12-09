@@ -1,0 +1,44 @@
+{
+  "schema": "rrp-native-material-activation-independent-review-v1",
+  "createdUTC": "2026-12-09T02:30:37.641050+00:00",
+  "status": "passed-read-only-native-boundary-review",
+  "proof": "research/material-activation-audit/current314-replay/activation-proof.json",
+  "proofSHA256": "88f7543ee481acc52f66e3cb4e0f14036edbc2531c1bee8e63fc0fb77dac2f66",
+  "sourceSHA256": "a070399d9d64f2ac05354ec0926725c9c67ada7cb6fcd7a8a3b35190c4a15214",
+  "reviewVerifierSHA256": "06e8492b1c5491ec9038fd353e4b573f15afd28894bb69a0087adde97da95ad2",
+  "reviewer": "miniapp_backend",
+  "cases": 32,
+  "effectiveGlShaderSourceLengthChecks": 64,
+  "clear6CarStagesMatchExactKnownCapturedPairs": 8,
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "uniqueLinkSlot": "0x8496e0",
+      "maskedNativeLinkCallers": [
+        "0x261fd8"
+      ],
+      "nativeBLBeforeEveryCallerVerified": true
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "uniqueLinkSlot": "0x675a64",
+      "maskedNativeLinkCallers": [
+        "0x1cce28"
+      ],
+      "nativeBLBeforeEveryCallerVerified": true
+    }
+  },
+  "resolvedFindings": [
+    "Explicit signed glShaderSource lengths now determine the effective API bytes and exactly match rewritten stage hashes.",
+    "The car input now uses clearbit6/bit24/Dir1 native0x1002022; all8 ABI-quality outputs match the exact allowlisted car captures.",
+    "Current314 replay binds current final material_bridge.cpp directly; earlier immutable receipts remain untouched."
+  ],
+  "reviewLimits": [
+    "Peer independently re-read ELF body/call instructions/PLT records and receipts; it did not rerun VM or GL.",
+    "Shader compile statuses and GL objects are synthetic; VM stops at glLinkProgram, before real driver linking.",
+    "Real Android loader relocation, dlsym identity, mprotect/GOT publication, foreign interception and runtime startup are not executed.",
+    "Two reflective inputs are previously captured native sources; this tests their routing through the processor, not complete MP startup pipeline.",
+    "No actual installed Game hook, production frame, phone or FPS claim."
+  ],
+  "blockingFindings": []
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "rrp-render244-cloud-native-independent-source-review-v1",
+  "createdUTC": "2026-12-09T02:29:47.625162+00:00",
+  "status": "no-blocking-issue-CI-pending",
+  "files": {
+    "cloud-native\\verify_native_windows.py": "4dd17a1dbe2a31620758b8a5dd0dfb74b79df2b2861613fbeb86dd130ad71940",
+    "cloud-native\\verify-native-windows-244.yml": "f8c5e6798a53179ca3b7e06d1e455837b33bd5ca0b4efa0b63443669636faac2",
+    "build_scene.py": "0c733a55efb0e287c43358e5754ffd5bc509d6a47134fd2939176f9b170ce179",
+    "build\\scene-build-report.json": "314740203267724b963c6175b49b685d4fed4a2ca1e7e2cc4311389f50d3a217"
+  },
+  "compileRootOrderMatchesLocalBuilder": true,
+  "compileRoots": 18,
+  "sourcePinsVerified": 56,
+  "threeExpectedArtifactsMatchCurrentFinalBuild": true,
+  "reviewFindings": [
+    "Workflow authenticates WindowsNDK ZIP bytecount/SHA1/project-verifiedSHA256 before extraction and authenticates Git-show runnerSHA before execution.",
+    "Runner reads exact40hex source commit Git objects with pre-read byte limits and per-fileSHA256, no checkout text conversion.",
+    "Temporary compilation tree is newly generated under resolved RUNNER_TEMP with exact-parent/prefix checks; only that owned tree is automatically cleaned.",
+    "All18compile roots/order/flags and exact3ABI digests/sizes bind final3147receipt;3JNI,6NEEDED,ELFmachine,16KiB alignment/congruency checked independently.",
+    "Any mismatch remains a failed exact-byte comparison; all3ABI results retained, no metadata-only downgrade.",
+    "Contents-read workflow, no signing/production/Game/APK/GL execution. Separate bounded JSON artifact only."
+  ],
+  "actualCIExecutedByReviewer": false,
+  "actualNativeCompilationByReviewer": false,
+  "localNDKDownloaded": false,
+  "GameFrame": false,
+  "physicalARMOrPhone": false,
+  "blockingFindings": []
+}

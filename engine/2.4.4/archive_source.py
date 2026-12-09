@@ -25,7 +25,8 @@ def main():
   binary=p.suffix in('.so','.dex','.class')and(rel.parts[0]in('build','validation')or own_preview)
   rendered=own_preview and p.suffix=='.png'
   lab_apk=rel.parts[0]=='validation' and p.suffix=='.apk' and p.stat().st_size<=2*1024**2
-  if p.suffix not in ext and not binary and not rendered and not lab_apk:continue
+  preview_input=tuple(rel.parts[:2])in(('research','car-preview'),('research','world-material-preview'))and p.suffix in('.dff','.npz','.rgba','.bin')and p.stat().st_size<=4*1024**2
+  if p.suffix not in ext and not binary and not rendered and not lab_apk and not preview_input:continue
   b=p.read_bytes();assert len(b)<=16*1024**2,'Oversized recovery input: '+str(rel);files[rel.as_posix()]=b
  files['toolchain/ndk.json']=(R/'toolchain/ndk.json').read_bytes()
  assert sum(len(b)for n,b in files.items()if n.startswith(('sampler/','validation/','research/'))and n.endswith('.png'))<=10*1024**2,'Preview image budget exceeded'

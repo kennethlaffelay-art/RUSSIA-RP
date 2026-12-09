@@ -83,6 +83,7 @@ def main():
   for key in('actualGame','actualES2Driver','actualAndroidDriver','androidNativeLoadVerified','appInstallationVerified','physicalPhone'):
    if key in s:row[key]=s[key]
   validations.append(row);inputs['canonical-'+leaf]=binding(p)
+ own_source={Path(__file__).resolve().relative_to(W).as_posix():sha_file(__file__)}
  result={'schema':'rrp-render244-qa-v1','status':'passed','createdUTC':datetime.now(timezone.utc).isoformat(),
   'version':'2.4.4','versionCode':98,'qualificationType':'COMPONENT_ANDROID_LAB_AND_SIGNED_STATIC',
   'baseAPK_SHA256':BASE,'profileAPKSHA256':{k:v['apkSHA256']for k,v in reports.items()},'nativeLibrarySHA256':native,
@@ -90,7 +91,7 @@ def main():
   'compatNativeBaselineVersion':'2.4.3','all15DEXPreserved':True,'allCachePreserved':True,'allWinterUIPreserved':True,'cacheGeneration':23,
   'appInstallationVerified':False,'compatInstallationVerified':False,'physicalARMGameVerified':False,'actualGameFrameVerified':False,
   'gameBridgeInstalled':False,'validations':validations,'verifiedSourceAndArtifactBindings':bound,'uniqueVerifiedFiles':len(CACHE),
-  'sourceBinding':{Path(__file__).resolve().relative_to(W).as_posix():sha_file(__file__)},'artifactBinding':inputs,
+  'sourceBinding':own_source,'artifactBinding':inputs,
   'qualificationScope':'Four source-bound material components with independent host GLES3 pixel oracles; combined wrapper lifecycle on the Android LAB software GLES2 driver; three-ABI native/JNI LAB loading; finite actual Game/MP producer/caller proof; official signed APK preservation checks. Individual seals define the exact executed scope.',
   'limits':['The full244 client was not installed or launched; no physical ARM phone, production connection, Game frame, real material frequency or FPS result is claimed.',
    'Android LAB uses a separate package and software SwiftShader GLES2; translated ARM native/JNI load is not physical ARM GPU execution. ES3 was unavailable on that Android context.',
