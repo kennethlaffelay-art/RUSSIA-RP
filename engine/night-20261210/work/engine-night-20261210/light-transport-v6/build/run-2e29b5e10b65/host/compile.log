@@ -1,0 +1,119 @@
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:25:61: error: reference to 'DrawPacket' is ambiguous
+   25 |  RelativeSnapshot last{};RelativeUniformPacket lastPacket{};DrawPacket lastDraw{};
+      |                                                             ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:6:24: note: candidate found by name lookup is 'DrawPacket'
+    6 | using v::Sink;using v::DrawPacket;using v::DrawSubmission;using v::ProgramBinding;using v::LinkProof;
+      |                        ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6/../light-transport/light_transport.h:48:8: note: candidate found by name lookup is 'rrp::night::lights::DrawPacket'
+   48 | struct DrawPacket{Ticket ticket{};u64 drawId{};GeometryLease geometry{};InputSnapshot input{};};
+      |        ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:27:9: error: reference to 'LinkProof' is ambiguous
+   27 |  static LinkProof build(void*user,const Ticket&t,const SourcePolicy&source)noexcept{
+      |         ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:6:92: note: candidate found by name lookup is 'LinkProof'
+    6 | using v::Sink;using v::DrawPacket;using v::DrawSubmission;using v::ProgramBinding;using v::LinkProof;
+      |                                                                                            ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6/../light-transport/light_transport.h:197:8: note: candidate found by name lookup is 'rrp::night::lights::LinkProof'
+  197 | struct LinkProof{u32 program{};u64 epoch{};SourceIdentity actualCandidate{};bool linked{},exclusive{};};
+      |        ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:32:37: error: reference to 'ProgramBinding' is ambiguous
+   32 |  static void retire(void*user,const ProgramBinding&b,bool lost)noexcept{auto&s=*static_cast<FakeSink*>(user);++s.retires;s.event({2,b.program,b.ticket.generation,b.ticket.epoch,0,0,0,lost});}
+      |                                     ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:6:68: note: candidate found by name lookup is 'ProgramBinding'
+    6 | using v::Sink;using v::DrawPacket;using v::DrawSubmission;using v::ProgramBinding;using v::LinkProof;
+      |                                                                    ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6/../light-transport/light_transport.h:198:8: note: candidate found by name lookup is 'rrp::night::lights::ProgramBinding'
+  198 | struct ProgramBinding{Ticket ticket{};u32 sourceId{},program{};};
+      |        ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:33:36: error: reference to 'ProgramBinding' is ambiguous
+   33 |  static void owned(void*user,const ProgramBinding&b,const DrawPacket&draw,const RelativeSnapshot&snapshot,const RelativeUniformPacket&packet)noexcept{
+      |                                    ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:6:68: note: candidate found by name lookup is 'ProgramBinding'
+    6 | using v::Sink;using v::DrawPacket;using v::DrawSubmission;using v::ProgramBinding;using v::LinkProof;
+      |                                                                    ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6/../light-transport/light_transport.h:198:8: note: candidate found by name lookup is 'rrp::night::lights::ProgramBinding'
+  198 | struct ProgramBinding{Ticket ticket{};u32 sourceId{},program{};};
+      |        ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:33:59: error: reference to 'DrawPacket' is ambiguous
+   33 |  static void owned(void*user,const ProgramBinding&b,const DrawPacket&draw,const RelativeSnapshot&snapshot,const RelativeUniformPacket&packet)noexcept{
+      |                                                           ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:6:24: note: candidate found by name lookup is 'DrawPacket'
+    6 | using v::Sink;using v::DrawPacket;using v::DrawSubmission;using v::ProgramBinding;using v::LinkProof;
+      |                        ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6/../light-transport/light_transport.h:48:8: note: candidate found by name lookup is 'rrp::night::lights::DrawPacket'
+   48 | struct DrawPacket{Ticket ticket{};u64 drawId{};GeometryLease geometry{};InputSnapshot input{};};
+      |        ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:43:2: error: reference to 'Sink' is ambiguous
+   43 |  Sink callbacks()noexcept{return {this,build,retire,owned,original};}
+      |  ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:6:10: note: candidate found by name lookup is 'Sink'
+    6 | using v::Sink;using v::DrawPacket;using v::DrawSubmission;using v::ProgramBinding;using v::LinkProof;
+      |          ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6/../light-transport/light_transport.h:199:8: note: candidate found by name lookup is 'rrp::night::lights::Sink'
+  199 | struct Sink{
+      |        ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:28:51: error: reference to 'LinkProof' is ambiguous
+   28 |   auto&s=*static_cast<FakeSink*>(user);++s.builds;LinkProof p{s.nextProgram++,t.epoch,source.candidate,true,true};
+      |                                                   ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:6:92: note: candidate found by name lookup is 'LinkProof'
+    6 | using v::Sink;using v::DrawPacket;using v::DrawSubmission;using v::ProgramBinding;using v::LinkProof;
+      |                                                                                            ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6/../light-transport/light_transport.h:197:8: note: candidate found by name lookup is 'rrp::night::lights::LinkProof'
+  197 | struct LinkProof{u32 program{};u64 epoch{};SourceIdentity actualCandidate{};bool linked{},exclusive{};};
+      |        ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:29:16: error: use of undeclared identifier 'p'
+   29 |   if(s.mode==1)p.linked=false;if(s.mode==2)p.actualCandidate.fragment.bytes[0]^=1;if(s.mode==3)++p.epoch;if(s.mode==4)p.exclusive=false;if(s.mode==5)p.program=0;if(s.mode==6)p.program=100;
+      |                ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:29:44: error: use of undeclared identifier 'p'
+   29 |   if(s.mode==1)p.linked=false;if(s.mode==2)p.actualCandidate.fragment.bytes[0]^=1;if(s.mode==3)++p.epoch;if(s.mode==4)p.exclusive=false;if(s.mode==5)p.program=0;if(s.mode==6)p.program=100;
+      |                                            ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:29:98: error: use of undeclared identifier 'p'
+   29 |   if(s.mode==1)p.linked=false;if(s.mode==2)p.actualCandidate.fragment.bytes[0]^=1;if(s.mode==3)++p.epoch;if(s.mode==4)p.exclusive=false;if(s.mode==5)p.program=0;if(s.mode==6)p.program=100;
+      |                                                                                                  ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:29:119: error: use of undeclared identifier 'p'
+   29 |   if(s.mode==1)p.linked=false;if(s.mode==2)p.actualCandidate.fragment.bytes[0]^=1;if(s.mode==3)++p.epoch;if(s.mode==4)p.exclusive=false;if(s.mode==5)p.program=0;if(s.mode==6)p.program=100;
+      |                                                                                                                       ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:29:150: error: use of undeclared identifier 'p'
+   29 |   if(s.mode==1)p.linked=false;if(s.mode==2)p.actualCandidate.fragment.bytes[0]^=1;if(s.mode==3)++p.epoch;if(s.mode==4)p.exclusive=false;if(s.mode==5)p.program=0;if(s.mode==6)p.program=100;
+      |                                                                                                                                                      ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:29:175: error: use of undeclared identifier 'p'
+   29 |   if(s.mode==1)p.linked=false;if(s.mode==2)p.actualCandidate.fragment.bytes[0]^=1;if(s.mode==3)++p.epoch;if(s.mode==4)p.exclusive=false;if(s.mode==5)p.program=0;if(s.mode==6)p.program=100;
+      |                                                                                                                                                                               ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:30:14: error: use of undeclared identifier 'p'
+   30 |   s.event({1,p.program,t.generation,t.epoch,0,0,0,false});return p;
+      |              ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:30:66: error: use of undeclared identifier 'p'
+   30 |   s.event({1,p.program,t.generation,t.epoch,0,0,0,false});return p;
+      |                                                                  ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:27:69: error: unused parameter 'source' [-Werror,-Wunused-parameter]
+   27 |  static LinkProof build(void*user,const Ticket&t,const SourcePolicy&source)noexcept{
+      |                                                                     ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:45:14: error: reference to 'Queue' is ambiguous
+   45 | struct State{Queue queue{};FakeSink sink{};Producer producer;Consumer consumer;
+      |              ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:5:46: note: candidate found by name lookup is 'Queue'
+    5 | using v::Producer;using v::Consumer;using v::Queue;using v::Command;using v::CommandKind;
+      |                                              ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6/../light-transport/light_transport.h:51:7: note: candidate found by name lookup is 'rrp::night::lights::Queue'
+   51 | using Queue=SpscQueue<Command,QueueCapacity>;
+      |       ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:45:44: error: reference to 'Producer' is ambiguous
+   45 | struct State{Queue queue{};FakeSink sink{};Producer producer;Consumer consumer;
+      |                                            ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:5:10: note: candidate found by name lookup is 'Producer'
+    5 | using v::Producer;using v::Consumer;using v::Queue;using v::Command;using v::CommandKind;
+      |          ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6/../light-transport/light_transport.h:110:7: note: candidate found by name lookup is 'rrp::night::lights::Producer'
+  110 | class Producer{
+      |       ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:45:62: error: reference to 'Consumer' is ambiguous
+   45 | struct State{Queue queue{};FakeSink sink{};Producer producer;Consumer consumer;
+      |                                                              ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6\test_driver.cpp:5:28: note: candidate found by name lookup is 'Consumer'
+    5 | using v::Producer;using v::Consumer;using v::Queue;using v::Command;using v::CommandKind;
+      |                            ^
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\light-transport-v6\build\run-2e29b5e10b65\source\light-transport-v6/../light-transport/light_transport.h:208:7: note: candidate found by name lookup is 'rrp::night::lights::Consumer'
+  208 | class Consumer{
+      |       ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.

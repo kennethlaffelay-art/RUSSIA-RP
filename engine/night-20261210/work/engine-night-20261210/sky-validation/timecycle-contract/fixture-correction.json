@@ -1,0 +1,14 @@
+{
+  "schema": "rrp-native-palette-fixture-register-bank-correction-v1",
+  "parentSHA256": "d2e27c9289632ddf6b23479e3817d34b34839f07e3f7877a0bc0a3e0666ac6f9",
+  "outputSHA256": "5584385217a2619766ce52d634a75a555b0f504ddff03281c85a754e7f0e3ec1",
+  "changes": [
+    "Set ARM32 CPSR/User-Thumb mode BEFORE writing SP/LR, both Initialiseprefix and constructor calls."
+  ],
+  "evidence": "invalid-armeabi-v7a.json recorded SP0/LR0 at first instruction immediately after mode switch; no file/scanf call had occurred.",
+  "nativeBinaryChanged": false,
+  "nativeCodePatched": false,
+  "VMMapEnlarged": false,
+  "stubOrAssertionChanged": false,
+  "passedClaim": false
+}

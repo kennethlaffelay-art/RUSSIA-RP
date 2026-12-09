@@ -1,0 +1,40 @@
+{
+  "schema": "rrp-independent-owned-transport-contract-review-closure-v1",
+  "createdUTC": "2026-12-09T22:25:52.083622+00:00",
+  "status": "passed-scoped-with-explicit-trusted-caller-contracts",
+  "review": {
+    "path": "work/engine-night-20261210/sky-validation/component-review/critical-review.json",
+    "bytes": 16474,
+    "sha256": "450e364bbb45c8e146a0a872aeda5e265efc2eee5b806979354d02a5c01ca278"
+  },
+  "componentProof": {
+    "path": "work/engine-night-20261210/light-transport/component-proof.json",
+    "bytes": 15311,
+    "sha256": "a19b831d53485925c4f2c6a07794f13bf9d4242645813d76452199a3e3937778"
+  },
+  "clarification": {
+    "path": "work/engine-night-20261210/light-transport/FOLLOWUP-CONTRACT.md",
+    "bytes": 2007,
+    "sha256": "ab29336a47224c359735e72446e970a7b97d5f221b4439c06cd8f31ca1246672"
+  },
+  "clarificationReceipt": {
+    "path": "work/engine-night-20261210/light-transport/followup-contract.json",
+    "bytes": 609,
+    "sha256": "2ab7107b78c37eb41744d639a1a4660c521586b06622d31586e6c6ba5daca738"
+  },
+  "findingsClosedByDocumentation": [
+    "deferred-retry",
+    "lifetime-after-ack",
+    "queue-ingress"
+  ],
+  "coreOrTestsChanged": false,
+  "newTestsExecuted": false,
+  "nativeQueueCompatibilityProven": false,
+  "actualGame": false,
+  "runtimeEnabled": false,
+  "detachmentMemoryLifetimeQualified": false,
+  "limits": [
+    "Source/evidence pass is conditional on the explicit SPSC/callback/thread-lifetime contracts; it is not permission to free objects after a consumer flag alone.",
+    "No live Game/native RQ/physical-phone integration is enabled or qualified."
+  ]
+}

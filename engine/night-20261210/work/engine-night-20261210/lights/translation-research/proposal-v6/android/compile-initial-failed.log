@@ -1,0 +1,16 @@
+C:\Users\vladi\Documents\Codex\2026-12-01\https-release-assets-githubusercontent-com-github\work\engine-night-20261210\lights\translation-research\proposal-v6\android\v6_fixture.cpp:55:404: error: no matching function for call to 'max'
+   55 |    std::array<Pixel,4>pixels;for(unsigned i=0;i<4;i++)pixels[i]=images[i][24*64+32];double error[4]{},alpha=0,legacy6=0;for(unsigned ch=0;ch<4;ch++){for(unsigned i=0;i<4;i++){const unsigned reference=i==0?0:i==3?2:1;const double e=std::abs(pixels[i][ch]-expected[profiles][ci][reference][ch]);if(ch<3)error[i]=std::max(error[i],e);else alpha=std::max(alpha,e);++comparisons;}if(ch<3&&c.original)legacy6=std::max(legacy6,std::abs(pixels[3][ch]-expected[profiles][ci][1][ch]));}
+      |                                                                                                                                                                                                                                                                                                                                                                                                                    ^~~~~~~~
+C:/Users/vladi/Documents/Codex/rrp-ndk-r27d/toolchains/llvm/prebuilt/windows-x86_64/bin/../sysroot/usr/include/c++/v1/__algorithm/max.h:35:1: note: candidate template ignored: deduced conflicting types for parameter '_Tp' ('double' vs. 'float')
+   35 | max(_LIBCPP_LIFETIMEBOUND const _Tp& __a, _LIBCPP_LIFETIMEBOUND const _Tp& __b) {
+      | ^
+C:/Users/vladi/Documents/Codex/rrp-ndk-r27d/toolchains/llvm/prebuilt/windows-x86_64/bin/../sysroot/usr/include/c++/v1/__algorithm/max.h:43:1: note: candidate template ignored: could not match 'initializer_list<_Tp>' against 'double'
+   43 | max(initializer_list<_Tp> __t, _Compare __comp) {
+      | ^
+C:/Users/vladi/Documents/Codex/rrp-ndk-r27d/toolchains/llvm/prebuilt/windows-x86_64/bin/../sysroot/usr/include/c++/v1/__algorithm/max.h:48:86: note: candidate function template not viable: requires single argument '__t', but 2 arguments were provided
+   48 | _LIBCPP_NODISCARD_EXT inline _LIBCPP_HIDE_FROM_ABI _LIBCPP_CONSTEXPR_SINCE_CXX14 _Tp max(initializer_list<_Tp> __t) {
+      |                                                                                      ^   ~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/vladi/Documents/Codex/rrp-ndk-r27d/toolchains/llvm/prebuilt/windows-x86_64/bin/../sysroot/usr/include/c++/v1/__algorithm/max.h:29:1: note: candidate function template not viable: requires 3 arguments, but 2 were provided
+   29 | max(_LIBCPP_LIFETIMEBOUND const _Tp& __a, _LIBCPP_LIFETIMEBOUND const _Tp& __b, _Compare __comp) {
+      | ^                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.

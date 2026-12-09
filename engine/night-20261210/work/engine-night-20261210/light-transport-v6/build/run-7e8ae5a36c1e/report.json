@@ -1,0 +1,85 @@
+{
+  "schema": "rrp-owned-v6-light-transport-compiled-tests-v1",
+  "startedUTC": "2026-12-09T23:18:55.557339+00:00",
+  "status": "failed",
+  "sourceBinding": {
+    "work/engine-night-20261210/light-transport-v6/light_transport_v6.h": "151fe3867a52844f2a2d01b59a957488f1c76d423d252a32c14310de6ea9d2de",
+    "work/engine-night-20261210/light-transport-v6/qualified_sources_v6.h": "639d1459d8d39e9c3f655a2c002dd51a6d637d218db50883790a2a31d5a9a254",
+    "work/engine-night-20261210/light-transport-v6/test_driver.cpp": "0d3519bce39eefc40da5b92e2ed16fa8077b8e9f139c7fcdd5cbbcda0b082dc3",
+    "work/engine-night-20261210/light-transport-v6/source-policy.json": "2ddfb4923705bd636602061124c11fff098d5d1cd0d2eb0c082aa2ee37241c09",
+    "work/engine-night-20261210/light-transport-v6/prepare_sources.py": "4178c401808d149807b068918e1e6fecbf717c81cb47af5e557a77c995014579",
+    "work/engine-night-20261210/light-transport-v6/derive_core.py": "8c0cbc945726e2bf22252885b268f81b6aec67d9936553ef0086a1ab7fa5bce3",
+    "work/engine-night-20261210/light-transport-v6/core-derivation.json": "bfee74fcbad322ab236c8d7edf2aff2edf9a03c00c1a8f71b19e789df5b8d8e6",
+    "work/engine-night-20261210/light-transport-v6/build_and_test.py": "9e8dc9de483536fd4dcf4f5edee171f10fc6a58493b58c8fd25fd8ba0f0080bd",
+    "work/engine-night-20261210/light-transport/light_transport.h": "dcb64ea67356974ecefa2555a3da69130e88b609c6ef52ca00f3d32a0eb02fd6",
+    "work/engine-night-20261210/light-transport/bounded_storage.h": "1b81de6815e00424f12d3379f25ab6eef676c0ebd2c1c57ab1bf7f3afe1d42b2",
+    "work/engine-night-20261210/lights/translation-research/proposal-v6/relative_snapshot.h": "bb3b8adbda34db2b0d1b079002f89a5b37eaf93c605a5939efabe6e4589daa2b",
+    "work/engine-night-20261210/lights/translation-research/proposal-v6/range-contract-v1/range_snapshot.h": "549e701e5f95e0372b3cffd013e2d04719ce7f665e57f798519f070c1115a5a6"
+  },
+  "sourceSnapshot": "work/engine-night-20261210/light-transport-v6/build/run-7e8ae5a36c1e/source",
+  "runtimeEnabled": false,
+  "actualGame": false,
+  "actualAndroidProcess": false,
+  "nativeQueueIntegrationProven": false,
+  "logicalUniformObjects": 14,
+  "floatLanes": 48,
+  "trustedMeshRasterCertificatesOnly": true,
+  "artifacts": {
+    "Windows": {
+      "path": "work/engine-night-20261210/light-transport-v6/build/run-7e8ae5a36c1e/host/light-transport-tests.dll",
+      "bytes": 64000,
+      "sha256": "a779910e6ca43fd6b78d6c0a10620ff94e666ea1b9d8d757cd743610ea1df1c9"
+    }
+  },
+  "commands": [
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe",
+      "--target=x86_64-pc-windows-msvc",
+      "-mno-stack-arg-probe",
+      "-std=c++17",
+      "-O2",
+      "-fno-fast-math",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-fno-stack-protector",
+      "-fvisibility=hidden",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\light-transport-v6\\build\\run-7e8ae5a36c1e\\source\\light-transport-v6\\test_driver.cpp",
+      "-o",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\light-transport-v6\\build\\run-7e8ae5a36c1e\\host\\test_driver.obj"
+    ],
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\ld.lld.exe",
+      "-flavor",
+      "link",
+      "/dll",
+      "/noentry",
+      "/nodefaultlib",
+      "/out:C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\light-transport-v6\\build\\run-7e8ae5a36c1e\\host\\light-transport-tests.dll",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\light-transport-v6\\build\\run-7e8ae5a36c1e\\host\\test_driver.obj"
+    ]
+  ],
+  "TSAN": {
+    "executed": false,
+    "reason": "No supported Windows ThreadSanitizer runtime/toolchain is provided; this report does not imply a TSAN pass."
+  },
+  "WindowsImportDirectory": {
+    "RVA": 0,
+    "bytes": 0,
+    "noCRTOrHeapOrExternalImports": true
+  },
+  "deterministic": {
+    "returnCode": 1,
+    "checks": 1284,
+    "failures": 2,
+    "firstFailureCheck": 1141,
+    "stateBytes": 199552,
+    "commandBytes": 848
+  },
+  "error": "AssertionError({'returnCode': 1, 'checks': 1284, 'failures': 2, 'firstFailureCheck': 1141, 'stateBytes': 199552, 'commandBytes': 848})"
+}

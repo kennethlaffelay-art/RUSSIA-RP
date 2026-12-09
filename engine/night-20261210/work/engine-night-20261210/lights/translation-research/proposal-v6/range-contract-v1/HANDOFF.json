@@ -1,0 +1,122 @@
+{
+  "schema": "rrp-v6-range-contract-handoff-v1",
+  "createdUTC": "2026-12-09T23:27:16.496696+00:00",
+  "status": "host-qualified-conditional-admission-contract",
+  "namespace": "rrp::night::lights::relative_v6::range_v1",
+  "API": "RangeResult validateRange(InputSnapshot,GeometryLease,CameraAnchor,ObjectAnchor,currentTicket,DrawRangeLease,GeometryBounds,RasterEnvelope,inputContext,consumerContext)",
+  "header": {
+    "path": "work/engine-night-20261210/lights/translation-research/proposal-v6/range-contract-v1/range_snapshot.h",
+    "bytes": 8449,
+    "sha256": "549e701e5f95e0372b3cffd013e2d04719ce7f665e57f798519f070c1115a5a6"
+  },
+  "parentAdapterUnchanged": {
+    "path": "work/engine-night-20261210/lights/translation-research/proposal-v6/relative_snapshot.h",
+    "bytes": 3381,
+    "sha256": "bb3b8adbda34db2b0d1b079002f89a5b37eaf93c605a5939efabe6e4589daa2b"
+  },
+  "files": [
+    {
+      "path": "work/engine-night-20261210/lights/translation-research/proposal-v6/range-contract-v1/AGENTS.md",
+      "bytes": 589,
+      "sha256": "ac8b077a99823157d3bf7f325d914dc22ba0d46158451e8a0b806bb0446a3698"
+    },
+    {
+      "path": "work/engine-night-20261210/lights/translation-research/proposal-v6/range-contract-v1/range_snapshot.h",
+      "bytes": 8449,
+      "sha256": "549e701e5f95e0372b3cffd013e2d04719ce7f665e57f798519f070c1115a5a6"
+    },
+    {
+      "path": "work/engine-night-20261210/lights/translation-research/proposal-v6/range-contract-v1/range_tests.cpp",
+      "bytes": 9495,
+      "sha256": "368392848fbf35a530a8d45e828ff04487ff46748644d6f81a825f539d8ad11c"
+    },
+    {
+      "path": "work/engine-night-20261210/lights/translation-research/proposal-v6/range-contract-v1/test_range.py",
+      "bytes": 11887,
+      "sha256": "3eb1bb6f303bd2aa4ff0e5f753d1c34bd164be53910056ec2b962c8531fe4b01"
+    },
+    {
+      "path": "work/engine-night-20261210/lights/translation-research/proposal-v6/range-contract-v1/test_ftz_edges.py",
+      "bytes": 5662,
+      "sha256": "77b5f0890b929bfe1e90e7449a92b845436f9f99d0ea6ef3a0838847418b9d92"
+    },
+    {
+      "path": "work/engine-night-20261210/lights/translation-research/proposal-v6/range-contract-v1/derive_bounds.py",
+      "bytes": 8347,
+      "sha256": "00e3f4631e8a33fb22098c0ff257a56c06f48a04bc0bb9e152ac60ff56d998b4"
+    },
+    {
+      "path": "work/engine-night-20261210/lights/translation-research/proposal-v6/range-contract-v1/seal_handoff.py",
+      "bytes": 5047,
+      "sha256": "b9552e7a367beddc8ae9c3770feed208985de2cbe717d46eb2d76305051a47d4"
+    }
+  ],
+  "reports": [
+    {
+      "path": "work/engine-night-20261210/lights/translation-research/proposal-v6/range-contract-v1/host-property-report.json",
+      "bytes": 72093,
+      "sha256": "40932ff8cf7e5420ec081b072ad9d2a83b3589cd23691c4aa4a2ac7f517c6cde"
+    },
+    {
+      "path": "work/engine-night-20261210/lights/translation-research/proposal-v6/range-contract-v1/ftz-edge-report.json",
+      "bytes": 12125,
+      "sha256": "eb74157341a6d524f04f2f04fbf5872fe5c9d83c6233be4109a4adff0abc1495"
+    },
+    {
+      "path": "work/engine-night-20261210/lights/translation-research/proposal-v6/range-contract-v1/bounds-proof.json",
+      "bytes": 8566,
+      "sha256": "5e6ef173c11d7aec31b81999cd9d3f02a00c8e7ae6ad9974936feb1a036801b7"
+    }
+  ],
+  "results": {
+    "deterministicActualCXXChecks": 1275,
+    "deterministicFailures": 0,
+    "propertyCases": 2500,
+    "propertyAccepted": 2320,
+    "propertyRejected": 180,
+    "gradualFloat32Operations": 1118448,
+    "FTZFloat32Operations": 1118448,
+    "guardedZeroTinyNormalFallbacksPerModel": 1114,
+    "strictSubnormalEdgeCases": 6,
+    "edgeSubnormalResultsFlushed": 348,
+    "edgeDAZInputsFlushed": 48,
+    "finiteGradualVsFTZDifferentCases": 5,
+    "perspectivePoleCertificateRejectedAll48Zero": true,
+    "oldFiniteFLTMAXAcceptedAndActualProductOverflowCounterexample": true,
+    "newInvalidMatrixRejectedAlsoForOffHUD": true,
+    "acceptedFirst42FrozenV4CanonicalExact": true,
+    "allRejected48LanesPositiveZero": true
+  },
+  "admissionCaps": {
+    "localPositionAbsoluteComponent": 4096,
+    "basisAbsoluteCoefficient": 64,
+    "objectCameraLightWorldAbsoluteComponent": 1048576,
+    "radius": "1e-4<r<=4096 (unchanged V4 policy)",
+    "screenBarycentricAbsoluteSum": "1..4 including helper lanes",
+    "positiveClipW": "2^-8..2^16",
+    "actualPerspectiveDenominatorAbsoluteMinimum": ">=2^-16",
+    "expandedEffectiveInterpolationWeightL1": "1..4",
+    "expandedAbsoluteAndRelativeVaryingComponent": "<=2^22",
+    "expandedBaseVaryingAbsoluteComponent": "<=2^16"
+  },
+  "semantics": [
+    "Range rejection returns all48zero lanes, accepted=false. Consumer must route original BEFORE V6 shader binding/callback; zero tag alone cannot protect its unconditional VS multiply.",
+    "Valid off/HUD/no-dynamic draws run full matrix/mesh/raster validation before accepted=true,lightingActive=false,zeroSnapshot/packet.",
+    "Accepted lighting returns frozen canonical RelativeSnapshot and48lane packet; first42 exactly match unchanged V4 canonicalization. Existing V4 negative-color canonicalization is inherited, not a new magnitude clamp.",
+    "CurrentTicket/full generation+epoch,drawId,cameraSerial,geometrySerial,meshRevision+digest andmaterialRevision must match all supplied bindings. Immutable fields are POD value copies with no external pointer ownership."
+  ],
+  "limits": [
+    "No actual renderer mesh/raster/material certificate producer exists. API validation of supplied numbers/IDs does not prove actual geometry or snapshot ownership; a deliberate forged AABB is tested as accepted to keep this limitation visible.",
+    "Whole native-uniform arithmetic is outside this API. Native AlphaModulate, texture/UV/sampler, base/outColor, view/projection/fog safety and exact material/draw binding remain explicit prerequisites.",
+    "Perspective/helper certificate must cover the real clipped primitive, helper lanes, interpolation mode and current transforms; synthetic property certificates are not production proof.",
+    "CPU binary64 bound environment and actual GPU compiler/precision/operation order require qualification. Gradual/FTZ/DAZ tests establish finite synthetic arithmetic, not universal hardware behavior or identical visuals.",
+    "Fallback to original does not repair inherently invalid native geometry; baseline asset validation/quarantine may still be necessary.",
+    "No shaders, production APKs, V4 transport, previous V6 reports, renderer hooks, Game/native queue, ADB, GL, server or signing files changed."
+  ],
+  "runtimeEnabled": false,
+  "actualGame": false,
+  "actualRendererCertificateProducer": false,
+  "GLExecuted": false,
+  "ADBUsed": false,
+  "productionFilesChanged": false
+}

@@ -1,0 +1,196 @@
+{
+  "schema": "rrp-v6-48-lane-relative-snapshot-contract-v1",
+  "createdUTC": "2026-12-09T22:45:57.556699+00:00",
+  "status": "passed",
+  "checks": 2760,
+  "failures": 0,
+  "firstFailure": 0,
+  "logicalObjects": 14,
+  "floatLanes": 48,
+  "first42LanesPreserveV4Bitwise": true,
+  "V4CoreChanged": false,
+  "WindowsNoCRTImports": true,
+  "artifacts": {
+    "Windows": {
+      "path": "work/engine-night-20261210/lights/translation-research/proposal-v6/snapshot-test-build-7d472486ae09/relative-tests.dll",
+      "bytes": 12288,
+      "sha256": "4d4d3bc0fdd37fe1ac8e04456bf355639e62d95e2b6e750c15f99bfd4417a449"
+    },
+    "armeabi-v7a": {
+      "path": "work/engine-night-20261210/lights/translation-research/proposal-v6/snapshot-test-build-7d472486ae09/armeabi-v7a.so",
+      "bytes": 13048,
+      "sha256": "c25f47a7083d8de4a8b4f91b93a8e0189620b50d3bfd17327f8977bfb63977ea",
+      "compiledOnly": true,
+      "undefinedImports": 0
+    },
+    "arm64-v8a": {
+      "path": "work/engine-night-20261210/lights/translation-research/proposal-v6/snapshot-test-build-7d472486ae09/arm64-v8a.so",
+      "bytes": 11992,
+      "sha256": "8aa38de471d0ca1741062e3e2548c7f2e64d0d6c8b66fefc97e2b8711c90b7f1",
+      "compiledOnly": true,
+      "undefinedImports": 0
+    },
+    "x86_64": {
+      "path": "work/engine-night-20261210/lights/translation-research/proposal-v6/snapshot-test-build-7d472486ae09/x86_64.so",
+      "bytes": 13400,
+      "sha256": "0f62436aeaace79fe7de28ce83be5880f62aa209d7ea7f0ede64182afc6371e4",
+      "compiledOnly": true,
+      "undefinedImports": 0
+    }
+  },
+  "commands": [
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe",
+      "--target=x86_64-pc-windows-msvc",
+      "-mno-stack-arg-probe",
+      "-std=c++17",
+      "-O2",
+      "-fno-fast-math",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-fno-stack-protector",
+      "-fvisibility=hidden",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\lights\\translation-research\\proposal-v6\\relative_snapshot_tests.cpp",
+      "-o",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\lights\\translation-research\\proposal-v6\\snapshot-test-build-7d472486ae09\\tests.obj"
+    ],
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\ld.lld.exe",
+      "-flavor",
+      "link",
+      "/dll",
+      "/noentry",
+      "/nodefaultlib",
+      "/out:C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\lights\\translation-research\\proposal-v6\\snapshot-test-build-7d472486ae09\\relative-tests.dll",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\lights\\translation-research\\proposal-v6\\snapshot-test-build-7d472486ae09\\tests.obj"
+    ],
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe",
+      "--target=armv7a-linux-androideabi26",
+      "--print-libgcc-file-name"
+    ],
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe",
+      "--target=armv7a-linux-androideabi26",
+      "-std=c++17",
+      "-O2",
+      "-fno-fast-math",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-fno-stack-protector",
+      "-fvisibility=hidden",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fPIC",
+      "-shared",
+      "-nostdlib",
+      "-Wl,--no-undefined",
+      "-Wl,-z,max-page-size=16384",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\lights\\translation-research\\proposal-v6\\relative_snapshot_tests.cpp",
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\lib\\clang\\18\\lib\\linux\\libclang_rt.builtins-arm-android.a",
+      "-o",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\lights\\translation-research\\proposal-v6\\snapshot-test-build-7d472486ae09\\armeabi-v7a.so"
+    ],
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\llvm-nm.exe",
+      "--undefined-only",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\lights\\translation-research\\proposal-v6\\snapshot-test-build-7d472486ae09\\armeabi-v7a.so"
+    ],
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe",
+      "--target=aarch64-linux-android26",
+      "--print-libgcc-file-name"
+    ],
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe",
+      "--target=aarch64-linux-android26",
+      "-std=c++17",
+      "-O2",
+      "-fno-fast-math",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-fno-stack-protector",
+      "-fvisibility=hidden",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fPIC",
+      "-shared",
+      "-nostdlib",
+      "-Wl,--no-undefined",
+      "-Wl,-z,max-page-size=16384",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\lights\\translation-research\\proposal-v6\\relative_snapshot_tests.cpp",
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\lib\\clang\\18\\lib\\linux\\libclang_rt.builtins-aarch64-android.a",
+      "-o",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\lights\\translation-research\\proposal-v6\\snapshot-test-build-7d472486ae09\\arm64-v8a.so"
+    ],
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\llvm-nm.exe",
+      "--undefined-only",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\lights\\translation-research\\proposal-v6\\snapshot-test-build-7d472486ae09\\arm64-v8a.so"
+    ],
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe",
+      "--target=x86_64-linux-android26",
+      "--print-libgcc-file-name"
+    ],
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe",
+      "--target=x86_64-linux-android26",
+      "-std=c++17",
+      "-O2",
+      "-fno-fast-math",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-fno-stack-protector",
+      "-fvisibility=hidden",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fPIC",
+      "-shared",
+      "-nostdlib",
+      "-Wl,--no-undefined",
+      "-Wl,-z,max-page-size=16384",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\lights\\translation-research\\proposal-v6\\relative_snapshot_tests.cpp",
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\lib\\clang\\18\\lib\\linux\\libclang_rt.builtins-x86_64-android.a",
+      "-o",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\lights\\translation-research\\proposal-v6\\snapshot-test-build-7d472486ae09\\x86_64.so"
+    ],
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\llvm-nm.exe",
+      "--undefined-only",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\lights\\translation-research\\proposal-v6\\snapshot-test-build-7d472486ae09\\x86_64.so"
+    ]
+  ],
+  "sourceBinding": {
+    "work/engine-night-20261210/lights/translation-research/proposal-v6/relative_snapshot.h": "bb3b8adbda34db2b0d1b079002f89a5b37eaf93c605a5939efabe6e4589daa2b",
+    "work/engine-night-20261210/lights/translation-research/proposal-v6/relative_snapshot_tests.cpp": "34c3a55fa94ad356b41e989106a47a49340b2851f7bfd6cec252f6bd3a6fe1c4",
+    "work/engine-night-20261210/lights/translation-research/proposal-v6/test_relative_snapshot.py": "d1719286ddf5419aa70225925ab2a299ba0ce7a4ee738401e707830f63aa130a",
+    "work/engine-night-20261210/light-transport/light_transport.h": "dcb64ea67356974ecefa2555a3da69130e88b609c6ef52ca00f3d32a0eb02fd6",
+    "work/engine-night-20261210/light-transport/bounded_storage.h": "1b81de6815e00424f12d3379f25ab6eef676c0ebd2c1c57ab1bf7f3afe1d42b2"
+  },
+  "runtimeEnabled": false,
+  "actualGame": false,
+  "nativeQueueIntegration": false,
+  "actualAndroidProcess": false,
+  "limitations": [
+    "Isolated pure value adapter and packet serializer only; V4 Producer/Consumer/Sink are not extended or activated.",
+    "Frame/context/entity/geometry serial validation requires trustworthy external snapshots; this code does not discover or authenticate Game camera/object data.",
+    "Program ownership, source hash qualification, actual GL locations, same-thread consumption, driver capabilities and resource retirement remain future integration requirements.",
+    "Android artifacts were compiled for all three ABIs but not executed by this contract test."
+  ]
+}

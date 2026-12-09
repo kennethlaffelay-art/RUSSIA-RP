@@ -1,0 +1,156 @@
+{
+  "schema": "rrp-world-relative-spot-data-design-v1",
+  "createdUTC": "2026-12-09T22:32:56.893556+00:00",
+  "status": "proposal-awaiting-root-approval",
+  "measuredFinding": {
+    "path": "work/engine-night-20261210/lights/translation-research/world-interpolation-diagnosis.json",
+    "sha256": "84b8abb0fe5fd0752d0294bf501ce2703ce7c6e5d7f55450295c62cedf8676b2"
+  },
+  "conclusion": "Largeabsolute-worldvaryinginterpolationcreates~1/512xerroronthisIntelANGLEtest; currentoraclealreadyroundsactualuploadedinputs andadditionalF32pixelroundingdoesnotexplainawaythe12.243byteerror.",
+  "proposedDataContract": {
+    "newLaboratoryUniform1": "highpvec3 CameraOrigin inFS; explicitgeneration-owned snapshot, NOT assumednativefixedID",
+    "newLaboratoryUniform2": "highpvec3 ObjectOriginRelative inVS; CPUdouble difference of actualfloat32objecttranslation andsamecameraorigin, castoncefloat32",
+    "newVarying": "highpvec3 RelativeWorld = mat3(ObjMatrix)*Position + ObjectOriginRelative; noabsoluteWorldPos\u2212Camera arithmetic",
+    "spotTo": "(existingworldpointuniform\u2212CameraOrigin)\u2212RelativeWorld",
+    "spotNormal": "cross(dFdx(RelativeWorld),dFdy(RelativeWorld)) withindependentfinite/scale/frontface/determinantgate",
+    "pointRoles": "Keep exactV4/V5absoluteTo/normal/path forpointslots; mask0 remainsbyteexact",
+    "geometryAlphaFog": "Keep nativeWorldPos/gl_Position/OutColor/texture/alpha/fog unchanged",
+    "wireGrowth": "TwoexplicitVec3objects/sixlanes; packetplanner must independentlyverify14objects/48lanes andgeneration/context/program freshness"
+  },
+  "profileResourceBounds": [
+    {
+      "flags": "0x2a",
+      "q": 0,
+      "currentFragmentUniformVectorsConservative": 13,
+      "proposedCameraUniformAddsVectors": 1,
+      "proposedFragmentTotal": 14,
+      "currentVaryingDeclarationVectorsConservative": 4,
+      "proposedRelativeVaryingAddsVectors": 1,
+      "proposedVaryingTotal": 5
+    },
+    {
+      "flags": "0x2a",
+      "q": 1,
+      "currentFragmentUniformVectorsConservative": 13,
+      "proposedCameraUniformAddsVectors": 1,
+      "proposedFragmentTotal": 14,
+      "currentVaryingDeclarationVectorsConservative": 4,
+      "proposedRelativeVaryingAddsVectors": 1,
+      "proposedVaryingTotal": 5
+    },
+    {
+      "flags": "0x2a",
+      "q": 2,
+      "currentFragmentUniformVectorsConservative": 13,
+      "proposedCameraUniformAddsVectors": 1,
+      "proposedFragmentTotal": 14,
+      "currentVaryingDeclarationVectorsConservative": 4,
+      "proposedRelativeVaryingAddsVectors": 1,
+      "proposedVaryingTotal": 5
+    },
+    {
+      "flags": "0x2a",
+      "q": 3,
+      "currentFragmentUniformVectorsConservative": 13,
+      "proposedCameraUniformAddsVectors": 1,
+      "proposedFragmentTotal": 14,
+      "currentVaryingDeclarationVectorsConservative": 4,
+      "proposedRelativeVaryingAddsVectors": 1,
+      "proposedVaryingTotal": 5
+    },
+    {
+      "flags": "0x42a",
+      "q": 0,
+      "currentFragmentUniformVectorsConservative": 14,
+      "proposedCameraUniformAddsVectors": 1,
+      "proposedFragmentTotal": 15,
+      "currentVaryingDeclarationVectorsConservative": 5,
+      "proposedRelativeVaryingAddsVectors": 1,
+      "proposedVaryingTotal": 6
+    },
+    {
+      "flags": "0x42a",
+      "q": 1,
+      "currentFragmentUniformVectorsConservative": 14,
+      "proposedCameraUniformAddsVectors": 1,
+      "proposedFragmentTotal": 15,
+      "currentVaryingDeclarationVectorsConservative": 5,
+      "proposedRelativeVaryingAddsVectors": 1,
+      "proposedVaryingTotal": 6
+    },
+    {
+      "flags": "0x42a",
+      "q": 2,
+      "currentFragmentUniformVectorsConservative": 14,
+      "proposedCameraUniformAddsVectors": 1,
+      "proposedFragmentTotal": 15,
+      "currentVaryingDeclarationVectorsConservative": 5,
+      "proposedRelativeVaryingAddsVectors": 1,
+      "proposedVaryingTotal": 6
+    },
+    {
+      "flags": "0x42a",
+      "q": 3,
+      "currentFragmentUniformVectorsConservative": 14,
+      "proposedCameraUniformAddsVectors": 1,
+      "proposedFragmentTotal": 15,
+      "currentVaryingDeclarationVectorsConservative": 5,
+      "proposedRelativeVaryingAddsVectors": 1,
+      "proposedVaryingTotal": 6
+    },
+    {
+      "flags": "0x42e",
+      "q": 0,
+      "currentFragmentUniformVectorsConservative": 15,
+      "proposedCameraUniformAddsVectors": 1,
+      "proposedFragmentTotal": 16,
+      "currentVaryingDeclarationVectorsConservative": 5,
+      "proposedRelativeVaryingAddsVectors": 1,
+      "proposedVaryingTotal": 6
+    },
+    {
+      "flags": "0x42e",
+      "q": 1,
+      "currentFragmentUniformVectorsConservative": 15,
+      "proposedCameraUniformAddsVectors": 1,
+      "proposedFragmentTotal": 16,
+      "currentVaryingDeclarationVectorsConservative": 5,
+      "proposedRelativeVaryingAddsVectors": 1,
+      "proposedVaryingTotal": 6
+    },
+    {
+      "flags": "0x42e",
+      "q": 2,
+      "currentFragmentUniformVectorsConservative": 15,
+      "proposedCameraUniformAddsVectors": 1,
+      "proposedFragmentTotal": 16,
+      "currentVaryingDeclarationVectorsConservative": 5,
+      "proposedRelativeVaryingAddsVectors": 1,
+      "proposedVaryingTotal": 6
+    },
+    {
+      "flags": "0x42e",
+      "q": 3,
+      "currentFragmentUniformVectorsConservative": 15,
+      "proposedCameraUniformAddsVectors": 1,
+      "proposedFragmentTotal": 16,
+      "currentVaryingDeclarationVectorsConservative": 5,
+      "proposedRelativeVaryingAddsVectors": 1,
+      "proposedVaryingTotal": 6
+    }
+  ],
+  "maximumProposedFragmentUniformVectorsConservative": 16,
+  "maximumProposedVaryingVectorsConservative": 6,
+  "shaderV6Implemented": false,
+  "originalFilesChanged": false,
+  "runtimeEnabled": false,
+  "actualGame": false,
+  "limits": [
+    "Uniformdeclaration counting is a conservative source budget, not proof allphoneslink ordriverpackingisidentical.",
+    "Typedproducer/consumer ownership, freshCamera/ObjectOrigin, missingdatadefaults anddisable/contextloss are separate activationgates.",
+    "Existingworldpoint/Obj/Camera float32sourceprecision is not recovered; this only avoids unnecessarylarge varying magnitudes.",
+    "Nativegl_Position remainsabsolute andmayretainitsownlarge-coordinateprecisionlimits.",
+    "Spotrelativeoutergate mustnotreuseaninvalidabsolute-derivednormalgate; pointsemanticsremainseparate.",
+    "A V6candidatewouldstillneedcurrent624cases,fullGPU/Androidprecisiontests,all-off/mask0/alpha/fog/geometryinvariance andinteroperability qualification."
+  ]
+}

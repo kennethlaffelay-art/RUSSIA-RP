@@ -1,0 +1,21 @@
+"""Compile/exercise the isolated 48-lane contract, never touch V4 core."""
+from pathlib import Path
+from datetime import datetime,timezone
+import ctypes,hashlib,json,struct,subprocess,sys,uuid
+sys.dont_write_bytecode=True
+R=Path(__file__).resolve().parent;W=R.parents[4];CORE=W/'work/engine-night-20261210/light-transport'
+BIN=Path('C:/Users/vladi/Documents/Codex/rrp-ndk-r27d/toolchains/llvm/prebuilt/windows-x86_64/bin')
+def sha(b):return hashlib.sha256(b).hexdigest()
+def bind(p):return {'path':p.relative_to(W).as_posix(),'bytes':p.stat().st_size,'sha256':sha(p.read_bytes())}
+def main():
+ out=R/('snapshot-test-build-'+uuid.uuid4().hex[:12]);out.mkdir();pins={p.relative_to(W).as_posix():sha(p.read_bytes())for p in(R/'relative_snapshot.h',R/'relative_snapshot_tests.cpp',Path(__file__),CORE/'light_transport.h',CORE/'bounded_storage.h')};commands=[]
+ def run(args,name):
+  commands.append(list(map(str,args)));p=subprocess.run(list(map(str,args)),capture_output=True,timeout=60,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0));(out/name).write_bytes(p.stdout+p.stderr);assert p.returncode==0,(p.returncode,(p.stdout+p.stderr).decode(errors='replace'));return p.stdout
+ common=['-std=c++17','-O2','-fno-fast-math','-ffreestanding','-fno-builtin','-fno-exceptions','-fno-rtti','-fno-stack-protector','-fvisibility=hidden','-Wall','-Wextra','-Werror'];source=R/'relative_snapshot_tests.cpp';obj=out/'tests.obj';dll=out/'relative-tests.dll'
+ run([BIN/'clang++.exe','--target=x86_64-pc-windows-msvc','-mno-stack-arg-probe',*common,'-c',source,'-o',obj],'host-compile.log');run([BIN/'ld.lld.exe','-flavor','link','/dll','/noentry','/nodefaultlib','/out:'+str(dll),obj],'host-link.log');raw=dll.read_bytes();pe=struct.unpack_from('<I',raw,0x3c)[0];assert raw[pe:pe+4]==b'PE\0\0';imports=struct.unpack_from('<II',raw,pe+24+112+8);assert imports==(0,0);lib=ctypes.CDLL(str(dll))
+ for name in('RunRelativeSnapshotTests','GetRelativeChecks','GetRelativeFirstFailure'):getattr(lib,name).restype=ctypes.c_uint64
+ failures=lib.RunRelativeSnapshotTests();checks=lib.GetRelativeChecks();first=lib.GetRelativeFirstFailure();assert failures==0,(failures,checks,first);artifacts={'Windows':bind(dll)}
+ for abi,target in(('armeabi-v7a','armv7a-linux-androideabi26'),('arm64-v8a','aarch64-linux-android26'),('x86_64','x86_64-linux-android26')):
+  dest=out/(abi+'.so');runtime=Path(run([BIN/'clang++.exe','--target='+target,'--print-libgcc-file-name'],abi+'-runtime.txt').decode().strip());assert runtime.is_file()and runtime.is_relative_to(BIN.parent);run([BIN/'clang++.exe','--target='+target,*common,'-fPIC','-shared','-nostdlib','-Wl,--no-undefined','-Wl,-z,max-page-size=16384',source,runtime,'-o',dest],abi+'-compile.log');undefined=run([BIN/'llvm-nm.exe','--undefined-only',dest],abi+'-undefined.txt');assert not undefined.strip();artifacts[abi]={**bind(dest),'compiledOnly':True,'undefinedImports':0}
+ assert all(sha((W/name).read_bytes())==digest for name,digest in pins.items());report={'schema':'rrp-v6-48-lane-relative-snapshot-contract-v1','createdUTC':datetime.now(timezone.utc).isoformat(),'status':'passed','checks':checks,'failures':failures,'firstFailure':first,'logicalObjects':14,'floatLanes':48,'first42LanesPreserveV4Bitwise':True,'V4CoreChanged':False,'WindowsNoCRTImports':True,'artifacts':artifacts,'commands':commands,'sourceBinding':pins,'runtimeEnabled':False,'actualGame':False,'nativeQueueIntegration':False,'actualAndroidProcess':False,'limitations':['Isolated pure value adapter and packet serializer only; V4 Producer/Consumer/Sink are not extended or activated.','Frame/context/entity/geometry serial validation requires trustworthy external snapshots; this code does not discover or authenticate Game camera/object data.','Program ownership, source hash qualification, actual GL locations, same-thread consumption, driver capabilities and resource retirement remain future integration requirements.','Android artifacts were compiled for all three ABIs but not executed by this contract test.']};p=R/'relative-snapshot-contract-test.json';assert not p.exists();p.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({'reportSHA256':sha(p.read_bytes()),'checks':checks,'failures':failures,'objects':14,'lanes':48}))
+if __name__=='__main__':main()

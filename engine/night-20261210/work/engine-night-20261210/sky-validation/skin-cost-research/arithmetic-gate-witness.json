@@ -1,0 +1,97 @@
+{
+  "schema": "rrp-skin-normal-reciprocal-gate-CPU-f32-witness-v1",
+  "createdUTC": "2026-12-09T23:17:57.176658+00:00",
+  "status": "CPU-arithmetic-counterexamples-found",
+  "trials": 33,
+  "sourceSHA256": "18dc84279f8f05c790edb248facbd03f003b983428522e8eab24812f82b141d8",
+  "witnesses": [
+    {
+      "objectDiagonalActualF32": [
+        0.24870839715003967,
+        0.6355528235435486,
+        2.739548921585083
+      ],
+      "bonePositionDiagonalActualF32": [
+        2.2668421268463135,
+        0.7454778552055359,
+        2.44882642164157e-07
+      ],
+      "thresholdActualF32": 9.999999974752427e-07,
+      "divisionDeterminantActualF32": 1.0000001111620804e-06,
+      "reciprocalMultiplicationDeterminantActualF32": 9.999999974752427e-07,
+      "divisionCorrectedRoute": true,
+      "reciprocalCorrectedRoute": false,
+      "normalizedDiagonalDivision": [
+        1.0,
+        0.8403780460357666,
+        1.1899408036697423e-06
+      ],
+      "normalizedDiagonalReciprocal": [
+        1.0,
+        0.8403779864311218,
+        1.1899406899829046e-06
+      ]
+    },
+    {
+      "objectDiagonalActualF32": [
+        1.8340033292770386,
+        0.2019694596529007,
+        1.7479780912399292
+      ],
+      "bonePositionDiagonalActualF32": [
+        2.8490257263183594,
+        2.9539523124694824,
+        2.6179888664046302e-05
+      ],
+      "thresholdActualF32": 9.999999974752427e-07,
+      "divisionDeterminantActualF32": 1.0000001111620804e-06,
+      "reciprocalMultiplicationDeterminantActualF32": 9.999997701015673e-07,
+      "divisionCorrectedRoute": true,
+      "reciprocalCorrectedRoute": false,
+      "normalizedDiagonalDivision": [
+        1.0,
+        0.11418069899082184,
+        8.758048352319747e-06
+      ],
+      "normalizedDiagonalReciprocal": [
+        0.9999999403953552,
+        0.11418069154024124,
+        8.758047442825045e-06
+      ]
+    },
+    {
+      "objectDiagonalActualF32": [
+        1.1713106632232666,
+        2.192869186401367,
+        2.2187118530273438
+      ],
+      "bonePositionDiagonalActualF32": [
+        2.972872734069824,
+        1.8012397289276123,
+        2.0193854197714245e-06
+      ],
+      "thresholdActualF32": 9.999999974752427e-07,
+      "divisionDeterminantActualF32": 9.999999974752427e-07,
+      "reciprocalMultiplicationDeterminantActualF32": 1.0000001111620804e-06,
+      "divisionCorrectedRoute": false,
+      "reciprocalCorrectedRoute": true,
+      "normalizedDiagonalDivision": [
+        0.8815849423408508,
+        1.0,
+        1.1343206551828189e-06
+      ],
+      "normalizedDiagonalReciprocal": [
+        0.8815849423408508,
+        1.0,
+        1.1343207688696566e-06
+      ]
+    }
+  ],
+  "GLExecuted": false,
+  "actualGame": false,
+  "limits": [
+    "Separate NumPyfloat32 operations on diagonal matrices only; this is not an actual shader/compiler/GPU trace or proof that a particular driver emits these operations.",
+    "The witnesses prove that an explicit reciprocal/multiply rewrite is not generally bit-equivalent to scalar division at the existing1e-6 gate. A future candidate needs its own actual-driver gate-boundary and exact-fallback tests.",
+    "No frozen production shader, threshold, source manifest or qualification was modified."
+  ]
+}

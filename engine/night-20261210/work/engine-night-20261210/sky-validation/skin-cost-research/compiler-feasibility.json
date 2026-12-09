@@ -1,0 +1,75 @@
+{
+  "schema": "rrp-skin-cost-OFF-host-compiler-feasibility-v1",
+  "createdUTC": "2026-12-09T23:16:15.036469+00:00",
+  "status": "compiled-not-qualified",
+  "sourceBinding": {
+    "work/engine-night-20261210/source-audit/dxbc-cost/candidate-v2.hlsl": "0bc581812716dae9bc87aa676e97931951d8dcabde51f9e5a2f41d21fdc5858c",
+    "work/engine-night-20261210/source-audit/measure_dxbc_cost.py": "90d5e0ac6191b8b3f77ab8c2d6b6d0238280846c8dd5d0beba7a54a95fff6a1a",
+    "work/engine-night-20261210/sky-validation/skin-cost-research/experiment_cost.py": "b01a333194423ef3920e3b91eb9e39ff8057e95ea01984344c81faa1320309e4"
+  },
+  "compilerDLLSHA256": "0f89c19165fd83a05e39bea601a06007e6a8814d55e2adf913902926231f843e",
+  "target": "vs_5_0",
+  "compileFlags": 0,
+  "variants": [
+    {
+      "variant": "frozen-control",
+      "instructionSlots": 152,
+      "temporaryRegisters": 14,
+      "HLSLSHA256": "0bc581812716dae9bc87aa676e97931951d8dcabde51f9e5a2f41d21fdc5858c",
+      "DXBCSHA256": "f730c544fc52c68639e9e4814be20eacc3069b700224508d25c60c961ae0a401",
+      "assemblySHA256": "97072efdc12d10cae6834b1d169211cdb2174c869c99ef98e4288d9374163e5c",
+      "compilerWarnings": "",
+      "arithmeticPreservation": "frozen control"
+    },
+    {
+      "variant": "early-return",
+      "instructionSlots": 223,
+      "temporaryRegisters": 17,
+      "HLSLSHA256": "f9e5cfad13a82cadcd9e724e91c51df73c9ded4df64d98545036c014a5806cfe",
+      "DXBCSHA256": "0e2dee0e8bfe5f6a879542bc0c9bed0d3315f0e2f93c8275d8e3009d26520c84",
+      "assemblySHA256": "918af2850ceea45a765684b1947061e6f031ba13bf5141988ea9ae39a6babaa3",
+      "compilerWarnings": "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\early-return(103,122): warning X4000: use of potentially uninitialized variable (f_rrpN_SkinTransform)\n\u0000",
+      "arithmeticPreservation": "unchanged expressions/gates, control-flow-only"
+    },
+    {
+      "variant": "frozen-control-reciprocal",
+      "instructionSlots": 155,
+      "temporaryRegisters": 14,
+      "HLSLSHA256": "5608d1e72f4a2ecbe995c4ade9c4e219ddb9b197b4c4796338a0e0739dad3d45",
+      "DXBCSHA256": "e2d8112011dcd470339dea57c0215952363d2057425eed79e6c7ef408a233931",
+      "assemblySHA256": "3026aa85972f5687b7f49830c762ef915a4d88ccd20924563af6519bd39afb20",
+      "compilerWarnings": "",
+      "arithmeticPreservation": "reciprocal multiplication changes floating-point operations"
+    },
+    {
+      "variant": "early-return-reciprocal",
+      "instructionSlots": 226,
+      "temporaryRegisters": 17,
+      "HLSLSHA256": "d9e1bccce2102ae376e1eae3664a4fd2462a6286ca55a81441be71c34d0889c7",
+      "DXBCSHA256": "a55a004ca156c099160daeb6858ddaf435295dadd4d93d3a53946ba11a509686",
+      "assemblySHA256": "602b436c58e28b60674c6fb681da5d236749e4e843f3952151ca535336476018",
+      "compilerWarnings": "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\early-return-reciprocal(103,122): warning X4000: use of potentially uninitialized variable (f_rrpN_SkinTransform)\n\u0000",
+      "arithmeticPreservation": "reciprocal multiplication changes floating-point operations"
+    },
+    {
+      "variant": "cofactor-sink",
+      "instructionSlots": 152,
+      "temporaryRegisters": 14,
+      "HLSLSHA256": "a103fa5e95af29ac0c9f89e36c2ce3b3b13dfd65176536b44b0ab3d637d5a887",
+      "DXBCSHA256": "b9d4f945edce0d892531abaf824ddaa7d8a3c0874c5323e548f1540915babe0f",
+      "assemblySHA256": "378f5c947d767439f7c26d808c24a0503aeab0d6d02a700afbe2657613b4678b",
+      "compilerWarnings": "",
+      "arithmeticPreservation": "unchanged expressions/gates, control-flow-only"
+    }
+  ],
+  "frozenProductionFilesChanged": false,
+  "GLExecuted": false,
+  "actualAndroidDriver": false,
+  "actualGame": false,
+  "limits": [
+    "These are direct experimental edits to one already-translated HLSL core, not actual ANGLE translations of proposed GLSL and not linked/rasterized programs.",
+    "No numerical, transform-feedback, fallback-byte, Android or physical GPU equivalence follows from successful CPU compilation.",
+    "Static DXBC slots include both branches and may grow while dynamic fallback work shrinks. Reciprocal multiplication can change rounding, subnormal handling and determinant-gate selection.",
+    "No timing, mobile ISA, FPS, heat or battery improvement is measured. Frozen246and all seals remain unchanged."
+  ]
+}

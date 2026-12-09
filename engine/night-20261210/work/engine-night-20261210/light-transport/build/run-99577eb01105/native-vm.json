@@ -1,0 +1,100 @@
+{
+  "schema": "rrp-owned-light-transport-native-VM-v1",
+  "createdUTC": "2026-12-09T22:02:24.506633+00:00",
+  "status": "passed",
+  "buildReceiptSHA256": "b99de3776499c2c13a3a155c9951991a03a234bc3abe04b665170ea630e117e8",
+  "sourceBinding": {
+    "work/engine-night-20261210/light-transport/bounded_storage.h": "1b81de6815e00424f12d3379f25ab6eef676c0ebd2c1c57ab1bf7f3afe1d42b2",
+    "work/engine-night-20261210/light-transport/light_transport.h": "5ec5adc63eacd3965b0aeafbfa6bbee3b9f6c6c467f01838cbdf91a020210c20",
+    "work/engine-night-20261210/light-transport/qualified_sources.h": "8465e465432cf1abb3572c291246f994de653600c2683f3dcf71786766d9d09f",
+    "work/engine-night-20261210/light-transport/test_driver.cpp": "a10ed97aa36239efc2fceb602eb0888e27efa95efd21758953c3553aee96fc10",
+    "work/engine-night-20261210/light-transport/source-policy.json": "b256c8dd7a6eb6db75bdb01e35775c9561e74081fe281faed167fa30c7136558",
+    "work/engine-night-20261210/light-transport/prepare_sources.py": "b6c97b1fe99689e97aae16f31f301aba20df7f5c4fe9989a7aa36cfb941153f6",
+    "work/engine-night-20261210/light-transport/build_and_test.py": "ac82fe5092887fb1fde199cf4e8bc6672ee02775a27ea91409fee453049f0333"
+  },
+  "loader": {
+    "path": "work/engine-upgrade-20261208/lighting/headlights/verify_native_abi.py",
+    "sha256": "d853847be4aabcc28a59e2eb4e938c67463c190a439b4dc41cbafae251cee41c"
+  },
+  "runnerSHA256": "dc1d63af7d6c8f069dfcced309650e72f3fc880b59bd0e2b557b09aae73fc8e8",
+  "ABIs": {
+    "armeabi-v7a": {
+      "status": "passed",
+      "actualReturnCode": 0,
+      "checks": 381,
+      "failures": 0,
+      "firstFailureCheck": 0,
+      "fixtureStateBytes": 133312,
+      "commandBytes": 344,
+      "artifact": {
+        "path": "work/engine-night-20261210/light-transport/build/run-99577eb01105/armeabi-v7a/liblight-transport-tests.so",
+        "bytes": 50964,
+        "sha256": "a0dcbd17cfa551cd949f5d25338795492c3ac239a77aa19bffca359111fac1cf",
+        "elfClass": 1,
+        "machine": 40,
+        "undefinedImports": 0,
+        "compiledOnly": true,
+        "compilerRuntime": {
+          "path": "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\lib\\clang\\18\\lib\\linux\\libclang_rt.builtins-arm-android.a",
+          "bytes": 226830,
+          "sha256": "9208011b83409829d4d0cbce16b89bb314032fcf183e45475163d525d1cd9615",
+          "scope": "Statically selected compiler arithmetic/memory builtins; no unresolved libc/heap/thread imports remain."
+        }
+      },
+      "executedEntry": {
+        "name": "RunDeterministic",
+        "address": 19376,
+        "size": 22392,
+        "type": 2,
+        "section": 6
+      },
+      "syntheticMemoryBytes": 67108864,
+      "instructionBoundPerCall": 20000000,
+      "externalCallStubs": [],
+      "actualAndroidProcess": false,
+      "actualGame": false,
+      "threadConcurrencyExecutedInVM": false
+    },
+    "arm64-v8a": {
+      "status": "passed",
+      "actualReturnCode": 0,
+      "checks": 381,
+      "failures": 0,
+      "firstFailureCheck": 0,
+      "fixtureStateBytes": 133376,
+      "commandBytes": 344,
+      "artifact": {
+        "path": "work/engine-night-20261210/light-transport/build/run-99577eb01105/arm64-v8a/liblight-transport-tests.so",
+        "bytes": 33136,
+        "sha256": "f780317b9687bed11b05fb7db3915e7dfbe2258c85a4aefd9e64e7f680b8cf9d",
+        "elfClass": 2,
+        "machine": 183,
+        "undefinedImports": 0,
+        "compiledOnly": true,
+        "compilerRuntime": {
+          "path": "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\lib\\clang\\18\\lib\\linux\\libclang_rt.builtins-aarch64-android.a",
+          "bytes": 488484,
+          "sha256": "d2fd71724d9dfc2e7c5ee6ad3653167baaf6a95b087014742d2d3fb8763e49c6",
+          "scope": "Statically selected compiler arithmetic/memory builtins; no unresolved libc/heap/thread imports remain."
+        }
+      },
+      "executedEntry": {
+        "name": "RunDeterministic",
+        "address": 19828,
+        "size": 13596,
+        "type": 2,
+        "section": 5
+      },
+      "syntheticMemoryBytes": 67108864,
+      "instructionBoundPerCall": 20000000,
+      "externalCallStubs": [],
+      "actualAndroidProcess": false,
+      "actualGame": false,
+      "threadConcurrencyExecutedInVM": false
+    }
+  },
+  "GameBinaryRead": false,
+  "hooksInstalled": 0,
+  "physicalDevice": false,
+  "scope": "Same compiled C++ deterministic state machine executes ARM32/ARM64 instructions in bounded synthetic memory. No Game code, GPU or Android process executes; host two-thread proof is separate."
+}

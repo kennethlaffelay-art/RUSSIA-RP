@@ -1,0 +1,25 @@
+{
+  "schema": "rrp-v6-lifecycle-derivation-v1",
+  "upstream": {
+    "path": "work/engine-night-20261210/light-transport/light_transport.h",
+    "sha256": "dcb64ea67356974ecefa2555a3da69130e88b609c6ef52ca00f3d32a0eb02fd6",
+    "bytes": 17226
+  },
+  "newCoreSHA256": "151fe3867a52844f2a2d01b59a957488f1c76d423d252a32c14310de6ea9d2de",
+  "generatorSHA256": "8c0cbc945726e2bf22252885b268f81b6aec67d9936553ef0086a1ab7fa5bce3",
+  "runtimeEnabled": false,
+  "actualGame": false,
+  "delta": [
+    "Separate v6_transport namespace/DrawSubmission/48-lane callback ABI; no V4 class or policy changes.",
+    "FIFO Camera control and copied draw camera checked against consumer-owned current camera; generation/frame/context/serial validation.",
+    "Exact object matrix, mesh/raster range ownership certificates copied into each draw; rejected range routes original before V6 sink callback.",
+    "Source qualification, lifecycle tombstones, queue release/acquire, one pending control, reentrant pump exclusion and quiescence retained from V4.",
+    "Scope captures context epoch; old scopes cannot authorize a new-context geometry draw."
+  ],
+  "callerObligations": [
+    "Pending first control retained; additional DeferredControl intents are not stored and caller must retry.",
+    "Consumer detach acknowledgment does not join the producer or end callback/scope lifetimes.",
+    "Range certificates are trusted producer obligations, not proof of actual renderer capture."
+  ],
+  "frozenV4Modified": false
+}

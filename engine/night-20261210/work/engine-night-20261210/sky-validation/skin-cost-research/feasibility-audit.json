@@ -1,0 +1,174 @@
+{
+  "schema": "rrp-skin-vertex-cost-feasibility-audit-v1",
+  "status": "reviewed-no-qualified-source-only-optimization-found",
+  "createdUTC": "2026-12-09T23:19:01.722354+00:00",
+  "sourceBinding": {
+    "work/engine-night-20261210/sky-validation/skin-cost-research/seal_feasibility.py": "490538fef406ec848c1eab105559b7acf351310debe59b2b59933d93b6938a6f",
+    "work/engine-night-20261210/sky-validation/skin-cost-research/experiment_cost.py": "b01a333194423ef3920e3b91eb9e39ff8057e95ea01984344c81faa1320309e4",
+    "work/engine-night-20261210/sky-validation/skin-cost-research/arithmetic_gate_probe.py": "18dc84279f8f05c790edb248facbd03f003b983428522e8eab24812f82b141d8"
+  },
+  "artifactBinding": {
+    "frozenV3NormalAdapter": {
+      "path": "work/engine-skin-20261210/normal_math/normal_adapter.cpp",
+      "sha256": "3a7d2fb6c9b6167008be754f3472cf3eeacb067a8cfd1bbc5ee733ed9b76e9e1",
+      "bytes": 3915
+    },
+    "independentMathSourceGeometrySeal": {
+      "path": "work/engine-night-20261210/sky-validation/skin-review/skin-normal-independent-qualification.json",
+      "sha256": "1933ec11f6ca342964dacfb4d0a2a30d7c694964b171e3286ffa16934afe7dc9",
+      "bytes": 108401
+    },
+    "independentAndroidImageSeal": {
+      "path": "work/engine-skin-20261210/validation/qualification/skin-normal-android-independent-qualification.json",
+      "sha256": "79b58fc06faf438f9ef642ddea22736c279de98e8d29718e01d453e06dc8d7e3",
+      "bytes": 156719
+    },
+    "fullCombinedHostImageProof": {
+      "path": "work/engine-night-20261210/source-audit/skin-full-overlay-gpu.json",
+      "sha256": "676a4a235d6ca5d472804ff7039054f1513cd15b2c4ed74440588801f79ade9f",
+      "bytes": 189074
+    },
+    "originalDXBCCost": {
+      "path": "work/engine-night-20261210/source-audit/dxbc-cost-report.json",
+      "sha256": "93617cbded1611c1e2327b5029aabde58b14da4b0778432c3a16b38510d6027b",
+      "bytes": 2370
+    },
+    "compilerExperiment": {
+      "path": "work/engine-night-20261210/sky-validation/skin-cost-research/compiler-feasibility.json",
+      "sha256": "775833b36fbb5a890e9947ce3cb672e52c8b89f92891028fac9026d7d83b7c7e",
+      "bytes": 4478
+    },
+    "arithmeticBoundaryWitness": {
+      "path": "work/engine-night-20261210/sky-validation/skin-cost-research/arithmetic-gate-witness.json",
+      "sha256": "4e9afd159ad0d8ece36ca86bf644d07c4169ec832e365552d6c63cf54093c59a",
+      "bytes": 3326
+    }
+  },
+  "currentCostEvidence": {
+    "oldPreCorrectionHostDXBCSlots": 92,
+    "qualifiedCorrectionHostDXBCSlots": 152,
+    "qualifiedCorrectionHostTemporaryRegisters": 14,
+    "notMobileISAOrExecutedInstructionCount": true
+  },
+  "actualCompilerExperiments": [
+    {
+      "variant": "frozen-control",
+      "instructionSlots": 152,
+      "temporaryRegisters": 14,
+      "HLSLSHA256": "0bc581812716dae9bc87aa676e97931951d8dcabde51f9e5a2f41d21fdc5858c",
+      "DXBCSHA256": "f730c544fc52c68639e9e4814be20eacc3069b700224508d25c60c961ae0a401",
+      "assemblySHA256": "97072efdc12d10cae6834b1d169211cdb2174c869c99ef98e4288d9374163e5c",
+      "compilerWarnings": "",
+      "arithmeticPreservation": "frozen control"
+    },
+    {
+      "variant": "early-return",
+      "instructionSlots": 223,
+      "temporaryRegisters": 17,
+      "HLSLSHA256": "f9e5cfad13a82cadcd9e724e91c51df73c9ded4df64d98545036c014a5806cfe",
+      "DXBCSHA256": "0e2dee0e8bfe5f6a879542bc0c9bed0d3315f0e2f93c8275d8e3009d26520c84",
+      "assemblySHA256": "918af2850ceea45a765684b1947061e6f031ba13bf5141988ea9ae39a6babaa3",
+      "compilerWarnings": "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\early-return(103,122): warning X4000: use of potentially uninitialized variable (f_rrpN_SkinTransform)\n\u0000",
+      "arithmeticPreservation": "unchanged expressions/gates, control-flow-only"
+    },
+    {
+      "variant": "frozen-control-reciprocal",
+      "instructionSlots": 155,
+      "temporaryRegisters": 14,
+      "HLSLSHA256": "5608d1e72f4a2ecbe995c4ade9c4e219ddb9b197b4c4796338a0e0739dad3d45",
+      "DXBCSHA256": "e2d8112011dcd470339dea57c0215952363d2057425eed79e6c7ef408a233931",
+      "assemblySHA256": "3026aa85972f5687b7f49830c762ef915a4d88ccd20924563af6519bd39afb20",
+      "compilerWarnings": "",
+      "arithmeticPreservation": "reciprocal multiplication changes floating-point operations"
+    },
+    {
+      "variant": "early-return-reciprocal",
+      "instructionSlots": 226,
+      "temporaryRegisters": 17,
+      "HLSLSHA256": "d9e1bccce2102ae376e1eae3664a4fd2462a6286ca55a81441be71c34d0889c7",
+      "DXBCSHA256": "a55a004ca156c099160daeb6858ddaf435295dadd4d93d3a53946ba11a509686",
+      "assemblySHA256": "602b436c58e28b60674c6fb681da5d236749e4e843f3952151ca535336476018",
+      "compilerWarnings": "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\early-return-reciprocal(103,122): warning X4000: use of potentially uninitialized variable (f_rrpN_SkinTransform)\n\u0000",
+      "arithmeticPreservation": "reciprocal multiplication changes floating-point operations"
+    },
+    {
+      "variant": "cofactor-sink",
+      "instructionSlots": 152,
+      "temporaryRegisters": 14,
+      "HLSLSHA256": "a103fa5e95af29ac0c9f89e36c2ce3b3b13dfd65176536b44b0ab3d637d5a887",
+      "DXBCSHA256": "b9d4f945edce0d892531abaf824ddaa7d8a3c0874c5323e548f1540915babe0f",
+      "assemblySHA256": "378f5c947d767439f7c26d808c24a0503aeab0d6d02a700afbe2657613b4678b",
+      "compilerWarnings": "",
+      "arithmeticPreservation": "unchanged expressions/gates, control-flow-only"
+    }
+  ],
+  "actualCPUArithmeticWitnesses": {
+    "count": 3,
+    "trials": 33,
+    "conclusion": "Division to reciprocal/multiply rewrite can select the opposite existing determinant-gate route in separate binary32 arithmetic. No actual GPU trace is claimed."
+  },
+  "sourceFindings": [
+    "The weighted Btl is computed once and reused by position and normal paths. A second bone blend is not present to remove.",
+    "The explicit transpose constructor is mostly component wiring/swizzles; it is not itself a second3x3matrix multiplication.",
+    "The object and blended-bone max normalization precede composition to avoid overflow/underflow. The combined max normalization defines the dimensionless1e-6determinant gate.",
+    "Cofactors c1/c2 are unnecessary for deciding determinant, but merely sinking them after the gate produced the same152slots/14temps on the tested host compiler.",
+    "The exact legacy normal helper runs only on failed gates. The frozen shader does not calculate the full old normal as unconditional redundant work.",
+    "Final vertex max-scale normalization plus inverse square root bounds the varying; fragment normalization handles interpolation. Removing either is a numeric/lighting-contract change, especially for huge/small covectors.",
+    "Object-only normalization terms are uniform across a draw, but the currently qualified source-only bridge does not supply precomputed normal uniforms or a trusted renderer-owned draw packet for them."
+  ],
+  "proposals": [
+    {
+      "priority": 1,
+      "candidate": "Renderer-owned per-draw normalized object matrix",
+      "concreteChange": "In a future separate adapter/consumer, compute the object max scale and normalized3x3from the exact submitted float32 ObjMatrix once per draw. Upload three owned vec3columns and a validity/scale lane, while retaining the original ObjMatrix for native positions and fallback.",
+      "potentialSaving": "Moves object max-reduction and three vector divisions out of every corrected vertex; bone blending, normalized combined determinant and cofactor correction remain per vertex.",
+      "requiredNewContract": "Roughly10newfloat lanes/fourlogical owned uniform objects with source hashes, actual locations, draw/frame/context/program-generation ownership, no partial/stale uploads, and explicit original fallback.",
+      "risks": "New uniforms and native draw transport are unimplemented. CPU/GPU division and signed-zero/subnormal differences may move determinant gates. Capacity and CPU-uniform cost can offset shader savings.",
+      "reference": "FrozenV3TF captures96 and28primary/76combined source programs, actualAndroid17matrix cases and singular/near fallback entireRGBA evidence; rerun plus gate-boundary ULP ring and10newlane ownership tests."
+    },
+    {
+      "priority": 2,
+      "candidate": "Keep arithmetic and determinant gate; investigate backend control-flow shaping",
+      "concreteChange": "A future local GLSL candidate may branch around c1/c2cofactors on a failed determinant without duplicating fallback. Keep old position, gate arithmetic, normalized matrix, determinant sign and exact old helper.",
+      "measuredResult": "DirectHLSL cofactor-sink unchanged152slots/14temps. Naive early-return made223slots/17temps because three early exits duplicated fallback. No immediate patch is recommended.",
+      "risks": "Compilers can hoist arithmetic or flatten branches. Static slot reduction is not dynamic GPU improvement; real shader translation and physical timing would be required."
+    },
+    {
+      "priority": 3,
+      "candidate": "Optional fast range for omitting combined max normalization",
+      "concreteChange": "Mathematically cof(C/ms)N equals cof(C)N/ms^2, so the common positive scale cancels after normal normalization. A bounded-range candidate could avoid the last matrix division and use abs(det(C)) >1e-6*ms^3.",
+      "decision": "High-risk algebraic research only, not a strict equivalent replacement.",
+      "risks": "The rewritten determinant comparison has different float32 rounding, can underflow ms^3/cofactors for small combined matrices, and can change exact fallback selection. A bounded fast branch still needs the old normalized path outside the safe range and costs additional checks."
+    },
+    {
+      "priority": 4,
+      "candidate": "Share a combined position matrix with the normal path",
+      "decision": "Reject under246native-geometry exactness requirements.",
+      "reason": "Changing Obj*(rowPos*Btl) into a precombined matrix route reorders float arithmetic and bone/object translation composition. Equivalent real algebra does not preserve position/coverage bytes; the current source contract deliberately keeps native position expressions exact."
+    },
+    {
+      "priority": 5,
+      "candidate": "Replace inverse transpose by blended per-bone inverse transposes or a rigidity shortcut",
+      "decision": "Reject as an unconditional optimization.",
+      "reason": "Inverse transpose is nonlinear: inverseTranspose(sum(w*B)) is generally not sum(w*inverseTranspose(B)). Blends of rigid rotations can be nonuniform or singular. Approximate rigidity gates add per-vertex cost and can misclassify scale/shear/mirrors; any future preclassified fast path needs trusted asset metadata and independent proof."
+    },
+    {
+      "priority": 6,
+      "candidate": "Explicit cached reciprocal scales",
+      "decision": "No demonstrated benefit; keep divisions in frozen code.",
+      "measuredResult": "HostDXBC155slots/14temps instead of152/14. CPUF32boundary probe found3route flips in33trials.",
+      "risks": "Reciprocal multiplication changes rounding/subnormal behavior and the conservative determinant gate. It cannot inherit exact fallback guarantees without fresh qualification."
+    }
+  ],
+  "recommendedNextStep": "Keep246immutable. If pursuing performance, prototype a separate renderer-owned per-draw object-normal constant contract first, with exact submitted float32data and all fallback/generation gates; do not activate it until independent shader/transport and physical mobile profiling pass.",
+  "frozenProductionFilesChanged": false,
+  "GLExecuted": false,
+  "ADBUsed": false,
+  "actualGame": false,
+  "FPSGainMeasured": false,
+  "limits": [
+    "Compiler experiments edit one already-translated HLSL core directly. They are feasibility evidence, not actualANGLEtranslation or driver execution of new GLSL.",
+    "No actual mobile ISA, FPS, power, heat, battery or executed-branch timing was measured.",
+    "No source-only optimization with preserved qualified behavior and measured host instruction reduction was found. New candidates need separate immutable source identities and fresh numerical/geometry/fallback qualification."
+  ]
+}

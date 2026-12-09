@@ -13,8 +13,10 @@ extern "C" int _fltused=0;
 #endif
 void*operator new(usize,void*p)noexcept{return p;}
 struct Event{u32 kind{},program{};u64 generation{},epoch{},draw{};u8 mask{},spots{};bool lost{};};
+static bool reenterConsumer()noexcept;
 struct FakeSink{
  u64 builds{},retires{},uploads{},originals{},badSnapshots{},eventCount{};u32 nextProgram{100},mode{};
+ bool attemptReentry{};u64 reentrantAttempts{},reentrantPumpAccepted{};
  Array<Event,2048>events{};Snapshot last{};
  void event(Event e)noexcept{events[eventCount%events.size()]=e;++eventCount;}
  static LinkProof build(void*user,const Ticket&t,const SourcePolicy&source)noexcept{
@@ -24,11 +26,15 @@ struct FakeSink{
   s.event({1,result.program,t.generation,t.epoch,0,0,0,false});return result;
  }
  static void retire(void*user,const ProgramBinding&b,bool lost)noexcept{auto&s=*static_cast<FakeSink*>(user);++s.retires;s.event({2,b.program,b.ticket.generation,b.ticket.epoch,0,0,0,lost});}
- static void owned(void*user,const ProgramBinding&b,u64 id,const Snapshot&snapshot)noexcept{
+ static void owned(void*user,const ProgramBinding&b,u64 id,const Snapshot&snapshot,const UniformPacket&uniforms)noexcept{
   auto&s=*static_cast<FakeSink*>(user);++s.uploads;s.last=snapshot;
+  if(s.attemptReentry){++s.reentrantAttempts;if(reenterConsumer())++s.reentrantPumpAccepted;}
   bool good=finite(snapshot.roleTag)&&finite(snapshot.materialDiffuse)&&!(snapshot.dynamicMask&~snapshot.validMask)&&!(snapshot.spotMask&~snapshot.dynamicMask);
   if(!snapshot.dynamicMask){Snapshot zero{};const auto*a=reinterpret_cast<const u8*>(&snapshot),*z=reinterpret_cast<const u8*>(&zero);for(usize i=0;i<sizeof(Snapshot);i++)good=good&&a[i]==z[i];}
   for(u32 i=0;i<MaxLights;i++){const auto&light=snapshot.lights[i];good=good&&finite(light.position)&&finite(light.rgb)&&finite(light.axis)&&finite(light.radius)&&finite(light.cosInner)&&finite(light.cosOuter);}
+  for(u32 i=0;i<42;i++)good=good&&finite(uniforms.values[i])&&(snapshot.dynamicMask||uniforms.values[i]==0.f);
+  good=good&&uniforms.values[3]==snapshot.roleTag&&uniforms.values[41]==float(snapshot.spotMask);
+  for(u32 i=0;i<3;i++){const auto&light=snapshot.lights[i];const u32 pos=8+i*6,spot=26+i*4;good=good&&uniforms.values[i]==light.radius&&uniforms.values[pos]==light.position.x&&uniforms.values[pos+1]==light.position.y&&uniforms.values[pos+2]==light.position.z&&uniforms.values[pos+3]==light.rgb.x&&uniforms.values[pos+4]==light.rgb.y&&uniforms.values[pos+5]==light.rgb.z&&uniforms.values[spot]==light.axis.x&&uniforms.values[spot+1]==light.axis.y&&uniforms.values[spot+2]==light.axis.z&&uniforms.values[spot+3]==light.cosOuter&&uniforms.values[38+i]==light.cosInner;}
   if(!good)++s.badSnapshots;
   s.event({3,b.program,b.ticket.generation,b.ticket.epoch,id,snapshot.dynamicMask,snapshot.spotMask,false});
  }
@@ -39,6 +45,7 @@ struct State{Queue queue{};FakeSink sink{};Producer producer;Consumer consumer;
  State()noexcept:producer(queue,QualifiedSources,QualifiedSourceCount),consumer(queue,QualifiedSources,QualifiedSourceCount,sink.callbacks()){}
 };
 alignas(State)static u8 storage[sizeof(State)]{};static State*state{};
+static bool reenterConsumer()noexcept{return state&&state->consumer.processOne();}
 static u64 checks{},failures{},firstFailure{};
 static void check(bool passed)noexcept{++checks;if(!passed){++failures;if(!firstFailure)firstFailure=checks;}}
 static void reset()noexcept{state=new(storage)State();}
@@ -64,8 +71,8 @@ EXPORT u32 RunDeterministic(){
  check(state->producer.enabled(true)==Submit::Queued);draw(t,7,source);drain();check(state->sink.last.dynamicMask==7);
  {auto world=state->producer.scope(GeometryRole::World3D,20,10);{auto hud=state->producer.scope(GeometryRole::Other,0,0);check(state->producer.draw(t,8,source)==Submit::Queued);}check(state->producer.draw(t,9,source)==Submit::Queued);}drain();check(state->sink.events[(state->sink.eventCount-2)%2048].mask==0&&state->sink.last.dynamicMask==7);
  // Per-slot invalid values remove that slot and clear every one of its lanes.
- for(u32 field=0;field<11;field++){auto bad=source;auto&light=bad.lights[1];const float nan=__builtin_bit_cast(float,u32(0x7fc00000));
-  if(field==0)light.position.x=nan;if(field==1)light.rgb.y=nan;if(field==2)light.radius=nan;if(field==3)light.radius=0;if(field==4)light.radius=4096.25f;if(field==5)light.axis={0,0,0};if(field==6)light.axis.z=nan;if(field==7)light.cosInner=nan;if(field==8)light.cosInner=.6f;if(field==9)light.cosOuter=-2;if(field==10)light.role=LightRole::Point;
+ for(u32 field=0;field<12;field++){auto bad=source;auto&light=bad.lights[1];const float nan=__builtin_bit_cast(float,u32(0x7fc00000));
+  if(field==0)light.position.x=nan;if(field==1)light.rgb.y=nan;if(field==2)light.radius=nan;if(field==3)light.radius=0;if(field==4)light.radius=4096.25f;if(field==5)light.axis={0,0,0};if(field==6)light.axis.z=nan;if(field==7)light.cosInner=nan;if(field==8)light.cosInner=.6f;if(field==9)light.cosOuter=-2;if(field==10)light.role=LightRole::Point;if(field==11)light.axis.x=__builtin_bit_cast(float,u32(0x7f800001));
   draw(t,100+field,bad);drain();check(state->sink.last.dynamicMask==5&&state->sink.last.spotMask==0&&state->sink.last.lights[1].radius==0&&state->sink.last.lights[1].axis.x==0);
  }
  for(u32 field=0;field<8;field++){auto bad=source;
@@ -76,7 +83,8 @@ EXPORT u32 RunDeterministic(){
  const u64 uploads=state->sink.uploads;check(state->producer.create(t.object,QualifiedSources[1].candidate)==Submit::Queued);Ticket newer{};check(state->producer.ticket(t.object,newer)&&newer.generation!=t.generation);check(state->producer.draw(t,300,source)==Submit::RouteOriginal);draw(newer,301,source);drain();check(state->sink.retires==1&&state->sink.uploads==uploads+1);
  Command stale{};stale.kind=CommandKind::Draw;stale.draw.ticket=t;stale.draw.input=source;stale.draw.geometry={10,20,123,GeometryRole::World3D};state->consumer.execute(stale);check(state->sink.originals==1&&state->sink.uploads==uploads+1);
  // Tombstones forbid replayed Create after destruction/reused address.
- check(state->producer.destroy(newer)==Submit::Queued);drain();const u64 builds=state->sink.builds;Command replay{};replay.kind=CommandKind::Create;replay.ticket=newer;replay.sourceId=2;state->consumer.execute(replay);check(state->sink.builds==builds&&state->consumer.ownedCount()==0&&state->consumer.canDetach());
+ check(state->producer.destroy(newer)==Submit::Queued);drain();const u64 builds=state->sink.builds;Command replay{};replay.kind=CommandKind::Create;replay.ticket=newer;replay.sourceId=2;state->consumer.execute(replay);check(state->sink.builds==builds&&state->consumer.ownedCount()==0&&!state->consumer.canDetach());
+ check(state->producer.requestDetach()==Submit::Queued&&!state->consumer.canDetach());check(state->producer.create(999,QualifiedSources[0].candidate)==Submit::Rejected&&state->producer.enabled(true)==Submit::Rejected&&state->producer.contextLoss()==Submit::Rejected);drain();check(state->consumer.canDetach());state->consumer.execute(replay);check(state->sink.builds==builds);
  // Failed link, wrong bytes/context/ownership/zero name never upload new data.
  for(u32 mode=1;mode<=5;mode++){reset();state->sink.mode=mode;const auto failed=create();draw(failed,mode,source);drain();check(state->sink.uploads==0&&state->sink.originals==1&&state->consumer.statistics().failedLinks==1&&state->consumer.ownedCount()==0);}
  reset();const auto first=create(100,0);drain();state->sink.mode=6;const auto second=create(200,1);draw(second,500,source);drain();check(state->consumer.ownedCount()==1&&state->consumer.statistics().duplicatePrograms==1&&state->sink.originals==1);draw(first,501,source);drain();check(state->sink.uploads==1);
@@ -89,10 +97,18 @@ EXPORT u32 RunDeterministic(){
  check(state->producer.draw(full,9999,source)==Submit::RouteOriginal);check(state->producer.destroy(full)==Submit::DeferredControl&&state->producer.paused());
  check(state->producer.contextLoss()==Submit::DeferredControl&&state->producer.create(2000,QualifiedSources[1].candidate)==Submit::DeferredControl&&state->producer.enabled(false)==Submit::DeferredControl);
  check(state->producer.draw(full,10000,source)==Submit::RouteOriginal);Ticket blocked{};check(!state->producer.ticket(full.object,blocked));
- check(state->consumer.processOne());check(state->producer.flushControl()==Submit::Queued&&!state->producer.paused());check(!state->producer.ticket(full.object,blocked));drain();check(state->sink.uploads==QueueCapacity&&state->sink.retires==1&&state->consumer.canDetach()&&state->consumer.epoch()==1);
+ check(state->consumer.processOne());check(state->producer.flushControl()==Submit::Queued&&!state->producer.paused());check(!state->producer.ticket(full.object,blocked));drain();check(state->sink.uploads==QueueCapacity&&state->sink.retires==1&&!state->consumer.canDetach()&&state->consumer.epoch()==1);check(state->producer.requestDetach()==Submit::Queued);drain();check(state->consumer.canDetach());
+ // Empty consumer with a not-yet-queued producer Create is NOT safe to detach.
+ reset();for(u32 i=0;i<QueueCapacity;i++)check(state->producer.enabled(true)==Submit::Queued);
+ check(state->producer.create(123,QualifiedSources[0].candidate)==Submit::DeferredControl);drain();check(!state->consumer.canDetach()&&state->producer.paused());check(state->producer.requestDetach()==Submit::DeferredControl);
+ check(state->producer.flushControl()==Submit::Queued);drain();Ticket pendingCreate{};check(state->producer.ticket(123,pendingCreate)&&state->consumer.ownedCount()==1&&state->producer.requestDetach()==Submit::Rejected);check(state->producer.destroy(pendingCreate)==Submit::Queued);drain();check(state->producer.requestDetach()==Submit::Queued);drain();check(state->consumer.canDetach());
+ // A deferred Quiesce itself blocks every new mutation and needs consumer ACK.
+ reset();for(u32 i=0;i<QueueCapacity;i++)check(state->producer.enabled(true)==Submit::Queued);check(state->producer.requestDetach()==Submit::DeferredControl);check(state->producer.create(777,QualifiedSources[1].candidate)==Submit::DeferredControl);drain();check(!state->consumer.canDetach());check(state->producer.flushControl()==Submit::Queued&&!state->consumer.canDetach());drain();check(state->consumer.canDetach()&&state->producer.create(777,QualifiedSources[1].candidate)==Submit::Rejected);
  // Scope overflow zeros only the new pass and restores valid state on unwind.
  reset();const auto scoped=create();drain();
  {auto a=state->producer.scope(GeometryRole::World3D,20,10);auto b=state->producer.scope(GeometryRole::World3D,20,10);auto c=state->producer.scope(GeometryRole::World3D,20,10);auto d=state->producer.scope(GeometryRole::World3D,20,10);auto e=state->producer.scope(GeometryRole::World3D,20,10);auto f=state->producer.scope(GeometryRole::World3D,20,10);auto g=state->producer.scope(GeometryRole::World3D,20,10);auto h=state->producer.scope(GeometryRole::World3D,20,10);{auto overflow=state->producer.scope(GeometryRole::World3D,20,10);check(state->producer.draw(scoped,1,source)==Submit::Queued);}check(state->producer.draw(scoped,2,source)==Submit::Queued);}drain();check(state->sink.events[(state->sink.eventCount-2)%2048].mask==0&&state->sink.last.dynamicMask==7);
+ // A callback cannot pump queued Destroy before its current owned draw returns.
+ reset();const auto reentrant=create();drain();state->sink.attemptReentry=true;draw(reentrant,1,source);check(state->producer.destroy(reentrant)==Submit::Queued);drain();check(state->sink.reentrantAttempts==1&&state->sink.reentrantPumpAccepted==0&&state->sink.uploads==1&&state->sink.retires==1);check(state->sink.events[(state->sink.eventCount-2)%2048].kind==3&&state->sink.events[(state->sink.eventCount-1)%2048].kind==2);
  // Capacity limit never evicts a different live program.
  reset();for(u32 i=0;i<MaxPrograms;i++){create(1000+i,i%QualifiedSourceCount);drain();}check(state->producer.create(99999,QualifiedSources[0].candidate)==Submit::RouteOriginal&&state->consumer.ownedCount()==MaxPrograms);
  SourceIdentity unknown{};unknown.fragment.bytes[0]=42;check(state->producer.create(90000,unknown)==Submit::Rejected);check(state->sink.badSnapshots==0);
@@ -100,6 +116,7 @@ EXPORT u32 RunDeterministic(){
 }
 EXPORT u64 GetChecks(){return checks;}EXPORT u64 GetFailures(){return failures;}EXPORT u64 GetFirstFailure(){return firstFailure;}
 EXPORT u64 GetSizeState(){return sizeof(State);}EXPORT u64 GetSizeCommand(){return sizeof(Command);}
+EXPORT u64 GetSizeQueue(){return sizeof(Queue);}EXPORT u64 GetSizeProducer(){return sizeof(Producer);}EXPORT u64 GetSizeConsumer(){return sizeof(Consumer);}EXPORT u64 GetSizeSnapshot(){return sizeof(Snapshot);}EXPORT u64 GetSizeUniformPacket(){return sizeof(UniformPacket);}
 EXPORT u64 GetEvents(){return state?state->sink.eventCount:0;}
 EXPORT u64 GetEventField(u32 index,u32 field){if(!state||index>=2048)return 0;const auto&e=state->sink.events[index];switch(field){case 0:return e.kind;case 1:return e.program;case 2:return e.generation;case 3:return e.epoch;case 4:return e.draw;case 5:return e.mask;case 6:return e.spots;case 7:return e.lost;default:return 0;}}
 // Host Python invokes these from two threads. ctypes CDLL releases its GIL.

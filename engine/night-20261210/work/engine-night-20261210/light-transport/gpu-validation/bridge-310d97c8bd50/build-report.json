@@ -1,0 +1,55 @@
+{
+  "schema": "rrp-owned-light-transport-GPU-bridge-build-v1",
+  "createdUTC": "2026-12-09T22:12:26.819769+00:00",
+  "sourceBinding": {
+    "work/engine-night-20261210/light-transport/bounded_storage.h": "1b81de6815e00424f12d3379f25ab6eef676c0ebd2c1c57ab1bf7f3afe1d42b2",
+    "work/engine-night-20261210/light-transport/light_transport.h": "0799e8c9fc82823a1754b7ef22c2f758746c2477b639719a8e0fc6bb16da3315",
+    "work/engine-night-20261210/light-transport/qualified_sources.h": "8465e465432cf1abb3572c291246f994de653600c2683f3dcf71786766d9d09f",
+    "work/engine-night-20261210/light-transport/test_driver.cpp": "c1a5ece691e6f0e00c9289dbc454414426eefc5db89f4c7c574576e0a4e05bd6",
+    "work/engine-night-20261210/light-transport/gpu_bridge.cpp": "05e0b722c58d2b531397e2a117cb22f7963d51563120357d0f96309a3228e424",
+    "work/engine-night-20261210/light-transport/build_gpu_bridge.py": "3dec56a832a4642cd92fbb2a1fd1642681d5a42464dce872e33ef08354d10583"
+  },
+  "artifact": {
+    "path": "work/engine-night-20261210/light-transport/gpu-validation/bridge-310d97c8bd50/light-transport-gpu.dll",
+    "bytes": 40448,
+    "sha256": "640040c97035d4d6de51047a022248ff0d90b0ee90244133a4f6994409e4adc9"
+  },
+  "commands": [
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe",
+      "--target=x86_64-pc-windows-msvc",
+      "-mno-stack-arg-probe",
+      "-std=c++17",
+      "-O2",
+      "-fno-fast-math",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-fno-stack-protector",
+      "-fvisibility=hidden",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\light-transport\\gpu-validation\\bridge-310d97c8bd50\\source\\gpu_bridge.cpp",
+      "-o",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\light-transport\\gpu-validation\\bridge-310d97c8bd50\\gpu_bridge.obj"
+    ],
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\ld.lld.exe",
+      "-flavor",
+      "link",
+      "/dll",
+      "/noentry",
+      "/nodefaultlib",
+      "/out:C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\light-transport\\gpu-validation\\bridge-310d97c8bd50\\light-transport-gpu.dll",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\light-transport\\gpu-validation\\bridge-310d97c8bd50\\gpu_bridge.obj"
+    ]
+  ],
+  "WindowsImports": 0,
+  "actualGLExecuted": false,
+  "actualGame": false,
+  "runtimeAPIChanged": false,
+  "scope": "Test-only C callback ABI over the exact C++ core; same component source, no native hooks or Game code."
+}

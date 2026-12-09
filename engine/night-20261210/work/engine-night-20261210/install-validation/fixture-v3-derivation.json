@@ -1,0 +1,10 @@
+{
+  "schema": "rrp246-package-fixture-storage-v1",
+  "originalSHA256": "4afff7bc7009cf828453ec40675e1cfe8742710f3ae160f8d03a74ae0dc23725",
+  "newSHA256": "0841ea0893a4ea3ec8005470e0de7b46dbbec405de9106d3c3970fa9cc8e265b",
+  "cause": "Root lsof observed Nexus launcher PID923 holding deleted375270889B and375287357B prior test APKs (750558246B total); df used1233372KiB versus du548020KiB.",
+  "resolution": "Stop only task-owned QA Nexus launcher before each installation to release obsolete icon-resource file descriptors. No app data/cache directory is deleted. Preserve insufficient-storage failure.",
+  "APKModified": false,
+  "AVDPartitionResized": false,
+  "physicalPhoneClaim": false
+}

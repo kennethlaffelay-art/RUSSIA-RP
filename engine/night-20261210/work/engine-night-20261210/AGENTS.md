@@ -19,6 +19,11 @@ Do not install live Game/MP hooks, restart servers, change original asset banks,
 or silently expand proof scopes. Any candidate for production must have exact
 source/build bindings, meaningful failure cases and independent qualification.
 
+Root may install the signed245/246APK chain on the newly blank task-owned5610
+only for PackageManager validation, without launching any Activity or Game.
+Keep the user's5580 and all other ADB servers out of this check. Preserve
+canonical246 qualification reports as the scope recorded at their creation.
+
 Record software Android GLES2, host GPU, native instruction emulation and actual
 physical Game separately. Preserve failing source/fixtures when deriving fixes;
 do not lower an acceptance threshold to turn a failure into a pass.
