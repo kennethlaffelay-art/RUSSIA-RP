@@ -1,0 +1,114 @@
+{
+  "schema": "rrp246-source-recovery-archive-handoff-v1",
+  "status": "ready-for-root-archive-selection-and-authentication",
+  "sourceBinding": [
+    {
+      "path": "prepare_recovery_closure.py",
+      "bytes": 25483,
+      "sha256": "6fdf09bbebb75721223f43c6d9fbbf801ab5be2624e0bab8bed7ade94bcab6c9",
+      "publicText": true,
+      "requiredForRecoveryHandoff": true
+    },
+    {
+      "path": "restore_sources.py",
+      "bytes": 7250,
+      "sha256": "1ac55b9f8ab70d3c032c14709783358e9f7d3648fb56805a68824a2bcf2a62b2",
+      "publicText": true,
+      "requiredForRecoveryHandoff": true
+    },
+    {
+      "path": "RECOVERY-246.txt",
+      "bytes": 6736,
+      "sha256": "032fcc11257efbecf3df101f9860bf105395aeb8392e5295897a821fcabe18d0",
+      "publicText": true,
+      "requiredForRecoveryHandoff": true
+    },
+    {
+      "path": "recovery-dependencies/manifest.json",
+      "bytes": 2483731,
+      "sha256": "353e201c332a01285beea15e46811916e75ac3881cc60ed9986f2fa88b952bec",
+      "publicText": true,
+      "requiredForRecoveryHandoff": true
+    },
+    {
+      "path": "recovery-dependencies/required-stage-files.json",
+      "bytes": 437474,
+      "sha256": "92efa3ada4510990a4bd986c07aa0dfd001c096af89ce44dec7547ea6ac1a951",
+      "publicText": true,
+      "requiredForRecoveryHandoff": true
+    },
+    {
+      "path": "recovery-dependencies/external-prerequisites.json",
+      "bytes": 3587,
+      "sha256": "da77b02c2d2ebd8069b98aeadf3fe869834f5576064eb88ea9d362919ef08bc0",
+      "publicText": true,
+      "requiredForRecoveryHandoff": true
+    },
+    {
+      "path": "validation/recovery/inventory.json",
+      "bytes": 16162,
+      "sha256": "b0d0134cbafbed0f134ca64da401d06b7f7a8d04864543bdb7bc88e3da6e5115",
+      "publicText": true,
+      "requiredForRecoveryHandoff": true
+    },
+    {
+      "path": "validation/recovery/closure-report.json",
+      "bytes": 16932,
+      "sha256": "619909f6ed69c3d76c9736e99432d4fe6b9942390c1480c48a1c3c93f89c8ddf",
+      "publicText": true,
+      "requiredForRecoveryHandoff": true
+    },
+    {
+      "path": "validation/recovery/test_restorer.py",
+      "bytes": 7029,
+      "sha256": "066e6a8e99d470149df58b64a24a479ba1f8d484302ee5d24c3e0bf6e42567c2",
+      "publicText": true,
+      "requiredForRecoveryHandoff": true
+    },
+    {
+      "path": "validation/recovery/restorer-tests.json",
+      "bytes": 3131,
+      "sha256": "46bc25f60a0596430e6befdebca1bf6ae0b7dd7e6846e5578321198f6c8ba803",
+      "publicText": true,
+      "requiredForRecoveryHandoff": true
+    },
+    {
+      "path": "validation/recovery/audit_dynamic_imports.py",
+      "bytes": 4154,
+      "sha256": "01f074f5535fe0044c2c33cde72dacfdea945458dcdaebb2b3002df6aee24df8",
+      "publicText": true,
+      "requiredForRecoveryHandoff": true
+    },
+    {
+      "path": "validation/recovery/dynamic-import-prerequisites.json",
+      "bytes": 5748,
+      "sha256": "dee92f3519745fd89aca5b212ce7be395847ebc1747cdbcff9df1011fac20783",
+      "publicText": true,
+      "requiredForRecoveryHandoff": true
+    }
+  ],
+  "mandatoryBoundStageAndObjectMembers": 874,
+  "additionalHandoffMembers": 12,
+  "dependencyAliases": 2030,
+  "uniqueObjectBytes": 38202487,
+  "copyOnlyTestChecks": 36,
+  "metadataOnlyPlanTargets": 2908,
+  "metadataOnlyPlanBytes": 116002373,
+  "metadataPlanIncludesAllFinalArchiveFiles": false,
+  "currentQASHA256": "6fec5c85b7b9005e66a3151fa15a0e57aa0a4bd1c1bcfc807ccb4ba5c5d2acbd",
+  "actualDynamicCallsitesResolved": 8,
+  "actualTinyCopyFiles": 2,
+  "actualFullRestorePerformed": false,
+  "restorerCLIExecuted": false,
+  "archiveAuthenticationPerformed": false,
+  "productionAPKBodyRead": false,
+  "privateKeysRead": false,
+  "SDKOrNativeExecutionPerformed": false,
+  "rootFinalSelectionRequirements": [
+    "Select every member of recovery-dependencies/required-stage-files.json including all .bin/extensionless/tiny LAB APK fixture bytes.",
+    "Additionally select every sourceBinding path in this receipt plus this receipt itself; several handoff scripts/reports were written after the bound-stage source inventory.",
+    "Final real archive member count/uncompressed size, authentication, and actual full source-only restore must be verified by root against the completed authenticated archive.",
+    "Never include signing/AES/ADB/service keys, SDK/NDK/packages, production APK bodies, or original Game/MP/IMG/TEXDB banks."
+  ],
+  "scope": "Source and exact recorded fixture closure; no claim of automatic historical phase-specific VM replay, external toolchain installation, live Game rendering or physical ARM performance."
+}

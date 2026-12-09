@@ -1,0 +1,126 @@
+{
+  "schema": "rrp-public246-verifier-preparation-v1",
+  "state": "script-ready-awaiting-frozen-publication-source-pin-and-publish-signal",
+  "networkVerificationPerformed": false,
+  "templateOrigin": {
+    "path": "work/engine-perf-20261209/validation/public245/verify_public.py",
+    "sha256": "2c02c6a6409927c2439fed00a72fd5582cb035f4e06d4c7b23ab7547fda85d01"
+  },
+  "verifier": {
+    "path": "work/engine-skin-20261210/validation/reviews/qa-aggregate-peer/public246/verify_public.py",
+    "sha256": "7afcffb164593cff7fe4aa8ed07b0458aae801f7cb86bea891e719d79feaaa09",
+    "bytes": 19162
+  },
+  "preparer": {
+    "path": "work/engine-skin-20261210/validation/reviews/qa-aggregate-peer/prepare_public_verifier.py",
+    "sha256": "424ee36248129dd72207732fa3a15210cc1f862577ee0332b179b500011e1102"
+  },
+  "changes": [
+    {
+      "old": "H=pathlib.Path(__file__).resolve().parent;V=H.parent;E=V.parent;W=V.parents[2];S=E/'release-tools/publication/release/2.4.5'",
+      "new": "H=pathlib.Path(__file__).resolve().parent;E=H.parents[3];V=E/'validation';W=E.parents[1];S=E/'release-tools/publication/release/2.4.6'",
+      "count": 1
+    },
+    {
+      "old": "245",
+      "new": "246",
+      "count": 6
+    },
+    {
+      "old": "2.4.5",
+      "new": "2.4.6",
+      "count": 4
+    },
+    {
+      "old": "2.4.4",
+      "new": "2.4.5",
+      "count": 3
+    },
+    {
+      "old": "==99",
+      "new": "==100",
+      "count": 1
+    },
+    {
+      "old": "'versionCode':99",
+      "new": "'versionCode':100",
+      "count": 1
+    },
+    {
+      "old": "QA_SHA='87bb261b313443cb11283b86d07a03c19be55590af42a6dd1deb6b6db3b4615b'",
+      "new": "QA_SHA='6fec5c85b7b9005e66a3151fa15a0e57aa0a4bd1c1bcfc807ccb4ba5c5d2acbd'",
+      "count": 1
+    },
+    {
+      "old": "[('full','f08bf434f1c454166a2da72baa3d41f581ca3bb86c5555541f943ed2d88a2b31',375270889),('compat','2e849236a6847a33ff3afba368ee5878062f232850404954781e0e41702e3b55',375250409)]",
+      "new": "[('full','0c3285bace6df8aaea4c70332acbb220e7942658b0aa5cabb59bbc39c31919c7',375287357),('compat','526b7302ca1c04dd372e76e66f3435990ebb94ef62786055df3d644b64193948',375270973)]",
+      "count": 1
+    },
+    {
+      "old": "V/'apk246-static'",
+      "new": "V/'apk246-static-v2'",
+      "count": 1
+    },
+    {
+      "old": "'SELECTOR_EQUIVALENCE_ANDROID_LAB_AND_SIGNED_STATIC'",
+      "new": "'SKIN_NORMAL_EXACT_SOURCE_HOST_GPU_ANDROID_GLES2_ABI_SIGNED_STATIC'",
+      "count": 1
+    },
+    {
+      "old": "publicwrap['actualES2Driver']is True",
+      "new": "publicwrap['actualES2Driver']is False",
+      "count": 1
+    },
+    {
+      "old": "publicqa['selectorCPUOptimizationFullOnly']is True",
+      "new": "publicqa['selectorCPUOptimizationBothProfiles']is True and publicqa['skinCombinedNormalCorrectionFullOnly']is True",
+      "count": 1
+    },
+    {
+      "old": "'selectorCPUOptimizationFullOnly':True",
+      "new": "'selectorCPUOptimizationBothProfiles':True,'skinCombinedNormalCorrectionFullOnly':True",
+      "count": 1
+    },
+    {
+      "old": "'historical244PixelOraclesTransferredNotRerun':True",
+      "new": "'hostAndAndroidSkinMathQualified':True,'combinedEnvSecondaryFogHostOnly':True",
+      "count": 1
+    },
+    {
+      "old": "Separate frozen LAB evidence does qualify three-ABI native/JNI loading and a software GLES2 wrapper fixture; ARM loading uses translation, not a physical ARM GPU.",
+      "new": "Separate frozen LAB evidence qualifies three-ABI native/JNI loading and exact28skin software GLES2 programs with constant-weight matrices. Active combined EnvMap/secondary/fog evidence is host-only. ARM loading uses translation, not a physical ARM GPU.",
+      "count": 1
+    },
+    {
+      "old": "publicqa=json.loads(small['qa.json']);",
+      "new": "publicskin=json.loads(small['skin-normal-android-independent-qualification.json']);assert publicskin['actualES2Driver']is True and publicskin['actualAndroidDriver']is True and publicskin['actualGame']is False and publicskin['physicalARMGPUVerified']is False and publicskin['appInstallationVerified']is False\n publicqa=json.loads(small['qa.json']);",
+      "count": 1
+    },
+    {
+      "old": "expected={};fixed=STANDARD+[r['name']for r in qa['validations']]",
+      "new": "assert {r['name']:r['reportSHA256']for r in qa['validations']}=={'apk246-static-independent-qualification.json': '185d282ad7fd2ab381b21fa7fba6d951ac2579b14992e6484e9fd428e3d1106c', 'graphics246-integration-independent-qualification.json': 'b11c0586a88fc0af8b10043f6d61ae9aaeeccd88d18181ec9de4d57790d06743', 'scene246-abi-independent-qualification.json': '9813958b7ceac1efe6f6cbd6064d377ee7c5a7b53ccb9094bc2bba1b7aebd267', 'skin-normal-independent-qualification.json': '57a70f09941000c41595cb1a996a4ef01be2309a85cccd5d2d94fd3d8e539c90', 'skin-normal-android-independent-qualification.json': '79b58fc06faf438f9ef642ddea22736c279de98e8d29718e01d453e06dc8d7e3'}\n expected={};fixed=STANDARD+[r['name']for r in qa['validations']]",
+      "count": 1
+    }
+  ],
+  "expectedBase": "published-full2.4.5",
+  "target": "2.4.6/code100",
+  "expectedQA_SHA256": "6fec5c85b7b9005e66a3151fa15a0e57aa0a4bd1c1bcfc807ccb4ba5c5d2acbd",
+  "expectedAssets": 17,
+  "expectedFixedAssets": 14,
+  "CIAssets": 3,
+  "exactCanonicalSealPins": {
+    "apk246-static-independent-qualification.json": "185d282ad7fd2ab381b21fa7fba6d951ac2579b14992e6484e9fd428e3d1106c",
+    "graphics246-integration-independent-qualification.json": "b11c0586a88fc0af8b10043f6d61ae9aaeeccd88d18181ec9de4d57790d06743",
+    "scene246-abi-independent-qualification.json": "9813958b7ceac1efe6f6cbd6064d377ee7c5a7b53ccb9094bc2bba1b7aebd267",
+    "skin-normal-independent-qualification.json": "57a70f09941000c41595cb1a996a4ef01be2309a85cccd5d2d94fd3d8e539c90",
+    "skin-normal-android-independent-qualification.json": "79b58fc06faf438f9ef642ddea22736c279de98e8d29718e01d453e06dc8d7e3"
+  },
+  "reviewedPublicPinsRequired": true,
+  "noDownloadsPerformed": true,
+  "APKSourceCipherFilesCreated": false,
+  "limits": [
+    "No prepare or verify mode has run yet. Source backup pin and frozen local publication metadata remain required.",
+    "Future verification requires an explicit root publish signal with actual public commit/release/workflow identifiers. The verifier performs unauthenticated HTTPS GETs only, streams bodies and saves no APK/cipher files.",
+    "Public artifact integrity inherits precise static/LAB evidence. Main-client installation, physical-phone Game frames, thermal/FPS and AndroidES3 remain unqualified."
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schema": "rrp246-qa-assembler-derivation-v1",
+  "parentSHA256": "cc8335d895452610dc73854e8c6ae9914cc336fb5630280e35a2c756094b84bc",
+  "candidateSHA256": "8d0460e9477f8c5134a8c3849ab0799cbf67fbddd803bdb2c2d43126d384c8bc",
+  "changes": [
+    {
+      "old": "reviewed245",
+      "new": "reviewed246",
+      "count": 1
+    },
+    {
+      "old": "rrp-render245",
+      "new": "rrp-render246",
+      "count": 1
+    },
+    {
+      "old": "2.4.5",
+      "new": "2.4.6",
+      "count": 1
+    },
+    {
+      "old": "build/game/245-",
+      "new": "build/game/246-",
+      "count": 1
+    },
+    {
+      "old": "assets/render-upgrade-245/",
+      "new": "assets/render-upgrade-246/",
+      "count": 1
+    },
+    {
+      "old": "'versionCode':99",
+      "new": "'versionCode':100",
+      "count": 1
+    },
+    {
+      "old": "d['versionCode']==99",
+      "new": "d['versionCode']==100",
+      "count": 1
+    },
+    {
+      "old": "BASE='3bc8dba8a0b89bda86df9f20c20fadcd7459d9aac205bf0cd8842cd2d036f04d'",
+      "new": "BASE='f08bf434f1c454166a2da72baa3d41f581ca3bb86c5555541f943ed2d88a2b31'",
+      "count": 1
+    },
+    {
+      "old": "REQUIRED={'apk245-static-independent-qualification.json','graphics245-integration-independent-qualification.json','scene245-abi-independent-qualification.json','selector-optimization-independent-qualification.json','shader-byte-equivalence-independent-qualification.json'}",
+      "new": "REQUIRED={'apk246-static-independent-qualification.json','graphics246-integration-independent-qualification.json','scene246-abi-independent-qualification.json','skin-normal-android-independent-qualification.json','skin-normal-independent-qualification.json'}",
+      "count": 1
+    },
+    {
+      "old": "baseline=W/'outputs/RUSSIA-RP-2.4.4.apk'",
+      "new": "baseline=W/'outputs/RUSSIA-RP-2.4.5.apk'",
+      "count": 1
+    },
+    {
+      "old": "(s['status']=='passed'or(leaf=='scene245-abi-independent-qualification.json'and s['status']=='passed-scoped-Android-noContext-and-publicES2-LAB'))",
+      "new": "(s['status']=='passed'or(leaf=='scene246-abi-independent-qualification.json'and s['status']=='passed-scoped-Android-noContext-and-publicES2-LAB')or(leaf=='skin-normal-independent-qualification.json'and s['status']=='passed-scoped-host-GPU-and-exact-source'))",
+      "count": 1
+    },
+    {
+      "old": "'compatNativeBaselineVersion':'2.4.4'",
+      "new": "'compatNativeBaselineVersion':'2.4.5'",
+      "count": 1
+    },
+    {
+      "old": "'qualificationType':'SELECTOR_EQUIVALENCE_ANDROID_LAB_AND_SIGNED_STATIC'",
+      "new": "'qualificationType':'SKIN_NORMAL_EXACT_SOURCE_HOST_GPU_ANDROID_GLES2_ABI_SIGNED_STATIC'",
+      "count": 1
+    },
+    {
+      "old": "'selectorCPUOptimizationFullOnly':True",
+      "new": "'selectorCPUOptimizationBothProfiles':True,'skinCombinedNormalCorrectionFullOnly':True",
+      "count": 1
+    },
+    {
+      "replacedScopeBlockSHA256": "6ffa9c92f1151f39330b2b29b55688ceda64b703f9f5a3f020ae662a75d95c53",
+      "newScopeBlockSHA256": "bbb0a630c1ea57e5f25cd61a6cf980b474dbe5fe00572826196531255f06b2c8"
+    },
+    {
+      "old": " inputs['combinedNativeBuild']=binding(scene)",
+      "new": " inputs['combinedNativeBuild']=binding(scene)\n cloud=R/'cloud-native/native246-windows-success.json';cp=json.loads(cloud.read_text('utf8'));assert cp['status']=='passed'and cp['sourceInputCount']==56 and cp['sourceSHA256']==sd['sourceSHA256'];assert all(cp['ABIs'][abi]['byteIdentical']and cp['ABIs'][abi]['actualSHA256']==sd['artifacts'][abi]['sha256']for abi in sd['artifacts']);inputs['independentCloudNativeRebuild']=binding(cloud)",
+      "count": 1
+    },
+    {
+      "old": "import argparse,hashlib,json,re",
+      "new": "import argparse,hashlib,json,re,os",
+      "count": 1
+    },
+    {
+      "old": "R=Path(__file__).resolve().parent;W=R.parents[1].resolve();CACHE={}",
+      "new": "def fs(p):\n text=str(p.absolute())\n return Path('\\\\\\\\?\\\\'+text)if os.name=='nt'and not text.startswith('\\\\\\\\?\\\\')else p\nR=fs(Path(__file__).resolve().parent);W=R.parents[1].resolve();CACHE={}",
+      "count": 1
+    },
+    {
+      "old": "p=p.resolve();assert p.is_relative_to(W)",
+      "new": "p=fs(p.resolve());assert p.is_relative_to(W)",
+      "count": 1
+    },
+    {
+      "old": "Path(__file__).resolve().relative_to(W)",
+      "new": "fs(Path(__file__).resolve()).relative_to(W)",
+      "count": 1
+    }
+  ],
+  "exactRequiredSeals": [
+    "apk246-static-independent-qualification.json",
+    "graphics246-integration-independent-qualification.json",
+    "scene246-abi-independent-qualification.json",
+    "skin-normal-android-independent-qualification.json",
+    "skin-normal-independent-qualification.json"
+  ]
+}

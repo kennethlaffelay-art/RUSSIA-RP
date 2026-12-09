@@ -1,0 +1,73 @@
+RUSSIA RP2.4.6 — восстановление исходников и проверочных материалов
+
+Это source-only комплект. Он восстанавливает текущую папку
+work/engine-skin-20261210 и точные workspace aliases малых исходников/fixture
+зависимостей, нужных для текущих пяти квалификаций и их зафиксированных
+предпосылок. Восстановление ничего не компилирует, не запускает Game/SDK/native
+код, не устанавливает APK и не обращается к серверу.
+
+Перед запуском restore_sources.py владелец должен отдельно расшифровать и
+проверить подлинность/хеши архива. Flags в RECOVERY-MANIFEST.json не заменяют
+криптографическую проверку. AES-ключ и подпись APK в комплект не входят.
+
+Из проверенной извлечённой копии:
+
+  python work/engine-skin-20261210/restore_sources.py --destination NEW_EMPTY_WORKSPACE
+
+NEW_EMPTY_WORKSPACE должен быть новым или действительно пустым и не должен
+одновременно изменяться другими процессами. Все пути, SHA256, размеры,
+case-insensitive и file/parent collisions, required members и суммарный объём
+проверяются до первой записи. Копии создаются exclusively, без overwrite/delete.
+Windows paths длиннее MAX_PATH поддерживаются через extended path API. Проверки
+не объявляются атомарной защитой от враждебной подмены каталогов другим процессом.
+
+recovery-dependencies/manifest.json содержит2030 aliases. Одинаковые bytes
+хранятся один раз в708 objects либо берутся из точного current-stage member.
+При восстановлении каждый alias получает правильные bytes в своём исходном
+пути. required-stage-files.json явно требует166 current-stage files и708 blobs:
+нельзя отфильтровывать ELF без расширения, tiny LAB APK, .so или binary blobs.
+Все20 текущих binary outputs сохранены, включая небольшие промежуточные APK;
+само включение промежуточного файла не означает, что он устанавливался.
+
+Лимиты:16MiB на файл,128MiB суммарно,4096 archive members,4352 recovery targets.
+Предел dependencies2048 поднят только по фактическим2030 aliases;512/1024 не
+вмещают их. Проверочный source-only план2908 targets/116002373bytes остаётся
+в пределах. Фактический финальный архив дополнительно проверяется владельцем.
+
+Границы исторического исходника94bc:
+Старые activation-proof e370 и peer4c1d записали прежний путь Graph/materials/
+material_bridge.cpp с94bc. Проверенный cace final-stats-rebind явно связывает
+его с origin/material_bridge.94bc.cpp. В default workspace остаётся финальный
+Graph11e; origin94bc и исходная историческая metadata сохранены отдельно.
+Только эти два точных контекста используют reviewed remap. Архив не переписывает
+исторический proof и не обещает запуск старого VM runner без phase-specific
+выбора origin и отдельно доступного исходного Game binary.
+
+Что остаётся внешним:
+- Подписанный FULL2.4.5, SHA256
+  f08bf434f1c454166a2da72baa3d41f581ca3bb86c5555541f943ed2d88a2b31,
+  является базой. APK375270889bytes не дублируется в source bundle.
+- Подписанные2.4.6 FULL0c3285bace6df8aaea4c70332acbb220e7942658b0aa5cabb59bbc39c31919c7
+  иcompat526b7302ca1c04dd372e76e66f3435990ebb94ef62786055df3d644b64193948
+  также внешние. URL/точные hashes остальных исторических баз перечислены в
+  external-prerequisites.json; эти APK bodies сборщик closure не читает.
+- Official Windows NDK r27d27.3.13750724: archive781506724bytes,
+  SHA25682094f53e66a76b6a9ec4fc35a5076091a92de3b91d13c5d4a7cfdb226304c59.
+  SDK/JDK/Python packages остаются внешним toolchain; связанные metadata/reports
+  сохраняют использованные пути/версии/известные pins, но не копируют установки.
+- Для новой подписи APK требуется тот же оригинальный private signing key.
+  Новый ключ не заменяет его для обновления. Восстановление уже подписанного
+  APK через опубликованные capsule helpers не создаёт подпись заново и требует
+  точной базовой APK и соответствующих release transport parts.
+- Исходные большие Game/MP/renderer/IMG/TEXDB банки, сервисные credentials,
+  ADB keys и owner AES/signing keys не входят в этот комплект.
+
+Наличие исходников и прошедших fixture тестов не доказывает установку игрового
+клиента или реальный кадр/производительность на физическом ARM-телефоне.
+Исправление2.4.6 относится к нормалям при локально постоянных skin weights;
+оно не является remesh или решением производной пространственно меняющихся весов.
+
+Отчёты: validation/recovery/closure-report.json, restorer-tests.json и
+dynamic-import-prerequisites.json. Последний вручную замыкает все8 конкретных
+helper expressions без импорта/исполнения их модулей, включая pure_vm→audit_shadows.
+Root выполняет отдельную финальную проверку архива/шифрования и actual full restore.

@@ -1,0 +1,1246 @@
+{
+  "schema": "rrp-render244-qa-v1",
+  "status": "passed",
+  "createdUTC": "2026-12-09T02:29:05.555481+00:00",
+  "version": "2.4.4",
+  "versionCode": 98,
+  "qualificationType": "COMPONENT_ANDROID_LAB_AND_SIGNED_STATIC",
+  "baseAPK_SHA256": "b5c6f4ab04ee4e341cadcdb9c397a53315a3acdc10baf9f705470b56af1086ae",
+  "profileAPKSHA256": {
+    "full": "3bc8dba8a0b89bda86df9f20c20fadcd7459d9aac205bf0cd8842cd2d036f04d",
+    "compat": "4b01645eed9577de22f5c895d0e4e8adf34b8dddba445ea80f28127306d33061"
+  },
+  "nativeLibrarySHA256": {
+    "lib/arm64-v8a/librrpshadows.so": "753fc211162f711586b3438045c45cc7d04f2fcbb2fc8cc2828546f016d21f64",
+    "lib/armeabi-v7a/librrpshadows.so": "57e9fd504f76504b48ca7a645ecd82d77ce067f30672006e56f030a7733e49dc"
+  },
+  "certificateSHA256": "464b211cf1e45291464d5cc8454a0e322e615b62744c47bf2a6cf533aa362939",
+  "newComponentsFullOnly": [
+    "matte-fragment-lighting",
+    "prelit-lighting-delta",
+    "car-reflection-lighting",
+    "secondary-specular-coverage-v3"
+  ],
+  "compatNativeBaselineVersion": "2.4.3",
+  "all15DEXPreserved": true,
+  "allCachePreserved": true,
+  "allWinterUIPreserved": true,
+  "cacheGeneration": 23,
+  "appInstallationVerified": false,
+  "compatInstallationVerified": false,
+  "physicalARMGameVerified": false,
+  "actualGameFrameVerified": false,
+  "gameBridgeInstalled": false,
+  "validations": [
+    {
+      "name": "apk244-static-independent-qualification.json",
+      "passed": true,
+      "reportSHA256": "4bbf8627e9e11ddb1aa7a478e8964197e0e37b10baf928110b15d28ab6e56fe8",
+      "scope": "Static-only verification of both signed 2.4.4/code98 APKs against published 2.4.3: bounded streaming SHA/CRC/payload preservation, official Android signature/alignment/manifest tools, exact packaged ARM ELF metadata and current source/build pins.",
+      "limits": [
+        "No Android installation/update chain, UID/preferences, OS native loading, live Game hook activation, game frame or physical phone is tested by this static receipt.",
+        "Official v2 certificate and manifest compatibility establish file properties, not successful installation on every Android device.",
+        "ELF symbols/dependencies/load alignment and exact source-bound bytes are static properties; they do not prove dynamic driver/linker behavior.",
+        "Host GLES3 pixel oracles, Android LAB software GLES2 wrapper and three-ABI loading are separately scoped seals; they do not expand this static check into Gameclient installation or physical-phone proof.",
+        "No FPS, universal UI exclusion, sampler-state reset or arbitrary concurrent foreign-module mutation guarantee is claimed."
+      ],
+      "sourceBinding": {
+        "work/engine-graphics-20261209/integration/scene_dispatch.cpp": "e2b672924adec8e1d8f37eee56dc122f348af639633bf9df3bc33223c0a94f1e",
+        "work/engine-graphics-20261209/materials/material_bridge.cpp": "11e142d02581ab75f95f92ee7f85b504d3b9f618cb718a21b46b801a6822ddb9",
+        "work/engine-graphics-20261209/materials/material_link.cpp": "42e78a30bd389c7d3122d5d5e75b0a577af31dd94680c87718ceea2c18137172",
+        "work/engine-graphics-20261209/materials/material_transform.cpp": "d4013bb2be35479e8ce7c07d56f0e7d20267bb2e497b274438cb7f310327f5eb",
+        "work/engine-graphics-20261209/lighting/multi-directional-next/multi_transform.cpp": "7a30c34ebd96a7839d3f5a5d135ab38f21a7057decbe8d5e8426716effd475bd",
+        "work/engine-graphics-20261209/lighting/skinned-multi/skinned_multi_transform.cpp": "f7631e5f7bbb9fb094e92895c0dac69f6e6eda09270b8d91db2162fc5d705c07",
+        "work/engine-graphics-20261209/lighting/gradient-next/gradient_transform.cpp": "50e221088cceb25eb1e2c1336a62576af4a4631001a3f2c6e3521ae2aedd8630",
+        "work/engine-graphics-20261209/lighting/matte-next/matte_transform.cpp": "e5cf00e0379c3bf8eaccb7559417a8ec34cf50dcfcb02a1cf856c5c6236cc29c",
+        "work/engine-graphics-20261209/lighting/prelit-next/prelit_transform.cpp": "04cca60fa6d5c82094e2ed99a211da6ce01f0531413bd6151b39aa38495ba995",
+        "work/engine-graphics-20261209/lighting/car-next/car_transform.cpp": "0b3b3515be337adcb10bf7e0e3012bba93a9ff13c88c7b798bcebd0eb814753a",
+        "work/engine-graphics-20261209/lighting/secondary-next/secondary_specular.cpp": "29f09e2fea35093ed196cf75b9041c9b79ab164bfe09b2c3c9177a833ce57b18",
+        "work/engine-graphics-20261209/lighting/lighting_transform.cpp": "66ec3195cd7730bdb2a581deedfdf811229427c1b16880c0cbaeef56f6be6d40",
+        "work/engine-graphics-20261209/lighting/skin_transform.cpp": "103507640f2065f415fd9d054bf060b3cf2f86ff400b06a206d6c8b9b9d5119f",
+        "work/engine-graphics-20261209/normal_math/normal_adapter.cpp": "8b584986be89736dc01aaaeb6cff9bb87cfa526ae798a09d15dc859ddbe2a1a4",
+        "work/engine-graphics-20261209/shadows/shadow_filter.cpp": "c67cd9af78ebd14e1818e746ba6a1ce7fe4ad7b1fdf1de190f928b92f3d58333",
+        "work/engine-graphics-20261209/shadows/shadow_v2.cpp": "d462b77a6991a3f17dca23240c4ed42bf454df4d99355aaa6ea8ed38ea30dc74",
+        "work/engine-graphics-20261209/sampler/sampler_core.cpp": "245b3b0e4a2eeb19c19a32f9e1ae9443354f33fbfa660da19de03c26ae21123f",
+        "work/engine-graphics-20261209/sampler-bridge/sampler_bridge.cpp": "1d53952b1d4e5af4a4c43237263d8810005ad4b3b783f7c357d72e6f2ba2091d",
+        "work/engine-graphics-20261209/integration/legacy/sha256.h": "56627c1c0e8bca74970821d32643b621da5b1856be32fde48da821e6a90d31f4",
+        "work/engine-graphics-20261209/materials/material_bridge.h": "5004e14da4b81b96c4ff751aff6d4a34094a355c576955c72b30ec75f5639631",
+        "work/engine-graphics-20261209/materials/material_link.h": "eb9e90640aee5199b31144a507d14f167da0ceb32b4cc7db6024a4db61426f46",
+        "work/engine-graphics-20261209/materials/material_transform.h": "b1ae3ee3d897d2da6c81cb99d46b4c8faf457ceafd27b2f9382f85f532123f53",
+        "work/engine-graphics-20261209/materials/sha256.h": "f5d86970246c8cb28bf82c1b9de1733e7a5c7e571d983c34ef8bede841eb0873",
+        "work/engine-graphics-20261209/lighting/known_profiles.h": "8398e4253b04de1dcd1ddaec00f5cd89dcb1032cf1fa3b3eb47286b1ffc667ff",
+        "work/engine-graphics-20261209/lighting/known_skin_profiles.h": "19007578680f256431c4237bf624fccec7fdaa27e98a3e7303aa8b38111c4e67",
+        "work/engine-graphics-20261209/lighting/lighting_transform.h": "7bb5f49ec6bc6d4054ea0fcc8f538158993819caa695a97a65450ec68d5bc781",
+        "work/engine-graphics-20261209/lighting/skin_transform.h": "276afd75de8a7bddfb1d48cda592bcc1fea5368f0fdf81f2e2a2702e1a7d55dd",
+        "work/engine-graphics-20261209/lighting/multi-directional-next/known_multi_profiles.h": "78cbdfb8e56cdf947109f1618bd7e86bc8c380b6c52d346abfb870ab099a9da9",
+        "work/engine-graphics-20261209/lighting/multi-directional-next/multi_transform.h": "393887b39a704e837e947e2450749ecd8db5288f7f54314c5678e3fe7e73fdcc",
+        "work/engine-graphics-20261209/lighting/skinned-multi/known_skinned_multi_profiles.h": "a27653f295666a35b7342288530fe0df369c7364cad0f3a4960f900e3d00cdae",
+        "work/engine-graphics-20261209/lighting/skinned-multi/skinned_multi_transform.h": "1318cfbc35e0f51b2842d2df95b296572a0a6fbf113103218bbf7d5e5a0cbb2f",
+        "work/engine-graphics-20261209/lighting/gradient-next/gradient_transform.h": "a03f01c366d87705cb5a8fccb0fce9853dcd8053f99b75c2849c83b49b5e4859",
+        "work/engine-graphics-20261209/lighting/gradient-next/known_gradient_profile.h": "1015d8053991d182167eb7e04bae576dadd1d9e81c39ffc169f91bacebc1de08",
+        "work/engine-graphics-20261209/lighting/matte-next/known_matte_profiles.h": "66f9fe24a0ef12c17a67c9dcea34e12ab3cfb8b6600d8a5c87db578b73ac3f42",
+        "work/engine-graphics-20261209/lighting/matte-next/matte_transform.h": "cdee642cec88a29e7527a9119b02d1c4a112f01f8a7ac96a660885d1e5719c15",
+        "work/engine-graphics-20261209/lighting/prelit-next/known_prelit_profiles.h": "81a101a7d62e4977098e526451924cbf133a34eb62680a6239fec6b427d7b861",
+        "work/engine-graphics-20261209/lighting/prelit-next/prelit_transform.h": "3f06b3403671ca842248de753667718d7f1b5898563a54f951c27048ba1bc573",
+        "work/engine-graphics-20261209/lighting/car-next/car_transform.h": "f89f7b74ca8a929f97840e8322f44738eef7ae7f6d9d872e14268f0ef47cb45d",
+        "work/engine-graphics-20261209/lighting/car-next/known_car_profiles.h": "dfe18fabae9b0cfb2e9895e48e8e8dc0c714b7bbf048e9aa59e39362d33bac00",
+        "work/engine-graphics-20261209/lighting/secondary-next/secondary_profiles.h": "32fc599fcf470ac9df9bf9fb1304c25f755e8e33446479677087bfe343259aea",
+        "work/engine-graphics-20261209/lighting/secondary-next/secondary_sha256.h": "c78c0ef7b67794837d77767774ec27b99d68e4a2858d5689d5d4b8b7eacae32d",
+        "work/engine-graphics-20261209/lighting/secondary-next/secondary_specular.h": "838b847fd44ac2a317b477e8fc67051c1501e6bccd0c264d2e85a6f76f2f9241",
+        "work/engine-graphics-20261209/normal_math/normal_adapter.h": "43925ee95fd2972cfc1b0bc37eb85ceda240ff79afbcbec4f2e2889e2e77d6d5",
+        "work/engine-graphics-20261209/shadows/draw_callback_guard.h": "ed1fee5fd01c829dd6a95d7ceb6c483fac505a0c519aad817a0277cef02ab50a",
+        "work/engine-graphics-20261209/shadows/sha256.h": "56627c1c0e8bca74970821d32643b621da5b1856be32fde48da821e6a90d31f4",
+        "work/engine-graphics-20261209/shadows/shadow_filter.h": "105cbb2c37f13ca6c2319e5e020b7c002d7f54a1554876a54ad6ff39b301b401",
+        "work/engine-graphics-20261209/shadows/shadow_platform.h": "2e2434e54501f7645c1e4942443f4badbcc41bdaa182297e370aa42ee60aa8ce",
+        "work/engine-graphics-20261209/sampler/sampler_core.h": "75746da6c059e7d1376d31a3dcd61bd3c4a91932f50905fb82766b5cf24a6ee8",
+        "work/engine-graphics-20261209/sampler-bridge/bridge_platform.h": "342152d5f3d5a090719c7c78be5dc188a5a72d407bc8a7c525fca0c320635d01",
+        "work/engine-graphics-20261209/sampler-bridge/publish_guard.h": "2dfb6ac784248d6d2ef630c87f8bae75538d7663f2e01f96f057c7d093afad13",
+        "work/engine-graphics-20261209/sampler-bridge/sampler_bridge.h": "cd9deac1f5ce801c6d4645825df2d9dd007c4d9f41d84c7fd557d1731bb1663b",
+        "work/engine-graphics-20261209/sampler-bridge/sampler_dispatch.h": "ef9371e8195254880d30c74d19dd3f97b7bc7f7e47a1af9807411a03042aa32e",
+        "work/engine-graphics-20261209/sampler-bridge/sha256.h": "559a1513ddbb580e6f5c0452147cb339e9a43ff156aef26c9336140e1ec6118d",
+        "work/engine-graphics-20261209/integration/legacy/scene_shadow_bridge.cpp": "b90aa93112ee396008e5968bb7844097b9bc7219eee66a00e58e712859b3c9ce",
+        "work/engine-graphics-20261209/integration/scene-exports.map": "f14f920ed583a62d775c052483f7c87eea4a21d60957d2dd1dd67cfa2460f41a",
+        "work/engine-graphics-20261209/build_scene.py": "0c733a55efb0e287c43358e5754ffd5bc509d6a47134fd2939176f9b170ce179",
+        "work/engine-graphics-20261209/build_apk.py": "7e1f8fe8741ceb8cad9d5373f254e0787c7c7884a1ec79570372498dd52b41c9",
+        "work/engine-graphics-20261209/validation/qualification/verify_apk244_static.py": "7fb1abaa4fd74b25fc5688282aca663c7f77bf66baeb659faadec10a94c0f943"
+      },
+      "artifactBinding": {
+        "baselineAPK": {
+          "path": "outputs/RUSSIA-RP-2.4.3.apk",
+          "sha256": "b5c6f4ab04ee4e341cadcdb9c397a53315a3acdc10baf9f705470b56af1086ae",
+          "bytes": 374865217
+        },
+        "finalSceneBuild": {
+          "path": "work/engine-graphics-20261209/build/scene-build-report.json",
+          "sha256": "314740203267724b963c6175b49b685d4fed4a2ca1e7e2cc4311389f50d3a217",
+          "bytes": 8632
+        },
+        "fullAPK": {
+          "path": "outputs/RUSSIA-RP-2.4.4.apk",
+          "sha256": "3bc8dba8a0b89bda86df9f20c20fadcd7459d9aac205bf0cd8842cd2d036f04d",
+          "bytes": 375250325
+        },
+        "fullBuilderReceipt": {
+          "path": "work/engine-graphics-20261209/build/game/244-full-build-report.json",
+          "sha256": "eb5fc08996638a3e72f17c17451ee19812cc78b45e820c23e8d020d3c75e33fb",
+          "bytes": 521122
+        },
+        "compatAPK": {
+          "path": "outputs/RUSSIA-RP-2.4.4-compat.apk",
+          "sha256": "4b01645eed9577de22f5c895d0e4e8adf34b8dddba445ea80f28127306d33061",
+          "bytes": 374865301
+        },
+        "compatBuilderReceipt": {
+          "path": "work/engine-graphics-20261209/build/game/244-compat-build-report.json",
+          "sha256": "4541e9c398bfab5123e162aa4e816afd48b6a66c0944156347600d34d66f32d1",
+          "bytes": 505896
+        },
+        "officialToolLog-base243.badging.txt": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/base243.badging.txt",
+          "sha256": "02fa859e3480701038222a72a1781f63e3c4456ae52e519de883329247c71c50",
+          "bytes": 7274
+        },
+        "officialToolLog-base243.manifest.txt": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/base243.manifest.txt",
+          "sha256": "7752956efd6e059d873bcef39b275731d29790a4f551804fbcfecdaaddae9acb",
+          "bytes": 21403
+        },
+        "officialToolLog-compat-arm64-v8a.dynamic.txt": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/compat-arm64-v8a.dynamic.txt",
+          "sha256": "8a4818c6b288314831c059f968d49327c27bee51bc5c7042f61f05799cc2f19a",
+          "bytes": 1607
+        },
+        "officialToolLog-compat-arm64-v8a.dynsyms.txt": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/compat-arm64-v8a.dynsyms.txt",
+          "sha256": "4137358dc4cc74a08dbebea8c2511bcb70ecf53e1d8d2054da6aaaf46278b060",
+          "bytes": 11924
+        },
+        "officialToolLog-compat-armeabi-v7a.dynamic.txt": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/compat-armeabi-v7a.dynamic.txt",
+          "sha256": "3c0c260e1d8c61579527fa36163f00a8c400b6c0d4960a7eda70829a8806f171",
+          "bytes": 1347
+        },
+        "officialToolLog-compat-armeabi-v7a.dynsyms.txt": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/compat-armeabi-v7a.dynsyms.txt",
+          "sha256": "a2c66ec52a317a9613d2a4c3a563076ec65c3b1dafdb69bb181d13f37137ecc1",
+          "bytes": 10194
+        },
+        "officialToolLog-compat.alignment.txt": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/compat.alignment.txt",
+          "sha256": "3ea6543997175ad5a3f2dbf657acc4f8a6b6e05cbbfa6ad04359118714438ca8",
+          "bytes": 168819
+        },
+        "officialToolLog-compat.badging.txt": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/compat.badging.txt",
+          "sha256": "7ada9a1c1c219a8240e569eb9b2682a16dcf88adbd726340c56610ba20b0274a",
+          "bytes": 7281
+        },
+        "officialToolLog-compat.manifest.txt": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/compat.manifest.txt",
+          "sha256": "ea0179989627c036ef22b1c80a0f25c051c38b9c603aec6f726e102adc489531",
+          "bytes": 21417
+        },
+        "officialToolLog-compat.signature.txt": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/compat.signature.txt",
+          "sha256": "452a0bba44313c99f8d180834c1d21f084ae9f825d7d6254484f3dd9667e1ddb",
+          "bytes": 1539
+        },
+        "officialToolLog-full-arm64-v8a.dynamic.txt": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/full-arm64-v8a.dynamic.txt",
+          "sha256": "61d368516dc8a47410500a61e4d8e4f8bb6763e04dbf682f0a813ae9173ff04d",
+          "bytes": 1607
+        },
+        "officialToolLog-full-arm64-v8a.dynsyms.txt": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/full-arm64-v8a.dynsyms.txt",
+          "sha256": "af9b99b36040567c46ad509572e3ca257c25f876b375c08e590cee56165cd350",
+          "bytes": 11924
+        },
+        "officialToolLog-full-armeabi-v7a.dynamic.txt": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/full-armeabi-v7a.dynamic.txt",
+          "sha256": "2cb5e74fe568b215d48c07256cef0f91ccdffa8e362386094ec27fc5caf4e7ce",
+          "bytes": 1347
+        },
+        "officialToolLog-full-armeabi-v7a.dynsyms.txt": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/full-armeabi-v7a.dynsyms.txt",
+          "sha256": "8ad38f3f5c0e93c9d2b3302a870cf652329d060502276e1321cce21571290613",
+          "bytes": 10194
+        },
+        "officialToolLog-full.alignment.txt": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/full.alignment.txt",
+          "sha256": "ec1e4648168147e2b7d2c75e206fa1d5f18e53b61b737006ebf7fbd42f6f148a",
+          "bytes": 168812
+        },
+        "officialToolLog-full.badging.txt": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/full.badging.txt",
+          "sha256": "b6d8423378f9fc0d8f142a04dcdcea39782ba61d62ea4192eafa728b2c0a15de",
+          "bytes": 7274
+        },
+        "officialToolLog-full.manifest.txt": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/full.manifest.txt",
+          "sha256": "d7c0adb138cb2e28a88e6bc7588936404cab86589768c91bf35d6f27d46892ad",
+          "bytes": 21403
+        },
+        "officialToolLog-full.signature.txt": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/full.signature.txt",
+          "sha256": "452a0bba44313c99f8d180834c1d21f084ae9f825d7d6254484f3dd9667e1ddb",
+          "bytes": 1539
+        },
+        "toolchainConfiguration": {
+          "path": "work/unified-launch-20261206/toolchain/toolchain.json",
+          "sha256": "995c1801145e68c2d0ba7cb06cefdf580dd5105ee284b303eda17aedcf24a974",
+          "bytes": 2884
+        },
+        "readelfELF-full-armeabi-v7a": {
+          "path": "work/engine-graphics-20261209/build/scene/armeabi-v7a/librrpshadows.so",
+          "sha256": "57e9fd504f76504b48ca7a645ecd82d77ce067f30672006e56f030a7733e49dc",
+          "bytes": 986844
+        },
+        "readelfELF-full-arm64-v8a": {
+          "path": "work/engine-graphics-20261209/build/scene/arm64-v8a/librrpshadows.so",
+          "sha256": "753fc211162f711586b3438045c45cc7d04f2fcbb2fc8cc2828546f016d21f64",
+          "bytes": 1341840
+        },
+        "readelfELF-compat-armeabi-v7a": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/compat-armeabi-v7a.so",
+          "sha256": "0cd592661468b0830176f404b3b37b00dc7fdae4d7a08f323db0977d25bd48fc",
+          "bytes": 806140
+        },
+        "readelfELF-compat-arm64-v8a": {
+          "path": "work/engine-graphics-20261209/validation/apk244-static/compat-arm64-v8a.so",
+          "sha256": "164efab5dceac513c5220213ee0e67dc899eb82c4b8b3a4f5eeb9aef23f86c40",
+          "bytes": 1151712
+        }
+      },
+      "actualGame": false,
+      "actualES2Driver": false,
+      "androidNativeLoadVerified": false,
+      "appInstallationVerified": false
+    },
+    {
+      "name": "car-component-independent-qualification.json",
+      "passed": true,
+      "reportSHA256": "3fbfd256b8aa3f6c979d98a8df0ebe33ea83484dbfb43cf0eb237b1f9c42afe4",
+      "scope": "Exact static bit24 clear-bit6 car reflection pure component, actual native source provenance and independently executed Intel ANGLE GLES3 full-color oracle. No integrated wrapper/Android qualification.",
+      "limits": [
+        "Independent CPU double-precision inverse-transpose/interpolation/primary and secondary light/material/coat-or-legacy-reflection/spec/fog/blend oracle, constant full-mip RGBA textures only.",
+        "No authored car/Game/physicalphone/FPS claim. Reflection coordinate sampling of nonconstant environment is not covered by this constant-texture oracle.",
+        "Baseline native per-vertex shading intentionally differs on curved normals; candidate alpha and active metadata must remain exact.",
+        "rrCoat rrUnit scaled-view threshold is retained, independently tested atnear-camera and zero-center cases.",
+        "Producer378 actual compiled C++ checks reviewed as source-bound evidence, not rerun here.",
+        "Only24known static clear-bit6 car source pairs, no water/skin/hybrid/unknown family coverage claim.",
+        "Serialized/native classifier research does not prove which live vehicle material uses a candidate on a real phone.",
+        "Controlled triangle/constant RGBA textures show per-fragment highlight recovery; real-car asset preview remains separate."
+      ],
+      "sourceBinding": {
+        "work/engine-graphics-20261209/lighting/car-next/car_probe.cpp": "7eb2c16a9c50c269aa5fc17803c60936037b3818f2c243f424374b25b8561456",
+        "work/engine-graphics-20261209/lighting/car-next/car_transform.cpp": "0b3b3515be337adcb10bf7e0e3012bba93a9ff13c88c7b798bcebd0eb814753a",
+        "work/engine-graphics-20261209/normal_math/normal_adapter.cpp": "8b584986be89736dc01aaaeb6cff9bb87cfa526ae798a09d15dc859ddbe2a1a4",
+        "work/engine-graphics-20261209/lighting/car-next/car_transform.h": "f89f7b74ca8a929f97840e8322f44738eef7ae7f6d9d872e14268f0ef47cb45d",
+        "work/engine-graphics-20261209/lighting/car-next/known_car_profiles.h": "dfe18fabae9b0cfb2e9895e48e8e8dc0c714b7bbf048e9aa59e39362d33bac00",
+        "work/engine-graphics-20261209/normal_math/normal_adapter.h": "43925ee95fd2972cfc1b0bc37eb85ceda240ff79afbcbec4f2e2889e2e77d6d5",
+        "work/engine-graphics-20261209/materials/material_transform.h": "b1ae3ee3d897d2da6c81cb99d46b4c8faf457ceafd27b2f9382f85f532123f53",
+        "work/engine-graphics-20261209/lighting/car-next/build_probe.py": "0b7b275f5d627e1ffaa7a9eb84eba663fdd40628bcd1b709b17758f948c0cdab",
+        "work/engine-graphics-20261209/validation/car-independent/gpu_car.py": "bed144f18427ad29f20d6c1cd2338639723290b62764cd5fd8f05aa338fdabd3",
+        "work/engine-graphics-20261209/validation/secondary-independent/gpu_secondary.py": "5492969ee1d357c0d6ccde1635c6b0c1500a8a951a62b2349ff19eddbb62104d",
+        "work/engine-graphics-20261209/validation/matte-independent/gpu_oracle.py": "438b1538a9e2b3c8284802ef8271371c4a47c07f3b25e48385678848612d4d84",
+        "work/engine-graphics-20261209/validation/matte-independent/host_egl.py": "86a996acc3474b72be69c8a7d446dd8a8464e3fe4255ce6b7f35121b368f5048"
+      },
+      "artifactBinding": {
+        "actualCppCandidates": {
+          "path": "work/engine-graphics-20261209/lighting/car-next/transform-verification.json",
+          "sha256": "8d56b87ed6ed411452e789f58b528d879ae3b08984f99a5f6e7426cbc47bb1b9",
+          "bytes": 41753
+        },
+        "nativeProfileCapture": {
+          "path": "work/engine-graphics-20261209/research/car-feasibility/final-capture-proof.json",
+          "sha256": "f8cae961e67501700f71ab25da68c1ba1c6cf50a4c91ff8da2872c4eedf154da",
+          "bytes": 55011
+        },
+        "profileMapping": {
+          "path": "work/engine-graphics-20261209/lighting/car-next/profiles.json",
+          "sha256": "7f97c7a5e4c307f6f7e2cbd59dc862f698075454bca29298c017b1ac7faace3c",
+          "bytes": 7055
+        },
+        "actualCppBuild": {
+          "path": "work/engine-graphics-20261209/lighting/car-next/probe-build-report.json",
+          "sha256": "354c85519c0f42e3eecaec0af227f5b256aa5a0726c73461ed8f429610e53bd3",
+          "bytes": 2714
+        },
+        "actualCppProbe": {
+          "path": "work/engine-graphics-20261209/lighting/car-next/car-probe.so",
+          "sha256": "eb18d928f3a7ad6ee194fc8cbf43a3fb819f1118c213e15f476c2bcc6a6942c3",
+          "bytes": 649216
+        },
+        "componentHandoff": {
+          "path": "work/engine-graphics-20261209/lighting/car-next/component-handoff.json",
+          "sha256": "c0aba7766ce35a2b042df465d5d5ab717fb37e6d7b68b25d1b5d6bd548c18c63",
+          "bytes": 16658
+        },
+        "visual:before": {
+          "path": "work/engine-graphics-20261209/validation/car-independent/car-normal-before.png",
+          "sha256": "9f8207e3a75c19a119943f2ecabd18f92967d872bbcd0212366b00040486218b",
+          "bytes": 4085
+        },
+        "visual:after": {
+          "path": "work/engine-graphics-20261209/validation/car-independent/car-normal-after.png",
+          "sha256": "21d4767fb7fea0d52f06cf6647cef16c74dfdccff21ed346f42074286bb202d6",
+          "bytes": 7490
+        }
+      },
+      "actualGame": false,
+      "actualES2Driver": false,
+      "actualAndroidDriver": false,
+      "appInstallationVerified": false,
+      "physicalPhone": false
+    },
+    {
+      "name": "graphics-integration-independent-qualification.json",
+      "passed": true,
+      "reportSHA256": "a55c85b704fc1d53daabbb8931bfe73d6fc6cd72e60fa58d4fc4f0ded6311845",
+      "scope": "Actual Android software public GLES2 execution of the final production material-link C++ source with all old/new source families, native shader compile/link, metadata/ownership/rollback/capability/counter checks. Standalone x86_64 EGL fixture, no Game/JNI hook installation or pixel oracle in this pass.",
+      "limits": [
+        "Public reported ES2 API on existing Android emulator software SwiftShader. Nested backend3.0 text does not qualify public ES3.",
+        "Fixture compiles the exact current production wrapper/component project sources, with explicit GL callback fault injection; it does not load the production scene .so or install a Game hook.",
+        "Separate host IntelANGLE ES3 component seals cover scalar/pixel/motion oracles; this integration pass checks compile/link/state/source ownership, not actual shader image output.",
+        "Original native shader failures for five invalid combined flag profiles are preserved as uncompiled original pass-through.",
+        "No physical ARM GPU, Game frame, actual scene frequency, Gameclient installation or FPS claim.",
+        "Actual execution was performed by the authorized sibling LAB runner; this independent seal verifies its raw stdout/exit/remotehash/source bindings and current production-source equality without rerunning the GPU."
+      ],
+      "sourceBinding": {
+        "work/engine-graphics-20261209/lighting/car-next/car_transform.cpp": "0b3b3515be337adcb10bf7e0e3012bba93a9ff13c88c7b798bcebd0eb814753a",
+        "work/engine-graphics-20261209/lighting/car-next/car_transform.h": "f89f7b74ca8a929f97840e8322f44738eef7ae7f6d9d872e14268f0ef47cb45d",
+        "work/engine-graphics-20261209/lighting/car-next/known_car_profiles.h": "dfe18fabae9b0cfb2e9895e48e8e8dc0c714b7bbf048e9aa59e39362d33bac00",
+        "work/engine-graphics-20261209/lighting/gradient-next/gradient_transform.cpp": "50e221088cceb25eb1e2c1336a62576af4a4631001a3f2c6e3521ae2aedd8630",
+        "work/engine-graphics-20261209/lighting/gradient-next/gradient_transform.h": "a03f01c366d87705cb5a8fccb0fce9853dcd8053f99b75c2849c83b49b5e4859",
+        "work/engine-graphics-20261209/lighting/gradient-next/known_gradient_profile.h": "1015d8053991d182167eb7e04bae576dadd1d9e81c39ffc169f91bacebc1de08",
+        "work/engine-graphics-20261209/lighting/known_profiles.h": "8398e4253b04de1dcd1ddaec00f5cd89dcb1032cf1fa3b3eb47286b1ffc667ff",
+        "work/engine-graphics-20261209/lighting/known_skin_profiles.h": "19007578680f256431c4237bf624fccec7fdaa27e98a3e7303aa8b38111c4e67",
+        "work/engine-graphics-20261209/lighting/lighting_transform.cpp": "66ec3195cd7730bdb2a581deedfdf811229427c1b16880c0cbaeef56f6be6d40",
+        "work/engine-graphics-20261209/lighting/lighting_transform.h": "7bb5f49ec6bc6d4054ea0fcc8f538158993819caa695a97a65450ec68d5bc781",
+        "work/engine-graphics-20261209/lighting/matte-next/known_matte_profiles.h": "66f9fe24a0ef12c17a67c9dcea34e12ab3cfb8b6600d8a5c87db578b73ac3f42",
+        "work/engine-graphics-20261209/lighting/matte-next/matte_transform.cpp": "e5cf00e0379c3bf8eaccb7559417a8ec34cf50dcfcb02a1cf856c5c6236cc29c",
+        "work/engine-graphics-20261209/lighting/matte-next/matte_transform.h": "cdee642cec88a29e7527a9119b02d1c4a112f01f8a7ac96a660885d1e5719c15",
+        "work/engine-graphics-20261209/lighting/multi-directional-next/known_multi_profiles.h": "78cbdfb8e56cdf947109f1618bd7e86bc8c380b6c52d346abfb870ab099a9da9",
+        "work/engine-graphics-20261209/lighting/multi-directional-next/multi_transform.cpp": "7a30c34ebd96a7839d3f5a5d135ab38f21a7057decbe8d5e8426716effd475bd",
+        "work/engine-graphics-20261209/lighting/multi-directional-next/multi_transform.h": "393887b39a704e837e947e2450749ecd8db5288f7f54314c5678e3fe7e73fdcc",
+        "work/engine-graphics-20261209/lighting/prelit-next/known_prelit_profiles.h": "81a101a7d62e4977098e526451924cbf133a34eb62680a6239fec6b427d7b861",
+        "work/engine-graphics-20261209/lighting/prelit-next/prelit_transform.cpp": "04cca60fa6d5c82094e2ed99a211da6ce01f0531413bd6151b39aa38495ba995",
+        "work/engine-graphics-20261209/lighting/prelit-next/prelit_transform.h": "3f06b3403671ca842248de753667718d7f1b5898563a54f951c27048ba1bc573",
+        "work/engine-graphics-20261209/lighting/secondary-next/secondary_profiles.h": "32fc599fcf470ac9df9bf9fb1304c25f755e8e33446479677087bfe343259aea",
+        "work/engine-graphics-20261209/lighting/secondary-next/secondary_sha256.h": "c78c0ef7b67794837d77767774ec27b99d68e4a2858d5689d5d4b8b7eacae32d",
+        "work/engine-graphics-20261209/lighting/secondary-next/secondary_specular.cpp": "29f09e2fea35093ed196cf75b9041c9b79ab164bfe09b2c3c9177a833ce57b18",
+        "work/engine-graphics-20261209/lighting/secondary-next/secondary_specular.h": "838b847fd44ac2a317b477e8fc67051c1501e6bccd0c264d2e85a6f76f2f9241",
+        "work/engine-graphics-20261209/lighting/skin_transform.cpp": "103507640f2065f415fd9d054bf060b3cf2f86ff400b06a206d6c8b9b9d5119f",
+        "work/engine-graphics-20261209/lighting/skin_transform.h": "276afd75de8a7bddfb1d48cda592bcc1fea5368f0fdf81f2e2a2702e1a7d55dd",
+        "work/engine-graphics-20261209/lighting/skinned-multi/known_skinned_multi_profiles.h": "a27653f295666a35b7342288530fe0df369c7364cad0f3a4960f900e3d00cdae",
+        "work/engine-graphics-20261209/lighting/skinned-multi/skinned_multi_transform.cpp": "f7631e5f7bbb9fb094e92895c0dac69f6e6eda09270b8d91db2162fc5d705c07",
+        "work/engine-graphics-20261209/lighting/skinned-multi/skinned_multi_transform.h": "1318cfbc35e0f51b2842d2df95b296572a0a6fbf113103218bbf7d5e5a0cbb2f",
+        "work/engine-graphics-20261209/materials/material_link.cpp": "42e78a30bd389c7d3122d5d5e75b0a577af31dd94680c87718ceea2c18137172",
+        "work/engine-graphics-20261209/materials/material_link.h": "eb9e90640aee5199b31144a507d14f167da0ceb32b4cc7db6024a4db61426f46",
+        "work/engine-graphics-20261209/materials/material_transform.cpp": "d4013bb2be35479e8ce7c07d56f0e7d20267bb2e497b274438cb7f310327f5eb",
+        "work/engine-graphics-20261209/materials/material_transform.h": "b1ae3ee3d897d2da6c81cb99d46b4c8faf457ceafd27b2f9382f85f532123f53",
+        "work/engine-graphics-20261209/normal_math/normal_adapter.cpp": "8b584986be89736dc01aaaeb6cff9bb87cfa526ae798a09d15dc859ddbe2a1a4",
+        "work/engine-graphics-20261209/normal_math/normal_adapter.h": "43925ee95fd2972cfc1b0bc37eb85ceda240ff79afbcbec4f2e2889e2e77d6d5",
+        "work/engine-graphics-20261209/validation/wrapper-next/build_fixture_v2.py": "a3af2011acd20411370da7b6fc468fd9f54b6ab5718e814ed1215cf6108c30b1",
+        "work/engine-graphics-20261209/validation/wrapper-next/env_profiles.h": "0b3300f25fb0b44f9cbb6f863a862a6c52b08d7b48de687db8f1919b28923a46",
+        "work/engine-graphics-20261209/validation/wrapper-next/wrapper_fixture_v2.cpp": "ae0054bf2acc5464a623d643f47b081ca571c17dc21191759f2cf5bb4c19c8a9",
+        "work/engine-graphics-20261209/validation/android-smoke/execute_wrapper_v2.py": "a1e1a1daee603632ec055377ffde60f07988bb98fc852f177844c17cf48c6216"
+      },
+      "artifactBinding": {
+        "nativeFixture": {
+          "path": "work/engine-graphics-20261209/validation/wrapper-next/wrapper-fixture-v2-x86_64",
+          "sha256": "74b2d3d9a6c75fb53c863715806ee94620861b312fa381cef080119a8ad3912c",
+          "bytes": 1697368
+        },
+        "fixtureBuild": {
+          "path": "work/engine-graphics-20261209/validation/wrapper-next/fixture-v2-build-report.json",
+          "sha256": "025f57fde5b2c976ef9dce9ca31994f45f73d4759bcebf36eb8c1a2b213745e1",
+          "bytes": 9716
+        },
+        "actualExecution": {
+          "path": "work/engine-graphics-20261209/validation/android-smoke/wrapper-result-74b2d3d9-29804a6d/execution-receipt.json",
+          "sha256": "37a7f7feb1056068d03d824f56ca947cadc4859aed2662cd57bccf398c69c0e5",
+          "bytes": 1481
+        },
+        "actualDriverReport": {
+          "path": "work/engine-graphics-20261209/validation/android-smoke/wrapper-result-74b2d3d9-29804a6d/report.json",
+          "sha256": "6a58cf29a335aad2a5381446fd72708742f60c25ee22ae3220c37b84cadfbb5b",
+          "bytes": 567
+        },
+        "rawStdout": {
+          "path": "work/engine-graphics-20261209/validation/android-smoke/wrapper-result-74b2d3d9-29804a6d/stdout.txt",
+          "sha256": "812add60754b52559f8e27ce5988f5c170978347e9cc942f6432ba2e797b72c3",
+          "bytes": 485
+        },
+        "rawStderr": {
+          "path": "work/engine-graphics-20261209/validation/android-smoke/wrapper-result-74b2d3d9-29804a6d/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "combinedNativeBuild": {
+          "path": "work/engine-graphics-20261209/build/scene-build-report.json",
+          "sha256": "314740203267724b963c6175b49b685d4fed4a2ca1e7e2cc4311389f50d3a217",
+          "bytes": 8632
+        },
+        "historicalFirstFailure": {
+          "path": "work/engine-graphics-20261209/validation/android-smoke/wrapper-result-903877ba-4d47ace3/report.json",
+          "sha256": "cd63c6a7f2c94b6dc8155bc42d4d5689a0a44326e1cb1d709d5d238582b777b1",
+          "bytes": 617
+        },
+        "historicalFirstFixture": {
+          "path": "work/engine-graphics-20261209/validation/wrapper-next/wrapper-fixture-x86_64",
+          "sha256": "903877ba69224bc3e19a374d286a0d104d8c6d4b75fade9dd6f55a9221990e6d",
+          "bytes": 1694936
+        }
+      },
+      "actualGame": false,
+      "actualES2Driver": true,
+      "actualAndroidDriver": true,
+      "appInstallationVerified": false,
+      "physicalPhone": false
+    },
+    {
+      "name": "material-activation-independent-qualification.json",
+      "passed": true,
+      "reportSHA256": "5e954d1ca323f607fd73742606232bb08d6594b97c9c0af1c1283134ceecae6f",
+      "scope": "Bounded exact packaged ARM32/ARM64 native Build→source rewriter→typed glShaderSource→glLink caller evidence plus read-only independent review and stats-only source rebind to current production bridge. Not a live installation or GPU/Game activation claim.",
+      "limits": [
+        "Native VM import resolution, memory/allocator/quality and successful GL compile-status boundaries are explicit finite stubs. Each64MiB case stops atglLinkProgram before driver.",
+        "Current C++installer/guard is not executed by the historical native caller proof; the unchanged same caller predicate is checked against recorded actual machine returnPC.",
+        "Android loader/dlsym/mprotect/CAS/permission restore, foreign interception and shader-cache warmup timing remain required live conditions.",
+        "Source-build/lifecycle driver qualification of the material wrapper and absentGame JNI smoke are separate seals; neither proves actualGame shading activation.",
+        "Historical proof source metadata is retained rather than silently rewritten. Exact-byte origin aliases and stats-only diff explain its binding to the current bridge.",
+        "No liveGame frame, physical ARM GPU, realheadlight position transport or FPS claim."
+      ],
+      "sourceBinding": {
+        "work/engine-graphics-20261209/validation/activation-independent/rebind_stats.py": "c476ffbc136074ab08078f0c57e5e1e30a2d5cb80d8bdf084276e8c1eebee3e3",
+        "work/engine-graphics-20261209/materials/material_bridge.cpp": "11e142d02581ab75f95f92ee7f85b504d3b9f618cb718a21b46b801a6822ddb9",
+        "work/engine-graphics-20261209/validation/activation-independent/origin/material_bridge.94bc.cpp": "94bc2de4e1e0b197feb2f56d4903e68ba14870e75bfa7d7e94c4b60374e63ce7",
+        "work/engine-graphics-20261209/validation/activation-independent/origin/verify_native_abi.d853.py": "d853847be4aabcc28a59e2eb4e938c67463c190a439b4dc41cbafae251cee41c",
+        "work/engine-graphics-20261209/research/material-activation-audit/probe_activation.py": "a070399d9d64f2ac05354ec0926725c9c67ada7cb6fcd7a8a3b35190c4a15214"
+      },
+      "artifactBinding": {
+        "nativeCallerProof": {
+          "path": "work/engine-graphics-20261209/research/material-activation-audit/activation-proof.json",
+          "sha256": "e370ba3747c0dd0d6f627517844f03d80a8dd45dc040e5ff978fc0d54fbcc974",
+          "bytes": 170212
+        },
+        "nativeCallerHandoff": {
+          "path": "work/engine-graphics-20261209/research/material-activation-audit/handoff.json",
+          "sha256": "01e0fd335f1a07f4c539c864615026bff40f1d492bb1a97b7c1b615d77afdab1",
+          "bytes": 1653
+        },
+        "currentSourceStatsRebind": {
+          "path": "work/engine-graphics-20261209/validation/activation-independent/final-stats-rebind.json",
+          "sha256": "cacec3ecb211b55c73c47f84c5684f669a539fe846c519177c5ffd6ee699c737",
+          "bytes": 4278
+        },
+        "historicalSourceOrigin": {
+          "path": "work/engine-graphics-20261209/validation/activation-independent/origin/material_bridge.94bc.cpp",
+          "sha256": "94bc2de4e1e0b197feb2f56d4903e68ba14870e75bfa7d7e94c4b60374e63ce7",
+          "bytes": 16569
+        },
+        "historicalNativeVMHelperOrigin": {
+          "path": "work/engine-graphics-20261209/validation/activation-independent/origin/verify_native_abi.d853.py",
+          "sha256": "d853847be4aabcc28a59e2eb4e938c67463c190a439b4dc41cbafae251cee41c",
+          "bytes": 7819
+        },
+        "readOnlyPeerReviewHistorical": {
+          "path": "work/engine-graphics-20261209/validation/reviews/material-activation-peer-review.json",
+          "sha256": "4c1d242ecea82fd068ae3932cc1571fdd8984749be9d07864fd9e31127ff9594",
+          "bytes": 2615
+        },
+        "combinedNativeBuild": {
+          "path": "work/engine-graphics-20261209/build/scene-build-report.json",
+          "sha256": "314740203267724b963c6175b49b685d4fed4a2ca1e7e2cc4311389f50d3a217",
+          "bytes": 8632
+        }
+      },
+      "actualGame": false,
+      "actualES2Driver": false,
+      "actualAndroidDriver": false,
+      "appInstallationVerified": false,
+      "physicalPhone": false
+    },
+    {
+      "name": "matte-component-independent-qualification.json",
+      "passed": true,
+      "reportSHA256": "b2d87d1520a5adc2adf9390c9718c694ff5e5ef93654881ac0020b9a447ca4a8",
+      "scope": "Exact native matte-family capture, actual compiled ARM64 C++ candidate+normal-adapter extraction/rejection checks, and independent actual host Intel ANGLE shader compile/link/reflection/pixel/visual qualification. Pure component only, not final Game hook or integrated wrapper.",
+      "limits": [
+        "Controlled flags and triangle/constant RGBA mip texture do not prove actual world-model/material frequency. Flat constant normals may remain visually identical.",
+        "Actual driver is host Intel ANGLE GLES3; no physical Android/ES2 driver, live Game, Android native loader, final wrapper lifecycle, phone or FPS proof.",
+        "ARM64 C++ runs in bounded64MiB Unicorn with named byte-memory/ASCII allocator/static-guard stubs; no native OS/concurrency claim.",
+        "Known-source gate covers normal-bearing matte pairs. Native shader bit0x10 is ignored under this lighting family and equal-source aliases are safely accepted; actual baked RGB shader bit0x8 belongs to the separate Prelit component. Bones/skinning and reflective/unknown source families remain outside this component.",
+        "Historical copied origin receipts retain old paths only as derivation evidence; all active shader input, transform, loader and GPU helper project source is bound inside the unique graphics stage."
+      ],
+      "sourceBinding": {
+        "work/engine-graphics-20261209/validation/matte-independent/matte_probe.cpp": "b5b67698e3dd2f7e036e4b446555ae1b7e052474b34842e3926ad86568d42767",
+        "work/engine-graphics-20261209/lighting/matte-next/matte_transform.cpp": "e5cf00e0379c3bf8eaccb7559417a8ec34cf50dcfcb02a1cf856c5c6236cc29c",
+        "work/engine-graphics-20261209/normal_math/normal_adapter.cpp": "8b584986be89736dc01aaaeb6cff9bb87cfa526ae798a09d15dc859ddbe2a1a4",
+        "work/engine-graphics-20261209/lighting/matte-next/matte_transform.h": "cdee642cec88a29e7527a9119b02d1c4a112f01f8a7ac96a660885d1e5719c15",
+        "work/engine-graphics-20261209/lighting/matte-next/known_matte_profiles.h": "66f9fe24a0ef12c17a67c9dcea34e12ab3cfb8b6600d8a5c87db578b73ac3f42",
+        "work/engine-graphics-20261209/normal_math/normal_adapter.h": "43925ee95fd2972cfc1b0bc37eb85ceda240ff79afbcbec4f2e2889e2e77d6d5",
+        "work/engine-graphics-20261209/materials/material_transform.h": "b1ae3ee3d897d2da6c81cb99d46b4c8faf457ceafd27b2f9382f85f532123f53",
+        "work/engine-graphics-20261209/validation/matte-independent/build_probe.py": "3361bd770155c7dae722b598aeb4f3f8d79f4c35c49d3bc19475a859aee86440",
+        "work/engine-graphics-20261209/validation/matte-independent/extract_and_check.py": "040697f4ed3ce6534935814ba02503b718bfbfe206869a9c88e3c7bcc3d14d6c",
+        "work/engine-graphics-20261209/validation/matte-independent/helpers/tracked_vm.py": "0969cfafff1e93b38781335d55412ff9dda88ef98c855927755159e2b2618176",
+        "work/engine-graphics-20261209/validation/matte-independent/helpers/vm_elf.py": "16e02bf95a393637c14a2283ca64283361600db9450d39d9017d4e4fdb7b0700",
+        "work/engine-graphics-20261209/validation/matte-independent/gpu_oracle.py": "438b1538a9e2b3c8284802ef8271371c4a47c07f3b25e48385678848612d4d84",
+        "work/engine-graphics-20261209/validation/matte-independent/host_egl.py": "86a996acc3474b72be69c8a7d446dd8a8464e3fe4255ce6b7f35121b368f5048",
+        "work/engine-graphics-20261209/validation/matte-independent/visual_comparison.py": "34fe01e141fadc0a770927bd34cf575b43bd40160ac7b9c365165687a4ea12b2",
+        "work/engine-graphics-20261209/research/graphics-audit/capture_matte_profiles.py": "d002e7bd0d7f92cf3c99ed58803b7cbe2a2746b593b2f95404c037ee89ccd01b",
+        "work/engine-graphics-20261209/research/graphics-audit/helpers/capture_builders.py": "630cfdc2c5f0463091030eadb5a1c5252fd0c34dccd3cfc006e413bd205dc352",
+        "work/engine-graphics-20261209/research/graphics-audit/helpers/capture_final_sources.py": "3643488d79f0919a836635913999ce973cc50c0cc48445b96f0031b8f51de56c",
+        "work/engine-graphics-20261209/research/graphics-audit/helpers/vm_elf.py": "16e02bf95a393637c14a2283ca64283361600db9450d39d9017d4e4fdb7b0700",
+        "work/engine-graphics-20261209/validation/matte-independent/seal_component.py": "79f5d273a34a367d765d599e989299e5eb48b5b90071754cd229224de8bacb49"
+      },
+      "artifactBinding": {
+        "shader-probe.so": {
+          "path": "work/engine-graphics-20261209/validation/matte-independent/shader-probe.so",
+          "sha256": "2c29f442ff58f5f4c2329c34bbd606a00fb523a85081f6021cdf08859c65f8a9",
+          "bytes": 636664
+        },
+        "shader-build-report.json": {
+          "path": "work/engine-graphics-20261209/validation/matte-independent/shader-build-report.json",
+          "sha256": "55dffc9e224f8150837d2263a7724493661ac23847f4d72db0b93e2c339409c1",
+          "bytes": 2942
+        },
+        "candidate-manifest.json": {
+          "path": "work/engine-graphics-20261209/validation/matte-independent/candidate-manifest.json",
+          "sha256": "2136dc54e986afd0243bbadb0b629e755c7cf392e0c8868863dfeb6a23c75c6c",
+          "bytes": 160744
+        },
+        "gpu-oracle-report.json": {
+          "path": "work/engine-graphics-20261209/validation/matte-independent/gpu-oracle-report.json",
+          "sha256": "2e4d1e042a1f224f6b073b88ba863c77971339dfb434e3ea0d3cb531e621e135",
+          "bytes": 134400
+        },
+        "opaque-visual-report.json": {
+          "path": "work/engine-graphics-20261209/validation/matte-independent/opaque-visual-report.json",
+          "sha256": "868b324ffb08c3c7cbe36b139db170336a2a84b4e0fe61ba2d8f3d2e95b76202",
+          "bytes": 2212
+        },
+        "migration-copy-receipt.json": {
+          "path": "work/engine-graphics-20261209/validation/matte-independent/migration-copy-receipt.json",
+          "sha256": "8577accd48a723e7e8ca58a21c1fc891e824fb4872e1c57f7aff4b49c0dfdef0",
+          "bytes": 95747
+        },
+        "isolated-replay-preparation.json": {
+          "path": "work/engine-graphics-20261209/validation/matte-independent/isolated-replay-preparation.json",
+          "sha256": "fccdac6aa292d4a19c90771d3f20931666f91fa3d83f81f014dd4c5f8aa4b50c",
+          "bytes": 1484
+        },
+        "opaque-curved-before.png": {
+          "path": "work/engine-graphics-20261209/validation/matte-independent/opaque-curved-before.png",
+          "sha256": "1d7dc0b3037960907e77f3552f41771c456ded91f73e85b96184aae62dbc7cdd",
+          "bytes": 2491
+        },
+        "opaque-curved-after.png": {
+          "path": "work/engine-graphics-20261209/validation/matte-independent/opaque-curved-after.png",
+          "sha256": "bad6b8bc9f8614421f40abe32751cfb24fc635d623bca0194bfab16f1e59e310",
+          "bytes": 25624
+        },
+        "matte-curved-before.png": {
+          "path": "work/engine-graphics-20261209/validation/matte-independent/matte-curved-before.png",
+          "sha256": "1b7182bc9a6e9456620169678e856fb9428fefa15c8b8b14d6deae3c6a685382",
+          "bytes": 1522
+        },
+        "matte-curved-after.png": {
+          "path": "work/engine-graphics-20261209/validation/matte-independent/matte-curved-after.png",
+          "sha256": "0b852d55e0b833482cf00d2e7bac724e4a9580b2f1ebea771889abbb34d89dde",
+          "bytes": 5664
+        },
+        "nativeProfileManifest": {
+          "path": "work/engine-graphics-20261209/research/graphics-audit/matte-profile-manifest.json",
+          "sha256": "e8071209ea96c59a2be4d0e0c2920b563877a859a214b8928504c6f7c2d92f19",
+          "bytes": 161038
+        },
+        "nativeProfileOrigin": {
+          "path": "work/engine-graphics-20261209/research/graphics-audit/matte-profile-manifest.origin.json",
+          "sha256": "703df65a1a2626c0b3be46ba13279207d898bbeb93cfdb41f69752035038cfb8",
+          "bytes": 160607
+        },
+        "CPUOrigin": {
+          "path": "work/engine-graphics-20261209/validation/matte-independent/candidate-manifest.origin.json",
+          "sha256": "932d9eb5273a3ef9540b5c5a0b15586613122f1a9842525ab590e0b44441ec38",
+          "bytes": 160187
+        },
+        "GPUOrigin": {
+          "path": "work/engine-graphics-20261209/validation/matte-independent/gpu-oracle-report.origin.json",
+          "sha256": "db5145a7dda705092475d912aba7988a04b0dc06988959e9781ec123edcad23f",
+          "bytes": 134385
+        }
+      },
+      "actualGame": false,
+      "androidNativeLoadVerified": false,
+      "appInstallationVerified": false
+    },
+    {
+      "name": "prelit-component-independent-qualification.json",
+      "passed": true,
+      "reportSHA256": "f7709c66cf0f1f962c359559e98ae7fc9b2035a5d2e9c0e3e73da99e2b1e8e47",
+      "scope": "Pure exact shader-bit8 normal-bearing static baked-RGB component; independently built/executed actual ARM64 C++ and actual Intel ANGLE ES3 original/normal-anchor/candidate full-color oracle. No integrated wrapper/Android qualification.",
+      "limits": [
+        "Actual Intel ANGLE ES3 controlled triangle and constant full-mip RGBA texture only; no physicalAndroid/ES2/Game/world-frequency/FPS claim.",
+        "Double-precision CPU independent reference evaluates original legacy normals, corrected-Gouraud anchor and fragment light delta separately; active metadata and alpha remain exact.",
+        "Differential correction preserves the native baked nonlinear appearance residual; it is not a physically complete unmixing of baked lights.",
+        "Native original normalize(vec3(0)) has undefined numeric result; this one original-only CPU assertion is excluded, actual alpha and corrected-anchor/candidate finite-target checks remain active. V1 failed research reference is preserved.",
+        "Very small invertible matrices may use the existing numerical-degeneracy normal fallback, not newly changed here.",
+        "Controlled 0/1 vertex RGB gradient with native textured-Q3 nonlinear VS curve, white full-mip RGBA fixture and zero dynamic lights; not a live world model.",
+        "The60unique-pair oracle contains equal Q1/Q3 aliases; this separate explicit Q3 draw supplies the nonlinear baked-only counterexample.",
+        "Native original zero-normal numeric reference is undefined; the failed first reference is preserved. Candidate finite zero-normal and normal-anchor numeric checks remain active without raising tolerance.",
+        "An initial untextured-Q3 counter assumption was false because that native alias has no shoulder; history preserves the failure, final counter uses actual textured-Q3 plus white fixture.",
+        "The exact differential correction preserves the native baked nonlinear appearance residual, with intentional lighting delta, not a fully physical decomposition.",
+        "Serialized normal+PRELIT assets and shader-bit namespace mapping are separate research; no all-world frequency/coverage claim.",
+        "This qualification excludes runtime link ownership, JNI/Android load, actual Game installation and phone FPS."
+      ],
+      "sourceBinding": {
+        "work/engine-graphics-20261209/validation/prelit-independent/prelit_probe.cpp": "1c28f3e0805a0576d2fb1358de9d42ab7fdbf51bb67c5aaffa63bfec5e49f85d",
+        "work/engine-graphics-20261209/lighting/prelit-next/prelit_transform.cpp": "04cca60fa6d5c82094e2ed99a211da6ce01f0531413bd6151b39aa38495ba995",
+        "work/engine-graphics-20261209/normal_math/normal_adapter.cpp": "8b584986be89736dc01aaaeb6cff9bb87cfa526ae798a09d15dc859ddbe2a1a4",
+        "work/engine-graphics-20261209/lighting/prelit-next/prelit_transform.h": "3f06b3403671ca842248de753667718d7f1b5898563a54f951c27048ba1bc573",
+        "work/engine-graphics-20261209/lighting/prelit-next/known_prelit_profiles.h": "81a101a7d62e4977098e526451924cbf133a34eb62680a6239fec6b427d7b861",
+        "work/engine-graphics-20261209/normal_math/normal_adapter.h": "43925ee95fd2972cfc1b0bc37eb85ceda240ff79afbcbec4f2e2889e2e77d6d5",
+        "work/engine-graphics-20261209/materials/material_transform.h": "b1ae3ee3d897d2da6c81cb99d46b4c8faf457ceafd27b2f9382f85f532123f53",
+        "work/engine-graphics-20261209/validation/prelit-independent/build_probe.py": "c2aa0cfd14c21336faee88ee09b6e2ce3c5a76340f32da26f8c292929cf79848",
+        "work/engine-graphics-20261209/validation/prelit-independent/extract_and_check.py": "8ca64b7961d2844c73ba69e53574e9d4ab5a8db326053f51ce65a4bfd9cf8e9d",
+        "work/engine-graphics-20261209/validation/prelit-independent/helpers/tracked_vm.py": "0969cfafff1e93b38781335d55412ff9dda88ef98c855927755159e2b2618176",
+        "work/engine-graphics-20261209/validation/prelit-independent/helpers/vm_elf.py": "16e02bf95a393637c14a2283ca64283361600db9450d39d9017d4e4fdb7b0700",
+        "work/engine-graphics-20261209/validation/prelit-independent/gpu_prelit.py": "e2c5b49a0afada1e11aa92bf4bc716289cf83dbef08aade1b881475e957409c6",
+        "work/engine-graphics-20261209/validation/matte-independent/gpu_oracle.py": "438b1538a9e2b3c8284802ef8271371c4a47c07f3b25e48385678848612d4d84",
+        "work/engine-graphics-20261209/validation/matte-independent/host_egl.py": "86a996acc3474b72be69c8a7d446dd8a8464e3fe4255ce6b7f35121b368f5048",
+        "work/engine-graphics-20261209/validation/prelit-independent/baked_counterexample.py": "ea6ad6f3df964c83c34da70168d942e7c9052f617c6e38f09dd3c3098bcdb21a"
+      },
+      "artifactBinding": {
+        "actualCppCandidates": {
+          "path": "work/engine-graphics-20261209/validation/prelit-independent/candidate-manifest.json",
+          "sha256": "b2ab570c9b36492072b9a82fa3cc0671e49a50b5197717a07ed60de4cf71a995",
+          "bytes": 162567
+        },
+        "actualCppBuild": {
+          "path": "work/engine-graphics-20261209/validation/prelit-independent/shader-build-report.json",
+          "sha256": "c2f5a4b56db1d02299d28fd8178a0c2ee93901d95c0fb97b1577c035971d10a1",
+          "bytes": 2958
+        },
+        "actualCppProbe": {
+          "path": "work/engine-graphics-20261209/validation/prelit-independent/shader-probe.so",
+          "sha256": "298958e2d23800c5457e0cbb94969f2c9df1dbd60329f80ce0013e06232813e1",
+          "bytes": 638400
+        },
+        "nativeInventory": {
+          "path": "work/engine-graphics-20261209/research/prelit-matte-inventory/prelit-profile-manifest.json",
+          "sha256": "babeaf1f6367625492ac9b533233b3051788d750f5ea2c580fdc58b84aa88643",
+          "bytes": 185875
+        },
+        "independentFullOracle": {
+          "path": "work/engine-graphics-20261209/validation/prelit-independent/gpu-prelit-oracle.json",
+          "sha256": "f01870992f9297a62376748e075693c964cc4fb610d55eba185d31bb4d66ab22",
+          "bytes": 287545
+        },
+        "independentBakedGradientCounter": {
+          "path": "work/engine-graphics-20261209/validation/prelit-independent/baked-gradient-anchor-report.json",
+          "sha256": "a40a27c4e162be4e04b66776cd51738219daeece9fd936b3e08e2c56b10db129",
+          "bytes": 3721
+        },
+        "visual:before": {
+          "path": "work/engine-graphics-20261209/validation/prelit-independent/prelit-before.png",
+          "sha256": "feedc6581a102760f0d8673a816fcc283cbb70a26dfadb29f6d864c271b2a70f",
+          "bytes": 4653
+        },
+        "visual:normal-anchor": {
+          "path": "work/engine-graphics-20261209/validation/prelit-independent/prelit-normal-anchor.png",
+          "sha256": "feedc6581a102760f0d8673a816fcc283cbb70a26dfadb29f6d864c271b2a70f",
+          "bytes": 4653
+        },
+        "visual:after": {
+          "path": "work/engine-graphics-20261209/validation/prelit-independent/prelit-after.png",
+          "sha256": "8ce324be7846cc0d7d21228a5738116c6bf70583458d1ac4787f669bc76ad977",
+          "bytes": 6807
+        },
+        "bakedCounterVisual:before": {
+          "path": "work/engine-graphics-20261209/validation/prelit-independent/baked-gradient-before.png",
+          "sha256": "f35dc99e93b6d3b54e1ed2e5c41ba815da785574b2efc8e27ed5597aa19c6c90",
+          "bytes": 444
+        },
+        "bakedCounterVisual:normal-anchor": {
+          "path": "work/engine-graphics-20261209/validation/prelit-independent/baked-gradient-normal-anchor.png",
+          "sha256": "f35dc99e93b6d3b54e1ed2e5c41ba815da785574b2efc8e27ed5597aa19c6c90",
+          "bytes": 444
+        },
+        "bakedCounterVisual:after": {
+          "path": "work/engine-graphics-20261209/validation/prelit-independent/baked-gradient-after.png",
+          "sha256": "f35dc99e93b6d3b54e1ed2e5c41ba815da785574b2efc8e27ed5597aa19c6c90",
+          "bytes": 444
+        }
+      },
+      "actualGame": false,
+      "actualES2Driver": false,
+      "actualAndroidDriver": false,
+      "appInstallationVerified": false,
+      "physicalPhone": false
+    },
+    {
+      "name": "scene244-abi-independent-qualification.json",
+      "passed": true,
+      "reportSHA256": "b8a52e7e0ac6a04d6ffe5f8f907adcb9acfbb1308f2cce6a316d78d06309b721",
+      "scope": "Exact final production scene .so payloads loaded by Android/JNI in three isolated headless LAB packages, absent Game, five no-context and public software GLES2 cycles per ABI; independent source/payload/receipt review of the actual authorized execution. ES3 unavailable and excluded.",
+      "limits": [
+        "ARM32/ARM64 execute through libndk_translation.so in the existing x86 emulator; no physical ARM CPU/GPU or phone compatibility claim.",
+        "Reported public API isOpenGL ES2.0. Nested SwiftShader3.0 backend text is not public ES3 qualification; the fully requested matrix remains false and raw unsupported attempts are retained.",
+        "Only the separate headless LAB packages were installed. Full/compat Gameclient installation, UID/preferences update and Game world were not tested.",
+        "Exact production native/JNI loading and safe absentGame failure are qualified, not actual Game hook installation or material image output.",
+        "Sibling agent performed the authorized Android runs; this independent review verified exact raw report/source/native/APK bindings and limits without repeating the GPU.",
+        "Source changes or different native hashes invalidate these ABI results and require a new parameterized run."
+      ],
+      "sourceBinding": {
+        "work/engine-graphics-20261209/integration/scene_dispatch.cpp": "e2b672924adec8e1d8f37eee56dc122f348af639633bf9df3bc33223c0a94f1e",
+        "work/engine-graphics-20261209/materials/material_bridge.cpp": "11e142d02581ab75f95f92ee7f85b504d3b9f618cb718a21b46b801a6822ddb9",
+        "work/engine-graphics-20261209/materials/material_link.cpp": "42e78a30bd389c7d3122d5d5e75b0a577af31dd94680c87718ceea2c18137172",
+        "work/engine-graphics-20261209/materials/material_transform.cpp": "d4013bb2be35479e8ce7c07d56f0e7d20267bb2e497b274438cb7f310327f5eb",
+        "work/engine-graphics-20261209/lighting/multi-directional-next/multi_transform.cpp": "7a30c34ebd96a7839d3f5a5d135ab38f21a7057decbe8d5e8426716effd475bd",
+        "work/engine-graphics-20261209/lighting/skinned-multi/skinned_multi_transform.cpp": "f7631e5f7bbb9fb094e92895c0dac69f6e6eda09270b8d91db2162fc5d705c07",
+        "work/engine-graphics-20261209/lighting/gradient-next/gradient_transform.cpp": "50e221088cceb25eb1e2c1336a62576af4a4631001a3f2c6e3521ae2aedd8630",
+        "work/engine-graphics-20261209/lighting/matte-next/matte_transform.cpp": "e5cf00e0379c3bf8eaccb7559417a8ec34cf50dcfcb02a1cf856c5c6236cc29c",
+        "work/engine-graphics-20261209/lighting/prelit-next/prelit_transform.cpp": "04cca60fa6d5c82094e2ed99a211da6ce01f0531413bd6151b39aa38495ba995",
+        "work/engine-graphics-20261209/lighting/car-next/car_transform.cpp": "0b3b3515be337adcb10bf7e0e3012bba93a9ff13c88c7b798bcebd0eb814753a",
+        "work/engine-graphics-20261209/lighting/secondary-next/secondary_specular.cpp": "29f09e2fea35093ed196cf75b9041c9b79ab164bfe09b2c3c9177a833ce57b18",
+        "work/engine-graphics-20261209/lighting/lighting_transform.cpp": "66ec3195cd7730bdb2a581deedfdf811229427c1b16880c0cbaeef56f6be6d40",
+        "work/engine-graphics-20261209/lighting/skin_transform.cpp": "103507640f2065f415fd9d054bf060b3cf2f86ff400b06a206d6c8b9b9d5119f",
+        "work/engine-graphics-20261209/normal_math/normal_adapter.cpp": "8b584986be89736dc01aaaeb6cff9bb87cfa526ae798a09d15dc859ddbe2a1a4",
+        "work/engine-graphics-20261209/shadows/shadow_filter.cpp": "c67cd9af78ebd14e1818e746ba6a1ce7fe4ad7b1fdf1de190f928b92f3d58333",
+        "work/engine-graphics-20261209/shadows/shadow_v2.cpp": "d462b77a6991a3f17dca23240c4ed42bf454df4d99355aaa6ea8ed38ea30dc74",
+        "work/engine-graphics-20261209/sampler/sampler_core.cpp": "245b3b0e4a2eeb19c19a32f9e1ae9443354f33fbfa660da19de03c26ae21123f",
+        "work/engine-graphics-20261209/sampler-bridge/sampler_bridge.cpp": "1d53952b1d4e5af4a4c43237263d8810005ad4b3b783f7c357d72e6f2ba2091d",
+        "work/engine-graphics-20261209/integration/legacy/sha256.h": "56627c1c0e8bca74970821d32643b621da5b1856be32fde48da821e6a90d31f4",
+        "work/engine-graphics-20261209/materials/material_bridge.h": "5004e14da4b81b96c4ff751aff6d4a34094a355c576955c72b30ec75f5639631",
+        "work/engine-graphics-20261209/materials/material_link.h": "eb9e90640aee5199b31144a507d14f167da0ceb32b4cc7db6024a4db61426f46",
+        "work/engine-graphics-20261209/materials/material_transform.h": "b1ae3ee3d897d2da6c81cb99d46b4c8faf457ceafd27b2f9382f85f532123f53",
+        "work/engine-graphics-20261209/materials/sha256.h": "f5d86970246c8cb28bf82c1b9de1733e7a5c7e571d983c34ef8bede841eb0873",
+        "work/engine-graphics-20261209/lighting/known_profiles.h": "8398e4253b04de1dcd1ddaec00f5cd89dcb1032cf1fa3b3eb47286b1ffc667ff",
+        "work/engine-graphics-20261209/lighting/known_skin_profiles.h": "19007578680f256431c4237bf624fccec7fdaa27e98a3e7303aa8b38111c4e67",
+        "work/engine-graphics-20261209/lighting/lighting_transform.h": "7bb5f49ec6bc6d4054ea0fcc8f538158993819caa695a97a65450ec68d5bc781",
+        "work/engine-graphics-20261209/lighting/skin_transform.h": "276afd75de8a7bddfb1d48cda592bcc1fea5368f0fdf81f2e2a2702e1a7d55dd",
+        "work/engine-graphics-20261209/lighting/multi-directional-next/known_multi_profiles.h": "78cbdfb8e56cdf947109f1618bd7e86bc8c380b6c52d346abfb870ab099a9da9",
+        "work/engine-graphics-20261209/lighting/multi-directional-next/multi_transform.h": "393887b39a704e837e947e2450749ecd8db5288f7f54314c5678e3fe7e73fdcc",
+        "work/engine-graphics-20261209/lighting/skinned-multi/known_skinned_multi_profiles.h": "a27653f295666a35b7342288530fe0df369c7364cad0f3a4960f900e3d00cdae",
+        "work/engine-graphics-20261209/lighting/skinned-multi/skinned_multi_transform.h": "1318cfbc35e0f51b2842d2df95b296572a0a6fbf113103218bbf7d5e5a0cbb2f",
+        "work/engine-graphics-20261209/lighting/gradient-next/gradient_transform.h": "a03f01c366d87705cb5a8fccb0fce9853dcd8053f99b75c2849c83b49b5e4859",
+        "work/engine-graphics-20261209/lighting/gradient-next/known_gradient_profile.h": "1015d8053991d182167eb7e04bae576dadd1d9e81c39ffc169f91bacebc1de08",
+        "work/engine-graphics-20261209/lighting/matte-next/known_matte_profiles.h": "66f9fe24a0ef12c17a67c9dcea34e12ab3cfb8b6600d8a5c87db578b73ac3f42",
+        "work/engine-graphics-20261209/lighting/matte-next/matte_transform.h": "cdee642cec88a29e7527a9119b02d1c4a112f01f8a7ac96a660885d1e5719c15",
+        "work/engine-graphics-20261209/lighting/prelit-next/known_prelit_profiles.h": "81a101a7d62e4977098e526451924cbf133a34eb62680a6239fec6b427d7b861",
+        "work/engine-graphics-20261209/lighting/prelit-next/prelit_transform.h": "3f06b3403671ca842248de753667718d7f1b5898563a54f951c27048ba1bc573",
+        "work/engine-graphics-20261209/lighting/car-next/car_transform.h": "f89f7b74ca8a929f97840e8322f44738eef7ae7f6d9d872e14268f0ef47cb45d",
+        "work/engine-graphics-20261209/lighting/car-next/known_car_profiles.h": "dfe18fabae9b0cfb2e9895e48e8e8dc0c714b7bbf048e9aa59e39362d33bac00",
+        "work/engine-graphics-20261209/lighting/secondary-next/secondary_profiles.h": "32fc599fcf470ac9df9bf9fb1304c25f755e8e33446479677087bfe343259aea",
+        "work/engine-graphics-20261209/lighting/secondary-next/secondary_sha256.h": "c78c0ef7b67794837d77767774ec27b99d68e4a2858d5689d5d4b8b7eacae32d",
+        "work/engine-graphics-20261209/lighting/secondary-next/secondary_specular.h": "838b847fd44ac2a317b477e8fc67051c1501e6bccd0c264d2e85a6f76f2f9241",
+        "work/engine-graphics-20261209/normal_math/normal_adapter.h": "43925ee95fd2972cfc1b0bc37eb85ceda240ff79afbcbec4f2e2889e2e77d6d5",
+        "work/engine-graphics-20261209/shadows/draw_callback_guard.h": "ed1fee5fd01c829dd6a95d7ceb6c483fac505a0c519aad817a0277cef02ab50a",
+        "work/engine-graphics-20261209/shadows/sha256.h": "56627c1c0e8bca74970821d32643b621da5b1856be32fde48da821e6a90d31f4",
+        "work/engine-graphics-20261209/shadows/shadow_filter.h": "105cbb2c37f13ca6c2319e5e020b7c002d7f54a1554876a54ad6ff39b301b401",
+        "work/engine-graphics-20261209/shadows/shadow_platform.h": "2e2434e54501f7645c1e4942443f4badbcc41bdaa182297e370aa42ee60aa8ce",
+        "work/engine-graphics-20261209/sampler/sampler_core.h": "75746da6c059e7d1376d31a3dcd61bd3c4a91932f50905fb82766b5cf24a6ee8",
+        "work/engine-graphics-20261209/sampler-bridge/bridge_platform.h": "342152d5f3d5a090719c7c78be5dc188a5a72d407bc8a7c525fca0c320635d01",
+        "work/engine-graphics-20261209/sampler-bridge/publish_guard.h": "2dfb6ac784248d6d2ef630c87f8bae75538d7663f2e01f96f057c7d093afad13",
+        "work/engine-graphics-20261209/sampler-bridge/sampler_bridge.h": "cd9deac1f5ce801c6d4645825df2d9dd007c4d9f41d84c7fd557d1731bb1663b",
+        "work/engine-graphics-20261209/sampler-bridge/sampler_dispatch.h": "ef9371e8195254880d30c74d19dd3f97b7bc7f7e47a1af9807411a03042aa32e",
+        "work/engine-graphics-20261209/sampler-bridge/sha256.h": "559a1513ddbb580e6f5c0452147cb339e9a43ff156aef26c9336140e1ec6118d",
+        "work/engine-graphics-20261209/integration/legacy/scene_shadow_bridge.cpp": "b90aa93112ee396008e5968bb7844097b9bc7219eee66a00e58e712859b3c9ce",
+        "work/engine-graphics-20261209/integration/scene-exports.map": "f14f920ed583a62d775c052483f7c87eea4a21d60957d2dd1dd67cfa2460f41a",
+        "work/engine-graphics-20261209/build_scene.py": "0c733a55efb0e287c43358e5754ffd5bc509d6a47134fd2939176f9b170ce179",
+        "work/engine-graphics-20261209/validation/android-smoke/ShadowBridge.java": "7bbb1c99be9c8872bb939aa448e960c413364f1607700cbd4bc7b2e9c117c808",
+        "work/engine-graphics-20261209/validation/android-smoke/SmokeInstrumentation.java": "12005ad0290361c7707ebd5d52c1dea2e8cc96225299c0f373aa330df4598990",
+        "work/engine-graphics-20261209/validation/android-smoke/build_labs.py": "87842e0493c9f1c44f81cb6df14ab8edc7cd23728322aac6150931f158797e41",
+        "work/engine-graphics-20261209/validation/android-smoke/run_labs.py": "9be41eecf683a627ca437fc1d209f08d3a1c8518757487b481ac2b8c0da374ff",
+        "work/engine-graphics-20261209/validation/android-smoke/lab_common.py": "2bd05ba0b87aab3a5a087f77711fd29e07336a22d8de9f1300bd5580a6829f6c",
+        "work/engine-graphics-20261209/validation/android-smoke/seal_smoke_final.py": "29a811632e019ac1f75523ee188e02932ca9b6b22b4329111f4e2017b12f252d"
+      },
+      "artifactBinding": {
+        "supportedScopeReport": {
+          "path": "work/engine-graphics-20261209/validation/android-smoke/qualification-final-supported-scope.json",
+          "sha256": "673053f574dbc18ed5d8d7c9ffb7d022f94652abf902e7a9628bf7dda751ffa0",
+          "bytes": 6075
+        },
+        "combinedNativeBuild": {
+          "path": "work/engine-graphics-20261209/build/scene-build-report.json",
+          "sha256": "314740203267724b963c6175b49b685d4fed4a2ca1e7e2cc4311389f50d3a217",
+          "bytes": 8632
+        },
+        "actualLABBuild": {
+          "path": "work/engine-graphics-20261209/validation/android-smoke/build-314740203267-8b805c8e70/lab-build-report.json",
+          "sha256": "bb4ea3838a61cd93fcf0041747e7d29de2b0a4263fbe4f2f8646dbbc170fcc5b",
+          "bytes": 4800
+        },
+        "requestedMatrixRaw": {
+          "path": "work/engine-graphics-20261209/validation/android-smoke/result-314740203267-6181239d/matrix-report.json",
+          "sha256": "38bcdd4ff6119f25e3f10596ca5e9badcc091f2995219111d8322875b545423e",
+          "bytes": 9667
+        },
+        "mainClientReadOnlyPreservation": {
+          "path": "work/engine-graphics-20261209/validation/android-smoke/main-client-preserved-final-31474020.json",
+          "sha256": "d9dac95e9e7d4bf98b8c10a0010125839fec373f48e3b5c0acf900f935f554b5",
+          "bytes": 566
+        },
+        "actualReport-armeabi-v7a": {
+          "path": "work/engine-graphics-20261209/validation/android-smoke/result-314740203267-6181239d/arm32-report.json",
+          "sha256": "392e9ea96bf365dcad1a3792d077f54cc72c4bafe82d2960dbe3e685b537a592",
+          "bytes": 80535
+        },
+        "LABAPK-armeabi-v7a": {
+          "path": "work/engine-graphics-20261209/validation/android-smoke/build-314740203267-8b805c8e70/arm32/Graphics244-arm32.apk",
+          "sha256": "d628560f38b4ddafe9a135e2ee49b3265a918fd96ce5ac17f5e3601d86724b96",
+          "bytes": 1007898
+        },
+        "nativeSO-armeabi-v7a": {
+          "path": "work/engine-graphics-20261209/build/scene/armeabi-v7a/librrpshadows.so",
+          "sha256": "57e9fd504f76504b48ca7a645ecd82d77ce067f30672006e56f030a7733e49dc",
+          "bytes": 986844
+        },
+        "actualReport-arm64-v8a": {
+          "path": "work/engine-graphics-20261209/validation/android-smoke/result-314740203267-6181239d/arm64-report.json",
+          "sha256": "0c14cb16f64a4088d60f747717a044cdb98b0ec8a0e6a1d21c184aae8f47719e",
+          "bytes": 80534
+        },
+        "LABAPK-arm64-v8a": {
+          "path": "work/engine-graphics-20261209/validation/android-smoke/build-314740203267-8b805c8e70/arm64/Graphics244-arm64.apk",
+          "sha256": "8540af33cfec7ce9a01370c4dca9c4e6c02ff5aadaa87f9abd908c0c157c4e6b",
+          "bytes": 1364248
+        },
+        "nativeSO-arm64-v8a": {
+          "path": "work/engine-graphics-20261209/build/scene/arm64-v8a/librrpshadows.so",
+          "sha256": "753fc211162f711586b3438045c45cc7d04f2fcbb2fc8cc2828546f016d21f64",
+          "bytes": 1341840
+        },
+        "actualReport-x86_64": {
+          "path": "work/engine-graphics-20261209/validation/android-smoke/result-314740203267-6181239d/x64-report.json",
+          "sha256": "15683211a8ba03916f6dad32c61de64e65bbf9424b1173d7a5f0af47d867b286",
+          "bytes": 79640
+        },
+        "LABAPK-x86_64": {
+          "path": "work/engine-graphics-20261209/validation/android-smoke/build-314740203267-8b805c8e70/x64/Graphics244-x64.apk",
+          "sha256": "3d5232bb5e948fdfb2c2ce72a7d864709a0133b1486bee3781b5d22a4e05d0ea",
+          "bytes": 1294613
+        },
+        "nativeSO-x86_64": {
+          "path": "work/engine-graphics-20261209/build/scene/x86_64/librrpshadows.so",
+          "sha256": "65f2622f395a8431ff016d3752b11bc0f863f7d35cba3ec61add9a19a53a98be",
+          "bytes": 1270680
+        }
+      },
+      "actualGame": false,
+      "actualES2Driver": true,
+      "actualAndroidDriver": true,
+      "androidNativeLoadVerified": true,
+      "appInstallationVerified": false,
+      "physicalPhone": false
+    },
+    {
+      "name": "secondary-specular-component-independent-qualification.json",
+      "passed": true,
+      "reportSHA256": "256cf99472ebda5f812322a46c4f575b65a26e6a0a1f34056f1edc513bcf48a8",
+      "scope": "Pure exact-profile C++ secondary specular V3 component, source review and independent actual Intel ANGLE GLES3 delta/perspective/motion qualification. No integrated runtime wrapper/Android qualification.",
+      "limits": [
+        "Host ES3 reported version only; no physical ARM/Game frame, live headlight movement, universal quality or FPS claim.",
+        "This adds gloss to existing directional uniforms; no actual point position/radius/shadow/spotlight transport is introduced.",
+        "Only76 fingerprinted static/skinned reflective baselines; matte/car-clear6 unknown families remain outside this component.",
+        "NativeRGB1.5 can clip existing output; the first failed research oracle omitted final UNORM clipping and is preserved under history/v1-unclipped-oracle. Candidate sources and tolerances were unchanged.",
+        "Curved mesh/textures/bone palette are synthetic and controlled; known3/4weights use identity matrices, actual animation is not claimed.",
+        "Producer28compiled rejection tests and100kenergy cases are reviewed source-bound evidence, not rerun here; independent driver checks above were actually executed.",
+        "Runtime ownership/rollback/lifecycle and actual Android rendering remain separate gates."
+      ],
+      "sourceBinding": {
+        "work/engine-graphics-20261209/research/headlight-feasibility/secondary_probe.cpp": "0ba6b333873c6948aed83dfac31a35e195aa26f2b41f4b8de02d142e13fcf146",
+        "work/engine-graphics-20261209/research/headlight-feasibility/secondary_specular.cpp": "29f09e2fea35093ed196cf75b9041c9b79ab164bfe09b2c3c9177a833ce57b18",
+        "work/engine-late-20261208/lighting/multi-directional-next/multi_transform.cpp": "7a30c34ebd96a7839d3f5a5d135ab38f21a7057decbe8d5e8426716effd475bd",
+        "work/engine-late-20261208/lighting/skinned-multi/skinned_multi_transform.cpp": "f7631e5f7bbb9fb094e92895c0dac69f6e6eda09270b8d91db2162fc5d705c07",
+        "work/engine-late-20261208/normal_math/normal_adapter.cpp": "17bc773370769c38ec486ebb68a9c75c81ee5354f32ef880bce23d34a9206fc4",
+        "work/engine-graphics-20261209/research/headlight-feasibility/baseline_probe.cpp": "29ba520f046ff6093a2ea541bd6bd4cb95d20a4fa9f54c12262e77124ba41363",
+        "work/engine-graphics-20261209/research/headlight-feasibility/secondary_specular.h": "e1a252cc710c475533382a2797effcf1c792a9b80e9fe347490b197745b15e46",
+        "work/engine-graphics-20261209/research/headlight-feasibility/secondary_profiles.h": "32fc599fcf470ac9df9bf9fb1304c25f755e8e33446479677087bfe343259aea",
+        "work/engine-graphics-20261209/research/headlight-feasibility/secondary_sha256.h": "c78c0ef7b67794837d77767774ec27b99d68e4a2858d5689d5d4b8b7eacae32d",
+        "work/engine-late-20261208/materials/material_transform.h": "b1ae3ee3d897d2da6c81cb99d46b4c8faf457ceafd27b2f9382f85f532123f53",
+        "work/engine-late-20261208/lighting/multi-directional-next/multi_transform.h": "393887b39a704e837e947e2450749ecd8db5288f7f54314c5678e3fe7e73fdcc",
+        "work/engine-late-20261208/lighting/multi-directional-next/known_multi_profiles.h": "78cbdfb8e56cdf947109f1618bd7e86bc8c380b6c52d346abfb870ab099a9da9",
+        "work/engine-late-20261208/lighting/skinned-multi/skinned_multi_transform.h": "1318cfbc35e0f51b2842d2df95b296572a0a6fbf113103218bbf7d5e5a0cbb2f",
+        "work/engine-late-20261208/lighting/skinned-multi/known_skinned_multi_profiles.h": "a27653f295666a35b7342288530fe0df369c7364cad0f3a4960f900e3d00cdae",
+        "work/engine-late-20261208/normal_math/normal_adapter.h": "43925ee95fd2972cfc1b0bc37eb85ceda240ff79afbcbec4f2e2889e2e77d6d5",
+        "work/engine-graphics-20261209/research/headlight-feasibility/build_secondary.py": "438d565f7b529296827ac873faef3a23988a59ea0781c719e93d01d4fc371e0c",
+        "work/engine-graphics-20261209/validation/secondary-independent/gpu_secondary.py": "5492969ee1d357c0d6ccde1635c6b0c1500a8a951a62b2349ff19eddbb62104d",
+        "work/engine-graphics-20261209/validation/matte-independent/gpu_oracle.py": "438b1538a9e2b3c8284802ef8271371c4a47c07f3b25e48385678848612d4d84",
+        "work/engine-graphics-20261209/validation/matte-independent/host_egl.py": "86a996acc3474b72be69c8a7d446dd8a8464e3fe4255ce6b7f35121b368f5048",
+        "work/engine-graphics-20261209/validation/secondary-independent/curved_motion.py": "d6a5115834d84f3b048361f8279b67c21a61351d6276c515b0683dff7e79b6bc"
+      },
+      "artifactBinding": {
+        "actualCppManifest": {
+          "path": "work/engine-graphics-20261209/research/headlight-feasibility/secondary-manifest.json",
+          "sha256": "3b31fa7cd6e57fcf429f54dfe0944db7d4b4b3318ed482175809f360e915db13",
+          "bytes": 132970
+        },
+        "actualCppBuild": {
+          "path": "work/engine-graphics-20261209/research/headlight-feasibility/secondary-build-report.json",
+          "sha256": "2ba526a31f609ec7577cadc916f9a1c195b07c7e06bfe73da19e96da8cab495e",
+          "bytes": 4903
+        },
+        "actualCppProbe": {
+          "path": "work/engine-graphics-20261209/research/headlight-feasibility/secondary-probe.so",
+          "sha256": "c3578f1cb3d427d28e84f671e113190a77d09ad25ba8faa475c50f253d8476a8",
+          "bytes": 778400
+        },
+        "producerEnergy": {
+          "path": "work/engine-graphics-20261209/research/headlight-feasibility/energy-oracle.json",
+          "sha256": "9f47659b6469b6c0f7e9ed1eb0c52122ee66d4a599185b2ac880f907ab3372c4",
+          "bytes": 2507
+        },
+        "sceneSpec": {
+          "path": "work/engine-graphics-20261209/research/headlight-feasibility/scene-spec.json",
+          "sha256": "3bfb85a0a3bbf1221910a1e12a38f48c0b7b2968b5257d015e4da443d296587c",
+          "bytes": 15687
+        },
+        "componentHandoff": {
+          "path": "work/engine-graphics-20261209/research/headlight-feasibility/component-handoff.json",
+          "sha256": "6b4ad1e4b51a5083797f31b0ec1da27bdc9bc8320ea8c5e270e18ff038641c33",
+          "bytes": 4515
+        },
+        "independentPlanar": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/gpu-secondary-oracle.json",
+          "sha256": "b06ff85d42835568af31fd39926466f0953c5f2337b8d062468edacb21cc9469",
+          "bytes": 319749
+        },
+        "independentCurvedMotion": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-motion-report.json",
+          "sha256": "ac8c0693267318be6e90dead9e33cc75c2be6c64835839623fe05d018d71c5f8",
+          "bytes": 51836
+        },
+        "visual:curved-00-frame00-before.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-00-frame00-before.png",
+          "sha256": "d409b4a7fb6706546a2d28afeeae0c0acf5b62a049c52ed72a643cccc8c8f5b8",
+          "bytes": 10525
+        },
+        "visual:curved-00-frame00-after.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-00-frame00-after.png",
+          "sha256": "0416c37adc489d58415430fc78da11fed719616b0d84abb3299f19587b8ac018",
+          "bytes": 10684
+        },
+        "visual:curved-00-frame08-before.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-00-frame08-before.png",
+          "sha256": "6a6feea596b08d9789570eebf12c23404d85b6e9ddeb6216e95586ec0935254c",
+          "bytes": 10451
+        },
+        "visual:curved-00-frame08-after.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-00-frame08-after.png",
+          "sha256": "df0421356ac549ff7d6b773f0d23cf6652572750c0c3ebf731e1e0d0c9bf07bd",
+          "bytes": 10705
+        },
+        "visual:curved-00-frame16-before.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-00-frame16-before.png",
+          "sha256": "3d60c35e34a4c61e1f2cf780ce1c62132f081f4ecbab7b9864afc800e5b069c5",
+          "bytes": 10259
+        },
+        "visual:curved-00-frame16-after.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-00-frame16-after.png",
+          "sha256": "61d7e178fccbe809c5f8dc2c990228dba0a36971f5e40e19f2c8b6d7fdf2d413",
+          "bytes": 10599
+        },
+        "visual:curved-05-frame00-before.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-05-frame00-before.png",
+          "sha256": "262dd1c49eb31f5d07c3005414aea6651e28679165c3677661b8fc4af7e3b423",
+          "bytes": 11582
+        },
+        "visual:curved-05-frame00-after.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-05-frame00-after.png",
+          "sha256": "a10fe5cd7ce921e7ce13aff38eb0fbfbdd2502f180a44120f84304cbb38bc53b",
+          "bytes": 12237
+        },
+        "visual:curved-05-frame08-before.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-05-frame08-before.png",
+          "sha256": "d3aed5989c4b5f08cd1d55118fa74a88eb7636adc884b8fc42bdc2e6382221d2",
+          "bytes": 11279
+        },
+        "visual:curved-05-frame08-after.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-05-frame08-after.png",
+          "sha256": "e8010886dc9cb0207ccd70db732172d5859ba6bcd7d09ea4fe95c07e75fe3276",
+          "bytes": 12350
+        },
+        "visual:curved-05-frame16-before.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-05-frame16-before.png",
+          "sha256": "3dd1827115f1ae2a6d68aa7ff7bab076ad366f46a39bc68619113db88dbde4ef",
+          "bytes": 11626
+        },
+        "visual:curved-05-frame16-after.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-05-frame16-after.png",
+          "sha256": "7074446f3b1a4aadb0bd71c65d13addc4e628fb52ff931c11020a5f6c54e2bf5",
+          "bytes": 12113
+        },
+        "visual:curved-14-frame00-before.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-14-frame00-before.png",
+          "sha256": "6100fcc84789036ae04ea3cf66a7e7d237829b51d4397e764d531d5090a285f1",
+          "bytes": 9492
+        },
+        "visual:curved-14-frame00-after.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-14-frame00-after.png",
+          "sha256": "90687b8acf343901718c32acf08c48b1f1d00d8c05933bc1b8bae21c78e7c725",
+          "bytes": 9692
+        },
+        "visual:curved-14-frame08-before.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-14-frame08-before.png",
+          "sha256": "98dd1427c281581921e9ad108e36d365058aa5710bd257d945e3ad04563a1d77",
+          "bytes": 9421
+        },
+        "visual:curved-14-frame08-after.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-14-frame08-after.png",
+          "sha256": "cb545e251a8d19d5283eb6d7b00d48f5e36d705e100a3c0e31f886c95bf5059e",
+          "bytes": 9731
+        },
+        "visual:curved-14-frame16-before.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-14-frame16-before.png",
+          "sha256": "c4d0fe02ee9a021d86c8513db280d2dcc10fae842fc7e278453ae2835b1e293c",
+          "bytes": 9278
+        },
+        "visual:curved-14-frame16-after.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-14-frame16-after.png",
+          "sha256": "15fd72c8af6ddda87165ff351b6fd9ab6f6297fb105bea12fd616ad401baf945",
+          "bytes": 9541
+        },
+        "visual:curved-19-frame00-before.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-19-frame00-before.png",
+          "sha256": "60077301e4c035207cbe280603028cecf66af895ccf96b4c2f2930e99f4dacce",
+          "bytes": 10135
+        },
+        "visual:curved-19-frame00-after.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-19-frame00-after.png",
+          "sha256": "06afef02a9dea8b0ec7dfca011af1c2fa9d2b03d1756623dc0b333eb345b61f0",
+          "bytes": 10769
+        },
+        "visual:curved-19-frame08-before.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-19-frame08-before.png",
+          "sha256": "351ee0e854e51cb451c12c5ad3c41213ec4889cd22b6a7c680aedd1b5525a133",
+          "bytes": 10048
+        },
+        "visual:curved-19-frame08-after.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-19-frame08-after.png",
+          "sha256": "35bf22bd6a5301ef7f777b4a03400297f7df76eaf0b5764b5191d00bbf850878",
+          "bytes": 10761
+        },
+        "visual:curved-19-frame16-before.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-19-frame16-before.png",
+          "sha256": "cc55bc253409b37316e312158ca9faf12665c9bfba6f0ea5ad65f6da9fc9c1d3",
+          "bytes": 10040
+        },
+        "visual:curved-19-frame16-after.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-19-frame16-after.png",
+          "sha256": "0888d732e8e966602647ffd4bab71e3426a0d888a51bd096d569cb4660e6c46a",
+          "bytes": 10671
+        },
+        "visual:curved-20-frame00-before.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-20-frame00-before.png",
+          "sha256": "d409b4a7fb6706546a2d28afeeae0c0acf5b62a049c52ed72a643cccc8c8f5b8",
+          "bytes": 10525
+        },
+        "visual:curved-20-frame00-after.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-20-frame00-after.png",
+          "sha256": "0416c37adc489d58415430fc78da11fed719616b0d84abb3299f19587b8ac018",
+          "bytes": 10684
+        },
+        "visual:curved-20-frame08-before.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-20-frame08-before.png",
+          "sha256": "6a6feea596b08d9789570eebf12c23404d85b6e9ddeb6216e95586ec0935254c",
+          "bytes": 10451
+        },
+        "visual:curved-20-frame08-after.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-20-frame08-after.png",
+          "sha256": "df0421356ac549ff7d6b773f0d23cf6652572750c0c3ebf731e1e0d0c9bf07bd",
+          "bytes": 10705
+        },
+        "visual:curved-20-frame16-before.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-20-frame16-before.png",
+          "sha256": "3d60c35e34a4c61e1f2cf780ce1c62132f081f4ecbab7b9864afc800e5b069c5",
+          "bytes": 10259
+        },
+        "visual:curved-20-frame16-after.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-20-frame16-after.png",
+          "sha256": "61d7e178fccbe809c5f8dc2c990228dba0a36971f5e40e19f2c8b6d7fdf2d413",
+          "bytes": 10599
+        },
+        "visual:curved-75-frame00-before.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-75-frame00-before.png",
+          "sha256": "e2c922ad3354e4aaa9b965327ecef889f66f676b9bf2525749556fa1dec2421c",
+          "bytes": 10012
+        },
+        "visual:curved-75-frame00-after.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-75-frame00-after.png",
+          "sha256": "cdcd56ce65299610995ab1936ac6b632dc86d066c51197221d5bddcfb5fee44f",
+          "bytes": 10615
+        },
+        "visual:curved-75-frame08-before.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-75-frame08-before.png",
+          "sha256": "fc73c4568e4db7a72da8a676215f216b2618623c18b7d35cd885f2604f5ec90d",
+          "bytes": 9924
+        },
+        "visual:curved-75-frame08-after.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-75-frame08-after.png",
+          "sha256": "023ac3bbccf6d6891f04fb1b9c66727470fc4cb7ecfd6b5569567dc320476809",
+          "bytes": 10653
+        },
+        "visual:curved-75-frame16-before.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-75-frame16-before.png",
+          "sha256": "c010f11ec8f198a6d297156dbf7f78904d88479cb4aab8839073301875cc3cad",
+          "bytes": 9954
+        },
+        "visual:curved-75-frame16-after.png": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/curved-75-frame16-after.png",
+          "sha256": "ba41d0bd6400489b15e0dbb38e13a2f3066e045e70d85083867f61d9e06550a9",
+          "bytes": 10579
+        },
+        "planarVisual:before": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/planar-before.png",
+          "sha256": "b631ec9b9fa67bc339a28be27652a05f1581d4b18535571371cb22c9f5a5a873",
+          "bytes": 2972
+        },
+        "planarVisual:after": {
+          "path": "work/engine-graphics-20261209/validation/secondary-independent/planar-after.png",
+          "sha256": "d9d264a5fec0c2cb1caf7cc3f1236e524eab67ad41ec7623d7c5fb06fec900f9",
+          "bytes": 3528
+        }
+      },
+      "actualGame": false,
+      "actualES2Driver": false,
+      "actualAndroidDriver": false,
+      "appInstallationVerified": false,
+      "physicalPhone": false
+    }
+  ],
+  "verifiedSourceAndArtifactBindings": 369,
+  "uniqueVerifiedFiles": 256,
+  "sourceBinding": {
+    "work/engine-graphics-20261209/assemble_qa.py": "4e4530916167e3441e2cd61c529f9c681aebd1627190a1bf3af8ae7c0918ed41"
+  },
+  "artifactBinding": {
+    "baselineAPK": {
+      "path": "outputs/RUSSIA-RP-2.4.3.apk",
+      "sha256": "b5c6f4ab04ee4e341cadcdb9c397a53315a3acdc10baf9f705470b56af1086ae",
+      "bytes": 374865217
+    },
+    "reviewedInputPins": {
+      "path": "work/engine-graphics-20261209/reviewed-qa-inputs.json",
+      "sha256": "8155cbd53751cada1ea4b1e3fb7f56d1d90f3bfd30db53dbd8ff1ad336768d97",
+      "bytes": 1999
+    },
+    "fullAPK": {
+      "path": "outputs/RUSSIA-RP-2.4.4.apk",
+      "sha256": "3bc8dba8a0b89bda86df9f20c20fadcd7459d9aac205bf0cd8842cd2d036f04d",
+      "bytes": 375250325
+    },
+    "fullBuildReceipt": {
+      "path": "work/engine-graphics-20261209/build/game/244-full-build-report.json",
+      "sha256": "eb5fc08996638a3e72f17c17451ee19812cc78b45e820c23e8d020d3c75e33fb",
+      "bytes": 521122
+    },
+    "compatAPK": {
+      "path": "outputs/RUSSIA-RP-2.4.4-compat.apk",
+      "sha256": "4b01645eed9577de22f5c895d0e4e8adf34b8dddba445ea80f28127306d33061",
+      "bytes": 374865301
+    },
+    "compatBuildReceipt": {
+      "path": "work/engine-graphics-20261209/build/game/244-compat-build-report.json",
+      "sha256": "4541e9c398bfab5123e162aa4e816afd48b6a66c0944156347600d34d66f32d1",
+      "bytes": 505896
+    },
+    "combinedNativeBuild": {
+      "path": "work/engine-graphics-20261209/build/scene-build-report.json",
+      "sha256": "314740203267724b963c6175b49b685d4fed4a2ca1e7e2cc4311389f50d3a217",
+      "bytes": 8632
+    },
+    "canonical-apk244-static-independent-qualification.json": {
+      "path": "work/engine-graphics-20261209/validation/qualification/apk244-static-independent-qualification.json",
+      "sha256": "4bbf8627e9e11ddb1aa7a478e8964197e0e37b10baf928110b15d28ab6e56fe8",
+      "bytes": 43484
+    },
+    "canonical-car-component-independent-qualification.json": {
+      "path": "work/engine-graphics-20261209/validation/qualification/car-component-independent-qualification.json",
+      "sha256": "3fbfd256b8aa3f6c979d98a8df0ebe33ea83484dbfb43cf0eb237b1f9c42afe4",
+      "bytes": 5915
+    },
+    "canonical-graphics-integration-independent-qualification.json": {
+      "path": "work/engine-graphics-20261209/validation/qualification/graphics-integration-independent-qualification.json",
+      "sha256": "a55c85b704fc1d53daabbb8931bfe73d6fc6cd72e60fa58d4fc4f0ded6311845",
+      "bytes": 11211
+    },
+    "canonical-material-activation-independent-qualification.json": {
+      "path": "work/engine-graphics-20261209/validation/qualification/material-activation-independent-qualification.json",
+      "sha256": "5e954d1ca323f607fd73742606232bb08d6594b97c9c0af1c1283134ceecae6f",
+      "bytes": 5235
+    },
+    "canonical-matte-component-independent-qualification.json": {
+      "path": "work/engine-graphics-20261209/validation/qualification/matte-component-independent-qualification.json",
+      "sha256": "b2d87d1520a5adc2adf9390c9718c694ff5e5ef93654881ac0020b9a447ca4a8",
+      "bytes": 11338
+    },
+    "canonical-prelit-component-independent-qualification.json": {
+      "path": "work/engine-graphics-20261209/validation/qualification/prelit-component-independent-qualification.json",
+      "sha256": "f7709c66cf0f1f962c359559e98ae7fc9b2035a5d2e9c0e3e73da99e2b1e8e47",
+      "bytes": 8867
+    },
+    "canonical-scene244-abi-independent-qualification.json": {
+      "path": "work/engine-graphics-20261209/validation/qualification/scene244-abi-independent-qualification.json",
+      "sha256": "b8a52e7e0ac6a04d6ffe5f8f907adcb9acfbb1308f2cce6a316d78d06309b721",
+      "bytes": 15945
+    },
+    "canonical-secondary-specular-component-independent-qualification.json": {
+      "path": "work/engine-graphics-20261209/validation/qualification/secondary-specular-component-independent-qualification.json",
+      "sha256": "256cf99472ebda5f812322a46c4f575b65a26e6a0a1f34056f1edc513bcf48a8",
+      "bytes": 18001
+    }
+  },
+  "qualificationScope": "Four source-bound material components with independent host GLES3 pixel oracles; combined wrapper lifecycle on the Android LAB software GLES2 driver; three-ABI native/JNI LAB loading; finite actual Game/MP producer/caller proof; official signed APK preservation checks. Individual seals define the exact executed scope.",
+  "limits": [
+    "The full244 client was not installed or launched; no physical ARM phone, production connection, Game frame, real material frequency or FPS result is claimed.",
+    "Android LAB uses a separate package and software SwiftShader GLES2; translated ARM native/JNI load is not physical ARM GPU execution. ES3 was unavailable on that Android context.",
+    "Pure component pixel oracles use host Intel ANGLE GLES3. Integrated Android tests and scalar/image oracles provide distinct evidence.",
+    "Native producer emulation uses bounded VM/stubs. Actual loader hook installation, live caller activation, cache warmup and concurrent foreign module mutation remain outside that proof.",
+    "Existing directional light uniforms are reused. No new positional headlights, spotlight transport, shadow-map renderer, texture/vehicle/skin/cache rewrite is introduced.",
+    "Shader matching is conservative and falls back on unknown families or insufficient capabilities. No universal scene quality/performance guarantee is made.",
+    "Compat retains released243 native libraries; only full contains the four new material components."
+  ]
+}

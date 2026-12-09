@@ -1,0 +1,218 @@
+{
+  "schema": "rrp-selector-phase2-Android-native-CPU-execution",
+  "createdUTC": "2026-12-09T04:01:27.464700+00:00",
+  "passed": true,
+  "fixtureSHA256": "109c87e5c82c4f2892b287a8f8b458b837c55692f44e441321740101f1ae50bf",
+  "buildReceiptSHA256": "7a3c172133ff20bf5d0774b084db07a1c612f85083bd46d30c25b135b6885d4a",
+  "preparationReceiptSHA256": "70c7f13c618304fe473b57ce4781fb8f463571d7a667f4bef8fdc9ee17f6dcb2",
+  "runnerSHA256": "da3fcd8544dd3efd27e632f28d5bf53605e555471ec3cf2e9e0f58eb4434d096",
+  "remoteOwnedDirectory": "/data/local/tmp/rrp-graphics244-q01a2324a-selector-6e1095b2593e4bd19a61fb8a66937b52",
+  "remoteSHA256Verified": true,
+  "executions": [
+    {
+      "name": "suite",
+      "exitCode": 0,
+      "passed": true,
+      "report": {
+        "schema": "rrp-selector-phase2-CPU-equivalence",
+        "passed": true,
+        "checks": 12539,
+        "comparisonCases": 2377,
+        "necessaryKnownPairCounts": [
+          60,
+          60,
+          24
+        ],
+        "nativePositiveRows": 216,
+        "rawExactHits": 216,
+        "whitespaceFallbackCases": 216,
+        "commentFallbackCases": 216,
+        "coldDirect": [
+          {
+            "name": "matte",
+            "baselineNS": 708838,
+            "phase2NS": 18928,
+            "baselineAllocs": 1266,
+            "phase2Allocs": 60,
+            "baselineRequestedBytes": 3197392,
+            "phase2RequestedBytes": 35008
+          },
+          {
+            "name": "prelit",
+            "baselineNS": 1376350,
+            "phase2NS": 16925,
+            "baselineAllocs": 1284,
+            "phase2Allocs": 78,
+            "baselineRequestedBytes": 3201760,
+            "phase2RequestedBytes": 38352
+          },
+          {
+            "name": "car",
+            "baselineNS": 603330,
+            "phase2NS": 44684,
+            "baselineAllocs": 673,
+            "phase2Allocs": 146,
+            "baselineRequestedBytes": 2175376,
+            "phase2RequestedBytes": 175872
+          }
+        ],
+        "warmBatchSelectorCalls": 648,
+        "warmBatches": [
+          {
+            "baselineNS": 10930132,
+            "phase2NS": 9425447,
+            "baselineAllocs": 54111,
+            "phase2Allocs": 54111
+          },
+          {
+            "baselineNS": 11554132,
+            "phase2NS": 9829779,
+            "baselineAllocs": 54111,
+            "phase2Allocs": 54111
+          },
+          {
+            "baselineNS": 11068837,
+            "phase2NS": 9431042,
+            "baselineAllocs": 54111,
+            "phase2Allocs": 54111
+          },
+          {
+            "baselineNS": 10452292,
+            "phase2NS": 9523761,
+            "baselineAllocs": 54111,
+            "phase2Allocs": 54111
+          },
+          {
+            "baselineNS": 10416055,
+            "phase2NS": 9640216,
+            "baselineAllocs": 54111,
+            "phase2Allocs": 54111
+          }
+        ],
+        "CPUOnly": true,
+        "GameOrFPS": false,
+        "failures": []
+      },
+      "rawStdoutSHA256": "c1cf010e7ccaf6c8a8d021e1f36278f889f6b9a2adee3d60a1075bfa041db6d9",
+      "rawStderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cold-matte",
+      "exitCode": 0,
+      "passed": true,
+      "report": {
+        "schema": "rrp-selector-phase2-cold-chain",
+        "passed": true,
+        "chainFamily": "matte",
+        "measurement": {
+          "name": "matte",
+          "baselineNS": 892223,
+          "phase2NS": 17655,
+          "baselineAllocs": 1266,
+          "phase2Allocs": 60,
+          "baselineRequestedBytes": 3197392,
+          "phase2RequestedBytes": 35008
+        },
+        "CPUOnly": true,
+        "GameOrFPS": false
+      },
+      "rawStdoutSHA256": "6d4016a186c92cea7d77f3df3d9eac90a43bbdeb69ebba34ac4d632ab167c33c",
+      "rawStderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cold-prelit",
+      "exitCode": 0,
+      "passed": true,
+      "report": {
+        "schema": "rrp-selector-phase2-cold-chain",
+        "passed": true,
+        "chainFamily": "prelit",
+        "measurement": {
+          "name": "prelit",
+          "baselineNS": 1404134,
+          "phase2NS": 28345,
+          "baselineAllocs": 2505,
+          "phase2Allocs": 93,
+          "baselineRequestedBytes": 6387104,
+          "phase2RequestedBytes": 61312
+        },
+        "CPUOnly": true,
+        "GameOrFPS": false
+      },
+      "rawStdoutSHA256": "071302b47dc915f0b741e62cb13048b0c0438c783bfcebb2c7a3b7223fdbdb63",
+      "rawStderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cold-car",
+      "exitCode": 0,
+      "passed": true,
+      "report": {
+        "schema": "rrp-selector-phase2-cold-chain",
+        "passed": true,
+        "chainFamily": "car",
+        "measurement": {
+          "name": "car",
+          "baselineNS": 2053623,
+          "phase2NS": 80287,
+          "baselineAllocs": 3123,
+          "phase2Allocs": 184,
+          "baselineRequestedBytes": 8623888,
+          "phase2RequestedBytes": 298592
+        },
+        "CPUOnly": true,
+        "GameOrFPS": false
+      },
+      "rawStdoutSHA256": "99cede05cc7b2cedb2429384cd06865e5996d337e071d674e1532c3f27316b4a",
+      "rawStderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cold-unlit",
+      "exitCode": 0,
+      "passed": true,
+      "report": {
+        "schema": "rrp-selector-phase2-cold-chain",
+        "passed": true,
+        "chainFamily": "unlit",
+        "measurement": {
+          "name": "unlit",
+          "baselineNS": 1883947,
+          "phase2NS": 14381,
+          "baselineAllocs": 2972,
+          "phase2Allocs": 33,
+          "baselineRequestedBytes": 8336576,
+          "phase2RequestedBytes": 11280
+        },
+        "CPUOnly": true,
+        "GameOrFPS": false
+      },
+      "rawStdoutSHA256": "78b35398891656bfb6bbf78c52e65099c25f2ec0139ae7422dfc608ad6fb3ff1",
+      "rawStderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "warmMedianBaselineNS": 10930132,
+  "warmMedianPhase2NS": 9523761,
+  "warmMedianRatio": 0.8713308311372635,
+  "mainClientBefore": {
+    "versionCodes": [
+      "91"
+    ],
+    "PID": ""
+  },
+  "mainClientAfter": {
+    "versionCodes": [
+      "91"
+    ],
+    "PID": ""
+  },
+  "mainCodeAndPIDPreserved": true,
+  "AndroidPackageInstalled": false,
+  "GLContextCreated": false,
+  "GameFrame": false,
+  "physicalPerformanceBenchmark": false,
+  "limits": [
+    "Single x86_64 Android emulator CPU process; numbers are selector preparation only, never Game FPS or physical-phone performance.",
+    "Cold table cache initialization and warm calls are reported separately.",
+    "Malloc wrapping adds common measurement overhead; paired alternating warm batches reduce but do not remove scheduling/cache/order noise.",
+    "All changes are isolated copies and production source/8seals/APKs remain untouched."
+  ]
+}

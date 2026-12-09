@@ -1,0 +1,38 @@
+{
+  "schema": "rrp246-static-evidence-self-log-repair-v1",
+  "createdUTC": "2026-12-09T22:41:06.522455+00:00",
+  "status": "repaired-by-full-static-rerun-with-explicit-tool-log-registry",
+  "oldCanonicalSHA256": "098b5c771ec38f63a57fb3ad0e0f13a4bbd27958eeaf70c04d508e02dba2befc",
+  "oldCanonicalPreservedAt": "validation/apk246-static-history/qualification-098b5c77-self-log-drift.json",
+  "observedPostSealStdoutSHA256": "c63a45553c3df6ef79d7462ed65f3a6c3c6f1fdc7c9479765617296baab484cc",
+  "observedPostSealStdoutBytes": 503,
+  "oldArtifactBindingExpectedEmpty": true,
+  "emptyLogFabricatedOrRestored": false,
+  "originalVerifierUnchanged": true,
+  "parentVerifierSHA256": "670672ee499a058bd22b9dd6c04a4365ed8df48c2e88861c714e7f355393f510",
+  "newVerifierSHA256": "66e4b45a7813a3d6f7ce9b7c530866fdb783f07d5feba588d6d70da8e3278fec",
+  "changes": [
+    {
+      "old": "LOG=R/'validation/apk246-static'",
+      "new": "LOG=R/'validation/apk246-static-v2'"
+    },
+    {
+      "old": "CHUNK=1024*1024",
+      "new": "CHUNK=1024*1024\nTOOL_LOGS=[]"
+    },
+    {
+      "old": "(LOG/name).write_text(text,'utf8')",
+      "new": "(LOG/name).write_text(text,'utf8')\n    TOOL_LOGS.append(LOG/name)"
+    },
+    {
+      "old": "for path in sorted(LOG.glob('*.txt')):",
+      "new": "for path in sorted(set(TOOL_LOGS)):"
+    }
+  ],
+  "reason": "Old wildcard collected the outer redirected stdout before the process finished. The actual static checks passed, but that artifact binding drifted. New verifier records only logs it explicitly wrote from official tool calls.",
+  "APKsChanged": false,
+  "signatureKeyRead": false,
+  "newCanonicalPending": false,
+  "newCanonicalSHA256": "185d282ad7fd2ab381b21fa7fba6d951ac2579b14992e6484e9fd428e3d1106c",
+  "completedUTC": "2026-12-09T22:45:08.393427+00:00"
+}

@@ -1,0 +1,27 @@
+--- 244/lighting/car-next/car_transform.cpp
++++ 245-experiment/lighting/car-next/car_transform.cpp
+@@ -37,6 +37,15 @@
+ bool equal(const Tokens& a,const Tokens& b) {
+     return a.size()==b.size()&&std::equal(a.begin(),a.end(),b.begin(),[](const Token& x,const Token& y){return x.text==y.text;});
+ }
++bool necessary(const Tokens& tokens) {
++    bool primary=false,environment=false,bones=false,reflection=false,vertexRGB=false;
++    for(size_t i=0;i<tokens.size();++i){const auto& t=tokens[i].text;primary|=t=="DirLightDirection";environment|=t=="EnvMapCoefficient";bones|=t=="Bones";reflection|=t=="Out_Refl";vertexRGB|=t=="GlobalColor"&&i+2<tokens.size()&&tokens[i+1].text=="."&&tokens[i+2].text=="xyz";}
++    (void)primary;(void)reflection;(void)vertexRGB;return reflection&&environment&&!bones;
++}
++bool rawKnown(const std::string& vertex,const std::string& fragment) {
++    for(const auto& source:knownPairs)if(vertex==source.vertex&&fragment==source.fragment)return true;
++    return false;
++}
+ bool known(const Tokens& v,const Tokens& f) {
+     struct Pair {Tokens v,f;};
+     static const std::vector<Pair> profiles=[](){
+@@ -72,7 +81,7 @@
+     using namespace car_detail;
+     reason="unknown-car-reflection-profile";
+     Tokens v,f;
+-    if(!lex(vertex,v)||!lex(fragment,f)||!known(v,f))return false;
++    if(!lex(vertex,v)||!lex(fragment,f)||(!rawKnown(vertex,fragment)&&(!necessary(v)||!known(v,f))))return false;
+     const bool wrapped=vertex.find("float rrWrap(")!=std::string::npos;
+     const bool coat=fragment.find("vec3 rrCoat(")!=std::string::npos;
+     const bool second=vertex.find("DirLight2Direction")!=std::string::npos;

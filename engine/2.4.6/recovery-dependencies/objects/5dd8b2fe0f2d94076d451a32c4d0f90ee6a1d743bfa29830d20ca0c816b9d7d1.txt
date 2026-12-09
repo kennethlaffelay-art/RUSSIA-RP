@@ -1,0 +1,18 @@
+from pathlib import Path
+from datetime import datetime,timezone
+import hashlib,json
+OUT=Path(__file__).resolve().parent;G=OUT.parents[1];W=G.parents[1]
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def bind(p):return {'path':p.relative_to(W).as_posix(),'bytes':p.stat().st_size,'sha256':sha(p)}
+def main():
+ prep=json.loads((OUT/'phase1-preparation.json').read_bytes());assert len(prep['sourceBinding'])==445
+ for name,pin in prep['sourceBinding'].items():assert sha(W/name)==pin
+ inputs={p.relative_to(W).as_posix():sha(p)for p in OUT.rglob('*')if p.is_file()and p.suffix in('.py','.cpp','.h','.txt')and '__pycache__'not in p.parts}
+ phase1=OUT/'result-f8bcdc6e/execution-receipt.json';phase2=OUT/'result-6e1095b2/execution-receipt.json'
+ assert sha(phase1)=='dae8648c10a9f3bdf78de2123d981392262836490bf039a32b3988efee50372d'and sha(phase2)=='4ce4a93e895179a65237a7ccc9d5657aedd2a1fceeec61dcdda4d570931f5a1d'
+ a=json.loads(phase1.read_bytes());b=json.loads(phase2.read_bytes());assert a['passed']and b['passed']
+ j=b['executions'][0]['report'];assert j['necessaryKnownPairCounts']==[60,60,24]and j['comparisonCases']==2377 and j['nativePositiveRows']==j['rawExactHits']==216
+ binaries=[bind(OUT/'selector-phase1-x86_64'),bind(OUT/'selector-phase2-x86_64')]
+ report={'schema':'rrp-selector-fastpath-experiment-frozen-handoff','createdUTC':datetime.now(timezone.utc).isoformat(),'status':'qualified_CPU_experiment_OFF_not_integrated','productionFilesModified':False,'runtimeEnabled':False,'existingKnownPairCacheFact':'Existing production caches parsed known pairs once; this experiment avoids that first initialization for exact positives and, in Phase2, necessarily wrong families.','sourceBinding':inputs,'original445SourcePinsUnchanged':True,'phase1Preparation':bind(OUT/'phase1-preparation.json'),'phase2Preparation':bind(OUT/'phase2-preparation.json'),'phase1Build':bind(OUT/'build-report.json'),'phase2Build':bind(OUT/'build-phase2-report.json'),'phase1Execution':bind(phase1),'phase2Execution':bind(phase2),'binaries':binaries,'merit':{'phase1WarmMedianRatio':a['warmMedianRatio'],'phase2WarmMedianRatio':b['warmMedianRatio'],'nativeRows':216,'oldNewComparisonCases':2377,'phase2Checks':12539,'necessaryKnownPairCounts':[60,60,24],'warmMallocCountsUnchanged':True,'coldChainAllocationCounts':{r['report']['chainFamily']:{'old':r['report']['measurement']['baselineAllocs'],'new':r['report']['measurement']['phase2Allocs']}for r in b['executions'][1:]}},'futureIntegrationRequirements':['Parent approval and separate production wrapper integration; no production patch supplied or installed here.','Current wrapper ownership/fallback/metadata/budget/counters regression and exact source-bound ARM32/ARM64 builds before any release.','No live shader-frequency mix or physical-phone benchmark established.'],'limits':['Android x86_64 emulator CPU, no GL context, Game or FPS measurement.','Malloc requested bytes are cumulative requests, not retained/peak resident memory.','Cold baseline runs first, so timings carry cache/scheduling/order uncertainty; deterministic allocation differences are more direct evidence.','Raw lookup still requires parsing incoming tokens and all original structural edits; no unknown source is newly accepted.','Single-thread fixture; no concurrency/static-initializer race or general allocator-failure qualification.']}
+ p=OUT/'selector-experiment-handoff.json';assert not p.exists();p.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({'handoffSHA256':sha(p),'sourceFiles':len(inputs),'wholeFolderBytes':sum(x.stat().st_size for x in OUT.rglob('*')if x.is_file()),'production445pinsUnchanged':True}))
+if __name__=='__main__':main()

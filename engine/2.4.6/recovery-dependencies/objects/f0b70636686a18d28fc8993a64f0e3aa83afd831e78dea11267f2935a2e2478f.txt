@@ -1,0 +1,89 @@
+// Source-bound OFF component fixture. No Game/JNI/hook/network/application code.
+#include <EGL/egl.h>
+#include <GLES2/gl2.h>
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <iostream>
+#include <map>
+#include <string>
+#include <vector>
+#include "point_sources.h"
+using Pixel=std::array<unsigned char,4>;
+static unsigned checks=0,draws=0,comparisons=0,offExact=0,metadataChecks=0;
+static double worst=0.;static std::vector<std::string> failures;
+static void check(bool v,const std::string& n){++checks;if(!v)failures.push_back(n);}
+static bool token(const std::string& s,const std::string& t){size_t p=0;while((p=s.find(t,p))!=std::string::npos){const size_t e=p+t.size();if((!p||s[p-1]==' ')&&(e==s.size()||s[e]==' '))return true;p=e;}return false;}
+static std::string esc(const std::string& s){std::string o;for(char c:s){if(c=='"'||c=='\\')o+='\\';if(c=='\n')o+="\\n";else o+=c;}return o;}
+static GLuint shader(GLenum t,const char* text){GLuint s=glCreateShader(t);glShaderSource(s,1,&text,nullptr);glCompileShader(s);GLint ok=0;glGetShaderiv(s,GL_COMPILE_STATUS,&ok);check(ok==GL_TRUE,"actual shader compile");if(!ok){char log[4096]{};glGetShaderInfoLog(s,sizeof(log),nullptr,log);failures.push_back(log);}return s;}
+static GLuint program(const char* v,const char* f){GLuint p=glCreateProgram(),vs=shader(GL_VERTEX_SHADER,v),fs=shader(GL_FRAGMENT_SHADER,f);glAttachShader(p,vs);glAttachShader(p,fs);glBindAttribLocation(p,0,"Position");glBindAttribLocation(p,1,"GlobalColor");glBindAttribLocation(p,2,"TexCoord0");glBindAttribLocation(p,3,"Normal");glLinkProgram(p);GLint ok=0;glGetProgramiv(p,GL_LINK_STATUS,&ok);check(ok==GL_TRUE,"actual program link");if(!ok){char log[4096]{};glGetProgramInfoLog(p,sizeof(log),nullptr,log);failures.push_back(log);}glDeleteShader(vs);glDeleteShader(fs);return p;}
+using Metadata=std::map<std::string,std::pair<GLenum,GLint>>;
+static Metadata meta(GLuint p,bool u){GLint n=0;glGetProgramiv(p,u?GL_ACTIVE_UNIFORMS:GL_ACTIVE_ATTRIBUTES,&n);Metadata m;for(GLint i=0;i<n;++i){char name[256]{};GLsizei len=0;GLint size=0;GLenum type=0;if(u)glGetActiveUniform(p,i,sizeof(name),&len,&size,&type,name);else glGetActiveAttrib(p,i,sizeof(name),&len,&size,&type,name);m[name]={type,size};}return m;}
+static void vec(GLuint p,const char* n,std::initializer_list<float> values){GLint l=glGetUniformLocation(p,n);if(l<0)return;std::vector<float> a(values);if(a.size()==3)glUniform3fv(l,1,a.data());else glUniform4fv(l,1,a.data());}
+static void scalar(GLuint p,const char* n,float v){GLint l=glGetUniformLocation(p,n);if(l>=0)glUniform1f(l,v);}
+static double clamp(double x,double a=0.,double b=1.){return std::max(a,std::min(b,x));}
+static double curve(double v,bool shoulder){return clamp(!shoulder?v:(v<=.75?v:.75+(v-.75)/(1+1.6*(v-.75))));}
+struct Case{const char* name;float tag;float x;bool zeroRGB,zeroAlpha,maskedSun,brightSun;};
+static constexpr Case cases[]={
+ {"point-left",-10.f/128,-.4f,false,false,false,false},
+ {"point-right",-10.f/128,.4f,false,false,false,false},
+ {"zero-tag",0,-.4f,false,false,false,false},
+ {"zero-colors",-10.f/128,-.4f,true,false,false,false},
+ {"zero-texture-alpha",-10.f/128,-.4f,false,true,false,false},
+ {"sun-masked-zero",-63.f/128,-.4f,false,false,true,false},
+ {"sun-masked-bright",-63.f/128,-.4f,false,false,true,true}
+};
+static std::vector<Pixel> draw(GLuint p,GLuint vbo,GLuint texture,const Case& c){
+ const float id[]={1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1};glUseProgram(p);
+ for(const char* n:{"ObjMatrix","ViewMatrix","ProjMatrix"}){const GLint l=glGetUniformLocation(p,n);if(l>=0)glUniformMatrix4fv(l,1,GL_FALSE,id);}
+ vec(p,"AmbientLightColor",{.15f,.16f,.17f});vec(p,"MaterialAmbient",{.4f,.3f,.2f,.85f});vec(p,"MaterialDiffuse",{.8f,.7f,.6f,1});vec(p,"MaterialEmissive",{.85f,1.3f,1.5f,c.tag});
+ scalar(p,"AlphaModulate",.7f);vec(p,"CameraPosition",{0,0,3});vec(p,"FogDistances",{0,0,.2f});vec(p,"FogColor",{.12f,.16f,.2f});
+ const float pos[][3]={{c.x,0,.45f},{.4f,.1f,.7f},{-.3f,.25f,.9f}};
+ const float colors[][3]={{1.1f,.7f,.4f},{.25f,.7f,.9f},{.8f,.3f,.15f}};
+ for(unsigned i=0;i<3;i++){const std::string prefix="DirLight"+std::string(i?std::to_string(i+1):"");vec(p,(prefix+"Direction").c_str(),{pos[i][0],pos[i][1],pos[i][2]});const bool zero=c.zeroRGB||(i==0&&c.maskedSun&&!c.brightSun);vec(p,(prefix+"DiffuseColor").c_str(),{zero?0.f:(i==0&&c.brightSun?1.5f:colors[i][0]),zero?0.f:(i==0&&c.brightSun?1.5f:colors[i][1]),zero?0.f:(i==0&&c.brightSun?1.5f:colors[i][2])});}
+ glActiveTexture(GL_TEXTURE0);glBindTexture(GL_TEXTURE_2D,texture);const unsigned char tex[]={170,140,110,static_cast<unsigned char>(c.zeroAlpha?0:171)};glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA,1,1,0,GL_RGBA,GL_UNSIGNED_BYTE,tex);const GLint sampler=glGetUniformLocation(p,"Diffuse");if(sampler>=0)glUniform1i(sampler,0);
+ glBindBuffer(GL_ARRAY_BUFFER,vbo);for(const auto a:std::array<std::array<unsigned,3>,3>{{{0,3,0},{1,4,12},{2,2,28}}}){glEnableVertexAttribArray(a[0]);glVertexAttribPointer(a[0],a[1],GL_FLOAT,GL_FALSE,36,reinterpret_cast<void*>(static_cast<size_t>(a[2])));}glDisableVertexAttribArray(3);glVertexAttrib4f(3,0,0,1,1);
+ glClearColor(.04f,.05f,.06f,.25f);glClear(GL_COLOR_BUFFER_BIT);glDrawArrays(GL_TRIANGLES,0,3);++draws;glFinish();std::vector<Pixel> pixels(64*64);glReadPixels(0,0,64,64,GL_RGBA,GL_UNSIGNED_BYTE,pixels.data());check(glGetError()==GL_NO_ERROR,"draw/readback errors");return pixels;
+}
+static std::array<double,4> oracle(int x,int y,const Source& s,const Case& c,bool candidate){
+ const double px=2*(x+.5)/64-1,py=2*(y+.5)/64-1;
+ const double w2=(py+.7)/1.5,w1=(px+.8-.8*w2)/1.6,w0=1-w1-w2;
+ const double base[]={.15*.4+.2,.16*.3+.25,.17*.2+.3};
+ const double points[][3]={{c.x,0,.45},{.4,.1,.7},{-.3,.25,.9}},radii[]={.85,1.3,1.5},colors[][3]={{1.1,.7,.4},{.25,.7,.9},{.8,.3,.15}},tint[]={.8,.7,.6};
+ double light[3]{};unsigned mask=0;if(c.tag<0)mask=(static_cast<unsigned>(std::lround(-128*c.tag))-1)%8;
+ for(unsigned i=0;i<3;i++)if(candidate&&(mask&(1<<i))&&!c.zeroRGB){const double dx=points[i][0]-px,dy=points[i][1]-py,dz=points[i][2],d2=dx*dx+dy*dy+dz*dz,r2=radii[i]*radii[i];if(d2>1.e-8&&d2<r2){const double response=(dz/std::sqrt(d2))*std::pow(1-d2/r2,2);for(unsigned ch=0;ch<3;ch++)light[ch]+=response*colors[i][ch]*tint[ch];}}
+ const double alpha=(c.zeroAlpha?0.:171./255)*.85*.8,am=s.alphaModulate?.7:1.;
+ const double coverage=alpha*am,texture[]={170./255,140./255,110./255};std::array<double,4> out{};
+ const double fogs[]={std::sqrt(.8*.8+.7*.7+9)*.2,std::sqrt(.8*.8+.7*.7+9)*.2,std::sqrt(.8*.8+9)*.2};const double fog=(w0*fogs[0]+w1*fogs[1]+w2*fogs[2])*.92,fc[]={.12,.16,.2};
+ for(unsigned ch=0;ch<3;ch++){const double native=curve(base[ch],s.quality!=0),changed=clamp(native+(curve(base[ch]+light[ch],s.quality!=0)-curve(base[ch],s.quality!=0))*coverage);out[ch]=texture[ch]*changed;if(s.fog)out[ch]=out[ch]*(1-fog)+fc[ch]*fog;out[ch]*=255;}
+ out[3]=alpha*am*255;return out;
+}
+int main(){
+ const EGLDisplay d=eglGetDisplay(EGL_DEFAULT_DISPLAY);EGLint em=0,en=0;check(eglInitialize(d,&em,&en),"EGL initialize");
+ const EGLint attr[]={EGL_SURFACE_TYPE,EGL_PBUFFER_BIT,EGL_RENDERABLE_TYPE,EGL_OPENGL_ES2_BIT,EGL_RED_SIZE,8,EGL_GREEN_SIZE,8,EGL_BLUE_SIZE,8,EGL_ALPHA_SIZE,8,EGL_NONE};EGLConfig config{};EGLint count=0;eglChooseConfig(d,attr,&config,1,&count);
+ const EGLint pb[]={EGL_WIDTH,64,EGL_HEIGHT,64,EGL_NONE},ca[]={EGL_CONTEXT_CLIENT_VERSION,2,EGL_NONE};EGLSurface surface=eglCreatePbufferSurface(d,config,pb);EGLContext context=eglCreateContext(d,config,EGL_NO_CONTEXT,ca);if(count!=1||surface==EGL_NO_SURFACE||context==EGL_NO_CONTEXT||!eglMakeCurrent(d,surface,surface,context))return 2;
+ const std::string version=reinterpret_cast<const char*>(glGetString(GL_VERSION)),renderer=reinterpret_cast<const char*>(glGetString(GL_RENDERER)),extensions=reinterpret_cast<const char*>(glGetString(GL_EXTENSIONS));
+ const bool derivatives=token(extensions,"GL_OES_standard_derivatives");GLint range[2]{},precision=0;glGetShaderPrecisionFormat(GL_FRAGMENT_SHADER,GL_HIGH_FLOAT,range,&precision);check(version.rfind("OpenGL ES 2.0 ",0)==0,"public actual ES2");check(derivatives,"actual OES derivatives");check(precision>=23,"fragment highp23");
+ GLint bits[4]{};glGetIntegerv(GL_RED_BITS,&bits[0]);glGetIntegerv(GL_GREEN_BITS,&bits[1]);glGetIntegerv(GL_BLUE_BITS,&bits[2]);glGetIntegerv(GL_ALPHA_BITS,&bits[3]);for(int b:bits)check(b==8,"RGBA8 framebuffer");
+ glViewport(0,0,64,64);for(GLenum cap:{GL_BLEND,GL_DITHER,GL_CULL_FACE,GL_DEPTH_TEST,GL_SCISSOR_TEST})glDisable(cap);glFrontFace(GL_CCW);
+ const float vertices[]={-.8f,-.7f,0,.2f,.25f,.3f,.8f,.5f,.5f, .8f,-.7f,0,.2f,.25f,.3f,.8f,.5f,.5f, 0,.8f,0,.2f,.25f,.3f,.8f,.5f,.5f};GLuint vbo=0,texture=0;glGenBuffers(1,&vbo);glBindBuffer(GL_ARRAY_BUFFER,vbo);glBufferData(GL_ARRAY_BUFFER,sizeof(vertices),vertices,GL_STATIC_DRAW);glGenTextures(1,&texture);glBindTexture(GL_TEXTURE_2D,texture);glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_NEAREST);glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_NEAREST);glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,GL_CLAMP_TO_EDGE);glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,GL_CLAMP_TO_EDGE);
+ unsigned profileCount=0,drawProfiles=0;std::vector<std::string> witnesses;
+ if(derivatives&&precision>=23)for(const auto& s:sources){
+  GLuint p[2]={program(s.nativeVertex,s.nativeFragment),program(s.candidateVertex,s.candidateFragment)};const auto before=meta(p[0],true);auto after=meta(p[1],true);for(const auto& entry:before){check(after.count(entry.first)&&after.at(entry.first)==entry.second,"native uniform metadata");after.erase(entry.first);}
+  Metadata expected={{"MaterialEmissive",{GL_FLOAT_VEC4,1}},{"MaterialDiffuse",{GL_FLOAT_VEC4,1}}};for(const char* suffix:{"","2","3"}){expected["DirLight"+std::string(suffix)+"Direction"]={GL_FLOAT_VEC3,1};expected["DirLight"+std::string(suffix)+"DiffuseColor"]={GL_FLOAT_VEC3,1};}check(after==expected,"exact eight added uniforms");check(meta(p[0],false)==meta(p[1],false),"native attribute metadata");++metadataChecks;++profileCount;
+  if(s.quality==0||s.quality==3){++drawProfiles;std::vector<Pixel> left,right,sunZero,sunBright;
+   for(const auto& c:cases){auto native=draw(p[0],vbo,texture,c),candidate=draw(p[1],vbo,texture,c);bool exactAlpha=true;for(size_t i=0;i<native.size();i++)exactAlpha&=native[i][3]==candidate[i][3];check(exactAlpha,"entire alpha image exact");const bool off=c.tag==0||c.zeroRGB||c.zeroAlpha;if(off){check(native==candidate,"disabled native RGBA byteexact");++offExact;}
+    for(const auto xy:std::array<std::array<int,2>,5>{{{24,24},{32,24},{39,24},{28,32},{34,37}}})for(unsigned which=0;which<2;which++){const auto expectedPixel=oracle(xy[0],xy[1],s,c,which==1);const auto& actual=(which?candidate:native)[xy[1]*64+xy[0]];for(unsigned ch=0;ch<4;ch++){const double error=std::abs(actual[ch]-expectedPixel[ch]);worst=std::max(worst,error);check(error<=(ch==3?1.1:3.),"independent analytic point pixel");++comparisons;}}
+    if(!std::strcmp(c.name,"point-left"))left=candidate;if(!std::strcmp(c.name,"point-right"))right=candidate;if(!std::strcmp(c.name,"sun-masked-zero"))sunZero=candidate;if(!std::strcmp(c.name,"sun-masked-bright"))sunBright=candidate;
+   }
+   check(left!=right,"point movement spatial witness");check(sunZero==sunBright,"masked Sun RGB exact");witnesses.push_back(std::string(s.flags)+"-q"+std::to_string(s.quality));
+  }
+  glDeleteProgram(p[0]);glDeleteProgram(p[1]);
+ }
+ check(profileCount==12&&metadataChecks==12,"all12 exact profiles");check(drawProfiles==6&&draws==84,"bounded six profile 84 draw matrix");check(glGetError()==GL_NO_ERROR,"final GL clean");glDeleteBuffers(1,&vbo);glDeleteTextures(1,&texture);
+ eglMakeCurrent(d,EGL_NO_SURFACE,EGL_NO_SURFACE,EGL_NO_CONTEXT);eglDestroyContext(d,context);eglDestroySurface(d,surface);eglTerminate(d);
+ std::cout<<"{\"schema\":\"rrp-OFF-point-v3-Android-ES2-fixture-v1\",\"passed\":"<<(failures.empty()?"true":"false")<<",\"checks\":"<<checks<<",\"sourceProfiles\":"<<profileCount<<",\"drawProfiles\":"<<drawProfiles<<",\"drawCalls\":"<<draws<<",\"analyticChannelComparisons\":"<<comparisons<<",\"maxChannelErrorByte\":"<<worst<<",\"disabledExactChecks\":"<<offExact<<",\"actualGLVersion\":\""<<esc(version)<<"\",\"renderer\":\""<<esc(renderer)<<"\",\"derivativesExtension\":"<<(derivatives?"true":"false")<<",\"fragmentHighpBits\":"<<precision<<",\"fragmentHighpRange\":["<<range[0]<<','<<range[1]<<"],\"RGBA\":["<<bits[0]<<','<<bits[1]<<','<<bits[2]<<','<<bits[3]<<"],\"ownedContextClosed\":true,\"actualGame\":false,\"physicalGPU\":false,\"nativeProducer\":false,\"failures\":[";
+ for(size_t i=0;i<failures.size();i++){if(i)std::cout<<',';std::cout<<'"'<<esc(failures[i])<<'"';}std::cout<<"]}\n";return failures.empty()?0:1;
+}
