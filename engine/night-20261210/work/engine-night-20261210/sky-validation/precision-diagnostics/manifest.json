@@ -1,0 +1,35 @@
+{
+  "schema": "rrp-owned-sky-normalization-intermediate-diagnostics-v1",
+  "diagnosticFragments": {
+    "rsqrt": {
+      "path": "precision-diagnostics\\rsqrt.fragment.glsl",
+      "bytes": 700,
+      "sha256": "def2ad896d4eec2167ff38ece7c94fc892af649fa4dbb87499c28774afe5cdb9"
+    },
+    "sqrt-division": {
+      "path": "precision-diagnostics\\sqrt-division.fragment.glsl",
+      "bytes": 693,
+      "sha256": "dc3da1e85164240b8ce7fbc169d5f2b8590449404dc841bb7328c1a34d22df00"
+    },
+    "newton-rsqrt": {
+      "path": "precision-diagnostics\\newton-rsqrt.fragment.glsl",
+      "bytes": 739,
+      "sha256": "8713051be7c896f37f75f39cc99ff1b6aad7b451d59018f2cfdb97ccae2828a2"
+    }
+  },
+  "generatorSHA256": "47ed6a35b1f06dc68e5910fff03674d3fb1715e25c9ff39ace15f895a68cbefd",
+  "controls": {
+    "x0": "encoded .5+128*(dot(normalizedRay,normalizedRay)-1)",
+    "x1": "encoded .5+128*(dot(normalizedSun,normalizedSun)-1)",
+    "x2": "encoded .5+.499*dot(normalizedRay,normalizedSun)"
+  },
+  "decode": "dot(rgbBytes/255,[1,1/255,1/65025]); inverse control encoding afterward",
+  "assumptions": [
+    "Finite nonzero controlled ray/sun vectors only. No fallback or runtime path.",
+    "Framebuffer RGBA8; no blending/dither/sRGB; alpha255 is constant.",
+    "RGB24 float packing limits precision; evaluate against float32/double reference and record actual residual before interpreting small errors."
+  ],
+  "actualGPUExecuted": false,
+  "actualGame": false,
+  "candidateShaderModified": false
+}

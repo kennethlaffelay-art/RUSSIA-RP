@@ -1,0 +1,64 @@
+OFF laboratory cone reference, version4
+
+Light.position and the surface position use the same world-coordinate space.
+Light.axis points FROM the source, not toward the source. RGB is raw accepted
+light color before distance/cone folding; do not attenuate native Generate RGB
+again. No additional native factor1.5 is introduced by this oracle.
+
+For source L, surface P, unit face normal N and radius R:
+  v=P-L, d2=dot(v,v), outward=v/sqrt(d2)
+  lambert=max(dot(N,-outward),0)
+  radial=(1-d2/(R*R))^2
+  cosine=dot(unitAxis,outward)
+  t=clamp((cosine-cosOuter)/(cosInner-cosOuter),0,1)
+  cone=t*t*(3-2*t)
+  result=max(rawRGB,0)*lambert*radial*(spotRole ? cone : 1)
+
+Inherited point-V3 guards are strict: R>1e-4, R<=4096, d2>1e-8, d2<R*R.
+Coincident and near-coincident fragments therefore return zero. World.w must
+be>1e-12; an invalid/zero normal disables all slots. A valid spot axis has
+1e-12<max(abs(axis))<=1e12, normalized with max-component scaling. Cone width
+must be>=1e-4, with -1<=cosOuter<cosInner<=1. Invalid FINITE spot geometry
+disables its slot. Point slots do not consume cone/axis values.
+
+The host input contract requires finite values and exact integer masks0..7.
+The pinned shader independently accepts a near-integer band abs(mask-round)<.001;
+this is not a guarantee that every noninteger input disables lighting. The CPU
+defensive_mask helper models that finite-input band. Nonfinite host values are
+rejected before upload; arbitrary NaN/Inf GLSL behavior is not promised.
+
+Dynamic/valid masks retain V3 W=-(1+dynamic+8*valid)/128, dynamic subset valid.
+Two selected point/spot lights with dynamic=valid=3 use -28/128, not -27/128.
+Spot mask0 is the point-V3 equation. Active mask0 is zero dynamic contribution.
+
+New fragment vec4s rrpH_Spot1/2/3(axisXYZ,cosOuter) and
+rrpH_Cone(cosInnerXYZ,spotMask) are LAB-ONLY explicit GLES uniforms. No native
+uniform IDs, Game hooks, shader cache ownership or production renderer exist
+in this reference. Original MaterialAmbient.w alpha is untouched.
+
+The optional compose_clamped helper covers only the q0 native clamp curve:
+delta=(clamp(rawBase+D)-clamp(rawBase))*clamp(textureAlpha*OutColorAlpha,0,1).
+It adds delta before existing texture multiplication, preserves alpha, and
+returns the exact original path for zero D or zero coverage. Existing shoulder
+curves, fog, AlphaModulate and blend state need the independent driver oracle.
+
+This is double-precision CPU math, not a GLSL/FMA/lowp/derivative/framebuffer
+simulator. f32()/rounded_light model input rounding only. At world coordinate
+10000 a 1e-4 displacement is lost in binary32; actual position precision must
+be checked separately. No physical scattering or universal no-flicker claim.
+
+Native kind1 is a different policy: the frozen Generate probe has object-center
+radial (1-d/R)^2 and linear angular max(2*(dot(outward,axis)-.5),0), with owner
+pointer bypass. V4 deliberately uses per-fragment radial and smoothstep cones.
+No native inner/outer angle fields have been proven. Do not label V4 a native
+preservation or infer world-axis/lifetime/queue transport from the LAB inputs.
+
+Run test_spot_reference.py for named edge cases, solid-angle integral,
+12000 seeded energy/rotation cases and a CPU temporal bound. The asymmetric
+two-headlight witness uses explicit LAB angles9/18degrees. An earlier broad
+cone fixture failed its centroid-separation assumption; only the test scene
+was corrected. No shader/formula change was made to obtain the witness.
+
+compare_rgba8.py compares bounded raw RGBA8 bytes. Caller must independently
+prove color encoding, orientation and execution provenance; a comparison
+alone does not demonstrate a GPU, Game frame, Android client or physical phone.

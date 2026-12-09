@@ -1,0 +1,39 @@
+{
+  "schema": "rrp-spot-v4-Android-independent-readonly-review-v1",
+  "status": "passed-readonly-source-receipt-and-CPU-recomputation",
+  "checks": 227,
+  "sourceBinding": {
+    "work/engine-lighting-lab-20261209/reference/review_android.py": "3e511272ee273c7161cc9fe3ac2ff083bef1af3ddeb209c78c38325ebd7d9226",
+    "work/engine-lighting-lab-20261209/reference/spot_reference.py": "77da00a6d57c575b63a8b32c2bfb47e0410d143d9fa79a628951544fe7667b5a",
+    "work/engine-lighting-lab-20261209/reference/compare_rgba8.py": "8a911cbb4989b6f383f4e6243128485054b897b233880349df1d6c9b2e18719e",
+    "work/engine-lighting-lab-20261209/reference/reference-stress-report.json": "39102ecb2a000d6f0cc5bae211763cb5249a1988f02ba981be9c4cac937cb843",
+    "work/engine-lighting-lab-20261209/android/fixture_body.inc": "81363389348a7425174e8fa17c8307c858a940bb3dabd78b107a2e84415f6e73",
+    "work/engine-lighting-lab-20261209/android/source-receipt.json": "a0e271a9702f2b672681684294604345ac2380ddf6d7c62873919d9cc5863b45",
+    "work/engine-lighting-lab-20261209/android/build-report.json": "6c27a9b38a157374d41bba98ec4dbb72bfeabf490971b970582265d64af4d078",
+    "work/engine-lighting-lab-20261209/android/result-76bcfad3/execution-receipt.json": "28e340a07041896f0eb087958d802e634ffe528acce9d656bc70d01544e97fd6",
+    "work/engine-lighting-lab-20261209/android/result-76bcfad3/report.json": "ca862ed0907a66885a71f8153d56d5cbbc4350a2b65d8dbea098fe0800ba19c9",
+    "work/engine-lighting-lab-20261209/spot-prototype-v4-manifest.json": "d8ec37f02a949d9e4679834c720b6c91b6d17fdc445094e986f4341b1200afc8"
+  },
+  "finiteCPUComparisons": 345,
+  "maximumDoubleOracleRGBDifference": 3.885780586188048e-16,
+  "zeroContributionSamples": 65,
+  "observedParentExecution": {
+    "driver": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+    "checks": 9189,
+    "draws": 414,
+    "maximumByteError": 0.509448,
+    "rerunByReviewer": false
+  },
+  "findings": [],
+  "actualGame": false,
+  "nativeUniformTransport": false,
+  "GLExecutedByReviewer": false,
+  "AndroidExecutedByReviewer": false,
+  "productionModified": false,
+  "limits": [
+    "Source/receipt pin review and 345 finite independent CPU channel comparisons; Android/GL execution was performed by parent, not rerun by reviewer.",
+    "The recomputation validates cone/radial contribution algebra on fixture sample coordinates; it is not a second whole-image readback, bit-exact GPU arithmetic proof, arbitrary-input proof or native producer/lifetime/queue/installed-client proof.",
+    "Actual draw coverage is q0/q3 of three families; q1/q2 are compile/metadata checked. Reported pixel tolerances are limited to the explicit triangle/texture/alpha/fog fixtures and SwiftShader GLES2.",
+    "Four spotlight vec4 uniforms are LAB-only; no new native fixed uniform IDs or production hooks were introduced. Near-integer mask band and strict host contract differ explicitly."
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schema": "rrp-spot-v4-independent-CPU-reference-stress-v1",
+  "status": "passed-CPU-only",
+  "checks": [
+    "onaxis spot equals point exactly",
+    "axis points away disables",
+    "outer-edge",
+    "inner-edge",
+    "cos-midpoint",
+    "outside-cone",
+    "inside-core",
+    "invalid-axis slotzero (0.0, 0.0, 0.0)",
+    "invalid-axis slotzero (0.0, 0.0, 1e-12)",
+    "invalid-axis slotzero (0.0, 0.0, 1000000000001.0)",
+    "rescaled valid axis invariant (0.0, 0.0, 1.1e-12)",
+    "rescaled valid axis invariant (0.0, 0.0, 1000000000000.0)",
+    "invalid finite cone slotzero (0.8, 0.8)",
+    "invalid finite cone slotzero (0.79, 0.8)",
+    "invalid finite cone slotzero (0.80001, 0.8)",
+    "invalid finite cone slotzero (1.1, 0.8)",
+    "invalid finite cone slotzero (0.9, -1.1)",
+    "radial guard zero (0.0001, (0.0, 0.0, 5e-05))",
+    "radial guard zero (4096.0001, (0.0, 0.0, 10.0))",
+    "radial guard zero (20.0, (0.0, 0.0, 0.0))",
+    "radial guard zero (20.0, (0.0, 0.0, 0.0001))",
+    "radial guard zero (20.0, (0.0, 0.0, 20.0))",
+    "radial guard zero (20.0, (0.0, 0.0, 21.0))",
+    "large finite world radius yields positive",
+    "invalid spot disables only its source",
+    "defensive malformed mask allzero 0.5",
+    "defensive malformed mask allzero 8.0",
+    "defensive malformed mask allzero -1.0",
+    "defensive malformed mask allzero 1.5",
+    "near-integer defensive band is explicitly not strict host",
+    "host rejects near-integer mask",
+    "host nonfinite rejection radiusnan",
+    "host nonfinite rejection innernan",
+    "host nonfinite rejection outernan",
+    "host nonfinite rejection axisnan",
+    "host nonfinite rejection positionnan",
+    "host nonfinite rejection rgbnan",
+    "host nonfinite rejection radiusinf",
+    "host nonfinite rejection innerinf",
+    "host nonfinite rejection outerinf",
+    "host nonfinite rejection axisinf",
+    "host nonfinite rejection positioninf",
+    "host nonfinite rejection rgbinf",
+    "host nonfinite rejection radius-inf",
+    "host nonfinite rejection inner-inf",
+    "host nonfinite rejection outer-inf",
+    "host nonfinite rejection axis-inf",
+    "host nonfinite rejection position-inf",
+    "host nonfinite rejection rgb-inf",
+    "asymmetric headlights add perfragment independent lobes",
+    "asymmetric headlight spatial centroids differ",
+    "all dynamic off exactly zero",
+    "solid-angle cubic integral (0.95, 0.8)",
+    "solid-angle cubic integral (0.9999, 0.9997)",
+    "solid-angle cubic integral (0.2, -0.8)",
+    "12000 random finite energy and rotation cases",
+    "CPU temporal Lipschitz bound",
+    "zero dynamic exact native result",
+    "alpha preserved 0.0",
+    "alpha preserved 0.2",
+    "alpha preserved 1.0",
+    "zero coverage adds no RGB in straight or premultiplied downstream blend",
+    "large-coordinate binary32 precision limitation recorded"
+  ],
+  "namedCheckCount": 63,
+  "fixtureCases": 29,
+  "randomPropertyCases": 12000,
+  "worstRotationRGBError": 0.0,
+  "solidAngleIntegrals": [
+    {
+      "inner": 0.95,
+      "outer": 0.8,
+      "numerical": 0.7853981633974477,
+      "closedForm": 0.7853981633974483
+    },
+    {
+      "inner": 0.9999,
+      "outer": 0.9997,
+      "numerical": 0.0012566370614357988,
+      "closedForm": 0.001256637061435779
+    },
+    {
+      "inner": 0.2,
+      "outer": -0.8,
+      "numerical": 8.168140899333459,
+      "closedForm": 8.168140899333462
+    }
+  ],
+  "asymmetricHeadlightSpatialCentroidsX": [
+    -0.09506683305154541,
+    -1.1106594743569664
+  ],
+  "temporalSequence": {
+    "frames": 101,
+    "observedMaximumRedDelta": 0.0,
+    "analyticLipschitzCeiling": 0.01642800000000001
+  },
+  "binary32LargeCoordinateWitness": {
+    "base": 10000.0,
+    "idealDelta": 0.0001,
+    "roundedDelta": 0.0
+  },
+  "sourceBinding": {
+    "referenceSHA256": "77da00a6d57c575b63a8b32c2bfb47e0410d143d9fa79a628951544fe7667b5a",
+    "testSHA256": "20451e4814024f5b6219b0ca8a7bbfa60c2b3bf6a88e6675aa8aa62c1be07222",
+    "rootV4manifestSHA256": "d8ec37f02a949d9e4679834c720b6c91b6d17fdc445094e986f4341b1200afc8"
+  },
+  "artifactBinding": {
+    "oracleCasesSHA256": "85ca5a90291e75f276ce2f8b1813d077200c49423a5e44967129d377d56f3d42"
+  },
+  "GPUExecuted": false,
+  "actualGame": false,
+  "physicalPhone": false,
+  "nativeUniformTransport": false,
+  "productionModified": false,
+  "limits": [
+    "Independent double-math reference and optional input-rounding helper, not a bitexact GLSL/FMA/lowp/derivative/framebuffer simulator. GPU accuracy and temporal image stability require separate actual driver observations.",
+    "Numeric random cases and analytic integral/energy/temporal bounds validate this reference, not an installed renderer or native point/spot selection.",
+    "Only the native-clamp color curve composition helper is supplied; existing other native curves, alpha modulation, fog, textures and framebuffer state remain the separate shader/GPU oracle scope."
+  ]
+}

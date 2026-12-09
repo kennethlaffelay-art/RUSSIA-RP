@@ -1,0 +1,308 @@
+{
+  "schema": "rrp-skinned-linear-normal-counterexample-v1",
+  "createdUTC": "2026-12-09T21:50:21.788705+00:00",
+  "status": "passed-scoped-counterexample",
+  "sourceBinding": {
+    "work/engine-perf-20261209/normal_math/normal_adapter.cpp": "8b584986be89736dc01aaaeb6cff9bb87cfa526ae798a09d15dc859ddbe2a1a4",
+    "work/engine-perf-20261209/lighting/skin_transform.cpp": "103507640f2065f415fd9d054bf060b3cf2f86ff400b06a206d6c8b9b9d5119f",
+    "work/engine-perf-20261209/lighting/skinned-multi/skinned_multi_transform.cpp": "f7631e5f7bbb9fb094e92895c0dac69f6e6eda09270b8d91db2162fc5d705c07",
+    "work/engine-perf-20261209/lighting/known_skin_profiles.h": "19007578680f256431c4237bf624fccec7fdaa27e98a3e7303aa8b38111c4e67",
+    "work/engine-night-20261210/source-audit/prove_skin_normal.py": "dc938f4cb86c6494a82feb4a774a32e091b5c0d3f90b9f1f9d903a3a0d1a232a"
+  },
+  "namedCases": [
+    {
+      "name": "bone-nonuniform",
+      "objectPositionMatrix": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bonePositionMatrix": [
+        [
+          2.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "inputNormal": [
+        0.5773502691896258,
+        0.5773502691896258,
+        0.5773502691896258
+      ],
+      "inputTangent": [
+        0.7071067811865475,
+        -0.7071067811865475,
+        0.0
+      ],
+      "legacyNormal": [
+        0.8728715609439696,
+        0.2182178902359924,
+        0.4364357804719848
+      ],
+      "fullNormal": [
+        0.2182178902359924,
+        0.8728715609439696,
+        0.4364357804719848
+      ],
+      "worldTangent": [
+        0.9701425001453319,
+        -0.24253562503633297,
+        0.0
+      ],
+      "legacyPerpendicularResidual": 0.7938841860374448,
+      "fullPerpendicularResidual": 0.0,
+      "normalAngleDegrees": 55.15009542095351
+    },
+    {
+      "name": "bone-shear",
+      "objectPositionMatrix": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bonePositionMatrix": [
+        [
+          1.0,
+          0.6,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.3
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "inputNormal": [
+        0.5773502691896258,
+        0.5773502691896258,
+        0.5773502691896258
+      ],
+      "inputTangent": [
+        0.7071067811865475,
+        -0.7071067811865475,
+        0.0
+      ],
+      "legacyNormal": [
+        0.6982972487551756,
+        0.5673665146135802,
+        0.4364357804719848
+      ],
+      "fullNormal": [
+        0.7189966356788133,
+        0.2875986542715253,
+        0.6327170393973558
+      ],
+      "worldTangent": [
+        0.3713906763541037,
+        -0.9284766908852593,
+        0.0
+      ],
+      "legacyPerpendicularResidual": 0.2674454964961256,
+      "fullPerpendicularResidual": 0.0,
+      "normalAngleDegrees": 19.714097707789637
+    },
+    {
+      "name": "both-object-and-bone",
+      "objectPositionMatrix": [
+        [
+          1.1,
+          0.2,
+          0.0
+        ],
+        [
+          0.0,
+          0.8,
+          0.1
+        ],
+        [
+          0.0,
+          0.0,
+          1.3
+        ]
+      ],
+      "bonePositionMatrix": [
+        [
+          1.4,
+          0.4,
+          0.0
+        ],
+        [
+          0.0,
+          0.7,
+          0.2
+        ],
+        [
+          0.0,
+          0.0,
+          1.1
+        ]
+      ],
+      "inputNormal": [
+        0.5773502691896258,
+        0.5773502691896258,
+        0.5773502691896258
+      ],
+      "inputTangent": [
+        0.7071067811865475,
+        -0.7071067811865475,
+        0.0
+      ],
+      "legacyNormal": [
+        0.837672356200451,
+        0.3664816558376974,
+        0.40496446707340183
+      ],
+      "fullNormal": [
+        0.47325918002803746,
+        0.8113014514766356,
+        0.3432429217785766
+      ],
+      "worldTangent": [
+        0.8637789008984336,
+        -0.5038710255240861,
+        0.0
+      ],
+      "legacyPerpendicularResidual": 0.5389042193891209,
+      "fullPerpendicularResidual": 1.6653345369377348e-16,
+      "normalAngleDegrees": 33.616233220951656
+    },
+    {
+      "name": "orthogonal-bone",
+      "objectPositionMatrix": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bonePositionMatrix": [
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "inputNormal": [
+        0.5773502691896258,
+        0.5773502691896258,
+        0.5773502691896258
+      ],
+      "inputTangent": [
+        0.7071067811865475,
+        -0.7071067811865475,
+        0.0
+      ],
+      "legacyNormal": [
+        -0.5773502691896258,
+        0.5773502691896258,
+        0.5773502691896258
+      ],
+      "fullNormal": [
+        -0.5773502691896258,
+        0.5773502691896258,
+        0.5773502691896258
+      ],
+      "worldTangent": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0.0
+      ],
+      "legacyPerpendicularResidual": 0.0,
+      "fullPerpendicularResidual": 0.0,
+      "normalAngleDegrees": 0.0
+    }
+  ],
+  "randomTrials": 5000,
+  "maxLegacyTangentResidual": 0.9998943148465818,
+  "maxNormalAngleDegrees": 118.92062925781948,
+  "worst": {
+    "index": 2178,
+    "legacyNormal": [
+      0.18017244038717664,
+      0.23497518455340638,
+      0.9551568218722106
+    ],
+    "fullNormal": [
+      0.0927602817598381,
+      -0.9678147163421436,
+      0.23394487589902868
+    ],
+    "worldTangent": [
+      -0.18583415072043838,
+      -0.24765737632032064,
+      -0.9508582924811396
+    ],
+    "legacyPerpendicularResidual": 0.9998943148465818,
+    "fullPerpendicularResidual": 2.7755575615628914e-17,
+    "normalAngleDegrees": 89.2692040928969
+  },
+  "runtimeChanged": false,
+  "GLExecuted": false,
+  "actualGame": false,
+  "scope": "Constant-weight affine bone deformation. Captured position is ObjMatrix*(rowPosition*Btl); present adapter corrects Obj only. Full inverse transpose is an analytic proposed reference.",
+  "limits": [
+    "No real animation pose/skin frame or frequency of nonuniform bone transforms is observed.",
+    "Spatially varying skin weights introduce derivative terms not solved by inverse transpose of one local blended matrix.",
+    "Singular/near-singular bone matrices require explicit conservative legacy fallback before production use.",
+    "CPU algebra alone does not qualify shader code, driver precision, performance or live integration."
+  ]
+}

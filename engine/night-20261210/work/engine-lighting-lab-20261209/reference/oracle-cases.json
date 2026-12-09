@@ -1,0 +1,1779 @@
+{
+  "schema": "rrp-spot-v4-independent-CPU-cases-v1",
+  "sourceDomain": "Finite LAB inputs; no native uniform IDs or hook",
+  "cases": [
+    {
+      "name": "point-axis",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 0,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.84375,
+        0.50625,
+        0.16874999999999998
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "point",
+          "distance2": 100.0,
+          "radial": 0.5625,
+          "lambert": 1.0,
+          "cone": 1.0,
+          "rgb": [
+            0.84375,
+            0.50625,
+            0.16874999999999998
+          ]
+        }
+      ]
+    },
+    {
+      "name": "spot-axis",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.84375,
+        0.50625,
+        0.16874999999999998
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "spot",
+          "distance2": 100.0,
+          "radial": 0.5625,
+          "lambert": 1.0,
+          "cone": 1.0,
+          "rgb": [
+            0.84375,
+            0.50625,
+            0.16874999999999998
+          ]
+        }
+      ]
+    },
+    {
+      "name": "spot-axis-away",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "spot",
+          "distance2": 100.0,
+          "radial": 0.5625,
+          "lambert": 1.0,
+          "cone": 0.0,
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "outer-edge",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        5.999999999999998,
+        0.0,
+        8.0
+      ],
+      "normal": [
+        -0.5999999999999999,
+        -0.0,
+        -0.8
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        1.3866695599588117e-30,
+        8.32001735975287e-31,
+        2.773339119917623e-31
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "spot",
+          "distance2": 99.99999999999997,
+          "radial": 0.5625000000000002,
+          "lambert": 1.0000000000000002,
+          "cone": 1.6434602192104424e-30,
+          "rgb": [
+            1.3866695599588117e-30,
+            8.32001735975287e-31,
+            2.773339119917623e-31
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inner-edge",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        3.1224989991991996,
+        0.0,
+        9.5
+      ],
+      "normal": [
+        -0.31224989991991997,
+        -0.0,
+        -0.95
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.84375,
+        0.50625,
+        0.16874999999999998
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "spot",
+          "distance2": 100.0,
+          "radial": 0.5625,
+          "lambert": 1.0,
+          "cone": 1.0,
+          "rgb": [
+            0.84375,
+            0.50625,
+            0.16874999999999998
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cos-midpoint",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        4.841229182759271,
+        0.0,
+        8.75
+      ],
+      "normal": [
+        -0.4841229182759271,
+        -0.0,
+        -0.875
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.421875,
+        0.253125,
+        0.08437499999999999
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "spot",
+          "distance2": 100.0,
+          "radial": 0.5625,
+          "lambert": 1.0,
+          "cone": 0.5,
+          "rgb": [
+            0.421875,
+            0.253125,
+            0.08437499999999999
+          ]
+        }
+      ]
+    },
+    {
+      "name": "outside-cone",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        7.1414284285428495,
+        0.0,
+        7.0
+      ],
+      "normal": [
+        -0.714142842854285,
+        -0.0,
+        -0.7
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "spot",
+          "distance2": 100.0,
+          "radial": 0.5625,
+          "lambert": 1.0,
+          "cone": 0.0,
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inside-core",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        1.4106735979665894,
+        0.0,
+        9.9
+      ],
+      "normal": [
+        -0.14106735979665894,
+        -0.0,
+        -0.99
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.84375,
+        0.50625,
+        0.16874999999999998
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "spot",
+          "distance2": 100.00000000000001,
+          "radial": 0.5625,
+          "lambert": 1.0,
+          "cone": 1.0,
+          "rgb": [
+            0.84375,
+            0.50625,
+            0.16874999999999998
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invalid-axis-(0.0, 0.0, 0.0)",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "axis-disabled",
+          "distance2": 100.0,
+          "radial": 0.5625,
+          "lambert": 1.0,
+          "cone": 0.0,
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invalid-axis-(0.0, 0.0, 1e-12)",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1e-12
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "axis-disabled",
+          "distance2": 100.0,
+          "radial": 0.5625,
+          "lambert": 1.0,
+          "cone": 0.0,
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invalid-axis-(0.0, 0.0, 1000000000001.0)",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1000000000001.0
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "axis-disabled",
+          "distance2": 100.0,
+          "radial": 0.5625,
+          "lambert": 1.0,
+          "cone": 0.0,
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "scaled-axis-(0.0, 0.0, 1.1e-12)",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.1e-12
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.84375,
+        0.50625,
+        0.16874999999999998
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "spot",
+          "distance2": 100.0,
+          "radial": 0.5625,
+          "lambert": 1.0,
+          "cone": 1.0,
+          "rgb": [
+            0.84375,
+            0.50625,
+            0.16874999999999998
+          ]
+        }
+      ]
+    },
+    {
+      "name": "scaled-axis-(0.0, 0.0, 1000000000000.0)",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1000000000000.0
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.84375,
+        0.50625,
+        0.16874999999999998
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "spot",
+          "distance2": 100.0,
+          "radial": 0.5625,
+          "lambert": 1.0,
+          "cone": 1.0,
+          "rgb": [
+            0.84375,
+            0.50625,
+            0.16874999999999998
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invalid-cone-(0.8, 0.8)",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 0.8,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "cone-disabled",
+          "distance2": 100.0,
+          "radial": 0.5625,
+          "lambert": 1.0,
+          "cone": 0.0,
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invalid-cone-(0.79, 0.8)",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 0.79,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "cone-disabled",
+          "distance2": 100.0,
+          "radial": 0.5625,
+          "lambert": 1.0,
+          "cone": 0.0,
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invalid-cone-(0.80001, 0.8)",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 0.80001,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "cone-disabled",
+          "distance2": 100.0,
+          "radial": 0.5625,
+          "lambert": 1.0,
+          "cone": 0.0,
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invalid-cone-(1.1, 0.8)",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 1.1,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "cone-disabled",
+          "distance2": 100.0,
+          "radial": 0.5625,
+          "lambert": 1.0,
+          "cone": 0.0,
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invalid-cone-(0.9, -1.1)",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 0.9,
+          "outer": -1.1
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "cone-disabled",
+          "distance2": 100.0,
+          "radial": 0.5625,
+          "lambert": 1.0,
+          "cone": 0.0,
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "radial-guard-(0.0001, (0.0, 0.0, 5e-05))",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 0.0001,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        5e-05
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "radius-or-distance-disabled",
+          "distance2": 2.5e-09,
+          "radial": 0.0,
+          "lambert": 0.0,
+          "cone": 0.0,
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "radial-guard-(4096.0001, (0.0, 0.0, 10.0))",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 4096.0001,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "radius-or-distance-disabled",
+          "distance2": 100.0,
+          "radial": 0.0,
+          "lambert": 0.0,
+          "cone": 0.0,
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "radial-guard-(20.0, (0.0, 0.0, 0.0))",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "radius-or-distance-disabled",
+          "distance2": 0.0,
+          "radial": 0.0,
+          "lambert": 0.0,
+          "cone": 0.0,
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "radial-guard-(20.0, (0.0, 0.0, 0.0001))",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        0.0001
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "radius-or-distance-disabled",
+          "distance2": 1e-08,
+          "radial": 0.0,
+          "lambert": 0.0,
+          "cone": 0.0,
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "radial-guard-(20.0, (0.0, 0.0, 20.0))",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        20.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "radius-or-distance-disabled",
+          "distance2": 400.0,
+          "radial": 0.0,
+          "lambert": 0.0,
+          "cone": 0.0,
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "radial-guard-(20.0, (0.0, 0.0, 21.0))",
+      "lights": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        21.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "radius-or-distance-disabled",
+          "distance2": 441.0,
+          "radial": 0.0,
+          "lambert": 0.0,
+          "cone": 0.0,
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "max-radius-large-coordinates",
+      "lights": [
+        {
+          "position": [
+            10000.0,
+            -20000.0,
+            3000.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 4096.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inner": 0.95,
+          "outer": 0.8
+        }
+      ],
+      "point": [
+        10000.0,
+        -20000.0,
+        4000.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 1,
+      "activeMask": 1,
+      "wireW": -0.078125,
+      "expectedRadianceRGB": [
+        1.3265151361920289,
+        0.7959090817152173,
+        0.26530302723840576
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "spot",
+          "distance2": 1000000.0,
+          "radial": 0.8843434241280193,
+          "lambert": 1.0,
+          "cone": 1.0,
+          "rgb": [
+            1.3265151361920289,
+            0.7959090817152173,
+            0.26530302723840576
+          ]
+        }
+      ]
+    },
+    {
+      "name": "point-plus-spot-distinct-roles",
+      "lights": [
+        {
+          "position": [
+            -0.7,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.05,
+            0.0,
+            1.0
+          ],
+          "inner": 0.9876883405951378,
+          "outer": 0.9510565162951535
+        },
+        {
+          "position": [
+            0.7,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            0.2,
+            0.8,
+            1.2
+          ],
+          "radius": 20.0,
+          "axis": [
+            -0.15,
+            0.03,
+            1.0
+          ],
+          "inner": 0.9876883405951378,
+          "outer": 0.9510565162951535
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 2,
+      "activeMask": 3,
+      "wireW": -0.21875,
+      "expectedRadianceRGB": [
+        0.9508021823408445,
+        0.9508021823408446,
+        0.838943102065451
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "point",
+          "distance2": 100.49,
+          "radial": 0.560664000625,
+          "lambert": 0.9975589671416267,
+          "cone": 1.0,
+          "rgb": [
+            0.838943102065451,
+            0.5033658612392706,
+            0.1677886204130902
+          ]
+        },
+        {
+          "reason": "spot",
+          "distance2": 100.49,
+          "radial": 0.560664000625,
+          "lambert": 0.9975589671416267,
+          "cone": 1.0,
+          "rgb": [
+            0.11185908027539349,
+            0.44743632110157394,
+            0.6711544816523608
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invalid-second-spot-keeps-first-point",
+      "lights": [
+        {
+          "position": [
+            -0.7,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.05,
+            0.0,
+            1.0
+          ],
+          "inner": 0.9876883405951378,
+          "outer": 0.9510565162951535
+        },
+        {
+          "position": [
+            0.7,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            0.2,
+            0.8,
+            1.2
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "inner": 0.9876883405951378,
+          "outer": 0.9510565162951535
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 2,
+      "activeMask": 3,
+      "wireW": -0.21875,
+      "expectedRadianceRGB": [
+        0.838943102065451,
+        0.5033658612392706,
+        0.1677886204130902
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "point",
+          "distance2": 100.49,
+          "radial": 0.560664000625,
+          "lambert": 0.9975589671416267,
+          "cone": 1.0,
+          "rgb": [
+            0.838943102065451,
+            0.5033658612392706,
+            0.1677886204130902
+          ]
+        },
+        {
+          "reason": "axis-disabled",
+          "distance2": 100.49,
+          "radial": 0.560664000625,
+          "lambert": 0.9975589671416267,
+          "cone": 0.0,
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "two-asymmetric-spot-headlights",
+      "lights": [
+        {
+          "position": [
+            -0.7,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.05,
+            0.0,
+            1.0
+          ],
+          "inner": 0.9876883405951378,
+          "outer": 0.9510565162951535
+        },
+        {
+          "position": [
+            0.7,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            0.2,
+            0.8,
+            1.2
+          ],
+          "radius": 20.0,
+          "axis": [
+            -0.15,
+            0.03,
+            1.0
+          ],
+          "inner": 0.9876883405951378,
+          "outer": 0.9510565162951535
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 3,
+      "activeMask": 3,
+      "wireW": -0.21875,
+      "expectedRadianceRGB": [
+        0.9508021823408445,
+        0.9508021823408446,
+        0.838943102065451
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "spot",
+          "distance2": 100.49,
+          "radial": 0.560664000625,
+          "lambert": 0.9975589671416267,
+          "cone": 1.0,
+          "rgb": [
+            0.838943102065451,
+            0.5033658612392706,
+            0.1677886204130902
+          ]
+        },
+        {
+          "reason": "spot",
+          "distance2": 100.49,
+          "radial": 0.560664000625,
+          "lambert": 0.9975589671416267,
+          "cone": 1.0,
+          "rgb": [
+            0.11185908027539349,
+            0.44743632110157394,
+            0.6711544816523608
+          ]
+        }
+      ]
+    },
+    {
+      "name": "active-mask-zero",
+      "lights": [
+        {
+          "position": [
+            -0.7,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            1.5,
+            0.9,
+            0.3
+          ],
+          "radius": 20.0,
+          "axis": [
+            0.05,
+            0.0,
+            1.0
+          ],
+          "inner": 0.9876883405951378,
+          "outer": 0.9510565162951535
+        },
+        {
+          "position": [
+            0.7,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            0.2,
+            0.8,
+            1.2
+          ],
+          "radius": 20.0,
+          "axis": [
+            -0.15,
+            0.03,
+            1.0
+          ],
+          "inner": 0.9876883405951378,
+          "outer": 0.9510565162951535
+        }
+      ],
+      "point": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spotMask": 3,
+      "activeMask": 0,
+      "wireW": -0.0078125,
+      "expectedRadianceRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slotDiagnostics": [
+        {
+          "reason": "global-disabled",
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "reason": "global-disabled",
+          "rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+"""Read-only aggregation of explicit host GPU observations and source contracts."""
+from pathlib import Path
+from datetime import datetime,timezone
+import hashlib,json
+R=Path(__file__).resolve().parent;W=R.parents[2]
+def sha(b):return hashlib.sha256(b).hexdigest()
+def binding(p):b=p.read_bytes();return {'path':p.relative_to(W).as_posix(),'bytes':len(b),'sha256':sha(b)}
+def main():
+ root=W/'work/engine-night-20261210/sky';old=W/'work/engine-sky-lab-20261209';manifest=root/'sky-cloud-shader-manifest-v3.json';assert sha(manifest.read_bytes())=='665d6f15e69d9da0c49fd977eff4fe2d5b7e2ad2776a9d4edc534e81555df9f0';m=json.loads(manifest.read_bytes());v3=(W/m['shaders']['sky-atmosphere-v3.fragment.glsl']['path']).read_bytes();v2=(old/'shaders/sky-atmosphere-v2.fragment.glsl').read_bytes();s=v3.decode();added='if(scale>1.e-12){ray=SkyRay/scale;ray/=sqrt(dot(ray,ray));}elevation=clamp(ray.z,0.,1.);\n '
+ assert s.count(added)==1;s=s.replace(added,'');assert s.count('sun/=sqrt(dot(sun,sun));')==1;s=s.replace('sun/=sqrt(dot(sun,sun));','sun*=inversesqrt(dot(sun,sun));');assert s.encode()==v2
+ receipts=[];pins={}
+ expected=[('v2/host-gpu-report.json','05bb2279dc2d43beaf7a569d495583215dbbd947c3ca448e9142ba7d56db3fc4'),('v3/host-gpu-report.json','989f9ce7fb33f650ae98c15a14eea117e2cd6870fa2b7e4fb71e96853b309e7b'),('sun-edge-stress/host-stress-report.json','867f382cc60e86babf2913ad14c05ed98c8dbc05eb3707427fadac2e17ed720d'),('precision-diagnostics/host-report.json','8a650b8d32ea369c886579497196992291b751a504e4038b70ff6995a1e5406a')]
+ for name,digest in expected:
+  p=R/name;raw=p.read_bytes();assert sha(raw)==digest;d=json.loads(raw);assert d.get('passed',True)and d['ownedContextClosed'];receipts.append(binding(p))
+  for key,val in d.get('sources',d.get('sourceBinding',{})).items():assert sha((W/key).read_bytes())==val;pins[key]=val
+  if 'oracleSourceSHA256'in d:
+   validator=R/('verify_host.py'if d['variant']=='v2'else'verify_host_v3.py');assert sha(validator.read_bytes())==d['oracleSourceSHA256'];pins[validator.relative_to(W).as_posix()]=d['oracleSourceSHA256']
+  for row in d.get('previews',[]):assert sha((W/row['path']).read_bytes())==row['sha256'];pins[row['path']]=row['sha256']
+  for variant in d.get('results',[]):
+   if isinstance(variant,dict)and 'results'in variant:assert all(c['alpha255Exact']for c in variant['results'])
+ for p in(root/'prepare_v3.py',R/'verify_host.py',R/'verify_host_v3.py',R/'prepare_v3_validator.py',R/'validator-v3-derivation.json',R/'stress_sun_edges.py',R/'prepare_precision_diagnostics.py',R/'run_precision_host.py',manifest):pins[p.relative_to(W).as_posix()]=sha(p.read_bytes())
+ failure=old/'android/diagnostic-v2/result-9db182c3/execution-receipt.json';fr=json.loads(failure.read_bytes());assert fr['passed']is False;assert fr['actualGame']is False
+ report={'schema':'rrp-independent-night-sky-cloud-host-qualification-v1','createdUTC':datetime.now(timezone.utc).isoformat(),'status':'passed-scoped-host-ANGLE-only','sourceBinding':pins,'evidence':receipts,'sourceContract':{'V3ReversesExactlyToV2':True,'changesOnly':['Post-zero-gate ray normalization through sqrt division.','Sun normalization through sqrt division.'],'oldBaselineVertexCloudSourcesUnchanged':True,'newNativeUniformIDs':0,'newNativeQueueOpcodes':0},'actualV2AndroidFailurePreserved':binding(failure),'hostScope':{'fixedCasesPerRevision':{'sky':12,'cloud':14},'scalarComparisonsEach':851968,'revisions':['v2','v3'],'fixedMaxSkyByte':.5071929200333614,'fixedMaxCloudByte':1.705402229881372,'angularStressCasesEach':198,'angularStressDraws':396,'angularStressWorstByte':1.9044508824910622,'unchangedToleranceByte':2.5,'intermediateObservationDraws':27},'visualInspection':{'observed':['v2/day-own-baseline.png','v2/day-atmosphere.png','v2/cloudmasked-straight-control.png','v2/cloudmasked-premult-filter.png'],'method':'Local image viewer;64x64 actual GPU PNGs, no retouch.','finding':'Sky gradient/sun and cloud edge results correspond to controlled test scene; no Game screenshot or native role claim.'},'actualGame':False,'nativeGameSkyComparison':False,'AndroidV3Qualified':False,'physicalPhone':False,'runtimeEnabled':False,'limits':['Host V2 and V3 pass the exact same fixed cases; host success does not negate the separately recorded Android SwiftShader V2 failure.','V3 is NOT qualified on Android or a physical phone by this report.','Synthetic palette/control values and static authored cloud top pixels only; no current Game weather/time or live sky program/queue ownership.','Narrow-edge stress covers the explicit198case finite set per revision; it is not a universal GLSL transcendental precision guarantee.','RGB24 intermediate diagnostics characterize the current host path only; they do not prove an inverse-square-root cause for the Android failure.']}
+ p=R/'host-independent-qualification.json';assert not p.exists();p.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({'status':report['status'],'sourcePins':len(pins),'qualificationSHA256':sha(p.read_bytes())}))
+if __name__=='__main__':main()

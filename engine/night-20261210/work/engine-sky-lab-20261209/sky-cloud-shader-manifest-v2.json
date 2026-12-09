@@ -1,0 +1,50 @@
+{
+  "schema": "rrp-owned-sky-cloud-shader-proposal-v2",
+  "runtimeEnabled": false,
+  "actualGame": false,
+  "shaders": {
+    "sky.vertex.glsl": {
+      "path": "work/engine-sky-lab-20261209/shaders/sky.vertex.glsl",
+      "bytes": 209,
+      "sha256": "5c70d57709f72896e0c7cef962ef5923ffbb7b9c33b2d3a4152f1843c3dce11c"
+    },
+    "sky-baseline.fragment.glsl": {
+      "path": "work/engine-sky-lab-20261209/shaders/sky-baseline.fragment.glsl",
+      "bytes": 401,
+      "sha256": "e0daef7f906a31cde18acea5dde13716859e6885e7e38ee0e3d651f09151a01f"
+    },
+    "sky-atmosphere-v2.fragment.glsl": {
+      "path": "work/engine-sky-lab-20261209/shaders/sky-atmosphere-v2.fragment.glsl",
+      "bytes": 1801,
+      "sha256": "57da8e40c971575b27cd4f27fba99a4efe5cb103ee3da5fe903490d6821c0c28"
+    },
+    "cloud.vertex.glsl": {
+      "path": "work/engine-sky-lab-20261209/shaders/cloud.vertex.glsl",
+      "bytes": 180,
+      "sha256": "617e733acb15f69790c8fba0853fd0a7788692c3e617961a2ff65413dabaca36"
+    },
+    "cloud-premult.fragment.glsl": {
+      "path": "work/engine-sky-lab-20261209/shaders/cloud-premult.fragment.glsl",
+      "bytes": 761,
+      "sha256": "0bca31dac449265b0a269ee7a663c58d0dde7bd27e5aa54a24dd35822d26b657"
+    }
+  },
+  "generatorSHA256": "8e28e8e69c8ec7a7b68b6b36dec2f576d5597e1392aa4269b74477ce9aca9520",
+  "contracts": [
+    "All uniforms must be finite and producer-owned. RayMatrix must produce nonzero finite camera rays.",
+    "Sky colors are encoded palette RGB; these curves are stylized display-space proposals, not physical scattering or HDR.",
+    "Atmosphere.x=0 or underwater.z>0 returns own linear-palette baseline exactly. Native Game sky is NOT this comparison baseline.",
+    "SunDirection.xyz source-facing world unit direction after scale normalization; w=controlled inner disk cosine. Highp SunCore.w=controlled outer cosine. These angular controls are not native SunSz units.",
+    "Cloud sampler is NEAREST with CLAMP_TO_EDGE; texture dimensions equal original64x64 and CloudTint finite0..1. Four taps interpolate premultiplied authored RGB/alpha.",
+    "Cloud output is premultiplied and blends using ONE/ONE_MINUS_SRC_ALPHA. Original compressed records and decoded alpha are never rewritten."
+  ],
+  "limits": [
+    "No native sky draw identification, current time/weather snapshot, queue synchronization, shader ownership, context-loss integration, APK or production renderer change is implemented.",
+    "No physical atmosphere, volumetric clouds, clouds geometry, cloud shadow map, high-resolution replacement texture, new moon artwork or actual Game image is claimed.",
+    "The linear-palette baseline is an explicit controlled reference, not a reconstruction of native horizon bands/underwater geometry."
+  ],
+  "revision": {
+    "previousManifest": "sky-cloud-shader-manifest.json",
+    "reason": "Before any GPU qualification, SunCore.w disk edge cosine moved to highp to avoid lowp quantization of narrow angular intervals. First source is preserved, not qualified."
+  }
+}
