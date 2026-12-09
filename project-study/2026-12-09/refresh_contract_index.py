@@ -53,7 +53,7 @@ ROWS = [
  ('matrix', 'CMatrix ABI и явная affine упаковка', 'finite actual native CPU / independent arithmetic',
   'Камера, normal matrix и lifetime живых объектов отдельно не квалифицированы.', ['study/engine/matrix-layout/RULES.ru.txt']),
  ('skin-palette', '3/4-weight profiles, eligibility и native packing', 'pinned published literals / finite actual native CPU',
-  'Actual hierarchy, inverse bind, draw selector и GPU uniform consumer неизвестны.', ['study/engine/skin-selector/GUIDE.ru.txt', 'study/engine/palette-caller/GUIDE.ru.txt']),
+  'Условные influence bits закрыты; actual mesh component count, hierarchy, inverse bind и GPU draw неизвестны.', ['study/engine/skin-selector/GUIDE.ru.txt', 'study/engine/palette-caller/GUIDE.ru.txt', 'study/engine/skin-selector/selection-followup/GUIDE.ru.txt']),
  ('accessories', 'Bone ID/tag/index и offset/scale attachments', 'source / finite actual native CPU / stopped world boundary',
   'Полная rotation, actual bone poses и отображение на телефоне не проверены.', ['study/engine/accessory-transform/RULES.ru.txt']),
  ('normals', 'Освещение при nonuniform scale / shear / reflection', 'pinned profile expressions / conditional CPU geometry',
@@ -87,14 +87,17 @@ def main():
             refs.append({'path': name, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
         rows.append({'id': key, 'title': title, 'evidenceLevel': evidence,
                      'remainingBoundary': remaining, 'guides': refs})
+    status = json.loads((R / 'status.json').read_text('utf8'))
+    unfinished = ['study/engine/frame-scheduling', 'study/engine/depth-cull-contract',
+                  'study/integration/headlight-contract', 'study/cache/vehicle-frames']
+    closed = status['state'] == 'closed_after_deadline'
     result = {'schema': 'rrp-study-contract-navigation-v1',
         'createdUTC': datetime.now(timezone.utc).isoformat(),
         'baseline': 'APK2.4.3 / cache23 / configured FTP files observation 2026-12-09',
         'physicalGameQualified': False, 'rows': rows,
-        'inProgressSeparateScopes': ['study/engine/skin-selector/selection-followup',
-                                     'study/engine/depth-cull-contract',
-                                     'study/integration/headlight-contract',
-                                     'study/cache/vehicle-frames']}
+        'inProgressSeparateScopes': [] if closed else unfinished,
+        'unfinishedScopesPreserved': unfinished if closed else [],
+        'researchClosed': closed}
     (R / 'CONTRACTS.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
     text = ['Карта проверенных контрактов RUSSIA RP', '',
             'Читать вместе с WORKFLOW.ru.txt. Каждый пункт ведёт к точному guide.',
@@ -103,7 +106,8 @@ def main():
         text.extend([row['title'], 'Уровень: ' + row['evidenceLevel'],
                      'Граница: ' + row['remainingBoundary'],
                      *['  ' + r['path'] for r in row['guides']], ''])
-    text.extend(['Новые отдельные участки ещё в работе:', *result['inProgressSeparateScopes'], ''])
+    text.extend(['Незавершённые участки сохранены; работа остановлена по сроку:' if closed else 'Новые отдельные участки ещё в работе:',
+                 *(result['unfinishedScopesPreserved'] if closed else result['inProgressSeparateScopes']), ''])
     (R / 'CONTRACTS.ru.txt').write_text('\n'.join(text), encoding='utf8')
     print(json.dumps({'contractRows': len(rows), 'guideRefs': sum(len(r['guides']) for r in rows)}))
 

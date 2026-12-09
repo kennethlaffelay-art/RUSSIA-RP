@@ -1,0 +1,71 @@
+Как атрибуты весов связываются с условным native skin variant
+9 декабря2026, точные Game members APK2.4.3. Отдельное дополнение к sealed
+skin-selector; его исходные policy/palette fixtures не повторялись.
+
+1. Новый закрытый участок
+
+Статический ES2Shader::Build на обеих ABI запрашивает glBindAttribLocation:
+0 Position,1 TexCoord0,2 Normal,3 GlobalColor,4 BoneWeight,5 BoneIndices,
+6 Color2. PLT разрешены через точные relocation targets. ARM32 имена извлечены
+с явной ADR aligned-PC арифметикой; ARM64 — ADRP+ADD. Это запрос bindings
+в выбранном теле Build, а не наблюдение успешно linked/current GPU program.
+Согласно GLES2, запрос действует при следующем link; unused attribute может
+быть проигнорирован. Один bind не доказывает фактическое использование входа.
+
+emu_ArraysVertexAttrib принимает GL type и вызывает GLTypeToRQ. В записи
+хранится RQ format enum. GL_FLOAT0x1406 даёт0, GL_UNSIGNED_BYTE0x1401 даёт2.
+Не подставлять эти два пространства значений друг вместо друга.
+
+Native staticState содержит20-byte attribute records. Начало records:72байта
+ARM64 и48байт ARM32. Общие размеры native symbol224/192байт. Setter включает
+выбранный record, задаёт normalized flag, component count, offset иRQ format.
+В ограниченных fixtures проверено сохранение остальных байтов staticState.
+Эти offsets относятся к точным pinned ELF; это не переносимый SDK struct.
+
+Уже sealed sampler-policy сохранил статический SetupDrawState на обеих ABI.
+Его influence prefix сначала очищает0x180. Если BoneWeight иBoneIndices records
+включены, component count4 выбирает0x100, а3 —0x80. Если один выключен,
+оба influence bits остаются0. Компоненты относятся к record4, а не к количеству
+непустых bone IDs или автоматически вычисленному числу весов DFF.
+
+2. Что исполнялось
+
+16 valid bounded CPU fixtures:8 наABI. Они вызывают точный native setter
+для допустимых indices4/5 иGL types, затем точный this-only SetupDrawState
+prefix до границы после записи influence bits. Final tail callback не выполнялся.
+Проверены3/4 weight components ичетыре сочетания включения двух records.
+Undefined external entries не вызывались; каждый VM ограничен64MiB ичислом
+инструкций. Полный Game, drawing, GLSL compiler, GL driver, Android иhooks
+не запускались. Не заявляется полный SetupDrawState method PASS.
+
+Первая версия oracle ошибочно передавала input0 как будто это RQ enum
+иожидала GL enum вrecord. Она завершилась ASSERT, PASS ей не присвоен.
+Исходник иfailed receipt сохранены вhistory /attribute-prefix-finite-v1.json;
+каноническая finite версия —v2. Статический bindings-v1 оставил ARM32 имена
+неразрешёнными; v2 добавляет явную ADR обработку,7/7 имён закрыты наобеих ABI.
+Это исправления лабораторных oracle/reader, а не исправление игрового движка.
+
+3. Что по-прежнему неизвестно
+
+Связь конкретного streamed mesh сcomponent count3/4, caller instance policy,
+runtime arrays, успешно linked после существующих source adapters program,
+текущий Draw иGPU uniform/palette consumer здесь не наблюдались.
+Ранее закрытые UseSkinning /NeedsPreciseSkin eligibility иpublished xyz/xyzw
+profiles имеют отдельные доказательства. Сочетание этих результатов не
+объявляется свидетельством того, какой variant сейчас выбран длякаждого skin.
+Наличие четырёх положительных весов в21 DFF не доказывает потери четвёртого
+веса на телефоне. Нельзя объявлять переключение всех моделей на0x100 готовым
+исправлением без инстансера, upload format, shader budget иframe qualification.
+
+4. Практический перенос
+
+Описать вершину как typed contract: semantic/index, components, GL type наAPI,
+RQ format после преобразования, normalized, stride иoffset. Отдельно описать
+bone tag/index иупаковку palette. Сначала связать сточными members каждой ABI,
+затем ограниченно проверить producer иconsumer. Только после этого наблюдать
+draw attributes, link result иphysical Game pose. Не копировать offsets издругой
+версии APK и не считать generic GLES docs описанием закрытого instance path.
+
+Доказательства: attribute-bindings-static-v2.json, attribute-prefix-finite-v2.json,
+array-contract-static-v1.json, surface-v1.json иSOURCES.json. HANDOFF.json
+закрепляет каждый файл. Проверка целостности при sealing не повторяет VM cases.
