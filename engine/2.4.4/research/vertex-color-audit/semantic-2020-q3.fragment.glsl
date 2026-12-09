@@ -1,0 +1,2 @@
+#version 100
+precision mediump float;uniform sampler2D Diffuse;varying mediump vec2 Out_Tex0;void main() {lowp vec4 fcolor;lowp vec4 diffuseColor=texture2D(Diffuse,Out_Tex0,-.18);    fcolor = diffuseColor;gl_FragColor = fcolor;}

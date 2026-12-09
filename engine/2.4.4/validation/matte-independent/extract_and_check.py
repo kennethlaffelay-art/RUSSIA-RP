@@ -4,7 +4,7 @@ from datetime import datetime,timezone
 import ast,gc,hashlib,importlib.util,json,struct,sys,time
 sys.dont_write_bytecode=True
 OUT=Path(__file__).resolve().parent;R=OUT.parents[1];W=R.parents[1]
-OLD=W/'work/engine-evening-20261208/research/host-cross-driver/extract_reuse.py'
+OLD=OUT/'helpers/tracked_vm.py'
 s=importlib.util.spec_from_file_location('matte_reused_VM_helpers',OLD);old=importlib.util.module_from_spec(s);s.loader.exec_module(old)
 def sha(b):return hashlib.sha256(b).hexdigest()
 def bind(p):return {'path':p.relative_to(W).as_posix(),'sha256':sha(p.read_bytes()),'bytes':p.stat().st_size}
@@ -87,6 +87,7 @@ def main():
    'No live Android/Game/driver/lifecycle or concurrent static-guard qualification is claimed.']}
  report['sourceBinding'][Path(__file__).resolve().relative_to(W).as_posix()]=sha(Path(__file__).read_bytes())
  report['sourceBinding'][OLD.relative_to(W).as_posix()]=sha(OLD.read_bytes())
+ report['sourceBinding'][(OUT/'helpers/vm_elf.py').relative_to(W).as_posix()]=sha((OUT/'helpers/vm_elf.py').read_bytes())
  assert all(sha((W/p).read_bytes())==h for p,h in report['sourceBinding'].items())
  target.write_text(json.dumps(report,indent=2)+'\n','utf8')
  print(json.dumps({'manifest':bind(target),'profiles':len(rows),'negatives':len(checks),'heapBytes':heap-0x2000000}),flush=True)

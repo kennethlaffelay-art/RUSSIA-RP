@@ -2,10 +2,10 @@
 from pathlib import Path
 import hashlib,json
 R=Path(__file__).resolve().parent;W=R.parents[3]
-M=W/'work/engine-morning-20261209/research/graphics-audit/matte-profile-manifest.json'
+M=W/'work/engine-graphics-20261209/research/graphics-audit/matte-profile-manifest.json'
 def sha(b):return hashlib.sha256(b).hexdigest()
 def main():
- raw=M.read_bytes();assert sha(raw)=='703df65a1a2626c0b3be46ba13279207d898bbeb93cfdb41f69752035038cfb8'
+ raw=M.read_bytes();assert sha(raw)=='e8071209ea96c59a2be4d0e0c2920b563877a859a214b8928504c6f7c2d92f19'
  data=json.loads(raw);assert data['exact243BinariesMatched'] and len(data['profiles'])==96
  pairs={};pins={}
  for row in data['profiles']:

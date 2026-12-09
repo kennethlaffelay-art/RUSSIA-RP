@@ -1,0 +1,98 @@
+{
+  "schema": "rrp-prelit-baked-gradient-anchor-v1",
+  "status": "passed",
+  "createdUTC": "2026-12-09T02:05:10.054315+00:00",
+  "failure": null,
+  "actualGLVersion": "OpenGL ES 3.0.0 (ANGLE 2.1.22762 git hash: 533fa5cedc61)",
+  "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7088)",
+  "profile": "0x202a-quality3",
+  "images": {
+    "before": {
+      "path": "work/engine-graphics-20261209/validation/prelit-independent/baked-gradient-before.png",
+      "sha256": "f35dc99e93b6d3b54e1ed2e5c41ba815da785574b2efc8e27ed5597aa19c6c90",
+      "bytes": 444
+    },
+    "normal-anchor": {
+      "path": "work/engine-graphics-20261209/validation/prelit-independent/baked-gradient-normal-anchor.png",
+      "sha256": "f35dc99e93b6d3b54e1ed2e5c41ba815da785574b2efc8e27ed5597aa19c6c90",
+      "bytes": 444
+    },
+    "after": {
+      "path": "work/engine-graphics-20261209/validation/prelit-independent/baked-gradient-after.png",
+      "sha256": "f35dc99e93b6d3b54e1ed2e5c41ba815da785574b2efc8e27ed5597aa19c6c90",
+      "bytes": 444
+    }
+  },
+  "samples": [
+    {
+      "pixelXY": [
+        63,
+        64
+      ],
+      "bakedInputRGB": 0.49588815789473684,
+      "nativeCurveBeforeInterpolationExpectedRGB8": 117.41923167293233,
+      "naiveCurveAfterInterpolationRGB8": 126.45148026315789,
+      "originalRGBA": [
+        117,
+        117,
+        117,
+        255
+      ],
+      "candidateRGBA": [
+        117,
+        117,
+        117,
+        255
+      ]
+    },
+    {
+      "pixelXY": [
+        64,
+        64
+      ],
+      "bakedInputRGB": 0.5041118421052632,
+      "nativeCurveBeforeInterpolationExpectedRGB8": 119.36648261278197,
+      "naiveCurveAfterInterpolationRGB8": 128.5485197368421,
+      "originalRGBA": [
+        119,
+        119,
+        119,
+        255
+      ],
+      "candidateRGBA": [
+        119,
+        119,
+        119,
+        255
+      ]
+    }
+  ],
+  "zeroLightWholeImageOriginalAnchorCandidateRGBAExact": true,
+  "idealMidpointNative": 0.4642857142857143,
+  "idealMidpointNaive": 0.5,
+  "sourceBinding": {
+    "work/engine-graphics-20261209/validation/prelit-independent/baked_counterexample.py": "ea6ad6f3df964c83c34da70168d942e7c9052f617c6e38f09dd3c3098bcdb21a",
+    "work/engine-graphics-20261209/validation/prelit-independent/gpu_prelit.py": "e2c5b49a0afada1e11aa92bf4bc716289cf83dbef08aade1b881475e957409c6",
+    "work/engine-graphics-20261209/validation/matte-independent/gpu_oracle.py": "438b1538a9e2b3c8284802ef8271371c4a47c07f3b25e48385678848612d4d84",
+    "work/engine-graphics-20261209/validation/matte-independent/host_egl.py": "86a996acc3474b72be69c8a7d446dd8a8464e3fe4255ce6b7f35121b368f5048"
+  },
+  "artifactBinding": {
+    "actualCppCandidates": {
+      "path": "work/engine-graphics-20261209/validation/prelit-independent/candidate-manifest.json",
+      "sha256": "b2ab570c9b36492072b9a82fa3cc0671e49a50b5197717a07ed60de4cf71a995",
+      "bytes": 162567
+    },
+    "nativeInventory": {
+      "path": "work/engine-graphics-20261209/research/prelit-matte-inventory/prelit-profile-manifest.json",
+      "sha256": "babeaf1f6367625492ac9b533233b3051788d750f5ea2c580fdc58b84aa88643",
+      "bytes": 185875
+    }
+  },
+  "ownedGLContextsClosed": true,
+  "actualGame": false,
+  "actualES2DriverQualified": false,
+  "limits": [
+    "Controlled 0/1 vertex RGB gradient with native textured-Q3 nonlinear VS curve, white full-mip RGBA fixture and zero dynamic lights; not a live world model.",
+    "The60unique-pair oracle contains equal Q1/Q3 aliases; this separate explicit Q3 draw supplies the nonlinear baked-only counterexample."
+  ]
+}

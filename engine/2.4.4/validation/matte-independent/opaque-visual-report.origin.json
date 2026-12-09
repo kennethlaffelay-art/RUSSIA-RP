@@ -1,0 +1,54 @@
+{
+  "schema": "rrp-matte-opaque-curved-normal-visual-witness-v1",
+  "status": "passed",
+  "createdUTC": "2026-12-09T01:16:09.782909+00:00",
+  "actualGLVersion": "OpenGL ES 3.0.0 (ANGLE 2.1.22762 git hash: 533fa5cedc61)",
+  "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7088)",
+  "profile": "0x2002-quality0",
+  "images": {
+    "before": {
+      "path": "work/engine-morning-20261209/validation/matte-independent/opaque-curved-before.png",
+      "sha256": "1d7dc0b3037960907e77f3552f41771c456ded91f73e85b96184aae62dbc7cdd",
+      "bytes": 2491
+    },
+    "after": {
+      "path": "work/engine-morning-20261209/validation/matte-independent/opaque-curved-after.png",
+      "sha256": "bad6b8bc9f8614421f40abe32751cfb24fc635d623bca0194bfab16f1e59e310",
+      "bytes": 25624
+    }
+  },
+  "centerRGBA": {
+    "before": [
+      53,
+      34,
+      36,
+      255
+    ],
+    "after": [
+      155,
+      93,
+      77,
+      255
+    ]
+  },
+  "scope": "Actual source-bound GLES before/after on one controlled opaque triangle with three smooth vertex normals. Makes the per-fragment Lambert change visible without texture/alpha compositing.",
+  "sourceBinding": {
+    "work/engine-morning-20261209/validation/matte-independent/visual_comparison.py": "34fe01e141fadc0a770927bd34cf575b43bd40160ac7b9c365165687a4ea12b2",
+    "work/engine-morning-20261209/validation/matte-independent/gpu_oracle.py": "7c1c17ff7509532789aea116a02b791f51d5c4db4ff8494cfba1c377a1be2110"
+  },
+  "artifactBinding": {
+    "actualCPPCandidates": {
+      "path": "work/engine-morning-20261209/validation/matte-independent/candidate-manifest.json",
+      "sha256": "932d9eb5273a3ef9540b5c5a0b15586613122f1a9842525ab590e0b44441ec38",
+      "bytes": 160187
+    }
+  },
+  "actualGame": false,
+  "authoredModel": false,
+  "physicalPhone": false,
+  "FPSMeasured": false,
+  "limits": [
+    "Synthetic low-poly curved-normal surface; not a screenshot of a real world object or proof of material prevalence.",
+    "Flat constant normals may produce identical output; this witness isolates the intended normal-interpolation lighting benefit."
+  ]
+}

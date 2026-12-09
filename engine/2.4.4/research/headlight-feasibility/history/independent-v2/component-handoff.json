@@ -1,0 +1,82 @@
+{
+  "schema": "rrp-secondary-reflective-specular-component-handoff-v1",
+  "state": "source-frozen-OFF-awaiting-independent-GPU-qualification",
+  "ownedStage": "work/engine-graphics-20261209/research/headlight-feasibility",
+  "runtimeEnabled": false,
+  "oldMorningOrLateSourcesModified": false,
+  "files": {
+    "secondary_specular.cpp": {
+      "sha256": "60eef2f65a55bac0264a0f1dea30952b5a27241ac6c4bbdeaf62c861fcfdb3e1",
+      "bytes": 2813
+    },
+    "secondary_specular.h": {
+      "sha256": "e1a252cc710c475533382a2797effcf1c792a9b80e9fe347490b197745b15e46",
+      "bytes": 440
+    },
+    "secondary_profiles.h": {
+      "sha256": "c2ddcd69ed212823fe949858bbfde9598b2d61b5f7e826314cedca65cdcbae69",
+      "bytes": 11492
+    },
+    "secondary_sha256.h": {
+      "sha256": "c78c0ef7b67794837d77767774ec27b99d68e4a2858d5689d5d4b8b7eacae32d",
+      "bytes": 2869
+    },
+    "secondary-manifest.json": {
+      "sha256": "244e74e4ddda0810986c409a44f8efda18ecc93369258a9ff27480ff8a64a112",
+      "bytes": 130429
+    },
+    "secondary-build-report.json": {
+      "sha256": "02d76c3497442811939cffb9df4bb5eb44411b15b1eac44b922ce4857d88bf6f",
+      "bytes": 4903
+    },
+    "energy-oracle.json": {
+      "sha256": "602e1b02a9d5db82a527ff765c39c9e299518c3d544ab61f06837ebe3258ca53",
+      "bytes": 2228
+    },
+    "scene-spec.json": {
+      "sha256": "47b9492e786c978ccb0f60ce768d579ea26ae01e2e7c09ece33d60e105c32cca",
+      "bytes": 14301
+    },
+    "family-pairs.json": {
+      "sha256": "9c663e94e271db7eb5929872ad9212d16cfa63cde3784259463e4030d475782c",
+      "bytes": 6157
+    },
+    "ORIGIN-COPY.json": {
+      "sha256": "080ee9021a380f86d1e801f6fb0a651b536cc652112ccae46761a00258411ec8",
+      "bytes": 82839
+    },
+    "position-loss-proof.json": {
+      "sha256": "d29ec1befaf2e0beb3d8fa69a92e5045a2a39fb3b823053e1884664ea31a87ab",
+      "bytes": 4999
+    },
+    "joint-budget-gap.json": {
+      "sha256": "2504db5e715689885a85e8b32ab68c56885498d2abfe83570c64813a09c8741f",
+      "bytes": 1371
+    },
+    "README.ru.txt": {
+      "sha256": "dab6197e931d663aea029462fdb315364d90d14ee01ba885d9719867d41c0688",
+      "bytes": 4872
+    }
+  },
+  "API": "bool rrp::materials::makeSecondarySpecularCandidate(const Candidate& baseline,bool fragmentHighpAvailable,Candidate& output,const char*& reason)",
+  "formulaVersion": "independent-lobes-v2",
+  "gate": "Exact76 frozen243 reflective multi VS+FS fingerprints and varying metadata; fragment highp required; unknown/matte/changed input leaves output untouched.",
+  "expectedCoreChange": "Parent may later integrate the pure helper after existing reflective multi/normal generation. This research does not install it or alter native hooks.",
+  "compiledCandidateProfiles": 76,
+  "negativeGateCases": 28,
+  "CPUNumericCases": 100000,
+  "newUniforms": 0,
+  "newVaryings": 0,
+  "newHooks": 0,
+  "actualGame": false,
+  "actualGPUByAuthor": false,
+  "graphicsLeaseStatus": "QA matte first; this author has not created a context.",
+  "positionTransportFinding": "A native ARM64 witness produces byte-identical queues for two distinct scaled position/radius worlds, proving source position/radius cannot be recovered from current directional RGB/vector uniforms. No true positional claim.",
+  "historicalChange": "Initial joint-budget-v1 is preserved in the original Morning folder and joint-budget-gap.json. It could let zero-color C3 dampen C2. Parent-approved independent lobes remove that interference; new current C++ outputs were actually rebuilt/captured in Graphics.",
+  "limits": [
+    "Strong exact gate may skip semantically equivalent sources with different formatting; no allowlist is widened without evidence.",
+    "The new secondary term changes the BRDF intentionally and bounds extra energy; it is not native-light-model preservation or full physically energy-conserving shading.",
+    "GPU pixel, active metadata, motion, clipping, alpha/blend/fog and integrated wrapper remain pending until independent qualification.",
+    "No true positional headlight/cone, new light source, Android loader/Game frame/phone or performance/FPS claim."
+  ]
+}

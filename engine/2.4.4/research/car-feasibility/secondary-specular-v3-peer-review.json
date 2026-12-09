@@ -1,0 +1,28 @@
+{
+  "schema": "rrp-secondary-specular-v3-independent-delta-review-v1",
+  "createdUTC": "2026-12-09T01:42:26.764959+00:00",
+  "status": "no-concrete-code-blocker-source-only-GPU-pending",
+  "files": {
+    "secondary_specular.cpp": "29f09e2fea35093ed196cf75b9041c9b79ab164bfe09b2c3c9177a833ce57b18",
+    "secondary_specular.h": "e1a252cc710c475533382a2797effcf1c792a9b80e9fe347490b197745b15e46",
+    "secondary_profiles.h": "32fc599fcf470ac9df9bf9fb1304c25f755e8e33446479677087bfe343259aea",
+    "secondary-manifest.json": "3b31fa7cd6e57fcf429f54dfe0944db7d4b4b3318ed482175809f360e915db13",
+    "component-handoff.json": "6b4ad1e4b51a5083797f31b0ec1da27bdc9bc8320ea8c5e270e18ff038641c33",
+    "energy-oracle.json": "9f47659b6469b6c0f7e9ed1eb0c52122ee66d4a599185b2ac880f907ab3372c4"
+  },
+  "verifiedBindings": 469,
+  "profiles": 76,
+  "alphaModulateFamilies": 16,
+  "coverageGuardChecked": true,
+  "originalAlphaAndFogSourceUnchanged": true,
+  "baselinePreservedExceptOneRGBInsertion": true,
+  "findings": [
+    "New additive lobe is multiplied by clamped effective coverage and skipped at zero.",
+    "All16 families using AlphaModulate already declare/use that uniform; no new input is added.",
+    "Original primary/diffuse/environment and later alpha output multiplication stay byte-exact.",
+    "Coverage attenuation is intentionally conservative and is not a physically complete BRDF or new positional headlight."
+  ],
+  "actualGPUByReviewer": false,
+  "actualCppRerunByReviewer": false,
+  "blockingFindings": []
+}

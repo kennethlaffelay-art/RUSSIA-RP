@@ -1,0 +1,653 @@
+{
+  "schema": "rrp-secondary-specular-gpu-scene-v1",
+  "runtimeEnabled": false,
+  "executionRequiresParentGPULease": true,
+  "GPUStartedByAuthor": false,
+  "intent": "Independent actual-driver qualification of the pure C++-generated reflective secondary-light candidate; controlled curved paint panel, not an actual Game frame.",
+  "inputManifest": "secondary-manifest.json",
+  "formula": {
+    "version": "independent-lobes-coverage-v3",
+    "w": "clamp(dot(N,L),0,1)*pow(clamp(dot(R,L),0,1),10)",
+    "extra": ".25*clamp(E,0,1)*(max(C2,0)*w2/(1+w2)+max(C3,0)*w3/(1+w3))*clamp(effectiveAlpha,0,1)",
+    "singleSecondaryBound": "C2/8",
+    "twoSecondaryBound": "(C2+C3)/8 <= max(C2,C3)/4",
+    "nativeRGBFactorAlreadyIncluded": 1.5,
+    "noRepeatedCPUFalloff": true,
+    "noNormalizationOfNativeLAdded": true,
+    "effectiveAlpha": "fcolor.a*AlphaModulate in the16 existing modulated families; otherwise fcolor.a. Native final alpha statement remains unchanged."
+  },
+  "shaderMetadata": {
+    "compileLinkProfiles": 76,
+    "compareBaselineCandidate": [
+      "active uniform name/type/array-size",
+      "active attribute name/type/array-size",
+      "explicit attribute bindings",
+      "Bones[96] for skin"
+    ],
+    "expectedNewUniforms": 0,
+    "expectedNewVaryings": 0
+  },
+  "mesh": {
+    "kind": "tessellated curved paint panel",
+    "cellsX": 48,
+    "cellsY": 48,
+    "domainXY": [
+      -1.2,
+      1.2
+    ],
+    "position": "(x,y,.28*(x*x+.35*y*y))",
+    "normalBeforeNormalization": "(-.56*x,-.196*y,1)",
+    "triangleList": true,
+    "cameraPosition": [
+      0,
+      0,
+      3.8
+    ],
+    "view": "lookAt(camera,origin,upY)",
+    "projection": {
+      "type": "perspective",
+      "verticalFovDegrees": 45,
+      "aspect": 1,
+      "near": 0.1,
+      "far": 50
+    },
+    "baseObjectMatrix": "identity",
+    "extraMatrixControls": [
+      "rigid Y rotation .12rad",
+      "nonuniform scale(1,.8,1.2)",
+      "mirrored X if culling is disabled equally for both"
+    ]
+  },
+  "detailedProfileIndices": [
+    0,
+    5,
+    14,
+    19,
+    20,
+    75
+  ],
+  "profileFacts": [
+    {
+      "index": 0,
+      "name": "static-00",
+      "skinned": false,
+      "lights": 2,
+      "varyingVectors": 3
+    },
+    {
+      "index": 5,
+      "name": "static-05",
+      "skinned": false,
+      "lights": 3,
+      "varyingVectors": 3
+    },
+    {
+      "index": 14,
+      "name": "static-14",
+      "skinned": false,
+      "lights": 2,
+      "varyingVectors": 5
+    },
+    {
+      "index": 19,
+      "name": "static-19",
+      "skinned": false,
+      "lights": 3,
+      "varyingVectors": 5
+    },
+    {
+      "index": 20,
+      "name": "0x60c2-quality0",
+      "skinned": true,
+      "lights": 2,
+      "varyingVectors": 3
+    },
+    {
+      "index": 75,
+      "name": "0xe566-quality3",
+      "skinned": true,
+      "lights": 3,
+      "varyingVectors": 5
+    }
+  ],
+  "matching2vs3FamilyPairs": [
+    {
+      "twoLightProfile": 0,
+      "threeLightProfile": 5,
+      "names": [
+        "static-00",
+        "static-05"
+      ]
+    },
+    {
+      "twoLightProfile": 1,
+      "threeLightProfile": 6,
+      "names": [
+        "static-01",
+        "static-06"
+      ]
+    },
+    {
+      "twoLightProfile": 2,
+      "threeLightProfile": 7,
+      "names": [
+        "static-02",
+        "static-07"
+      ]
+    },
+    {
+      "twoLightProfile": 3,
+      "threeLightProfile": 8,
+      "names": [
+        "static-03",
+        "static-08"
+      ]
+    },
+    {
+      "twoLightProfile": 4,
+      "threeLightProfile": 9,
+      "names": [
+        "static-04",
+        "static-09"
+      ]
+    },
+    {
+      "twoLightProfile": 10,
+      "threeLightProfile": 15,
+      "names": [
+        "static-10",
+        "static-15"
+      ]
+    },
+    {
+      "twoLightProfile": 11,
+      "threeLightProfile": 16,
+      "names": [
+        "static-11",
+        "static-16"
+      ]
+    },
+    {
+      "twoLightProfile": 12,
+      "threeLightProfile": 17,
+      "names": [
+        "static-12",
+        "static-17"
+      ]
+    },
+    {
+      "twoLightProfile": 13,
+      "threeLightProfile": 18,
+      "names": [
+        "static-13",
+        "static-18"
+      ]
+    },
+    {
+      "twoLightProfile": 14,
+      "threeLightProfile": 19,
+      "names": [
+        "static-14",
+        "static-19"
+      ]
+    },
+    {
+      "twoLightProfile": 20,
+      "threeLightProfile": 21,
+      "names": [
+        "0x60c2-quality0",
+        "0xe0c2-quality0"
+      ]
+    },
+    {
+      "twoLightProfile": 22,
+      "threeLightProfile": 23,
+      "names": [
+        "0x6142-quality0",
+        "0xe142-quality0"
+      ]
+    },
+    {
+      "twoLightProfile": 24,
+      "threeLightProfile": 28,
+      "names": [
+        "0x60e2-quality0",
+        "0xe0e2-quality0"
+      ]
+    },
+    {
+      "twoLightProfile": 25,
+      "threeLightProfile": 29,
+      "names": [
+        "0x60e2-quality1",
+        "0xe0e2-quality1"
+      ]
+    },
+    {
+      "twoLightProfile": 26,
+      "threeLightProfile": 30,
+      "names": [
+        "0x60e2-quality2",
+        "0xe0e2-quality2"
+      ]
+    },
+    {
+      "twoLightProfile": 27,
+      "threeLightProfile": 31,
+      "names": [
+        "0x60e2-quality3",
+        "0xe0e2-quality3"
+      ]
+    },
+    {
+      "twoLightProfile": 32,
+      "threeLightProfile": 36,
+      "names": [
+        "0x6162-quality0",
+        "0xe162-quality0"
+      ]
+    },
+    {
+      "twoLightProfile": 33,
+      "threeLightProfile": 37,
+      "names": [
+        "0x6162-quality1",
+        "0xe162-quality1"
+      ]
+    },
+    {
+      "twoLightProfile": 34,
+      "threeLightProfile": 38,
+      "names": [
+        "0x6162-quality2",
+        "0xe162-quality2"
+      ]
+    },
+    {
+      "twoLightProfile": 35,
+      "threeLightProfile": 39,
+      "names": [
+        "0x6162-quality3",
+        "0xe162-quality3"
+      ]
+    },
+    {
+      "twoLightProfile": 40,
+      "threeLightProfile": 41,
+      "names": [
+        "0x64c2-quality0",
+        "0xe4c2-quality0"
+      ]
+    },
+    {
+      "twoLightProfile": 42,
+      "threeLightProfile": 43,
+      "names": [
+        "0x6542-quality0",
+        "0xe542-quality0"
+      ]
+    },
+    {
+      "twoLightProfile": 44,
+      "threeLightProfile": 48,
+      "names": [
+        "0x64e2-quality0",
+        "0xe4e2-quality0"
+      ]
+    },
+    {
+      "twoLightProfile": 45,
+      "threeLightProfile": 49,
+      "names": [
+        "0x64e2-quality1",
+        "0xe4e2-quality1"
+      ]
+    },
+    {
+      "twoLightProfile": 46,
+      "threeLightProfile": 50,
+      "names": [
+        "0x64e2-quality2",
+        "0xe4e2-quality2"
+      ]
+    },
+    {
+      "twoLightProfile": 47,
+      "threeLightProfile": 51,
+      "names": [
+        "0x64e2-quality3",
+        "0xe4e2-quality3"
+      ]
+    },
+    {
+      "twoLightProfile": 52,
+      "threeLightProfile": 56,
+      "names": [
+        "0x6562-quality0",
+        "0xe562-quality0"
+      ]
+    },
+    {
+      "twoLightProfile": 53,
+      "threeLightProfile": 57,
+      "names": [
+        "0x6562-quality1",
+        "0xe562-quality1"
+      ]
+    },
+    {
+      "twoLightProfile": 54,
+      "threeLightProfile": 58,
+      "names": [
+        "0x6562-quality2",
+        "0xe562-quality2"
+      ]
+    },
+    {
+      "twoLightProfile": 55,
+      "threeLightProfile": 59,
+      "names": [
+        "0x6562-quality3",
+        "0xe562-quality3"
+      ]
+    },
+    {
+      "twoLightProfile": 60,
+      "threeLightProfile": 64,
+      "names": [
+        "0x6166-quality0",
+        "0xe166-quality0"
+      ]
+    },
+    {
+      "twoLightProfile": 61,
+      "threeLightProfile": 65,
+      "names": [
+        "0x6166-quality1",
+        "0xe166-quality1"
+      ]
+    },
+    {
+      "twoLightProfile": 62,
+      "threeLightProfile": 66,
+      "names": [
+        "0x6166-quality2",
+        "0xe166-quality2"
+      ]
+    },
+    {
+      "twoLightProfile": 63,
+      "threeLightProfile": 67,
+      "names": [
+        "0x6166-quality3",
+        "0xe166-quality3"
+      ]
+    },
+    {
+      "twoLightProfile": 68,
+      "threeLightProfile": 72,
+      "names": [
+        "0x6566-quality0",
+        "0xe566-quality0"
+      ]
+    },
+    {
+      "twoLightProfile": 69,
+      "threeLightProfile": 73,
+      "names": [
+        "0x6566-quality1",
+        "0xe566-quality1"
+      ]
+    },
+    {
+      "twoLightProfile": 70,
+      "threeLightProfile": 74,
+      "names": [
+        "0x6566-quality2",
+        "0xe566-quality2"
+      ]
+    },
+    {
+      "twoLightProfile": 71,
+      "threeLightProfile": 75,
+      "names": [
+        "0x6566-quality3",
+        "0xe566-quality3"
+      ]
+    }
+  ],
+  "attributes": {
+    "Position": 0,
+    "Normal": 1,
+    "TexCoord0": 2,
+    "GlobalColor": 3,
+    "BoneWeight": 4,
+    "BoneIndices": 5
+  },
+  "bones": "All32 bone3-row groups identity; BoneWeight=(1,0,0,0), BoneIndices=(0,0,0,0).",
+  "nominalUniforms": {
+    "AmbientLightColor": [
+      0.06,
+      0.07,
+      0.09
+    ],
+    "MaterialAmbient": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "MaterialDiffuse": [
+      0.18,
+      0.18,
+      0.18,
+      1
+    ],
+    "MaterialEmissive": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "GlobalColor": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "EnvMapCoefficient": 0.65,
+    "DirLightDiffuseColor": [
+      0.2,
+      0.22,
+      0.25
+    ],
+    "DirLightDirection": [
+      -0.2,
+      0.5,
+      0.84261498
+    ],
+    "DirBackLightDirection": [
+      0.04,
+      -0.1,
+      -0.168523
+    ],
+    "DirLight2DiffuseColor": [
+      0.9,
+      0.75,
+      0.55
+    ],
+    "DirLight3DiffuseColor": [
+      0.35,
+      0.55,
+      0.9
+    ],
+    "DirLight2Direction": "(sin(theta),0,cos(theta))",
+    "DirLight3Direction": "(-sin(theta),.1,sqrt(max(0,1-sin(theta)^2-.01)))",
+    "FogColor": [
+      0.12,
+      0.15,
+      0.2
+    ],
+    "FogDistancesClear": [
+      100,
+      0,
+      1
+    ],
+    "FogDistancesFull": [
+      0,
+      0,
+      1
+    ],
+    "AlphaModulate": 1
+  },
+  "textures": {
+    "EnvMap": "Small generated dark-blue garage/sky gradient with soft horizontal bright bands. This is a fixture texture, not a new game asset.",
+    "Diffuse": "Small generated muted dark paint/checker, mip-complete. Optional alpha-checker alternates.1/.75.",
+    "units": {
+      "Diffuse": 0,
+      "EnvMap": 1
+    }
+  },
+  "cases": [
+    {
+      "name": "primary-only",
+      "overrides": {
+        "C2": [
+          0,
+          0,
+          0
+        ],
+        "C3": [
+          0,
+          0,
+          0
+        ]
+      },
+      "gate": "Baseline/candidate RGBA byte-exact, all76 renderable profiles."
+    },
+    {
+      "name": "E-zero",
+      "overrides": {
+        "E": 0
+      },
+      "gate": "Baseline/candidate RGBA byte-exact despite active secondaries."
+    },
+    {
+      "name": "visible-existing-secondary-gloss",
+      "gate": "Actual candidate has localized positive change on the curved panel: peakRGBdelta >=5/255 and >=1% of interior pixels differ; alpha and coverage byte-exact; no nominal RGB hard clipping."
+    },
+    {
+      "name": "C3-zero-does-not-dampen-C2",
+      "profiles": "Matched2/3 families, C3=0 with nonzero L3; compare candidate-minus-baseline deltas.",
+      "gate": "No joint-budget damping; median highlight delta ratio .95..1.05 where baseline delta>=3/255, or explicit per-pixel independent oracle with quantization tolerance."
+    },
+    {
+      "name": "native-1.5-strength-controls",
+      "overrides": {
+        "C2": [
+          1.5,
+          1.5,
+          1.5
+        ],
+        "C3": [
+          1.5,
+          1.5,
+          1.5
+        ]
+      },
+      "gate": "Additional source term <=.375/channel before fog/blend; report RGB8 clipping separately, do not claim universal clip absence."
+    },
+    {
+      "name": "alpha-and-standard-blend",
+      "overrides": {
+        "MaterialAmbient.w": 0.6,
+        "GlobalColor.w": 0.9
+      },
+      "blend": "SRC_ALPHA,ONE_MINUS_SRC_ALPHA for RGB; ONE,ONE_MINUS_SRC_ALPHA for A.",
+      "gate": "Alpha and coverage byte-exact. No blend-state change is part of candidate."
+    },
+    {
+      "name": "fog-full",
+      "profiles": "Existing native fog-enabled families",
+      "overrides": {
+        "FogDistances": [
+          0,
+          0,
+          1
+        ]
+      },
+      "gate": "WorldZ<5 makes native FogHeight1, full distanceFog1; candidate-minus-baseline RGB should equal approximately.08 of clear-fog delta (allow output quantization). Alpha unchanged."
+    },
+    {
+      "name": "backfacing-and-zero-normal",
+      "gate": "No added secondary specular when clamped NdotL=0. Existing primary behavior not changed."
+    },
+    {
+      "name": "zero-coverage-no-new-premultiplied-ghost",
+      "overrides": {
+        "MaterialAmbient.w": 0
+      },
+      "blendModes": [
+        "disabled",
+        "SRC_ALPHA/ONE_MINUS_SRC_ALPHA",
+        "ONE/ONE_MINUS_SRC_ALPHA"
+      ],
+      "gate": "Baseline/candidate RGBA byte-exact. Existing baseline zero-alpha RGB is not claimed fixed; the new term must add nothing."
+    },
+    {
+      "name": "AlphaModulate-zero-no-new-ghost",
+      "profiles": "All16 existing AlphaModulate families, including60..75",
+      "overrides": {
+        "MaterialAmbient.w": 1,
+        "AlphaModulate": 0
+      },
+      "blendModes": [
+        "disabled",
+        "ONE/ONE_MINUS_SRC_ALPHA"
+      ],
+      "gate": "Baseline/candidate RGBA byte-exact, final alpha zero; only the new term includes effective coverage and native alpha operation remains byte-exact."
+    },
+    {
+      "name": "fractional-effective-coverage",
+      "overrides": {
+        "MaterialAmbient.w": 0.5,
+        "AlphaModulate": 1
+      },
+      "gate": "Before blend/fog and output quantization, new term should be half opaque coverage. Alpha unchanged."
+    }
+  ],
+  "motion": {
+    "frames": 17,
+    "thetaRangeRadians": [
+      -0.45,
+      0.45
+    ],
+    "resolution": [
+      256,
+      256
+    ],
+    "deltaImage": "candidateRGB-baselineRGB",
+    "metrics": [
+      "per-frame peak/mean positive delta",
+      "highlight centroid path",
+      "temporal delta second-difference mean and p99",
+      "fraction RGB=255 and alpha/coverage differences"
+    ],
+    "provisionalBounds": {
+      "meanAbsoluteSecondDifferenceDeltaMaxRGB8": 1.0,
+      "p99AbsoluteSecondDifferenceDeltaMaxRGB8": 5.0
+    },
+    "meaning": "Controlled continuous movement of existing secondary native directional data across curved geometry; this does not prove a true positional lamp or live-frame cadence."
+  },
+  "images": [
+    "nominal baseline",
+    "nominal candidate",
+    "scaled RGB delta",
+    "at least3 motion keyframes"
+  ],
+  "limits": [
+    "Standalone production-family shader test and controlled mesh/textures only. No live Game, Android, phone, added light source, point position/radius transport, universal quality or FPS claim.",
+    "Actual minimum driver precision and hardware availability must be reported honestly. Host ES3 does not certify a physical GLES2 driver.",
+    "Temporal thresholds are fixture gates defined before GPU results; independent oracle and real measured failures take precedence over a visual-only impression."
+  ]
+}

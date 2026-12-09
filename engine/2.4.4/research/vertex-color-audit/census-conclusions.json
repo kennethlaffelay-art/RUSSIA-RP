@@ -1,0 +1,102 @@
+{
+  "schema": "rrp-world-prelit-research-conclusions-v1",
+  "status": "completed-scoped-research",
+  "createdUTC": "2026-12-09T01:37:50.155299+00:00",
+  "scope": "Read-only serialized DFF census and8 controlled native shader-bit probes; independent of shipping/Matte GPU qualification.",
+  "counts": {
+    "DFFEntries": 18417,
+    "parsedModels": 18404,
+    "geometry": 18723,
+    "staticNonNativeGeometry": 18626,
+    "staticVertices": 26716871,
+    "staticPRELITGeometry": 16588,
+    "staticPRELITVertices": 25863466,
+    "variablePrelitRGBGeometry": 5422,
+    "allNonwhitePrelitRGBVertices": 25246964,
+    "prelitNoNormalGeometry": 16506,
+    "prelitAlphaNot255Geometry": 421,
+    "noNormalGeometry": 16528,
+    "skinnedGeometry": 97,
+    "staticNormalGeometry": 2098,
+    "staticNormalVertices": 968875,
+    "staticNormalPRELITGeometry": 82,
+    "staticNormalPRELITVertices": 116907,
+    "nonwhitePrelitRGBVertices": 116781,
+    "staticNormalVariableRGBGeometry": 61,
+    "staticNormalNoPRELITGeometry": 2016,
+    "failedModels": 13
+  },
+  "staticPrelitGeometryFraction": 0.890583055943305,
+  "bakedColorDiscovery": {
+    "ignoredLitShaderBit": "0x10",
+    "actualBakedRGBShaderBitObserved": "0x8",
+    "native202aAmbient": "AmbientLightColor * MaterialAmbient.xyz + GlobalColor.xyz * MaterialDiffuse.xyz",
+    "qualifiedMatteRejectsBakedRGBSource": true,
+    "2032AliasIsSafelyAccepted": true,
+    "oldRawBit10ExclusionLabelInHistoricalInventoryIsIncorrect": true,
+    "historicalGPUResultsInvalidated": false
+  },
+  "previewCandidate": {
+    "container": "samp.img",
+    "name": "pumpkin01.dff",
+    "offset": 17227776,
+    "allocatedBytes": 12288,
+    "UVAnimationDictionaryPrefixBytes": 0,
+    "sha256": "9de391878e9e0bf16f9784fbe474814ce3c82e7929602ad5f348bc1dd9a1569b",
+    "bytes": 10449,
+    "geometry": [
+      {
+        "index": 0,
+        "flags": "0x10036",
+        "vertices": 182,
+        "triangles": 204,
+        "native": false,
+        "skinned": false,
+        "PRELIT": false,
+        "normalFlag": true,
+        "morphTargets": 1,
+        "normalsPresent": true,
+        "normalStdMax": 0.728502,
+        "materialCount": 1,
+        "materialAlphaMin": 255,
+        "materialMatFX": false,
+        "textures": [
+          "pumpkin01"
+        ]
+      }
+    ]
+  },
+  "artifactBinding": {
+    "world-prelit-census-v2.json": {
+      "path": "work/engine-graphics-20261209/research/vertex-color-audit/world-prelit-census-v2.json",
+      "sha256": "af77300f14a0dcd9da6ccee49cd1bcf5aa1ed208da1a3762bf5b17b32623c95e",
+      "bytes": 22161
+    },
+    "world-geometry-records-v2.json": {
+      "path": "work/engine-graphics-20261209/research/vertex-color-audit/world-geometry-records-v2.json",
+      "sha256": "e52439684baa0ac012b6c82b0d35493155a77dccdbcb93e9dc2a38db699d6e4e",
+      "bytes": 11340996
+    },
+    "native-bit-semantics.json": {
+      "path": "work/engine-graphics-20261209/research/vertex-color-audit/native-bit-semantics.json",
+      "sha256": "8e38bb69ab27682f10f2580a79a6b4088d03ba15f7c53f315f01e244142a7403",
+      "bytes": 19154
+    }
+  },
+  "sourceBinding": {
+    "work/engine-graphics-20261209/research/vertex-color-audit/audit_world_dff_v2.py": "6b744d98da16884b1ff46606ac98a01c75c10cf9e001d7709b62100a8bfc3252",
+    "work/engine-graphics-20261209/research/vertex-color-audit/capture_semantic_flags.py": "690d875e44c203a319572cb984d1d701ca09740ecb14815464afd09be35dd505"
+  },
+  "actualGame": false,
+  "actualGPU": false,
+  "limits": [
+    "RWGeometry PRELIT flag8 is not a shader-family bit. Shader assignment and plugin/instance overrides are not inferred from serialized DFF.",
+    "Static means non-native geometry without skin plugin, not proof of world entity role. Vehicles/props may coexist in archives.",
+    "Current phone/cache-generation23 equality is not proven; this is the available baseline world-cache corpus.",
+    "Material effects, UV/triangle correctness, collision and authored hierarchy are not fully validated by this census.",
+    "Capture flags are controlled probes, not exhaustive assignment-path proof.",
+    "Do not claim all-world lighting coverage; most serialized static geometry has PRELIT and lacks normals.",
+    "The initial raw-bit10 descriptive exclusion is superseded by this semantic finding; no historical source/evidence files are rewritten.",
+    "Preview asset has not been rendered or associated with actual native AssignShader; BINMESH/material/hierarchy correctness remains required."
+  ]
+}

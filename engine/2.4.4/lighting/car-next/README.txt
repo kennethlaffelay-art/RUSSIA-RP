@@ -47,8 +47,10 @@ car_probe.cpp explicitly applies the separately pinned adapter when requested.
 Role and evidence limits
 The native static car environment callback has a quality>=2 path through
 SetReflMap -> emu_SetEnvMap(mode1) -> bit24. The exact setter/getter/reset native
-CPU proof is in research/car-feasibility and covers both ABIs. Runtime trampoline,
-startup, concrete car-part assignment and shader/uniform queue transport remain
+CPU proof is in research/car-feasibility and covers both ABIs. The packaged
+appended material-name classifier is file-backed through PT_LOAD; its bounded
+native chain is also executed in36 controlled ARM64 cases. Full callback/startup,
+concrete car-part assignment and shader/uniform queue transport remain
 unexecuted here. The quality0/1 bit24 captures are valid generic material sources;
 this static car callback uses the legacy bit6 path at those qualities. Therefore
 this is an Out_Refl family candidate with bounded car-path evidence, not proof

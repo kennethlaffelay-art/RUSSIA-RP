@@ -1,0 +1,36 @@
+{
+  "schema": "rrp-secondary-specular-independent-source-review-v1",
+  "createdUTC": "2026-12-09T01:27:02.684436+00:00",
+  "status": "no-concrete-code-blocker-source-only-GPU-pending",
+  "reviewer": "miniapp_backend",
+  "reviewedFiles": {
+    "secondary_specular.cpp": "60eef2f65a55bac0264a0f1dea30952b5a27241ac6c4bbdeaf62c861fcfdb3e1",
+    "secondary_specular.h": "e1a252cc710c475533382a2797effcf1c792a9b80e9fe347490b197745b15e46",
+    "secondary_profiles.h": "c2ddcd69ed212823fe949858bbfde9598b2d61b5f7e826314cedca65cdcbae69",
+    "secondary_sha256.h": "c78c0ef7b67794837d77767774ec27b99d68e4a2858d5689d5d4b8b7eacae32d",
+    "component-handoff.json": "063595533bdffe7e6690974fe69802285828eb949a44abe29bae2d2a204da8eb",
+    "secondary-manifest.json": "244e74e4ddda0810986c409a44f8efda18ecc93369258a9ff27480ff8a64a112",
+    "energy-oracle.json": "602e1b02a9d5db82a527ff765c39c9e299518c3d544ab61f06837ebe3258ca53"
+  },
+  "independentlyVerifiedFileBindings": 469,
+  "profiles": 76,
+  "allVerticesByteExact": true,
+  "allFragmentChangesOneInsertionAfterPrimarySpecular": true,
+  "reviewFindings": [
+    "Exact VS+FS SHA256 and varying-metadata gate precede edits; unknown/insufficient highp preserves output.",
+    "Original diffuse/primary/environment/alpha/fog source is preserved; additive term is deliberately a BRDF change.",
+    "Independent lobe denominators mean zero C3 contributes zero without damping C2.",
+    "For finite input colors, each added channel is bounded by .125*(C2+C3) after E is clamped0..1.",
+    "No new uniform, varying, native source, hook, position/radius recovery or spotlight claim.",
+    "This allowlist does not include the new Out_Refl candidate; future composition needs separate qualification."
+  ],
+  "actualGPUByReviewer": false,
+  "actualCppExecutedByReviewer": false,
+  "GameFrame": false,
+  "phoneOrFPS": false,
+  "blockingFindings": [],
+  "remainingGates": [
+    "Independent actualGPU pixel/metadata tests",
+    "Parent integration and full wrapper rollback/resource qualification"
+  ]
+}

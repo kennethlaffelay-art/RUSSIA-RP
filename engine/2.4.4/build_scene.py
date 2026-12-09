@@ -15,10 +15,11 @@ def main():
   'lighting/multi-directional-next/multi_transform.cpp','lighting/skinned-multi/skinned_multi_transform.cpp',
   'lighting/gradient-next/gradient_transform.cpp',
   'lighting/matte-next/matte_transform.cpp',
+  'lighting/prelit-next/prelit_transform.cpp','lighting/car-next/car_transform.cpp','lighting/secondary-next/secondary_specular.cpp',
   'lighting/lighting_transform.cpp','lighting/skin_transform.cpp','normal_math/normal_adapter.cpp','shadows/shadow_filter.cpp','shadows/shadow_v2.cpp')]
  files += [R/'sampler/sampler_core.cpp',R/'sampler-bridge/sampler_bridge.cpp']
  assert all(p.is_file()and not p.is_symlink()for p in files),'Required candidate source absent'
- headers=[p for folder in('integration/legacy','materials','lighting','lighting/multi-directional-next','lighting/skinned-multi','lighting/gradient-next','lighting/matte-next','normal_math','shadows','sampler','sampler-bridge')for p in(R/folder).glob('*.h')]
+ headers=[p for folder in('integration/legacy','materials','lighting','lighting/multi-directional-next','lighting/skinned-multi','lighting/gradient-next','lighting/matte-next','lighting/prelit-next','lighting/car-next','lighting/secondary-next','normal_math','shadows','sampler','sampler-bridge')for p in(R/folder).glob('*.h')]
  inputs=files+headers+[R/'integration/legacy/scene_shadow_bridge.cpp',R/'integration/scene-exports.map',Path(__file__)]
  pins={p.relative_to(R).as_posix():sha(p)for p in inputs};artifacts={}
  expected={'Java_com_russiarp_scene_ShadowBridge_'+n for n in('install','getStatsJSON','disable')}

@@ -17,10 +17,16 @@ def main():
   ('russia-rp-v2.4.2','russia-rp-v2.4.3'),
   ("('sampler','validation')","('sampler','validation','research')"),
   ("('sampler/','validation/')","('sampler/','validation/','research/')")])
+ archive=R/'archive_source.py'
+ s=archive.read_text('utf8').replace("'.h','.glsl'","'.h','.inc','.xml','.glsl'")
+ s=s.replace("  if p.suffix not in ext and not binary and not rendered:continue", "  lab_apk=rel.parts[0]=='validation' and p.suffix=='.apk' and p.stat().st_size<=2*1024**2\n  if p.suffix not in ext and not binary and not rendered and not lab_apk:continue")
+ archive.write_text(s,encoding='utf8',newline='\n')
  copy('prepare_checkpoint.py',[
   ("OLD=R.parent/'engine-evening-20261208'","OLD=R.parent/'engine-late-20261208'"),
   ('rrp-late-source-checkpoint','rrp-morning-source-checkpoint'),
   ("('sampler','validation')","('sampler','validation','research')")])
+ checkpoint=R/'prepare_checkpoint.py'
+ checkpoint.write_text(checkpoint.read_text('utf8').replace("'.h','.glsl'","'.h','.inc','.xml','.glsl'"),encoding='utf8',newline='\n')
  copy('verify_encrypted_release.py',[('engine-late-20261208','engine-graphics-20261209')])
  for name in ('upload_encrypted_backup.py','export_source_chunk.py','backup-tools/encrypt_source_backup.cjs','backup-tools/decrypt_source_backup.cjs'):copy(name)
  # These inputs are copied only if missing; an expanded future manifest remains.

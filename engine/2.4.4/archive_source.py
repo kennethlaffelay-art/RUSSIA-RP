@@ -15,7 +15,7 @@ def main():
  private=Path.home()/'.codex/private/russia-rp-unified/engine-graphics-20261209';private.mkdir(parents=True,exist_ok=True)
  target=private/('engine-244-'+a.label+'-'+stamp+'.zip');files={}
  excluded={'avd','toolchain','__pycache__','emulator-home','backup','publication','capsules','staging'}
- ext={'.py','.cpp','.h','.glsl','.vert','.frag','.java','.json','.txt','.diff','.map','.md','.toml','.log','.yml','.yaml','.cjs'}
+ ext={'.py','.cpp','.h','.inc','.xml','.glsl','.vert','.frag','.java','.json','.txt','.diff','.map','.md','.toml','.log','.yml','.yaml','.cjs'}
  for p in R.rglob('*'):
   rel=p.relative_to(R)
   if not p.is_file()or p.is_symlink()or any(n in excluded for n in rel.parts):continue
@@ -24,7 +24,8 @@ def main():
   own_preview=rel.parts[0] in ('sampler','validation','research')
   binary=p.suffix in('.so','.dex','.class')and(rel.parts[0]in('build','validation')or own_preview)
   rendered=own_preview and p.suffix=='.png'
-  if p.suffix not in ext and not binary and not rendered:continue
+  lab_apk=rel.parts[0]=='validation' and p.suffix=='.apk' and p.stat().st_size<=2*1024**2
+  if p.suffix not in ext and not binary and not rendered and not lab_apk:continue
   b=p.read_bytes();assert len(b)<=16*1024**2,'Oversized recovery input: '+str(rel);files[rel.as_posix()]=b
  files['toolchain/ndk.json']=(R/'toolchain/ndk.json').read_bytes()
  assert sum(len(b)for n,b in files.items()if n.startswith(('sampler/','validation/','research/'))and n.endswith('.png'))<=10*1024**2,'Preview image budget exceeded'

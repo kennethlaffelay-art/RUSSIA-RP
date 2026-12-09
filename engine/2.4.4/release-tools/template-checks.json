@@ -1,0 +1,101 @@
+{
+  "schema": "rrp-render244-template-checks-v1",
+  "pythonSyntaxFiles": 4,
+  "checks": [
+    {
+      "name": "prepare_builder.py-idempotent-twice",
+      "accepted": true
+    },
+    {
+      "name": "prepare_release_tools.py-idempotent-twice",
+      "accepted": true
+    },
+    {
+      "name": "refuse-target-as-baseline-2.4.4",
+      "refused": true,
+      "reason": "Signed baseline identity differs"
+    },
+    {
+      "name": "real243-AXML-to-2.4.4",
+      "accepted": true
+    },
+    {
+      "name": "refuse-target-as-baseline-2.4.4-compat",
+      "refused": true,
+      "reason": "Signed baseline identity differs"
+    },
+    {
+      "name": "real243-AXML-to-2.4.4-compat",
+      "accepted": true
+    },
+    {
+      "name": "actual-pinned-CLI-stream-target-larger-than-base",
+      "accepted": true
+    },
+    {
+      "name": "stream-wrong-SHA",
+      "refused": true,
+      "reason": "Exact signed243 streaming byte roundtrip differs"
+    },
+    {
+      "name": "stream-overrun",
+      "refused": true,
+      "reason": "Decoded stream exceeded reviewed byte bound"
+    },
+    {
+      "name": "unfrozen-main",
+      "refused": true,
+      "reason": "Final reviewed APK/source pins are not frozen; reconstruction refused"
+    },
+    {
+      "name": "invalid-profile-allowlist",
+      "refused": true,
+      "reason": "243 profile entry allowlist differs"
+    },
+    {
+      "name": "component-static-qa-without-install-claims",
+      "accepted": true
+    },
+    {
+      "name": "unverified-install-claim",
+      "refused": true,
+      "reason": "244 component/static-only QA scope differs"
+    },
+    {
+      "name": "false-app-update-claim",
+      "refused": true,
+      "reason": "Unverified244 installation cannot claim a passed app update"
+    },
+    {
+      "name": "missing-seal",
+      "refused": true,
+      "reason": "QA evidence count differs"
+    },
+    {
+      "name": "foreign-native-binding",
+      "refused": true,
+      "reason": "QA/scene artifact binding differs"
+    },
+    {
+      "name": "empty-scope",
+      "refused": true,
+      "reason": "244 component/static-only QA scope differs"
+    },
+    {
+      "name": "wrong-base",
+      "refused": true,
+      "reason": "243QA identity/scope differs"
+    }
+  ],
+  "sourceSHA256": {
+    "reconstruct_release.py": "638ed13eac8a459b91bd734b3c0d91d4a03c4894806f35f5eb381b55b80b90db",
+    "prepare_publication.py": "0c3355f7b8c4c4c0ba4229fca4da4491998da7506c139dc7920d2e90adc807b5",
+    "create_capsules.py": "80f9c9b89bc4e45a58729b3e33b51fc96eec5f51f2ebf42d45abe2976e776188",
+    "publish.template.yml": "fbebfa7dee4420d31b6b1cc475409ecbd9469ea39b13d857270d916a411a48c6"
+  },
+  "testSourceSHA256": "3555506a2adfc41f4fc26d9ceab25d976fb1e118586bcd36d6d1bd1aefc0785e",
+  "passed": true,
+  "limits": [
+    "Inactive templates and synthetic in-memory descriptors only. No signed244 APK recovery, source encryption, device installation, Git write or publication was performed."
+  ]
+}

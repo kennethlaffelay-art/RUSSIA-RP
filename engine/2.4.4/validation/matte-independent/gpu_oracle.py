@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 sys.dont_write_bytecode=True
 OUT=Path(__file__).resolve().parent;R=OUT.parents[1];W=R.parents[1]
-HELPER=W/'work/engine-late-20261208/validation/anisotropy/host_egl.py'
+HELPER=OUT/'host_egl.py'
 s=importlib.util.spec_from_file_location('matte_host_egl',HELPER);egl=importlib.util.module_from_spec(s);s.loader.exec_module(egl)
 U=C.c_uint;I=C.c_int;F=C.c_float;P=C.c_void_p
 SIZE=128

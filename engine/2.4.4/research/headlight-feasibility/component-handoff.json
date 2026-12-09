@@ -1,0 +1,84 @@
+{
+  "schema": "rrp-secondary-reflective-specular-component-handoff-v1",
+  "state": "source-frozen-OFF-awaiting-independent-GPU-qualification",
+  "ownedStage": "work/engine-graphics-20261209/research/headlight-feasibility",
+  "runtimeEnabled": false,
+  "oldMorningOrLateSourcesModified": false,
+  "files": {
+    "secondary_specular.cpp": {
+      "sha256": "29f09e2fea35093ed196cf75b9041c9b79ab164bfe09b2c3c9177a833ce57b18",
+      "bytes": 3164
+    },
+    "secondary_specular.h": {
+      "sha256": "e1a252cc710c475533382a2797effcf1c792a9b80e9fe347490b197745b15e46",
+      "bytes": 440
+    },
+    "secondary_profiles.h": {
+      "sha256": "32fc599fcf470ac9df9bf9fb1304c25f755e8e33446479677087bfe343259aea",
+      "bytes": 11947
+    },
+    "secondary_sha256.h": {
+      "sha256": "c78c0ef7b67794837d77767774ec27b99d68e4a2858d5689d5d4b8b7eacae32d",
+      "bytes": 2869
+    },
+    "secondary-manifest.json": {
+      "sha256": "3b31fa7cd6e57fcf429f54dfe0944db7d4b4b3318ed482175809f360e915db13",
+      "bytes": 132970
+    },
+    "secondary-build-report.json": {
+      "sha256": "2ba526a31f609ec7577cadc916f9a1c195b07c7e06bfe73da19e96da8cab495e",
+      "bytes": 4903
+    },
+    "energy-oracle.json": {
+      "sha256": "9f47659b6469b6c0f7e9ed1eb0c52122ee66d4a599185b2ac880f907ab3372c4",
+      "bytes": 2507
+    },
+    "scene-spec.json": {
+      "sha256": "3bfb85a0a3bbf1221910a1e12a38f48c0b7b2968b5257d015e4da443d296587c",
+      "bytes": 15687
+    },
+    "family-pairs.json": {
+      "sha256": "9c663e94e271db7eb5929872ad9212d16cfa63cde3784259463e4030d475782c",
+      "bytes": 6157
+    },
+    "ORIGIN-COPY.json": {
+      "sha256": "080ee9021a380f86d1e801f6fb0a651b536cc652112ccae46761a00258411ec8",
+      "bytes": 82839
+    },
+    "position-loss-proof.json": {
+      "sha256": "d29ec1befaf2e0beb3d8fa69a92e5045a2a39fb3b823053e1884664ea31a87ab",
+      "bytes": 4999
+    },
+    "joint-budget-gap.json": {
+      "sha256": "2504db5e715689885a85e8b32ab68c56885498d2abfe83570c64813a09c8741f",
+      "bytes": 1371
+    },
+    "README.ru.txt": {
+      "sha256": "ae515c66e7a16d23ab0081123a3b22884d00096256f4132faf97fdcc1b74dc4d",
+      "bytes": 5217
+    }
+  },
+  "API": "bool rrp::materials::makeSecondarySpecularCandidate(const Candidate& baseline,bool fragmentHighpAvailable,Candidate& output,const char*& reason)",
+  "formulaVersion": "independent-lobes-coverage-v3",
+  "gate": "Exact76 frozen243 reflective multi VS+FS fingerprints and varying metadata; fragment highp required; unknown/matte/changed input leaves output untouched.",
+  "expectedCoreChange": "Parent may later integrate the pure helper after existing reflective multi/normal generation. This research does not install it or alter native hooks.",
+  "compiledCandidateProfiles": 76,
+  "negativeGateCases": 28,
+  "CPUNumericCases": 100000,
+  "newUniforms": 0,
+  "newVaryings": 0,
+  "newHooks": 0,
+  "actualGame": false,
+  "actualGPUByAuthor": false,
+  "graphicsLeaseStatus": "QA matte first; this author has not created a context.",
+  "positionTransportFinding": "A native ARM64 witness produces byte-identical queues for two distinct scaled position/radius worlds, proving source position/radius cannot be recovered from current directional RGB/vector uniforms. No true positional claim.",
+  "historicalChange": "Initial joint-budget-v1 is preserved in the original Morning folder and joint-budget-gap.json. It could let zero-color C3 dampen C2. Parent-approved independent lobes remove that interference; new current C++ outputs were actually rebuilt/captured in Graphics. V2 independent-lobes sources/receipts are preserved in history/independent-v2; they were never GPU-executed. V3 multiplies ONLY the new term by effective output coverage, including existing AlphaModulate, before unchanged native fog/alpha statements.",
+  "limits": [
+    "Strong exact gate may skip semantically equivalent sources with different formatting; no allowlist is widened without evidence.",
+    "The new secondary term changes the BRDF intentionally and bounds extra energy; it is not native-light-model preservation or full physically energy-conserving shading.",
+    "GPU pixel, active metadata, motion, clipping, alpha/blend/fog and integrated wrapper remain pending until independent qualification.",
+    "No true positional headlight/cone, new light source, Android loader/Game frame/phone or performance/FPS claim."
+  ],
+  "effectiveCoverageWeighted": true,
+  "alphaModulatedProfiles": 16
+}

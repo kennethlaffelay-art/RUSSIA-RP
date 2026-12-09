@@ -1,0 +1,173 @@
+{
+  "schema": "rrp-world-native-light-source-ambiguity-v1",
+  "status": "passed",
+  "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+  "cases": [
+    {
+      "world": "controlled-global-primary",
+      "globalPrimaryRGB": [
+        0.2,
+        0.1,
+        0.05
+      ],
+      "pointInput": null,
+      "shaderFlags": "0x206a",
+      "nativeDirectionalUniforms": {
+        "1": [
+          0.30000001192092896,
+          0.15000000596046448,
+          0.07500000298023224
+        ],
+        "2": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "3": [
+          -0.0,
+          -0.0,
+          0.20000000298023224
+        ],
+        "4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "6": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "7": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "queuePacketSHA256": "da5f5c331cc6b38dda80a42db00f13276d5e0b53446fc74cd5742452fcf393df",
+      "queuePacketBytes": 188,
+      "expectedDynamicOnlyPrimaryWeight": 0,
+      "passed": true
+    },
+    {
+      "world": "controlled-produced-point-only",
+      "globalPrimaryRGB": null,
+      "pointInput": {
+        "position": [
+          0.0,
+          0.0,
+          -10.0
+        ],
+        "radius": 20.0,
+        "kind": 0,
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "owner": 0,
+        "rgb": [
+          0.8,
+          0.4,
+          0.2
+        ]
+      },
+      "shaderFlags": "0x206a",
+      "nativeDirectionalUniforms": {
+        "1": [
+          0.30000001192092896,
+          0.15000000596046448,
+          0.07500000298023224
+        ],
+        "2": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "3": [
+          -0.0,
+          -0.0,
+          0.20000000298023224
+        ],
+        "4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "5": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "6": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "7": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "queuePacketSHA256": "da5f5c331cc6b38dda80a42db00f13276d5e0b53446fc74cd5742452fcf393df",
+      "queuePacketBytes": 188,
+      "expectedDynamicOnlyPrimaryWeight": 1,
+      "passed": true
+    }
+  ],
+  "nativeQueuePacketsByteIdentical": true,
+  "nativeUniformsAndShaderFlagsIdentical": true,
+  "desiredDynamicOnlyPrimaryContributionDifferent": true,
+  "conclusion": "Existing typed directional uniforms/flags do not identify whether the first selected light came from the global primary or a produced point light in these supported finite inputs. A shader-only dynamic-only addition cannot universally preserve baked primary/sun without an additional correctly scoped source tag or an enforced proven scene invariant.",
+  "sources": [
+    {
+      "path": "work/engine-graphics-20261209/research/world-lighting-feasibility/prove_source_ambiguity.py",
+      "sha256": "9718f7fb6564729df6c871260c4e8e336fc271a4191791a60f9bf996057f3a02",
+      "bytes": 4141
+    },
+    {
+      "path": "work/engine-graphics-20261209/research/world-lighting-feasibility/probe_array_gate.py",
+      "sha256": "265a5442a744fb403fa78e1497d628772852c463c7bc5e6470d0d374dcfa8e03",
+      "bytes": 5796
+    },
+    {
+      "path": "work/engine-graphics-20261209/research/world-lighting-feasibility/probe_geometry.py",
+      "sha256": "b69f3ad0609ccdaa855bcd3386802a2407607cc7d9745a92a84c10ea996d9b0f",
+      "bytes": 6266
+    },
+    {
+      "path": "work/engine-late-20261208/research/headlight-handoff/probe_uniform_queue.py",
+      "sha256": "65035b3d887cdae625c90b170d1d08851a3f5faf3e20900a30e63269aae526b8",
+      "bytes": 11013
+    },
+    {
+      "path": "work/engine-late-20261208/research/headlight-handoff/probe_handoff.py",
+      "sha256": "6fafa78db08f891723b5fb85cbf5eee26779edff2b3e8c57988b51133908ce42",
+      "bytes": 14426
+    }
+  ],
+  "VMMapBytes": 67108864,
+  "actualGame": false,
+  "actualGLDriver": false,
+  "hooksInstalled": 0,
+  "limits": [
+    "Two controlled ARM64 identity-object/root-frame worlds only; all named finite native/RW/OS/GL boundary stubs remain.",
+    "Global primary RGB is controlled(.2,.1,.05), point RGB(.8,.4,.2), radius20/distance10 produces native quarter intensity. This is an existence witness, not a census of live environment colors.",
+    "Point position/radius/cone are already folded into the selected directional response. No original source type/position/radius tag is added to the existing shader interface.",
+    "No real DFF, normal generation, cache/asset mutation, driver image, live Game, lighting feature or production hook is enabled."
+  ]
+}

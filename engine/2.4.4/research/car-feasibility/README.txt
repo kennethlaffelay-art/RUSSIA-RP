@@ -32,11 +32,20 @@ checked. Mode1 uses 0 when input is exactly zero; otherwise native
 clamp(input, .01, .32)*1.4. This coefficient is not a physical roughness value.
 The missing-reset negative sequence genuinely produces bit24+bit6 together.
 
-The native car callback also contains branches to non-file-backed runtime
-trampolines. No claim is made that every car part or a particular production
-mesh takes the observed static path. The current vehicle-preview fixture assigns
-one controlled shader to its batches and does not prove native part selection.
-Uniform queue transport was not executed in this research.
+The native car callback also branches into existing appended classifier code.
+That code IS file-backed by executable PT_LOAD although absent from the section
+table. An initial section-only parser observation was corrected by explicit
+program-header resolution; native-role-proof.json records the actual bytes.
+
+probe_car_classifier.py executes the exact ARM64 classifier -> SetReflMap ->
+emu_SetEnvMap chain in64MiB,36 controlled cases. Glass/chrome/remapvehicle/body
+controls classify; vehiclelights128/body_int and very low alpha are excluded.
+Only texture virtual enable/bind callbacks are stubs. The reflection raster chain,
+RasterExtOffset=0, material fields, null optional atomic and LOD are synthetic.
+No claim is made that every car part or a particular production mesh takes this
+path. The current vehicle-preview fixture assigns one controlled shader to its
+batches and does not prove native part selection. Uniform queue transport and
+the entire car callback/startup were not executed in this research.
 
 Existing rendering must not be relabelled as a new feature
 --------------------------------------------------------

@@ -1,0 +1,7 @@
+#version 100
+precision mediump float;varying lowp vec4 Out_Color;
+varying highp vec3 rrpD_Normal;varying highp vec3 rrpD_Base;varying highp vec3 rrpD_Gouraud;
+uniform lowp vec4 MaterialDiffuse;uniform lowp vec3 DirLightDiffuseColor;uniform highp vec3 DirLightDirection;
+uniform lowp vec3 DirLight2DiffuseColor;uniform highp vec3 DirLight2Direction;
+highp vec3 rrpD_Curve(highp vec3 c){return clamp(c,0.,1.);}
+uniform lowp float AlphaModulate;void main() {lowp vec4 rrpD_Color=Out_Color;if(any(notEqual(DirLightDiffuseColor,vec3(0.)))||any(notEqual(DirLight2DiffuseColor,vec3(0.)))){highp vec3 rrpD_N=rrpD_Normal;highp float rrpD_Scale=max(max(abs(rrpD_N.x),abs(rrpD_N.y)),abs(rrpD_N.z));if(rrpD_Scale>0.){rrpD_N/=rrpD_Scale;rrpD_N*=inversesqrt(dot(rrpD_N,rrpD_N));}highp vec3 rrpD_D=max(dot(DirLightDirection,rrpD_N),0.)*DirLightDiffuseColor;rrpD_D+=max(dot(DirLight2Direction,rrpD_N),0.)*DirLight2DiffuseColor;rrpD_D*=MaterialDiffuse.xyz;highp vec3 rrpD_Delta=rrpD_Curve(rrpD_Base+rrpD_D)-rrpD_Curve(rrpD_Base+rrpD_Gouraud);rrpD_Color.rgb=clamp(Out_Color.rgb+rrpD_Delta,0.,1.);}lowp vec4 fcolor;fcolor=rrpD_Color;gl_FragColor = fcolor;gl_FragColor.a *= AlphaModulate;}

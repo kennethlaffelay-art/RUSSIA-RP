@@ -283,6 +283,7 @@ bool install() noexcept {
 void disable() noexcept {enabled.store(false,std::memory_order_release);}
 std::string statsJSON() {
     std::lock_guard<std::mutex> lock(gate);std::ostringstream s;
+    const auto successful=successfulMaterialLinks();
     s<<"{\"schema\":1,\"enabled\":"<<(enabled?"true":"false")<<",\"installed\":"<<(installed?"true":"false")
      <<",\"reason\":\""<<reason<<"\",\"calls\":"<<calls<<",\"wrongCaller\":"<<wrongCaller
      <<",\"improvedPrograms\":"<<results[0]<<",\"unknownProfiles\":"<<results[1]
@@ -291,6 +292,9 @@ std::string statsJSON() {
      <<",\"varyingBudget\":"<<results[6]<<",\"compilerUnavailable\":"<<results[7]
      <<",\"cloneCompileFallback\":"<<results[8]<<",\"cloneLinkFallback\":"<<results[9]
      <<",\"fragmentHighpUnavailable\":"<<results[11]
+     <<",\"graphicsVersion\":\"2.4.4\",\"successfulMatteLinks\":"<<successful.matte
+     <<",\"successfulPrelitLinks\":"<<successful.prelit<<",\"successfulCarLinks\":"<<successful.car
+     <<",\"successfulSecondaryLinks\":"<<successful.secondary
      <<",\"nativeExceptions\":"<<(exceptions.load()+results[10].load())
      <<",\"perFragmentEnvironmentReflection\":true,\"authoredCoefficientPreserved\":true"
      <<",\"pbr\":false,\"hdr\":false,\"physicalGameFrameVerified\":false}";

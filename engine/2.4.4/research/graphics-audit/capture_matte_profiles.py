@@ -4,7 +4,7 @@ from datetime import datetime,timezone
 import ast,gc,hashlib,importlib.util,json,sys,zipfile
 sys.dont_write_bytecode=True
 OUT=Path(__file__).resolve().parent;W=OUT.parents[3]
-BASE=W/'work/render-upgrade-20261207/materials'
+BASE=OUT/'helpers'
 
 def sha(b):return hashlib.sha256(b).hexdigest()
 def bind(p):return {'path':p.relative_to(W).as_posix(),'sha256':sha(p.read_bytes()),'bytes':p.stat().st_size}

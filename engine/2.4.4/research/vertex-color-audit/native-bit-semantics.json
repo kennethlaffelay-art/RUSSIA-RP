@@ -1,0 +1,219 @@
+{
+  "schema": "rrp-native-bit-semantics-research-v1",
+  "createdUTC": "2026-12-09T01:37:02.556673+00:00",
+  "status": "captured",
+  "profiles": [
+    {
+      "flags": "0x2022",
+      "GameQuality": 3,
+      "MPSetting": 3,
+      "stages": {
+        "fragment": {
+          "path": "work/engine-graphics-20261209/research/vertex-color-audit/semantic-2022-q3.fragment.glsl",
+          "sha256": "ba780ca71a7376ede6d3c854f74c8bb3db52169ff1e04e6bdf8aa48242a971f0",
+          "bytes": 488
+        },
+        "vertex": {
+          "path": "work/engine-graphics-20261209/research/vertex-color-audit/semantic-2022-q3.vertex.glsl",
+          "sha256": "52e13e910451b1ac2e899a8fa4122fda60408438b703f2d79825cdb4a9a68e5e",
+          "bytes": 1255
+        }
+      },
+      "equals2022": true,
+      "MatteReady": true,
+      "normalApplied": true,
+      "outputUnchangedOnReject": false,
+      "source": {
+        "fragment": "#version 100\nprecision mediump float;uniform sampler2D Diffuse;varying mediump vec2 Out_Tex0;varying lowp vec4 Out_Color;vec4 rrDiffuse(sampler2D s,vec2 uv,float b){vec4 c=texture2D(s,uv,b);vec4 l=texture2D(s,uv,b+1.);float a=1.-smoothstep(.025,.18,abs(l.a-c.a));c.rgb=clamp(c.rgb+clamp(c.rgb-l.rgb,-.10,.10)*a*.40,0.,1.);return c;}\nvoid main() {lowp vec4 fcolor;lowp vec4 diffuseColor=rrDiffuse(Diffuse,Out_Tex0,-.18);    fcolor = diffuseColor;fcolor *= Out_Color;gl_FragColor = fcolor;}",
+        "vertex": "#version 100\nprecision highp float;\nuniform mat4 ProjMatrix;\nuniform mat4 ViewMatrix;\nuniform mat4 ObjMatrix;\nuniform lowp vec3 AmbientLightColor;\nuniform lowp vec4 MaterialEmissive;\nuniform lowp vec4 MaterialAmbient;\nuniform lowp vec4 MaterialDiffuse;\nuniform lowp vec3 DirLightDiffuseColor;\nuniform vec3 DirLightDirection;\nattribute vec3 Position;\nattribute vec3 Normal;\nattribute vec2 TexCoord0;\nattribute vec4 GlobalColor;\nvarying mediump vec2 Out_Tex0;\nvarying lowp vec4 Out_Color;float rrWrap(float d){return max((d+.12)/1.12,0.);}\nvec3 rrShoulder(vec3 c){vec3 h=max(c-.75,0.);return clamp(min(c,.75)+h/(1.+1.6*h),0.,1.);}\nvoid main() {\tvec4 WorldPos = ObjMatrix * vec4(Position,1.0);\tvec4 ViewPos = ViewMatrix * WorldPos;\tgl_Position = ProjMatrix * ViewPos;vec3 WorldNormal=normalize(mat3(ObjMatrix)*Normal);   Out_Tex0 = TexCoord0;vec3 ambEmissLight = vec3(0.0, 0.0, 0.0);vec3 diffColor = vec3(0.0, 0.0, 0.0);ambEmissLight=AmbientLightColor*MaterialAmbient.rgb*.94+MaterialEmissive.rgb;  diffColor += rrWrap(dot(DirLightDirection,WorldNormal)) * DirLightDiffuseColor;diffColor *= MaterialDiffuse.xyz;Out_Color = vec4(ambEmissLight + diffColor, MaterialAmbient.w * GlobalColor.w);Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));}"
+      }
+    },
+    {
+      "flags": "0x2032",
+      "GameQuality": 3,
+      "MPSetting": 3,
+      "stages": {
+        "fragment": {
+          "path": "work/engine-graphics-20261209/research/vertex-color-audit/semantic-2032-q3.fragment.glsl",
+          "sha256": "ba780ca71a7376ede6d3c854f74c8bb3db52169ff1e04e6bdf8aa48242a971f0",
+          "bytes": 488
+        },
+        "vertex": {
+          "path": "work/engine-graphics-20261209/research/vertex-color-audit/semantic-2032-q3.vertex.glsl",
+          "sha256": "52e13e910451b1ac2e899a8fa4122fda60408438b703f2d79825cdb4a9a68e5e",
+          "bytes": 1255
+        }
+      },
+      "equals2022": true,
+      "MatteReady": true,
+      "normalApplied": true,
+      "outputUnchangedOnReject": false,
+      "source": {
+        "fragment": "#version 100\nprecision mediump float;uniform sampler2D Diffuse;varying mediump vec2 Out_Tex0;varying lowp vec4 Out_Color;vec4 rrDiffuse(sampler2D s,vec2 uv,float b){vec4 c=texture2D(s,uv,b);vec4 l=texture2D(s,uv,b+1.);float a=1.-smoothstep(.025,.18,abs(l.a-c.a));c.rgb=clamp(c.rgb+clamp(c.rgb-l.rgb,-.10,.10)*a*.40,0.,1.);return c;}\nvoid main() {lowp vec4 fcolor;lowp vec4 diffuseColor=rrDiffuse(Diffuse,Out_Tex0,-.18);    fcolor = diffuseColor;fcolor *= Out_Color;gl_FragColor = fcolor;}",
+        "vertex": "#version 100\nprecision highp float;\nuniform mat4 ProjMatrix;\nuniform mat4 ViewMatrix;\nuniform mat4 ObjMatrix;\nuniform lowp vec3 AmbientLightColor;\nuniform lowp vec4 MaterialEmissive;\nuniform lowp vec4 MaterialAmbient;\nuniform lowp vec4 MaterialDiffuse;\nuniform lowp vec3 DirLightDiffuseColor;\nuniform vec3 DirLightDirection;\nattribute vec3 Position;\nattribute vec3 Normal;\nattribute vec2 TexCoord0;\nattribute vec4 GlobalColor;\nvarying mediump vec2 Out_Tex0;\nvarying lowp vec4 Out_Color;float rrWrap(float d){return max((d+.12)/1.12,0.);}\nvec3 rrShoulder(vec3 c){vec3 h=max(c-.75,0.);return clamp(min(c,.75)+h/(1.+1.6*h),0.,1.);}\nvoid main() {\tvec4 WorldPos = ObjMatrix * vec4(Position,1.0);\tvec4 ViewPos = ViewMatrix * WorldPos;\tgl_Position = ProjMatrix * ViewPos;vec3 WorldNormal=normalize(mat3(ObjMatrix)*Normal);   Out_Tex0 = TexCoord0;vec3 ambEmissLight = vec3(0.0, 0.0, 0.0);vec3 diffColor = vec3(0.0, 0.0, 0.0);ambEmissLight=AmbientLightColor*MaterialAmbient.rgb*.94+MaterialEmissive.rgb;  diffColor += rrWrap(dot(DirLightDirection,WorldNormal)) * DirLightDiffuseColor;diffColor *= MaterialDiffuse.xyz;Out_Color = vec4(ambEmissLight + diffColor, MaterialAmbient.w * GlobalColor.w);Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));}"
+      }
+    },
+    {
+      "flags": "0x2023",
+      "GameQuality": 3,
+      "MPSetting": 3,
+      "stages": {
+        "fragment": {
+          "path": "work/engine-graphics-20261209/research/vertex-color-audit/semantic-2023-q3.fragment.glsl",
+          "sha256": "11d967fc1fe2a585e602e956851b5a0f8c34c06d09ef5ba5ce7b5655d1369469",
+          "bytes": 546
+        },
+        "vertex": {
+          "path": "work/engine-graphics-20261209/research/vertex-color-audit/semantic-2023-q3.vertex.glsl",
+          "sha256": "52e13e910451b1ac2e899a8fa4122fda60408438b703f2d79825cdb4a9a68e5e",
+          "bytes": 1255
+        }
+      },
+      "equals2022": false,
+      "MatteReady": false,
+      "normalApplied": false,
+      "outputUnchangedOnReject": true,
+      "source": {
+        "fragment": "#version 100\nprecision mediump float;uniform sampler2D Diffuse;varying mediump vec2 Out_Tex0;varying lowp vec4 Out_Color;vec4 rrDiffuse(sampler2D s,vec2 uv,float b){vec4 c=texture2D(s,uv,b);vec4 l=texture2D(s,uv,b+1.);float a=1.-smoothstep(.025,.18,abs(l.a-c.a));c.rgb=clamp(c.rgb+clamp(c.rgb-l.rgb,-.10,.10)*a*.40,0.,1.);return c;}\nvoid main() {lowp vec4 fcolor;lowp vec4 diffuseColor=rrDiffuse(Diffuse,Out_Tex0,-.18);    fcolor = diffuseColor;fcolor *= Out_Color;gl_FragColor = fcolor;/*ATBEGIN*/if (gl_FragColor.a < 0.2) { discard; }/*ATEND*/}",
+        "vertex": "#version 100\nprecision highp float;\nuniform mat4 ProjMatrix;\nuniform mat4 ViewMatrix;\nuniform mat4 ObjMatrix;\nuniform lowp vec3 AmbientLightColor;\nuniform lowp vec4 MaterialEmissive;\nuniform lowp vec4 MaterialAmbient;\nuniform lowp vec4 MaterialDiffuse;\nuniform lowp vec3 DirLightDiffuseColor;\nuniform vec3 DirLightDirection;\nattribute vec3 Position;\nattribute vec3 Normal;\nattribute vec2 TexCoord0;\nattribute vec4 GlobalColor;\nvarying mediump vec2 Out_Tex0;\nvarying lowp vec4 Out_Color;float rrWrap(float d){return max((d+.12)/1.12,0.);}\nvec3 rrShoulder(vec3 c){vec3 h=max(c-.75,0.);return clamp(min(c,.75)+h/(1.+1.6*h),0.,1.);}\nvoid main() {\tvec4 WorldPos = ObjMatrix * vec4(Position,1.0);\tvec4 ViewPos = ViewMatrix * WorldPos;\tgl_Position = ProjMatrix * ViewPos;vec3 WorldNormal=normalize(mat3(ObjMatrix)*Normal);   Out_Tex0 = TexCoord0;vec3 ambEmissLight = vec3(0.0, 0.0, 0.0);vec3 diffColor = vec3(0.0, 0.0, 0.0);ambEmissLight=AmbientLightColor*MaterialAmbient.rgb*.94+MaterialEmissive.rgb;  diffColor += rrWrap(dot(DirLightDirection,WorldNormal)) * DirLightDiffuseColor;diffColor *= MaterialDiffuse.xyz;Out_Color = vec4(ambEmissLight + diffColor, MaterialAmbient.w * GlobalColor.w);Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));}"
+      }
+    },
+    {
+      "flags": "0x202a",
+      "GameQuality": 3,
+      "MPSetting": 3,
+      "stages": {
+        "fragment": {
+          "path": "work/engine-graphics-20261209/research/vertex-color-audit/semantic-202a-q3.fragment.glsl",
+          "sha256": "ba780ca71a7376ede6d3c854f74c8bb3db52169ff1e04e6bdf8aa48242a971f0",
+          "bytes": 488
+        },
+        "vertex": {
+          "path": "work/engine-graphics-20261209/research/vertex-color-audit/semantic-202a-q3.vertex.glsl",
+          "sha256": "ab624857edd5875f8c703135398eedf475e7c227c1957b34cadca892a1d87eb7",
+          "bytes": 1272
+        }
+      },
+      "equals2022": false,
+      "MatteReady": false,
+      "normalApplied": false,
+      "outputUnchangedOnReject": true,
+      "source": {
+        "fragment": "#version 100\nprecision mediump float;uniform sampler2D Diffuse;varying mediump vec2 Out_Tex0;varying lowp vec4 Out_Color;vec4 rrDiffuse(sampler2D s,vec2 uv,float b){vec4 c=texture2D(s,uv,b);vec4 l=texture2D(s,uv,b+1.);float a=1.-smoothstep(.025,.18,abs(l.a-c.a));c.rgb=clamp(c.rgb+clamp(c.rgb-l.rgb,-.10,.10)*a*.40,0.,1.);return c;}\nvoid main() {lowp vec4 fcolor;lowp vec4 diffuseColor=rrDiffuse(Diffuse,Out_Tex0,-.18);    fcolor = diffuseColor;fcolor *= Out_Color;gl_FragColor = fcolor;}",
+        "vertex": "#version 100\nprecision highp float;\nuniform mat4 ProjMatrix;\nuniform mat4 ViewMatrix;\nuniform mat4 ObjMatrix;\nuniform lowp vec3 AmbientLightColor;\nuniform lowp vec4 MaterialEmissive;\nuniform lowp vec4 MaterialAmbient;\nuniform lowp vec4 MaterialDiffuse;\nuniform lowp vec3 DirLightDiffuseColor;\nuniform vec3 DirLightDirection;\nattribute vec3 Position;\nattribute vec3 Normal;\nattribute vec2 TexCoord0;\nattribute vec4 GlobalColor;\nvarying mediump vec2 Out_Tex0;\nvarying lowp vec4 Out_Color;float rrWrap(float d){return max((d+.12)/1.12,0.);}\nvec3 rrShoulder(vec3 c){vec3 h=max(c-.75,0.);return clamp(min(c,.75)+h/(1.+1.6*h),0.,1.);}\nvoid main() {\tvec4 WorldPos = ObjMatrix * vec4(Position,1.0);\tvec4 ViewPos = ViewMatrix * WorldPos;\tgl_Position = ProjMatrix * ViewPos;vec3 WorldNormal=normalize(mat3(ObjMatrix)*Normal);   Out_Tex0 = TexCoord0;vec3 ambEmissLight = vec3(0.0, 0.0, 0.0);vec3 diffColor = vec3(0.0, 0.0, 0.0);ambEmissLight = AmbientLightColor * MaterialAmbient.xyz + GlobalColor.xyz * MaterialDiffuse.xyz;diffColor += rrWrap(dot(DirLightDirection,WorldNormal)) * DirLightDiffuseColor;diffColor *= MaterialDiffuse.xyz;Out_Color = vec4(ambEmissLight + diffColor, MaterialAmbient.w * GlobalColor.w);Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));}"
+      }
+    },
+    {
+      "flags": "0x203a",
+      "GameQuality": 3,
+      "MPSetting": 3,
+      "stages": {
+        "fragment": {
+          "path": "work/engine-graphics-20261209/research/vertex-color-audit/semantic-203a-q3.fragment.glsl",
+          "sha256": "ba780ca71a7376ede6d3c854f74c8bb3db52169ff1e04e6bdf8aa48242a971f0",
+          "bytes": 488
+        },
+        "vertex": {
+          "path": "work/engine-graphics-20261209/research/vertex-color-audit/semantic-203a-q3.vertex.glsl",
+          "sha256": "ab624857edd5875f8c703135398eedf475e7c227c1957b34cadca892a1d87eb7",
+          "bytes": 1272
+        }
+      },
+      "equals2022": false,
+      "MatteReady": false,
+      "normalApplied": false,
+      "outputUnchangedOnReject": true,
+      "source": {
+        "fragment": "#version 100\nprecision mediump float;uniform sampler2D Diffuse;varying mediump vec2 Out_Tex0;varying lowp vec4 Out_Color;vec4 rrDiffuse(sampler2D s,vec2 uv,float b){vec4 c=texture2D(s,uv,b);vec4 l=texture2D(s,uv,b+1.);float a=1.-smoothstep(.025,.18,abs(l.a-c.a));c.rgb=clamp(c.rgb+clamp(c.rgb-l.rgb,-.10,.10)*a*.40,0.,1.);return c;}\nvoid main() {lowp vec4 fcolor;lowp vec4 diffuseColor=rrDiffuse(Diffuse,Out_Tex0,-.18);    fcolor = diffuseColor;fcolor *= Out_Color;gl_FragColor = fcolor;}",
+        "vertex": "#version 100\nprecision highp float;\nuniform mat4 ProjMatrix;\nuniform mat4 ViewMatrix;\nuniform mat4 ObjMatrix;\nuniform lowp vec3 AmbientLightColor;\nuniform lowp vec4 MaterialEmissive;\nuniform lowp vec4 MaterialAmbient;\nuniform lowp vec4 MaterialDiffuse;\nuniform lowp vec3 DirLightDiffuseColor;\nuniform vec3 DirLightDirection;\nattribute vec3 Position;\nattribute vec3 Normal;\nattribute vec2 TexCoord0;\nattribute vec4 GlobalColor;\nvarying mediump vec2 Out_Tex0;\nvarying lowp vec4 Out_Color;float rrWrap(float d){return max((d+.12)/1.12,0.);}\nvec3 rrShoulder(vec3 c){vec3 h=max(c-.75,0.);return clamp(min(c,.75)+h/(1.+1.6*h),0.,1.);}\nvoid main() {\tvec4 WorldPos = ObjMatrix * vec4(Position,1.0);\tvec4 ViewPos = ViewMatrix * WorldPos;\tgl_Position = ProjMatrix * ViewPos;vec3 WorldNormal=normalize(mat3(ObjMatrix)*Normal);   Out_Tex0 = TexCoord0;vec3 ambEmissLight = vec3(0.0, 0.0, 0.0);vec3 diffColor = vec3(0.0, 0.0, 0.0);ambEmissLight = AmbientLightColor * MaterialAmbient.xyz + GlobalColor.xyz * MaterialDiffuse.xyz;diffColor += rrWrap(dot(DirLightDirection,WorldNormal)) * DirLightDiffuseColor;diffColor *= MaterialDiffuse.xyz;Out_Color = vec4(ambEmissLight + diffColor, MaterialAmbient.w * GlobalColor.w);Out_Color=vec4(rrShoulder(Out_Color.rgb),clamp(Out_Color.a,0.,1.));}"
+      }
+    },
+    {
+      "flags": "0x2020",
+      "GameQuality": 3,
+      "MPSetting": 3,
+      "stages": {
+        "fragment": {
+          "path": "work/engine-graphics-20261209/research/vertex-color-audit/semantic-2020-q3.fragment.glsl",
+          "sha256": "920a927ee641e730fdbe57b4d5671632ab4d3eb73029b9978b8be4dff9504b33",
+          "bytes": 228
+        },
+        "vertex": {
+          "path": "work/engine-graphics-20261209/research/vertex-color-audit/semantic-2020-q3.vertex.glsl",
+          "sha256": "4869e5f248105d7047954692f0f027f9fefb8e3280bf9d9514ee15d3148c77ca",
+          "bytes": 400
+        }
+      },
+      "equals2022": false,
+      "MatteReady": false,
+      "normalApplied": false,
+      "outputUnchangedOnReject": true,
+      "source": {
+        "fragment": "#version 100\nprecision mediump float;uniform sampler2D Diffuse;varying mediump vec2 Out_Tex0;void main() {lowp vec4 fcolor;lowp vec4 diffuseColor=texture2D(Diffuse,Out_Tex0,-.18);    fcolor = diffuseColor;gl_FragColor = fcolor;}",
+        "vertex": "#version 100\nprecision highp float;\nuniform mat4 ProjMatrix;\nuniform mat4 ViewMatrix;\nuniform mat4 ObjMatrix;\nattribute vec3 Position;\nattribute vec3 Normal;\nattribute vec2 TexCoord0;\nattribute vec4 GlobalColor;\nvarying mediump vec2 Out_Tex0;\nvoid main() {\tvec4 WorldPos = ObjMatrix * vec4(Position,1.0);\tvec4 ViewPos = ViewMatrix * WorldPos;\tgl_Position = ProjMatrix * ViewPos;Out_Tex0 = TexCoord0;}"
+      }
+    },
+    {
+      "flags": "0x2030",
+      "GameQuality": 3,
+      "MPSetting": 3,
+      "stages": {
+        "fragment": {
+          "path": "work/engine-graphics-20261209/research/vertex-color-audit/semantic-2030-q3.fragment.glsl",
+          "sha256": "805a53b0b8444e62d18f27c8bce94080eb632a5d4486ee69a20847f80fd41777",
+          "bytes": 276
+        },
+        "vertex": {
+          "path": "work/engine-graphics-20261209/research/vertex-color-audit/semantic-2030-q3.vertex.glsl",
+          "sha256": "77487e72ef4976c95918164d905e40ad9043fc8bfb46766dad9759b6dedb7f0b",
+          "bytes": 452
+        }
+      },
+      "equals2022": false,
+      "MatteReady": false,
+      "normalApplied": false,
+      "outputUnchangedOnReject": true,
+      "source": {
+        "fragment": "#version 100\nprecision mediump float;uniform sampler2D Diffuse;varying mediump vec2 Out_Tex0;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;lowp vec4 diffuseColor=texture2D(Diffuse,Out_Tex0,-.18);    fcolor = diffuseColor;fcolor *= Out_Color;gl_FragColor = fcolor;}",
+        "vertex": "#version 100\nprecision highp float;\nuniform mat4 ProjMatrix;\nuniform mat4 ViewMatrix;\nuniform mat4 ObjMatrix;\nattribute vec3 Position;\nattribute vec3 Normal;\nattribute vec2 TexCoord0;\nattribute vec4 GlobalColor;\nvarying mediump vec2 Out_Tex0;\nvarying lowp vec4 Out_Color;void main() {\tvec4 WorldPos = ObjMatrix * vec4(Position,1.0);\tvec4 ViewPos = ViewMatrix * WorldPos;\tgl_Position = ProjMatrix * ViewPos;Out_Tex0 = TexCoord0;Out_Color = GlobalColor;}"
+      }
+    },
+    {
+      "flags": "0x2012",
+      "GameQuality": 3,
+      "MPSetting": 3,
+      "stages": {
+        "fragment": {
+          "path": "work/engine-graphics-20261209/research/vertex-color-audit/semantic-2012-q3.fragment.glsl",
+          "sha256": "de6b9d044d821e8a3b2ce0ed6e2897256bb0cf2f07cc11be709b15eff51203ec",
+          "bytes": 137
+        },
+        "vertex": {
+          "path": "work/engine-graphics-20261209/research/vertex-color-audit/semantic-2012-q3.vertex.glsl",
+          "sha256": "39637dc69f5be04fcb29dae7bcb2cab4c921f68b28106be8ea4e86b0c6aa87d7",
+          "bytes": 1009
+        }
+      },
+      "equals2022": false,
+      "MatteReady": true,
+      "normalApplied": true,
+      "outputUnchangedOnReject": false,
+      "source": {
+        "fragment": "#version 100\nprecision mediump float;varying lowp vec4 Out_Color;void main() {lowp vec4 fcolor;fcolor = Out_Color;gl_FragColor = fcolor;}",
+        "vertex": "#version 100\nprecision highp float;\nuniform mat4 ProjMatrix;\nuniform mat4 ViewMatrix;\nuniform mat4 ObjMatrix;\nuniform lowp vec3 AmbientLightColor;\nuniform lowp vec4 MaterialEmissive;\nuniform lowp vec4 MaterialAmbient;\nuniform lowp vec4 MaterialDiffuse;\nuniform lowp vec3 DirLightDiffuseColor;\nuniform vec3 DirLightDirection;\nattribute vec3 Position;\nattribute vec3 Normal;\nattribute vec4 GlobalColor;\nvarying lowp vec4 Out_Color;void main() {\tvec4 WorldPos = ObjMatrix * vec4(Position,1.0);\tvec4 ViewPos = ViewMatrix * WorldPos;\tgl_Position = ProjMatrix * ViewPos;vec3 WorldNormal=normalize(mat3(ObjMatrix)*Normal);   vec3 ambEmissLight = vec3(0.0, 0.0, 0.0);vec3 diffColor = vec3(0.0, 0.0, 0.0);ambEmissLight=AmbientLightColor*MaterialAmbient.rgb*.94+MaterialEmissive.rgb;  diffColor += max(dot(DirLightDirection, WorldNormal), 0.0) * DirLightDiffuseColor;diffColor *= MaterialDiffuse.xyz;Out_Color = vec4(ambEmissLight + diffColor, MaterialAmbient.w * GlobalColor.w);Out_Color = clamp(Out_Color, 0.0, 1.0);}"
+      }
+    }
+  ],
+  "sourceBinding": {
+    "work/engine-graphics-20261209/research/vertex-color-audit/capture_semantic_flags.py": "690d875e44c203a319572cb984d1d701ca09740ecb14815464afd09be35dd505",
+    "work/engine-graphics-20261209/research/graphics-audit/capture_matte_profiles.py": "d002e7bd0d7f92cf3c99ed58803b7cbe2a2746b593b2f95404c037ee89ccd01b",
+    "work/engine-graphics-20261209/validation/matte-independent/extract_and_check.py": "040697f4ed3ce6534935814ba02503b718bfbfe206869a9c88e3c7bcc3d14d6c"
+  },
+  "actualGame": false,
+  "actualGPU": false,
+  "limits": [
+    "Controlled native source-building and rewrite only; no assertion about actual model shader assignment.",
+    "0x10 shader bit may be ignored under lighting; RWGeometry PRELIT=8 is a different namespace.",
+    "This research does not alter runtime or the qualified96-profile inventory."
+  ]
+}

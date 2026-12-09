@@ -1,0 +1,17 @@
+#version 100
+precision highp float;
+uniform mat4 ProjMatrix;
+uniform mat4 ViewMatrix;
+uniform mat4 ObjMatrix;
+uniform lowp vec3 AmbientLightColor;
+uniform lowp vec4 MaterialEmissive;
+uniform lowp vec4 MaterialAmbient;
+uniform lowp vec4 MaterialDiffuse;
+uniform lowp vec3 DirLightDiffuseColor;
+uniform vec3 DirLightDirection;
+attribute vec3 Position;
+attribute vec3 Normal;
+attribute vec2 TexCoord0;
+attribute vec4 GlobalColor;
+varying mediump vec2 Out_Tex0;
+varying lowp vec4 Out_Color;void main() {	vec4 WorldPos = ObjMatrix * vec4(Position,1.0);	vec4 ViewPos = ViewMatrix * WorldPos;	gl_Position = ProjMatrix * ViewPos;vec3 WorldNormal=normalize(mat3(ObjMatrix)*Normal);   Out_Tex0 = TexCoord0;vec3 ambEmissLight = vec3(0.0, 0.0, 0.0);vec3 diffColor = vec3(0.0, 0.0, 0.0);ambEmissLight=AmbientLightColor*MaterialAmbient.rgb*.94+MaterialEmissive.rgb;  diffColor += max(dot(DirLightDirection, WorldNormal), 0.0) * DirLightDiffuseColor;diffColor *= MaterialDiffuse.xyz;Out_Color = vec4(ambEmissLight + diffColor, MaterialAmbient.w * GlobalColor.w);Out_Color = clamp(Out_Color, 0.0, 1.0);}

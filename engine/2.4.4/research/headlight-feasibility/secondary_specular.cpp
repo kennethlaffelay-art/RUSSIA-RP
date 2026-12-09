@@ -27,17 +27,21 @@ bool makeSecondarySpecularCandidate(const Candidate& baseline,
     std::string positive="any(greaterThan(DirLight2DiffuseColor,vec3(0.)))";
     if(three)positive+="||any(greaterThan(DirLight3DiffuseColor,vec3(0.)))";
     const std::string n=prefix+"N",r=prefix+"R";
-    std::string extra=
-        "highp float rrpSS_E=clamp(EnvMapCoefficient,0.,1.);"
-        "if(rrpSS_E>0.&&("+positive+")){"
+    std::string extra="highp float rrpSS_E=clamp(EnvMapCoefficient,0.,1.);"
+        "highp float rrpSS_Coverage=fcolor.a;";
+    if(known->alphaModulated)extra+="rrpSS_Coverage*=AlphaModulate;";
+    extra+="rrpSS_Coverage=clamp(rrpSS_Coverage,0.,1.);"
+        "if(rrpSS_E>0.&&rrpSS_Coverage>0.&&("+positive+")){"
         "highp float rrpSS_W2=clamp(dot("+n+",DirLight2Direction),0.,1.)*pow(clamp(dot("+r+",DirLight2Direction),0.,1.),10.);"
         "highp vec3 rrpSS_Num=max(DirLight2DiffuseColor,vec3(0.))*rrpSS_W2/(1.+rrpSS_W2);";
     if(three)extra+=
         "highp float rrpSS_W3=clamp(dot("+n+",DirLight3Direction),0.,1.)*pow(clamp(dot("+r+",DirLight3Direction),0.,1.),10.);"
         "rrpSS_Num+=max(DirLight3DiffuseColor,vec3(0.))*rrpSS_W3/(1.+rrpSS_W3);";
-    extra+="fcolor.rgb+=.25*rrpSS_E*rrpSS_Num;}";
+    extra+="fcolor.rgb+=.25*rrpSS_E*rrpSS_Num*rrpSS_Coverage;}";
     // Keep the entire old primary/diffuse/environment/alpha/fog path intact.
-    // When secondary RGB is zero or E<=0 the new branch performs no RGB add.
+    // Zero secondary RGB, E<=0 or effective coverage<=0 performs no RGB add.
+    // Include the existing later AlphaModulate in the NEW term's coverage;
+    // leave the original output-alpha operation in its original position.
     Candidate candidate=baseline;
     candidate.fragment.insert(at+marker.size(),extra);
     output=std::move(candidate);reason="secondary-specular-candidate-ready";return true;

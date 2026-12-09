@@ -3,16 +3,21 @@
 #include "../lighting/skinned-multi/skinned_multi_transform.h"
 #include "../lighting/gradient-next/gradient_transform.h"
 #include "../lighting/matte-next/matte_transform.h"
+#include "../lighting/prelit-next/prelit_transform.h"
+#include "../lighting/car-next/car_transform.h"
+#include "../lighting/secondary-next/secondary_specular.h"
 #include "../lighting/multi-directional-next/multi_transform.h"
 #include "../lighting/lighting_transform.h"
 #include "../lighting/skin_transform.h"
 #include "../normal_math/normal_adapter.h"
 #include <EGL/egl.h>
 #include <array>
+#include <atomic>
 #include <string>
 
 namespace rrp::materials {
 namespace {
+std::atomic<uint64_t> matteLinks{},prelitLinks{},carLinks{},secondaryLinks{};
 bool gradientDerivativesInCurrentContext() {
     const auto* raw=glGetString(GL_VERSION);
     if(!raw)return false;
@@ -87,10 +92,13 @@ LinkResult linkWithMaterialCandidate(GLuint program,LinkProgramFn original) noex
         if(precision<16||range[0]<62||range[1]<62){original(program);return LinkResult::PrecisionUnavailable;}
         std::string vs,fs;if(!shaderSource(vertex,vs)||!shaderSource(fragment,fs)){original(program);return LinkResult::Unknown;}
         GLint maximum=0;glGetIntegerv(GL_MAX_VARYING_VECTORS,&maximum);
-        Candidate candidate;const char* gradientReason=nullptr;const char* matteReason=nullptr;const char* skinnedMultiReason=nullptr;const char* multiReason=nullptr;const char* skinReason=nullptr;const char* lightingReason=nullptr;const char* environmentReason=nullptr;
+        Candidate candidate;const char* gradientReason=nullptr;const char* matteReason=nullptr;const char* prelitReason=nullptr;const char* carReason=nullptr;const char* skinnedMultiReason=nullptr;const char* multiReason=nullptr;const char* skinReason=nullptr;const char* lightingReason=nullptr;const char* environmentReason=nullptr;
+        bool matte=false,prelit=false,car=false;
         const bool ready=maximum>0&&(
             (makeGradientCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,gradientReason)&&gradientDerivativesInCurrentContext())||
-            makeMatteLightingCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,matteReason)||
+            (matte=makeMatteLightingCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,matteReason))||
+            (prelit=makePrelitMatteCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,prelitReason))||
+            (car=makeCarReflectionCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,carReason))||
             makeSkinnedMultiDirectionalCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,skinnedMultiReason)||
             makeMultiDirectionalCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,multiReason)||
             makeSkinLightingCandidate(vs,fs,static_cast<unsigned>(maximum),candidate,skinReason)||
@@ -99,6 +107,8 @@ LinkResult linkWithMaterialCandidate(GLuint program,LinkProgramFn original) noex
         if(!ready) {
             const bool varyingBudget=(gradientReason&&std::string(gradientReason)=="varying-budget")||
                                      (matteReason&&std::string(matteReason)=="varying-budget")||
+                                     (prelitReason&&std::string(prelitReason)=="varying-budget")||
+                                     (carReason&&std::string(carReason)=="varying-budget")||
                                      (skinnedMultiReason&&std::string(skinnedMultiReason)=="varying-budget")||
                                      (multiReason&&std::string(multiReason)=="varying-budget")||
                                      (skinReason&&std::string(skinReason)=="varying-budget")||
@@ -109,6 +119,11 @@ LinkResult linkWithMaterialCandidate(GLuint program,LinkProgramFn original) noex
         // The source is already vetted above. Correct world-scale normals while
         // leaving bone deformation, uniforms, alpha and fragment formula intact.
         improveNormalMatrix(candidate);
+        // Fingerprints include the corrected normal helper. Apply the overlay
+        // only after it, and keep the baseline unchanged on an unknown family.
+        Candidate overlay;const char* secondaryReason=nullptr;
+        const bool secondary=makeSecondarySpecularCandidate(candidate,true,overlay,secondaryReason);
+        if(secondary)candidate=std::move(overlay);
         Clone v,f;if(!v.compile(GL_VERTEX_SHADER,candidate.vertex)||!f.compile(GL_FRAGMENT_SHADER,candidate.fragment)) {
             original(program);return LinkResult::CloneCompileFailed;
         }
@@ -116,9 +131,17 @@ LinkResult linkWithMaterialCandidate(GLuint program,LinkProgramFn original) noex
         original(program);GLint linked=0;glGetProgramiv(program,GL_LINK_STATUS,&linked);
         restore.restore();
         if(linked!=GL_TRUE){original(program);return LinkResult::CloneLinkFailed;}
+        if(matte)matteLinks.fetch_add(1,std::memory_order_relaxed);
+        if(prelit)prelitLinks.fetch_add(1,std::memory_order_relaxed);
+        if(car)carLinks.fetch_add(1,std::memory_order_relaxed);
+        if(secondary)secondaryLinks.fetch_add(1,std::memory_order_relaxed);
         return LinkResult::Improved;
     } catch(...) {
         original(program);return LinkResult::Exception;
     }
+}
+SuccessfulMaterialLinks successfulMaterialLinks() noexcept {
+    return {matteLinks.load(std::memory_order_relaxed),prelitLinks.load(std::memory_order_relaxed),
+            carLinks.load(std::memory_order_relaxed),secondaryLinks.load(std::memory_order_relaxed)};
 }
 }
