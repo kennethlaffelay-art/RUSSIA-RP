@@ -1,0 +1,215 @@
+Ресурсы и возврат snapshot в RUSSIA RP 2.4.3 / code 97
+Исследование 9 декабря 2026 года. APK, DEX, кэш и native-библиотеки не менялись.
+
+1. Что установлено по точному APK
+
+Разобраны все 15 DEX: 15 116 классов и 106 339 определений методов. Найдены
+74 метода с выбранными прямыми вызовами resource / inventory / EntitySnaps API.
+Это статический индекс, а не список реально выполненных обработчиков.
+Таблица resources.arsc имеет SHA256
+0e83ef3553e94e258c53800abbb756f26ea72b239a770e7172d351f13d2f92a1.
+В ней один пакет com.russiarp.hudx, package ID 0x7f, и 8 069 уникальных resource ID.
+Manifest приложения использует com.russiarp.client. JNI namespace com.wn.blackrussia
+и Java R-классы также сохраняют собственные имена; это отдельные контракты.
+
+Фактические записи ARSC и encoded static R-поля совпали:
+
+  com.russiarp.hudx:id/brHudMoney       0x7f090130
+  com.russiarp.hudx:id/brHudRoot        0x7f090132
+  com.russiarp.hudx:id/ui_layout        0x7f0904cc
+  com.russiarp.hudx:id/main_fl_root     0x7f0902f8
+  com.russiarp.hudx:id/snap_model_tag   0x7f090417
+  com.russiarp.hudx:id/brDonateTileImage 0x7f09011e
+  com.russiarp.hudx:drawable/back2      0x7f070087
+  com.russiarp.hudx:drawable/tuning_back 0x7f07030e
+
+R-классы здесь не имеют <clinit>. Их поля прочитаны без загрузки классов.
+Наличие ID ещё не доказывает, что нужный View находится в текущем дереве Activity.
+
+2. Что делает getIdentifier и чего не делает имя приложения
+
+Первичный reference: Android 16 / API 36, tag android-16.0.0_r1,
+commit 99b01a65cc4c104933788b3143285ab6bae65827. Скачаны только 14 небольших
+исходных файлов платформы, без SDK, emulator, Android-сборки и dependency download.
+Хеши и строки сохранены в primary-source-pins.json.
+
+Resources.getIdentifier делегирует ResourcesImpl. Для цифровой строки существует
+отдельная ветвь Integer.parseInt; brHudMoney и brHudRoot к ней не относятся.
+Затем идут AssetManager.getResourceIdentifier, JNI и AssetManager2::GetResourceId.
+ResourceUtils извлекает явные package:type/entry. Только отсутствующие package
+и type берутся из defPackage / defType. AssetManager2 сравнивает имя пакета
+с LoadedPackage::GetPackageName, затем ищет type и entry в строковых пулах.
+LoadedPackage читает имя из ARSC package header. Числовое runtime ID remapping
+не является автоматическим псевдонимом имени пакета приложения.
+
+Следовательно, при наборе ресурсов только из исследованной таблицы:
+
+  getIdentifier("brHudMoney", "id", "com.russiarp.client") → совпадения нет;
+  getIdentifier("brHudMoney", "id", "com.russiarp.hudx") → запись 0x7f090130;
+  getIdentifier("com.russiarp.hudx:id/brHudMoney", "id", "com.russiarp.client")
+    → явный package управляет выбором, запись 0x7f090130 остаётся доступной.
+
+Это вывод о таблице и указанной реализации Android, а не выполненный вызов на
+телефоне. ResourcesManager может включать splits, shared libraries, overlays
+и ResourcesLoader. Не сняты фактические AssetManager tables, custom hooks и
+vendor framework устройства. targetSdk 36 не превращает старую ОС в API 36.
+
+В текущей APK-цепи от RenderGameActivity до внешнего android.app.Activity нет
+собственного getPackageName. AppCompatActivity переопределяет getResources;
+его VectorEnabledTintResources / ResourcesWrapper передают getIdentifier дальше
+с теми же тремя аргументами. В исследованных обёртках package alias не найден.
+MirageApplication загружает launcher JSON; Java-установка alias ресурсов в его
+доступных методах не выявлена. Полный native audit этим не заменяется.
+
+3. Реальные fallback и каталог изображений
+
+BagWindow.present передаёт короткие имена brHudMoney / brHudRoot, type "id"
+и game.getPackageName(). При getIdentifier = 0 числового fallback нет:
+для cash используется пустая строка, а изменение HUD alpha пропускается.
+Word offsets: @0014–@003d и @0145–@0166. Если ID найден, findViewById всё ещё
+может вернуть null или View другого типа. Наблюдавшийся дефект здесь не заявлен.
+
+Другие обработчики имеют свои ветви:
+
+  DonateTileAdapter.drawableFor: пустое имя или lookup = 0 → R.drawable.back2.
+  UILayoutDonatePreviewPack.bind: lookup = 0 → R.drawable.back2.
+  BrTuning.drawableByName: lookup = 0 → R.drawable.tuning_back.
+  BrHud.updateAmmo: lookup = 0 → не заменять background текущего weapon View.
+
+Поэтому нельзя переносить вывод BagWindow на все картинки магазина.
+В assets/json/donate-items.json из 371 строк:
+
+  62 содержат полное com.russiarp.hudx:drawable/...; все 51 уникальное полное имя
+     найдено в ARSC, независимо от fallback package приложения;
+  178 используют короткое image_test, 45 — image_test4; этих записей нет в ARSC;
+  86 не содержат imageId. Отсутствие JSON-поля не подменяется утверждением
+     о runtime default модели / Gson.
+
+DonateTileAdapter.bindImage сначала очищает snapshot tag и ставит drawableFor,
+затем для типов 2 / 7 / 11 вызывает EntitySnaps.load: соответственно snapshot
+type 1 / 2 / 0. Поэтому отсутствующий placeholder resource не равен отсутствующей
+конечной картинке модели. У остальных типов может остаться fallback back2.
+Данные о ценах, правах и платежах в этом проходе не анализировались.
+
+4. Полная доступная Java-цепь inventory preview
+
+RenderGameActivity.showDialog передаёт запрос нашему RussiaDialogController.
+Controller ставит обработку в Handler(main Looper); ID 29560 вне его allowlist.
+Host.showOriginal вызывает исходный Multiplayer.showDialog, который использует
+runOnUiThread. Его lambda передаёт обычный диалог в BrDialogWindow.show.
+BrDialogWindow вызывает BagWindow.open; после gate по ID / заголовку / body
+создаётся BagWindow, present создаёт InventoryModels и вызывает load(body).
+
+InventoryModels.load разбирает строки "Одежда" и "Оружие N". request проверяет
+isModelAvailable, создаёт InventoryModels$1 extends ImageView с Context, сохраняет
+цель в private final targets и передаёт её в EntitySnaps.load. У proxy нет
+переопределения post, attach callback или явного setId / addView в доступном Java.
+Его constructor вызывает ImageView(Context). В reference AOSP такой View имеет
+NO_ID = -1 и сам по себе не подключается к Window. Target escaping в native
+очередь остаётся границей анализа; native attachment / producer thread не доказаны.
+
+Наш CatalogImages.tryLoad принимает только основной поток, ID brDonateTileImage
+и стандартную камеру store tile. У inventory proxy нет такого ID, и его камеры
+также другие: для type 1 — 0 / 0 / -12 / 1.05; для другого пути —
+15 / 0 / -72 / 1. Это не общий загрузчик изображений любого окна.
+Существующий prefix не следует расширять на все ImageView ради обхода очереди.
+
+5. Холодный результат и готовый bitmap идут разными путями
+
+EntitySnaps.load вычисляет Long key из type, modelId, color1, color2:
+  (((type * 31 + modelId) * 31 + color1) * 31 + color2).
+rotX / rotY / rotZ / zoom в key не входят. Это контракт существующего кэша,
+не обещание глобальной уникальности или корректного ракурса при любой новой UI.
+
+Если bitmap уже в cache, load ставит snapshot tag и напрямую вызывает
+ImageView.setImageBitmap. Для inventory proxy это запускает его override,
+кодирование bitmap в worker и доставку listener через main Handler.
+
+При cache miss requested.add(key) допускает одну native-постановку. Повторный
+pending запрос того же key получает tag и возвращается без нового nativeAddToQueue;
+Java fan-out к нескольким ожидающим View в этом методе не найден.
+Если модель недоступна, key удаляется из requested. Иначе вызывается
+nativeAddToQueue(ImageView, type, modelId, camera, colors, key).
+
+При непустых bytes и положительных width / height обработчик
+setToImageView(ImageView, bytes, width, height, key) создаёт bitmap и кладёт его
+в общий cache до вызова ImageView.post. Captured Runnable затем сверяет Long tag
+и только при совпадении вызывает setImageBitmap. В доступных DEX нет прямого
+Java caller setToImageView; наличие JNI-подобного receiver не устанавливает,
+какой native producer его вызовет, в каком потоке и с какой attach state.
+
+В reference AOSP API 36 View.post:
+  при mAttachInfo != null передаёт Runnable в Handler владельца;
+  иначе сохраняет Runnable в HandlerActionQueue этого View и возвращает true.
+dispatchAttachedToWindow переносит очередь в Handler и обнуляет mRunQueue.
+Сам true здесь не означает, что setImageBitmap уже выполнен или вообще будет
+выполнен без attach. HandlerActionQueue.executeActions тоже только передаёт работу
+в Handler; реальную доставку определяет его очередь.
+
+Поэтому, если proxy действительно остаётся detached и используется этот путь
+framework, холодный callback может остаться ожидающим attach, хотя bitmap уже
+попал в cache. Повторное открытие тогда использует другой, cached путь.
+Это условная цепь из статических фактов. На телефоне такой симптом не измерялся.
+Другие native пути, framework hooks и состояние cache до открытия не закрыты.
+
+6. Закрытие и поздний callback
+
+BagWindow.finished выставляется до программного dismiss / ответа. release
+вызывает InventoryModels.close, очищает pendingModels и снимает ссылку WebView.
+InventoryModels.closed является volatile. close очищает snapshot tags всех targets,
+очищает targets и вызывает encoder.shutdownNow. Proxy проверяет closed до enqueue,
+worker повторно проверяет его до main post, main callback — до listener.
+BagWindow listener дополнительно проверяет finished; flush требует pageReady,
+web != null и !finished. Очистка tag гасит старый EntitySnaps Runnable, если тот
+всё же выполнится после attach. Это разные уровни защиты, а не одна отмена timer.
+
+Эти guards не доказывают, что любой callback отменён, native global references
+освобождены или Activity всегда вызывает inventory release. Сильные ссылки /
+циклы сами по себе не являются измеренной утечкой. Владение native cache/map,
+thread producer и полный сценарий пересоздания Activity остаются открытыми.
+
+7. Что проверять на устройстве перед исправлением
+
+Для resource lookup зафиксировать actual Activity / Resources class,
+getPackageName(), getResourceName(0x7f090130) и результаты короткого имени
+с app package, с resource package и полного имени. Затем отдельно проверить
+findViewById / TextView, наличие HUD root и восстановление alpha после закрытия.
+Не менять package приложения ради одного resource lookup.
+
+Для snapshot проверять первый cache miss, второй pending target с тем же key,
+повторное cached открытие, смену tag до ответа и закрытие до worker / main callback.
+Нужно измерить isAttachedToWindow / getHandler у proxy, возврат post и фактическое
+исполнение Runnable. Проверить реальные skin / weapon модели; картинки store art
+из CatalogImages не являются этим native preview gate.
+
+Если дефект подтверждён, для фиксированных HUD Views предпочтителен проверенный
+R.id, а для динамических имён — явный namespace с сохранением уже полного имени
+и текущего fallback. Для cold proxy нужен owned callback на main Handler,
+независимый от attach, с сохранением key/tag и closed / finished проверок.
+У текущих BagWindow / InventoryModels / EntitySnaps нет восстановленного editable
+source среди 15 owned adapter Java файлов. Поэтому этот проход не предлагает
+непроверенный DEX patch и не меняет широкий CatalogImages prefix.
+
+8. Доказательства и границы
+
+resource-resolution-contract.json — компактный итог с method / word / source pins.
+resource-entry-proof.json — actual ARSC, resource names и imageId bindings.
+r-field-bindings.json — encoded R constants, сверенные с ARSC.
+java-paths-index.json — все прямые selected callsites; java-paths-raw.json — методы.
+snapshot-resource-bytecode.txt — читаемые instructions с исходными word offsets.
+primary-source-pins.json и platform/ — первичные исходники Android с commit / SHA.
+
+Guide опирается на свежие DEX / ARSC payloads. Исторический source compile lineage
+остаётся квалифицированным, как в sealed UI / GUI lifecycle reports. Не выполнены
+Android / Game / WebView / native / device tests, не создан новый APK, не применён
+candidate patch и не объявлено исправление runtime-дефекта. Три прежних scope
+UI / bootstrap / gui-lifecycle остаются запечатанными и не менялись.
+
+Первичные ссылки (прочитаны 9 декабря 2026 года через HTTPS Gitiles raw):
+https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/core/java/android/content/res/Resources.java
+https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/core/java/android/content/res/ResourcesImpl.java
+https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/libs/androidfw/AssetManager2.cpp
+https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/libs/androidfw/LoadedArsc.cpp
+https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/core/java/android/app/ResourcesManager.java
+https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/core/java/android/view/View.java
+https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/core/java/android/view/HandlerActionQueue.java

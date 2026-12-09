@@ -1,0 +1,35 @@
+{
+  "schema": "rrp-material-intents-static-lint-v1",
+  "staticVerdict": "STATIC_COMPATIBLE_INTENT",
+  "qualification": "NOT_QUALIFIED",
+  "errors": [],
+  "reviews": [
+    {
+      "code": "ACTUAL_PASS_SELECTOR_AND_VBO_BINDING_NOT_OBSERVED",
+      "entry": 0
+    },
+    {
+      "code": "ACTUAL_PASS_SELECTOR_AND_VBO_BINDING_NOT_OBSERVED",
+      "entry": 1
+    }
+  ],
+  "entriesChecked": 2,
+  "inventory": {
+    "attributesSHA256": "ee4a12c04b2450429d27ca9f7a12b908d405632869454ec7a28c7c37ad182f96",
+    "materialChunkEntries": 3248
+  },
+  "runtimeOrGamePASS": false,
+  "activationAllowedByThisTool": false,
+  "coverage": {
+    "coveredEntries": 2,
+    "inventoryEntries": 3248,
+    "complete": false
+  },
+  "limits": [
+    "Study-only schema; not consumed by launcher/native engine and cannot activate a material.",
+    "Material chunk identity is not proven renderer pass/material-slot identity; aliases/plugin handling are outside this tool.",
+    "Declared four weights/palette/semantics are not proof actual shader text or selector uses them.",
+    "Map hashes are syntax-checked only: no image read, reconstruction, color-space metadata or texture upload verification.",
+    "Finite schema checks cannot certify tangent generation, PBR quality, animation, GPU limits, alpha pass or device performance."
+  ]
+}

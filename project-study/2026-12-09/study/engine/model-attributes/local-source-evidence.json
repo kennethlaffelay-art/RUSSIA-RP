@@ -1,0 +1,252 @@
+{
+  "schema": "rrp-selected94-format-reference-v1",
+  "sources": [
+    {
+      "path": "work/crmp-mobile-rebase-20261206/client/revc-android/native/vendor/librw/src/geometry.cpp",
+      "bytes": 27085,
+      "sha256": "e70f5efd6d7b2ab44355249534c0cae122f964338fcf388782cad5c2480fd509",
+      "sites": [
+        {
+          "line": 24,
+          "pattern": "SurfaceProperties",
+          "text": "static SurfaceProperties defaultSurfaceProps = { 1.0f, 1.0f, 1.0f };"
+        },
+        {
+          "line": 38,
+          "pattern": "numTexCoordSets =",
+          "text": "geo->numTexCoordSets = (flags & 0xFF0000) >> 16;"
+        },
+        {
+          "line": 39,
+          "pattern": "numTexCoordSets =",
+          "text": "if(geo->numTexCoordSets == 0)"
+        },
+        {
+          "line": 40,
+          "pattern": "numTexCoordSets =",
+          "text": "geo->numTexCoordSets = (geo->flags & TEXTURED)  ? 1 :"
+        },
+        {
+          "line": 54,
+          "pattern": "PRELIT",
+          "text": "if(geo->flags & PRELIT)"
+        },
+        {
+          "line": 61,
+          "pattern": "PRELIT",
+          "text": "if(geo->flags & PRELIT && geo->numVertices){"
+        },
+        {
+          "line": 138,
+          "pattern": "SurfaceProperties",
+          "text": "SurfaceProperties surfProps;"
+        },
+        {
+          "line": 140,
+          "pattern": "SurfaceProperties",
+          "text": "static SurfaceProperties reset = { 1.0f, 1.0f, 1.0f };"
+        },
+        {
+          "line": 156,
+          "pattern": "PRELIT",
+          "text": "if(geo->flags & PRELIT)"
+        },
+        {
+          "line": 175,
+          "pattern": "hasNormals",
+          "text": "int32 hasNormals = stream->readI32();"
+        },
+        {
+          "line": 178,
+          "pattern": "hasNormals",
+          "text": "if(hasNormals)"
+        },
+        {
+          "line": 210,
+          "pattern": "PRELIT",
+          "text": "if(geo->flags&geo->PRELIT)"
+        },
+        {
+          "line": 247,
+          "pattern": "PRELIT",
+          "text": "if(this->flags & PRELIT)"
+        },
+        {
+          "line": 380,
+          "pattern": "PRELIT",
+          "text": "if(this->flags & PRELIT)"
+        },
+        {
+          "line": 389,
+          "pattern": "PRELIT",
+          "text": "if(this->flags & PRELIT){"
+        },
+        {
+          "line": 883,
+          "pattern": "mat->color =",
+          "text": "mat->color = this->color;"
+        },
+        {
+          "line": 915,
+          "pattern": "MatStreamData",
+          "text": "struct MatStreamData"
+        },
+        {
+          "line": 929,
+          "pattern": "MatStreamData",
+          "text": "MatStreamData buf;"
+        },
+        {
+          "line": 942,
+          "pattern": "mat->color =",
+          "text": "mat->color = buf.color;"
+        },
+        {
+          "line": 946,
+          "pattern": "SurfaceProperties",
+          "text": "stream->read32(&mat->surfaceProps, sizeof(SurfaceProperties));"
+        },
+        {
+          "line": 970,
+          "pattern": "MatStreamData",
+          "text": "MatStreamData buf;"
+        },
+        {
+          "line": 973,
+          "pattern": "MatStreamData",
+          "text": "writeChunkHeader(stream, ID_STRUCT, sizeof(MatStreamData)"
+        },
+        {
+          "line": 1003,
+          "pattern": "MatStreamData",
+          "text": "size += 12 + sizeof(MatStreamData);"
+        }
+      ]
+    },
+    {
+      "path": "work/crmp-mobile-rebase-20261206/client/revc-android/native/vendor/librw/src/skin.cpp",
+      "bytes": 13446,
+      "sha256": "f2884f6dfcc73c0bdbc4205a2176861186a54cc2de0a581d85ed40384c3c715b",
+      "sites": [
+        {
+          "line": 135,
+          "pattern": "numBones, numUsedBones",
+          "text": "stream->read8(header, 4);  // numBones, numUsedBones,"
+        },
+        {
+          "line": 142,
+          "pattern": "oldFormat",
+          "text": "bool oldFormat = header[1] == 0;"
+        },
+        {
+          "line": 146,
+          "pattern": "oldFormat",
+          "text": "if(oldFormat)"
+        },
+        {
+          "line": 152,
+          "pattern": "oldFormat",
+          "text": "if(!oldFormat)"
+        },
+        {
+          "line": 155,
+          "pattern": "read8(skin->indices",
+          "text": "stream->read8(skin->indices, geometry->numVertices*4);"
+        },
+        {
+          "line": 157,
+          "pattern": "read32(skin->weights",
+          "text": "stream->read32(skin->weights, geometry->numVertices*16);"
+        },
+        {
+          "line": 159,
+          "pattern": "oldFormat",
+          "text": "if(oldFormat)"
+        },
+        {
+          "line": 164,
+          "pattern": "oldFormat",
+          "text": "if(oldFormat){"
+        },
+        {
+          "line": 169,
+          "pattern": "oldFormat",
+          "text": "if(!oldFormat)"
+        },
+        {
+          "line": 196,
+          "pattern": "oldFormat",
+          "text": "bool oldFormat = version < 0x34000;"
+        },
+        {
+          "line": 198,
+          "pattern": "oldFormat",
+          "text": "if(oldFormat){"
+        },
+        {
+          "line": 207,
+          "pattern": "oldFormat",
+          "text": "if(!oldFormat)"
+        },
+        {
+          "line": 212,
+          "pattern": "oldFormat",
+          "text": "if(oldFormat)"
+        },
+        {
+          "line": 217,
+          "pattern": "oldFormat",
+          "text": "if(!oldFormat)"
+        },
+        {
+          "line": 271,
+          "pattern": "read8(skin->indices",
+          "text": "stream->read8(skin->indices, numVertices*4);"
+        },
+        {
+          "line": 272,
+          "pattern": "read32(skin->weights",
+          "text": "stream->read32(skin->weights, numVertices*16);"
+        }
+      ]
+    },
+    {
+      "path": "work/crmp-mobile-rebase-20261206/client/revc-android/native/vendor/librw/src/rwobjects.h",
+      "bytes": 23886,
+      "sha256": "15434f1df0ec454f1fba15299efdaf46e4c37e9e38730495264cdbc469ed55bf",
+      "sites": [
+        {
+          "line": 526,
+          "pattern": "TexCoords *texCoords",
+          "text": "TexCoords *texCoords[8];"
+        },
+        {
+          "line": 528,
+          "pattern": "MorphTarget *morphTargets",
+          "text": "MorphTarget *morphTargets;"
+        },
+        {
+          "line": 562,
+          "pattern": "PRELIT",
+          "text": "PRELIT    = 0x08,"
+        },
+        {
+          "line": 563,
+          "pattern": "NORMALS",
+          "text": "NORMALS   = 0x10,"
+        },
+        {
+          "line": 566,
+          "pattern": "TEXTURED2",
+          "text": "TEXTURED2 = 0x80,"
+        },
+        {
+          "line": 583,
+          "pattern": "NORMALS",
+          "text": "LOCKNORMALS      = 0x0004,"
+        }
+      ]
+    }
+  ],
+  "scope": "Vendored librw stream layout reference only; not proof this reVC library renders the active SAMP/CRMP models."
+}

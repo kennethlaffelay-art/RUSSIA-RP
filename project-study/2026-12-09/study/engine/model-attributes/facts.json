@@ -1,0 +1,158 @@
+{
+  "schema": "rrp-selected94-fact-boundary-matrix-v1",
+  "createdUTC": "2026-12-09T02:55:09.964663+00:00",
+  "claims": [
+    {
+      "id": "selection",
+      "status": "confirmed_static",
+      "claim": "94 selected models: 73 vehicles and 21 skins; not all donor models.",
+      "evidence": [
+        "attributes.json",
+        "model-table.json"
+      ]
+    },
+    {
+      "id": "payload_integrity",
+      "status": "confirmed_fresh_bounded",
+      "claim": "94 source DFF hashes and 127 overlay counterpart hashes match historical modelProof; non-texture leaf payload invariants pass.",
+      "evidence": [
+        "attributes.json"
+      ]
+    },
+    {
+      "id": "cache_link",
+      "status": "confirmed_pin_linkage",
+      "claim": "Current APK embedded target/source-plan pins match the three model IMG overlay outputs. Whole APK/IMG/pack hashes are inherited from named evidence.",
+      "evidence": [
+        "cache-provenance.json"
+      ]
+    },
+    {
+      "id": "core_layout",
+      "status": "confirmed_static",
+      "claim": "1090 non-native geometry chunks; all have one morph target with positions and normals.",
+      "evidence": [
+        "attributes.json",
+        "aggregate.json"
+      ]
+    },
+    {
+      "id": "uv_sets",
+      "status": "confirmed_static",
+      "claim": "840 geometry chunks have one UV set, 249 have two, one BMX geometry has none.",
+      "evidence": [
+        "supplemental.json"
+      ]
+    },
+    {
+      "id": "vertex_color",
+      "status": "confirmed_core_schema",
+      "claim": "No core PRELIT arrays or extra-night-color chunk 0x253f2f9 in selected data; opaque extensions remain unqualified.",
+      "evidence": [
+        "aggregate.json",
+        "supplemental.json"
+      ]
+    },
+    {
+      "id": "material_alpha",
+      "status": "confirmed_static_limited",
+      "claim": "417 core material alpha values are below 255; actual blend/alpha-test/pass classification is unknown.",
+      "evidence": [
+        "supplemental.json"
+      ]
+    },
+    {
+      "id": "normal_review",
+      "status": "confirmed_static",
+      "claim": "411 normal lengths differ from unit length by >0.01; 129 near-zero normals participate only in zero-area position triangles.",
+      "evidence": [
+        "tangent-inputs.json",
+        "supplemental.json"
+      ]
+    },
+    {
+      "id": "skin_weights",
+      "status": "confirmed_static",
+      "claim": "All 21 skins contain significant fourth weights, total 36956 vertices, max fourth≈0.22865. Four influences must be preserved.",
+      "evidence": [
+        "attributes.json",
+        "aggregate.json"
+      ]
+    },
+    {
+      "id": "bone_indices",
+      "status": "confirmed_static_limited",
+      "claim": "All selected skins have 32 bones; all raw index bytes, including zero-weight slots, are <=31. This is not a universal renderer palette limit.",
+      "evidence": [
+        "attributes.json",
+        "aggregate.json"
+      ]
+    },
+    {
+      "id": "captured_xyz",
+      "status": "confirmed_exact_historical_text",
+      "claim": "One controlled captured variant uses xyz only; no fourth matrix contribution or handwritten remainder appears. This does not identify current runtime selector.",
+      "evidence": [
+        "shader-compatibility.json"
+      ]
+    },
+    {
+      "id": "current_xyzw",
+      "status": "confirmed_source_receipt",
+      "claim": "Current known skin-profile inventory has 28 pairs: 10 xyz and 18 xyzw. Its header SHA matches its pinned build report. Actual selected model/pass matching remains unknown.",
+      "evidence": [
+        "shader-compatibility.json"
+      ]
+    },
+    {
+      "id": "uv_degeneracy",
+      "status": "confirmed_static_thresholded",
+      "claim": "86265 nondegenerate position triangles have UV0 determinant near zero; UV1 cannot be presumed an authored lightmap/normal-map set.",
+      "evidence": [
+        "tangent-inputs.json"
+      ]
+    },
+    {
+      "id": "tangents",
+      "status": "format_boundary",
+      "claim": "No tangent array in the checked core geometry schema; custom extension payloads were not fully interpreted. No tangent basis or PBR semantics inferred.",
+      "evidence": [
+        "local-source-evidence.json",
+        "GUIDE.ru.txt"
+      ]
+    },
+    {
+      "id": "draw_budget",
+      "status": "measurement_unknown",
+      "claim": "Geometry, atomic, material and logical vertex-byte counts are inventory values, not actual GPU draw calls, strides or memory residency.",
+      "evidence": [
+        "model-table.json",
+        "supplemental.json"
+      ]
+    },
+    {
+      "id": "appearance",
+      "status": "runtime_unknown",
+      "claim": "No current physical phone frame, animated pose, LOD/damage state, GPU upload layout, or FPS was verified.",
+      "evidence": [
+        "GUIDE.ru.txt"
+      ]
+    },
+    {
+      "id": "ownership",
+      "status": "reference_boundary",
+      "claim": "Vendored librw documents stream layout but does not establish that reVC singleplayer renderer is the active SAMP/CRMP rendering path.",
+      "evidence": [
+        "local-source-evidence.json"
+      ]
+    },
+    {
+      "id": "activation",
+      "status": "not_performed",
+      "claim": "No asset/model/native/server change, binary export, cache activation, Game, GLES, emulator, SQL or FTP action performed in this scope.",
+      "evidence": [
+        "GUIDE.ru.txt"
+      ]
+    }
+  ]
+}

@@ -8,11 +8,12 @@ R=Path(__file__).resolve().parent;W=R.parents[1]
 TEXT={'.py','.json','.txt','.md','.h','.cpp','.glsl','.vert','.frag','.java','.yml','.yaml','.cjs','.log'}
 SKIP={'backup','snapshots','publication','toolchain','__pycache__'}
 PUBLIC_EXCLUDE={'study/cache/native-caps-discovery/bank-selection/mp-selector-proof-v1.json'}
+PUBLIC_EXCLUDE_PREFIX=('study/ui/resource-resolution/platform/',)
 def sha(b):return hashlib.sha256(b).hexdigest()
 def gitsha(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--label',choices=('wip','final'),default='wip');a=ap.parse_args()
- files={};public={}
+ files={};public={};json_checked=0
  for p in R.rglob('*'):
   rel=p.relative_to(R)
   if not p.is_file()or p.is_symlink()or any(n in SKIP for n in rel.parts):continue
@@ -22,9 +23,12 @@ def main():
   assert p.stat().st_size<=4*1024**2,'Oversized study input: '+str(rel)
   b=p.read_bytes();name=rel.as_posix();files[name]=b
   if text:b.decode('utf8')
+  if p.suffix=='.json':
+   def reject_constant(value):raise ValueError('Non-JSON numeric constant in '+name)
+   json.loads(b.decode('utf8'),parse_constant=reject_constant);json_checked+=1
   # Large raw traces stay complete in the authenticated private recovery ZIP.
   # The source checkpoint carries their hashes; concise curated reports are public.
-  if (text or picture) and len(b)<=600000 and name not in PUBLIC_EXCLUDE:public[name]=b
+  if (text or picture) and len(b)<=600000 and name not in PUBLIC_EXCLUDE and not name.startswith(PUBLIC_EXCLUDE_PREFIX):public[name]=b
  assert sum(map(len,files.values()))<=64*1024**2,'Study snapshot budget exceeded'
  cfg=configparser.ConfigParser();cfg.read(W/'work/unified-launch-20261206/server/private/maze-db.cfg',encoding='utf-8-sig')
  ftp=json.loads((W/'work/unified-launch-20261206/server/private/maze-ftp.json').read_text('utf-8-sig'))
@@ -55,7 +59,7 @@ def main():
  if local.exists():known.update(json.loads(local.read_text('utf8'))['gitBlobSHA1'])
  payload={'files':[{'path':n,'bytes':len(b),'sha256':sha(b),'gitBlobSHA1':gitsha(b),'encoding':'base64'if n.endswith('.png')else'utf-8','knownGitBlob':gitsha(b)in known,**({'content':base64.b64encode(b).decode()if n.endswith('.png')else b.decode('utf8')}if gitsha(b)not in known else{})}for n,b in sorted(public.items())]}
  (R/'source-checkpoint-public.json').write_text(json.dumps(payload,ensure_ascii=False),encoding='utf8')
- receipt={'schema':'rrp-study-snapshot-input-v1','privateZIP':str(target),'bytes':target.stat().st_size,'sha256':sha(target.read_bytes()),'members':len(files)+1,'publicFiles':len(public),'allMembersVerified':True,'secretCanaryPassed':True,'keyIncluded':False,'plaintextUploaded':False}
+ receipt={'schema':'rrp-study-snapshot-input-v1','privateZIP':str(target),'bytes':target.stat().st_size,'sha256':sha(target.read_bytes()),'members':len(files)+1,'publicFiles':len(public),'JSONFilesParsed':json_checked,'allMembersVerified':True,'secretCanaryPassed':True,'keyIncluded':False,'plaintextUploaded':False}
  backup=R/'backup';backup.mkdir(exist_ok=True);(backup/('input-'+stamp+'.json')).write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf8')
  print(json.dumps(receipt),flush=True)
 if __name__=='__main__':main()

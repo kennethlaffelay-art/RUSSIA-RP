@@ -1,0 +1,76 @@
+{
+  "schema": "rrp-selected94-captured-skin-variant-boundary-v1",
+  "status": "captured_variant_has_three_contributions_only",
+  "shader": {
+    "path": "work/engine-evening-20261208/lighting/skinned-multi/captured/flags-000060c2-bones32-quality3.vertex.glsl",
+    "bytes": 2500,
+    "sha256": "df37df087a2c5831dd268148e844a18a6d873af2e132a958df2903405f099720"
+  },
+  "sourceProof": {
+    "path": "work/engine-evening-20261208/lighting/skinned-multi/capture-proof.json",
+    "bytes": 155928,
+    "sha256": "5152fa7ab4ba65cb62cf373503cb001a9f542e842eefd9ad60ce684a6ae86334"
+  },
+  "captureScript": {
+    "path": "work/engine-evening-20261208/lighting/skinned-multi/capture_profiles.py",
+    "bytes": 3819,
+    "sha256": "eded9c8ed26e5aa100bf6243485ba2fb5671116490730790886be3fbff17dd0f"
+  },
+  "generationProof": {
+    "path": "work/engine-evening-20261208/lighting/skinned-multi/generation-proof.json",
+    "bytes": 42789,
+    "sha256": "7b264d0d9c7fcb79cc062ea87bead49db2a81445e80fd06783f22b99c2340602"
+  },
+  "qualificationReceipt": {
+    "path": "work/engine-evening-20261208/lighting/skinned-multi/skinned-multi-qualification.json",
+    "bytes": 3728,
+    "sha256": "0691b5d583b7ee2d59575b1224dd829df3edd4f396189a7f51f10c2a5d4bd79f"
+  },
+  "currentKnownProfileInventory": {
+    "path": "work/project-study-20261209/study/engine/skin-variants/profile-influences-v1.json",
+    "bytes": 24019,
+    "sha256": "9a173db6dfb4d0ca3b9ec728e574a9de1564733492cc533221e8dfdf2ed86013",
+    "profilePairs": 28,
+    "influenceGroups": {
+      "3": 10,
+      "4": 18
+    },
+    "sourceHeader": {
+      "path": "work/engine-late-20261208/lighting/known_skin_profiles.h",
+      "bytes": 98770,
+      "sha256": "19007578680f256431c4237bf624fccec7fdaa27e98a3e7303aa8b38111c4e67"
+    },
+    "sourceHeaderMatchesPinnedBuildReport": true,
+    "statement": "Current known-profile header already contains four-influence variants; historical xyz capture is not exhaustive."
+  },
+  "producerInputMP_SHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+  "producerInputGame_SHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+  "controls": {
+    "flags": "0x60c2",
+    "controlledRQMaxBones": 32,
+    "controlledGameQuality": 3
+  },
+  "matrixContributions": [
+    "x",
+    "y",
+    "z"
+  ],
+  "matrixArrayVec4Slots": 96,
+  "threeVec4PerBone": true,
+  "fourthIndexFetchPresent": false,
+  "fourthWeightPresent": false,
+  "handwrittenRemainderContributionPresent": false,
+  "textReview": "Whole main() constructs Btl from x/y/z only. Constant homogeneous Btl[3] is not a fourth weighted matrix.",
+  "selectedAssets": {
+    "skins": 21,
+    "skinsWithFourthWeights": 21,
+    "fourthWeightVertices": 36956,
+    "maxFourthWeight": 0.22864989936351776
+  },
+  "conclusion": "This exact captured variant is not a universal four-influence implementation; preserve four weights and qualify actual variant selection.",
+  "limits": [
+    "Capture is controlled historical builder/rewriter evidence, not observation of current APK VBOs or real geometry shader selection.",
+    "No current runtime deformation defect, universal 32-bone limit, or physical GPU/phone PASS is claimed.",
+    "No native builder, emulator, Game, GLES or shader compiler was executed by this study."
+  ]
+}

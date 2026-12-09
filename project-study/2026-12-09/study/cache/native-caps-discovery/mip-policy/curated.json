@@ -1,0 +1,107 @@
+{
+  "schema": "rrp-mip-policy-curated-v1",
+  "createdUTC": "2026-12-09T02:48:36.755238+00:00",
+  "status": "passed-readonly-finite-slices",
+  "scope": "Pinned actual APK2.4.3 Game/MP code in bounded Unicorn VMs; no Android runtime or GPU. Separate append-only refinement, not a change to earlier sealed reports.",
+  "canonicalReports": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/mip-policy/proof-v1.json",
+      "bytes": 145906,
+      "sha256": "79a252a883a29c0447d272f56108481ea037c78487e4e7ffb23a860262dcdee2"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/mip-policy/top-mip-policy-proof-v1.json",
+      "bytes": 74472,
+      "sha256": "b7d6a04921d1d8aded9129984c33d5b27834e7eb52522968ee990e7cc2c3fc2b"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/mip-policy/before-after-proof-v1.json",
+      "bytes": 13739,
+      "sha256": "6e5b48d0d2080809e30c879cd6d8dbcf81762a9fd0d6955103c6fa873d7e6a29"
+    }
+  ],
+  "sources": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/mip-policy/probe_mip_policy.py",
+      "bytes": 6385,
+      "sha256": "489737023469f87fcb352c928e61fa86e9e547380057001e3d50e029c32e8534"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/mip-policy/probe_top_mip_policy.py",
+      "bytes": 8980,
+      "sha256": "1ac9ca35bddd587fd25b167e8d90ca8252d4843e43b365ff50b1fefc30ad552d"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/mip-policy/probe_before_after.py",
+      "bytes": 10043,
+      "sha256": "c6e20a25f33b2a288e8e077b98a3138b96625187c8c365350c8934d702e88626"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/mip-policy/curate_mip_policy.py",
+      "bytes": 5111,
+      "sha256": "4a0282a177058c50d2f9b92901f615315a28c3e8467423ba36a7dcfefadaddf8"
+    }
+  ],
+  "guide": {
+    "path": "work/project-study-20261209/study/cache/native-caps-discovery/mip-policy/CURRENT.ru.txt",
+    "bytes": 10218,
+    "sha256": "85e7cabf1a747bfb9b716ce204e10306f5538f7019f87d69ec80e0799e3ba1a3"
+  },
+  "ABIs": {
+    "arm64-v8a": {
+      "SDKFlagGetterAndProxyCases": 6,
+      "topMipPolicyCases": 18,
+      "exactRecordBeforeAfterCases": 4,
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "MPSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd"
+    },
+    "armeabi-v7a": {
+      "SDKFlagGetterAndProxyCases": 6,
+      "topMipPolicyCases": 18,
+      "exactRecordBeforeAfterCases": 4,
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "MPSHA256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907"
+    }
+  },
+  "findings": [
+    {
+      "id": "SDK-local-disable-flag",
+      "status": "proved-conditional-local",
+      "summary": "MP SDK disableMipChainForce is a one-byte NOBITS/default0 field. Actual local MP GetMipCount returns1 with flag1; actual original Game GetMipCount stays10 for tested full chains. MP total-size proxy targets original Game via dlsym; model bridge is explicit, actual Android symbol self-binding not proved."
+    },
+    {
+      "id": "MP-top-mip-policy",
+      "status": "proved-finite-native-slice",
+      "summary": "A separate MP LoadFullTexture postdecode branch reads Game-base RQCaps[8]. With original mip flag, width>=5, valid category index/pointer, category value!=10 and entry lowflags!=7, it forwards a half-resolution container starting after exactly original encoded level0. The remaining chain is retained; source bytes are unchanged."
+    },
+    {
+      "id": "g23-before-after-quality-interaction",
+      "status": "proved-exact-record-conditional",
+      "texture": "r7s_3b56d8b06ccb5d370001",
+      "summary": "Pinned pre-generation23 single-level BC1 and current mip-chain record have identical encoded level0. Native MP forwards512x512 before and256x256 after under cap8=1 and eligible metadata; cap8=0 forwards512x512 for both. Device chip/cap8, actual metadata and successful hook remain unobserved."
+    }
+  ],
+  "priorities": [
+    {
+      "priority": 1,
+      "action": "When an authorized physical-device test becomes available, record actual selected bank/format, Game resolved RQCaps address/bytes, cached chip, category/entry values and forwarded width/mip/pointer offset. Hash APK and manifest; compare same scene/texture. Do not equate bank source size with runtime width."
+    },
+    {
+      "priority": 2,
+      "action": "Before future asset mip activation, finite-check before/after headers through current native quality policy. Preserve mip-chain and encoded top bytes, and qualify whether level0 remains selected on intended profiles."
+    },
+    {
+      "priority": 3,
+      "action": "If product quality policy needs adjustment, implement an explicit scoped source-level quality decision after device evidence. Do not globally clear RQCaps[8]: it is shared by other renderer/streaming decisions. Do not reuse the MP-local disable flag as proof of Game behavior."
+    }
+  ],
+  "unknowns": [
+    "Actual Android dynamic symbol resolution/interposition and hook-install success",
+    "Actual phone cached deviceChip and resulting RQCaps bytes",
+    "Native metadata parse values for the active physical bank, category and per-entry flags",
+    "Driver/GPU appearance, scene streaming, concurrency, performance and memory on device",
+    "Behavior of every317 candidate variant record; exact pair is one record, guards cover three positive formats"
+  ],
+  "noProductionOrCacheMutation": true,
+  "priorSealedReportsModified": false
+}

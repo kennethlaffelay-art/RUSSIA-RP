@@ -127,7 +127,7 @@ def analyze(run):
   result['pubvarTableNamesAndAddressesEqual']=before['pubvars']==after['pubvars']
   if result['wholeAMXByteExact']:
    result['versionPubvarsInheritedByByteIdentity']={'_pawncmd_version':333,'_pawncmd_is_gamemode':1,'_pawnraknet_version':140,'Streamer_IncludeFileVersion':0x294}
-  result['status']='passed_single_relocated_byte_exact_rebuild'if result['wholeAMXByteExact']and state['exitCode']==0 and not errors else'rebuild_completed_with_differences_or_errors'
+  result['status']='passed_single_relocated_byte_exact_rebuild'if result['wholeAMXByteExact']and state['exitCode']==0 and not errors else'compiled_with_structural_parity_but_different_bytes'if state['exitCode']==0 and not errors else'rebuild_completed_with_errors'
  else:result['status']='bounded_rebuild_did_not_produce_AMX'
  result['limits']=['One relocated Windows replay, not all OS/CPU/compiler/environment combinations.',
   'Source lock195covers compiler input tree, not every runtime scriptfile/SQL/map/cache dependency.',

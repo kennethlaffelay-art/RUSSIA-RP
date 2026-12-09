@@ -1,0 +1,151 @@
+{
+  "schema": "rrp-material-intents-study-selfcheck-v1",
+  "cases": [
+    {
+      "case": "legacy_intent_with_four_weights_is_only_static_compatible",
+      "expectedError": null,
+      "passed": true,
+      "errorCodes": [],
+      "runtimeQualificationAlwaysFalse": true
+    },
+    {
+      "case": "stale_inventory_pin",
+      "expectedError": "SOURCE_PIN_MISMATCH",
+      "passed": true,
+      "errorCodes": [
+        "SOURCE_PIN_MISMATCH"
+      ],
+      "runtimeQualificationAlwaysFalse": true
+    },
+    {
+      "case": "stale_model_pin",
+      "expectedError": "MODEL_PIN_MISMATCH",
+      "passed": true,
+      "errorCodes": [
+        "MODEL_PIN_MISMATCH"
+      ],
+      "runtimeQualificationAlwaysFalse": true
+    },
+    {
+      "case": "four_weight_skin_rejects_xyz_only_declaration",
+      "expectedError": "INSUFFICIENT_SHADER_INFLUENCES",
+      "passed": true,
+      "errorCodes": [
+        "INSUFFICIENT_SHADER_INFLUENCES"
+      ],
+      "runtimeQualificationAlwaysFalse": true
+    },
+    {
+      "case": "palette_31_cannot_cover_index31",
+      "expectedError": "INSUFFICIENT_SHADER_BONE_PALETTE",
+      "passed": true,
+      "errorCodes": [
+        "INSUFFICIENT_SHADER_BONE_PALETTE"
+      ],
+      "runtimeQualificationAlwaysFalse": true
+    },
+    {
+      "case": "BMX_part_has_no_UV0",
+      "expectedError": "REQUIRED_UV_SET_ABSENT",
+      "passed": true,
+      "errorCodes": [
+        "REQUIRED_UV_SET_ABSENT"
+      ],
+      "runtimeQualificationAlwaysFalse": true
+    },
+    {
+      "case": "PRELIT_absent",
+      "expectedError": "REQUIRED_PRELIT_ABSENT",
+      "passed": true,
+      "errorCodes": [
+        "REQUIRED_PRELIT_ABSENT"
+      ],
+      "runtimeQualificationAlwaysFalse": true
+    },
+    {
+      "case": "nonfinite_constant_color",
+      "expectedError": "INVALID_CONSTANT_VERTEX_RGBA",
+      "passed": true,
+      "errorCodes": [
+        "INVALID_CONSTANT_VERTEX_RGBA"
+      ],
+      "runtimeQualificationAlwaysFalse": true
+    },
+    {
+      "case": "overflowing_integer_color",
+      "expectedError": "INVALID_CONSTANT_VERTEX_RGBA",
+      "passed": true,
+      "errorCodes": [
+        "INVALID_CONSTANT_VERTEX_RGBA"
+      ],
+      "runtimeQualificationAlwaysFalse": true
+    },
+    {
+      "case": "duplicate_model_material_key",
+      "expectedError": "DUPLICATE_MATERIAL_KEY",
+      "passed": true,
+      "errorCodes": [
+        "DUPLICATE_MATERIAL_KEY"
+      ],
+      "runtimeQualificationAlwaysFalse": true
+    },
+    {
+      "case": "bool_not_accepted_as_numeric_ID",
+      "expectedError": "INVALID_MATERIAL_KEY",
+      "passed": true,
+      "errorCodes": [
+        "INVALID_MATERIAL_KEY"
+      ],
+      "runtimeQualificationAlwaysFalse": true
+    },
+    {
+      "case": "normal_map_without_UV_contract",
+      "expectedError": "MAP_MODE_REQUIRES_EXPLICIT_UV",
+      "passed": true,
+      "errorCodes": [
+        "AUTHORED_MAP_METADATA_REQUIRED",
+        "MAP_MODE_REQUIRES_EXPLICIT_UV",
+        "TANGENT_POLICY_REQUIRED"
+      ],
+      "runtimeQualificationAlwaysFalse": true
+    },
+    {
+      "case": "normal_data_marked_sRGB",
+      "expectedError": "NUMERIC_MATERIAL_MAP_MARKED_SRGB",
+      "passed": true,
+      "errorCodes": [
+        "NUMERIC_MATERIAL_MAP_MARKED_SRGB"
+      ],
+      "runtimeQualificationAlwaysFalse": true
+    },
+    {
+      "case": "syntactically_authored_map_still_NOT_QUALIFIED",
+      "expectedError": null,
+      "passed": true,
+      "errorCodes": [],
+      "runtimeQualificationAlwaysFalse": true
+    },
+    {
+      "case": "non_object_plan",
+      "expectedError": "PLAN_NOT_OBJECT",
+      "passed": true,
+      "errorCodes": [
+        "PLAN_NOT_OBJECT"
+      ],
+      "runtimeQualificationAlwaysFalse": true
+    },
+    {
+      "case": "empty_plan_cannot_look_complete",
+      "expectedError": "NO_ENTRIES",
+      "passed": true,
+      "errorCodes": [
+        "NO_ENTRIES"
+      ],
+      "runtimeQualificationAlwaysFalse": true
+    }
+  ],
+  "passed": true,
+  "assetOrShaderExecuted": false,
+  "productModified": false,
+  "fixturePlanIsNotGameConfiguration": true
+}

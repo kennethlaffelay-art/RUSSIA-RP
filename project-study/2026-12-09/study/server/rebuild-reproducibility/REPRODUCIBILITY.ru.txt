@@ -1,0 +1,146 @@
+Воспроизводимость сборки PWN700 / AMX07d —09.12.2026
+
+Папка из195закреплённых source-файлов успешно собирается после переноса в
+новую приватную директорию:0ошибок,7765warnings,тот же размер AMX. Но полученный
+AMX не совпадает побайтно с configured-file baseline07d. Поэтому результат
+нельзя называть byte-exact reproducibility или GamePASS. Причина различия
+пока не установлена; текущий игровой сбой этим исследованием не подтверждён.
+
+Сначала проверены receipts и builder
+
+Исходник main:
+SHA256 70009a2b7bc99c2e0e25faaca3577f43cf5ddbc14f7e9206f0f2a7ed0e7824ba.
+Baseline AMX:
+SHA256 07d9974528dd02aefed5482340b5df504631f38c975dd5affd2ff11f69a98dc4.
+Существующий final-services-build-verification фиксирует одну успешную
+сборку этого результата; ABI/deploy receipts связывают имена/hash/набор natives.
+Самостоятельного clean relocated rebuild receipt именно для700/07d в
+исследованной цепочке не найдено. Статическое равенство deployment copy не
+заменяет повторное получение бинарника компилятором.
+
+Точный build_final_services.py SHA256
+d01a2cb4a58c65c0152b6bd176e19e21d1a67431fa4aedc10d88ecc4c614ddb8
+задаёт cwd gamemodes и аргументы:
+reBR.pwn -i../pawno/include -S4096 -O1 -v2 -d2 -orrp-purchase-services-final.amx
+Отдельные command-line defines не передаются. Это не означает отсутствия
+macros/predefines внутри headers, компилятора или условных ветвей.
+Builder с патчами исходника повторно не запускался.
+
+Зачем понадобился один эксперимент
+
+Существующие receipts не закрывали перенос дерева в чистую папку, зависимость
+от внешних prefix/include и полный fingerprint companion pawnc.dll.
+Выполнена одна разрешённая bounded offline сборка. Сырые195source copies,
+AMX, compiler log, disputed operands/offsets/селекторы/source context находятся
+только в новой папке под
+~/.codex/private/russia-rp-unified/project-study-20261209/.
+Публичный private-run-locator.json содержит только указатель на этот run.
+AMX,плагины,сервер,SQL и донорские builder-скрипты не исполнялись.
+
+Компилятор скопирован в тот же private run и проверен по hash:
+pawncc.exe28672B,
+SHA256 8f5445733fca6047bcda4c761528ca85a6ed44822f775a27cf699f1124292569;
+pawnc.dll228352B,
+SHA256 409a71923b513142eaeb05c9aec1395def3fc8e701dfa9da82c4e001353b9af6.
+Все195source copies проверены до и после сборки и остались неизменны.
+Оригинальные compiler input pins после опыта тоже совпадают.
+Лимит одного процесса:45секунд и16MiB raw log. Лимиты не сработали.
+Счётчик compilerInvocations=1 записан перед запуском. Повторных сборок не было;
+последующие Python-проходы только читают уже полученные приватные артефакты.
+
+Что совпало и что различается
+
+Новый AMX25437752B:
+SHA256 e5c092d2dd64fc10d2feb03d82754e6817ba17d028207718ea6ea8ea92bf75fe.
+Совпали параметры header/image/debug sizes, public/native/library/pubvar tables,
+их порядок, имена и адреса. Natives388,publics934. Весь код статически разобран
+по version-specific opcode metadata:614837инструкций; последовательность
+opcode names и ширина всех инструкций совпадают. Это не исполнение AMX.
+
+Отличаются ровно2физических байта, соответствующих одному operand word.
+Это различие code segment, поэтому объявить его только debug/path metadata
+нельзя. Значения,точные offsets,селекторы,связанный source/command context
+публично не сохранены. Детали доступны только в private run.
+
+Гипотеза __time/__date проверена и не объяснила наблюдаемое различие.
+Compiler3.10.10 действительно создаёт такие builtin strings, но static
+сопоставление данного результата не подтвердило, что эти поля являются
+источником двух отличий. В195source files literal references к этим двум
+именам не найдены; это отдельный ограниченный факт,а не универсальный вывод
+о возможностях macro expansion. Маскировать неизвестный operand ради
+«нормализованного PASS» нельзя. Никакой исправленный/нормализованный AMX
+в этом исследовании не создавался и не предлагался к установке.
+
+Postbuild provenance и значение различия
+
+Статически проверены8скриптов прямой build/deploy/package/archive цепочки
+и5точных receipts, перечисленных с SHA в provenance-review.json.
+Установленной provenance отдельного postbuild-AMX byte patch не найдено.
+Exact final builder изменяет PWN перед pawncc, затем сразу хеширует его output.
+Проверенные helpers готовят отдельные verifier/guard artifacts и переносят
+hash-pinned candidate payloads. MiniApp builder относится к другой candidate
+ветке; его наличие не доказывает patch frozen07d.
+
+Это ограниченная проверка доступной цепочки. Неучтённый manual/outside-lineage
+patch не исключён. В исследованных historical final receipts нет независимой
+привязки прежнего pawnc.dll hash. Поэтому нельзя выбрать между исторически
+иной toolchain state, незафиксированным преобразованием и compiler-dependent
+генерацией только на основании одного опыта. Compiler nondeterminism здесь
+не объявляется доказанной причиной.
+
+Спорный участок сопоставлен через debug metadata с inline-assembly кодом,
+где есть запись памяти. Его начальный operand нельзя автоматически считать
+обычной окончательной switch→CASEtable связью. Намерение и выполнение
+runtime перепривязки этим read-only аудитом не сертифицированы. Структурная
+порча настроенного AMX и причина какого-либо краша не установлены.
+Disk-file identity по-прежнему не является наблюдением loaded process memory.
+
+Что опыт говорит о переносимости всей папки
+
+Для этой активной Windows-конфигурации достаточно перенесённого frozen дерева
+195source files и закреплённого compiler pair, чтобы получить compile success
+без дополнительных найденных system include directories. Оригинальный и
+приватный compiler tree не имеют default include directory; исследованные
+possible cwd/prefix inputs имели одинаковый статус наличия. Результат закрывает
+только этот конкретный clean relocation опыт,а не все conditional branches.
+Полный implicit/predefined macro environment не перечислялся и не замораживался.
+
+Это не переносимость на Linux или другой compiler build. И не подтверждение
+доставки scriptfiles,SQL schema/seed,asset/model/cache/UI/runtime dependencies.
+Система .so/core и ограничения памяти остаются отдельным ABI исследованием
+study/server/plugin-abi-review. Набор195source pins не равен полной папке всех
+runtime ресурсов и не делает OnGameModeInit безопасным для productionDB.
+
+Практические правила следующих работ
+
+— Сохранять единый fingerprint compiler executable + companion DLL, исходников,
+  cwd/argv и effective prefix/include environment. Hash одного pawncc.exe
+  недостаточен для строгого утверждения об идентичном историческом toolchain.
+— Отдельно маркировать compile success, таблицы ABI, полную byte identity,
+  source-linked assembly behavior и реальный Game/runtime результат.
+— Не заменять текущий бинарник только потому, что новая сборка имеет0errors
+  или «такие же natives». Неподтверждённое code difference требует provenance.
+— Для окончательной byte-reproducibility оценки нужен исходный полный
+  compiler-pair/postprocessing receipt либо отдельно согласованная дальнейшая
+  диагностика. Второй компиляторный запуск в этот scope не входит.
+— Raw logs, source context и бинарники оставлять private; public snapshots
+  содержат только hashes/options/counts и санитарные conclusions.
+
+Файлы для проверки
+
+rebuild-result.json — фактический один запуск и сравнение headers/tables.
+post-input-integrity.json — целостность inputs после компиляции.
+provenance-review.json — bounded inspection цепочки и недоказанная причина.
+opcode-difference-summary.json — статический layout comparison,без operands.
+difference-classification.json — проверенная и не подтвердившаяся temporal гипотеза.
+target-integrity-summary.json — граница интерпретации,не VM validity PASS.
+
+Первичные version-specific источники прочитаны09.12.2026:
+https://github.com/pawn-lang/compiler/releases/tag/v3.10.10
+https://github.com/pawn-lang/compiler/blob/v3.10.10/source/compiler/sc2.c#L129
+https://github.com/pawn-lang/compiler/blob/v3.10.10/source/compiler/sc1.c#L1593
+https://github.com/pawn-lang/compiler/blob/v3.10.10/source/compiler/sc6.c#L496
+https://github.com/pawn-lang/compiler/blob/v3.10.10/source/compiler/pawndisasm.c
+https://github.com/pawn-lang/compiler/blob/v3.10.10/source/amx/amxdbg.h
+Использованы только metadata/исходники этих инструментов. Pawndisasm executable
+не запускался; AMX execution не выполнялось.

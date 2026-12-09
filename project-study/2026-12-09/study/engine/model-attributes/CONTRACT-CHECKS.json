@@ -1,0 +1,104 @@
+{
+  "schema": "rrp-selected94-static-contract-check-matrix-v1",
+  "checks": [
+    {
+      "id": "source-selection-pins",
+      "verdict": "PASS",
+      "implementation": "Implemented",
+      "toolOrEvidence": "inspect_selected.py",
+      "interpretation": "94 names, IDs, historical before hashes and structural selected metadata matched."
+    },
+    {
+      "id": "overlay-target-payloads",
+      "verdict": "PASS",
+      "implementation": "Implemented",
+      "toolOrEvidence": "inspect_selected.py",
+      "interpretation": "127 selected counterpart hashes and protected leaf payload invariants matched."
+    },
+    {
+      "id": "current-cache-output-pins",
+      "verdict": "PASS_PIN_ONLY",
+      "implementation": "Implemented",
+      "toolOrEvidence": "summarize_attributes.py",
+      "interpretation": "Three model IMG outputs match current APK target/source plan. No phone installation observation."
+    },
+    {
+      "id": "finite-and-range-structure",
+      "verdict": "PASS_STATIC",
+      "implementation": "Reused pinned parser",
+      "toolOrEvidence": "inspect_selected.py",
+      "interpretation": "Frozen parser validates float finiteness/chunk bounds/material and weighted bone indices for selected data."
+    },
+    {
+      "id": "required-normal-availability",
+      "verdict": "PASS_STATIC",
+      "implementation": "Implemented",
+      "toolOrEvidence": "inspect_selected.py",
+      "interpretation": "All selected morph targets contain normals; normal quality reviewed separately."
+    },
+    {
+      "id": "normal-zero-references",
+      "verdict": "REVIEW_CLOSED_FOR_ZERO_NORMALS",
+      "implementation": "Implemented",
+      "toolOrEvidence": "inspect_tangent_inputs.py",
+      "interpretation": "129 zero normals occur only in zero-area triangles. No automatic normal repair or runtime image verdict."
+    },
+    {
+      "id": "vertex-color-default",
+      "verdict": "REQUIRES_RENDERER_CONTRACT",
+      "implementation": "Proposed",
+      "toolOrEvidence": "No active binding witness",
+      "interpretation": "Selected core PRELIT absent. Qualify per-pass constant/default color or actual optional binding."
+    },
+    {
+      "id": "required-uv-input",
+      "verdict": "REQUIRES_PASS_SELECTOR",
+      "implementation": "Proposed",
+      "toolOrEvidence": "No active selector witness",
+      "interpretation": "One nonempty BMX geometry lacks UV; do not universally require TexCoord0. UV1 semantics unknown."
+    },
+    {
+      "id": "four-weight-support",
+      "verdict": "AVAILABLE_VARIANTS_SELECTION_UNKNOWN",
+      "implementation": "Partially established",
+      "toolOrEvidence": "shader-compatibility.json",
+      "interpretation": "Assets require four weights and current known-profile base contains xyzw variants. Model/pass selector remains unknown."
+    },
+    {
+      "id": "tangent-uv-basis",
+      "verdict": "REQUIRES_AUTHORED_CONTRACT",
+      "implementation": "Proposed",
+      "toolOrEvidence": "No tangent generator executed",
+      "interpretation": "Normal maps require selected UV, handedness/seam policy and guard on UV degeneracies."
+    },
+    {
+      "id": "material-alpha-pass",
+      "verdict": "UNKNOWN",
+      "implementation": "Proposed",
+      "toolOrEvidence": "No runtime draw/pass state witness",
+      "interpretation": "Core alpha and texture/plugin/native state must be combined before changing opaque/blended/shadow handling."
+    },
+    {
+      "id": "pbr-map-semantics",
+      "verdict": "UNKNOWN",
+      "implementation": "Proposed",
+      "toolOrEvidence": "No authored material manifest",
+      "interpretation": "Do not infer metallic/roughness/normal or sRGB intent from texture aliases or polygon count."
+    },
+    {
+      "id": "device-palette-and-upload",
+      "verdict": "UNKNOWN",
+      "implementation": "Deferred runtime",
+      "toolOrEvidence": "No Game/GPU action",
+      "interpretation": "Verify actual shader limits, VBO packing and selected palette on exact target build/device."
+    },
+    {
+      "id": "animation-visual-performance",
+      "verdict": "UNKNOWN",
+      "implementation": "Deferred runtime",
+      "toolOrEvidence": "No Game/GPU action",
+      "interpretation": "Check poses, accessories, vehicle damage/LOD and frame CPU/GPU measurements after authorized candidate implementation."
+    }
+  ],
+  "recommendation": "Extend the existing bounded metadata auditors with explicitly evidenced per-pass selectors; unknown native/browser/model mapping must remain UNKNOWN. No speculative automatic activation."
+}

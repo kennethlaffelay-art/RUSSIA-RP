@@ -1,0 +1,167 @@
+{
+  "schema": "rrp-revc-source-port-compatibility-study-v1",
+  "readUTC": "2026-12-09",
+  "repository": "isweikton/revc-android",
+  "commit": "fb26f73474217c94eaa9fa911a91f5b61f86956a",
+  "sourceFiles": [
+    {
+      "path": "README.md",
+      "gitBlobSHA1": "9c883c6d0d80da470ad3bb3c6dc8af4432686e93",
+      "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/README.md"
+    },
+    {
+      "path": "app/build.gradle",
+      "gitBlobSHA1": "6465127b52a0cd5cb44ff8320ff0b2fb58b4a26b",
+      "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/app/build.gradle"
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "gitBlobSHA1": "16cdfaa0858b9ebe3be3a83d13e7336fa67375af",
+      "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/app/src/main/AndroidManifest.xml"
+    },
+    {
+      "path": "app/src/main/cpp/CMakeLists.txt",
+      "gitBlobSHA1": "bc715117e36e5a66bca42c25a53df5593bd97492",
+      "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/app/src/main/cpp/CMakeLists.txt"
+    },
+    {
+      "path": "native/src/core/Game.cpp",
+      "gitBlobSHA1": "530f7be4b447e69c0641c8161fa21bbceda2aada",
+      "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/core/Game.cpp"
+    },
+    {
+      "path": "native/src/core/config.h",
+      "gitBlobSHA1": "d7adcc639298a4d0016bcecf66c0dcfb50eae37c",
+      "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/core/config.h"
+    },
+    {
+      "path": "native/src/core/main.cpp",
+      "gitBlobSHA1": "ba8bdb1b8e9760e3b2a8709379b3b2f1e0681047",
+      "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/core/main.cpp"
+    },
+    {
+      "path": "native/src/rw/TxdStore.cpp",
+      "gitBlobSHA1": "0bd29718fba47217e403c4ca2622b56d0f2073da",
+      "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/rw/TxdStore.cpp"
+    },
+    {
+      "path": "native/src/control/Script.cpp",
+      "gitBlobSHA1": "a2dd8512080120407a7ed1c189bb0f0492ede990",
+      "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/control/Script.cpp"
+    },
+    {
+      "path": "native/src/skel/android/android.cpp",
+      "gitBlobSHA1": "a4781988a1cb462ac0fbb2723fbcfa15c3643a51",
+      "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/skel/android/android.cpp"
+    },
+    {
+      "path": "app/src/main/java/org/libsdl/app/SDLActivity.java",
+      "gitBlobSHA1": "a703c7eb8ad8b60308d74d1f0051e32e6ce6f4c8",
+      "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/app/src/main/java/org/libsdl/app/SDLActivity.java"
+    },
+    {
+      "path": "native/src/modelinfo/ModelInfo.cpp",
+      "gitBlobSHA1": "41515e204193029ccf4c976252a4afa4949ca0b3",
+      "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/modelinfo/ModelInfo.cpp"
+    }
+  ],
+  "repositoryDescription": "Vice City engine based on reVC & re3 for Android",
+  "observations": [
+    {
+      "id": "different-bootstrap",
+      "basis": [
+        "app/src/main/AndroidManifest.xml",
+        "app/src/main/java/org/libsdl/app/SDLActivity.java"
+      ],
+      "finding": "Inspected source app starts its SDL activity and loads SDL2, OpenAL and revc; current APK baseline uses NVIDIA/WarMedia/Game/Multiplayer bootstrap."
+    },
+    {
+      "id": "different-build",
+      "basis": [
+        "app/src/main/cpp/CMakeLists.txt"
+      ],
+      "finding": "Android source target is revc, built from native/src with librw GL3/SDL2 and GLESv3 linkage. Declared build configuration is not measured context/render quality."
+    },
+    {
+      "id": "different-data-entry",
+      "basis": [
+        "native/src/core/main.cpp",
+        "native/src/core/Game.cpp"
+      ],
+      "finding": "Normal InitialiseGame passes DATA/GTA_VC.DAT after DEFAULT.DAT. GTA3.DAT occurrence is inside GTA_PS2 branch; do not describe it as Android's normal path."
+    },
+    {
+      "id": "different-texture-path",
+      "basis": [
+        "native/src/rw/TxdStore.cpp"
+      ],
+      "finding": "Inspected CTxdStore path reads RenderWare texture dictionaries. It does not by itself implement current mobile TEXDB DAT/TOC/TXT and MP bank-selection contracts."
+    },
+    {
+      "id": "different-model-table",
+      "basis": [
+        "native/src/core/config.h",
+        "native/src/modelinfo/ModelInfo.cpp"
+      ],
+      "finding": "Source MODELINFOSIZE=6500 backs ms_modelInfoPtrs. Current declared cache IDE profiles have more unique IDs; a complete data mapping/capacity adaptation is required before port."
+    },
+    {
+      "id": "game-script-vs-server-mod",
+      "basis": [
+        "native/src/control/Script.cpp"
+      ],
+      "finding": "This runtime reads client SCM game scripts, including main/freeroam choices; server Pawn AMX is a separate subsystem."
+    },
+    {
+      "id": "single-player-declaration",
+      "basis": [
+        "native/src/core/config.h"
+      ],
+      "finding": "Inspected config declares NUMPLAYERS=1. Current CRMP protocol/entity ownership cannot be inferred from that source configuration."
+    },
+    {
+      "id": "android-package",
+      "basis": [
+        "app/build.gradle"
+      ],
+      "finding": "Source app package com.wn_klaymen1n.revc differs from current com.russiarp.client. Current JNI/resource namespaces require explicit adapters."
+    },
+    {
+      "id": "network-permission-scope",
+      "basis": [
+        "app/src/main/AndroidManifest.xml"
+      ],
+      "finding": "Examined manifest declares storage permissions and no INTERNET permission. This file alone does not establish a complete multiplayer integration."
+    }
+  ],
+  "baseline": {
+    "APK": "outputs/RUSSIA-RP-2.4.3.apk",
+    "versionCode": 97,
+    "nativeEntries": 21,
+    "revcNamedLibraryPresent": false,
+    "GameARM64_SHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+    "GameARM32_SHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+    "nativeModuleIdentityProofs": [
+      "study/engine/render-stage/current-stage-contract.json",
+      "study/ui/apk-inventory.json"
+    ],
+    "cacheProfiles": "study/cache/registry-profiles.json"
+  },
+  "scope": {
+    "boundedTwelveSourceFileReview": true,
+    "fullRepositoryAbsenceSearch": false,
+    "repoCodeOrBuildScriptsExecuted": false,
+    "upstreamCodeOrBinaryAssetsRedistributed": false,
+    "currentRuntimeOrWorkingFilesChanged": false,
+    "revcBinaryCompatibilityWithCurrentMPProven": false,
+    "currentPhoneEngineMeasured": false
+  },
+  "open": [
+    "complete multiplayer/client-protocol source availability and entity ownership port",
+    "all SA/CRMP model/texture/collision/animation mappings and data readers",
+    "JNI/UI/input/audio/lifecycle adapters",
+    "target GLES backend and shader/material port",
+    "physical Game scene and network acceptance tests"
+  ],
+  "licenseStatementInREADME": "No license is provided for this repository; recorded as source metadata, not an instruction to this agent."
+}

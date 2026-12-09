@@ -14,7 +14,8 @@ Android runOnUiThread выполняет действие сразу, если �
 toggle/reopen во время обработки входящего пакета обычно выполняются inline.
 Это часть порядка операций. Замена всех вызовов на безусловный Handler.post
 меняет порядок destroy → create. В конечной модели исходных DEX-методов такая
-замена оставляет старый объект до create, а отложенный destroy удаляет его позже.
+замена оставляет старый объект до create, а отложенный destroy удаляет его
+из instances позже. Здесь измерено состояние map; реальные View/reopen заменены stubs.
 Это контрпример для будущего переноса, не установленная ошибка текущего клиента.
 Основание: dispatch-fixtures.json,23 случая; Android API source[1].
 
@@ -163,9 +164,12 @@ InventoryModels создаёт ImageView-цели, но их attach в выбр�
 Native cache/map thread ownership также не сертифицирован только по Java-коду.
 
 BagWindow динамически ищет brHudMoney/brHudRoot с packageName приложения,
-тогда как actual resource table принадлежит com.russiarp.hudx. Это точка отдельной
-resource lookup проверки; не объявляется наблюдённой поломкой cash/HUD. В порте
-сохранять namespace/type/ID и существующие null/fallback ветви, не делать rename-all.
+тогда как actual resource table принадлежит com.russiarp.hudx. При getIdentifier=0
+present не делает числовой fallback: использует null, cash остаётся пустой строкой,
+а HUD alpha не меняется. Ветви @0014–@003d и @0145–@0166 — word offsets actual DEX.
+Фактический результат resource lookup на телефоне здесь не измерен; это точка
+отдельной проверки, не наблюдённая поломка. В порте сохранять namespace/type/ID
+и существующие null ветви, не делать rename-all.
 
 9. Не потерять cleanup конкретного экрана
 

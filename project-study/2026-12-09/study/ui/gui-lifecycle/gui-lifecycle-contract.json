@@ -1,6 +1,6 @@
 {
   "schema": "rrp-current-gui-lifecycle-contract-v1",
-  "createdUTC": "2026-12-09T02:29:39.554230+00:00",
+  "createdUTC": "2026-12-09T02:36:42.370118+00:00",
   "status": "research-complete-readonly",
   "artifact": "outputs/RUSSIA-RP-2.4.3.apk",
   "currentDEXSHA256": {
@@ -63,6 +63,18 @@
     "classes15.dex": {
       "bytes": 190848,
       "sha256": "72e0f1ae335cdac104090bc21e4975cde5f12d084fa84f209fc24c1171a645d7"
+    }
+  },
+  "artifactIdentity": {
+    "expectedFullAPKSHA256": "b5c6f4ab04ee4e341cadcdb9c397a53315a3acdc10baf9f705470b56af1086ae",
+    "wholeAPKRehashedInThisPass": false,
+    "DEXEntriesFreshlyRead": true,
+    "inheritedManifestSHA256": "6f8446c92edfedeffbe9a58762c7d7c680c7c7a21724c06c005415a2df57e69b",
+    "inheritedIdentitySource": {
+      "path": "work/project-study-20261209/study/ui/apk-inventory.json",
+      "bytes": 234423,
+      "sha256": "745b646a1d5ceb1e69f4d9d3e8cd3159a03c368719b1b514cc7d6d48b62f4195",
+      "anchors": []
     }
   },
   "counts": {
@@ -428,11 +440,26 @@
       "Keep local template+Java bridge+dialog reply ID together when porting."
     ]
   },
+  "inventoryResourceLookup": {
+    "method": "inventory.present",
+    "names": [
+      "brHudMoney",
+      "brHudRoot"
+    ],
+    "lookupPackage": "Multiplayer.getPackageName()",
+    "compiledResourcePackage": "com.russiarp.hudx",
+    "zeroResult": "No numeric-ID fallback in present: cash uses empty string, HUD alpha work skipped when lookup returns0.",
+    "wordOffsetRanges": [
+      "@0014-@003d",
+      "@0145-@0166"
+    ],
+    "limit": "Runtime getIdentifier result on phone not executed; not an observed missing cash/HUD defect."
+  },
   "sourceAvailability": "Five relevant owned source pins rechecked; BagWindow/InventoryModels are preserved classes8 binary path, not part of the15 verified editable Java adapter sources.",
   "schedulerFixture": {
     "actualInputBound": "3a58a913f73e78ccb6118349644708c8fd4c733cddf05a8e25828d9e1a08dd53",
     "cases": 23,
-    "conclusion": "Android inline-on-UI preserves nested destroy-before-create. A hypothetical always-post scheduler exhibits lost create in bounded fixture; not a current Android bug.",
+    "conclusion": "Android inline-on-UI preserves nested destroy-before-create. A hypothetical always-post scheduler loses the map entry after reopen in the bounded instance-map fixture; not a current Android bug or observed View outcome.",
     "limits": "No Android scheduler, UI inflation, factory constructor, real View/Companion/JNI or Game execution."
   },
   "sources": {
@@ -596,8 +623,8 @@
   "evidence": {
     "GUIDE.ru.txt": {
       "path": "work/project-study-20261209/study/ui/gui-lifecycle/GUIDE.ru.txt",
-      "bytes": 19498,
-      "sha256": "1867c4367bea73014adbd8aabf00e49514de7d3d393b8ab9da3a9885d95409cc",
+      "bytes": 19932,
+      "sha256": "9379b00b0139bfbf46c3cd9160276c771d045da6447cd615aeb58ae191c1c204",
       "anchors": []
     },
     "current-lifecycle-bytecode.json": {
@@ -1848,6 +1875,488 @@
         }
       ]
     },
+    "inventory.present": {
+      "DEX": "classes8.dex",
+      "class": "Lcom/russiarp/inventory/BagWindow;",
+      "method": "present",
+      "prototype": "(Ljava/lang/String;)V",
+      "codeOffset": 6572,
+      "codeWordsSHA256": "c45d7db256d1b825721669b639310135b68bc53cadc99abaf91cc1f921c6cc3e",
+      "header": {
+        "registers": 19,
+        "incoming": 2,
+        "outgoing": 6,
+        "tries": 7,
+        "debugOffset": 10863,
+        "wordCount": 415
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 6,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "getResources",
+            "prototype": "()Landroid/content/res/Resources;"
+          }
+        },
+        {
+          "word_offset": 12,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "getPackageName",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 20,
+          "invoke": {
+            "class": "Landroid/content/res/Resources;",
+            "name": "getIdentifier",
+            "prototype": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I"
+          }
+        },
+        {
+          "word_offset": 31,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "findViewById",
+            "prototype": "(I)Landroid/view/View;"
+          }
+        },
+        {
+          "word_offset": 43,
+          "invoke": {
+            "class": "Landroid/widget/TextView;",
+            "name": "getText",
+            "prototype": "()Ljava/lang/CharSequence;"
+          }
+        },
+        {
+          "word_offset": 108,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "getAssets",
+            "prototype": "()Landroid/content/res/AssetManager;"
+          }
+        },
+        {
+          "word_offset": 114,
+          "invoke": {
+            "class": "Landroid/content/res/AssetManager;",
+            "name": "open",
+            "prototype": "(Ljava/lang/String;)Ljava/io/InputStream;"
+          }
+        },
+        {
+          "word_offset": 168,
+          "invoke": {
+            "class": "Landroid/webkit/WebView;",
+            "name": "<init>",
+            "prototype": "(Landroid/content/Context;)V"
+          }
+        },
+        {
+          "word_offset": 171,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "web",
+            "type": "Landroid/webkit/WebView;"
+          }
+        },
+        {
+          "word_offset": 173,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "web",
+            "type": "Landroid/webkit/WebView;"
+          }
+        },
+        {
+          "word_offset": 175,
+          "invoke": {
+            "class": "Landroid/webkit/WebView;",
+            "name": "setBackgroundColor",
+            "prototype": "(I)V"
+          }
+        },
+        {
+          "word_offset": 178,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "web",
+            "type": "Landroid/webkit/WebView;"
+          }
+        },
+        {
+          "word_offset": 180,
+          "invoke": {
+            "class": "Landroid/webkit/WebView;",
+            "name": "setVerticalScrollBarEnabled",
+            "prototype": "(Z)V"
+          }
+        },
+        {
+          "word_offset": 183,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "web",
+            "type": "Landroid/webkit/WebView;"
+          }
+        },
+        {
+          "word_offset": 185,
+          "invoke": {
+            "class": "Landroid/webkit/WebView;",
+            "name": "getSettings",
+            "prototype": "()Landroid/webkit/WebSettings;"
+          }
+        },
+        {
+          "word_offset": 189,
+          "invoke": {
+            "class": "Landroid/webkit/WebSettings;",
+            "name": "setAllowFileAccess",
+            "prototype": "(Z)V"
+          }
+        },
+        {
+          "word_offset": 192,
+          "invoke": {
+            "class": "Landroid/webkit/WebSettings;",
+            "name": "setAllowContentAccess",
+            "prototype": "(Z)V"
+          }
+        },
+        {
+          "word_offset": 196,
+          "invoke": {
+            "class": "Landroid/webkit/WebSettings;",
+            "name": "setBlockNetworkLoads",
+            "prototype": "(Z)V"
+          }
+        },
+        {
+          "word_offset": 199,
+          "invoke": {
+            "class": "Landroid/webkit/WebSettings;",
+            "name": "setJavaScriptEnabled",
+            "prototype": "(Z)V"
+          }
+        },
+        {
+          "word_offset": 202,
+          "invoke": {
+            "class": "Landroid/webkit/WebSettings;",
+            "name": "setDomStorageEnabled",
+            "prototype": "(Z)V"
+          }
+        },
+        {
+          "word_offset": 205,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "web",
+            "type": "Landroid/webkit/WebView;"
+          }
+        },
+        {
+          "word_offset": 209,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow$1;",
+            "name": "<init>",
+            "prototype": "(Lcom/russiarp/inventory/BagWindow;)V"
+          }
+        },
+        {
+          "word_offset": 212,
+          "invoke": {
+            "class": "Landroid/webkit/WebView;",
+            "name": "setWebViewClient",
+            "prototype": "(Landroid/webkit/WebViewClient;)V"
+          }
+        },
+        {
+          "word_offset": 215,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "web",
+            "type": "Landroid/webkit/WebView;"
+          }
+        },
+        {
+          "word_offset": 219,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda0;",
+            "name": "<init>",
+            "prototype": "(Lcom/russiarp/inventory/BagWindow;)V"
+          }
+        },
+        {
+          "word_offset": 222,
+          "invoke": {
+            "class": "Landroid/webkit/WebView;",
+            "name": "setOnKeyListener",
+            "prototype": "(Landroid/view/View$OnKeyListener;)V"
+          }
+        },
+        {
+          "word_offset": 225,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "web",
+            "type": "Landroid/webkit/WebView;"
+          }
+        },
+        {
+          "word_offset": 227,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "setContentView",
+            "prototype": "(Landroid/view/View;)V"
+          }
+        },
+        {
+          "word_offset": 230,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "setWidth",
+            "prototype": "(I)V"
+          }
+        },
+        {
+          "word_offset": 233,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "setHeight",
+            "prototype": "(I)V"
+          }
+        },
+        {
+          "word_offset": 236,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "setFocusable",
+            "prototype": "(Z)V"
+          }
+        },
+        {
+          "word_offset": 240,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "setInputMethodMode",
+            "prototype": "(I)V"
+          }
+        },
+        {
+          "word_offset": 245,
+          "invoke": {
+            "class": "Landroid/graphics/drawable/ColorDrawable;",
+            "name": "<init>",
+            "prototype": "(I)V"
+          }
+        },
+        {
+          "word_offset": 248,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "setBackgroundDrawable",
+            "prototype": "(Landroid/graphics/drawable/Drawable;)V"
+          }
+        },
+        {
+          "word_offset": 251,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "web",
+            "type": "Landroid/webkit/WebView;"
+          }
+        },
+        {
+          "word_offset": 255,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "getWindow",
+            "prototype": "()Landroid/view/Window;"
+          }
+        },
+        {
+          "word_offset": 259,
+          "invoke": {
+            "class": "Landroid/view/Window;",
+            "name": "getDecorView",
+            "prototype": "()Landroid/view/View;"
+          }
+        },
+        {
+          "word_offset": 263,
+          "invoke": {
+            "class": "Landroid/view/View;",
+            "name": "getSystemUiVisibility",
+            "prototype": "()I"
+          }
+        },
+        {
+          "word_offset": 267,
+          "invoke": {
+            "class": "Landroid/webkit/WebView;",
+            "name": "setSystemUiVisibility",
+            "prototype": "(I)V"
+          }
+        },
+        {
+          "word_offset": 272,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda1;",
+            "name": "<init>",
+            "prototype": "(Lcom/russiarp/inventory/BagWindow;)V"
+          }
+        },
+        {
+          "word_offset": 275,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "setOnDismissListener",
+            "prototype": "(Landroid/widget/PopupWindow$OnDismissListener;)V"
+          }
+        },
+        {
+          "word_offset": 278,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "web",
+            "type": "Landroid/webkit/WebView;"
+          }
+        },
+        {
+          "word_offset": 288,
+          "invoke": {
+            "class": "Landroid/webkit/WebView;",
+            "name": "loadDataWithBaseURL",
+            "prototype": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 293,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "getWindow",
+            "prototype": "()Landroid/view/Window;"
+          }
+        },
+        {
+          "word_offset": 297,
+          "invoke": {
+            "class": "Landroid/view/Window;",
+            "name": "getDecorView",
+            "prototype": "()Landroid/view/View;"
+          }
+        },
+        {
+          "word_offset": 303,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "showAtLocation",
+            "prototype": "(Landroid/view/View;III)V"
+          }
+        },
+        {
+          "word_offset": 306,
+          "field": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "web",
+            "type": "Landroid/webkit/WebView;"
+          }
+        },
+        {
+          "word_offset": 308,
+          "invoke": {
+            "class": "Landroid/webkit/WebView;",
+            "name": "requestFocus",
+            "prototype": "()Z"
+          }
+        },
+        {
+          "word_offset": 313,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "getResources",
+            "prototype": "()Landroid/content/res/Resources;"
+          }
+        },
+        {
+          "word_offset": 319,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "getPackageName",
+            "prototype": "()Ljava/lang/String;"
+          }
+        },
+        {
+          "word_offset": 325,
+          "invoke": {
+            "class": "Landroid/content/res/Resources;",
+            "name": "getIdentifier",
+            "prototype": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I"
+          }
+        },
+        {
+          "word_offset": 334,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "findViewById",
+            "prototype": "(I)Landroid/view/View;"
+          }
+        },
+        {
+          "word_offset": 346,
+          "invoke": {
+            "class": "Landroid/view/View;",
+            "name": "getAlpha",
+            "prototype": "()F"
+          }
+        },
+        {
+          "word_offset": 355,
+          "invoke": {
+            "class": "Landroid/view/View;",
+            "name": "setAlpha",
+            "prototype": "(F)V"
+          }
+        },
+        {
+          "word_offset": 364,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda2;",
+            "name": "<init>",
+            "prototype": "(Lcom/russiarp/inventory/BagWindow;)V"
+          }
+        },
+        {
+          "word_offset": 367,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/InventoryModels;",
+            "name": "<init>",
+            "prototype": "(Landroid/content/Context;Lcom/russiarp/inventory/InventoryModels$Listener;)V"
+          }
+        },
+        {
+          "word_offset": 374,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/InventoryModels;",
+            "name": "load",
+            "prototype": "(Ljava/lang/String;)V"
+          }
+        },
+        {
+          "word_offset": 385,
+          "invoke": {
+            "class": "Landroid/util/Log;",
+            "name": "w",
+            "prototype": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I"
+          }
+        }
+      ]
+    },
     "inventory.replace": {
       "DEX": "classes8.dex",
       "class": "Lcom/russiarp/inventory/BagWindow;",
@@ -2266,6 +2775,164 @@
             "class": "Lcom/russiarp/inventory/BagWindow;",
             "name": "flushModels",
             "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "originalDialog.close": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/BrDialogWindow;",
+      "method": "close",
+      "prototype": "()V",
+      "codeOffset": 5660224,
+      "codeWordsSHA256": "0421f5d815878f1f8643eb96428ccc1d87264b342716299831f226313247003e",
+      "header": {
+        "registers": 2,
+        "incoming": 1,
+        "outgoing": 1,
+        "tries": 0,
+        "debugOffset": 5098671,
+        "wordCount": 19
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/BrDialogWindow;",
+            "name": "mInventoryWindow",
+            "type": "Landroid/widget/PopupWindow;"
+          }
+        },
+        {
+          "word_offset": 2,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "replace",
+            "prototype": "(Landroid/widget/PopupWindow;)V"
+          }
+        },
+        {
+          "word_offset": 6,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/BrDialogWindow;",
+            "name": "mInventoryWindow",
+            "type": "Landroid/widget/PopupWindow;"
+          }
+        },
+        {
+          "word_offset": 15,
+          "invoke": {
+            "class": "Landroid/widget/PopupWindow;",
+            "name": "dismiss",
+            "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "originalDialog.sendResponse": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/BrDialogWindow;",
+      "method": "sendResponse",
+      "prototype": "(I)V",
+      "codeOffset": 5660692,
+      "codeWordsSHA256": "fa4bf43b1492b7238896408b5f4b0b74558193a97bd186a75c1f5b1b524d88fd",
+      "header": {
+        "registers": 7,
+        "incoming": 2,
+        "outgoing": 5,
+        "tries": 1,
+        "debugOffset": 5098716,
+        "wordCount": 42
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 0,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "getInstance",
+            "prototype": "()Lcom/wn/blackrussia/game/Multiplayer;"
+          }
+        },
+        {
+          "word_offset": 24,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/Multiplayer;",
+            "name": "sendDialogResponse",
+            "prototype": "(III[B)V"
+          }
+        },
+        {
+          "word_offset": 38,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/BrDialogWindow;",
+            "name": "close",
+            "prototype": "()V"
+          }
+        }
+      ]
+    },
+    "originalDialog.showClassic": {
+      "DEX": "classes3.dex",
+      "class": "Lcom/wn/blackrussia/game/ui/BrDialogWindow;",
+      "method": "show",
+      "prototype": "(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+      "codeOffset": 5660808,
+      "codeWordsSHA256": "1d1cd5772179cb356f7482d606f2dcf36df94f960251d3df31be09f8361ab5fe",
+      "header": {
+        "registers": 8,
+        "incoming": 7,
+        "outgoing": 4,
+        "tries": 1,
+        "debugOffset": 5098728,
+        "wordCount": 64
+      },
+      "selectedReferences": [
+        {
+          "word_offset": 0,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/BrDialogWindow;",
+            "name": "mInventoryWindow",
+            "type": "Landroid/widget/PopupWindow;"
+          }
+        },
+        {
+          "word_offset": 2,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "replace",
+            "prototype": "(Landroid/widget/PopupWindow;)V"
+          }
+        },
+        {
+          "word_offset": 6,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/BrDialogWindow;",
+            "name": "mInventoryWindow",
+            "type": "Landroid/widget/PopupWindow;"
+          }
+        },
+        {
+          "word_offset": 14,
+          "invoke": {
+            "class": "Lcom/russiarp/inventory/BagWindow;",
+            "name": "open",
+            "prototype": "(Landroid/app/Activity;ILjava/lang/String;Ljava/lang/String;)Landroid/widget/PopupWindow;"
+          }
+        },
+        {
+          "word_offset": 20,
+          "field": {
+            "class": "Lcom/wn/blackrussia/game/ui/BrDialogWindow;",
+            "name": "mInventoryWindow",
+            "type": "Landroid/widget/PopupWindow;"
+          }
+        },
+        {
+          "word_offset": 60,
+          "invoke": {
+            "class": "Lcom/wn/blackrussia/game/ui/BrDialogWindow;",
+            "name": "show",
+            "prototype": "(Lorg/json/JSONObject;)V"
           }
         }
       ]
@@ -3239,6 +3906,11 @@
       "url": "https://developer.android.com/guide/components/processes-and-threads",
       "readDate": "2026-12-09",
       "supports": "Main-thread UI ownership and process distinctions."
+    },
+    {
+      "url": "https://developer.android.com/reference/android/content/res/Resources#getIdentifier(java.lang.String,java.lang.String,java.lang.String)",
+      "readDate": "2026-12-09",
+      "supports": "Name/type/default-package lookup and0 when matching resource is absent."
     }
   ],
   "limits": [

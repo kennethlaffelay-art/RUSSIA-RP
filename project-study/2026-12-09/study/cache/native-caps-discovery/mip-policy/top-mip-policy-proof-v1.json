@@ -1,0 +1,2276 @@
+{
+  "schema": "rrp-native-MP-top-mip-policy-slice-v1",
+  "createdUTC": "2026-12-09T02:39:14.378198+00:00",
+  "status": "passed",
+  "GLDriverOrAndroidGameExecuted": false,
+  "completeMPFileIOOrLoadFullTextureExecuted": false,
+  "ABIs": {
+    "arm64-v8a": {
+      "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "MPSHA256": "2577fe605b4acf8fbd2c6bb1b4530cd837e6463c16901b0024f780ae43cec2cd",
+      "sliceStart": "0x1ccbc0",
+      "sliceSourceFunction": {
+        "name": "_ZN22TextureDatabaseRuntime15LoadFullTextureEj",
+        "address": 1886268,
+        "size": 1308,
+        "type": 2,
+        "section": 14
+      },
+      "sliceInstructions": [
+        {
+          "address": "0x1ccbc0",
+          "op": "ldrsh",
+          "args": "w8, [sp, #0x36]"
+        },
+        {
+          "address": "0x1ccbc4",
+          "op": "tbnz",
+          "args": "w8, #0x1f, #0x1ccbf8"
+        },
+        {
+          "address": "0x1ccbc8",
+          "op": "adrp",
+          "args": "x0, #0xf2000"
+        },
+        {
+          "address": "0x1ccbcc",
+          "op": "add",
+          "args": "x0, x0, #0xbf0"
+        },
+        {
+          "address": "0x1ccbd0",
+          "op": "add",
+          "args": "x2, sp, #0x30"
+        },
+        {
+          "address": "0x1ccbd4",
+          "op": "mov",
+          "args": "x1, x19"
+        },
+        {
+          "address": "0x1ccbd8",
+          "op": "bl",
+          "args": "#0x37fd80"
+        },
+        {
+          "address": "0x1ccbdc",
+          "op": "ldr",
+          "args": "x0, [sp, #0x38]"
+        },
+        {
+          "address": "0x1ccbe0",
+          "op": "bl",
+          "args": "#0x37f0a0"
+        },
+        {
+          "address": "0x1ccbe4",
+          "op": "mov",
+          "args": "x0, x21"
+        },
+        {
+          "address": "0x1ccbe8",
+          "op": "mov",
+          "args": "w1, w20"
+        },
+        {
+          "address": "0x1ccbec",
+          "op": "str",
+          "args": "xzr, [sp, #0x38]"
+        },
+        {
+          "address": "0x1ccbf0",
+          "op": "bl",
+          "args": "#0x37fd60"
+        },
+        {
+          "address": "0x1ccbf4",
+          "op": "b",
+          "args": "#0x1ccad0"
+        },
+        {
+          "address": "0x1ccbf8",
+          "op": "adrp",
+          "args": "x9, #0x3a5000"
+        },
+        {
+          "address": "0x1ccbfc",
+          "op": "mov",
+          "args": "w10, #0x6138"
+        },
+        {
+          "address": "0x1ccc00",
+          "op": "ldr",
+          "args": "x9, [x9, #0x498]"
+        },
+        {
+          "address": "0x1ccc04",
+          "op": "movk",
+          "args": "w10, #0x89, lsl #16"
+        },
+        {
+          "address": "0x1ccc08",
+          "op": "ldr",
+          "args": "x9, [x9]"
+        },
+        {
+          "address": "0x1ccc0c",
+          "op": "ldrb",
+          "args": "w9, [x9, x10]"
+        },
+        {
+          "address": "0x1ccc10",
+          "op": "cbz",
+          "args": "w9, #0x1ccbc8"
+        },
+        {
+          "address": "0x1ccc14",
+          "op": "ldrh",
+          "args": "w9, [sp, #0x34]"
+        },
+        {
+          "address": "0x1ccc18",
+          "op": "cmp",
+          "args": "w9, #5"
+        },
+        {
+          "address": "0x1ccc1c",
+          "op": "b.lo",
+          "args": "#0x1ccbc8"
+        },
+        {
+          "address": "0x1ccc20",
+          "op": "ldr",
+          "args": "x10, [x21, #0x18]"
+        },
+        {
+          "address": "0x1ccc24",
+          "op": "cbz",
+          "args": "x10, #0x1ccbc8"
+        },
+        {
+          "address": "0x1ccc28",
+          "op": "ldrb",
+          "args": "w11, [x19, #0x10]"
+        },
+        {
+          "address": "0x1ccc2c",
+          "op": "ldr",
+          "args": "w12, [x21, #0x14]"
+        },
+        {
+          "address": "0x1ccc30",
+          "op": "cmp",
+          "args": "w12, w11"
+        },
+        {
+          "address": "0x1ccc34",
+          "op": "b.ls",
+          "args": "#0x1ccbc8"
+        },
+        {
+          "address": "0x1ccc38",
+          "op": "mov",
+          "args": "w12, #0x18"
+        },
+        {
+          "address": "0x1ccc3c",
+          "op": "umaddl",
+          "args": "x10, w11, w12, x10"
+        },
+        {
+          "address": "0x1ccc40",
+          "op": "ldr",
+          "args": "w10, [x10, #8]"
+        },
+        {
+          "address": "0x1ccc44",
+          "op": "cmp",
+          "args": "w10, #0xa"
+        },
+        {
+          "address": "0x1ccc48",
+          "op": "b.eq",
+          "args": "#0x1ccbc8"
+        },
+        {
+          "address": "0x1ccc4c",
+          "op": "ldrh",
+          "args": "w10, [x19, #0xc]"
+        },
+        {
+          "address": "0x1ccc50",
+          "op": "and",
+          "args": "w10, w10, #0xf"
+        },
+        {
+          "address": "0x1ccc54",
+          "op": "cmp",
+          "args": "w10, #7"
+        },
+        {
+          "address": "0x1ccc58",
+          "op": "b.eq",
+          "args": "#0x1ccbc8"
+        },
+        {
+          "address": "0x1ccc5c",
+          "op": "mov",
+          "args": "w11, #0x8000"
+        },
+        {
+          "address": "0x1ccc60",
+          "op": "ldr",
+          "args": "x10, [sp, #0x30]"
+        },
+        {
+          "address": "0x1ccc64",
+          "op": "lsr",
+          "args": "w9, w9, #1"
+        },
+        {
+          "address": "0x1ccc68",
+          "op": "bfxil",
+          "args": "w11, w8, #1, #0xe"
+        },
+        {
+          "address": "0x1ccc6c",
+          "op": "add",
+          "args": "x0, sp, #0x10"
+        },
+        {
+          "address": "0x1ccc70",
+          "op": "stur",
+          "args": "xzr, [sp, #0x1d]"
+        },
+        {
+          "address": "0x1ccc74",
+          "op": "stp",
+          "args": "x10, xzr, [sp, #0x10]"
+        },
+        {
+          "address": "0x1ccc78",
+          "op": "strb",
+          "args": "wzr, [sp, #0x24]"
+        },
+        {
+          "address": "0x1ccc7c",
+          "op": "strh",
+          "args": "w9, [sp, #0x14]"
+        },
+        {
+          "address": "0x1ccc80",
+          "op": "strh",
+          "args": "w11, [sp, #0x16]"
+        },
+        {
+          "address": "0x1ccc84",
+          "op": "bl",
+          "args": "#0x37fc90"
+        },
+        {
+          "address": "0x1ccc88",
+          "op": "cbz",
+          "args": "w0, #0x1ccbc8"
+        },
+        {
+          "address": "0x1ccc8c",
+          "op": "ldrh",
+          "args": "w8, [sp, #0x14]"
+        },
+        {
+          "address": "0x1ccc90",
+          "op": "cbz",
+          "args": "w8, #0x1ccbc8"
+        },
+        {
+          "address": "0x1ccc94",
+          "op": "ldr",
+          "args": "w8, [sp, #0x40]"
+        },
+        {
+          "address": "0x1ccc98",
+          "op": "cmp",
+          "args": "w0, w8"
+        },
+        {
+          "address": "0x1ccc9c",
+          "op": "b.hi",
+          "args": "#0x1ccbc8"
+        },
+        {
+          "address": "0x1ccca0",
+          "op": "ldr",
+          "args": "x9, [sp, #0x38]"
+        },
+        {
+          "address": "0x1ccca4",
+          "op": "str",
+          "args": "w0, [sp, #0x20]"
+        },
+        {
+          "address": "0x1ccca8",
+          "op": "add",
+          "args": "x2, sp, #0x10"
+        },
+        {
+          "address": "0x1cccac",
+          "op": "add",
+          "args": "x8, x9, x8"
+        },
+        {
+          "address": "0x1cccb0",
+          "op": "sub",
+          "args": "x8, x8, w0, uxtw"
+        },
+        {
+          "address": "0x1cccb4",
+          "op": "adrp",
+          "args": "x0, #0xf2000"
+        },
+        {
+          "address": "0x1cccb8",
+          "op": "add",
+          "args": "x0, x0, #0xbf0"
+        },
+        {
+          "address": "0x1cccbc",
+          "op": "str",
+          "args": "x8, [sp, #0x18]"
+        },
+        {
+          "address": "0x1cccc0",
+          "op": "b",
+          "args": "#0x1ccbd4"
+        }
+      ],
+      "LoadInstanceAndFreeCalls": [
+        {
+          "pc": "0x1ccb48",
+          "symbol": "free",
+          "slot": "0x3a96d0",
+          "PLT": "0x37f0a0",
+          "precedingInstructions": [
+            {
+              "address": "0x1ccb28",
+              "op": "bl",
+              "args": "#0x37d6f0"
+            },
+            {
+              "address": "0x1ccb2c",
+              "op": "ldr",
+              "args": "x0, [x21, #0xe8]"
+            },
+            {
+              "address": "0x1ccb30",
+              "op": "mov",
+              "args": "x1, x23"
+            },
+            {
+              "address": "0x1ccb34",
+              "op": "mov",
+              "args": "w2, w22"
+            },
+            {
+              "address": "0x1ccb38",
+              "op": "str",
+              "args": "x23, [sp, #0x38]"
+            },
+            {
+              "address": "0x1ccb3c",
+              "op": "bl",
+              "args": "#0x1ccd58"
+            },
+            {
+              "address": "0x1ccb40",
+              "op": "cbz",
+              "args": "w0, #0x1ccbc0"
+            },
+            {
+              "address": "0x1ccb44",
+              "op": "mov",
+              "args": "x0, x23"
+            }
+          ]
+        },
+        {
+          "pc": "0x1ccbb8",
+          "symbol": "free",
+          "slot": "0x3a96d0",
+          "PLT": "0x37f0a0",
+          "precedingInstructions": [
+            {
+              "address": "0x1ccb98",
+              "op": "mov",
+              "args": "x0, x27"
+            },
+            {
+              "address": "0x1ccb9c",
+              "op": "mov",
+              "args": "w1, w25"
+            },
+            {
+              "address": "0x1ccba0",
+              "op": "mov",
+              "args": "x2, x22"
+            },
+            {
+              "address": "0x1ccba4",
+              "op": "mov",
+              "args": "w3, w24"
+            },
+            {
+              "address": "0x1ccba8",
+              "op": "mov",
+              "args": "w4, w23"
+            },
+            {
+              "address": "0x1ccbac",
+              "op": "str",
+              "args": "x27, [sp, #0x38]"
+            },
+            {
+              "address": "0x1ccbb0",
+              "op": "bl",
+              "args": "#0x37fc40"
+            },
+            {
+              "address": "0x1ccbb4",
+              "op": "mov",
+              "args": "x0, x22"
+            }
+          ]
+        },
+        {
+          "pc": "0x1ccbd8",
+          "symbol": "_ZN5CHook12CallFunctionIP9RwTextureJP20TextureDatabaseEntryP23TextureListingContainerEEET_PKcDpT0_",
+          "slot": "0x3a9d40",
+          "PLT": "0x37fd80",
+          "precedingInstructions": [
+            {
+              "address": "0x1ccbb8",
+              "op": "bl",
+              "args": "#0x37f0a0"
+            },
+            {
+              "address": "0x1ccbbc",
+              "op": "ldr",
+              "args": "x25, [sp, #8]"
+            },
+            {
+              "address": "0x1ccbc0",
+              "op": "ldrsh",
+              "args": "w8, [sp, #0x36]"
+            },
+            {
+              "address": "0x1ccbc4",
+              "op": "tbnz",
+              "args": "w8, #0x1f, #0x1ccbf8"
+            },
+            {
+              "address": "0x1ccbc8",
+              "op": "adrp",
+              "args": "x0, #0xf2000"
+            },
+            {
+              "address": "0x1ccbcc",
+              "op": "add",
+              "args": "x0, x0, #0xbf0"
+            },
+            {
+              "address": "0x1ccbd0",
+              "op": "add",
+              "args": "x2, sp, #0x30"
+            },
+            {
+              "address": "0x1ccbd4",
+              "op": "mov",
+              "args": "x1, x19"
+            }
+          ]
+        },
+        {
+          "pc": "0x1ccbe0",
+          "symbol": "free",
+          "slot": "0x3a96d0",
+          "PLT": "0x37f0a0",
+          "precedingInstructions": [
+            {
+              "address": "0x1ccbc0",
+              "op": "ldrsh",
+              "args": "w8, [sp, #0x36]"
+            },
+            {
+              "address": "0x1ccbc4",
+              "op": "tbnz",
+              "args": "w8, #0x1f, #0x1ccbf8"
+            },
+            {
+              "address": "0x1ccbc8",
+              "op": "adrp",
+              "args": "x0, #0xf2000"
+            },
+            {
+              "address": "0x1ccbcc",
+              "op": "add",
+              "args": "x0, x0, #0xbf0"
+            },
+            {
+              "address": "0x1ccbd0",
+              "op": "add",
+              "args": "x2, sp, #0x30"
+            },
+            {
+              "address": "0x1ccbd4",
+              "op": "mov",
+              "args": "x1, x19"
+            },
+            {
+              "address": "0x1ccbd8",
+              "op": "bl",
+              "args": "#0x37fd80"
+            },
+            {
+              "address": "0x1ccbdc",
+              "op": "ldr",
+              "args": "x0, [sp, #0x38]"
+            }
+          ]
+        },
+        {
+          "pc": "0x1ccbf0",
+          "symbol": "_ZN22TextureDatabaseRuntime15FinalizeTextureEj",
+          "slot": "0x3a9d30",
+          "PLT": "0x37fd60",
+          "precedingInstructions": [
+            {
+              "address": "0x1ccbd0",
+              "op": "add",
+              "args": "x2, sp, #0x30"
+            },
+            {
+              "address": "0x1ccbd4",
+              "op": "mov",
+              "args": "x1, x19"
+            },
+            {
+              "address": "0x1ccbd8",
+              "op": "bl",
+              "args": "#0x37fd80"
+            },
+            {
+              "address": "0x1ccbdc",
+              "op": "ldr",
+              "args": "x0, [sp, #0x38]"
+            },
+            {
+              "address": "0x1ccbe0",
+              "op": "bl",
+              "args": "#0x37f0a0"
+            },
+            {
+              "address": "0x1ccbe4",
+              "op": "mov",
+              "args": "x0, x21"
+            },
+            {
+              "address": "0x1ccbe8",
+              "op": "mov",
+              "args": "w1, w20"
+            },
+            {
+              "address": "0x1ccbec",
+              "op": "str",
+              "args": "xzr, [sp, #0x38]"
+            }
+          ]
+        },
+        {
+          "pc": "0x1cccc8",
+          "symbol": "free",
+          "slot": "0x3a96d0",
+          "PLT": "0x37f0a0",
+          "precedingInstructions": [
+            {
+              "address": "0x1ccca8",
+              "op": "add",
+              "args": "x2, sp, #0x10"
+            },
+            {
+              "address": "0x1cccac",
+              "op": "add",
+              "args": "x8, x9, x8"
+            },
+            {
+              "address": "0x1cccb0",
+              "op": "sub",
+              "args": "x8, x8, w0, uxtw"
+            },
+            {
+              "address": "0x1cccb4",
+              "op": "adrp",
+              "args": "x0, #0xf2000"
+            },
+            {
+              "address": "0x1cccb8",
+              "op": "add",
+              "args": "x0, x0, #0xbf0"
+            },
+            {
+              "address": "0x1cccbc",
+              "op": "str",
+              "args": "x8, [sp, #0x18]"
+            },
+            {
+              "address": "0x1cccc0",
+              "op": "b",
+              "args": "#0x1ccbd4"
+            },
+            {
+              "address": "0x1cccc4",
+              "op": "mov",
+              "args": "x0, x22"
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "sample": "new-0x83f0",
+          "recordSHA256": "f3de443104e75f5ab0c82ce40f1ce658860830532fb5a603f83ec2dbdecb60bf",
+          "fixture": "eligible",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": true,
+          "originalHeader8Hex": "8d4ef08300020082",
+          "originalTotalBytes": 174776,
+          "originalTopMipBytes": 131072,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108880,
+            "header8Hex": "8d4ef08300010081",
+            "payloadPointer": 103940096,
+            "totalEncodedBytes": 43704,
+            "mipCount": 9,
+            "payloadSHA256": "9c0cfbbcdd143964c1251f00a9c242375a5c4c886156c549978297ae7f147bc3"
+          },
+          "sizeOracleBoundaries": [
+            {
+              "header8Hex": "8d4ef08300010081",
+              "result": 43704,
+              "boundary": "Separate actual original-Game pure size VM; MP proxy qualified separately"
+            }
+          ]
+        },
+        {
+          "sample": "new-0x83f0",
+          "recordSHA256": "f3de443104e75f5ab0c82ce40f1ce658860830532fb5a603f83ec2dbdecb60bf",
+          "fixture": "cap8-off",
+          "GameCapsByte8": 0,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "8d4ef08300020082",
+          "originalTotalBytes": 174776,
+          "originalTopMipBytes": 131072,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "8d4ef08300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 174776,
+            "mipCount": 10,
+            "payloadSHA256": "d6f8b52aa0db96295c5e4d5ad8f867bf8db1d4526b7d92f8cc00ae36b496b6f6"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "new-0x83f0",
+          "recordSHA256": "f3de443104e75f5ab0c82ce40f1ce658860830532fb5a603f83ec2dbdecb60bf",
+          "fixture": "category10-exempt",
+          "GameCapsByte8": 1,
+          "categoryValue": 10,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "8d4ef08300020082",
+          "originalTotalBytes": 174776,
+          "originalTopMipBytes": 131072,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "8d4ef08300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 174776,
+            "mipCount": 10,
+            "payloadSHA256": "d6f8b52aa0db96295c5e4d5ad8f867bf8db1d4526b7d92f8cc00ae36b496b6f6"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "new-0x83f0",
+          "recordSHA256": "f3de443104e75f5ab0c82ce40f1ce658860830532fb5a603f83ec2dbdecb60bf",
+          "fixture": "entry-lowflags7-exempt",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 7,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "8d4ef08300020082",
+          "originalTotalBytes": 174776,
+          "originalTopMipBytes": 131072,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "8d4ef08300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 174776,
+            "mipCount": 10,
+            "payloadSHA256": "d6f8b52aa0db96295c5e4d5ad8f867bf8db1d4526b7d92f8cc00ae36b496b6f6"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "new-0x83f0",
+          "recordSHA256": "f3de443104e75f5ab0c82ce40f1ce658860830532fb5a603f83ec2dbdecb60bf",
+          "fixture": "no-category-array",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": false,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "8d4ef08300020082",
+          "originalTotalBytes": 174776,
+          "originalTopMipBytes": 131072,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "8d4ef08300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 174776,
+            "mipCount": 10,
+            "payloadSHA256": "d6f8b52aa0db96295c5e4d5ad8f867bf8db1d4526b7d92f8cc00ae36b496b6f6"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "new-0x83f0",
+          "recordSHA256": "f3de443104e75f5ab0c82ce40f1ce658860830532fb5a603f83ec2dbdecb60bf",
+          "fixture": "category-index-outside-count",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": false,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "8d4ef08300020082",
+          "originalTotalBytes": 174776,
+          "originalTopMipBytes": 131072,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "8d4ef08300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 174776,
+            "mipCount": 10,
+            "payloadSHA256": "d6f8b52aa0db96295c5e4d5ad8f867bf8db1d4526b7d92f8cc00ae36b496b6f6"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "fixture": "eligible",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": true,
+          "originalHeader8Hex": "3756f38340000082",
+          "originalTotalBytes": 43792,
+          "originalTopMipBytes": 32768,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108880,
+            "header8Hex": "3756f38320000081",
+            "payloadPointer": 103841792,
+            "totalEncodedBytes": 11024,
+            "mipCount": 9,
+            "payloadSHA256": "290730cf92f44541288d76fbcb3c7f3800cc1c732b25c3a3eb522aceaa74fc18"
+          },
+          "sizeOracleBoundaries": [
+            {
+              "header8Hex": "3756f38320000081",
+              "result": 11024,
+              "boundary": "Separate actual original-Game pure size VM; MP proxy qualified separately"
+            }
+          ]
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "fixture": "cap8-off",
+          "GameCapsByte8": 0,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "3756f38340000082",
+          "originalTotalBytes": 43792,
+          "originalTopMipBytes": 32768,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "3756f38340000082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 43792,
+            "mipCount": 10,
+            "payloadSHA256": "6d2cd19546b828efa916a3beb3f686e53c8bf1a962ab4691aa7ec05fa3d4df2b"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "fixture": "category10-exempt",
+          "GameCapsByte8": 1,
+          "categoryValue": 10,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "3756f38340000082",
+          "originalTotalBytes": 43792,
+          "originalTopMipBytes": 32768,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "3756f38340000082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 43792,
+            "mipCount": 10,
+            "payloadSHA256": "6d2cd19546b828efa916a3beb3f686e53c8bf1a962ab4691aa7ec05fa3d4df2b"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "fixture": "entry-lowflags7-exempt",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 7,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "3756f38340000082",
+          "originalTotalBytes": 43792,
+          "originalTopMipBytes": 32768,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "3756f38340000082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 43792,
+            "mipCount": 10,
+            "payloadSHA256": "6d2cd19546b828efa916a3beb3f686e53c8bf1a962ab4691aa7ec05fa3d4df2b"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "fixture": "no-category-array",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": false,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "3756f38340000082",
+          "originalTotalBytes": 43792,
+          "originalTopMipBytes": 32768,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "3756f38340000082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 43792,
+            "mipCount": 10,
+            "payloadSHA256": "6d2cd19546b828efa916a3beb3f686e53c8bf1a962ab4691aa7ec05fa3d4df2b"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "fixture": "category-index-outside-count",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": false,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "3756f38340000082",
+          "originalTotalBytes": 43792,
+          "originalTopMipBytes": 32768,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "3756f38340000082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 43792,
+            "mipCount": 10,
+            "payloadSHA256": "6d2cd19546b828efa916a3beb3f686e53c8bf1a962ab4691aa7ec05fa3d4df2b"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "new-0x8363",
+          "recordSHA256": "7268fa23c79d8dc14ffb0f768fcb395d6ca068296df7c735dc4137e9cd8d7d86",
+          "fixture": "eligible",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": true,
+          "originalHeader8Hex": "ab97638300020082",
+          "originalTotalBytes": 699050,
+          "originalTopMipBytes": 524288,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108880,
+            "header8Hex": "ab97638300010081",
+            "payloadPointer": 104333312,
+            "totalEncodedBytes": 174762,
+            "mipCount": 9,
+            "payloadSHA256": "5ddbf9fdbb6bc0f23b1292b49f08e4510044245a2c6e16c22479eccd1664b9a0"
+          },
+          "sizeOracleBoundaries": [
+            {
+              "header8Hex": "ab97638300010081",
+              "result": 174762,
+              "boundary": "Separate actual original-Game pure size VM; MP proxy qualified separately"
+            }
+          ]
+        },
+        {
+          "sample": "new-0x8363",
+          "recordSHA256": "7268fa23c79d8dc14ffb0f768fcb395d6ca068296df7c735dc4137e9cd8d7d86",
+          "fixture": "cap8-off",
+          "GameCapsByte8": 0,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "ab97638300020082",
+          "originalTotalBytes": 699050,
+          "originalTopMipBytes": 524288,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "ab97638300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 699050,
+            "mipCount": 10,
+            "payloadSHA256": "59a7d846995069c918ad577f831d6018f757fdf27bcd1b922dd295a9c9dd06be"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "new-0x8363",
+          "recordSHA256": "7268fa23c79d8dc14ffb0f768fcb395d6ca068296df7c735dc4137e9cd8d7d86",
+          "fixture": "category10-exempt",
+          "GameCapsByte8": 1,
+          "categoryValue": 10,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "ab97638300020082",
+          "originalTotalBytes": 699050,
+          "originalTopMipBytes": 524288,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "ab97638300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 699050,
+            "mipCount": 10,
+            "payloadSHA256": "59a7d846995069c918ad577f831d6018f757fdf27bcd1b922dd295a9c9dd06be"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "new-0x8363",
+          "recordSHA256": "7268fa23c79d8dc14ffb0f768fcb395d6ca068296df7c735dc4137e9cd8d7d86",
+          "fixture": "entry-lowflags7-exempt",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 7,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "ab97638300020082",
+          "originalTotalBytes": 699050,
+          "originalTopMipBytes": 524288,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "ab97638300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 699050,
+            "mipCount": 10,
+            "payloadSHA256": "59a7d846995069c918ad577f831d6018f757fdf27bcd1b922dd295a9c9dd06be"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "new-0x8363",
+          "recordSHA256": "7268fa23c79d8dc14ffb0f768fcb395d6ca068296df7c735dc4137e9cd8d7d86",
+          "fixture": "no-category-array",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": false,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "ab97638300020082",
+          "originalTotalBytes": 699050,
+          "originalTopMipBytes": 524288,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "ab97638300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 699050,
+            "mipCount": 10,
+            "payloadSHA256": "59a7d846995069c918ad577f831d6018f757fdf27bcd1b922dd295a9c9dd06be"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "new-0x8363",
+          "recordSHA256": "7268fa23c79d8dc14ffb0f768fcb395d6ca068296df7c735dc4137e9cd8d7d86",
+          "fixture": "category-index-outside-count",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": false,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "ab97638300020082",
+          "originalTotalBytes": 699050,
+          "originalTopMipBytes": 524288,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "ab97638300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 699050,
+            "mipCount": 10,
+            "payloadSHA256": "59a7d846995069c918ad577f831d6018f757fdf27bcd1b922dd295a9c9dd06be"
+          },
+          "sizeOracleBoundaries": []
+        }
+      ]
+    },
+    "armeabi-v7a": {
+      "GameSHA256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "MPSHA256": "ed51e23de22e45617350581201d31e88d3370b29fcb7a8e86a6df40a0e52c907",
+      "sliceStart": "0x139100",
+      "sliceSourceFunction": {
+        "name": "_ZN22TextureDatabaseRuntime15LoadFullTextureEj",
+        "address": 1281693,
+        "size": 912,
+        "type": 2,
+        "section": 14
+      },
+      "sliceInstructions": [
+        {
+          "address": "0x139100",
+          "op": "ldrsh.w",
+          "args": "r1, [sp, #0x36]"
+        },
+        {
+          "address": "0x139104",
+          "op": "cmp.w",
+          "args": "r1, #-1"
+        },
+        {
+          "address": "0x139108",
+          "op": "bgt",
+          "args": "#0x139136"
+        },
+        {
+          "address": "0x13910a",
+          "op": "ldr",
+          "args": "r0, [pc, #0x110]"
+        },
+        {
+          "address": "0x13910c",
+          "op": "add",
+          "args": "r0, pc"
+        },
+        {
+          "address": "0x13910e",
+          "op": "ldr",
+          "args": "r0, [r0]"
+        },
+        {
+          "address": "0x139110",
+          "op": "ldr",
+          "args": "r0, [r0]"
+        },
+        {
+          "address": "0x139112",
+          "op": "movw",
+          "args": "r2, #0x8ba4"
+        },
+        {
+          "address": "0x139116",
+          "op": "movt",
+          "args": "r2, #0x6b"
+        },
+        {
+          "address": "0x13911a",
+          "op": "ldrb",
+          "args": "r0, [r0, r2]"
+        },
+        {
+          "address": "0x13911c",
+          "op": "cbz",
+          "args": "r0, #0x139136"
+        },
+        {
+          "address": "0x13911e",
+          "op": "ldrh.w",
+          "args": "r2, [sp, #0x34]"
+        },
+        {
+          "address": "0x139122",
+          "op": "cmp",
+          "args": "r2, #5"
+        },
+        {
+          "address": "0x139124",
+          "op": "blo",
+          "args": "#0x139136"
+        },
+        {
+          "address": "0x139126",
+          "op": "ldr",
+          "args": "r0, [r4, #0x10]"
+        },
+        {
+          "address": "0x139128",
+          "op": "cmp",
+          "args": "r0, #0"
+        },
+        {
+          "address": "0x13912a",
+          "op": "ittt",
+          "args": "ne"
+        },
+        {
+          "address": "0x13912c",
+          "op": "ldrbne.w",
+          "args": "r3, [fp, #0xc]"
+        },
+        {
+          "address": "0x139130",
+          "op": "ldrne",
+          "args": "r6, [r4, #0xc]"
+        },
+        {
+          "address": "0x139132",
+          "op": "cmpne",
+          "args": "r6, r3"
+        },
+        {
+          "address": "0x139134",
+          "op": "bhi",
+          "args": "#0x139156"
+        },
+        {
+          "address": "0x139136",
+          "op": "ldr",
+          "args": "r0, [pc, #0xec]"
+        },
+        {
+          "address": "0x139138",
+          "op": "add",
+          "args": "r0, pc"
+        },
+        {
+          "address": "0x13913a",
+          "op": "add",
+          "args": "r2, sp, #0x30"
+        },
+        {
+          "address": "0x13913c",
+          "op": "mov",
+          "args": "r1, fp"
+        },
+        {
+          "address": "0x13913e",
+          "op": "blx",
+          "args": "#0x282a00"
+        },
+        {
+          "address": "0x139142",
+          "op": "ldr",
+          "args": "r0, [sp, #0x38]"
+        },
+        {
+          "address": "0x139144",
+          "op": "blx",
+          "args": "#0x281d30"
+        },
+        {
+          "address": "0x139148",
+          "op": "movs",
+          "args": "r0, #0"
+        },
+        {
+          "address": "0x13914a",
+          "op": "str",
+          "args": "r0, [sp, #0x38]"
+        },
+        {
+          "address": "0x13914c",
+          "op": "mov",
+          "args": "r0, r4"
+        },
+        {
+          "address": "0x13914e",
+          "op": "mov",
+          "args": "r1, sl"
+        },
+        {
+          "address": "0x139150",
+          "op": "blx",
+          "args": "#0x2829e0"
+        },
+        {
+          "address": "0x139154",
+          "op": "b",
+          "args": "#0x138ec0"
+        },
+        {
+          "address": "0x139156",
+          "op": "add.w",
+          "args": "r3, r3, r3, lsl #2"
+        },
+        {
+          "address": "0x13915a",
+          "op": "add.w",
+          "args": "r0, r0, r3, lsl #2"
+        },
+        {
+          "address": "0x13915e",
+          "op": "ldr",
+          "args": "r0, [r0, #4]"
+        },
+        {
+          "address": "0x139160",
+          "op": "cmp",
+          "args": "r0, #0xa"
+        },
+        {
+          "address": "0x139162",
+          "op": "beq",
+          "args": "#0x139136"
+        },
+        {
+          "address": "0x139164",
+          "op": "ldrh.w",
+          "args": "r0, [fp, #8]"
+        },
+        {
+          "address": "0x139168",
+          "op": "and",
+          "args": "r0, r0, #0xf"
+        },
+        {
+          "address": "0x13916c",
+          "op": "cmp",
+          "args": "r0, #7"
+        },
+        {
+          "address": "0x13916e",
+          "op": "beq",
+          "args": "#0x139136"
+        },
+        {
+          "address": "0x139170",
+          "op": "vmov.i32",
+          "args": "q8, #0"
+        },
+        {
+          "address": "0x139174",
+          "op": "ldrd",
+          "args": "ip, r6, [sp, #0x30]"
+        },
+        {
+          "address": "0x139178",
+          "op": "add",
+          "args": "r0, sp, #0x10"
+        },
+        {
+          "address": "0x13917a",
+          "op": "mov",
+          "args": "r5, r0"
+        },
+        {
+          "address": "0x13917c",
+          "op": "vst1.64",
+          "args": "{d16, d17}, [r5]!"
+        },
+        {
+          "address": "0x139180",
+          "op": "movs",
+          "args": "r3, #0"
+        },
+        {
+          "address": "0x139182",
+          "op": "strb",
+          "args": "r3, [r5]"
+        },
+        {
+          "address": "0x139184",
+          "op": "strd",
+          "args": "ip, r6, [sp, #0x10]"
+        },
+        {
+          "address": "0x139188",
+          "op": "lsrs",
+          "args": "r2, r2, #1"
+        },
+        {
+          "address": "0x13918a",
+          "op": "strh.w",
+          "args": "r2, [sp, #0x14]"
+        },
+        {
+          "address": "0x13918e",
+          "op": "lsrs",
+          "args": "r1, r1, #1"
+        },
+        {
+          "address": "0x139190",
+          "op": "movs",
+          "args": "r2, #2"
+        },
+        {
+          "address": "0x139192",
+          "op": "bfi",
+          "args": "r1, r2, #0xe, #0x12"
+        },
+        {
+          "address": "0x139196",
+          "op": "strh.w",
+          "args": "r1, [sp, #0x16]"
+        },
+        {
+          "address": "0x13919a",
+          "op": "blx",
+          "args": "#0x282910"
+        },
+        {
+          "address": "0x13919e",
+          "op": "cmp",
+          "args": "r0, #0"
+        },
+        {
+          "address": "0x1391a0",
+          "op": "itt",
+          "args": "ne"
+        },
+        {
+          "address": "0x1391a2",
+          "op": "ldrhne.w",
+          "args": "r1, [sp, #0x14]"
+        },
+        {
+          "address": "0x1391a6",
+          "op": "cmpne",
+          "args": "r1, #0"
+        },
+        {
+          "address": "0x1391a8",
+          "op": "beq",
+          "args": "#0x139136"
+        },
+        {
+          "address": "0x1391aa",
+          "op": "ldr",
+          "args": "r2, [sp, #0x3c]"
+        },
+        {
+          "address": "0x1391ac",
+          "op": "cmp",
+          "args": "r0, r2"
+        },
+        {
+          "address": "0x1391ae",
+          "op": "bhi",
+          "args": "#0x139136"
+        },
+        {
+          "address": "0x1391b0",
+          "op": "ldr",
+          "args": "r1, [pc, #0x6c]"
+        },
+        {
+          "address": "0x1391b2",
+          "op": "add",
+          "args": "r1, pc"
+        },
+        {
+          "address": "0x1391b4",
+          "op": "ldr",
+          "args": "r3, [sp, #0x38]"
+        },
+        {
+          "address": "0x1391b6",
+          "op": "str",
+          "args": "r0, [sp, #0x1c]"
+        },
+        {
+          "address": "0x1391b8",
+          "op": "add",
+          "args": "r2, r3"
+        },
+        {
+          "address": "0x1391ba",
+          "op": "subs",
+          "args": "r0, r2, r0"
+        },
+        {
+          "address": "0x1391bc",
+          "op": "str",
+          "args": "r0, [sp, #0x18]"
+        },
+        {
+          "address": "0x1391be",
+          "op": "add",
+          "args": "r2, sp, #0x10"
+        },
+        {
+          "address": "0x1391c0",
+          "op": "mov",
+          "args": "r0, r1"
+        },
+        {
+          "address": "0x1391c2",
+          "op": "b",
+          "args": "#0x13913c"
+        }
+      ],
+      "LoadInstanceAndFreeCalls": [
+        {
+          "pc": "0x1390b8",
+          "symbol": "free",
+          "slot": "0x2953f8",
+          "PLT": "0x281d30",
+          "precedingInstructions": [
+            {
+              "address": "0x1390a2",
+              "op": "blx",
+              "args": "#0x27b71c"
+            },
+            {
+              "address": "0x1390a6",
+              "op": "ldr.w",
+              "args": "r0, [r4, #0xa8]"
+            },
+            {
+              "address": "0x1390aa",
+              "op": "str",
+              "args": "r6, [sp, #0x38]"
+            },
+            {
+              "address": "0x1390ac",
+              "op": "mov",
+              "args": "r1, r6"
+            },
+            {
+              "address": "0x1390ae",
+              "op": "mov",
+              "args": "r2, r8"
+            },
+            {
+              "address": "0x1390b0",
+              "op": "bl",
+              "args": "#0x13922c"
+            },
+            {
+              "address": "0x1390b4",
+              "op": "cbz",
+              "args": "r0, #0x139100"
+            },
+            {
+              "address": "0x1390b6",
+              "op": "mov",
+              "args": "r0, r6"
+            }
+          ]
+        },
+        {
+          "pc": "0x1390fc",
+          "symbol": "free",
+          "slot": "0x2953f8",
+          "PLT": "0x281d30",
+          "precedingInstructions": [
+            {
+              "address": "0x1390e8",
+              "op": "str",
+              "args": "r6, [sp, #0x38]"
+            },
+            {
+              "address": "0x1390ea",
+              "op": "strd",
+              "args": "r5, r0, [sp]"
+            },
+            {
+              "address": "0x1390ee",
+              "op": "mov",
+              "args": "r0, r6"
+            },
+            {
+              "address": "0x1390f0",
+              "op": "ldr",
+              "args": "r1, [sp, #0xc]"
+            },
+            {
+              "address": "0x1390f2",
+              "op": "mov",
+              "args": "r2, r8"
+            },
+            {
+              "address": "0x1390f4",
+              "op": "mov",
+              "args": "r3, sb"
+            },
+            {
+              "address": "0x1390f6",
+              "op": "blx",
+              "args": "#0x2828d0"
+            },
+            {
+              "address": "0x1390fa",
+              "op": "mov",
+              "args": "r0, r8"
+            }
+          ]
+        },
+        {
+          "pc": "0x13913e",
+          "symbol": "_ZN5CHook12CallFunctionIP9RwTextureJP20TextureDatabaseEntryP23TextureListingContainerEEET_PKcDpT0_",
+          "slot": "0x29572c",
+          "PLT": "0x282a00",
+          "precedingInstructions": [
+            {
+              "address": "0x13912c",
+              "op": "ldrbne.w",
+              "args": "r3, [fp, #0xc]"
+            },
+            {
+              "address": "0x139130",
+              "op": "ldrne",
+              "args": "r6, [r4, #0xc]"
+            },
+            {
+              "address": "0x139132",
+              "op": "cmpne",
+              "args": "r6, r3"
+            },
+            {
+              "address": "0x139134",
+              "op": "bhi",
+              "args": "#0x139156"
+            },
+            {
+              "address": "0x139136",
+              "op": "ldr",
+              "args": "r0, [pc, #0xec]"
+            },
+            {
+              "address": "0x139138",
+              "op": "add",
+              "args": "r0, pc"
+            },
+            {
+              "address": "0x13913a",
+              "op": "add",
+              "args": "r2, sp, #0x30"
+            },
+            {
+              "address": "0x13913c",
+              "op": "mov",
+              "args": "r1, fp"
+            }
+          ]
+        },
+        {
+          "pc": "0x139144",
+          "symbol": "free",
+          "slot": "0x2953f8",
+          "PLT": "0x281d30",
+          "precedingInstructions": [
+            {
+              "address": "0x139132",
+              "op": "cmpne",
+              "args": "r6, r3"
+            },
+            {
+              "address": "0x139134",
+              "op": "bhi",
+              "args": "#0x139156"
+            },
+            {
+              "address": "0x139136",
+              "op": "ldr",
+              "args": "r0, [pc, #0xec]"
+            },
+            {
+              "address": "0x139138",
+              "op": "add",
+              "args": "r0, pc"
+            },
+            {
+              "address": "0x13913a",
+              "op": "add",
+              "args": "r2, sp, #0x30"
+            },
+            {
+              "address": "0x13913c",
+              "op": "mov",
+              "args": "r1, fp"
+            },
+            {
+              "address": "0x13913e",
+              "op": "blx",
+              "args": "#0x282a00"
+            },
+            {
+              "address": "0x139142",
+              "op": "ldr",
+              "args": "r0, [sp, #0x38]"
+            }
+          ]
+        },
+        {
+          "pc": "0x139150",
+          "symbol": "_ZN22TextureDatabaseRuntime15FinalizeTextureEj",
+          "slot": "0x295724",
+          "PLT": "0x2829e0",
+          "precedingInstructions": [
+            {
+              "address": "0x13913c",
+              "op": "mov",
+              "args": "r1, fp"
+            },
+            {
+              "address": "0x13913e",
+              "op": "blx",
+              "args": "#0x282a00"
+            },
+            {
+              "address": "0x139142",
+              "op": "ldr",
+              "args": "r0, [sp, #0x38]"
+            },
+            {
+              "address": "0x139144",
+              "op": "blx",
+              "args": "#0x281d30"
+            },
+            {
+              "address": "0x139148",
+              "op": "movs",
+              "args": "r0, #0"
+            },
+            {
+              "address": "0x13914a",
+              "op": "str",
+              "args": "r0, [sp, #0x38]"
+            },
+            {
+              "address": "0x13914c",
+              "op": "mov",
+              "args": "r0, r4"
+            },
+            {
+              "address": "0x13914e",
+              "op": "mov",
+              "args": "r1, sl"
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "sample": "new-0x83f0",
+          "recordSHA256": "f3de443104e75f5ab0c82ce40f1ce658860830532fb5a603f83ec2dbdecb60bf",
+          "fixture": "eligible",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": true,
+          "originalHeader8Hex": "8d4ef08300020082",
+          "originalTotalBytes": 174776,
+          "originalTopMipBytes": 131072,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108880,
+            "header8Hex": "8d4ef08300010081",
+            "payloadPointer": 103940096,
+            "totalEncodedBytes": 43704,
+            "mipCount": 9,
+            "payloadSHA256": "9c0cfbbcdd143964c1251f00a9c242375a5c4c886156c549978297ae7f147bc3"
+          },
+          "sizeOracleBoundaries": [
+            {
+              "header8Hex": "8d4ef08300010081",
+              "result": 43704,
+              "boundary": "Separate actual original-Game pure size VM; MP proxy qualified separately"
+            }
+          ]
+        },
+        {
+          "sample": "new-0x83f0",
+          "recordSHA256": "f3de443104e75f5ab0c82ce40f1ce658860830532fb5a603f83ec2dbdecb60bf",
+          "fixture": "cap8-off",
+          "GameCapsByte8": 0,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "8d4ef08300020082",
+          "originalTotalBytes": 174776,
+          "originalTopMipBytes": 131072,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "8d4ef08300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 174776,
+            "mipCount": 10,
+            "payloadSHA256": "d6f8b52aa0db96295c5e4d5ad8f867bf8db1d4526b7d92f8cc00ae36b496b6f6"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "new-0x83f0",
+          "recordSHA256": "f3de443104e75f5ab0c82ce40f1ce658860830532fb5a603f83ec2dbdecb60bf",
+          "fixture": "category10-exempt",
+          "GameCapsByte8": 1,
+          "categoryValue": 10,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "8d4ef08300020082",
+          "originalTotalBytes": 174776,
+          "originalTopMipBytes": 131072,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "8d4ef08300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 174776,
+            "mipCount": 10,
+            "payloadSHA256": "d6f8b52aa0db96295c5e4d5ad8f867bf8db1d4526b7d92f8cc00ae36b496b6f6"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "new-0x83f0",
+          "recordSHA256": "f3de443104e75f5ab0c82ce40f1ce658860830532fb5a603f83ec2dbdecb60bf",
+          "fixture": "entry-lowflags7-exempt",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 7,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "8d4ef08300020082",
+          "originalTotalBytes": 174776,
+          "originalTopMipBytes": 131072,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "8d4ef08300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 174776,
+            "mipCount": 10,
+            "payloadSHA256": "d6f8b52aa0db96295c5e4d5ad8f867bf8db1d4526b7d92f8cc00ae36b496b6f6"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "new-0x83f0",
+          "recordSHA256": "f3de443104e75f5ab0c82ce40f1ce658860830532fb5a603f83ec2dbdecb60bf",
+          "fixture": "no-category-array",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": false,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "8d4ef08300020082",
+          "originalTotalBytes": 174776,
+          "originalTopMipBytes": 131072,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "8d4ef08300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 174776,
+            "mipCount": 10,
+            "payloadSHA256": "d6f8b52aa0db96295c5e4d5ad8f867bf8db1d4526b7d92f8cc00ae36b496b6f6"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "new-0x83f0",
+          "recordSHA256": "f3de443104e75f5ab0c82ce40f1ce658860830532fb5a603f83ec2dbdecb60bf",
+          "fixture": "category-index-outside-count",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": false,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "8d4ef08300020082",
+          "originalTotalBytes": 174776,
+          "originalTopMipBytes": 131072,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "8d4ef08300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 174776,
+            "mipCount": 10,
+            "payloadSHA256": "d6f8b52aa0db96295c5e4d5ad8f867bf8db1d4526b7d92f8cc00ae36b496b6f6"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "fixture": "eligible",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": true,
+          "originalHeader8Hex": "3756f38340000082",
+          "originalTotalBytes": 43792,
+          "originalTopMipBytes": 32768,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108880,
+            "header8Hex": "3756f38320000081",
+            "payloadPointer": 103841792,
+            "totalEncodedBytes": 11024,
+            "mipCount": 9,
+            "payloadSHA256": "290730cf92f44541288d76fbcb3c7f3800cc1c732b25c3a3eb522aceaa74fc18"
+          },
+          "sizeOracleBoundaries": [
+            {
+              "header8Hex": "3756f38320000081",
+              "result": 11024,
+              "boundary": "Separate actual original-Game pure size VM; MP proxy qualified separately"
+            }
+          ]
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "fixture": "cap8-off",
+          "GameCapsByte8": 0,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "3756f38340000082",
+          "originalTotalBytes": 43792,
+          "originalTopMipBytes": 32768,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "3756f38340000082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 43792,
+            "mipCount": 10,
+            "payloadSHA256": "6d2cd19546b828efa916a3beb3f686e53c8bf1a962ab4691aa7ec05fa3d4df2b"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "fixture": "category10-exempt",
+          "GameCapsByte8": 1,
+          "categoryValue": 10,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "3756f38340000082",
+          "originalTotalBytes": 43792,
+          "originalTopMipBytes": 32768,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "3756f38340000082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 43792,
+            "mipCount": 10,
+            "payloadSHA256": "6d2cd19546b828efa916a3beb3f686e53c8bf1a962ab4691aa7ec05fa3d4df2b"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "fixture": "entry-lowflags7-exempt",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 7,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "3756f38340000082",
+          "originalTotalBytes": 43792,
+          "originalTopMipBytes": 32768,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "3756f38340000082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 43792,
+            "mipCount": 10,
+            "payloadSHA256": "6d2cd19546b828efa916a3beb3f686e53c8bf1a962ab4691aa7ec05fa3d4df2b"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "fixture": "no-category-array",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": false,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "3756f38340000082",
+          "originalTotalBytes": 43792,
+          "originalTopMipBytes": 32768,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "3756f38340000082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 43792,
+            "mipCount": 10,
+            "payloadSHA256": "6d2cd19546b828efa916a3beb3f686e53c8bf1a962ab4691aa7ec05fa3d4df2b"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "baseline-0x83f3",
+          "recordSHA256": "16341c7ca3dd799e92252c8cfa42a906363af0fa279312bf1ea643422b4d8655",
+          "fixture": "category-index-outside-count",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": false,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "3756f38340000082",
+          "originalTotalBytes": 43792,
+          "originalTopMipBytes": 32768,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "3756f38340000082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 43792,
+            "mipCount": 10,
+            "payloadSHA256": "6d2cd19546b828efa916a3beb3f686e53c8bf1a962ab4691aa7ec05fa3d4df2b"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "new-0x8363",
+          "recordSHA256": "7268fa23c79d8dc14ffb0f768fcb395d6ca068296df7c735dc4137e9cd8d7d86",
+          "fixture": "eligible",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": true,
+          "originalHeader8Hex": "ab97638300020082",
+          "originalTotalBytes": 699050,
+          "originalTopMipBytes": 524288,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108880,
+            "header8Hex": "ab97638300010081",
+            "payloadPointer": 104333312,
+            "totalEncodedBytes": 174762,
+            "mipCount": 9,
+            "payloadSHA256": "5ddbf9fdbb6bc0f23b1292b49f08e4510044245a2c6e16c22479eccd1664b9a0"
+          },
+          "sizeOracleBoundaries": [
+            {
+              "header8Hex": "ab97638300010081",
+              "result": 174762,
+              "boundary": "Separate actual original-Game pure size VM; MP proxy qualified separately"
+            }
+          ]
+        },
+        {
+          "sample": "new-0x8363",
+          "recordSHA256": "7268fa23c79d8dc14ffb0f768fcb395d6ca068296df7c735dc4137e9cd8d7d86",
+          "fixture": "cap8-off",
+          "GameCapsByte8": 0,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "ab97638300020082",
+          "originalTotalBytes": 699050,
+          "originalTopMipBytes": 524288,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "ab97638300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 699050,
+            "mipCount": 10,
+            "payloadSHA256": "59a7d846995069c918ad577f831d6018f757fdf27bcd1b922dd295a9c9dd06be"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "new-0x8363",
+          "recordSHA256": "7268fa23c79d8dc14ffb0f768fcb395d6ca068296df7c735dc4137e9cd8d7d86",
+          "fixture": "category10-exempt",
+          "GameCapsByte8": 1,
+          "categoryValue": 10,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "ab97638300020082",
+          "originalTotalBytes": 699050,
+          "originalTopMipBytes": 524288,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "ab97638300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 699050,
+            "mipCount": 10,
+            "payloadSHA256": "59a7d846995069c918ad577f831d6018f757fdf27bcd1b922dd295a9c9dd06be"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "new-0x8363",
+          "recordSHA256": "7268fa23c79d8dc14ffb0f768fcb395d6ca068296df7c735dc4137e9cd8d7d86",
+          "fixture": "entry-lowflags7-exempt",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 7,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "ab97638300020082",
+          "originalTotalBytes": 699050,
+          "originalTopMipBytes": 524288,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "ab97638300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 699050,
+            "mipCount": 10,
+            "payloadSHA256": "59a7d846995069c918ad577f831d6018f757fdf27bcd1b922dd295a9c9dd06be"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "new-0x8363",
+          "recordSHA256": "7268fa23c79d8dc14ffb0f768fcb395d6ca068296df7c735dc4137e9cd8d7d86",
+          "fixture": "no-category-array",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": false,
+          "categoryIndexInRange": true,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "ab97638300020082",
+          "originalTotalBytes": 699050,
+          "originalTopMipBytes": 524288,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "ab97638300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 699050,
+            "mipCount": 10,
+            "payloadSHA256": "59a7d846995069c918ad577f831d6018f757fdf27bcd1b922dd295a9c9dd06be"
+          },
+          "sizeOracleBoundaries": []
+        },
+        {
+          "sample": "new-0x8363",
+          "recordSHA256": "7268fa23c79d8dc14ffb0f768fcb395d6ca068296df7c735dc4137e9cd8d7d86",
+          "fixture": "category-index-outside-count",
+          "GameCapsByte8": 1,
+          "categoryValue": 0,
+          "entryLowFlags": 2,
+          "categoriesPointerValid": true,
+          "categoryIndexInRange": false,
+          "topMipSkipped": false,
+          "originalHeader8Hex": "ab97638300020082",
+          "originalTotalBytes": 699050,
+          "originalTopMipBytes": 524288,
+          "sourcePayloadBytesUnchanged": true,
+          "actualForwardedContainer": {
+            "boundary": "Original-Game-LoadInstance-not-executed",
+            "entryPointer": 101711872,
+            "containerPointer": 67108912,
+            "header8Hex": "ab97638300020082",
+            "payloadPointer": 103809024,
+            "totalEncodedBytes": 699050,
+            "mipCount": 10,
+            "payloadSHA256": "59a7d846995069c918ad577f831d6018f757fdf27bcd1b922dd295a9c9dd06be"
+          },
+          "sizeOracleBoundaries": []
+        }
+      ]
+    }
+  },
+  "findings": [
+    "This is a distinct policy from SDK disableMipChainForce. The MP post-decode branch reads actual Game-base-relative RQCaps byte8.",
+    "For a mip-flagged record with width>=5, valid category pointer/index, category value!=10 and entry low-nibble flags!=7, byte8=1 creates a half-width/height container pointing after the original encoded top mip.",
+    "The remaining mip-chain flag stays set; the chain is shorter by one level. Original payload bytes are not edited.",
+    "Other tested guards forward the original container unchanged. The actual original-Game LoadInstance call is stopped at its boundary, not run as a Game/GL process."
+  ],
+  "limits": [
+    "Finite slice begins after decode with explicit valid pinned record payloads and synthetic category/capability state. It does not execute filesystem/RLE or prove actual phone metadata, chip identity or active hook.",
+    "Game total-size queries are a transparent cross-VM pure oracle using original packaged Game self bindings; Android interposition and runtime GetMipCount resolution remain separate.",
+    "Only the positive valid2D records and listed guards are tested; no malformed/degenerate dimensions, driver or scene are exercised.",
+    "No quality-policy patch is made. Original top mip preservation in cache does not by itself prove it is selected by this conditional runtime policy."
+  ],
+  "dependencies": [
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/mip-policy/probe_top_mip_policy.py",
+      "sha256": "1ac9ca35bddd587fd25b167e8d90ca8252d4843e43b365ff50b1fefc30ad552d"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-caps-discovery/mip-policy/probe_mip_policy.py",
+      "sha256": "489737023469f87fcb352c928e61fa86e9e547380057001e3d50e029c32e8534"
+    },
+    {
+      "path": "work/project-study-20261209/study/cache/native-format-samples.json",
+      "sha256": "0a2c572eea71b3ed02ca01340854cf23a368698b2fea9baf3403836100fee8f0"
+    }
+  ]
+}

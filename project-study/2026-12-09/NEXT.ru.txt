@@ -4,13 +4,13 @@
 над графикой принадлежит другому чату; её папки/automation не менять.
 Наша heartbeat automation8763f9f4-4a62-4984-94e0-be8d23ddd12f активна до07:00UTC.
 
-Последний закрытый remote savepoint: SAVEPOINTS.json, source commit5f01ce5a,
-146public files; Maze archive154members с full RETR SHA. Это срез02:03UTC;
+Последний закрытый remote savepoint: SAVEPOINTS.json, source commitd7980624,
+200public files; Maze archive209members с full RETR SHA. Это срез02:29UTC;
 последующие завершения caps/plugin/gui-lifecycle включить в новый savepoint.
 
-Делегированные задачи: study_cache — mip-policy (caps/bank-selection sealed);
-study_server — rebuild-reproducibility (plugin-abi-review sealed);
-study_ui — новый gui-lifecycle (bootstrap уже sealed).
+Делегированные задачи: study_cache — native-hook-orchestration (mip-policy sealed);
+study_server — новый model-attributes (rebuild-reproducibility/plugin ABI sealed);
+study_ui — resource-resolution (gui-lifecycle/bootstrap sealed).
 Сначала получить их отчёты
 и перечитать compact summaries, не повторять exact неизменные проверки.
 
@@ -52,17 +52,26 @@ logical levels, не VRAM/residency. Результат и guide тоже в н�
   skin/bone budgets) иусловияадаптациидругихматериалов. Уже прочитан
   inspect_dff.py: историческийparserзнает4V3D+opaque layout. Не объявлятьновую
   matrixнаходкунеизвестнойвсемустаромукоду: новыйleafproofподтверждаетэто.
+  Участок переданstudy_server дляпараллельногоисследования; rootегофайлынепишет.
 — Offline rebuild1развыполненвprivate. Публичныйsummary:0errors,7765warnings,
   полныйAMXнеbyte-exact. Причинаещёизучается (inlineasmcodeнеравенобычной
   CASEtableпоодномуopcode). Необъявлятьcompiler nondeterminism/порчу/runtimebug,
   не публиковатьoffsets/операнды/связанныйsourceконтекст; agentготовитverdict.
+  Итог уже sealed: partial reproducibility, postbuild provenance не установлена,
+  runtime-порча не доказана. Не возобновлять эту классификацию без нового повода.
+— Root завершил revc-compatibility: 12 primary source pins на revision
+  fb26f73474217c94eaa9fa911a91f5b61f86956a. Это отдельный SDL/revc runtime,
+  не доказанная замена текущему SA Game/MP. Только read-only обзор, без сборки.
+— Root skin-variants/profile-influences-v1.json: header и обе опубликованные
+  librrpshadows заново сверены с build report. 28 пар: 10 xyz, 18 xyzw;
+  точные literals найдены в обеих библиотеках. Actual draw selector неизвестен.
 
 Сохранять примерно при завершении отдельного участка. snapshot.py делает
 полный частный ZIP своих файлов и secret scan; тексты>600KB в Git не включает,
 но их SHA есть SOURCE-CHECKPOINT.archiveOnlyMembers. Шифровать AES-GCM,
 verify_encrypted_release.py и полный FTP readback обязательны для нового
 утверждения «сохранено на Maze». Git subtree сверять с каждым Git blob SHA.
-known-git-blobs.json уже содержит146verified blobs, parent5f01ce5a.
+known-git-blobs.json уже содержит200verified blobs, parentd7980624.
 
 После07:00UTC не начинать новое исследование. Собрать фактический итог,
 сохранить финальный собственный source/backup. По текущим developerheartbeat

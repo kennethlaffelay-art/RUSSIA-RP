@@ -1,0 +1,67 @@
+Проверены реальные входы 94 выбранных моделей для следующего этапа рендера.
+Дата исследования: 9 декабря 2026 года. Результат — статические метаданные и правила адаптации, без изменения клиента, кэша, сервера или моделей.
+
+Важнее всего сохранить четыре влияния костей у скинов, выбирать UV по назначению материала и предусмотреть отсутствие vertex color. Наличие нормалей и второй UV-развёртки само по себе не означает готовность моделей к normal mapping или PBR.
+
+ПРОИСХОЖДЕНИЕ И ГРАНИЦЫ
+
+production-selection.json SHA256 49a0b2a417f25aa7310423ffcbdd61e56cb5692e05b5d5d705cbff59be91e5ae задаёт 73 машины и 21 скин. Это выборка проекта, а не все 723 исторических DFF донора. В attributes.json приведены исходный и кандидатный SHA256 каждой модели; model-table.json/.txt дают компактные 94 строки.
+
+inspect_selected.py прочитал 49 834 098 байт выбранных source DFF и 81 798 557 байт их 127 существующих overlay counterparts. Свежие SHA256 совпали с modelProof production-overlay-audit.json. За исключением texture/mask STRING payloads внутри TEXTURE chunk, остальные leaf payloads, их пути и версии совпали. Геометрия, skin и collision payloads сохранены; замена текстурных имён не является переделкой сетки.
+
+cache-provenance.json связывает три IMG overlay с embedded target-manifest/source-plan текущего локального APK RUSSIA-RP-2.4.3: generation 23, PIN 9a88fe5a5e0cf2b7e7d9bfe466b789a2f0265cbf7d671a86317e373cd6d9c784. Обе небольшие JSON-записи APK хэшированы заново; IMG output pins совпали с overlay и recipe outputs. Целые APK/IMG/resource ZIP повторно не хэшировались: их SHA256 унаследованы из явно названных receipts. Это привязка файлов и плана доставки, не проверка папки Wake на телефоне и не наблюдение загруженного кадра.
+
+Формат проверялся старым неизменённым inspect_dff.py SHA256 93c4846f9cdfb5ee206ed05625b037700cc2614bdb52d1a7aa9e1423d035abc5. Он проверяет границы chunks, конечность float-данных и ссылки/skin-диапазоны. Дополнительные аудиторы читают атрибуты, но не загружают модели в движок. Vendored librw используется как первичный справочник stream layout; его наличие в reVC-папке не доказывает, что именно он рисует текущий SAMP/CRMP клиент.
+
+ЧТО РЕАЛЬНО ЕСТЬ В ВЫБОРКЕ
+
+1090 geometry chunks, 1090 atomics, 858 611 вершин geometry arrays и 842 991 треугольник. Все geometry ненативные в RW stream, все 1090 morph targets содержат позиции и нормали. Это позволяет читать общие массивы без предположения о PS2/D3D-native instancing; реальный GPU upload layout всё равно требует своей проверки.
+
+UV: 840 geometry имеют один набор, 249 — два, одна — ни одного. Без UV находится только одна часть bmx.dff ID 481: 212 вершин и 120 треугольников. Нельзя объявлять всю модель BMX неразвёрнутой. Для такой части нужен материал без обязательного чтения TexCoord0 либо явно заданный нейтральный путь; нельзя читать отсутствующий buffer attribute.
+
+Core PRELIT выключен во всех 1090 geometry: per-vertex RGBA-массивов в этом поле нет. Extra night vertex color chunk 0x253f2f9 также не найден. Другие opaque extensions присутствуют и не получают выдуманного смысла. Новый shader contract должен явно задавать default vertex color, если выбирает такой вход, и отдельно учитывать material color/alpha. Из одного отсутствия PRELIT нельзя заключить, что текущий движок подаёт нулевой цвет или уже имеет ошибку.
+
+3248 material slots и столько же MATERIAL chunks; у 2299 материалов есть TEXTURE chunk, у 417 core material alpha меньше 255. Это не готовая классификация opaque/blended: texture alpha, native flags, MatFX и фактический pass selector отдельно не установлены. Сохранить alpha test/blend/depth/shadow semantics до доказанной замены. Имена с r7s_/r7c_ — алиасы доставки, не указание на roughness или тип покрытия.
+
+Число atomics/materials — кандидаты для профилирования, а не измеренные draw calls. Например, glendale ID 466 содержит 38 atomics и 91 material slot, rancher ID 489 — 34 и 86. Видимость, damage state, LOD, mesh batches, shadow passes и реальные вызовы GPU здесь не наблюдались. Логическая сумма декодированных core vertex attributes 31 743 664 байта не равна VBO stride, resident GPU memory или общему расходу памяти игры.
+
+НОРМАЛИ И ВЫРОЖДЕННАЯ ГЕОМЕТРИЯ
+
+При критерии abs(length - 1) > 0.01 найдено 411 неединичных нормалей, включая 129 практически нулевых. У всех 21 скина отклонений по этому критерию нет. Шесть машин с отклонениями перечислены в supplemental.json. Это индикатор проверки освещения, а не основание объявлять модели повреждёнными.
+
+Отдельный bounded follow-up tangent-inputs.json уточнил: все 129 zero-normal vertices принадлежат только нулевым position triangles; ни один не используется треугольником с ненулевой площадью. Всего таких position triangles 987 из 842 991. Поэтому общий счётчик нулевых нормалей не доказывает видимые чёрные пятна. 282 неединичные нормали участвуют в непустой геометрии; оценка картинки и исправление авторских normal splits остаются отдельной задачей.
+
+Для нового освещения нормализовать ненулевые преобразованные нормали и предусмотреть безопасный результат при вырождении; преобразование при nonuniform object scale квалифицировать отдельно. Нельзя механически регенерировать все нормали, сваривать вершины или менять hard edges: это затрагивает силуэт освещения, UV seams и повреждения машины. Ни такие правки, ни изменение inverse bind matrices этим исследованием не выполнялись.
+
+СКИНЫ: ЧЕТЫРЕ ВЕСА И ПАЛИТРА — РАЗНЫЕ ОГРАНИЧЕНИЯ
+
+Каждый из 21 скина имеет 32 bones в SKIN и HAnim node count 32. В header maxWeights = 4; фактический максимум положительных влияний тоже 4. У всех 21 скина есть вершины с положительным четвёртым весом: всего 36 956, max fourth около 0.22865 при epsilon 1e-6. Это существенные данные, не только численная пыль. Отрицательных компонент не найдено; максимальная ошибка суммы весов около 1.64e-7. Все raw bone indices, включая zero-weight slots, не превосходят 31.
+
+Сохранить four-weight/four-index stream и квалифицировать реальный выбор skin shader. Нельзя для экономии удалять четвёртый вес без отдельного авторского преобразования и сравнения анимаций. 32 bones не означает три влияния на вершину; это разные оси контракта.
+
+shader-compatibility.json привязан к конкретному историческому captured shader flags 0x60c2 / bones 32 / quality 3 SHA256 df37df087a2c5831dd268148e844a18a6d873af2e132a958df2903405f099720. В нём Bones[96], три vec4 на кость, а Btl строится только из x/y/z contributions. В полном main() нет четвёртой matrix contribution, BoneIndices.w или remainder 1 - sum(xyz). Постоянная homogeneous Btl[3] четвёртое влияние не заменяет. Этот captured variant не универсален для four-weight assets.
+
+Capture имеет свои MP/Game input hashes и синтетические controls. Существование 3-influence варианта не доказывает, что текущая игра выбирает его для этих моделей: native selector, VBO packing и реальные анимации не наблюдались. Текущая known profile база 2.4.3 уже содержит отдельные four-weight variants; это подтверждается отдельным исследованием study/engine/skin-variants. Нельзя объявлять обнаруженным активный skin bug или универсальный лимит 32 bones на все passes. Исторический isolated GLES receipt не превращается в проверку физического телефона этим исследованием.
+
+ЧТО НУЖНО ДЛЯ NORMAL MAPPING И PBR
+
+Core geometry stream содержит позиции, normals, UV и optional colors; отдельного стандартного tangent массива в проверенной core schema нет. Содержимое opaque extensions не позволяет утверждать абсолютное отсутствие любых custom tangents. Для normal map нужен явный tangent-space contract: выбранный UV set, согласованные с bake tangent/bitangent и handedness, поведение на UV seams/hard edges и skinning базиса. MikkTSpace является первичным ориентиром для согласования bake/runtime; выбранный стандарт надо закреплять в tooling, а не угадывать по имени текстуры. Источник: https://github.com/mmikk/MikkTSpace и https://raw.githubusercontent.com/mmikk/MikkTSpace/master/mikktspace.h (проверены 2026-12-09).
+
+Только по UV0 у 86 265 треугольников с ненулевой position area determinant UV около нуля; ещё 672 UV-вырождения совпадают с нулевой position area. Во втором UV-наборе 123 258 непустых triangles имеют UV determinant около нуля, а 32 641 — нет. Эти пороги документированы, и счётчики не являются автоматическим запретом материала. Но наличие UV1 явно не даёт права считать его готовой normal-map/lightmap развёрткой. На вырожденных UV стандартное деление на determinant требует guard и fallback. Знак determinant может меняться между charts; он сам по себе не означает ошибку exporter.
+
+Normal map нельзя достоверно получить из обычного diffuse имени, числа полигонов или повышения разрешения. Для следующего asset pipeline нужны явные maps и семантика каналов. Legacy ambient/specular/diffuse coefficients и envmap plugin не равны metallic/roughness. Для PBR-adaptation полезен отдельный versioned material manifest с authored параметрами, color space, UV selector, normal scale, alpha mode и fallback. glTF 2.0 служит справочным примером явных tangent handedness и разделения sRGB base color/linear material data, не форматом, который автоматически понимает этот клиент: https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html (проверено 2026-12-09).
+
+ПРАКТИЧЕСКИЙ ПОРЯДОК СЛЕДУЮЩЕЙ АДАПТАЦИИ
+
+1. Закрепить exact APK/native input hashes, cache generation/PIN и model selection. Сначала metadata contract, затем отдельный shader candidate. Не переносить выводы reVC singleplayer renderer на SAMP только из соседства исходников.
+2. Для каждого pass выписать требуемые Position/Normal/UVn/Color/BoneIndices/BoneWeights, packing, fallback и palette. Статический validator должен сопоставлять реальные geometry flags и weight count с подтверждённым selector; неизвестные selector cases возвращают UNKNOWN, не PASS.
+3. Сохранить все четыре skin weights, material alpha и opaque extensions. Реальные HAnim animations, аксессуары, посадку в авто и damage states проверять после подключения exact build на устройстве. Имена костей/моделей сами такую совместимость не доказывают.
+4. Добавлять authored normal/PBR maps на отдельных материалах с документированной семантикой; для остальных оставить определённый legacy/fallback path. Tangent generator квалифицировать по seams, mirrored UV и вырождениям; он не должен молча менять skeleton/geometry.
+5. Профилировать видимый кадр на целевых устройствах: CPU submissions, draw calls, overdraw, shadow/light passes, texture residency и GPU time. Выбирать LOD и batching по измерению, а не по общему triangle count. Из этого аудита нельзя обещать FPS или «максимальную» графику.
+6. После авторизованного изменения пакета заново выпустить immutable recipes/target manifest/source plan и проверить hash closure. Новые maps требуют одновременно формата доставки, material semantics и renderer support; один новый файл в IMG ничего из этого не гарантирует.
+
+КАК ПОВТОРИТЬ ТОЛЬКО ЭТО ИССЛЕДОВАНИЕ
+
+inspect_selected.py — bounded 94 source + 127 overlay payload checks, новая статическая metadata; summarize_attributes.py — compact tables, APK JSON pins и captured-text witness без DFF reparse; inspect_tangent_inputs.py — отдельный selected 94 source pass для position/UV degeneracy. Запускать в новой study-папке либо сохранять прежние sealed результаты; эти скрипты пишут только рядом с собой. Не запускать донорские build/install/main scripts ради исследования. Старые receipts показывают контекст конкретной даты, а не состояние memory процесса.
+
+Источники локального формата и точные номера строк находятся в local-source-evidence.json: geometry.cpp SHA e70f5efd6d7b2ab44355249534c0cae122f964338fcf388782cad5c2480fd509, stream layout/Material read; skin.cpp — modern/old skin headers и массивы; rwobjects.h — flags. Primary web references и дата доступа собраны отдельно в SOURCES.json. Ни один вывод здесь не является Game PASS, GPU PASS, phone-install PASS или подтверждением отсутствия крашей.

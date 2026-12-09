@@ -1,0 +1,2376 @@
+
+CLASS Landroidx/appcompat/app/AppCompatActivity; DEX=classes.dex SUPER=Landroidx/fragment/app/FragmentActivity;
+FIELD Landroidx/appcompat/app/AppCompatActivity;->DELEGATE_TAG:Ljava/lang/String; ACCESS=26
+FIELD Landroidx/appcompat/app/AppCompatActivity;->mDelegate:Landroidx/appcompat/app/AppCompatDelegate; ACCESS=2
+FIELD Landroidx/appcompat/app/AppCompatActivity;->mResources:Landroid/content/res/Resources; ACCESS=2
+
+METHOD Landroidx/appcompat/app/AppCompatActivity;->getResources()Landroid/content/res/Resources; SHA=264a5ee1600bf6976fe132bac680be429a68dc6cbb0bfbd574110c9b766cd476
+@0000 iget-object             v0,v2, Landroidx/appcompat/app/AppCompatActivity;->mResources:Landroid/content/res/Resources;
+@0002 if-nez                  v0 -> @0015
+@0004 invoke-static           {}, Landroidx/appcompat/widget/VectorEnabledTintResources;->shouldBeUsed()Z
+@0007 move-result             v0
+@0008 if-eqz                  v0 -> @0015
+@000a new-instance            v0, Landroidx/appcompat/widget/VectorEnabledTintResources;
+@000c invoke-super            {v2}, Landroidx/fragment/app/FragmentActivity;->getResources()Landroid/content/res/Resources;
+@000f move-result-object      v1
+@0010 invoke-direct           {v0,v2,v1}, Landroidx/appcompat/widget/VectorEnabledTintResources;-><init>(Landroid/content/Context;Landroid/content/res/Resources;)V
+@0013 iput-object             v0,v2, Landroidx/appcompat/app/AppCompatActivity;->mResources:Landroid/content/res/Resources;
+@0015 iget-object             v0,v2, Landroidx/appcompat/app/AppCompatActivity;->mResources:Landroid/content/res/Resources;
+@0017 if-nez                  v0 -> @001d
+@0019 invoke-super            {v2}, Landroidx/fragment/app/FragmentActivity;->getResources()Landroid/content/res/Resources;
+@001c move-result-object      v0
+@001d return-object           v0
+
+CLASS Landroidx/appcompat/widget/ResourcesWrapper; DEX=classes.dex SUPER=Landroid/content/res/Resources;
+FIELD Landroidx/appcompat/widget/ResourcesWrapper;->mResources:Landroid/content/res/Resources; ACCESS=18
+
+METHOD Landroidx/appcompat/widget/ResourcesWrapper;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I SHA=12750bd191b9de17abe765c4da629441a7bd784c65b3d38e8735511ff228624e
+@0000 iget-object             v0,v1, Landroidx/appcompat/widget/ResourcesWrapper;->mResources:Landroid/content/res/Resources;
+@0002 invoke-virtual          {v0,v2,v3,v4}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+@0005 move-result             v2
+@0006 return                  v2
+
+CLASS Landroidx/appcompat/widget/VectorEnabledTintResources; DEX=classes.dex SUPER=Landroidx/appcompat/widget/ResourcesWrapper;
+FIELD Landroidx/appcompat/widget/VectorEnabledTintResources;->MAX_SDK_WHERE_REQUIRED:I ACCESS=25
+FIELD Landroidx/appcompat/widget/VectorEnabledTintResources;->sCompatVectorFromResourcesEnabled:Z ACCESS=10
+FIELD Landroidx/appcompat/widget/VectorEnabledTintResources;->mContextRef:Ljava/lang/ref/WeakReference; ACCESS=18
+
+METHOD Landroidx/appcompat/widget/VectorEnabledTintResources;->shouldBeUsed()Z SHA=a8c6910549d6a73cfa77cc9e33c03fad741ef9e97bca282c69627b1dc4669e17
+@0000 invoke-static           {}, Landroidx/appcompat/widget/VectorEnabledTintResources;->isCompatVectorFromResourcesEnabled()Z
+@0003 const/4                 v0,#0
+@0004 return                  v0
+
+METHOD Landroidx/appcompat/widget/VectorEnabledTintResources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I SHA=5a3dcb069c09013d2f65585c78141eeeb1a13d416e13608e6a61ddec2b70e653
+@0000 invoke-super            {v0,v1,v2,v3}, Landroidx/appcompat/widget/ResourcesWrapper;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+@0003 move-result             v1
+@0004 return                  v1
+
+CLASS Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter; DEX=classes3.dex SUPER=Landroidx/recyclerview/widget/RecyclerView$Adapter;
+FIELD Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter;->COINS_TEXT:Ljava/lang/String; ACCESS=25
+FIELD Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter;->Companion:Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter$Companion; ACCESS=26
+FIELD Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter;->RUBLES_TEXT:Ljava/lang/String; ACCESS=25
+FIELD Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter;->SALE_HEADERS:Ljava/util/Map; ACCESS=26
+FIELD Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter;->SNAP_ROT_X:F ACCESS=25
+FIELD Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter;->SNAP_ROT_Y:F ACCESS=25
+FIELD Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter;->SNAP_ROT_Z:F ACCESS=25
+FIELD Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter;->SNAP_ZOOM:F ACCESS=25
+FIELD Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter;->UP_TAG_POPULAR:I ACCESS=25
+FIELD Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter;->giftSeconds:I ACCESS=2
+FIELD Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter;->items:Ljava/util/List; ACCESS=2
+FIELD Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter;->onGiftClick:Lkotlin/jvm/functions/Function0; ACCESS=18
+FIELD Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter;->onItemClick:Lkotlin/jvm/functions/Function1; ACCESS=18
+FIELD Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter;->screen:Lcom/wn/blackrussia/game/ui/donate/BrDonate; ACCESS=18
+
+METHOD Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter;->bindImage(Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter$Holder;Lcom/wn/blackrussia/game/ui/donate/DonateItem;)V SHA=606d44f70d26699a59551e816eee463d5fb812ceb7b2c32597b623ade8752fd9
+@0000 sget-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->INSTANCE:Lcom/wn/blackrussia/game/ui/util/EntitySnaps;
+@0002 invoke-virtual/range    {v18}, Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter$Holder;->getImageView()Landroid/widget/ImageView;
+@0005 move-result-object      v1
+@0006 invoke-virtual          {v0,v1}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->clear(Landroid/widget/ImageView;)V
+@0009 invoke-virtual/range    {v18}, Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter$Holder;->getImageView()Landroid/widget/ImageView;
+@000c move-result-object      v0
+@000d invoke-virtual/range    {v19}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getImageId()Ljava/lang/String;
+@0010 move-result-object      v1
+@0011 move-object/from16      v2,v17
+@0013 invoke-direct           {v2,v1}, Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter;->drawableFor(Ljava/lang/String;)I
+@0016 move-result             v1
+@0017 invoke-virtual          {v0,v1}, Landroid/widget/ImageView;->setImageResource(I)V
+@001a invoke-virtual/range    {v19}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getType()I
+@001d move-result             v0
+@001e const/4                 v1,#2
+@001f if-eq                   v0,v1 -> @00f0
+@0021 const/4                 v3,#7
+@0022 const/4                 v4,#1
+@0023 const/4                 v5,#0
+@0024 if-eq                   v0,v3 -> @0095
+@0026 const/16                v3,#11
+@0028 if-eq                   v0,v3 -> @002b
+@002a return-void             000e
+@002b sget-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->INSTANCE:Lcom/wn/blackrussia/game/ui/util/EntitySnaps;
+@002d invoke-virtual/range    {v19}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getModelId()I
+@0030 move-result             v8
+@0031 invoke-virtual/range    {v19}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getRotation()Ljava/util/List;
+@0034 move-result-object      v3
+@0035 invoke-interface        {v3}, Ljava/util/List;->size()I
+@0038 move-result             v6
+@0039 const/4                 v7,#0
+@003a if-lez                  v6 -> @0041
+@003c invoke-interface        {v3,v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
+@003f move-result-object      v3
+@0040 goto                    @0045
+@0041 invoke-static           {v7}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+@0044 move-result-object      v3
+@0045 check-cast              v3, Ljava/lang/Number;
+@0047 invoke-virtual          {v3}, Ljava/lang/Number;->floatValue()F
+@004a move-result             v9
+@004b invoke-virtual/range    {v19}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getRotation()Ljava/util/List;
+@004e move-result-object      v3
+@004f invoke-interface        {v3}, Ljava/util/List;->size()I
+@0052 move-result             v5
+@0053 if-ge                   v4,v5 -> @005a
+@0055 invoke-interface        {v3,v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
+@0058 move-result-object      v3
+@0059 goto                    @005e
+@005a invoke-static           {v7}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+@005d move-result-object      v3
+@005e check-cast              v3, Ljava/lang/Number;
+@0060 invoke-virtual          {v3}, Ljava/lang/Number;->floatValue()F
+@0063 move-result             v10
+@0064 invoke-virtual/range    {v19}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getRotation()Ljava/util/List;
+@0067 move-result-object      v3
+@0068 invoke-interface        {v3}, Ljava/util/List;->size()I
+@006b move-result             v4
+@006c if-ge                   v1,v4 -> @0073
+@006e invoke-interface        {v3,v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+@0071 move-result-object      v1
+@0072 goto                    @0077
+@0073 invoke-static           {v7}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+@0076 move-result-object      v1
+@0077 check-cast              v1, Ljava/lang/Number;
+@0079 invoke-virtual          {v1}, Ljava/lang/Number;->floatValue()F
+@007c move-result             v11
+@007d invoke-virtual/range    {v19}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getModelZoom()F
+@0080 move-result             v12
+@0081 new-instance            v6, Lcom/wn/blackrussia/game/ui/util/SnapShot;
+@0083 const/4                 v7,#0
+@0084 const/4                 v13,#0
+@0085 const/4                 v14,#0
+@0086 const/16                v15,#192
+@0088 const/16                v16,#0
+@008a invoke-direct/range     {v6,v7,v8,v9,v10,v11,v12,v13,v14,v15,v16}, Lcom/wn/blackrussia/game/ui/util/SnapShot;-><init>(IIFFFFIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+@008d invoke-virtual/range    {v18}, Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter$Holder;->getImageView()Landroid/widget/ImageView;
+@0090 move-result-object      v1
+@0091 invoke-virtual          {v0,v6,v1}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->load(Lcom/wn/blackrussia/game/ui/util/SnapShot;Landroid/widget/ImageView;)V
+@0094 return-void             000e
+@0095 sget-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->INSTANCE:Lcom/wn/blackrussia/game/ui/util/EntitySnaps;
+@0097 invoke-virtual/range    {v19}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getGameId()I
+@009a move-result             v8
+@009b sget-object             v1, Lcom/wn/blackrussia/game/ui/donate/BrDonate;->Companion:Lcom/wn/blackrussia/game/ui/donate/BrDonate$Companion;
+@009d invoke-virtual/range    {v19}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getColors()Ljava/util/List;
+@00a0 move-result-object      v3
+@00a1 invoke-interface        {v3}, Ljava/util/List;->size()I
+@00a4 move-result             v6
+@00a5 if-lez                  v6 -> @00ac
+@00a7 invoke-interface        {v3,v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
+@00aa move-result-object      v3
+@00ab goto                    @00b0
+@00ac invoke-static           {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@00af move-result-object      v3
+@00b0 check-cast              v3, Ljava/lang/Number;
+@00b2 invoke-virtual          {v3}, Ljava/lang/Number;->intValue()I
+@00b5 move-result             v3
+@00b6 invoke-virtual          {v1,v3}, Lcom/wn/blackrussia/game/ui/donate/BrDonate$Companion;->vehicleColor(I)I
+@00b9 move-result             v13
+@00ba sget-object             v1, Lcom/wn/blackrussia/game/ui/donate/BrDonate;->Companion:Lcom/wn/blackrussia/game/ui/donate/BrDonate$Companion;
+@00bc invoke-virtual/range    {v19}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getColors()Ljava/util/List;
+@00bf move-result-object      v3
+@00c0 invoke-interface        {v3}, Ljava/util/List;->size()I
+@00c3 move-result             v6
+@00c4 if-ge                   v4,v6 -> @00cb
+@00c6 invoke-interface        {v3,v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
+@00c9 move-result-object      v3
+@00ca goto                    @00cf
+@00cb invoke-static           {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@00ce move-result-object      v3
+@00cf check-cast              v3, Ljava/lang/Number;
+@00d1 invoke-virtual          {v3}, Ljava/lang/Number;->intValue()I
+@00d4 move-result             v3
+@00d5 invoke-virtual          {v1,v3}, Lcom/wn/blackrussia/game/ui/donate/BrDonate$Companion;->vehicleColor(I)I
+@00d8 move-result             v14
+@00d9 new-instance            v6, Lcom/wn/blackrussia/game/ui/util/SnapShot;
+@00db const/4                 v7,#2
+@00dc const/high16            0915 41a0
+@00de const/high16            0a15 4334
+@00e0 const/high16            0b15 4234
+@00e2 const                   v12,#1061662228
+@00e5 invoke-direct/range     {v6,v7,v8,v9,v10,v11,v12,v13,v14}, Lcom/wn/blackrussia/game/ui/util/SnapShot;-><init>(IIFFFFII)V
+@00e8 invoke-virtual/range    {v18}, Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter$Holder;->getImageView()Landroid/widget/ImageView;
+@00eb move-result-object      v1
+@00ec invoke-virtual          {v0,v6,v1}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->load(Lcom/wn/blackrussia/game/ui/util/SnapShot;Landroid/widget/ImageView;)V
+@00ef return-void             000e
+@00f0 sget-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->INSTANCE:Lcom/wn/blackrussia/game/ui/util/EntitySnaps;
+@00f2 new-instance            v3, Lcom/wn/blackrussia/game/ui/util/SnapShot;
+@00f4 invoke-virtual/range    {v19}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getGameId()I
+@00f7 move-result             v5
+@00f8 const/16                v12,#192
+@00fa const/4                 v13,#0
+@00fb const/4                 v4,#1
+@00fc const/high16            0615 41a0
+@00fe const/high16            0715 4334
+@0100 const/high16            0815 4234
+@0102 const                   v9,#1061662228
+@0105 const/4                 v10,#0
+@0106 const/4                 v11,#0
+@0107 invoke-direct/range     {v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13}, Lcom/wn/blackrussia/game/ui/util/SnapShot;-><init>(IIFFFFIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+@010a invoke-virtual/range    {v18}, Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter$Holder;->getImageView()Landroid/widget/ImageView;
+@010d move-result-object      v1
+@010e invoke-virtual          {v0,v3,v1}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->load(Lcom/wn/blackrussia/game/ui/util/SnapShot;Landroid/widget/ImageView;)V
+@0111 return-void             000e
+
+CLASS Lcom/wn/blackrussia/game/ui/util/EntitySnaps; DEX=classes3.dex SUPER=Ljava/lang/Object;
+FIELD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->ENABLED:Z ACCESS=25
+FIELD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->INSTANCE:Lcom/wn/blackrussia/game/ui/util/EntitySnaps; ACCESS=25
+FIELD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->MAX_FAILURES:I ACCESS=26
+FIELD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->MAX_VINYL_FAILURES:I ACCESS=26
+FIELD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->TYPE_OBJECT:I ACCESS=25
+FIELD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->TYPE_PED:I ACCESS=25
+FIELD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->TYPE_VEHICLE:I ACCESS=25
+FIELD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->VINYL_SIZE:I ACCESS=26
+FIELD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->cache:Ljava/util/HashMap; ACCESS=26
+FIELD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->failures:Ljava/util/HashMap; ACCESS=26
+FIELD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->lastVinylKey:J ACCESS=10
+FIELD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->requested:Ljava/util/HashSet; ACCESS=26
+FIELD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->vinylCache:Ljava/util/HashMap; ACCESS=26
+FIELD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->vinylFailures:Ljava/util/HashMap; ACCESS=26
+FIELD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->vinylNames:Ljava/util/HashMap; ACCESS=26
+FIELD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->vinylWaiting:Ljava/util/HashMap; ACCESS=26
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->$r8$lambda$NAm5XJInvCZL0W97nTf8CpJjHug(Landroid/widget/ImageView;JLandroid/graphics/Bitmap;)V SHA=afde6ad298276a462cf5a6ff364b4b583e4226bbe1bbdb97a801f3e107e99880
+@0000 invoke-static           {v0,v1,v2,v3}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->setToImageView$lambda$2(Landroid/widget/ImageView;JLandroid/graphics/Bitmap;)V
+@0003 return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->$r8$lambda$RDF-rgaVRZtadm2e7pBx7iXlv5A(Lkotlin/jvm/functions/Function0;)V SHA=ef5db476362e320919e42b2f67ef93c7f94e215fed51bc615286eff394c9628f
+@0000 invoke-static           {v0}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->onUiThread$lambda$8(Lkotlin/jvm/functions/Function0;)V
+@0003 return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;-><clinit>()V SHA=721090f397ec1b59909293cb6ab945f3fdf4d4deeb8b2eea9e4e7e1aaaf8baad
+@0000 new-instance            v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;
+@0002 invoke-direct           {v0}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;-><init>()V
+@0005 sput-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->INSTANCE:Lcom/wn/blackrussia/game/ui/util/EntitySnaps;
+@0007 new-instance            v0, Ljava/util/HashMap;
+@0009 invoke-direct           {v0}, Ljava/util/HashMap;-><init>()V
+@000c sput-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->cache:Ljava/util/HashMap;
+@000e new-instance            v0, Ljava/util/HashSet;
+@0010 invoke-direct           {v0}, Ljava/util/HashSet;-><init>()V
+@0013 sput-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->requested:Ljava/util/HashSet;
+@0015 new-instance            v0, Ljava/util/HashMap;
+@0017 invoke-direct           {v0}, Ljava/util/HashMap;-><init>()V
+@001a sput-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->failures:Ljava/util/HashMap;
+@001c new-instance            v0, Ljava/util/HashMap;
+@001e invoke-direct           {v0}, Ljava/util/HashMap;-><init>()V
+@0021 sput-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->vinylCache:Ljava/util/HashMap;
+@0023 new-instance            v0, Ljava/util/HashMap;
+@0025 invoke-direct           {v0}, Ljava/util/HashMap;-><init>()V
+@0028 sput-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->vinylWaiting:Ljava/util/HashMap;
+@002a new-instance            v0, Ljava/util/HashMap;
+@002c invoke-direct           {v0}, Ljava/util/HashMap;-><init>()V
+@002f sput-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->vinylNames:Ljava/util/HashMap;
+@0031 new-instance            v0, Ljava/util/HashMap;
+@0033 invoke-direct           {v0}, Ljava/util/HashMap;-><init>()V
+@0036 sput-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->vinylFailures:Ljava/util/HashMap;
+@0038 return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;-><init>()V SHA=efda4f3586083f8b15ffd523bcca0c60b18c43217e9b4e062ce8f50d7b29dd25
+@0000 invoke-direct           {v0}, Ljava/lang/Object;-><init>()V
+@0003 return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->access$finishVinyl(Lcom/wn/blackrussia/game/ui/util/EntitySnaps;JLandroid/graphics/Bitmap;)V SHA=89863767f280ebca0375719f93f9d2a96a2cfd960ff828cf9d37a3aa6c30e8e3
+@0000 invoke-direct           {v0,v1,v2,v3}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->finishVinyl(JLandroid/graphics/Bitmap;)V
+@0003 return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->bitmapFromRgba(II[B)Landroid/graphics/Bitmap; SHA=12c840d758ede4aa2f851b7bc672a501c5bf192c3fdd31f020e0aaf8a0302c48
+@0000 sget-object             v0, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+@0002 invoke-static           {v2,v3,v0}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+@0005 move-result-object      v2
+@0006 const-string            v3, "createBitmap(...)"
+@0008 invoke-static           {v2,v3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+@000b invoke-static           {v4}, Ljava/nio/ByteBuffer;->wrap([B)Ljava/nio/ByteBuffer;
+@000e move-result-object      v3
+@000f check-cast              v3, Ljava/nio/Buffer;
+@0011 invoke-virtual          {v2,v3}, Landroid/graphics/Bitmap;->copyPixelsFromBuffer(Ljava/nio/Buffer;)V
+@0014 return-object           v2
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->finishVinyl(JLandroid/graphics/Bitmap;)V SHA=23ae549ae8251002daa525990b450533287bf9d056addc025d1ee98bf2cff98f
+@0000 sget-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->vinylNames:Ljava/util/HashMap;
+@0002 invoke-static           {v2,v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+@0005 move-result-object      v2
+@0006 invoke-virtual          {v0,v2}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+@0009 move-result-object      v2
+@000a check-cast              v2, Ljava/lang/String;
+@000c if-nez                  v2 -> @000f
+@000e goto                    @0056
+@000f sget-object             v3, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->vinylWaiting:Ljava/util/HashMap;
+@0011 invoke-virtual          {v3,v2}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+@0014 move-result-object      v3
+@0015 check-cast              v3, Ljava/util/List;
+@0017 if-nez                  v3 -> @001a
+@0019 goto                    @0056
+@001a if-nez                  v4 -> @0039
+@001c sget-object             v3, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->vinylFailures:Ljava/util/HashMap;
+@001e move-object             v4,v3
+@001f check-cast              v4, Ljava/util/Map;
+@0021 invoke-virtual          {v3,v2}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+@0024 move-result-object      v3
+@0025 check-cast              v3, Ljava/lang/Integer;
+@0027 if-eqz                  v3 -> @002e
+@0029 invoke-virtual          {v3}, Ljava/lang/Integer;->intValue()I
+@002c move-result             v3
+@002d goto                    @002f
+@002e const/4                 v3,#0
+@002f op0xd8                  03d8 0103
+@0031 invoke-static           {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0034 move-result-object      v3
+@0035 invoke-interface        {v4,v2,v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0038 return-void             000e
+@0039 sget-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->vinylCache:Ljava/util/HashMap;
+@003b check-cast              v0, Ljava/util/Map;
+@003d invoke-interface        {v0,v2,v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0040 check-cast              v3, Ljava/lang/Iterable;
+@0042 invoke-interface        {v3}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+@0045 move-result-object      v2
+@0046 invoke-interface        {v2}, Ljava/util/Iterator;->hasNext()Z
+@0049 move-result             v3
+@004a if-eqz                  v3 -> @0056
+@004c invoke-interface        {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+@004f move-result-object      v3
+@0050 check-cast              v3, Lkotlin/jvm/functions/Function1;
+@0052 invoke-interface        {v3,v4}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+@0055 goto                    @0046
+@0056 return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->isStillWanted(Landroid/widget/ImageView;J)Z SHA=d00168749c486e89b7bab91c6c74b80dadc17b90d5b664f93cb7ec9114b10f23
+@0000 const-string            v0, "imageView"
+@0002 invoke-static           {v1,v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+@0005 sget                    v0, Lcom/wn/blackrussia/R$id;->snap_model_tag:I
+@0007 invoke-virtual          {v1,v0}, Landroid/widget/ImageView;->getTag(I)Ljava/lang/Object;
+@000a move-result-object      v1
+@000b invoke-static           {v2,v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+@000e move-result-object      v2
+@000f invoke-static           {v1,v2}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+@0012 move-result             v1
+@0013 return                  v1
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->keyOf(Lcom/wn/blackrussia/game/ui/util/SnapShot;)J SHA=0db7e682dd503acd7fb6ab4c90d35c6fd21d51ebacd68759d54eb46e3376554d
+@0000 invoke-virtual          {v7}, Lcom/wn/blackrussia/game/ui/util/SnapShot;->getType()I
+@0003 move-result             v0
+@0004 op0x81                  0081
+@0005 const/16                v2,#31
+@0007 op0x81                  2281
+@0008 op0xbd                  20bd
+@0009 invoke-virtual          {v7}, Lcom/wn/blackrussia/game/ui/util/SnapShot;->getModelId()I
+@000c move-result             v4
+@000d op0x81                  4481
+@000e op0xbb                  40bb
+@000f op0xbd                  20bd
+@0010 invoke-virtual          {v7}, Lcom/wn/blackrussia/game/ui/util/SnapShot;->getColor1()I
+@0013 move-result             v4
+@0014 op0x81                  4481
+@0015 op0xbb                  40bb
+@0016 op0xbd                  20bd
+@0017 invoke-virtual          {v7}, Lcom/wn/blackrussia/game/ui/util/SnapShot;->getColor2()I
+@001a move-result             v7
+@001b op0x81                  7281
+@001c op0xbb                  20bb
+@001d return-wide             v0
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->nativeAddToQueue(Landroid/widget/ImageView;IIFFFFIIJ)V SHA=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->nativeIsModelAvailable(I)Z SHA=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->nativeRequestVinyl(Ljava/lang/String;IJ)V SHA=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->onSnapCancelled(J)V SHA=f5906eeed6ffd5a5866681d788626d8b5b8b01a4a44b979b83af780278a661a9
+@0000 sget-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->requested:Ljava/util/HashSet;
+@0002 invoke-static           {v1,v2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+@0005 move-result-object      v1
+@0006 invoke-virtual          {v0,v1}, Ljava/util/HashSet;->remove(Ljava/lang/Object;)Z
+@0009 return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->onSnapFailed(J)V SHA=381c7da91a94429194dffeef4a98476b7c8e48172a3a1abc2afa8c6626775a31
+@0000 sget-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->requested:Ljava/util/HashSet;
+@0002 invoke-static           {v5,v6}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+@0005 move-result-object      v1
+@0006 invoke-virtual          {v0,v1}, Ljava/util/HashSet;->remove(Ljava/lang/Object;)Z
+@0009 sget-object             v1, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->failures:Ljava/util/HashMap;
+@000b invoke-static           {v5,v6}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+@000e move-result-object      v2
+@000f invoke-virtual          {v1,v2}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+@0012 move-result-object      v2
+@0013 check-cast              v2, Ljava/lang/Integer;
+@0015 if-eqz                  v2 -> @001c
+@0017 invoke-virtual          {v2}, Ljava/lang/Integer;->intValue()I
+@001a move-result             v2
+@001b goto                    @001d
+@001c const/4                 v2,#0
+@001d op0xd8                  02d8 0102
+@001f invoke-static           {v5,v6}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+@0022 move-result-object      v3
+@0023 invoke-static           {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0026 move-result-object      v4
+@0027 check-cast              v1, Ljava/util/Map;
+@0029 invoke-interface        {v1,v3,v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@002c const/4                 v1,#3
+@002d if-lt                   v2,v1 -> @0036
+@002f invoke-static           {v5,v6}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+@0032 move-result-object      v5
+@0033 invoke-virtual          {v0,v5}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+@0036 return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->onUiThread(Lkotlin/jvm/functions/Function0;)V SHA=dd4a422109ff073e7df4534468c63ab7aa0ac42c533375e6f9f5d7848c16b0e4
+@0000 invoke-static           {}, Lcom/wn/blackrussia/game/Multiplayer;->getInstance()Lcom/wn/blackrussia/game/Multiplayer;
+@0003 move-result-object      v0
+@0004 if-nez                  v0 -> @000a
+@0006 invoke-interface        {v3}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+@0009 return-void             000e
+@000a new-instance            v1, Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda0;
+@000c invoke-direct           {v1,v3}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda0;-><init>(Lkotlin/jvm/functions/Function0;)V
+@000f invoke-virtual          {v0,v1}, Lcom/wn/blackrussia/game/Multiplayer;->runOnUiThread(Ljava/lang/Runnable;)V
+@0012 return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->onUiThread$lambda$8(Lkotlin/jvm/functions/Function0;)V SHA=5074a2b7ee85ad13719ed0f8eeb3f16879b561dc9c50a298db1d3bed6878b8e2
+@0000 const-string            v0, "$tmp0"
+@0002 invoke-static           {v1,v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+@0005 invoke-interface        {v1}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+@0008 return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->onVinylFailed(J)V SHA=383694d7e6c436cd14083d4b93a76675a71bd54b050550a5466d5e6daf9ab62c
+@0000 sget-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->INSTANCE:Lcom/wn/blackrussia/game/ui/util/EntitySnaps;
+@0002 new-instance            v1, Lcom/wn/blackrussia/game/ui/util/EntitySnaps$onVinylFailed$1;
+@0004 invoke-direct           {v1,v2,v3}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps$onVinylFailed$1;-><init>(J)V
+@0007 check-cast              v1, Lkotlin/jvm/functions/Function0;
+@0009 invoke-direct           {v0,v1}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->onUiThread(Lkotlin/jvm/functions/Function0;)V
+@000c return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->onVinylReady(J[BII)V SHA=80311db102f87c07cd04dde2b32eeef137458c6c3fae15cb1671dae71250d16a
+@0000 const-string            v0, "bytes"
+@0002 invoke-static           {v4,v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+@0005 array-length            v0,v4
+@0006 const/4                 v1,#1
+@0007 if-nez                  v0 -> @000b
+@0009 move                    v0,v1
+@000a goto                    @000c
+@000b const/4                 v0,#0
+@000c if-nez                  v0 -> @001c
+@000e if-lez                  v5 -> @001c
+@0010 if-lez                  v6 -> @001c
+@0012 sget-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->INSTANCE:Lcom/wn/blackrussia/game/ui/util/EntitySnaps;
+@0014 invoke-direct           {v0,v5,v6,v4}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->bitmapFromRgba(II[B)Landroid/graphics/Bitmap;
+@0017 move-result-object      v4
+@0018 invoke-virtual          {v4,v1}, Landroid/graphics/Bitmap;->setHasAlpha(Z)V
+@001b goto                    @001d
+@001c const/4                 v4,#0
+@001d sget-object             v5, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->INSTANCE:Lcom/wn/blackrussia/game/ui/util/EntitySnaps;
+@001f new-instance            v6, Lcom/wn/blackrussia/game/ui/util/EntitySnaps$onVinylReady$1;
+@0021 invoke-direct           {v6,v2,v3,v4}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps$onVinylReady$1;-><init>(JLandroid/graphics/Bitmap;)V
+@0024 check-cast              v6, Lkotlin/jvm/functions/Function0;
+@0026 invoke-direct           {v5,v6}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->onUiThread(Lkotlin/jvm/functions/Function0;)V
+@0029 return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->setToImageView(Landroid/widget/ImageView;[BIIJ)V SHA=1e5fd821874e82a1f2f428ea946daae0906f111b0c18d383c174ff065a8f937e
+@0000 const-string            v0, "imageView"
+@0002 invoke-static           {v1,v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+@0005 const-string            v0, "bytes"
+@0007 invoke-static           {v2,v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+@000a array-length            v0,v2
+@000b if-nez                  v0 -> @000e
+@000d return-void             000e
+@000e if-lez                  v3 -> @0030
+@0010 if-gtz                  v4 -> @0013
+@0012 goto                    @0030
+@0013 sget-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->INSTANCE:Lcom/wn/blackrussia/game/ui/util/EntitySnaps;
+@0015 invoke-direct           {v0,v3,v4,v2}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->bitmapFromRgba(II[B)Landroid/graphics/Bitmap;
+@0018 move-result-object      v2
+@0019 const/4                 v3,#1
+@001a invoke-virtual          {v2,v3}, Landroid/graphics/Bitmap;->setHasAlpha(Z)V
+@001d invoke-static           {v5,v6}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+@0020 move-result-object      v3
+@0021 sget-object             v4, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->cache:Ljava/util/HashMap;
+@0023 check-cast              v4, Ljava/util/Map;
+@0025 invoke-interface        {v4,v3,v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0028 new-instance            v3, Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;
+@002a invoke-direct           {v3,v1,v5,v6,v2}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps$$ExternalSyntheticLambda1;-><init>(Landroid/widget/ImageView;JLandroid/graphics/Bitmap;)V
+@002d invoke-virtual          {v1,v3}, Landroid/widget/ImageView;->post(Ljava/lang/Runnable;)Z
+@0030 return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->setToImageView$lambda$2(Landroid/widget/ImageView;JLandroid/graphics/Bitmap;)V SHA=98c25d17c92752507c5d4874d6099fee3e50ae2fabc22f2a1adaf6fb4249b44b
+@0000 const-string            v0, "$imageView"
+@0002 invoke-static           {v1,v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+@0005 const-string            v0, "$bitmap"
+@0007 invoke-static           {v4,v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+@000a sget                    v0, Lcom/wn/blackrussia/R$id;->snap_model_tag:I
+@000c invoke-virtual          {v1,v0}, Landroid/widget/ImageView;->getTag(I)Ljava/lang/Object;
+@000f move-result-object      v0
+@0010 invoke-static           {v2,v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+@0013 move-result-object      v2
+@0014 invoke-static           {v0,v2}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+@0017 move-result             v2
+@0018 if-eqz                  v2 -> @001d
+@001a invoke-virtual          {v1,v4}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+@001d return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->clear(Landroid/widget/ImageView;)V SHA=5f49a01dd34149c0b4e037cc4a590ea75e986398b56735134d1ca2a461c52efb
+@0000 const-string            v0, "imageView"
+@0002 invoke-static           {v3,v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+@0005 sget                    v0, Lcom/wn/blackrussia/R$id;->snap_model_tag:I
+@0007 const/4                 v1,#0
+@0008 invoke-virtual          {v3,v0,v1}, Landroid/widget/ImageView;->setTag(ILjava/lang/Object;)V
+@000b return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->isModelAvailable(I)Z SHA=e0f7aa5278bfbde04d08aa3676459ca80116ba73af1033ada831046f0bfc9767
+@0000 sget-object             v0, Lkotlin/Result;->Companion:Lkotlin/Result$Companion;
+@0002 move-object             v0,v2
+@0003 check-cast              v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;
+@0005 invoke-direct           {v2,v3}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->nativeIsModelAvailable(I)Z
+@0008 move-result             v3
+@0009 invoke-static           {v3}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+@000c move-result-object      v3
+@000d invoke-static           {v3}, Lkotlin/Result;->constructor-impl(Ljava/lang/Object;)Ljava/lang/Object;
+@0010 move-result-object      v3
+@0011 goto                    @001d
+@0012 move-exception          v3
+@0013 sget-object             v0, Lkotlin/Result;->Companion:Lkotlin/Result$Companion;
+@0015 invoke-static           {v3}, Lkotlin/ResultKt;->createFailure(Ljava/lang/Throwable;)Ljava/lang/Object;
+@0018 move-result-object      v3
+@0019 invoke-static           {v3}, Lkotlin/Result;->constructor-impl(Ljava/lang/Object;)Ljava/lang/Object;
+@001c move-result-object      v3
+@001d const/4                 v0,#0
+@001e invoke-static           {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+@0021 move-result-object      v0
+@0022 invoke-static           {v3}, Lkotlin/Result;->isFailure-impl(Ljava/lang/Object;)Z
+@0025 move-result             v1
+@0026 if-eqz                  v1 -> @0029
+@0028 move-object             v3,v0
+@0029 check-cast              v3, Ljava/lang/Boolean;
+@002b invoke-virtual          {v3}, Ljava/lang/Boolean;->booleanValue()Z
+@002e move-result             v3
+@002f return                  v3
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->load(Lcom/wn/blackrussia/game/ui/util/SnapShot;Landroid/widget/ImageView;)V SHA=a3ae089fa18e9b463d20cc3a9d709f2f5ab03d521294b1071e64a2535fd42b34
+@0000 const-string            v0, "snap"
+@0002 invoke-static           {v14,v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+@0005 const-string            v0, "imageView"
+@0007 invoke-static           {v15,v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+@000a invoke-static           {v14,v15}, Lcom/russiarp/catalog/CatalogImages;->tryLoad(Lcom/wn/blackrussia/game/ui/util/SnapShot;Landroid/widget/ImageView;)Z
+@000d move-result             v0
+@000e if-eqz                  v0 -> @0012
+@0010 return-void             000e
+@0011 move-exception          v0
+@0012 invoke-direct           {v13,v14}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->keyOf(Lcom/wn/blackrussia/game/ui/util/SnapShot;)J
+@0015 move-result-wide        v11
+@0016 sget-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->cache:Ljava/util/HashMap;
+@0018 invoke-static           {v11,v12}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+@001b move-result-object      v1
+@001c invoke-virtual          {v0,v1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+@001f move-result-object      v0
+@0020 check-cast              v0, Landroid/graphics/Bitmap;
+@0022 if-eqz                  v0 -> @0031
+@0024 sget                    v14, Lcom/wn/blackrussia/R$id;->snap_model_tag:I
+@0026 invoke-static           {v11,v12}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+@0029 move-result-object      v1
+@002a invoke-virtual          {v15,v14,v1}, Landroid/widget/ImageView;->setTag(ILjava/lang/Object;)V
+@002d invoke-virtual          {v15,v0}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+@0030 return-void             000e
+@0031 sget-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->requested:Ljava/util/HashSet;
+@0033 invoke-static           {v11,v12}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+@0036 move-result-object      v1
+@0037 invoke-virtual          {v0,v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+@003a move-result             v1
+@003b if-nez                  v1 -> @0047
+@003d sget                    v14, Lcom/wn/blackrussia/R$id;->snap_model_tag:I
+@003f invoke-static           {v11,v12}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+@0042 move-result-object      v0
+@0043 invoke-virtual          {v15,v14,v0}, Landroid/widget/ImageView;->setTag(ILjava/lang/Object;)V
+@0046 return-void             000e
+@0047 invoke-virtual          {v14}, Lcom/wn/blackrussia/game/ui/util/SnapShot;->getModelId()I
+@004a move-result             v1
+@004b invoke-virtual          {v13,v1}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->isModelAvailable(I)Z
+@004e move-result             v1
+@004f if-nez                  v1 -> @0059
+@0051 invoke-static           {v11,v12}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+@0054 move-result-object      v14
+@0055 invoke-virtual          {v0,v14}, Ljava/util/HashSet;->remove(Ljava/lang/Object;)Z
+@0058 return-void             000e
+@0059 sget                    v0, Lcom/wn/blackrussia/R$id;->snap_model_tag:I
+@005b invoke-static           {v11,v12}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+@005e move-result-object      v1
+@005f invoke-virtual          {v15,v0,v1}, Landroid/widget/ImageView;->setTag(ILjava/lang/Object;)V
+@0062 invoke-virtual          {v14}, Lcom/wn/blackrussia/game/ui/util/SnapShot;->getType()I
+@0065 move-result             v3
+@0066 invoke-virtual          {v14}, Lcom/wn/blackrussia/game/ui/util/SnapShot;->getModelId()I
+@0069 move-result             v4
+@006a invoke-virtual          {v14}, Lcom/wn/blackrussia/game/ui/util/SnapShot;->getRotX()F
+@006d move-result             v5
+@006e invoke-virtual          {v14}, Lcom/wn/blackrussia/game/ui/util/SnapShot;->getRotY()F
+@0071 move-result             v6
+@0072 invoke-virtual          {v14}, Lcom/wn/blackrussia/game/ui/util/SnapShot;->getRotZ()F
+@0075 move-result             v7
+@0076 invoke-virtual          {v14}, Lcom/wn/blackrussia/game/ui/util/SnapShot;->getZoom()F
+@0079 move-result             v8
+@007a invoke-virtual          {v14}, Lcom/wn/blackrussia/game/ui/util/SnapShot;->getColor1()I
+@007d move-result             v9
+@007e invoke-virtual          {v14}, Lcom/wn/blackrussia/game/ui/util/SnapShot;->getColor2()I
+@0081 move-result             v10
+@0082 move-object             v1,v13
+@0083 move-object             v2,v15
+@0084 invoke-direct/range     {v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->nativeAddToQueue(Landroid/widget/ImageView;IIFFFFIIJ)V
+@0087 return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->loadVinyl(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V SHA=4d7be71ea7826cefa8b85ef53f7267904d8363b59d5032a9a01a27b4edf68f09
+@0000 const-string            v0, "name"
+@0002 invoke-static           {v5,v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+@0005 const-string            v0, "onReady"
+@0007 invoke-static           {v6,v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+@000a move-object             v0,v5
+@000b check-cast              v0, Ljava/lang/CharSequence;
+@000d invoke-interface        {v0}, Ljava/lang/CharSequence;->length()I
+@0010 move-result             v0
+@0011 if-nez                  v0 -> @0014
+@0013 return-void             000e
+@0014 sget-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->vinylCache:Ljava/util/HashMap;
+@0016 invoke-virtual          {v0,v5}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+@0019 move-result-object      v0
+@001a check-cast              v0, Landroid/graphics/Bitmap;
+@001c if-eqz                  v0 -> @0022
+@001e invoke-interface        {v6,v0}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+@0021 return-void             000e
+@0022 sget-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->vinylFailures:Ljava/util/HashMap;
+@0024 invoke-virtual          {v0,v5}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+@0027 move-result-object      v0
+@0028 check-cast              v0, Ljava/lang/Integer;
+@002a const/4                 v1,#0
+@002b if-eqz                  v0 -> @0032
+@002d invoke-virtual          {v0}, Ljava/lang/Integer;->intValue()I
+@0030 move-result             v0
+@0031 goto                    @0033
+@0032 move                    v0,v1
+@0033 const/4                 v2,#2
+@0034 if-lt                   v0,v2 -> @0037
+@0036 goto                    @008f
+@0037 sget-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->vinylWaiting:Ljava/util/HashMap;
+@0039 invoke-virtual          {v0,v5}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+@003c move-result-object      v2
+@003d check-cast              v2, Ljava/util/List;
+@003f if-eqz                  v2 -> @0047
+@0041 check-cast              v2, Ljava/util/Collection;
+@0043 invoke-interface        {v2,v6}, Ljava/util/Collection;->add(Ljava/lang/Object;)Z
+@0046 return-void             000e
+@0047 check-cast              v0, Ljava/util/Map;
+@0049 const/4                 v2,#1
+@004a new-array               v2,v2, [Lkotlin/jvm/functions/Function1;
+@004c op0x4d                  064d 0102
+@004e invoke-static           {v2}, Lkotlin/collections/CollectionsKt;->mutableListOf([Ljava/lang/Object;)Ljava/util/List;
+@0051 move-result-object      v6
+@0052 invoke-interface        {v0,v5,v6}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0055 sget-wide               v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->lastVinylKey:J
+@0057 op0x16                  0216 0001
+@0059 op0xbb                  20bb
+@005a sput-wide               v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->lastVinylKey:J
+@005c invoke-static           {v0,v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+@005f move-result-object      v6
+@0060 sget-object             v2, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->vinylNames:Ljava/util/HashMap;
+@0062 check-cast              v2, Ljava/util/Map;
+@0064 invoke-interface        {v2,v6,v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0067 sget-object             v6, Lkotlin/Result;->Companion:Lkotlin/Result$Companion;
+@0069 move-object             v6,v4
+@006a check-cast              v6, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;
+@006c const/16                v6,#128
+@006e invoke-direct           {v4,v5,v6,v0,v1}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->nativeRequestVinyl(Ljava/lang/String;IJ)V
+@0071 sget-object             v5, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+@0073 invoke-static           {v5}, Lkotlin/Result;->constructor-impl(Ljava/lang/Object;)Ljava/lang/Object;
+@0076 move-result-object      v5
+@0077 goto                    @0083
+@0078 move-exception          v5
+@0079 sget-object             v6, Lkotlin/Result;->Companion:Lkotlin/Result$Companion;
+@007b invoke-static           {v5}, Lkotlin/ResultKt;->createFailure(Ljava/lang/Throwable;)Ljava/lang/Object;
+@007e move-result-object      v5
+@007f invoke-static           {v5}, Lkotlin/Result;->constructor-impl(Ljava/lang/Object;)Ljava/lang/Object;
+@0082 move-result-object      v5
+@0083 invoke-static           {v5}, Lkotlin/Result;->exceptionOrNull-impl(Ljava/lang/Object;)Ljava/lang/Throwable;
+@0086 move-result-object      v5
+@0087 if-eqz                  v5 -> @008f
+@0089 sget-object             v5, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->INSTANCE:Lcom/wn/blackrussia/game/ui/util/EntitySnaps;
+@008b const/4                 v6,#0
+@008c invoke-direct           {v5,v0,v1,v6}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->finishVinyl(JLandroid/graphics/Bitmap;)V
+@008f return-void             000e
+
+CLASS Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda0; DEX=classes8.dex SUPER=Ljava/lang/Object;
+FIELD Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda0;->f$0:Lcom/russiarp/inventory/BagWindow; ACCESS=4113
+
+METHOD Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda0;-><init>(Lcom/russiarp/inventory/BagWindow;)V SHA=2724b9cca49d59d65ad828679b854a7c8618ebf7fd69b772e38d50b4ec9d7890
+@0000 invoke-direct           {v0}, Ljava/lang/Object;-><init>()V
+@0003 iput-object             v1,v0, Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda0;->f$0:Lcom/russiarp/inventory/BagWindow;
+@0005 return-void             000e
+
+METHOD Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda0;->onKey(Landroid/view/View;ILandroid/view/KeyEvent;)Z SHA=2d3081ae54fd1c19a218dcd50e4613ffabab9527e4bbdeb31bf24c2ec66466f1
+@0000 iget-object             v0,v1, Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda0;->f$0:Lcom/russiarp/inventory/BagWindow;
+@0002 invoke-virtual          {v0,v2,v3,v4}, Lcom/russiarp/inventory/BagWindow;->lambda$present$0$com-russiarp-inventory-BagWindow(Landroid/view/View;ILandroid/view/KeyEvent;)Z
+@0005 move-result             v2
+@0006 return                  v2
+
+CLASS Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda1; DEX=classes8.dex SUPER=Ljava/lang/Object;
+FIELD Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda1;->f$0:Lcom/russiarp/inventory/BagWindow; ACCESS=4113
+
+METHOD Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda1;-><init>(Lcom/russiarp/inventory/BagWindow;)V SHA=771dd61fd6849235c56e1950e8f548cfc61af959de025b8256a6da87accfb411
+@0000 invoke-direct           {v0}, Ljava/lang/Object;-><init>()V
+@0003 iput-object             v1,v0, Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda1;->f$0:Lcom/russiarp/inventory/BagWindow;
+@0005 return-void             000e
+
+METHOD Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda1;->onDismiss()V SHA=afec4f8d1c4312357b81e6bb374c48835d451a528bc8b1ee891c3d16f140aa1d
+@0000 iget-object             v0,v1, Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda1;->f$0:Lcom/russiarp/inventory/BagWindow;
+@0002 invoke-virtual          {v0}, Lcom/russiarp/inventory/BagWindow;->lambda$present$1$com-russiarp-inventory-BagWindow()V
+@0005 return-void             000e
+
+CLASS Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda3; DEX=classes8.dex SUPER=Ljava/lang/Object;
+FIELD Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda3;->f$0:Landroid/webkit/WebView; ACCESS=4113
+
+METHOD Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda3;-><init>(Landroid/webkit/WebView;)V SHA=06fa3f2ff3e2e0ebf8acbf11777421f1ee65666889bb9146d49bd1e6a1407d87
+@0000 invoke-direct           {v0}, Ljava/lang/Object;-><init>()V
+@0003 iput-object             v1,v0, Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda3;->f$0:Landroid/webkit/WebView;
+@0005 return-void             000e
+
+METHOD Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda3;->run()V SHA=14f15cacf30e7aa028acba9227643ff727241a2acf5df5c48ea589b0443b838b
+@0000 iget-object             v0,v1, Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda3;->f$0:Landroid/webkit/WebView;
+@0002 invoke-static           {v0}, Lcom/russiarp/inventory/BagWindow;->lambda$release$3(Landroid/webkit/WebView;)V
+@0005 return-void             000e
+
+CLASS Lcom/russiarp/inventory/BagWindow$1; DEX=classes8.dex SUPER=Landroid/webkit/WebViewClient;
+FIELD Lcom/russiarp/inventory/BagWindow$1;->this$0:Lcom/russiarp/inventory/BagWindow; ACCESS=4112
+
+METHOD Lcom/russiarp/inventory/BagWindow$1;-><init>(Lcom/russiarp/inventory/BagWindow;)V SHA=aa61f119ec21493c190f06c895ad659bffdd742e3c0b4694c96b69c738a594ec
+@0000 iput-object             v1,v0, Lcom/russiarp/inventory/BagWindow$1;->this$0:Lcom/russiarp/inventory/BagWindow;
+@0002 invoke-direct           {v0}, Landroid/webkit/WebViewClient;-><init>()V
+@0005 return-void             000e
+
+METHOD Lcom/russiarp/inventory/BagWindow$1;->handle(Landroid/net/Uri;)Z SHA=1200ca7b30ac5330c5a51eb57a83427c3b7e6e4391b5580f79f0933a9a9a1a3d
+@0000 const-string            v0, "rrp-inv"
+@0002 invoke-virtual          {v4}, Landroid/net/Uri;->getScheme()Ljava/lang/String;
+@0005 move-result-object      v1
+@0006 invoke-virtual          {v0,v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+@0009 move-result             v0
+@000a const/4                 v1,#1
+@000b if-nez                  v0 -> @000e
+@000d return                  v1
+@000e const-string            v0, "section"
+@0010 invoke-virtual          {v4}, Landroid/net/Uri;->getHost()Ljava/lang/String;
+@0013 move-result-object      v2
+@0014 invoke-virtual          {v0,v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+@0017 move-result             v0
+@0018 if-eqz                  v0 -> @0023
+@001a iget-object             v0,v3, Lcom/russiarp/inventory/BagWindow$1;->this$0:Lcom/russiarp/inventory/BagWindow;
+@001c invoke-virtual          {v4}, Landroid/net/Uri;->getLastPathSegment()Ljava/lang/String;
+@001f move-result-object      v2
+@0020 invoke-static           {v0,v2}, Lcom/russiarp/inventory/BagWindow;->access$000(Lcom/russiarp/inventory/BagWindow;Ljava/lang/String;)V
+@0023 const-string            v0, "action"
+@0025 invoke-virtual          {v4}, Landroid/net/Uri;->getHost()Ljava/lang/String;
+@0028 move-result-object      v2
+@0029 invoke-virtual          {v0,v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+@002c move-result             v0
+@002d if-eqz                  v0 -> @003f
+@002f iget-object             v0,v3, Lcom/russiarp/inventory/BagWindow$1;->this$0:Lcom/russiarp/inventory/BagWindow;
+@0031 invoke-virtual          {v4}, Landroid/net/Uri;->getLastPathSegment()Ljava/lang/String;
+@0034 move-result-object      v4
+@0035 invoke-static           {v4}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+@0038 move-result             v4
+@0039 invoke-static           {v0,v4}, Lcom/russiarp/inventory/BagWindow;->access$100(Lcom/russiarp/inventory/BagWindow;I)V
+@003c goto                    @003e
+@003d move-exception          v4
+@003e nop                     0000
+@003f return                  v1
+
+METHOD Lcom/russiarp/inventory/BagWindow$1;->onPageFinished(Landroid/webkit/WebView;Ljava/lang/String;)V SHA=5378ec0915e33c9a1765353cc42075039436c7b7c8a125d4aa064840598810f7
+@0000 iget-object             v1,v0, Lcom/russiarp/inventory/BagWindow$1;->this$0:Lcom/russiarp/inventory/BagWindow;
+@0002 const/4                 v2,#1
+@0003 invoke-static           {v1,v2}, Lcom/russiarp/inventory/BagWindow;->access$202(Lcom/russiarp/inventory/BagWindow;Z)Z
+@0006 iget-object             v1,v0, Lcom/russiarp/inventory/BagWindow$1;->this$0:Lcom/russiarp/inventory/BagWindow;
+@0008 invoke-static           {v1}, Lcom/russiarp/inventory/BagWindow;->access$300(Lcom/russiarp/inventory/BagWindow;)V
+@000b return-void             000e
+
+METHOD Lcom/russiarp/inventory/BagWindow$1;->shouldOverrideUrlLoading(Landroid/webkit/WebView;Landroid/webkit/WebResourceRequest;)Z SHA=fce77f195e5a98d5eea8933bdce1c9ef72ed3efb21233c96c16cf44e9961a3a6
+@0000 invoke-interface        {v2}, Landroid/webkit/WebResourceRequest;->isForMainFrame()Z
+@0003 move-result             v1
+@0004 if-eqz                  v1 -> @0013
+@0006 invoke-interface        {v2}, Landroid/webkit/WebResourceRequest;->getUrl()Landroid/net/Uri;
+@0009 move-result-object      v1
+@000a invoke-direct           {v0,v1}, Lcom/russiarp/inventory/BagWindow$1;->handle(Landroid/net/Uri;)Z
+@000d move-result             v1
+@000e if-eqz                  v1 -> @0011
+@0010 goto                    @0013
+@0011 const/4                 v1,#0
+@0012 goto                    @0014
+@0013 const/4                 v1,#1
+@0014 return                  v1
+
+METHOD Lcom/russiarp/inventory/BagWindow$1;->shouldOverrideUrlLoading(Landroid/webkit/WebView;Ljava/lang/String;)Z SHA=9fc3d7c3014ab3cd3f04f3b0fbaf8fc57a0c5ed9b389038e6dbbcbdec0753a42
+@0000 invoke-static           {v2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+@0003 move-result-object      v1
+@0004 invoke-direct           {v0,v1}, Lcom/russiarp/inventory/BagWindow$1;->handle(Landroid/net/Uri;)Z
+@0007 move-result             v1
+@0008 return                  v1
+
+CLASS Lcom/russiarp/inventory/BagWindow; DEX=classes8.dex SUPER=Landroid/widget/PopupWindow;
+FIELD Lcom/russiarp/inventory/BagWindow;->ID:I ACCESS=26
+FIELD Lcom/russiarp/inventory/BagWindow;->finished:Z ACCESS=2
+FIELD Lcom/russiarp/inventory/BagWindow;->game:Lcom/wn/blackrussia/game/Multiplayer; ACCESS=18
+FIELD Lcom/russiarp/inventory/BagWindow;->hud:Landroid/view/View; ACCESS=2
+FIELD Lcom/russiarp/inventory/BagWindow;->legacy:Z ACCESS=18
+FIELD Lcom/russiarp/inventory/BagWindow;->models:Lcom/russiarp/inventory/InventoryModels; ACCESS=2
+FIELD Lcom/russiarp/inventory/BagWindow;->originalAlpha:F ACCESS=2
+FIELD Lcom/russiarp/inventory/BagWindow;->pageReady:Z ACCESS=2
+FIELD Lcom/russiarp/inventory/BagWindow;->pendingModels:Ljava/util/Map; ACCESS=18
+FIELD Lcom/russiarp/inventory/BagWindow;->rows:I ACCESS=18
+FIELD Lcom/russiarp/inventory/BagWindow;->web:Landroid/webkit/WebView; ACCESS=2
+
+METHOD Lcom/russiarp/inventory/BagWindow;-><init>(Lcom/wn/blackrussia/game/Multiplayer;Ljava/lang/String;)V SHA=4c321e61ad845f9ea03f9e776484d241091632e7113c1d3c1e881333f795b38c
+@0000 invoke-direct           {v1}, Landroid/widget/PopupWindow;-><init>()V
+@0003 new-instance            v0, Ljava/util/HashMap;
+@0005 invoke-direct           {v0}, Ljava/util/HashMap;-><init>()V
+@0008 iput-object             v0,v1, Lcom/russiarp/inventory/BagWindow;->pendingModels:Ljava/util/Map;
+@000a iput-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->game:Lcom/wn/blackrussia/game/Multiplayer;
+@000c const-string            v2, "\n"
+@000e invoke-virtual          {v3,v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+@0011 move-result-object      v2
+@0012 array-length            v2,v2
+@0013 iput                    v2,v1, Lcom/russiarp/inventory/BagWindow;->rows:I
+@0015 const-string            v2, "\u041f\u0440\u043e\u0444\u0438\u043b\u044c\t"
+@0017 invoke-virtual          {v3,v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+@001a move-result             v2
+@001b op0xdf                  02df 0102
+@001d iput-boolean            v2,v1, Lcom/russiarp/inventory/BagWindow;->legacy:Z
+@001f return-void             000e
+
+METHOD Lcom/russiarp/inventory/BagWindow;->access$000(Lcom/russiarp/inventory/BagWindow;Ljava/lang/String;)V SHA=3f41824c9e508623e343d8470236a0d6d9ac435ffbedd5115248a23bd34426c9
+@0000 invoke-direct           {v0,v1}, Lcom/russiarp/inventory/BagWindow;->section(Ljava/lang/String;)V
+@0003 return-void             000e
+
+METHOD Lcom/russiarp/inventory/BagWindow;->access$100(Lcom/russiarp/inventory/BagWindow;I)V SHA=91568067903a82193158aba718e9a4eec9f50cf9516333f36ddfcc967c112571
+@0000 invoke-direct           {v0,v1}, Lcom/russiarp/inventory/BagWindow;->respond(I)V
+@0003 return-void             000e
+
+METHOD Lcom/russiarp/inventory/BagWindow;->access$202(Lcom/russiarp/inventory/BagWindow;Z)Z SHA=b14c0ad64a38936a422587c3b98c632e1336c4362619ce234b806377e10caee0
+@0000 iput-boolean            v1,v0, Lcom/russiarp/inventory/BagWindow;->pageReady:Z
+@0002 return                  v1
+
+METHOD Lcom/russiarp/inventory/BagWindow;->access$300(Lcom/russiarp/inventory/BagWindow;)V SHA=2d06b0222f85c7668f85f72c4c07b337d3f4cb817abd21448b799dcb2a1fa28c
+@0000 invoke-direct           {v0}, Lcom/russiarp/inventory/BagWindow;->flushModels()V
+@0003 return-void             000e
+
+METHOD Lcom/russiarp/inventory/BagWindow;->flushModels()V SHA=dfb9400205467ddca232d921f3d4efa43839246c5685dac8daf121453c5d5d00
+@0000 iget-boolean            v0,v5, Lcom/russiarp/inventory/BagWindow;->pageReady:Z
+@0002 if-eqz                  v0 -> @0067
+@0004 iget-object             v0,v5, Lcom/russiarp/inventory/BagWindow;->web:Landroid/webkit/WebView;
+@0006 if-eqz                  v0 -> @0067
+@0008 iget-boolean            v0,v5, Lcom/russiarp/inventory/BagWindow;->finished:Z
+@000a if-eqz                  v0 -> @000d
+@000c goto                    @0067
+@000d iget-object             v0,v5, Lcom/russiarp/inventory/BagWindow;->pendingModels:Ljava/util/Map;
+@000f invoke-interface        {v0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+@0012 move-result-object      v0
+@0013 invoke-interface        {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+@0016 move-result-object      v0
+@0017 invoke-interface        {v0}, Ljava/util/Iterator;->hasNext()Z
+@001a move-result             v1
+@001b if-eqz                  v1 -> @0061
+@001d invoke-interface        {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+@0020 move-result-object      v1
+@0021 check-cast              v1, Ljava/util/Map$Entry;
+@0023 iget-object             v2,v5, Lcom/russiarp/inventory/BagWindow;->web:Landroid/webkit/WebView;
+@0025 new-instance            v3, Ljava/lang/StringBuilder;
+@0027 invoke-direct           {v3}, Ljava/lang/StringBuilder;-><init>()V
+@002a const-string            v4, "window.applyInventoryModel("
+@002c invoke-virtual          {v3,v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@002f move-result-object      v3
+@0030 invoke-interface        {v1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+@0033 move-result-object      v4
+@0034 check-cast              v4, Ljava/lang/String;
+@0036 invoke-static           {v4}, Lorg/json/JSONObject;->quote(Ljava/lang/String;)Ljava/lang/String;
+@0039 move-result-object      v4
+@003a invoke-virtual          {v3,v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@003d move-result-object      v3
+@003e const-string            v4, ","
+@0040 invoke-virtual          {v3,v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@0043 move-result-object      v3
+@0044 invoke-interface        {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+@0047 move-result-object      v1
+@0048 check-cast              v1, Ljava/lang/String;
+@004a invoke-static           {v1}, Lorg/json/JSONObject;->quote(Ljava/lang/String;)Ljava/lang/String;
+@004d move-result-object      v1
+@004e invoke-virtual          {v3,v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@0051 move-result-object      v1
+@0052 const-string            v3, ")"
+@0054 invoke-virtual          {v1,v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@0057 move-result-object      v1
+@0058 invoke-virtual          {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+@005b move-result-object      v1
+@005c const/4                 v3,#0
+@005d invoke-virtual          {v2,v1,v3}, Landroid/webkit/WebView;->evaluateJavascript(Ljava/lang/String;Landroid/webkit/ValueCallback;)V
+@0060 goto                    @0017
+@0061 iget-object             v0,v5, Lcom/russiarp/inventory/BagWindow;->pendingModels:Ljava/util/Map;
+@0063 invoke-interface        {v0}, Ljava/util/Map;->clear()V
+@0066 return-void             000e
+@0067 return-void             000e
+
+METHOD Lcom/russiarp/inventory/BagWindow;->lambda$release$3(Landroid/webkit/WebView;)V SHA=de09b60f0e12fc6e9de798e9090e7bc37b6cd89417558d3e503c034087e46b8e
+@0000 invoke-virtual          {v1}, Landroid/webkit/WebView;->getParent()Landroid/view/ViewParent;
+@0003 move-result-object      v0
+@0004 instance-of             v0,v0, Landroid/view/ViewGroup;
+@0006 if-eqz                  v0 -> @0011
+@0008 invoke-virtual          {v1}, Landroid/webkit/WebView;->getParent()Landroid/view/ViewParent;
+@000b move-result-object      v0
+@000c check-cast              v0, Landroid/view/ViewGroup;
+@000e invoke-virtual          {v0,v1}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+@0011 invoke-virtual          {v1}, Landroid/webkit/WebView;->destroy()V
+@0014 return-void             000e
+
+METHOD Lcom/russiarp/inventory/BagWindow;->open(Landroid/app/Activity;ILjava/lang/String;Ljava/lang/String;)Landroid/widget/PopupWindow; SHA=464811a9ca6cc2e44f6d45ce8af631285b5533a383476108ce5b1b29fb05ad55
+@0000 const/16                v0,#29560
+@0002 const/4                 v1,#0
+@0003 if-ne                   v3,v0 -> @0045
+@0005 instance-of             v3,v2, Lcom/wn/blackrussia/game/Multiplayer;
+@0007 if-eqz                  v3 -> @0045
+@0009 if-eqz                  v5 -> @0045
+@000b if-eqz                  v4 -> @0045
+@000d const-string            v3, "\u0418\u043d\u0432\u0435\u043d\u0442\u0430\u0440\u044c"
+@000f invoke-virtual          {v4,v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+@0012 move-result             v3
+@0013 if-eqz                  v3 -> @0045
+@0015 const-string            v3, "\u041e\u0434\u0435\u0436\u0434\u0430"
+@0017 invoke-virtual          {v5,v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+@001a move-result             v3
+@001b if-eqz                  v3 -> @0045
+@001d invoke-virtual          {v5}, Ljava/lang/String;->length()I
+@0020 move-result             v3
+@0021 const/16                v4,#8192
+@0023 if-le                   v3,v4 -> @0026
+@0025 goto                    @0045
+@0026 new-instance            v3, Lcom/russiarp/inventory/BagWindow;
+@0028 check-cast              v2, Lcom/wn/blackrussia/game/Multiplayer;
+@002a invoke-direct           {v3,v2,v5}, Lcom/russiarp/inventory/BagWindow;-><init>(Lcom/wn/blackrussia/game/Multiplayer;Ljava/lang/String;)V
+@002d invoke-direct           {v3,v5}, Lcom/russiarp/inventory/BagWindow;->present(Ljava/lang/String;)V
+@0030 return-object           v3
+@0031 move-exception          v2
+@0032 goto                    @0034
+@0033 move-exception          v2
+@0034 const-string            v4, "RussiaInventory"
+@0036 const-string            v5, "Opening standard inventory dialog"
+@0038 invoke-static           {v4,v5,v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+@003b const/4                 v2,#1
+@003c iput-boolean            v2,v3, Lcom/russiarp/inventory/BagWindow;->finished:Z
+@003e invoke-virtual          {v3}, Lcom/russiarp/inventory/BagWindow;->dismiss()V
+@0041 invoke-direct           {v3}, Lcom/russiarp/inventory/BagWindow;->release()V
+@0044 return-object           v1
+@0045 return-object           v1
+
+METHOD Lcom/russiarp/inventory/BagWindow;->present(Ljava/lang/String;)V SHA=c45d7db256d1b825721669b639310135b68bc53cadc99abaf91cc1f921c6cc3e
+@0000 move-object/from16      v1,v17
+@0002 move-object/from16      v0,v18
+@0004 iget-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->game:Lcom/wn/blackrussia/game/Multiplayer;
+@0006 invoke-virtual          {v2}, Lcom/wn/blackrussia/game/Multiplayer;->getResources()Landroid/content/res/Resources;
+@0009 move-result-object      v2
+@000a iget-object             v3,v1, Lcom/russiarp/inventory/BagWindow;->game:Lcom/wn/blackrussia/game/Multiplayer;
+@000c invoke-virtual          {v3}, Lcom/wn/blackrussia/game/Multiplayer;->getPackageName()Ljava/lang/String;
+@000f move-result-object      v3
+@0010 const-string            v4, "brHudMoney"
+@0012 const-string            v5, "id"
+@0014 invoke-virtual          {v2,v4,v5,v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+@0017 move-result             v2
+@0018 const/4                 v3,#0
+@0019 if-nez                  v2 -> @001d
+@001b move-object             v2,v3
+@001c goto                    @0023
+@001d iget-object             v4,v1, Lcom/russiarp/inventory/BagWindow;->game:Lcom/wn/blackrussia/game/Multiplayer;
+@001f invoke-virtual          {v4,v2}, Lcom/wn/blackrussia/game/Multiplayer;->findViewById(I)Landroid/view/View;
+@0022 move-result-object      v2
+@0023 instance-of             v4,v2, Landroid/widget/TextView;
+@0025 const-string            v6, ""
+@0027 if-eqz                  v4 -> @003d
+@0029 check-cast              v2, Landroid/widget/TextView;
+@002b invoke-virtual          {v2}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+@002e move-result-object      v2
+@002f invoke-interface        {v2}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+@0032 move-result-object      v2
+@0033 const-string            v4, "\u20bd"
+@0035 invoke-virtual          {v2,v4,v6}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+@0038 move-result-object      v2
+@0039 invoke-virtual          {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
+@003c move-result-object      v6
+@003d new-instance            v2, Lorg/json/JSONObject;
+@003f invoke-direct           {v2}, Lorg/json/JSONObject;-><init>()V
+@0042 const-string            v4, "body"
+@0044 invoke-virtual          {v2,v4,v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+@0047 move-result-object      v2
+@0048 const-string            v4, "cash"
+@004a invoke-virtual          {v2,v4,v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+@004d move-result-object      v2
+@004e invoke-virtual          {v2}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+@0051 move-result-object      v2
+@0052 const-string            v4, "<"
+@0054 const-string            v6, "\\u003c"
+@0056 invoke-virtual          {v2,v4,v6}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+@0059 move-result-object      v2
+@005a const-string            v4, ">"
+@005c const-string            v6, "\\u003e"
+@005e invoke-virtual          {v2,v4,v6}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+@0061 move-result-object      v2
+@0062 const-string            v4, "&"
+@0064 const-string            v6, "\\u0026"
+@0066 invoke-virtual          {v2,v4,v6}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+@0069 move-result-object      v2
+@006a iget-object             v4,v1, Lcom/russiarp/inventory/BagWindow;->game:Lcom/wn/blackrussia/game/Multiplayer;
+@006c invoke-virtual          {v4}, Lcom/wn/blackrussia/game/Multiplayer;->getAssets()Landroid/content/res/AssetManager;
+@006f move-result-object      v4
+@0070 const-string            v6, "russia/inventory.html"
+@0072 invoke-virtual          {v4,v6}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
+@0075 move-result-object      v4
+@0076 new-instance            v6, Ljava/io/ByteArrayOutputStream;
+@0078 invoke-direct           {v6}, Ljava/io/ByteArrayOutputStream;-><init>()V
+@007b const/16                v7,#8192
+@007d new-array               v7,v7, [B
+@007f invoke-virtual          {v4,v7}, Ljava/io/InputStream;->read([B)I
+@0082 move-result             v8
+@0083 const/4                 v9,#-1
+@0084 const/4                 v10,#0
+@0085 if-eq                   v8,v9 -> @008b
+@0087 invoke-virtual          {v6,v7,v10,v8}, Ljava/io/ByteArrayOutputStream;->write([BII)V
+@008a goto                    @007f
+@008b new-instance            v7, Ljava/lang/String;
+@008d invoke-virtual          {v6}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+@0090 move-result-object      v8
+@0091 sget-object             v11, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+@0093 invoke-direct           {v7,v8,v11}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
+@0096 const-string            v8, "__GAME_DATA__"
+@0098 invoke-virtual          {v7,v8,v2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+@009b move-result-object      v13
+@009c invoke-virtual          {v6}, Ljava/io/ByteArrayOutputStream;->close()V
+@009f if-eqz                  v4 -> @00a4
+@00a1 invoke-virtual          {v4}, Ljava/io/InputStream;->close()V
+@00a4 new-instance            v2, Landroid/webkit/WebView;
+@00a6 iget-object             v4,v1, Lcom/russiarp/inventory/BagWindow;->game:Lcom/wn/blackrussia/game/Multiplayer;
+@00a8 invoke-direct           {v2,v4}, Landroid/webkit/WebView;-><init>(Landroid/content/Context;)V
+@00ab iput-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->web:Landroid/webkit/WebView;
+@00ad iget-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->web:Landroid/webkit/WebView;
+@00af invoke-virtual          {v2,v10}, Landroid/webkit/WebView;->setBackgroundColor(I)V
+@00b2 iget-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->web:Landroid/webkit/WebView;
+@00b4 invoke-virtual          {v2,v10}, Landroid/webkit/WebView;->setVerticalScrollBarEnabled(Z)V
+@00b7 iget-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->web:Landroid/webkit/WebView;
+@00b9 invoke-virtual          {v2}, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;
+@00bc move-result-object      v2
+@00bd invoke-virtual          {v2,v10}, Landroid/webkit/WebSettings;->setAllowFileAccess(Z)V
+@00c0 invoke-virtual          {v2,v10}, Landroid/webkit/WebSettings;->setAllowContentAccess(Z)V
+@00c3 const/4                 v4,#1
+@00c4 invoke-virtual          {v2,v4}, Landroid/webkit/WebSettings;->setBlockNetworkLoads(Z)V
+@00c7 invoke-virtual          {v2,v4}, Landroid/webkit/WebSettings;->setJavaScriptEnabled(Z)V
+@00ca invoke-virtual          {v2,v4}, Landroid/webkit/WebSettings;->setDomStorageEnabled(Z)V
+@00cd iget-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->web:Landroid/webkit/WebView;
+@00cf new-instance            v6, Lcom/russiarp/inventory/BagWindow$1;
+@00d1 invoke-direct           {v6,v1}, Lcom/russiarp/inventory/BagWindow$1;-><init>(Lcom/russiarp/inventory/BagWindow;)V
+@00d4 invoke-virtual          {v2,v6}, Landroid/webkit/WebView;->setWebViewClient(Landroid/webkit/WebViewClient;)V
+@00d7 iget-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->web:Landroid/webkit/WebView;
+@00d9 new-instance            v6, Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda0;
+@00db invoke-direct           {v6,v1}, Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda0;-><init>(Lcom/russiarp/inventory/BagWindow;)V
+@00de invoke-virtual          {v2,v6}, Landroid/webkit/WebView;->setOnKeyListener(Landroid/view/View$OnKeyListener;)V
+@00e1 iget-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->web:Landroid/webkit/WebView;
+@00e3 invoke-virtual          {v1,v2}, Lcom/russiarp/inventory/BagWindow;->setContentView(Landroid/view/View;)V
+@00e6 invoke-virtual          {v1,v9}, Lcom/russiarp/inventory/BagWindow;->setWidth(I)V
+@00e9 invoke-virtual          {v1,v9}, Lcom/russiarp/inventory/BagWindow;->setHeight(I)V
+@00ec invoke-virtual          {v1,v4}, Lcom/russiarp/inventory/BagWindow;->setFocusable(Z)V
+@00ef const/4                 v2,#2
+@00f0 invoke-virtual          {v1,v2}, Lcom/russiarp/inventory/BagWindow;->setInputMethodMode(I)V
+@00f3 new-instance            v2, Landroid/graphics/drawable/ColorDrawable;
+@00f5 invoke-direct           {v2,v10}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+@00f8 invoke-virtual          {v1,v2}, Lcom/russiarp/inventory/BagWindow;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+@00fb iget-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->web:Landroid/webkit/WebView;
+@00fd iget-object             v4,v1, Lcom/russiarp/inventory/BagWindow;->game:Lcom/wn/blackrussia/game/Multiplayer;
+@00ff invoke-virtual          {v4}, Lcom/wn/blackrussia/game/Multiplayer;->getWindow()Landroid/view/Window;
+@0102 move-result-object      v4
+@0103 invoke-virtual          {v4}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+@0106 move-result-object      v4
+@0107 invoke-virtual          {v4}, Landroid/view/View;->getSystemUiVisibility()I
+@010a move-result             v4
+@010b invoke-virtual          {v2,v4}, Landroid/webkit/WebView;->setSystemUiVisibility(I)V
+@010e new-instance            v2, Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda1;
+@0110 invoke-direct           {v2,v1}, Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda1;-><init>(Lcom/russiarp/inventory/BagWindow;)V
+@0113 invoke-virtual          {v1,v2}, Lcom/russiarp/inventory/BagWindow;->setOnDismissListener(Landroid/widget/PopupWindow$OnDismissListener;)V
+@0116 iget-object             v11,v1, Lcom/russiarp/inventory/BagWindow;->web:Landroid/webkit/WebView;
+@0118 const-string            v15, "UTF-8"
+@011a const/16                v16,#0
+@011c const-string            v12, "https://inventory.russiarp.invalid/"
+@011e const-string            v14, "text/html"
+@0120 invoke-virtual/range    {v11,v12,v13,v14,v15,v16}, Landroid/webkit/WebView;->loadDataWithBaseURL(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+@0123 iget-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->game:Lcom/wn/blackrussia/game/Multiplayer;
+@0125 invoke-virtual          {v2}, Lcom/wn/blackrussia/game/Multiplayer;->getWindow()Landroid/view/Window;
+@0128 move-result-object      v2
+@0129 invoke-virtual          {v2}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+@012c move-result-object      v2
+@012d const/16                v4,#17
+@012f invoke-virtual          {v1,v2,v4,v10,v10}, Lcom/russiarp/inventory/BagWindow;->showAtLocation(Landroid/view/View;III)V
+@0132 iget-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->web:Landroid/webkit/WebView;
+@0134 invoke-virtual          {v2}, Landroid/webkit/WebView;->requestFocus()Z
+@0137 iget-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->game:Lcom/wn/blackrussia/game/Multiplayer;
+@0139 invoke-virtual          {v2}, Lcom/wn/blackrussia/game/Multiplayer;->getResources()Landroid/content/res/Resources;
+@013c move-result-object      v2
+@013d iget-object             v4,v1, Lcom/russiarp/inventory/BagWindow;->game:Lcom/wn/blackrussia/game/Multiplayer;
+@013f invoke-virtual          {v4}, Lcom/wn/blackrussia/game/Multiplayer;->getPackageName()Ljava/lang/String;
+@0142 move-result-object      v4
+@0143 const-string            v6, "brHudRoot"
+@0145 invoke-virtual          {v2,v6,v5,v4}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+@0148 move-result             v2
+@0149 if-nez                  v2 -> @014c
+@014b goto                    @0152
+@014c iget-object             v3,v1, Lcom/russiarp/inventory/BagWindow;->game:Lcom/wn/blackrussia/game/Multiplayer;
+@014e invoke-virtual          {v3,v2}, Lcom/wn/blackrussia/game/Multiplayer;->findViewById(I)Landroid/view/View;
+@0151 move-result-object      v3
+@0152 iput-object             v3,v1, Lcom/russiarp/inventory/BagWindow;->hud:Landroid/view/View;
+@0154 iget-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->hud:Landroid/view/View;
+@0156 if-eqz                  v2 -> @0166
+@0158 iget-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->hud:Landroid/view/View;
+@015a invoke-virtual          {v2}, Landroid/view/View;->getAlpha()F
+@015d move-result             v2
+@015e iput                    v2,v1, Lcom/russiarp/inventory/BagWindow;->originalAlpha:F
+@0160 iget-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->hud:Landroid/view/View;
+@0162 const/4                 v3,#0
+@0163 invoke-virtual          {v2,v3}, Landroid/view/View;->setAlpha(F)V
+@0166 new-instance            v2, Lcom/russiarp/inventory/InventoryModels;
+@0168 iget-object             v3,v1, Lcom/russiarp/inventory/BagWindow;->game:Lcom/wn/blackrussia/game/Multiplayer;
+@016a new-instance            v4, Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda2;
+@016c invoke-direct           {v4,v1}, Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda2;-><init>(Lcom/russiarp/inventory/BagWindow;)V
+@016f invoke-direct           {v2,v3,v4}, Lcom/russiarp/inventory/InventoryModels;-><init>(Landroid/content/Context;Lcom/russiarp/inventory/InventoryModels$Listener;)V
+@0172 iput-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->models:Lcom/russiarp/inventory/InventoryModels;
+@0174 iget-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->models:Lcom/russiarp/inventory/InventoryModels;
+@0176 invoke-virtual          {v2,v0}, Lcom/russiarp/inventory/InventoryModels;->load(Ljava/lang/String;)V
+@0179 goto                    @0184
+@017a move-exception          v0
+@017b goto                    @017d
+@017c move-exception          v0
+@017d const-string            v2, "RussiaInventory"
+@017f const-string            v3, "Using world preview"
+@0181 invoke-static           {v2,v3,v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+@0184 return-void             000e
+@0185 move-exception          v0
+@0186 move-object             v2,v0
+@0187 invoke-virtual          {v6}, Ljava/io/ByteArrayOutputStream;->close()V
+@018a goto                    @0190
+@018b move-exception          v0
+@018c move-object             v3,v0
+@018d invoke-virtual          {v2,v3}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+@0190 throw                   0227
+@0191 move-exception          v0
+@0192 move-object             v2,v0
+@0193 if-eqz                  v4 -> @019e
+@0195 invoke-virtual          {v4}, Ljava/io/InputStream;->close()V
+@0198 goto                    @019e
+@0199 move-exception          v0
+@019a move-object             v3,v0
+@019b invoke-virtual          {v2,v3}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+@019e throw                   0227
+
+METHOD Lcom/russiarp/inventory/BagWindow;->release()V SHA=6a8b5f40b242e0d76c45d062f41d9a0f1b4959447e15f418449768fcf0cee94b
+@0000 iget-object             v0,v3, Lcom/russiarp/inventory/BagWindow;->hud:Landroid/view/View;
+@0002 const/4                 v1,#0
+@0003 if-eqz                  v0 -> @000e
+@0005 iget-object             v0,v3, Lcom/russiarp/inventory/BagWindow;->hud:Landroid/view/View;
+@0007 iget                    v2,v3, Lcom/russiarp/inventory/BagWindow;->originalAlpha:F
+@0009 invoke-virtual          {v0,v2}, Landroid/view/View;->setAlpha(F)V
+@000c iput-object             v1,v3, Lcom/russiarp/inventory/BagWindow;->hud:Landroid/view/View;
+@000e iget-object             v0,v3, Lcom/russiarp/inventory/BagWindow;->models:Lcom/russiarp/inventory/InventoryModels;
+@0010 if-eqz                  v0 -> @0019
+@0012 iget-object             v0,v3, Lcom/russiarp/inventory/BagWindow;->models:Lcom/russiarp/inventory/InventoryModels;
+@0014 invoke-virtual          {v0}, Lcom/russiarp/inventory/InventoryModels;->close()V
+@0017 iput-object             v1,v3, Lcom/russiarp/inventory/BagWindow;->models:Lcom/russiarp/inventory/InventoryModels;
+@0019 iget-object             v0,v3, Lcom/russiarp/inventory/BagWindow;->pendingModels:Ljava/util/Map;
+@001b invoke-interface        {v0}, Ljava/util/Map;->clear()V
+@001e iget-object             v0,v3, Lcom/russiarp/inventory/BagWindow;->web:Landroid/webkit/WebView;
+@0020 if-eqz                  v0 -> @0037
+@0022 iget-object             v0,v3, Lcom/russiarp/inventory/BagWindow;->web:Landroid/webkit/WebView;
+@0024 iput-object             v1,v3, Lcom/russiarp/inventory/BagWindow;->web:Landroid/webkit/WebView;
+@0026 new-instance            v1, Landroid/os/Handler;
+@0028 invoke-static           {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+@002b move-result-object      v2
+@002c invoke-direct           {v1,v2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+@002f new-instance            v2, Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda3;
+@0031 invoke-direct           {v2,v0}, Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda3;-><init>(Landroid/webkit/WebView;)V
+@0034 invoke-virtual          {v1,v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+@0037 return-void             000e
+
+METHOD Lcom/russiarp/inventory/BagWindow;->replace(Landroid/widget/PopupWindow;)V SHA=ecd2bb19a80c3f60e31e5105fa480ea7e1d7d79b58948bd235f103fb6fed5301
+@0000 instance-of             v0,v1, Lcom/russiarp/inventory/BagWindow;
+@0002 if-eqz                  v0 -> @000c
+@0004 check-cast              v1, Lcom/russiarp/inventory/BagWindow;
+@0006 const/4                 v0,#1
+@0007 iput-boolean            v0,v1, Lcom/russiarp/inventory/BagWindow;->finished:Z
+@0009 invoke-virtual          {v1}, Lcom/russiarp/inventory/BagWindow;->dismiss()V
+@000c return-void             000e
+
+METHOD Lcom/russiarp/inventory/BagWindow;->reply(II)V SHA=c252f631b9f9cf4928f8a9b58383846e9052c5b1730fcf2c3bd3ffaecbbb5012
+@0000 iget-object             v0,v3, Lcom/russiarp/inventory/BagWindow;->game:Lcom/wn/blackrussia/game/Multiplayer;
+@0002 const/4                 v1,#0
+@0003 new-array               v1,v1, [B
+@0005 const/16                v2,#29560
+@0007 invoke-virtual          {v0,v4,v2,v5,v1}, Lcom/wn/blackrussia/game/Multiplayer;->sendDialogResponse(III[B)V
+@000a return-void             000e
+
+METHOD Lcom/russiarp/inventory/BagWindow;->respond(I)V SHA=0609ade6b09c82f880b76d5122c4abb77d679151bf3a51c861c3790845deb5ac
+@0000 iget-boolean            v0,v5, Lcom/russiarp/inventory/BagWindow;->finished:Z
+@0002 if-nez                  v0 -> @003a
+@0004 const/4                 v0,#-1
+@0005 if-lt                   v6,v0 -> @003a
+@0007 iget                    v1,v5, Lcom/russiarp/inventory/BagWindow;->rows:I
+@0009 if-lt                   v6,v1 -> @000c
+@000b goto                    @003a
+@000c const/4                 v1,#1
+@000d iput-boolean            v1,v5, Lcom/russiarp/inventory/BagWindow;->finished:Z
+@000f invoke-virtual          {v5}, Lcom/russiarp/inventory/BagWindow;->dismiss()V
+@0012 iget-boolean            v2,v5, Lcom/russiarp/inventory/BagWindow;->legacy:Z
+@0014 const/4                 v3,#0
+@0015 if-eqz                  v2 -> @0033
+@0017 const/4                 v2,#2
+@0018 if-eq                   v6,v2 -> @001d
+@001a const/4                 v4,#5
+@001b if-ne                   v6,v4 -> @0033
+@001d invoke-direct           {v5,v3,v0}, Lcom/russiarp/inventory/BagWindow;->reply(II)V
+@0020 iget-object             v0,v5, Lcom/russiarp/inventory/BagWindow;->game:Lcom/wn/blackrussia/game/Multiplayer;
+@0022 if-ne                   v6,v2 -> @0027
+@0024 const-string            v6, "/healme"
+@0026 goto                    @0029
+@0027 const-string            v6, "/drugs 1"
+@0029 sget-object             v1, Ljava/nio/charset/StandardCharsets;->US_ASCII:Ljava/nio/charset/Charset;
+@002b invoke-virtual          {v6,v1}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+@002e move-result-object      v6
+@002f invoke-virtual          {v0,v6}, Lcom/wn/blackrussia/game/Multiplayer;->sendCommand([B)V
+@0032 goto                    @0039
+@0033 if-gez                  v6 -> @0036
+@0035 move                    v1,v3
+@0036 invoke-direct           {v5,v1,v6}, Lcom/russiarp/inventory/BagWindow;->reply(II)V
+@0039 return-void             000e
+@003a return-void             000e
+
+METHOD Lcom/russiarp/inventory/BagWindow;->section(Ljava/lang/String;)V SHA=227a40b059d7bdf76e182f2cc9e964dc90584076a83b99058a86744cd256711a
+@0000 iget-boolean            v0,v4, Lcom/russiarp/inventory/BagWindow;->finished:Z
+@0002 if-nez                  v0 -> @006c
+@0004 if-nez                  v5 -> @0008
+@0006 goto/16                 @006c
+@0008 invoke-virtual          {v5}, Ljava/lang/String;->hashCode()I
+@000b move-result             v0
+@000c const/4                 v1,#1
+@000d const/4                 v2,#0
+@000e const/4                 v3,#-1
+@000f sparse-switch           002c 005f 0000
+@0012 goto                    @0045
+@0013 const-string            v0, "pass"
+@0015 invoke-virtual          {v5,v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+@0018 move-result             v5
+@0019 if-eqz                  v5 -> @0012
+@001b const/4                 v5,#2
+@001c goto                    @0046
+@001d const-string            v0, "bank"
+@001f invoke-virtual          {v5,v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+@0022 move-result             v5
+@0023 if-eqz                  v5 -> @0012
+@0025 move                    v5,v1
+@0026 goto                    @0046
+@0027 const-string            v0, "eat"
+@0029 invoke-virtual          {v5,v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+@002c move-result             v5
+@002d if-eqz                  v5 -> @0012
+@002f const/4                 v5,#4
+@0030 goto                    @0046
+@0031 const-string            v0, "donate"
+@0033 invoke-virtual          {v5,v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+@0036 move-result             v5
+@0037 if-eqz                  v5 -> @0012
+@0039 move                    v5,v2
+@003a goto                    @0046
+@003b const-string            v0, "awards"
+@003d invoke-virtual          {v5,v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+@0040 move-result             v5
+@0041 if-eqz                  v5 -> @0012
+@0043 const/4                 v5,#3
+@0044 goto                    @0046
+@0045 move                    v5,v3
+@0046 packed-switch           052b 003e 0000
+@0049 return-void             000e
+@004a const-string            v5, "/eat"
+@004c goto                    @0058
+@004d const-string            v5, "/reward"
+@004f goto                    @0058
+@0050 const-string            v5, "/bp"
+@0052 goto                    @0058
+@0053 const-string            v5, "/bank"
+@0055 goto                    @0058
+@0056 const-string            v5, "/donate"
+@0058 iput-boolean            v1,v4, Lcom/russiarp/inventory/BagWindow;->finished:Z
+@005a invoke-virtual          {v4}, Lcom/russiarp/inventory/BagWindow;->dismiss()V
+@005d invoke-direct           {v4,v2,v3}, Lcom/russiarp/inventory/BagWindow;->reply(II)V
+@0060 iget-object             v0,v4, Lcom/russiarp/inventory/BagWindow;->game:Lcom/wn/blackrussia/game/Multiplayer;
+@0062 sget-object             v1, Ljava/nio/charset/StandardCharsets;->US_ASCII:Ljava/nio/charset/Charset;
+@0064 invoke-virtual          {v5,v1}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+@0067 move-result-object      v5
+@0068 invoke-virtual          {v0,v5}, Lcom/wn/blackrussia/game/Multiplayer;->sendCommand([B)V
+@006b return-void             000e
+@006c return-void             000e
+@006d nop                     0000
+@006e nop                     0200 0005 d1b6 ac40 4a6f b0f4 8758 0001 063c 002e 6411 0034 002c 0000 0022 0000 0018 0000 000e 0000 0004 0000
+@0084 nop                     0100 0005 0000 0000 0010 0000 000d 0000 000a 0000 0007 0000 0004 0000
+
+METHOD Lcom/russiarp/inventory/BagWindow;->setContentVisible(Landroid/widget/PopupWindow;Z)Z SHA=071c29725d8a309dd73b03a603b1387484eecd8573bfc0d6b1c096ca1608db0f
+@0000 instance-of             v0,v2, Lcom/russiarp/inventory/BagWindow;
+@0002 const/4                 v1,#0
+@0003 if-eqz                  v0 -> @001a
+@0005 invoke-virtual          {v2}, Landroid/widget/PopupWindow;->isShowing()Z
+@0008 move-result             v0
+@0009 if-nez                  v0 -> @000c
+@000b goto                    @001a
+@000c invoke-virtual          {v2}, Landroid/widget/PopupWindow;->getContentView()Landroid/view/View;
+@000f move-result-object      v2
+@0010 if-eqz                  v3 -> @0013
+@0012 goto                    @0015
+@0013 const/16                v1,#8
+@0015 invoke-virtual          {v2,v1}, Landroid/view/View;->setVisibility(I)V
+@0018 const/4                 v2,#1
+@0019 return                  v2
+@001a return                  v1
+
+METHOD Lcom/russiarp/inventory/BagWindow;->lambda$present$0$com-russiarp-inventory-BagWindow(Landroid/view/View;ILandroid/view/KeyEvent;)Z SHA=35c1a8f9d6ab0241967e83664cd2c68ac06413fa0a9b0e39c70b10dd50fb4b14
+@0000 const/4                 v2,#4
+@0001 if-eq                   v3,v2 -> @0009
+@0003 const/16                v2,#111
+@0005 if-eq                   v3,v2 -> @0009
+@0007 const/4                 v2,#0
+@0008 return                  v2
+@0009 invoke-virtual          {v4}, Landroid/view/KeyEvent;->getAction()I
+@000c move-result             v2
+@000d const/4                 v3,#1
+@000e if-ne                   v2,v3 -> @0021
+@0010 iget-boolean            v2,v1, Lcom/russiarp/inventory/BagWindow;->pageReady:Z
+@0012 if-eqz                  v2 -> @001d
+@0014 iget-object             v2,v1, Lcom/russiarp/inventory/BagWindow;->web:Landroid/webkit/WebView;
+@0016 const-string            v4, "window.bagBack()"
+@0018 const/4                 v0,#0
+@0019 invoke-virtual          {v2,v4,v0}, Landroid/webkit/WebView;->evaluateJavascript(Ljava/lang/String;Landroid/webkit/ValueCallback;)V
+@001c goto                    @0021
+@001d const/4                 v2,#-1
+@001e invoke-direct           {v1,v2}, Lcom/russiarp/inventory/BagWindow;->respond(I)V
+@0021 return                  v3
+
+METHOD Lcom/russiarp/inventory/BagWindow;->lambda$present$1$com-russiarp-inventory-BagWindow()V SHA=a3eb7d946873d6125bd3bb68d2a8fdff1a7218063749fcdd4c71474518eed7de
+@0000 iget-boolean            v0,v2, Lcom/russiarp/inventory/BagWindow;->finished:Z
+@0002 if-nez                  v0 -> @000c
+@0004 const/4                 v0,#1
+@0005 iput-boolean            v0,v2, Lcom/russiarp/inventory/BagWindow;->finished:Z
+@0007 const/4                 v0,#0
+@0008 const/4                 v1,#-1
+@0009 invoke-direct           {v2,v0,v1}, Lcom/russiarp/inventory/BagWindow;->reply(II)V
+@000c invoke-direct           {v2}, Lcom/russiarp/inventory/BagWindow;->release()V
+@000f return-void             000e
+
+METHOD Lcom/russiarp/inventory/BagWindow;->lambda$present$2$com-russiarp-inventory-BagWindow(Ljava/lang/String;Ljava/lang/String;)V SHA=796876ad367b130641850f222fbbaf21d7a6dd9470c7726503e4a53ac3474509
+@0000 iget-boolean            v0,v1, Lcom/russiarp/inventory/BagWindow;->finished:Z
+@0002 if-nez                  v0 -> @000c
+@0004 iget-object             v0,v1, Lcom/russiarp/inventory/BagWindow;->pendingModels:Ljava/util/Map;
+@0006 invoke-interface        {v0,v2,v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0009 invoke-direct           {v1}, Lcom/russiarp/inventory/BagWindow;->flushModels()V
+@000c return-void             000e
+
+CLASS Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda0; DEX=classes8.dex SUPER=Ljava/lang/Object;
+FIELD Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda0;->f$0:Lcom/russiarp/inventory/InventoryModels$1; ACCESS=4113
+FIELD Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda0;->f$1:Landroid/graphics/Bitmap; ACCESS=4113
+FIELD Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda0;->f$2:Ljava/lang/String; ACCESS=4113
+
+METHOD Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda0;-><init>(Lcom/russiarp/inventory/InventoryModels$1;Landroid/graphics/Bitmap;Ljava/lang/String;)V SHA=13c0b2ecb96d48659adb2cd455dae200dc211c1007a5cffb664709deeb4cdeba
+@0000 invoke-direct           {v0}, Ljava/lang/Object;-><init>()V
+@0003 iput-object             v1,v0, Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda0;->f$0:Lcom/russiarp/inventory/InventoryModels$1;
+@0005 iput-object             v2,v0, Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda0;->f$1:Landroid/graphics/Bitmap;
+@0007 iput-object             v3,v0, Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda0;->f$2:Ljava/lang/String;
+@0009 return-void             000e
+
+METHOD Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda0;->run()V SHA=37ba4e72eee1f57efb832d60e444729dc3b61b948406632e8cf896b4206ba512
+@0000 iget-object             v0,v3, Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda0;->f$0:Lcom/russiarp/inventory/InventoryModels$1;
+@0002 iget-object             v1,v3, Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda0;->f$1:Landroid/graphics/Bitmap;
+@0004 iget-object             v2,v3, Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda0;->f$2:Ljava/lang/String;
+@0006 invoke-virtual          {v0,v1,v2}, Lcom/russiarp/inventory/InventoryModels$1;->lambda$setImageBitmap$1$com-russiarp-inventory-InventoryModels$1(Landroid/graphics/Bitmap;Ljava/lang/String;)V
+@0009 return-void             000e
+
+CLASS Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda1; DEX=classes8.dex SUPER=Ljava/lang/Object;
+FIELD Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda1;->f$0:Lcom/russiarp/inventory/InventoryModels$1; ACCESS=4113
+FIELD Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda1;->f$1:Ljava/lang/String; ACCESS=4113
+FIELD Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda1;->f$2:Ljava/lang/String; ACCESS=4113
+
+METHOD Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda1;-><init>(Lcom/russiarp/inventory/InventoryModels$1;Ljava/lang/String;Ljava/lang/String;)V SHA=875a06a05bb6100134aef7beccd840f4c3494e69e330238538f7ea08291e3adb
+@0000 invoke-direct           {v0}, Ljava/lang/Object;-><init>()V
+@0003 iput-object             v1,v0, Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda1;->f$0:Lcom/russiarp/inventory/InventoryModels$1;
+@0005 iput-object             v2,v0, Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda1;->f$1:Ljava/lang/String;
+@0007 iput-object             v3,v0, Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda1;->f$2:Ljava/lang/String;
+@0009 return-void             000e
+
+METHOD Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda1;->run()V SHA=536adb368e5779b373166f5c6acd21b2c73f799c5cddeed02ed9e2021e253f58
+@0000 iget-object             v0,v3, Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda1;->f$0:Lcom/russiarp/inventory/InventoryModels$1;
+@0002 iget-object             v1,v3, Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda1;->f$1:Ljava/lang/String;
+@0004 iget-object             v2,v3, Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda1;->f$2:Ljava/lang/String;
+@0006 invoke-virtual          {v0,v1,v2}, Lcom/russiarp/inventory/InventoryModels$1;->lambda$setImageBitmap$0$com-russiarp-inventory-InventoryModels$1(Ljava/lang/String;Ljava/lang/String;)V
+@0009 return-void             000e
+
+CLASS Lcom/russiarp/inventory/InventoryModels$1; DEX=classes8.dex SUPER=Landroid/widget/ImageView;
+FIELD Lcom/russiarp/inventory/InventoryModels$1;->received:Z ACCESS=2
+FIELD Lcom/russiarp/inventory/InventoryModels$1;->this$0:Lcom/russiarp/inventory/InventoryModels; ACCESS=4112
+FIELD Lcom/russiarp/inventory/InventoryModels$1;->val$key:Ljava/lang/String; ACCESS=4112
+
+METHOD Lcom/russiarp/inventory/InventoryModels$1;-><init>(Lcom/russiarp/inventory/InventoryModels;Landroid/content/Context;Ljava/lang/String;)V SHA=95778c29ad65fb739f106fc7d620531005852498b3110cec38e66f11abfedb5f
+@0000 iput-object             v1,v0, Lcom/russiarp/inventory/InventoryModels$1;->this$0:Lcom/russiarp/inventory/InventoryModels;
+@0002 iput-object             v3,v0, Lcom/russiarp/inventory/InventoryModels$1;->val$key:Ljava/lang/String;
+@0004 invoke-direct           {v0,v2}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+@0007 return-void             000e
+
+METHOD Lcom/russiarp/inventory/InventoryModels$1;->lambda$setImageBitmap$0$com-russiarp-inventory-InventoryModels$1(Ljava/lang/String;Ljava/lang/String;)V SHA=1308e0ce879ff1c50b8cc14095d7a8c7ac0d18dd423f2a34b037e1ce4dd75732
+@0000 iget-object             v0,v1, Lcom/russiarp/inventory/InventoryModels$1;->this$0:Lcom/russiarp/inventory/InventoryModels;
+@0002 invoke-static           {v0}, Lcom/russiarp/inventory/InventoryModels;->access$000(Lcom/russiarp/inventory/InventoryModels;)Z
+@0005 move-result             v0
+@0006 if-nez                  v0 -> @0011
+@0008 iget-object             v0,v1, Lcom/russiarp/inventory/InventoryModels$1;->this$0:Lcom/russiarp/inventory/InventoryModels;
+@000a invoke-static           {v0}, Lcom/russiarp/inventory/InventoryModels;->access$300(Lcom/russiarp/inventory/InventoryModels;)Lcom/russiarp/inventory/InventoryModels$Listener;
+@000d move-result-object      v0
+@000e invoke-interface        {v0,v2,v3}, Lcom/russiarp/inventory/InventoryModels$Listener;->ready(Ljava/lang/String;Ljava/lang/String;)V
+@0011 return-void             000e
+
+METHOD Lcom/russiarp/inventory/InventoryModels$1;->lambda$setImageBitmap$1$com-russiarp-inventory-InventoryModels$1(Landroid/graphics/Bitmap;Ljava/lang/String;)V SHA=2b11d2f3b0c4fc8a1face3772ae1ef1b39df85a0dd569b300f39f8695b328b65
+@0000 invoke-static           {v3}, Lcom/russiarp/inventory/InventoryModels;->access$200(Landroid/graphics/Bitmap;)Ljava/lang/String;
+@0003 move-result-object      v3
+@0004 if-eqz                  v3 -> @001f
+@0006 iget-object             v0,v2, Lcom/russiarp/inventory/InventoryModels$1;->this$0:Lcom/russiarp/inventory/InventoryModels;
+@0008 invoke-static           {v0}, Lcom/russiarp/inventory/InventoryModels;->access$000(Lcom/russiarp/inventory/InventoryModels;)Z
+@000b move-result             v0
+@000c if-nez                  v0 -> @001f
+@000e new-instance            v0, Landroid/os/Handler;
+@0010 invoke-static           {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+@0013 move-result-object      v1
+@0014 invoke-direct           {v0,v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+@0017 new-instance            v1, Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda1;
+@0019 invoke-direct           {v1,v2,v4,v3}, Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda1;-><init>(Lcom/russiarp/inventory/InventoryModels$1;Ljava/lang/String;Ljava/lang/String;)V
+@001c invoke-virtual          {v0,v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+@001f goto                    @0028
+@0020 move-exception          v3
+@0021 const-string            v4, "RussiaInventory"
+@0023 const-string            v0, "Model image unavailable"
+@0025 invoke-static           {v4,v0,v3}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+@0028 return-void             000e
+
+METHOD Lcom/russiarp/inventory/InventoryModels$1;->setImageBitmap(Landroid/graphics/Bitmap;)V SHA=262b36f19e941b67f0d98619e4faf79d5abd0a943ec2a3761f5276f3fb939a2b
+@0000 invoke-super            {v3,v4}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+@0003 if-eqz                  v4 -> @0026
+@0005 iget-boolean            v0,v3, Lcom/russiarp/inventory/InventoryModels$1;->received:Z
+@0007 if-nez                  v0 -> @0026
+@0009 iget-object             v0,v3, Lcom/russiarp/inventory/InventoryModels$1;->this$0:Lcom/russiarp/inventory/InventoryModels;
+@000b invoke-static           {v0}, Lcom/russiarp/inventory/InventoryModels;->access$000(Lcom/russiarp/inventory/InventoryModels;)Z
+@000e move-result             v0
+@000f if-eqz                  v0 -> @0012
+@0011 goto                    @0026
+@0012 const/4                 v0,#1
+@0013 iput-boolean            v0,v3, Lcom/russiarp/inventory/InventoryModels$1;->received:Z
+@0015 iget-object             v0,v3, Lcom/russiarp/inventory/InventoryModels$1;->this$0:Lcom/russiarp/inventory/InventoryModels;
+@0017 invoke-static           {v0}, Lcom/russiarp/inventory/InventoryModels;->access$100(Lcom/russiarp/inventory/InventoryModels;)Ljava/util/concurrent/ExecutorService;
+@001a move-result-object      v0
+@001b iget-object             v1,v3, Lcom/russiarp/inventory/InventoryModels$1;->val$key:Ljava/lang/String;
+@001d new-instance            v2, Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda0;
+@001f invoke-direct           {v2,v3,v4,v1}, Lcom/russiarp/inventory/InventoryModels$1$$ExternalSyntheticLambda0;-><init>(Lcom/russiarp/inventory/InventoryModels$1;Landroid/graphics/Bitmap;Ljava/lang/String;)V
+@0022 invoke-interface        {v0,v2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+@0025 return-void             000e
+@0026 return-void             000e
+
+CLASS Lcom/russiarp/inventory/InventoryModels$Listener; DEX=classes8.dex SUPER=Ljava/lang/Object;
+
+METHOD Lcom/russiarp/inventory/InventoryModels$Listener;->ready(Ljava/lang/String;Ljava/lang/String;)V SHA=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+CLASS Lcom/russiarp/inventory/InventoryModels; DEX=classes8.dex SUPER=Ljava/lang/Object;
+FIELD Lcom/russiarp/inventory/InventoryModels;->closed:Z ACCESS=66
+FIELD Lcom/russiarp/inventory/InventoryModels;->context:Landroid/content/Context; ACCESS=18
+FIELD Lcom/russiarp/inventory/InventoryModels;->encoder:Ljava/util/concurrent/ExecutorService; ACCESS=18
+FIELD Lcom/russiarp/inventory/InventoryModels;->listener:Lcom/russiarp/inventory/InventoryModels$Listener; ACCESS=18
+FIELD Lcom/russiarp/inventory/InventoryModels;->targets:Ljava/util/ArrayList; ACCESS=18
+
+METHOD Lcom/russiarp/inventory/InventoryModels;-><init>(Landroid/content/Context;Lcom/russiarp/inventory/InventoryModels$Listener;)V SHA=90124d6c31dd44d28e3fd510aa6f249a3bfa5f0321a410c3afaf3dbb445e5bd8
+@0000 invoke-direct           {v1}, Ljava/lang/Object;-><init>()V
+@0003 new-instance            v0, Ljava/util/ArrayList;
+@0005 invoke-direct           {v0}, Ljava/util/ArrayList;-><init>()V
+@0008 iput-object             v0,v1, Lcom/russiarp/inventory/InventoryModels;->targets:Ljava/util/ArrayList;
+@000a invoke-static           {}, Ljava/util/concurrent/Executors;->newSingleThreadExecutor()Ljava/util/concurrent/ExecutorService;
+@000d move-result-object      v0
+@000e iput-object             v0,v1, Lcom/russiarp/inventory/InventoryModels;->encoder:Ljava/util/concurrent/ExecutorService;
+@0010 iput-object             v2,v1, Lcom/russiarp/inventory/InventoryModels;->context:Landroid/content/Context;
+@0012 iput-object             v3,v1, Lcom/russiarp/inventory/InventoryModels;->listener:Lcom/russiarp/inventory/InventoryModels$Listener;
+@0014 return-void             000e
+
+METHOD Lcom/russiarp/inventory/InventoryModels;->access$000(Lcom/russiarp/inventory/InventoryModels;)Z SHA=e62cdc34272a7970681b2ccc3aca86c661313a4751d56b2ad7484d38b8057d35
+@0000 iget-boolean            v0,v0, Lcom/russiarp/inventory/InventoryModels;->closed:Z
+@0002 return                  v0
+
+METHOD Lcom/russiarp/inventory/InventoryModels;->access$100(Lcom/russiarp/inventory/InventoryModels;)Ljava/util/concurrent/ExecutorService; SHA=93925424e034c3fc66a6c9c5c44188fa14298acd8bcb3b29c85055b15dccaf7e
+@0000 iget-object             v0,v0, Lcom/russiarp/inventory/InventoryModels;->encoder:Ljava/util/concurrent/ExecutorService;
+@0002 return-object           v0
+
+METHOD Lcom/russiarp/inventory/InventoryModels;->access$200(Landroid/graphics/Bitmap;)Ljava/lang/String; SHA=4ec62295d3b9976bb068fe7a0f2ef46705b2c91867c43d042acf2671c573ad9e
+@0000 invoke-static           {v0}, Lcom/russiarp/inventory/InventoryModels;->encode(Landroid/graphics/Bitmap;)Ljava/lang/String;
+@0003 move-result-object      v0
+@0004 return-object           v0
+
+METHOD Lcom/russiarp/inventory/InventoryModels;->access$300(Lcom/russiarp/inventory/InventoryModels;)Lcom/russiarp/inventory/InventoryModels$Listener; SHA=76f50a92118cfde5d6b18723ff06e86534d381ae50ef59c39168957b93ca1396
+@0000 iget-object             v0,v0, Lcom/russiarp/inventory/InventoryModels;->listener:Lcom/russiarp/inventory/InventoryModels$Listener;
+@0002 return-object           v0
+
+METHOD Lcom/russiarp/inventory/InventoryModels;->encode(Landroid/graphics/Bitmap;)Ljava/lang/String; SHA=e3092b2d25d373db4b60f38d955d8bc9b636e4c735dc5db9d74b7a3ff00a7d3f
+@0000 invoke-virtual          {v14}, Landroid/graphics/Bitmap;->getWidth()I
+@0003 move-result             v8
+@0004 invoke-virtual          {v14}, Landroid/graphics/Bitmap;->getHeight()I
+@0007 move-result             v9
+@0008 const/4                 v10,#0
+@0009 const/4                 v11,#1
+@000a if-lt                   v8,v11 -> @008d
+@000c if-lt                   v9,v11 -> @008d
+@000e const/16                v0,#2048
+@0010 if-gt                   v8,v0 -> @008d
+@0012 if-le                   v9,v0 -> @0016
+@0014 goto/16                 @008d
+@0016 op0x92                  0092 0908
+@0018 new-array               v12,v0, [I
+@001a const/4                 v4,#0
+@001b const/4                 v5,#0
+@001c const/4                 v2,#0
+@001d move-object             v0,v14
+@001e move-object             v1,v12
+@001f move                    v3,v8
+@0020 move                    v6,v8
+@0021 move                    v7,v9
+@0022 invoke-virtual/range    {v0,v1,v2,v3,v4,v5,v6,v7}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
+@0025 nop                     0000
+@0026 const/4                 v0,#0
+@0027 const/4                 v1,#-1
+@0028 move                    v3,v0
+@0029 move                    v2,v1
+@002a move                    v4,v8
+@002b move                    v5,v9
+@002c if-ge                   v3,v9 -> @0052
+@002e move                    v6,v0
+@002f if-ge                   v6,v8 -> @004f
+@0031 op0x92                  0792 0803
+@0033 op0xb0                  67b0
+@0034 op0x44                  0744 070c
+@0036 const/16                v13,#24
+@0038 op0xba                  d7ba
+@0039 if-ge                   v7,v13 -> @003c
+@003b goto                    @004c
+@003c invoke-static           {v4,v6}, Ljava/lang/Math;->min(II)I
+@003f move-result             v4
+@0040 invoke-static           {v1,v6}, Ljava/lang/Math;->max(II)I
+@0043 move-result             v1
+@0044 invoke-static           {v5,v3}, Ljava/lang/Math;->min(II)I
+@0047 move-result             v5
+@0048 invoke-static           {v2,v3}, Ljava/lang/Math;->max(II)I
+@004b move-result             v2
+@004c op0xd8                  06d8 0106
+@004e goto                    @002f
+@004f op0xd8                  03d8 0103
+@0051 goto                    @002c
+@0052 if-lt                   v1,v4 -> @008c
+@0054 if-ge                   v2,v5 -> @0057
+@0056 goto                    @008c
+@0057 op0xb1                  41b1
+@0058 op0xb0                  b1b0
+@0059 op0xb1                  52b1
+@005a op0xb0                  b2b0
+@005b invoke-static           {v14,v4,v5,v1,v2}, Landroid/graphics/Bitmap;->createBitmap(Landroid/graphics/Bitmap;IIII)Landroid/graphics/Bitmap;
+@005e move-result-object      v14
+@005f new-instance            v0, Ljava/io/ByteArrayOutputStream;
+@0061 invoke-direct           {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
+@0064 sget-object             v1, Landroid/graphics/Bitmap$CompressFormat;->PNG:Landroid/graphics/Bitmap$CompressFormat;
+@0066 const/16                v2,#100
+@0068 invoke-virtual          {v14,v1,v2,v0}, Landroid/graphics/Bitmap;->compress(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z
+@006b move-result             v14
+@006c if-nez                  v14 -> @006f
+@006e return-object           v10
+@006f new-instance            v14, Ljava/lang/StringBuilder;
+@0071 invoke-direct           {v14}, Ljava/lang/StringBuilder;-><init>()V
+@0074 const-string            v1, "data:image/png;base64,"
+@0076 invoke-virtual          {v14,v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@0079 move-result-object      v14
+@007a invoke-virtual          {v0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+@007d move-result-object      v0
+@007e const/4                 v1,#2
+@007f invoke-static           {v0,v1}, Landroid/util/Base64;->encodeToString([BI)Ljava/lang/String;
+@0082 move-result-object      v0
+@0083 invoke-virtual          {v14,v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@0086 move-result-object      v14
+@0087 invoke-virtual          {v14}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+@008a move-result-object      v14
+@008b return-object           v14
+@008c return-object           v10
+@008d return-object           v10
+
+METHOD Lcom/russiarp/inventory/InventoryModels;->request(Ljava/lang/String;II)V SHA=e3cbba7f06aa4f30dd930f237e3ead171a6d09b64ea371d5ec713ae9f31c24b3
+@0000 sget-object             v0, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->INSTANCE:Lcom/wn/blackrussia/game/ui/util/EntitySnaps;
+@0002 invoke-virtual          {v0,v14}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->isModelAvailable(I)Z
+@0005 move-result             v0
+@0006 if-nez                  v0 -> @0009
+@0008 return-void             000e
+@0009 new-instance            v0, Lcom/russiarp/inventory/InventoryModels$1;
+@000b iget-object             v1,v11, Lcom/russiarp/inventory/InventoryModels;->context:Landroid/content/Context;
+@000d invoke-direct           {v0,v11,v1,v12}, Lcom/russiarp/inventory/InventoryModels$1;-><init>(Lcom/russiarp/inventory/InventoryModels;Landroid/content/Context;Ljava/lang/String;)V
+@0010 iget-object             v1,v11, Lcom/russiarp/inventory/InventoryModels;->targets:Ljava/util/ArrayList;
+@0012 invoke-virtual          {v1,v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+@0015 const/4                 v1,#1
+@0016 if-ne                   v13,v1 -> @002a
+@0018 new-instance            v10, Lcom/wn/blackrussia/game/ui/util/SnapShot;
+@001a const/4                 v8,#-1
+@001b const/4                 v9,#-1
+@001c const/4                 v4,#0
+@001d const/4                 v5,#0
+@001e const/high16            0615 c140
+@0020 const                   v7,#1065772646
+@0023 move-object             v1,v10
+@0024 move                    v2,v13
+@0025 move                    v3,v14
+@0026 invoke-direct/range     {v1,v2,v3,v4,v5,v6,v7,v8,v9}, Lcom/wn/blackrussia/game/ui/util/SnapShot;-><init>(IIFFFFII)V
+@0029 goto                    @003b
+@002a new-instance            v10, Lcom/wn/blackrussia/game/ui/util/SnapShot;
+@002c const/4                 v8,#-1
+@002d const/4                 v9,#-1
+@002e const/high16            0415 4170
+@0030 const/4                 v5,#0
+@0031 const/high16            0615 c290
+@0033 const/high16            0715 3f80
+@0035 move-object             v1,v10
+@0036 move                    v2,v13
+@0037 move                    v3,v14
+@0038 invoke-direct/range     {v1,v2,v3,v4,v5,v6,v7,v8,v9}, Lcom/wn/blackrussia/game/ui/util/SnapShot;-><init>(IIFFFFII)V
+@003b sget-object             v1, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->INSTANCE:Lcom/wn/blackrussia/game/ui/util/EntitySnaps;
+@003d invoke-virtual          {v1,v10,v0}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->load(Lcom/wn/blackrussia/game/ui/util/SnapShot;Landroid/widget/ImageView;)V
+@0040 return-void             000e
+
+METHOD Lcom/russiarp/inventory/InventoryModels;->close()V SHA=8875fd43c5b10cfda1f781d9779af777871ff3667c937fb90667fb49a6f0d80a
+@0000 const/4                 v0,#1
+@0001 iput-boolean            v0,v3, Lcom/russiarp/inventory/InventoryModels;->closed:Z
+@0003 iget-object             v0,v3, Lcom/russiarp/inventory/InventoryModels;->targets:Ljava/util/ArrayList;
+@0005 invoke-virtual          {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+@0008 move-result-object      v0
+@0009 invoke-interface        {v0}, Ljava/util/Iterator;->hasNext()Z
+@000c move-result             v1
+@000d if-eqz                  v1 -> @001b
+@000f invoke-interface        {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+@0012 move-result-object      v1
+@0013 check-cast              v1, Landroid/widget/ImageView;
+@0015 sget-object             v2, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->INSTANCE:Lcom/wn/blackrussia/game/ui/util/EntitySnaps;
+@0017 invoke-virtual          {v2,v1}, Lcom/wn/blackrussia/game/ui/util/EntitySnaps;->clear(Landroid/widget/ImageView;)V
+@001a goto                    @0009
+@001b iget-object             v0,v3, Lcom/russiarp/inventory/InventoryModels;->targets:Ljava/util/ArrayList;
+@001d invoke-virtual          {v0}, Ljava/util/ArrayList;->clear()V
+@0020 iget-object             v0,v3, Lcom/russiarp/inventory/InventoryModels;->encoder:Ljava/util/concurrent/ExecutorService;
+@0022 invoke-interface        {v0}, Ljava/util/concurrent/ExecutorService;->shutdownNow()Ljava/util/List;
+@0025 return-void             000e
+
+METHOD Lcom/russiarp/inventory/InventoryModels;->load(Ljava/lang/String;)V SHA=a175e91244d3aaa5e7bd9cde238e69f730e004c82277df06f7ef67efc98ec818
+@0000 const-string            v0, "\n"
+@0002 invoke-virtual          {v9,v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+@0005 move-result-object      v9
+@0006 array-length            v0,v9
+@0007 const/4                 v1,#0
+@0008 move                    v2,v1
+@0009 if-ge                   v2,v0 -> @0067
+@000b op0x46                  0346 0209
+@000d const-string            v4, "\t"
+@000f const/4                 v5,#2
+@0010 invoke-virtual          {v3,v4,v5}, Ljava/lang/String;->split(Ljava/lang/String;I)[Ljava/lang/String;
+@0013 move-result-object      v3
+@0014 array-length            v4,v3
+@0015 if-eq                   v4,v5 -> @0018
+@0017 goto                    @0064
+@0018 op0x46                  0446 0103
+@001a const-string            v6, "\u041e\u0434\u0435\u0436\u0434\u0430"
+@001c invoke-virtual          {v4,v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+@001f move-result             v4
+@0020 const/4                 v6,#1
+@0021 if-eqz                  v4 -> @003f
+@0023 op0x46                  0346 0603
+@0025 invoke-virtual          {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
+@0028 move-result-object      v3
+@0029 invoke-static           {v3}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+@002c move-result             v3
+@002d if-ltz                  v3 -> @003e
+@002f const/16                v4,#74
+@0031 if-eq                   v3,v4 -> @003e
+@0033 const/16                v4,#20000
+@0035 if-ge                   v3,v4 -> @003e
+@0037 const-string            v4, "player"
+@0039 invoke-direct           {v8,v4,v6,v3}, Lcom/russiarp/inventory/InventoryModels;->request(Ljava/lang/String;II)V
+@003c goto                    @003e
+@003d move-exception          v3
+@003e goto                    @0064
+@003f op0x46                  0446 0103
+@0041 const-string            v7, "\u041e\u0440\u0443\u0436\u0438\u0435 [0-9]+"
+@0043 invoke-virtual          {v4,v7}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+@0046 move-result             v4
+@0047 if-eqz                  v4 -> @0064
+@0049 op0x46                  0346 0603
+@004b const-string            v4, "\\|"
+@004d invoke-virtual          {v3,v4,v5}, Ljava/lang/String;->split(Ljava/lang/String;I)[Ljava/lang/String;
+@0050 move-result-object      v3
+@0051 op0x46                  0346 0103
+@0053 sget-object             v4, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0055 invoke-virtual          {v4,v3}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+@0058 move-result-object      v4
+@0059 check-cast              v4, Ljava/lang/Integer;
+@005b if-eqz                  v4 -> @0064
+@005d invoke-virtual          {v4}, Ljava/lang/Integer;->intValue()I
+@0060 move-result             v4
+@0061 invoke-direct           {v8,v3,v1,v4}, Lcom/russiarp/inventory/InventoryModels;->request(Ljava/lang/String;II)V
+@0064 op0xd8                  02d8 0102
+@0066 goto                    @0009
+@0067 return-void             000e
+
+CLASS Lcom/russiarp/inventory/WeaponModels; DEX=classes8.dex SUPER=Ljava/lang/Object;
+FIELD Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap; ACCESS=24
+
+METHOD Lcom/russiarp/inventory/WeaponModels;-><clinit>()V SHA=e773276a3a449dfc9c1e928fc6410026e21dfc816d27edfcaab828efbdb1a492
+@0000 new-instance            v0, Ljava/util/HashMap;
+@0002 invoke-direct           {v0}, Ljava/util/HashMap;-><init>()V
+@0005 sput-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0007 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0009 const/16                v1,#331
+@000b invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@000e move-result-object      v1
+@000f const-string            v2, "\u041a\u0430\u0441\u0442\u0435\u0442"
+@0011 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0014 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0016 const/16                v1,#333
+@0018 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@001b move-result-object      v1
+@001c const-string            v2, "\u041a\u043b\u044e\u0448\u043a\u0430 \u0434\u043b\u044f \u0433\u043e\u043b\u044c\u0444\u0430"
+@001e invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0021 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0023 const/16                v1,#334
+@0025 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0028 move-result-object      v1
+@0029 const-string            v2, "\u0414\u0443\u0431\u0438\u043d\u043a\u0430"
+@002b invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@002e sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0030 const/16                v1,#335
+@0032 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0035 move-result-object      v1
+@0036 const-string            v2, "\u041d\u043e\u0436"
+@0038 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@003b sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@003d const/16                v1,#336
+@003f invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0042 move-result-object      v1
+@0043 const-string            v2, "\u0411\u0438\u0442\u0430"
+@0045 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0048 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@004a const/16                v1,#337
+@004c invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@004f move-result-object      v1
+@0050 const-string            v2, "\u041b\u043e\u043f\u0430\u0442\u0430"
+@0052 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0055 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0057 const/16                v1,#338
+@0059 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@005c move-result-object      v1
+@005d const-string            v2, "\u041a\u0438\u0439"
+@005f invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0062 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0064 const/16                v1,#339
+@0066 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0069 move-result-object      v1
+@006a const-string            v2, "\u041a\u0430\u0442\u0430\u043d\u0430"
+@006c invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@006f sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0071 const/16                v1,#341
+@0073 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0076 move-result-object      v1
+@0077 const-string            v2, "\u0411\u0435\u043d\u0437\u043e\u043f\u0438\u043b\u0430"
+@0079 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@007c sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@007e const/16                v1,#321
+@0080 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0083 move-result-object      v1
+@0084 const-string            v2, "\u0424\u0438\u043e\u043b\u0435\u0442\u043e\u0432\u044b\u0439 \u0434\u0438\u043b\u0434\u043e"
+@0086 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0089 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@008b const/16                v1,#322
+@008d invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0090 move-result-object      v1
+@0091 const-string            v2, "\u0414\u0438\u043b\u0434\u043e"
+@0093 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0096 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0098 const/16                v1,#323
+@009a invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@009d move-result-object      v1
+@009e const-string            v2, "\u0412\u0438\u0431\u0440\u0430\u0442\u043e\u0440"
+@00a0 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@00a3 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@00a5 const/16                v1,#324
+@00a7 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@00aa move-result-object      v1
+@00ab const-string            v2, "\u0421\u0435\u0440\u0435\u0431\u0440\u044f\u043d\u044b\u0439 \u0432\u0438\u0431\u0440\u0430\u0442\u043e\u0440"
+@00ad invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@00b0 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@00b2 const/16                v1,#325
+@00b4 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@00b7 move-result-object      v1
+@00b8 const-string            v2, "\u0426\u0432\u0435\u0442\u044b"
+@00ba invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@00bd sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@00bf const/16                v1,#326
+@00c1 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@00c4 move-result-object      v1
+@00c5 const-string            v2, "\u0422\u043e\u043f\u043e\u0440"
+@00c7 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@00ca sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@00cc const/16                v1,#342
+@00ce invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@00d1 move-result-object      v1
+@00d2 const-string            v2, "\u0413\u0440\u0430\u043d\u0430\u0442\u0430"
+@00d4 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@00d7 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@00d9 const/16                v1,#343
+@00db invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@00de move-result-object      v1
+@00df const-string            v2, "\u0414\u044b\u043c\u043e\u0432\u0430\u044f \u0433\u0440\u0430\u043d\u0430\u0442\u0430"
+@00e1 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@00e4 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@00e6 const/16                v1,#344
+@00e8 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@00eb move-result-object      v1
+@00ec const-string            v2, "\u041a\u043e\u043a\u0442\u0435\u0439\u043b\u044c \u043c\u043e\u043b\u043e\u0442\u043e\u0432\u0430"
+@00ee invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@00f1 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@00f3 const/16                v1,#346
+@00f5 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@00f8 move-result-object      v1
+@00f9 const-string            v2, "\u041f\u0438\u0441\u0442\u043e\u043b\u0435\u0442"
+@00fb invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@00fe sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0100 const/16                v1,#347
+@0102 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0105 move-result-object      v1
+@0106 const-string            v2, "\u041f\u0438\u0441\u0442\u043e\u043b\u0435\u0442 \u0441 \u0433\u043b\u0443\u0448\u0438\u0442\u0435\u043b\u0435\u043c"
+@0108 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@010b sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@010d const/16                v1,#348
+@010f invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0112 move-result-object      v1
+@0113 const-string            v2, "\u041f\u0443\u0441\u0442\u044b\u043d\u043d\u044b\u0439 \u043e\u0440\u0451\u043b"
+@0115 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0118 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@011a const/16                v1,#349
+@011c invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@011f move-result-object      v1
+@0120 const-string            v2, "\u0414\u0440\u043e\u0431\u043e\u0432\u0438\u043a"
+@0122 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0125 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0127 const/16                v1,#350
+@0129 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@012c move-result-object      v1
+@012d const-string            v2, "\u041e\u0431\u0440\u0435\u0437"
+@012f invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0132 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0134 const/16                v1,#351
+@0136 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0139 move-result-object      v1
+@013a const-string            v2, "\u0422\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0434\u0440\u043e\u0431\u043e\u0432\u0438\u043a"
+@013c invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@013f sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0141 const/16                v1,#352
+@0143 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0146 move-result-object      v1
+@0147 const-string            v2, "Micro-Uzi"
+@0149 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@014c sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@014e const/16                v1,#353
+@0150 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0153 move-result-object      v1
+@0154 const-string            v2, "MP5"
+@0156 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0159 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@015b const/16                v1,#355
+@015d invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0160 move-result-object      v1
+@0161 const-string            v2, "AK-47"
+@0163 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0166 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0168 const/16                v1,#356
+@016a invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@016d move-result-object      v1
+@016e const-string            v2, "M4"
+@0170 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0173 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0175 const/16                v1,#372
+@0177 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@017a move-result-object      v1
+@017b const-string            v2, "TEC-9"
+@017d invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0180 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0182 const/16                v1,#357
+@0184 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0187 move-result-object      v1
+@0188 const-string            v2, "\u0412\u0438\u043d\u0442\u043e\u0432\u043a\u0430"
+@018a invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@018d sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@018f const/16                v1,#358
+@0191 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0194 move-result-object      v1
+@0195 const-string            v2, "\u0421\u043d\u0430\u0439\u043f\u0435\u0440\u0441\u043a\u0430\u044f \u0432\u0438\u043d\u0442\u043e\u0432\u043a\u0430"
+@0197 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@019a sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@019c const/16                v1,#359
+@019e invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@01a1 move-result-object      v1
+@01a2 const-string            v2, "\u0420\u041f\u0413"
+@01a4 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@01a7 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@01a9 const/16                v1,#360
+@01ab invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@01ae move-result-object      v1
+@01af const-string            v2, "\u0421\u0430\u043c\u043e\u043d\u0430\u0432\u043e\u0434\u044f\u0449\u0430\u044f\u0441\u044f \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0430"
+@01b1 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@01b4 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@01b6 const/16                v1,#361
+@01b8 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@01bb move-result-object      v1
+@01bc const-string            v2, "\u041e\u0433\u043d\u0435\u043c\u0435\u0442"
+@01be invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@01c1 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@01c3 const/16                v1,#362
+@01c5 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@01c8 move-result-object      v1
+@01c9 const-string            v2, "\u041c\u0438\u043d\u0438\u0433\u0430\u043d"
+@01cb invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@01ce sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@01d0 const/16                v1,#363
+@01d2 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@01d5 move-result-object      v1
+@01d6 const-string            v2, "C4"
+@01d8 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@01db sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@01dd const/16                v1,#364
+@01df invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@01e2 move-result-object      v1
+@01e3 const-string            v2, "\u041a\u043d\u043e\u043f\u043a\u0430 \u0434\u0435\u0442\u043e\u043d\u0430\u0442\u043e\u0440\u0430"
+@01e5 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@01e8 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@01ea const/16                v1,#365
+@01ec invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@01ef move-result-object      v1
+@01f0 const-string            v2, "\u0411\u0430\u043b\u043b\u043e\u043d\u0447\u0438\u043a"
+@01f2 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@01f5 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@01f7 const/16                v1,#366
+@01f9 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@01fc move-result-object      v1
+@01fd const-string            v2, "\u041e\u0433\u043d\u0435\u0442\u0443\u0448\u0438\u0442\u0435\u043b\u044c"
+@01ff invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0202 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0204 const/16                v1,#367
+@0206 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0209 move-result-object      v1
+@020a const-string            v2, "\u0424\u043e\u0442\u043e\u0430\u043f\u043f\u0430\u0440\u0430\u0442"
+@020c invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@020f sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@0211 const/16                v1,#368
+@0213 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0216 move-result-object      v1
+@0217 const-string            v2, "\u041e\u0447\u043a\u0438 \u043d\u043e\u0447\u043d\u043e\u0433\u043e \u0432\u0438\u0434\u0435\u043d\u0438\u044f"
+@0219 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@021c sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@021e const/16                v1,#369
+@0220 invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0223 move-result-object      v1
+@0224 const-string            v2, "\u041e\u0447\u043a\u0438 \u0441 \u0442\u0435\u043f\u043b\u043e\u0432\u0438\u0437\u043e\u0440\u043e\u043c"
+@0226 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0229 sget-object             v0, Lcom/russiarp/inventory/WeaponModels;->IDS:Ljava/util/HashMap;
+@022b const/16                v1,#371
+@022d invoke-static           {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0230 move-result-object      v1
+@0231 const-string            v2, "\u041f\u0430\u0440\u0430\u0448\u044e\u0442"
+@0233 invoke-virtual          {v0,v2,v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+@0236 return-void             000e
+
+METHOD Lcom/russiarp/inventory/WeaponModels;-><init>()V SHA=8d8cbbcf9ca768d530b2bfd6295e9249fdc588e15c7b5b39a3259fad45b6b963
+@0000 invoke-direct           {v0}, Ljava/lang/Object;-><init>()V
+@0003 return-void             000e
+
+CLASS Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda2; DEX=classes8.dex SUPER=Ljava/lang/Object;
+FIELD Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda2;->f$0:Lcom/russiarp/inventory/BagWindow; ACCESS=4113
+
+METHOD Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda2;-><init>(Lcom/russiarp/inventory/BagWindow;)V SHA=df143b891bff89f98e87efd75f4417cb55561c3a3eb9bb9da2a68308b1d08ce0
+@0000 invoke-direct           {v0}, Ljava/lang/Object;-><init>()V
+@0003 iput-object             v1,v0, Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda2;->f$0:Lcom/russiarp/inventory/BagWindow;
+@0005 return-void             000e
+
+METHOD Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda2;->ready(Ljava/lang/String;Ljava/lang/String;)V SHA=222ecf666ecdbe54f16adf2a350a44fa400bd76e19a726ea1fb210efec2d02a5
+@0000 iget-object             v0,v1, Lcom/russiarp/inventory/BagWindow$$ExternalSyntheticLambda2;->f$0:Lcom/russiarp/inventory/BagWindow;
+@0002 invoke-virtual          {v0,v2,v3}, Lcom/russiarp/inventory/BagWindow;->lambda$present$2$com-russiarp-inventory-BagWindow(Ljava/lang/String;Ljava/lang/String;)V
+@0005 return-void             000e
+
+METHOD Lcom/nvidia/devtech/AudioHelper;->LoadSound(Ljava/lang/String;I)I SHA=5e65f421b75b96a527511ca50667861a6383dd80fa147ad0913c048e5c1f0aee
+@0000 new-instance            v0, Ljava/lang/StringBuilder;
+@0002 const-string            v1, "Load sound "
+@0004 invoke-direct           {v0,v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+@0007 invoke-virtual          {v0,v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@000a invoke-virtual          {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+@000d move-result-object      v0
+@000e const-string            v1, "AudioHelper"
+@0010 invoke-static           {v1,v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+@0013 new-instance            v0, Ljava/lang/StringBuilder;
+@0015 invoke-direct           {v0}, Ljava/lang/StringBuilder;-><init>()V
+@0018 sget-object             v2, Lcom/nvidia/devtech/AudioHelper;->ResourceLocation:Ljava/lang/String;
+@001a invoke-virtual          {v0,v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@001d invoke-virtual          {v0,v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@0020 invoke-virtual          {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+@0023 move-result-object      v0
+@0024 iget-object             v2,v4, Lcom/nvidia/devtech/AudioHelper;->context:Landroid/content/Context;
+@0026 invoke-virtual          {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+@0029 move-result-object      v2
+@002a const/4                 v3,#0
+@002b invoke-virtual          {v2,v0,v3,v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+@002e move-result             v0
+@002f if-nez                  v0 -> @0044
+@0031 new-instance            v6, Ljava/lang/StringBuilder;
+@0033 const-string            v0, "unidentified resource id for "
+@0035 invoke-direct           {v6,v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+@0038 invoke-virtual          {v6,v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@003b invoke-virtual          {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+@003e move-result-object      v5
+@003f invoke-static           {v1,v5}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+@0042 const/4                 v5,#0
+@0043 return                  v5
+@0044 iget-object             v5,v4, Lcom/nvidia/devtech/AudioHelper;->Sounds:Landroid/media/SoundPool;
+@0046 iget-object             v1,v4, Lcom/nvidia/devtech/AudioHelper;->context:Landroid/content/Context;
+@0048 invoke-virtual          {v5,v1,v0,v6}, Landroid/media/SoundPool;->load(Landroid/content/Context;II)I
+@004b move-result             v5
+@004c return                  v5
+
+METHOD Lcom/nvidia/devtech/AudioHelper;->MusicSetDataSource(Ljava/lang/String;)V SHA=419aa6815c98afb2291ea86c3896df7c31177bd168c02e55ea9d66d6de0604de
+@0000 const-string            v0, "failed to create music player"
+@0002 const-string            v1, "unidentified resource id for "
+@0004 new-instance            v2, Ljava/lang/StringBuilder;
+@0006 invoke-direct           {v2}, Ljava/lang/StringBuilder;-><init>()V
+@0009 sget-object             v3, Lcom/nvidia/devtech/AudioHelper;->ResourceLocation:Ljava/lang/String;
+@000b invoke-virtual          {v2,v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@000e invoke-virtual          {v2,v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@0011 invoke-virtual          {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+@0014 move-result-object      v2
+@0015 iget-object             v3,v5, Lcom/nvidia/devtech/AudioHelper;->context:Landroid/content/Context;
+@0017 invoke-virtual          {v3}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+@001a move-result-object      v3
+@001b const/4                 v4,#0
+@001c invoke-virtual          {v3,v2,v4,v4}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+@001f move-result             v2
+@0020 const-string            v3, "AudioHelper"
+@0022 if-nez                  v2 -> @0034
+@0024 new-instance            v0, Ljava/lang/StringBuilder;
+@0026 invoke-direct           {v0,v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+@0029 invoke-virtual          {v0,v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@002c invoke-virtual          {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+@002f move-result-object      v6
+@0030 invoke-static           {v3,v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+@0033 return-void             000e
+@0034 iget-object             v1,v5, Lcom/nvidia/devtech/AudioHelper;->context:Landroid/content/Context;
+@0036 invoke-static           {v1,v2}, Landroid/media/MediaPlayer;->create(Landroid/content/Context;I)Landroid/media/MediaPlayer;
+@0039 move-result-object      v1
+@003a iput-object             v1,v5, Lcom/nvidia/devtech/AudioHelper;->MusicPlayer:Landroid/media/MediaPlayer;
+@003c if-nez                  v1 -> @004e
+@003e new-instance            v1, Ljava/lang/StringBuilder;
+@0040 invoke-direct           {v1,v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+@0043 invoke-virtual          {v1,v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@0046 invoke-virtual          {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+@0049 move-result-object      v6
+@004a invoke-static           {v3,v6}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+@004d return-void             000e
+@004e invoke-virtual          {v1}, Landroid/media/MediaPlayer;->start()V
+@0051 return-void             000e
+@0052 move-exception          v6
+@0053 invoke-virtual          {v6}, Ljava/lang/IllegalStateException;->printStackTrace()V
+@0056 goto                    @005b
+@0057 move-exception          v6
+@0058 invoke-virtual          {v6}, Ljava/lang/IllegalArgumentException;->printStackTrace()V
+@005b return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/BrHud;->updateAmmo$lambda$5(IILcom/wn/blackrussia/game/ui/BrHud;I)V SHA=dacef71e40ee31b107ae2cade2cca333220a15baa2785b9222df5323d05de2eb
+@0000 const-string            v0, "this$0"
+@0002 invoke-static           {v5,v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+@0005 if-lez                  v3 -> @0037
+@0007 if-lez                  v4 -> @0037
+@0009 invoke-virtual          {v5}, Lcom/wn/blackrussia/game/ui/BrHud;->getBinding()Landroidx/viewbinding/ViewBinding;
+@000c move-result-object      v0
+@000d check-cast              v0, Lcom/wn/blackrussia/databinding/BrHudBinding;
+@000f iget-object             v0,v0, Lcom/wn/blackrussia/databinding/BrHudBinding;->brHudAmmo:Landroid/widget/TextView;
+@0011 invoke-static           {v4}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+@0014 move-result-object      v1
+@0015 check-cast              v1, Ljava/lang/CharSequence;
+@0017 invoke-virtual          {v0,v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+@001a invoke-virtual          {v5}, Lcom/wn/blackrussia/game/ui/BrHud;->getBinding()Landroidx/viewbinding/ViewBinding;
+@001d move-result-object      v0
+@001e check-cast              v0, Lcom/wn/blackrussia/databinding/BrHudBinding;
+@0020 iget-object             v0,v0, Lcom/wn/blackrussia/databinding/BrHudBinding;->brHudAmmoIn:Landroid/widget/TextView;
+@0022 new-instance            v1, Ljava/lang/StringBuilder;
+@0024 const-string            v2, "/"
+@0026 invoke-direct           {v1,v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+@0029 op0xb1                  43b1
+@002a invoke-virtual          {v1,v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+@002d invoke-virtual          {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+@0030 move-result-object      v3
+@0031 check-cast              v3, Ljava/lang/CharSequence;
+@0033 invoke-virtual          {v0,v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+@0036 goto                    @0054
+@0037 invoke-virtual          {v5}, Lcom/wn/blackrussia/game/ui/BrHud;->getBinding()Landroidx/viewbinding/ViewBinding;
+@003a move-result-object      v3
+@003b check-cast              v3, Lcom/wn/blackrussia/databinding/BrHudBinding;
+@003d iget-object             v3,v3, Lcom/wn/blackrussia/databinding/BrHudBinding;->brHudAmmo:Landroid/widget/TextView;
+@003f const-string            v4, " "
+@0041 move-object             v0,v4
+@0042 check-cast              v0, Ljava/lang/CharSequence;
+@0044 invoke-virtual          {v3,v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+@0047 invoke-virtual          {v5}, Lcom/wn/blackrussia/game/ui/BrHud;->getBinding()Landroidx/viewbinding/ViewBinding;
+@004a move-result-object      v3
+@004b check-cast              v3, Lcom/wn/blackrussia/databinding/BrHudBinding;
+@004d iget-object             v3,v3, Lcom/wn/blackrussia/databinding/BrHudBinding;->brHudAmmoIn:Landroid/widget/TextView;
+@004f check-cast              v4, Ljava/lang/CharSequence;
+@0051 invoke-virtual          {v3,v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+@0054 if-ltz                  v6 -> @009f
+@0056 invoke-static           {}, Lcom/wn/blackrussia/game/Multiplayer;->getInstance()Lcom/wn/blackrussia/game/Multiplayer;
+@0059 move-result-object      v3
+@005a invoke-virtual          {v3}, Lcom/wn/blackrussia/game/Multiplayer;->getResources()Landroid/content/res/Resources;
+@005d move-result-object      v3
+@005e sget-object             v4, Lkotlin/jvm/internal/StringCompanionObject;->INSTANCE:Lkotlin/jvm/internal/StringCompanionObject;
+@0060 invoke-static           {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@0063 move-result-object      v4
+@0064 op0x24                  1024 21ce 0004
+@0067 move-result-object      v4
+@0068 const/4                 v6,#1
+@0069 invoke-static           {v4,v6}, Ljava/util/Arrays;->copyOf([Ljava/lang/Object;I)[Ljava/lang/Object;
+@006c move-result-object      v4
+@006d const-string            v6, "weapon_%d"
+@006f invoke-static           {v6,v4}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+@0072 move-result-object      v4
+@0073 const-string            v6, "format(...)"
+@0075 invoke-static           {v4,v6}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+@0078 invoke-static           {}, Lcom/wn/blackrussia/game/Multiplayer;->getInstance()Lcom/wn/blackrussia/game/Multiplayer;
+@007b move-result-object      v6
+@007c invoke-virtual          {v6}, Lcom/wn/blackrussia/game/Multiplayer;->getPackageName()Ljava/lang/String;
+@007f move-result-object      v6
+@0080 const-string            v0, "drawable"
+@0082 invoke-virtual          {v3,v4,v0,v6}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+@0085 move-result             v3
+@0086 if-eqz                  v3 -> @009f
+@0088 invoke-static           {}, Lcom/wn/blackrussia/game/Multiplayer;->getInstance()Lcom/wn/blackrussia/game/Multiplayer;
+@008b move-result-object      v4
+@008c check-cast              v4, Landroid/content/Context;
+@008e invoke-static           {v4,v3}, Landroidx/core/content/ContextCompat;->getDrawable(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
+@0091 move-result-object      v3
+@0092 if-eqz                  v3 -> @009f
+@0094 invoke-virtual          {v5}, Lcom/wn/blackrussia/game/ui/BrHud;->getBinding()Landroidx/viewbinding/ViewBinding;
+@0097 move-result-object      v4
+@0098 check-cast              v4, Lcom/wn/blackrussia/databinding/BrHudBinding;
+@009a iget-object             v4,v4, Lcom/wn/blackrussia/databinding/BrHudBinding;->brHudFist:Landroid/widget/ImageView;
+@009c invoke-virtual          {v4,v3}, Landroid/widget/ImageView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+@009f return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/donate/DonateTileAdapter;->drawableFor(Ljava/lang/String;)I SHA=3b7de0f329444d96709f7c12c032f6daef8400189bf782a50ce123161bf83328
+@0000 move-object             v0,v4
+@0001 check-cast              v0, Ljava/lang/CharSequence;
+@0003 invoke-interface        {v0}, Ljava/lang/CharSequence;->length()I
+@0006 move-result             v0
+@0007 if-nez                  v0 -> @000c
+@0009 sget                    v4, Lcom/wn/blackrussia/R$drawable;->back2:I
+@000b return                  v4
+@000c invoke-static           {}, Lcom/wn/blackrussia/game/Multiplayer;->getInstance()Lcom/wn/blackrussia/game/Multiplayer;
+@000f move-result-object      v0
+@0010 invoke-virtual          {v0}, Lcom/wn/blackrussia/game/Multiplayer;->getResources()Landroid/content/res/Resources;
+@0013 move-result-object      v1
+@0014 const-string            v2, "drawable"
+@0016 invoke-virtual          {v0}, Lcom/wn/blackrussia/game/Multiplayer;->getPackageName()Ljava/lang/String;
+@0019 move-result-object      v0
+@001a invoke-virtual          {v1,v4,v2,v0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+@001d move-result             v4
+@001e if-eqz                  v4 -> @0021
+@0020 return                  v4
+@0021 sget                    v4, Lcom/wn/blackrussia/R$drawable;->back2:I
+@0023 return                  v4
+
+METHOD Lcom/wn/blackrussia/game/ui/donate/UILayoutDonatePreviewPack;->bind(Lcom/wn/blackrussia/game/ui/donate/DonateItem;)V SHA=8650057da20fd62231e3022ffcca3124f8230d2de19ed62f19b23a4de634a9ba
+@0000 iput-object             v9,v8, Lcom/wn/blackrussia/game/ui/donate/UILayoutDonatePreviewPack;->item:Lcom/wn/blackrussia/game/ui/donate/DonateItem;
+@0002 iget-object             v0,v8, Lcom/wn/blackrussia/game/ui/donate/UILayoutDonatePreviewPack;->root:Landroid/view/View;
+@0004 if-eqz                  v0 -> @015a
+@0006 if-nez                  v9 -> @000a
+@0008 goto/16                 @015a
+@000a invoke-virtual          {v9}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getSalePercent()I
+@000d move-result             v0
+@000e const-string            v1, "buyButton"
+@0010 const-string            v2, " BC"
+@0012 const-string            v3, "strokedPrice"
+@0014 const/4                 v4,#0
+@0015 if-eqz                  v0 -> @0089
+@0017 iget-object             v0,v8, Lcom/wn/blackrussia/game/ui/donate/UILayoutDonatePreviewPack;->strokedPrice:Landroid/widget/TextView;
+@0019 if-nez                  v0 -> @001f
+@001b invoke-static           {v3}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+@001e move-object             v0,v4
+@001f const/4                 v5,#0
+@0020 invoke-virtual          {v0,v5}, Landroid/widget/TextView;->setVisibility(I)V
+@0023 iget-object             v0,v8, Lcom/wn/blackrussia/game/ui/donate/UILayoutDonatePreviewPack;->strokedPrice:Landroid/widget/TextView;
+@0025 if-nez                  v0 -> @002b
+@0027 invoke-static           {v3}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+@002a move-object             v0,v4
+@002b new-instance            v5, Ljava/lang/StringBuilder;
+@002d invoke-direct           {v5}, Ljava/lang/StringBuilder;-><init>()V
+@0030 sget-object             v6, Lcom/wn/blackrussia/game/ui/donate/BrDonate;->Companion:Lcom/wn/blackrussia/game/ui/donate/BrDonate$Companion;
+@0032 invoke-virtual          {v9}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getBasePrice()I
+@0035 move-result             v7
+@0036 invoke-virtual          {v6,v7}, Lcom/wn/blackrussia/game/ui/donate/BrDonate$Companion;->formatPrice(I)Ljava/lang/String;
+@0039 move-result-object      v6
+@003a invoke-virtual          {v5,v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@003d invoke-virtual          {v5,v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@0040 invoke-virtual          {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+@0043 move-result-object      v5
+@0044 check-cast              v5, Ljava/lang/CharSequence;
+@0046 invoke-virtual          {v0,v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+@0049 iget-object             v0,v8, Lcom/wn/blackrussia/game/ui/donate/UILayoutDonatePreviewPack;->strokedPrice:Landroid/widget/TextView;
+@004b if-nez                  v0 -> @0051
+@004d invoke-static           {v3}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+@0050 move-object             v0,v4
+@0051 iget-object             v5,v8, Lcom/wn/blackrussia/game/ui/donate/UILayoutDonatePreviewPack;->strokedPrice:Landroid/widget/TextView;
+@0053 if-nez                  v5 -> @0059
+@0055 invoke-static           {v3}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+@0058 move-object             v5,v4
+@0059 invoke-virtual          {v5}, Landroid/widget/TextView;->getPaintFlags()I
+@005c move-result             v3
+@005d op0xde                  03de 1003
+@005f invoke-virtual          {v0,v3}, Landroid/widget/TextView;->setPaintFlags(I)V
+@0062 iget-object             v0,v8, Lcom/wn/blackrussia/game/ui/donate/UILayoutDonatePreviewPack;->buyButton:Landroid/widget/Button;
+@0064 if-nez                  v0 -> @006a
+@0066 invoke-static           {v1}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+@0069 move-object             v0,v4
+@006a new-instance            v1, Ljava/lang/StringBuilder;
+@006c invoke-direct           {v1}, Ljava/lang/StringBuilder;-><init>()V
+@006f sget-object             v3, Lcom/wn/blackrussia/game/ui/donate/BrDonate;->Companion:Lcom/wn/blackrussia/game/ui/donate/BrDonate$Companion;
+@0071 invoke-virtual          {v9}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getPrice()I
+@0074 move-result             v5
+@0075 invoke-virtual          {v3,v5}, Lcom/wn/blackrussia/game/ui/donate/BrDonate$Companion;->formatPrice(I)Ljava/lang/String;
+@0078 move-result-object      v3
+@0079 invoke-virtual          {v1,v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@007c invoke-virtual          {v1,v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@007f invoke-virtual          {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+@0082 move-result-object      v1
+@0083 check-cast              v1, Ljava/lang/CharSequence;
+@0085 invoke-virtual          {v0,v1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+@0088 goto                    @00bc
+@0089 iget-object             v0,v8, Lcom/wn/blackrussia/game/ui/donate/UILayoutDonatePreviewPack;->strokedPrice:Landroid/widget/TextView;
+@008b if-nez                  v0 -> @0091
+@008d invoke-static           {v3}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+@0090 move-object             v0,v4
+@0091 const/16                v3,#8
+@0093 invoke-virtual          {v0,v3}, Landroid/widget/TextView;->setVisibility(I)V
+@0096 iget-object             v0,v8, Lcom/wn/blackrussia/game/ui/donate/UILayoutDonatePreviewPack;->buyButton:Landroid/widget/Button;
+@0098 if-nez                  v0 -> @009e
+@009a invoke-static           {v1}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+@009d move-object             v0,v4
+@009e new-instance            v1, Ljava/lang/StringBuilder;
+@00a0 invoke-direct           {v1}, Ljava/lang/StringBuilder;-><init>()V
+@00a3 sget-object             v3, Lcom/wn/blackrussia/game/ui/donate/BrDonate;->Companion:Lcom/wn/blackrussia/game/ui/donate/BrDonate$Companion;
+@00a5 invoke-virtual          {v9}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getBasePrice()I
+@00a8 move-result             v5
+@00a9 invoke-virtual          {v3,v5}, Lcom/wn/blackrussia/game/ui/donate/BrDonate$Companion;->formatPrice(I)Ljava/lang/String;
+@00ac move-result-object      v3
+@00ad invoke-virtual          {v1,v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@00b0 invoke-virtual          {v1,v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@00b3 invoke-virtual          {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+@00b6 move-result-object      v1
+@00b7 check-cast              v1, Ljava/lang/CharSequence;
+@00b9 invoke-virtual          {v0,v1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+@00bc invoke-virtual          {v9}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getType()I
+@00bf move-result             v0
+@00c0 const/4                 v1,#3
+@00c1 const-string            v2, "header"
+@00c3 if-ne                   v0,v1 -> @00ed
+@00c5 iget-object             v0,v8, Lcom/wn/blackrussia/game/ui/donate/UILayoutDonatePreviewPack;->header:Landroid/widget/TextView;
+@00c7 if-nez                  v0 -> @00cd
+@00c9 invoke-static           {v2}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+@00cc move-object             v0,v4
+@00cd new-instance            v1, Ljava/lang/StringBuilder;
+@00cf const-string            v3, "<font color='#FFFFFF'>\u041d\u0430\u0431\u043e\u0440</font> <font color='#E2310C'>"
+@00d1 invoke-direct           {v1,v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+@00d4 invoke-virtual          {v9}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getHeader()Ljava/lang/String;
+@00d7 move-result-object      v3
+@00d8 invoke-virtual          {v1,v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@00db const-string            v3, "</font>"
+@00dd invoke-virtual          {v1,v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+@00e0 invoke-virtual          {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+@00e3 move-result-object      v1
+@00e4 invoke-static           {v1}, Landroid/text/Html;->fromHtml(Ljava/lang/String;)Landroid/text/Spanned;
+@00e7 move-result-object      v1
+@00e8 check-cast              v1, Ljava/lang/CharSequence;
+@00ea invoke-virtual          {v0,v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+@00ed invoke-virtual          {v9}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getType()I
+@00f0 move-result             v0
+@00f1 const/16                v1,#9
+@00f3 if-ne                   v0,v1 -> @0116
+@00f5 invoke-virtual          {v9}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getDescription()Ljava/lang/String;
+@00f8 move-result-object      v0
+@00f9 check-cast              v0, Ljava/lang/CharSequence;
+@00fb invoke-interface        {v0}, Ljava/lang/CharSequence;->length()I
+@00fe move-result             v0
+@00ff if-lez                  v0 -> @0116
+@0101 iget-object             v0,v8, Lcom/wn/blackrussia/game/ui/donate/UILayoutDonatePreviewPack;->header:Landroid/widget/TextView;
+@0103 if-nez                  v0 -> @0109
+@0105 invoke-static           {v2}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+@0108 move-object             v0,v4
+@0109 invoke-virtual          {v9}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getDescription()Ljava/lang/String;
+@010c move-result-object      v1
+@010d invoke-static           {v1}, Lcom/wn/blackrussia/game/ui/util/KUtils;->transfromColors(Ljava/lang/String;)Landroid/text/Spanned;
+@0110 move-result-object      v1
+@0111 check-cast              v1, Ljava/lang/CharSequence;
+@0113 invoke-virtual          {v0,v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+@0116 invoke-static           {}, Lcom/wn/blackrussia/game/Multiplayer;->getInstance()Lcom/wn/blackrussia/game/Multiplayer;
+@0119 move-result-object      v0
+@011a invoke-virtual          {v0}, Lcom/wn/blackrussia/game/Multiplayer;->getResources()Landroid/content/res/Resources;
+@011d move-result-object      v1
+@011e invoke-virtual          {v9}, Lcom/wn/blackrussia/game/ui/donate/DonateItem;->getImageId()Ljava/lang/String;
+@0121 move-result-object      v2
+@0122 const-string            v3, "drawable"
+@0124 invoke-virtual          {v0}, Lcom/wn/blackrussia/game/Multiplayer;->getPackageName()Ljava/lang/String;
+@0127 move-result-object      v0
+@0128 invoke-virtual          {v1,v2,v3,v0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+@012b move-result             v0
+@012c iget-object             v1,v8, Lcom/wn/blackrussia/game/ui/donate/UILayoutDonatePreviewPack;->image:Landroid/widget/ImageView;
+@012e if-nez                  v1 -> @0136
+@0130 const-string            v1, "image"
+@0132 invoke-static           {v1}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+@0135 move-object             v1,v4
+@0136 if-eqz                  v0 -> @0139
+@0138 goto                    @013b
+@0139 sget                    v0, Lcom/wn/blackrussia/R$drawable;->back2:I
+@013b invoke-virtual          {v1,v0}, Landroid/widget/ImageView;->setImageResource(I)V
+@013e sget-object             v0, Lcom/wn/blackrussia/game/ui/donate/DonateCatalog;->INSTANCE:Lcom/wn/blackrussia/game/ui/donate/DonateCatalog;
+@0140 invoke-virtual          {v0,v9}, Lcom/wn/blackrussia/game/ui/donate/DonateCatalog;->contentsOf(Lcom/wn/blackrussia/game/ui/donate/DonateItem;)Ljava/util/List;
+@0143 move-result-object      v9
+@0144 iput-object             v9,v8, Lcom/wn/blackrussia/game/ui/donate/UILayoutDonatePreviewPack;->contents:Ljava/util/List;
+@0146 iget-object             v9,v8, Lcom/wn/blackrussia/game/ui/donate/UILayoutDonatePreviewPack;->list:Landroidx/recyclerview/widget/RecyclerView;
+@0148 if-nez                  v9 -> @0150
+@014a const-string            v9, "list"
+@014c invoke-static           {v9}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+@014f goto                    @0151
+@0150 move-object             v4,v9
+@0151 invoke-virtual          {v4}, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/RecyclerView$Adapter;
+@0154 move-result-object      v9
+@0155 if-eqz                  v9 -> @015a
+@0157 invoke-virtual          {v9}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyDataSetChanged()V
+@015a return-void             000e
+
+METHOD Lcom/wn/blackrussia/game/ui/tuning/BrTuning;->drawableByName(Ljava/lang/String;)Landroid/graphics/drawable/Drawable; SHA=70b1d43bd34f2e08b9408ffe53c712248bb8ae842d19429848c3d08775f45198
+@0000 const-string            v0, "name"
+@0002 invoke-static           {v5,v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+@0005 invoke-static           {}, Lcom/wn/blackrussia/game/Multiplayer;->getInstance()Lcom/wn/blackrussia/game/Multiplayer;
+@0008 move-result-object      v0
+@0009 invoke-virtual          {v0}, Lcom/wn/blackrussia/game/Multiplayer;->getResources()Landroid/content/res/Resources;
+@000c move-result-object      v1
+@000d const-string            v2, "drawable"
+@000f invoke-virtual          {v0}, Lcom/wn/blackrussia/game/Multiplayer;->getPackageName()Ljava/lang/String;
+@0012 move-result-object      v3
+@0013 invoke-virtual          {v1,v5,v2,v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+@0016 move-result             v5
+@0017 const/4                 v1,#0
+@0018 if-nez                  v5 -> @0025
+@001a invoke-virtual          {v0}, Lcom/wn/blackrussia/game/Multiplayer;->getResources()Landroid/content/res/Resources;
+@001d move-result-object      v5
+@001e sget                    v0, Lcom/wn/blackrussia/R$drawable;->tuning_back:I
+@0020 invoke-static           {v5,v0,v1}, Landroidx/core/content/res/ResourcesCompat;->getDrawable(Landroid/content/res/Resources;ILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;
+@0023 move-result-object      v5
+@0024 return-object           v5
+@0025 invoke-virtual          {v0}, Lcom/wn/blackrussia/game/Multiplayer;->getResources()Landroid/content/res/Resources;
+@0028 move-result-object      v0
+@0029 invoke-static           {v0,v5,v1}, Landroidx/core/content/res/ResourcesCompat;->getDrawable(Landroid/content/res/Resources;ILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;
+@002c move-result-object      v5
+@002d return-object           v5
