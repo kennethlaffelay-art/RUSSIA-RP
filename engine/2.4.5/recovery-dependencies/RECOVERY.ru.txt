@@ -1,0 +1,14 @@
+Используйте RECOVERY-245.txt в корне этапа.
+
+manifest.json хранит точные небольшие external-workspace зависимости. Файлы
+qa-history копируются только из закреплённых source/artifactBindings или явно
+проверенных текущих replay-пререквизитов. Большие productionAPK, SDK/NDK,
+Python-пакеты и частные ключи находятся вне этого набора.
+
+required-stage-files.json обязателен для владельца source-архива: все указанные
+текущие файлы, включая extensionless ELF и маленькие LABAPK, должны быть сохранены
+в архиве с теми же SHA. Этот сборщик не создаёт и не аутентифицирует AES-архив.
+
+restore_workspace.py запускается ТОЛЬКО после проверки и извлечения доверенного
+архива с RECOVERY-MANIFEST.json, с --destination в новую/пустую папку. Ни один
+existing workspace не объединяется, не удаляется и не перезаписывается.

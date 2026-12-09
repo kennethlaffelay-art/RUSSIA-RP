@@ -1,0 +1,143 @@
+{
+  "schema": "rrp-selector-phase2-drop-in-transfer-v1",
+  "createdUTC": "2026-12-09T04:04:34.761543+00:00",
+  "status": "source_transfer_ready_requires_new_integrated_build_and_wrapper_QA",
+  "runtimeEnabledByThisTransfer": false,
+  "old244ProductionSourcesModified": false,
+  "exactlyThreeRuntimeCPPFiles": [
+    {
+      "relativeRuntimePath": "lighting/matte-next/matte_transform.cpp",
+      "baseline244": {
+        "path": "work/engine-graphics-20261209/lighting/matte-next/matte_transform.cpp",
+        "bytes": 7220,
+        "sha256": "e5cf00e0379c3bf8eaccb7559417a8ec34cf50dcfcb02a1cf856c5c6236cc29c"
+      },
+      "testedPhase2": {
+        "path": "work/engine-graphics-20261209/research/selector-fastpath/phase2/lighting/matte-next/matte_transform.cpp",
+        "bytes": 7968,
+        "sha256": "74e10b75ff4d7a59edb800370be9978f49626f4bb3afcf4e773122d22b373230"
+      },
+      "dropIn": {
+        "path": "work/engine-graphics-20261209/research/selector-fastpath/drop-in/lighting/matte-next/matte_transform.cpp",
+        "bytes": 7968,
+        "sha256": "74e10b75ff4d7a59edb800370be9978f49626f4bb3afcf4e773122d22b373230"
+      },
+      "diff": {
+        "path": "work/engine-graphics-20261209/research/selector-fastpath/drop-in/matte_transform.diff",
+        "bytes": 1793,
+        "sha256": "a4db5d91bfba21041fb5046b189f3eb4969643702de0419c9199c8315cc6040a"
+      },
+      "publicFunction": "makeMatteLightingCandidate",
+      "directByteEqualityToTestedCPP": true,
+      "benchmarkNamespaceOrFunctionRenamingInDropIn": false
+    },
+    {
+      "relativeRuntimePath": "lighting/prelit-next/prelit_transform.cpp",
+      "baseline244": {
+        "path": "work/engine-graphics-20261209/lighting/prelit-next/prelit_transform.cpp",
+        "bytes": 7511,
+        "sha256": "04cca60fa6d5c82094e2ed99a211da6ce01f0531413bd6151b39aa38495ba995"
+      },
+      "testedPhase2": {
+        "path": "work/engine-graphics-20261209/research/selector-fastpath/phase2/lighting/prelit-next/prelit_transform.cpp",
+        "bytes": 8258,
+        "sha256": "0db628c26adfacdc1b5c010baf4a2d9e2804ab242307f903f0a2ad800b61284c"
+      },
+      "dropIn": {
+        "path": "work/engine-graphics-20261209/research/selector-fastpath/drop-in/lighting/prelit-next/prelit_transform.cpp",
+        "bytes": 8258,
+        "sha256": "0db628c26adfacdc1b5c010baf4a2d9e2804ab242307f903f0a2ad800b61284c"
+      },
+      "diff": {
+        "path": "work/engine-graphics-20261209/research/selector-fastpath/drop-in/prelit_transform.diff",
+        "bytes": 1791,
+        "sha256": "17f01ad93a392867ae9ebca60ff859c5cf95289553ac7b090cb6842c40a7cab9"
+      },
+      "publicFunction": "makePrelitMatteCandidate",
+      "directByteEqualityToTestedCPP": true,
+      "benchmarkNamespaceOrFunctionRenamingInDropIn": false
+    },
+    {
+      "relativeRuntimePath": "lighting/car-next/car_transform.cpp",
+      "baseline244": {
+        "path": "work/engine-graphics-20261209/lighting/car-next/car_transform.cpp",
+        "bytes": 10881,
+        "sha256": "0b3b3515be337adcb10bf7e0e3012bba93a9ff13c88c7b798bcebd0eb814753a"
+      },
+      "testedPhase2": {
+        "path": "work/engine-graphics-20261209/research/selector-fastpath/phase2/lighting/car-next/car_transform.cpp",
+        "bytes": 11619,
+        "sha256": "9cb81d35a8b33f4a22d79597c5f1d55dac3ca70b4d6cb9d96eb10c22bb5c6ebb"
+      },
+      "dropIn": {
+        "path": "work/engine-graphics-20261209/research/selector-fastpath/drop-in/lighting/car-next/car_transform.cpp",
+        "bytes": 11619,
+        "sha256": "9cb81d35a8b33f4a22d79597c5f1d55dac3ca70b4d6cb9d96eb10c22bb5c6ebb"
+      },
+      "diff": {
+        "path": "work/engine-graphics-20261209/research/selector-fastpath/drop-in/car_transform.diff",
+        "bytes": 1661,
+        "sha256": "4d2a7c3e875f502490ed5f86d0012e11a823e72e0dad8dcb1a7745d75bf623b8"
+      },
+      "publicFunction": "makeCarReflectionCandidate",
+      "directByteEqualityToTestedCPP": true,
+      "benchmarkNamespaceOrFunctionRenamingInDropIn": false
+    }
+  ],
+  "combinedDiff": {
+    "path": "work/engine-graphics-20261209/research/selector-fastpath/drop-in/three-selector-changes.diff",
+    "bytes": 5247,
+    "sha256": "662678f53a8e2ed4406d3be8adeea1dcf21dd249a48800b91f8edbb95fa6a216"
+  },
+  "proofBindings": {
+    "experimentHandoff": {
+      "path": "work/engine-graphics-20261209/research/selector-fastpath/selector-experiment-handoff.json",
+      "bytes": 15415,
+      "sha256": "435e1d0b54ea3d48ccfab12837e972e37df7412aeb5793e47728c2606b3eaeb3"
+    },
+    "exactPhase2FixtureBuild": {
+      "path": "work/engine-graphics-20261209/research/selector-fastpath/build-phase2-report.json",
+      "bytes": 10085,
+      "sha256": "7a3c172133ff20bf5d0774b084db07a1c612f85083bd46d30c25b135b6885d4a"
+    },
+    "actualAndroidCPUExecution": {
+      "path": "work/engine-graphics-20261209/research/selector-fastpath/result-6e1095b2/execution-receipt.json",
+      "bytes": 7208,
+      "sha256": "4ce4a93e895179a65237a7ccc9d5657aedd2a1fceeec61dcdda4d570931f5a1d"
+    },
+    "native244Build": {
+      "path": "work/engine-graphics-20261209/build/scene-build-report.json",
+      "bytes": 8632,
+      "sha256": "314740203267724b963c6175b49b685d4fed4a2ca1e7e2cc4311389f50d3a217"
+    }
+  },
+  "semanticTransfer": {
+    "oldNewComparedCases": 2377,
+    "conditions": 12539,
+    "realCapturedNativeRows": 216,
+    "rawNativeRowsHitFastPath": 216,
+    "whitespaceFallbackCases": 216,
+    "commentFallbackCases": 216,
+    "knownNecessaryCounts": [
+      60,
+      60,
+      24
+    ],
+    "shaderOutputAndRejectReasonByteExact": true,
+    "varyingBudgetAndRejectedCandidateImmutabilitySame": true,
+    "structuralEditsAndShaderMathUnchanged": true,
+    "onlyIncomingAllowlistValidationChanges": true,
+    "benchmarkWrapperRenaming": "Only test TUs macro-rename namespaces/public functions to co-link old/new copies. Their included CPP bytes are exactly these drop-in bytes."
+  },
+  "requiredNewChecks": [
+    "Root review of three diffs before any build.",
+    "Exact source-bound isolated245native build with only these3CPPchanges and separateJNI/wrapper/cold-state tests.",
+    "Explicit qualification transfer based on shader-byte equivalence; do not overwrite or silently rebind244eightseals."
+  ],
+  "performanceLimits": [
+    "Time is measured Androidx64 CPU selector preparation, not physical phone/FPS/Game performance.",
+    "Cold allocation byte totals are cumulative malloc requests, not peak or retained memory.",
+    "Warm allocation counts remained equal; measured median CPU ratio.8713 is driver-independent CPU experiment with scheduler/order uncertainty."
+  ],
+  "worldPointPrototypeActivated": false
+}

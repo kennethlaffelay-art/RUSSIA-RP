@@ -1,0 +1,62 @@
+name: Independently rebuild exact RUSSIA RP2.4.5 native libraries on Windows
+on:
+  push:
+    branches: [codex/engine-perf-20261209]
+    paths: [.github/workflows/verify-native-windows-245.yml, engine/2.4.5/cloud-native/verify_native_windows.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rrp-native245-cross-host-windows
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/codex/engine-perf-20261209'
+    runs-on: windows-2022
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Fetch and authenticate the exact official Windows NDK r27d
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP 'rrp-ndk245-windows'
+          New-Item -ItemType Directory -Path $stage | Out-Null
+          $archive = Join-Path $stage 'ndk.zip'
+          & curl.exe --fail --location --retry 2 --max-time 300 https://dl.google.com/android/repository/android-ndk-r27d-windows.zip --output $archive
+          if ($LASTEXITCODE -ne 0) { throw 'Official NDK download failed' }
+          if ((Get-Item -LiteralPath $archive).Length -ne 781506724) { throw 'NDK byte count differs' }
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA1).Hash.ToLowerInvariant() -ne '56607cbccd3642d4a1991f6bb3114a00f884f426') { throw 'NDK primary SHA1 differs' }
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne '82094f53e66a76b6a9ec4fc35a5076091a92de3b91d13c5d4a7cfdb226304c59') { throw 'NDK exact Windows SHA256 differs' }
+          Expand-Archive -LiteralPath $archive -DestinationPath $stage
+      - name: Compile Git-object inputs and compare exact ARM and lab artifacts
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @'
+          from pathlib import Path
+          import hashlib,os,subprocess
+          target=Path(os.environ['RUNNER_TEMP'])/'rrp-ndk245-windows/verify_native_windows.py'
+          raw=subprocess.check_output(['git','show',os.environ['GITHUB_SHA']+':engine/2.4.5/cloud-native/verify_native_windows.py'])
+          assert 0<len(raw)<=65536
+          assert hashlib.sha256(raw).hexdigest()=='0e7d08ef087b9169927c6dc17817d8fb98e2c61b45843d5790bef6361feeacf3','Reviewed cloud runner differs'
+          with target.open('xb') as f:f.write(raw)
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { throw 'Exact Git script materialization failed' }
+          $stage = Join-Path $env:RUNNER_TEMP 'rrp-ndk245-windows'
+          python (Join-Path $stage 'verify_native_windows.py') --ndk (Join-Path $stage 'android-ndk-r27d') --archive (Join-Path $stage 'ndk.zip') --out (Join-Path $stage 'native-proof.json')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve the separate bounded audit result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native245-windows-${{ github.run_id }}
+          path: ${{ runner.temp }}/rrp-ndk245-windows/native-proof.json
+          if-no-files-found: warn
+          retention-days: 14

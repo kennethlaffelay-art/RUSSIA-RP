@@ -1,0 +1,27 @@
+--- 244/lighting/prelit-next/prelit_transform.cpp
++++ 245-experiment/lighting/prelit-next/prelit_transform.cpp
+@@ -38,6 +38,15 @@
+ bool equal(const Tokens& a,const Tokens& b) {
+     return a.size()==b.size()&&std::equal(a.begin(),a.end(),b.begin(),[](const Token& x,const Token& y){return x.text==y.text;});
+ }
++bool necessary(const Tokens& tokens) {
++    bool primary=false,environment=false,bones=false,reflection=false,vertexRGB=false;
++    for(size_t i=0;i<tokens.size();++i){const auto& t=tokens[i].text;primary|=t=="DirLightDirection";environment|=t=="EnvMapCoefficient";bones|=t=="Bones";reflection|=t=="Out_Refl";vertexRGB|=t=="GlobalColor"&&i+2<tokens.size()&&tokens[i+1].text=="."&&tokens[i+2].text=="xyz";}
++    (void)primary;(void)reflection;(void)vertexRGB;return primary&&!environment&&!bones&&vertexRGB;
++}
++bool rawKnown(const std::string& vertex,const std::string& fragment) {
++    for(const auto& source:knownPairs)if(vertex==source.vertex&&fragment==source.fragment)return true;
++    return false;
++}
+ bool known(const Tokens& v,const Tokens& f) {
+     struct Pair {Tokens v,f;};
+     static const std::vector<Pair> profiles=[](){
+@@ -74,7 +83,7 @@
+     using namespace prelit_detail;
+     reason="unknown-prelit-matte-profile";
+     if(vertex.find("rrpD_")!=std::string::npos||fragment.find("rrpD_")!=std::string::npos)return false;
+-    Tokens v,f;if(!lex(vertex,v)||!lex(fragment,f)||!known(v,f))return false;
++    Tokens v,f;if(!lex(vertex,v)||!lex(fragment,f)||(!rawKnown(vertex,fragment)&&(!necessary(v)||!known(v,f))))return false;
+     const unsigned required=std::max(varyingCount(v),varyingCount(f))+3;
+     if(required>maxVaryingVectors){reason="varying-budget";return false;}
+     const bool wrapped=has(v,"rrWrap"),shoulder=has(v,"rrShoulder");

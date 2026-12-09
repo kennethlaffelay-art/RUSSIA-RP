@@ -1,0 +1,52 @@
+{
+  "schema": "rrp245-restorer-preflight-tests-v1",
+  "status": "passed-bounded-plan-and-tiny-copy-tests",
+  "checkCount": 25,
+  "checks": [
+    "all required-stage and266 dependency targets validated before write",
+    "total planned bytes stay under128MiB",
+    "current256 overflow is handled by bounded512 guard",
+    "unsafe path 'work/a\\x00b.py'",
+    "unsafe path 'work/a\\x01b.py'",
+    "unsafe path '../a'",
+    "unsafe path '/absolute'",
+    "unsafe path 'work/../bad'",
+    "unsafe path 'work/AUX.txt'",
+    "unsafe path 'work/bad.'",
+    "unsafe path 'work/bad '",
+    "unsafe path 'work/a:b'",
+    "unsafe path 'work/a\\\\b'",
+    "unsafe path 'work/private.key'",
+    "case alias",
+    "file-parent collision",
+    "archive4097-member refusal",
+    "member checksum drift",
+    "dependency513 refusal",
+    "oversized descriptor pre-read refusal",
+    "invalid-plan before destination creation",
+    "invalid plan leaves destination absent",
+    "two tiny actual files restored exactly",
+    "existing workspace refused",
+    "existing bytes preserved"
+  ],
+  "requiredStageFiles": 147,
+  "dependencyFiles": 266,
+  "validatedPlanTargets": 413,
+  "validatedPlanBytes": 25406931,
+  "fullPlanMaterialized": false,
+  "actualTinyCopyFiles": 2,
+  "productionAPKRead": false,
+  "keysRead": false,
+  "archiveAuthenticationPerformed": false,
+  "sourceBinding": {
+    "restorerSHA256": "a62db8e781af2cb8c5f346543558bab13f23ce0dcad3f72e15e0ceacd1058878",
+    "testSHA256": "49064387a864c1253ff0de4e7700d7f10aafdc32b87ab2e049ce4de6b272fe58",
+    "dependencyManifestSHA256": "a9fc271f4cd242b2351f2715083f05bd04ca0549d13b168103df158346f55a7d",
+    "requiredStageManifestSHA256": "84df46f663adc7c0e061d9cd11f13aeff3cb4a937c1143a4978bd3aea56e9819"
+  },
+  "limits": [
+    "The metadata-only full plan uses synthetic authentication flags solely to exercise guarded planning on current pinned stage/bundle inputs; it is not a decrypted/final authenticated archive claim.",
+    "Actual writes are only two tiny files under a new owned test directory. Final archive selection/AES/member hashes are a separate parent-owned step.",
+    "4352 combined targets,4096 archive members,512 dependencies,16MiB file and128MiB total bounds remain enforced."
+  ]
+}

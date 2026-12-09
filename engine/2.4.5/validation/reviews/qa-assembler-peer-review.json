@@ -1,0 +1,128 @@
+{
+  "schema": "rrp-245-qa-assembler-readonly-peer-review-v1",
+  "status": "passed",
+  "createdUTC": "2026-12-09T04:24:11.378057+00:00",
+  "scope": "Read-only exact frozen assembler predicate, reviewed5seal pins, aggregate scope/flags and every actual referenced source/artifact SHA/bytes; no assembler main, GPU, APK tools or installation rerun.",
+  "sourceBinding": {
+    "work/engine-perf-20261209/assemble_qa.py": "cc8335d895452610dc73854e8c6ae9914cc336fb5630280e35a2c756094b84bc",
+    "work/engine-perf-20261209/validation/review_qa_aggregate.py": "82ffa8f82ad29b2565e3c1bcfbe846e85c8717e598087d80cc66d3ac666bd7b9"
+  },
+  "artifactBinding": {
+    "actualQA": {
+      "path": "work/engine-perf-20261209/qa.json",
+      "sha256": "87bb261b313443cb11283b86d07a03c19be55590af42a6dd1deb6b6db3b4615b",
+      "bytes": 119814
+    },
+    "reviewedInputPins": {
+      "path": "work/engine-perf-20261209/reviewed-qa-inputs.json",
+      "sha256": "d92b6d36ba00c57b22430c00038f23de1266a929cebe629f12d8cb2b24ab926a",
+      "bytes": 1744
+    }
+  },
+  "checks": {
+    "requiredCanonicalSeals": 5,
+    "actualFrozenStatusPredicateCases": [
+      {
+        "leaf": "apk245-static-independent-qualification.json",
+        "status": "passed",
+        "accepted": true
+      },
+      {
+        "leaf": "apk245-static-independent-qualification.json",
+        "status": "passed-scoped-Android-noContext-and-publicES2-LAB",
+        "accepted": false
+      },
+      {
+        "leaf": "apk245-static-independent-qualification.json",
+        "status": "passed-unreviewed",
+        "accepted": false
+      },
+      {
+        "leaf": "graphics245-integration-independent-qualification.json",
+        "status": "passed",
+        "accepted": true
+      },
+      {
+        "leaf": "graphics245-integration-independent-qualification.json",
+        "status": "passed-scoped-Android-noContext-and-publicES2-LAB",
+        "accepted": false
+      },
+      {
+        "leaf": "graphics245-integration-independent-qualification.json",
+        "status": "passed-unreviewed",
+        "accepted": false
+      },
+      {
+        "leaf": "scene245-abi-independent-qualification.json",
+        "status": "passed",
+        "accepted": true
+      },
+      {
+        "leaf": "scene245-abi-independent-qualification.json",
+        "status": "passed-scoped-Android-noContext-and-publicES2-LAB",
+        "accepted": true
+      },
+      {
+        "leaf": "scene245-abi-independent-qualification.json",
+        "status": "passed-unreviewed",
+        "accepted": false
+      },
+      {
+        "leaf": "selector-optimization-independent-qualification.json",
+        "status": "passed",
+        "accepted": true
+      },
+      {
+        "leaf": "selector-optimization-independent-qualification.json",
+        "status": "passed-scoped-Android-noContext-and-publicES2-LAB",
+        "accepted": false
+      },
+      {
+        "leaf": "selector-optimization-independent-qualification.json",
+        "status": "passed-unreviewed",
+        "accepted": false
+      },
+      {
+        "leaf": "shader-byte-equivalence-independent-qualification.json",
+        "status": "passed",
+        "accepted": true
+      },
+      {
+        "leaf": "shader-byte-equivalence-independent-qualification.json",
+        "status": "passed-scoped-Android-noContext-and-publicES2-LAB",
+        "accepted": false
+      },
+      {
+        "leaf": "shader-byte-equivalence-independent-qualification.json",
+        "status": "passed-unreviewed",
+        "accepted": false
+      }
+    ],
+    "canonicalOriginalStatuses": {
+      "selector-optimization-independent-qualification.json": "passed",
+      "shader-byte-equivalence-independent-qualification.json": "passed",
+      "graphics245-integration-independent-qualification.json": "passed",
+      "scene245-abi-independent-qualification.json": "passed-scoped-Android-noContext-and-publicES2-LAB",
+      "apk245-static-independent-qualification.json": "passed"
+    },
+    "verifiedCanonicalBindingRecords": 639,
+    "uniqueFrozenInputFiles": 346,
+    "aggregateRowScopeAndLimitsExact": true,
+    "LABFlagsPreserved": true,
+    "clientInstallAndGameFlagsFalse": true,
+    "fourGraphicsComponentsInheritedBothProfiles": true,
+    "selectorOptimizationFullOnly": true,
+    "pixelEvidenceExplicitlyTransferredNotRerun": true
+  },
+  "counterClarification": {
+    "frozenQAUniques": 346,
+    "printedConsoleUniques": 347,
+    "reason": "The frozen result records346 verified input files. Final print binding(target) subsequently adds the newly generated qa.json to the in-memory hash cache, producing347 including the output. This is a scope distinction, not a missing file/hash or failed integrity check.",
+    "frozenQAEdited": false
+  },
+  "limits": [
+    "Exact reviewed5report pins and ABI-only equality exception are qualified; no acceptance of arbitrary descriptive success statuses.",
+    "Main245 client installation, physicalARM/Game/FPS remain unverified. Historical244pixel evidence retains its original scope.",
+    "This supplements frozen QA without modifying the assembler, native sources, canonical seals or publication metadata."
+  ]
+}

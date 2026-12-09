@@ -1,0 +1,17 @@
+{
+  "schema": "rrp-render245-reviewed-qa-inputs-v1",
+  "reviewComplete": true,
+  "nativeBuildReportSHA256": "1a245a0c5a206b80546e68d8d289c243f3d3a38ec9cdc616f28e8e4e5569b479",
+  "profiles": {
+    "full": {"sha256": "f08bf434f1c454166a2da72baa3d41f581ca3bb86c5555541f943ed2d88a2b31", "bytes": 375270889, "buildReportSHA256": "3cf64adfb173341c427960353a9403d57128349ba078d4413bd033575b48327e"},
+    "compat": {"sha256": "2e849236a6847a33ff3afba368ee5878062f232850404954781e0e41702e3b55", "bytes": 375250409, "buildReportSHA256": "7e09b85d92f86991399c547264b18a48e009ffac5b147dca8572b05374c5fa5f"}
+  },
+  "seals": {
+    "selector-optimization-independent-qualification.json": "55d9de0ce0b5e1d6eba625059b4ce3a7ad3467f7a1e080a411db04dc72b43692",
+    "shader-byte-equivalence-independent-qualification.json": "f8794345182aa3dd12ca5ea517656ea8a2a0b482ab8832fdd7ecadfeac5cffd5",
+    "graphics245-integration-independent-qualification.json": "6c7ac51994e6e95459302e359325a274101015403c3b6d9b1438bf465c3ff037",
+    "scene245-abi-independent-qualification.json": "5124030b22bc5cd4daa0775cbe2c7e9bc52d3c21c46e66d02f521862e4b42c33",
+    "apk245-static-independent-qualification.json": "28b1a9c31fa64f058e05c277638a453ecd791188ef2b95916599bdba046244a2"
+  },
+  "review": "Root reviewed the three exact CPP diffs: input lexing retained; raw exact-match fastpath; token-necessary reject proven for all144known sourcepairs; original full-token known fallback preserved; all later edits byteexact. Full/compat signed static preservation and new1746JNI/6479wrapper evidence inspected. No new shader-lighting calculation, native hook, world point producer or client installation is claimed. Cumulative allocation requests are distinct from resident/peak memory."
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "rrp245-helper-independent-readonly-review",
+  "createdUTC": "2026-12-09T04:17:03.653737+00:00",
+  "status": "passed-readonly-inactive-policy-review-pending-staging",
+  "sourceBinding": {
+    "work/engine-perf-20261209/prepare_builder.py": "1607b03919024852b921d8753bb67bcab4b39e79d67c64f15256ac608a265403",
+    "work/engine-perf-20261209/build_apk.py": "0fdfccbcf62feb0959394d559be50f8b67d54586c74d09bbecab91c59be231c1",
+    "work/engine-perf-20261209/prepare_release_tools.py": "586a80252addd7e205b19bb44f66c8bdf98168a100dc4a99987c4e80712d352f",
+    "work/engine-perf-20261209/release-tools/reconstruct_release.py": "888bc7dd217092419cfb33a6300932bc5dc1774296357bf0bbb032b55779c0f1",
+    "work/engine-perf-20261209/release-tools/prepare_publication.py": "446b99f171f84e46ed3a62199db1ce68bc5b1da8d20594a6e9a61fb941975e95",
+    "work/engine-perf-20261209/release-tools/create_capsules.py": "21978e71a48251ead8b213a62e1e2fc5aa0b62a41087b4eb155375b0d6f0b174",
+    "work/engine-perf-20261209/release-tools/publish.template.yml": "1f769f2049ff7f82820980141e53a19da4b39213ddd2826fc3d83e723ee28b7c",
+    "work/engine-perf-20261209/validation/test_release_templates.py": "124fe6a65ce836978af50ee2f608a61eee7959693843d9f550e1fe23736653d6"
+  },
+  "author34ContractChecksReceipt": {
+    "path": "work/engine-perf-20261209/validation/release-template-tests.json",
+    "sha256": "c52c5438ced03207a0b37c21ad12f8f3bec673b2599305ef1ee0ca1176d2ddc2"
+  },
+  "independentChecks": [
+    "inactive unfrozen helper",
+    "unsafe leaf '../x'",
+    "unsafe leaf '/x'",
+    "unsafe leaf 'C:x'",
+    "unsafe leaf 'x/y'",
+    "unsafe leaf 'x\\\\y'",
+    "unsafe leaf 'CON'",
+    "unsafe leaf 'NUL.txt'",
+    "unsafe leaf 'LPT1.exe'",
+    "unsafe leaf 'x\\x00y'",
+    "unsafe leaf 'x\\ny'",
+    "unsafe leaf 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'",
+    "part size type/bound True",
+    "part size type/bound False",
+    "part size type/bound 0",
+    "part size type/bound -1",
+    "part size type/bound 384001",
+    "legal part size 1",
+    "legal part size 384000",
+    "legal bounded part descriptor",
+    "part traversal",
+    "part order",
+    "part cap",
+    "current56 frozen native sources",
+    "inherited4 graphics true full",
+    "selector onlyfull full",
+    "world and client install off full",
+    "inherited4 graphics true compat",
+    "selector onlyfull compat",
+    "world and client install off compat",
+    "actual baselineAXML 2.4.5",
+    "actual baselineAXML 2.4.5-compat",
+    "reconstruct draft digest publish order",
+    "bounded tag resolve and exact source commit",
+    "immutable resources unchanged"
+  ],
+  "deterministicParentDerivationsReproduced": 5,
+  "BASEVersion": "2.4.4-FULL",
+  "BASE_APKSHA256": "3bc8dba8a0b89bda86df9f20c20fadcd7459d9aac205bf0cd8842cd2d036f04d",
+  "BASE_APKBytes": 375250325,
+  "version": "2.4.5",
+  "versionCode": 99,
+  "strictFullModifiedEntries": [
+    "AndroidManifest.xml",
+    "lib/armeabi-v7a/librrpshadows.so",
+    "lib/arm64-v8a/librrpshadows.so"
+  ],
+  "strictCompatModifiedEntries": [
+    "AndroidManifest.xml"
+  ],
+  "onlyAddedEntry": "assets/render-upgrade-245/feature.json",
+  "requiredCanonicalSeals": [
+    "apk245-static-independent-qualification.json",
+    "graphics245-integration-independent-qualification.json",
+    "scene245-abi-independent-qualification.json",
+    "selector-optimization-independent-qualification.json",
+    "shader-byte-equivalence-independent-qualification.json"
+  ],
+  "intendedPublicAssetCount": 17,
+  "sourceBackupKeyPolicy": "Actual receipt must attest privateKeyIncluded false/keyUploaded false plus independent AES roundtrip/member hashes; no key is read by these preparation/reconstruction tools.",
+  "resourcePackUploaded": false,
+  "actualStagedReconstructVerified": false,
+  "actualGitHubWorkflowExecutedByThisReview": false,
+  "appInstallationVerified": false,
+  "physicalGameVerified": false,
+  "APKBuildSignCopyOrPublishPerformed": false,
+  "findings": [
+    {
+      "status": "verified",
+      "text": "Full applies exact current2ARM scene SOs; compat retains byte-exact244FULL native features. All15DEX/Game/MP/renderer/cache23/UI protected by strict replacement/addition inventory and preserved-member equality."
+    },
+    {
+      "status": "verified",
+      "text": "Five exact canonical names, source/artifact descriptor requirements, both APK/native binding, installation-false policy and eight unique freeze substitutions remain fail-closed."
+    },
+    {
+      "status": "verified",
+      "text": "Capsule generation verifies the exact signed target by bounded1MiB CLI streaming with --memory=512MB and pinned compressor. No local wholeAPK buffer in this generator."
+    },
+    {
+      "status": "verified",
+      "text": "Workflow reconstructs and signature-verifies first, creates exact commit tag and draft, checks all17asset names/sizes/SHA256digest plus bounded tag resolution, then publishes. No overwrite/clobber/force path."
+    },
+    {
+      "status": "limit",
+      "text": "Reconstruct helper retains inherited raw dictionary/output Python buffers intended for GitHub-hosted runner; this reviewer did not invoke it locally or materialize APK copies."
+    },
+    {
+      "status": "pending",
+      "text": "FinalAPK/cipher/QA constants currentlyPENDING. Actual staged reconstruction/signature verification and public HTTPS checks are future distinct evidence, not certified here."
+    }
+  ],
+  "ownerFilesModified": false,
+  "sourceSHA256": "a0f0e831e2bceab1e247ed1040941bc6858efe6827750339e9947edd77d1a051"
+}
