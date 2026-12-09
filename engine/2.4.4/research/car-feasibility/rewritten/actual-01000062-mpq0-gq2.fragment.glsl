@@ -1,0 +1,6 @@
+#version 100
+precision mediump float;uniform sampler2D Diffuse;varying mediump vec2 Out_Tex0;varying mediump vec3 vE;      uniform sampler2D EnvMap;uniform lowp float EnvMapCoefficient;varying lowp vec4 Out_Color;varying mediump vec3 rrN;
+vec4 rrDiffuse(sampler2D s,vec2 uv,float b){vec4 c=texture2D(s,uv,b);vec4 l=texture2D(s,uv,b+1.);float a=1.-smoothstep(.025,.18,abs(l.a-c.a));c.rgb=clamp(c.rgb+clamp(c.rgb-l.rgb,-.10,.10)*a*.26,0.,1.);return c;}
+vec3 rrUnit(vec3 v){float d=dot(v,v);return d>.00001?v*inversesqrt(d):vec3(0.,0.,1.);}
+vec3 rrCoat(vec3 c,vec3 e,float k,float f){float f2=f*f;float w=clamp(k*(.19+.52*f2+.19*f2*f2*f)*mix(1.18,.92,dot(c,vec3(.213,.715,.072))),0.,.84);return sqrt(max(mix(c*c,e*e,w),0.));}
+void main() {lowp vec4 fcolor;lowp vec4 diffuseColor=rrDiffuse(Diffuse,Out_Tex0,-.18);    fcolor = diffuseColor;fcolor *= Out_Color;fcolor.rgb=mix(fcolor.rgb,texture2D(EnvMap,vE.xy).rgb,EnvMapCoefficient*vE.z);   lowp vec4 env;        vec3 n=rrUnit(rrN),v=rrUnit(Out_Refl.xyz),q=reflect(v,n);float face=1.-clamp(abs(dot(n,v)),0.,1.);vec2 ReflPos=q.xy*(1.+q.z);       ReflPos=.5+.25*ReflPos/max(length(q.xy),.001);      env=texture2D(EnvMap,ReflPos);           fcolor.rgb=rrCoat(fcolor.rgb,env.rgb,EnvMapCoefficient,face);   gl_FragColor = fcolor;}

@@ -1,0 +1,93 @@
+{
+  "schema": "rrp-morning-graphics-compatibility-readonly-audit-v1",
+  "status": "completed-scoped-audit",
+  "createdUTC": "2026-12-09T01:05:41.668156+00:00",
+  "baselineVersion": "2.4.3",
+  "baselineCode": 97,
+  "scope": "Read-only baseline shader coverage, known world/sky/transparency/shadow boundaries and resource inventory. New exact native captures are written only under this audit directory; no runtime edit or GPU qualification yet.",
+  "sourceBinding": {
+    "work/engine-late-20261208/materials/material_link.cpp": "5c005a008893558e2fc5841825863162e69cdceec6fb80ac7bbeb87ed59de8cb",
+    "work/engine-late-20261208/materials/material_transform.cpp": "d4013bb2be35479e8ce7c07d56f0e7d20267bb2e497b274438cb7f310327f5eb",
+    "work/engine-late-20261208/lighting/lighting_transform.cpp": "66ec3195cd7730bdb2a581deedfdf811229427c1b16880c0cbaeef56f6be6d40",
+    "work/engine-late-20261208/lighting/skin_transform.cpp": "103507640f2065f415fd9d054bf060b3cf2f86ff400b06a206d6c8b9b9d5119f",
+    "work/engine-late-20261208/lighting/multi-directional-next/multi_transform.cpp": "7a30c34ebd96a7839d3f5a5d135ab38f21a7057decbe8d5e8426716effd475bd",
+    "work/engine-late-20261208/lighting/skinned-multi/skinned_multi_transform.cpp": "f7631e5f7bbb9fb094e92895c0dac69f6e6eda09270b8d91db2162fc5d705c07",
+    "work/engine-late-20261208/lighting/gradient-next/gradient_transform.cpp": "50e221088cceb25eb1e2c1336a62576af4a4631001a3f2c6e3521ae2aedd8630",
+    "work/engine-late-20261208/normal_math/normal_adapter.cpp": "17bc773370769c38ec486ebb68a9c75c81ee5354f32ef880bce23d34a9206fc4",
+    "work/engine-late-20261208/shadows/shadow_filter.cpp": "c67cd9af78ebd14e1818e746ba6a1ce7fe4ad7b1fdf1de190f928b92f3d58333",
+    "work/engine-late-20261208/shadows/shadow_v2.cpp": "d462b77a6991a3f17dca23240c4ed42bf454df4d99355aaa6ea8ed38ea30dc74",
+    "work/engine-morning-20261209/research/graphics-audit/capture_matte_profiles.py": "b0f5d3b4567dfa8abc3697807a0ea7ca6a1b9b534cdcb64decd3e9df7f797e47",
+    "work/engine-morning-20261209/research/graphics-audit/seal_graphics_audit.py": "06e70b0e03e71fa2614e53b58eac40347f4b756c9a680c0a1a551352e067c98f"
+  },
+  "artifactBinding": {
+    "matteNativeProfiles": {
+      "path": "work/engine-morning-20261209/research/graphics-audit/matte-profile-manifest.json",
+      "sha256": "703df65a1a2626c0b3be46ba13279207d898bbeb93cfdb41f69752035038cfb8",
+      "bytes": 160607
+    },
+    "resourceSnapshot": {
+      "path": "work/engine-morning-20261209/research/graphics-audit/resource-snapshot.json",
+      "sha256": "28a0b79ddd024b87aaa6b65dbdbd7aa6f260fef74b3feb64d23fb8f92e3f6e59",
+      "bytes": 1770
+    },
+    "published243QA": {
+      "path": "work/engine-late-20261208/qa.json",
+      "sha256": "1da9148be5affadb9d8d74fb50fbabd47d797c14f61abd2c9061f3985b401fb8",
+      "bytes": 45984
+    },
+    "priorLightingCoverageNotes": {
+      "path": "work/engine-upgrade-20261208/lighting/README.txt",
+      "sha256": "631f3a33e59c31b37faf6757d60756bcf5b3e13a71ac5c582cc78b31231aedbc",
+      "bytes": 8232
+    },
+    "priorSkyBoundaryResearch": {
+      "path": "work/engine-upgrade-20261208/lighting/sky-research/README.txt",
+      "sha256": "a1edee024d8d2aba1b776d1f17f86202959a36f297aee010a8a3d9a09c968375",
+      "bytes": 5560
+    }
+  },
+  "selectedCandidate": {
+    "name": "Per-fragment matte directional lighting with existing uniforms",
+    "exactPositiveGaps": [
+      "0x2002 untextured matte primary directional",
+      "0x2022 textured matte primary directional"
+    ],
+    "extendedInventory": "1/2/3 directional combinations2000/6000/e000 +normal/material base2, optional texture20/fog400/alpha4;24flags\u00d74quality96captures,60unique final pairs.",
+    "whyCurrentlyUncovered": "All strict lighting/skin/multi known pairs contain environment/specular or skin families; the generic old transform requires the exact vE/EnvMap block. Matte captures contain neither EnvMap/vE/Out_Spec nor Bones. The gradient exact0x10 pair also differs. No candidate becomes ready, so inverse-transpose normal adapter is skipped for this family.",
+    "visualOpportunity": "Smooth/interpolated curved normals can gain correct per-pixel Lambert response; nonuniform/sheared/mirrored ObjMatrix normals can gain existing inverse-transpose correction. Constant-normal flat roads can remain visually identical; no broad-world frequency measurement is claimed.",
+    "activationContract": [
+      "Strict full native pair allowlist, same ambient/emissive/MaterialDiffuse and primary/secondary/tertiary uniform transport.",
+      "Preserve raw or primary-only rrWrap and post-sum rrShoulder/clamp per exact profile. Do not normalize light uniforms or wrap secondary lights.",
+      "Preserve old lowp Out_Color alpha, texture/rrDiffuse sampling, Fogmix*.92 and final AlphaModulate multiplication exactly in order.",
+      "Keep VertexColor10/Bones80/100/unknown profiles on fallback initially; require actual normal-adapter application, highp/budget gates and original link rollback."
+    ],
+    "qualificationNeeded": [
+      "Actual host EGL compile/link and independent pixel oracle on60pairs, known2/3Dir/alpha/fog controls and nonunit directions/RGB>1.",
+      "Curved-normal before/after witness plus constant-normal and emissive/all-lights-off alpha controls.",
+      "Nonuniform/mirror/shear/zero-normal finite cases, maxvarying fallback and uniform/attribute reflection preservation.",
+      "Final integrated wrapper ownership/current/pending/rollback/source rejection checks; static ARM/APK gates remain separate."
+    ]
+  },
+  "otherBoundaries": [
+    "Generic untextured/transparent programs can be shared by sky, world effects and UI; existing exhaustive sky-role research does not license a global sky-only shader effect.",
+    "Current shadow changes preserve inherited filter/caster behavior. More casters, cascades or positional shadowed lights require new depth/scene-role/lifetime evidence; no same-uniform matte change creates them.",
+    "Unlit GlobalColor gradient improvement and anisotropy are already present in243; repeating those is not a new improvement.",
+    "Normal maps require authored companion maps, tangent/handedness/material association and texture-unit/uniform transport; absent that data, a claimed normal-mapped renderer would be unsupported.",
+    "Transparency is not globally convertible to premultiplied/linear blending without actual blend/role ownership. Matte candidate must preserve alpha math rather than infer a material category."
+  ],
+  "resourcePlan": {
+    "preferred": "Existing Intel ANGLE small pbuffer +sequential64MiB CPU capture/compile jobs; no second AVD without parent plan.",
+    "reason": "Disk has~7.3GiB free, but initial physical free memory was only~1.14GiB while the existing userAVD5580 owns4GiB. Additional parallel memory pressure risks paging despite disk availability.",
+    "availableADB": "5037 running/no devices;5038 running/emulator5580 only. No physical Android device observed; no device shell/install/control by this audit.",
+    "ES2QualificationLimit": "Host requested ES2 previously returned actual ES3. GLSL100 compile on that context is not actual ES2-driver proof."
+  },
+  "actualGame": false,
+  "actualGLDriverTestInThisAudit": false,
+  "AVDStarted": false,
+  "productionModified": false,
+  "limits": [
+    "Controlled flags/source families do not prove actual model/material prevalence or a physical game frame.",
+    "Existing broad generic transform may accept more structurally matching environment profiles than its historical fixture list; fixture counts are not an exhaustive runtime census.",
+    "No FPS/temperature/visual improvement is claimed until candidate-specific real-driver and final integration qualification."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "rrp-morning-secondary-joint-budget-corner-v1",
+  "status": "research-corner-found-before-GPU",
+  "formula": "extra=.25*E*(C2*w2+C3*w3)/(1+w2+w3)",
+  "inputs": {
+    "N": [
+      0,
+      0,
+      1
+    ],
+    "R": [
+      0,
+      0,
+      1
+    ],
+    "L2": [
+      0,
+      0,
+      1
+    ],
+    "L3": [
+      0,
+      0,
+      1
+    ],
+    "C2": [
+      1.5,
+      1.5,
+      1.5
+    ],
+    "C3": [
+      0,
+      0,
+      0
+    ],
+    "E": 1
+  },
+  "threeLightShaderAddedRGB": [
+    0.125,
+    0.125,
+    0.125
+  ],
+  "twoLightShaderAddedRGB": [
+    0.1875,
+    0.1875,
+    0.1875
+  ],
+  "predictedDifferencePerChannel": 0.0625,
+  "interpretation": "The colorless third source still consumes joint angular budget. A native3\u21922 family transition can therefore change the second-source specular term even though third-source RGB already reachedzero. This is a mathematical prediction, not a measured live-frame or GPU flicker result.",
+  "componentSHA256": "94cddff6ce014b5370896e159fadb51f0e43c28580fb6b94fd452c3cecb4353a",
+  "originalSourceManifestSHA256": "d0748339ede2b6ddd95cd9943147f99b3a2872c42eb416edf16e54cc1c8fe8f4",
+  "runtimeEnabled": false,
+  "actualGPU": false,
+  "nextDecision": "Parent asked to choose independent lobes or reduced coefficient before actual GPU qualification."
+}

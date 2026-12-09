@@ -1,0 +1,2 @@
+#version 100
+precision mediump float;varying lowp vec4 Out_Color;uniform lowp float AlphaModulate;void main() {lowp vec4 fcolor;fcolor = Out_Color;gl_FragColor = fcolor;gl_FragColor.a *= AlphaModulate;}

@@ -1,0 +1,50 @@
+{
+  "schema": "rrp-morning-secondary-specular-energy-oracle-v1",
+  "status": "passed",
+  "randomCases": 100000,
+  "seed": 20261209,
+  "inputDomains": {
+    "normalAndReflection": "unit vectors",
+    "nativeLightVectors": "finite length not assumed normalized; random scales0..4",
+    "nativeRGB": "0..1.5, includes inherited RW diffuse factor1.5",
+    "E": "-1..2, clamped0..1"
+  },
+  "maximumFloat32AbsoluteError": 3.428887766221411e-07,
+  "maximumAddedRGB": 0.36390918493270874,
+  "oneSecondaryPeakRGBAtNative1_5": [
+    [
+      0.1875,
+      0.1875,
+      0.1875
+    ]
+  ],
+  "twoSecondaryPeakRGBAtNative1_5": [
+    [
+      0.375,
+      0.375,
+      0.375
+    ]
+  ],
+  "mathematicalBounds": {
+    "singleSecondary": "extra[channel] <= C2[channel]/8",
+    "twoSecondary": "extra[channel] <= (C2[channel]+C3[channel])/8 <= max(C2[channel],C3[channel])/4",
+    "looseGeneralBudget": "extra[channel] <= .25*max(C2[channel],C3[channel])"
+  },
+  "zeroSecondaryExact": true,
+  "zeroEExact": true,
+  "backfacingExactZero": true,
+  "sourceBinding": {
+    "check_energy.py": "d5cdaae63811b4de277a92fead9e784cf087acb75e400b82954977b228f9e076",
+    "secondary_specular.cpp": "60eef2f65a55bac0264a0f1dea30952b5a27241ac6c4bbdeaf62c861fcfdb3e1",
+    "secondary_specular.h": "e1a252cc710c475533382a2797effcf1c792a9b80e9fe347490b197745b15e46",
+    "secondary_profiles.h": "c2ddcd69ed212823fe949858bbfde9598b2d61b5f7e826314cedca65cdcbae69",
+    "secondary_sha256.h": "c78c0ef7b67794837d77767774ec27b99d68e4a2858d5689d5d4b8b7eacae32d"
+  },
+  "actualGPU": false,
+  "runtimeEnabled": false,
+  "limits": [
+    "Independent numeric budget/oracle, not a driver pixel test or proof of minimum implementation precision.",
+    "The new secondary term changes the BRDF intentionally. It bounds additional RGB; it is not a physically complete energy-conserving renderer.",
+    "Native per-object color attenuation and1.5 multiplier are used once. Original point position/radius cannot be recovered from existing directional uniforms."
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "schema": "rrp-morning-native-light-position-loss-v1",
+  "status": "passed",
+  "GameSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+  "cases": [
+    {
+      "lightSource": {
+        "position": [
+          3.0,
+          4.0,
+          0.0
+        ],
+        "radius": 10.0,
+        "kind": 0,
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "owner": 0,
+        "rgb": [
+          0.8,
+          0.4,
+          0.2
+        ]
+      },
+      "nativeFlags": "0x2062",
+      "nativeUniformValues": {
+        "1": [
+          0.30000001192092896,
+          0.15000000596046448,
+          0.07500000298023224
+        ],
+        "2": [
+          0.6000000238418579,
+          0.800000011920929,
+          0.0
+        ],
+        "3": [
+          -0.12000000476837158,
+          -0.1600000113248825,
+          -0.0
+        ]
+      },
+      "queuePacketBytes": 212,
+      "queuePacketSHA256": "8c4ac29dc038a68064378b41926ad35e6da1795ad6e21568317dc7c6d6d820f7",
+      "objectCenterResponse": {
+        "distance": 5.0,
+        "towardLight": [
+          0.6,
+          0.8,
+          0.0
+        ],
+        "falloff": 0.25,
+        "lambert": 0.8,
+        "diffuse": [
+          0.16000000000000003,
+          0.08000000000000002,
+          0.04000000000000001
+        ]
+      },
+      "surfacePointResponse": {
+        "distance": 4.47213595499958,
+        "towardLight": [
+          0.4472135954999579,
+          0.8944271909999159,
+          0.0
+        ],
+        "falloff": 0.3055728090000841,
+        "lambert": 0.8944271909999159,
+        "diffuse": [
+          0.21865010335991922,
+          0.10932505167995961,
+          0.054662525839979804
+        ]
+      },
+      "passed": true
+    },
+    {
+      "lightSource": {
+        "position": [
+          6.0,
+          8.0,
+          0.0
+        ],
+        "radius": 20.0,
+        "kind": 0,
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "owner": 0,
+        "rgb": [
+          0.8,
+          0.4,
+          0.2
+        ]
+      },
+      "nativeFlags": "0x2062",
+      "nativeUniformValues": {
+        "1": [
+          0.30000001192092896,
+          0.15000000596046448,
+          0.07500000298023224
+        ],
+        "2": [
+          0.6000000238418579,
+          0.800000011920929,
+          0.0
+        ],
+        "3": [
+          -0.12000000476837158,
+          -0.1600000113248825,
+          -0.0
+        ]
+      },
+      "queuePacketBytes": 212,
+      "queuePacketSHA256": "8c4ac29dc038a68064378b41926ad35e6da1795ad6e21568317dc7c6d6d820f7",
+      "objectCenterResponse": {
+        "distance": 10.0,
+        "towardLight": [
+          0.6,
+          0.8,
+          0.0
+        ],
+        "falloff": 0.25,
+        "lambert": 0.8,
+        "diffuse": [
+          0.16000000000000003,
+          0.08000000000000002,
+          0.04000000000000001
+        ]
+      },
+      "surfacePointResponse": {
+        "distance": 9.433981132056603,
+        "towardLight": [
+          0.52999894000318,
+          0.847998304005088,
+          0.0
+        ],
+        "falloff": 0.2791018867943396,
+        "lambert": 0.847998304005088,
+        "diffuse": [
+          0.18934234131697605,
+          0.09467117065848803,
+          0.04733558532924401
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "nativeQueuePacketsByteIdentical": true,
+  "nativeUniformValuesIdentical": true,
+  "surfacePositionalResponseDifferent": true,
+  "conclusion": "Existing RGB+direction uniform transport is insufficient to reconstruct original source position/radius. A real per-fragment positional law needs additional correctly scoped/snapshotted input; treating the existing direction as a position is invalid.",
+  "sourceSHA256": {
+    "work/engine-morning-20261209/research/headlight-feasibility/prove_position_loss.py": "99269416abc3b2dc0399460d688b8e7c9392fdc460c0e96aa1987fb956d54c71",
+    "work/engine-late-20261208/research/headlight-handoff/probe_uniform_queue.py": "65035b3d887cdae625c90b170d1d08851a3f5faf3e20900a30e63269aae526b8",
+    "work/engine-late-20261208/research/headlight-handoff/probe_handoff.py": "6fafa78db08f891723b5fb85cbf5eee26779edff2b3e8c57988b51133908ce42"
+  },
+  "actualGame": false,
+  "actualGLDriver": false,
+  "hooksInstalled": 0,
+  "VMMapBytes": 67108864,
+  "limits": [
+    "Two controlled ARM64 identity-object/root-frame finite native cases only. Existing OS/RW synchronization/GL boundaries remain named stubs from the frozen late harness.",
+    "The surface comparison is a mathematical point-light oracle, not a physical driver image, cone implementation or live Game validation.",
+    "This proves information loss on the existing native directional path; it does not prove that every possible spare native constant or a separately designed sidechannel is unsafe."
+  ]
+}
