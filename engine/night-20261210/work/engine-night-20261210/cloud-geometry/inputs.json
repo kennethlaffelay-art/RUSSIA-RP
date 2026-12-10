@@ -1,0 +1,205 @@
+{
+  "schema": "rrp-night-components-cross-host-input-v1",
+  "sourcePrefix": "engine/night-20261210/",
+  "projects": [
+    {
+      "label": "mesh-bounds",
+      "entryCpp": "work/engine-night-20261210/mesh-bounds-v1/test_driver.cpp",
+      "sourceBuildReport": {
+        "path": "work/engine-night-20261210/mesh-bounds-v1/build/r-e499c10b/report.json",
+        "sha256": "a6a36c6e37d37e390d7b26bbdd7e902683820f70e2a256892fbf0756f9f783af"
+      },
+      "sourceBinding": {
+        "work/engine-night-20261210/mesh-bounds-v1/mesh_bounds.h": "daacc1be21360adbebd6cfbe2b189ffcccff3bc54b5f52bb01666aea34cad2f7",
+        "work/engine-night-20261210/mesh-bounds-v1/range_adapter.h": "86c6b8aa7fef35808174485a90c22117db0da27a62238c932fbff59b39bbd204",
+        "work/engine-night-20261210/mesh-bounds-v1/test_driver.cpp": "b4b0a3863d145fa743c9d701b0505e82db527da2c983cae2820252fdeab90633",
+        "work/engine-night-20261210/mesh-bounds-v1/build_and_test.py": "045d38348e8f42b6a1f5eab2e6f8937749a630774fde923c03bbcb01f5efdaed",
+        "work/engine-night-20261210/light-transport/light_transport.h": "dcb64ea67356974ecefa2555a3da69130e88b609c6ef52ca00f3d32a0eb02fd6",
+        "work/engine-night-20261210/light-transport/bounded_storage.h": "1b81de6815e00424f12d3379f25ab6eef676c0ebd2c1c57ab1bf7f3afe1d42b2",
+        "work/engine-night-20261210/lights/translation-research/proposal-v6/relative_snapshot.h": "bb3b8adbda34db2b0d1b079002f89a5b37eaf93c605a5939efabe6e4589daa2b",
+        "work/engine-night-20261210/lights/translation-research/proposal-v6/range-contract-v1/range_snapshot.h": "549e701e5f95e0372b3cffd013e2d04719ce7f665e57f798519f070c1115a5a6"
+      },
+      "compileFlags": [
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-fno-stack-protector",
+        "-fvisibility=hidden",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fPIC",
+        "-shared",
+        "-nostdlib",
+        "-Wl,--no-undefined",
+        "-Wl,-z,max-page-size=16384"
+      ],
+      "expected": {
+        "armeabi-v7a": {
+          "target": "armv7a-linux-androideabi26",
+          "bytes": 18044,
+          "sha256": "e8dc06af10b130a0a4b9964ec0a2cf577df9473b8d20ae7e7c21ad19af02dd9e",
+          "elfClass": 1,
+          "machine": 40
+        },
+        "arm64-v8a": {
+          "target": "aarch64-linux-android26",
+          "bytes": 12712,
+          "sha256": "8d9abc5a0b13bbb53d3ad326d1dd12b105024a9e62ab437874d4dca10bf178db",
+          "elfClass": 2,
+          "machine": 183
+        },
+        "x86_64": {
+          "target": "x86_64-linux-android26",
+          "bytes": 13616,
+          "sha256": "4ad79b0ccabe548eb8f0dda69fbf2927070ddeed9c34187e37cc1c85aa15ff59",
+          "elfClass": 2,
+          "machine": 62
+        }
+      }
+    },
+    {
+      "label": "light-volume-cull",
+      "entryCpp": "work/engine-night-20261210/light-volume-cull-v1/test_driver.cpp",
+      "sourceBuildReport": {
+        "path": "work/engine-night-20261210/light-volume-cull-v1/build/r-35bdfa8a/report.json",
+        "sha256": "8af155da9f97520b4866cf96ab2b118a60edd1c7edcfbc14b53ed07d08742758"
+      },
+      "sourceBinding": {
+        "work/engine-night-20261210/light-volume-cull-v1/light_volume_cull.h": "cd67cb99b331e0f729a606c3ae050b8868e6547f42ce10926a9f1bce869068b7",
+        "work/engine-night-20261210/light-volume-cull-v1/test_driver.cpp": "1d445775cea62353c1abd4fc53b260a528cad1f95397a279b436a3b5ddb07cea",
+        "work/engine-night-20261210/light-volume-cull-v1/build_and_test.py": "f2c7fa53faafbfab0e5c3fa029e27ed1a14641d7896d78bf72fe86d78f129f8e",
+        "work/engine-night-20261210/mesh-bounds-v1/mesh_bounds.h": "daacc1be21360adbebd6cfbe2b189ffcccff3bc54b5f52bb01666aea34cad2f7",
+        "work/engine-night-20261210/light-transport/light_transport.h": "dcb64ea67356974ecefa2555a3da69130e88b609c6ef52ca00f3d32a0eb02fd6",
+        "work/engine-night-20261210/light-transport/bounded_storage.h": "1b81de6815e00424f12d3379f25ab6eef676c0ebd2c1c57ab1bf7f3afe1d42b2",
+        "work/engine-night-20261210/lights/translation-research/proposal-v6/relative_snapshot.h": "bb3b8adbda34db2b0d1b079002f89a5b37eaf93c605a5939efabe6e4589daa2b",
+        "work/engine-night-20261210/lights/translation-research/proposal-v6/range-contract-v1/range_snapshot.h": "549e701e5f95e0372b3cffd013e2d04719ce7f665e57f798519f070c1115a5a6"
+      },
+      "compileFlags": [
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-fno-stack-protector",
+        "-fvisibility=hidden",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fPIC",
+        "-shared",
+        "-nostdlib",
+        "-Wl,--no-undefined",
+        "-Wl,-z,max-page-size=16384"
+      ],
+      "expected": {
+        "armeabi-v7a": {
+          "target": "armv7a-linux-androideabi26",
+          "bytes": 29308,
+          "sha256": "b6ff1ddb3a3c8eaa61767e2194304c2e8a55c8ad77e569fc361304e97f0cdd23",
+          "elfClass": 1,
+          "machine": 40
+        },
+        "arm64-v8a": {
+          "target": "aarch64-linux-android26",
+          "bytes": 21344,
+          "sha256": "178046b532d5e306886172dfb65a340585408faf9ab78b0e3aeba45e742d2bf2",
+          "elfClass": 2,
+          "machine": 183
+        },
+        "x86_64": {
+          "target": "x86_64-linux-android26",
+          "bytes": 25048,
+          "sha256": "17e2701374f3551c06b4587b8d40e1e8f15d8f6d400d2263fc347b782d9b3402",
+          "elfClass": 2,
+          "machine": 62
+        }
+      }
+    },
+    {
+      "label": "mesh-backend-adapter",
+      "entryCpp": "work/engine-night-20261210/mesh-backend-lab/test_driver.cpp",
+      "sourceBuildReport": {
+        "path": "work/engine-night-20261210/mesh-backend-lab/build/r-0711c921/report.json",
+        "sha256": "597aecab4fea087b132daf9838218e05b047a7f9a1b076ad6722c1913a27a30d"
+      },
+      "sourceBinding": {
+        "work/engine-night-20261210/mesh-backend-lab/prepared_mesh.h": "f80b161750d3f69a01baff6f5484e401e1be5f1ca6dafaf84bcaaed4f2a36560",
+        "work/engine-night-20261210/mesh-backend-lab/mesh_fixtures.h": "57a4bf38e471a3c91442f4db17e16ac614ea76a2cfa7e85b61609d4660653b85",
+        "work/engine-night-20261210/mesh-backend-lab/mesh-fixtures.json": "b2c52d66563b6f7d2a600c4e7720522c40ca08677cf3036519fc33b1689f8061",
+        "work/engine-night-20261210/mesh-backend-lab/prepare_fixtures.py": "b60530255368bb7d678e71a619b9eef904cc0c29429eef9113be7d0a7a48e5a6",
+        "work/engine-night-20261210/mesh-backend-lab/test_driver.cpp": "dbf3b74b6a410b6828bcd45a3542732bc3572ed820b686ce8a24e095a211438c",
+        "work/engine-night-20261210/mesh-backend-lab/build_and_test.py": "8325b226b0ac70860be0c6b1f18a656806df3c5368e6298603e67769ad9a59de",
+        "work/engine-night-20261210/mesh-bounds-v1/mesh_bounds.h": "daacc1be21360adbebd6cfbe2b189ffcccff3bc54b5f52bb01666aea34cad2f7",
+        "work/engine-night-20261210/mesh-bounds-v1/range_adapter.h": "86c6b8aa7fef35808174485a90c22117db0da27a62238c932fbff59b39bbd204",
+        "work/engine-night-20261210/light-transport-v7/backend.h": "3734e9ce5dc4efd6fd987a9597b3acab8cf241b3bb10140e0b26071be4a2f78d",
+        "work/engine-night-20261210/light-transport-v7/qualified_sources_v7.h": "9996b9b78cf8cfaa9331227bd9d084152e2de6ba90c9eeea5a32102ed5f39651",
+        "work/engine-night-20261210/uniform-cache-v1/uniform_cache.h": "3d4f78b1e9a00fc1baf969e8627c6b8a4d03c6e12030cbb0dc31f08d8d1700e1",
+        "work/engine-night-20261210/light-transport-v6/light_transport_v6.h": "151fe3867a52844f2a2d01b59a957488f1c76d423d252a32c14310de6ea9d2de",
+        "work/engine-night-20261210/light-transport-v6/qualified_sources_v6.h": "639d1459d8d39e9c3f655a2c002dd51a6d637d218db50883790a2a31d5a9a254",
+        "work/engine-night-20261210/light-transport/light_transport.h": "dcb64ea67356974ecefa2555a3da69130e88b609c6ef52ca00f3d32a0eb02fd6",
+        "work/engine-night-20261210/light-transport/bounded_storage.h": "1b81de6815e00424f12d3379f25ab6eef676c0ebd2c1c57ab1bf7f3afe1d42b2",
+        "work/engine-night-20261210/lights/translation-research/proposal-v6/relative_snapshot.h": "bb3b8adbda34db2b0d1b079002f89a5b37eaf93c605a5939efabe6e4589daa2b",
+        "work/engine-night-20261210/lights/translation-research/proposal-v6/range-contract-v1/range_snapshot.h": "549e701e5f95e0372b3cffd013e2d04719ce7f665e57f798519f070c1115a5a6"
+      },
+      "compileFlags": [
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-fno-stack-protector",
+        "-fvisibility=hidden",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fPIC",
+        "-shared",
+        "-nostdlib",
+        "-Wl,--no-undefined",
+        "-Wl,-z,max-page-size=16384"
+      ],
+      "expected": {
+        "armeabi-v7a": {
+          "target": "armv7a-linux-androideabi26",
+          "bytes": 78896,
+          "sha256": "aec5c4f3aacac98e702861e82e79a8d09b919d9b83ad5d66ee96f0517dc3a821",
+          "elfClass": 1,
+          "machine": 40
+        },
+        "arm64-v8a": {
+          "target": "aarch64-linux-android26",
+          "bytes": 56656,
+          "sha256": "8668bef1860c7774fa80bec2423e3e7d2831331446608752b80cda4798df1aa2",
+          "elfClass": 2,
+          "machine": 183
+        },
+        "x86_64": {
+          "target": "x86_64-linux-android26",
+          "bytes": 63952,
+          "sha256": "392bd92d617db903948c9d62de1450c90737f844b773bac6cda91b42369aff16",
+          "elfClass": 2,
+          "machine": 62
+        }
+      }
+    }
+  ],
+  "NDK": {
+    "revision": "27.3.13750724",
+    "url": "https://dl.google.com/android/repository/android-ndk-r27d-windows.zip",
+    "bytes": 781506724,
+    "sha1": "56607cbccd3642d4a1991f6bb3114a00f884f426",
+    "sha256": "82094f53e66a76b6a9ec4fc35a5076091a92de3b91d13c5d4a7cfdb226304c59"
+  },
+  "runtimeEnabled": false,
+  "actualGame": false,
+  "scope": "Cross-compile exact native test components only; no APK, Game, Android, GPU, private key or runtime activation."
+}
