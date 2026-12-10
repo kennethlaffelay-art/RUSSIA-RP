@@ -1,0 +1,987 @@
+{
+  "schema": "current-native-live-producer-integration-map-RO-v1",
+  "createdUTC": "2026-12-10T01:10:58.227805+00:00",
+  "status": "completed-scoped-static-map-no-activation",
+  "sourceBinding": {
+    "work/crmp-mobile-rebase-20261206/client/revc-android/native/src/core/Camera.h": "3eb754bc68d50098ed42d5a05cfc0d0e17be15495114d0268ca3444f8cc103b7",
+    "work/crmp-mobile-rebase-20261206/client/revc-android/native/src/math/Matrix.h": "af421d04d4eae87e3ff0a957f610726fc727df2b7cd3d290c33e74716449bdae",
+    "work/crmp-mobile-rebase-20261206/client/revc-android/native/src/renderer/PointLights.cpp": "f5096e899244c6d81bcacc5476d63ad85a6590e3e5bc30b127825d9f85591a9e",
+    "work/crmp-mobile-rebase-20261206/client/revc-android/native/src/renderer/PointLights.h": "2f41ae55644a7fa647355fccb974ef784622d27a9e6c43f7f8316899988a202e",
+    "work/engine-night-20261210/source-audit/live-producer-map/README.md": "605fd6987159f05ee165924a5b1bc1eb8aa1caf8ec1ba81a77fc24603e4e5eca",
+    "work/engine-night-20261210/source-audit/live-producer-map/camera-matrix-frame.json": "f2fdbc80a25ec54a07c3415dbfaf29b6588a82df5e0b05946ccaa34e6c18c6c9",
+    "work/engine-night-20261210/source-audit/live-producer-map/count-reference-snippets.json": "f3f735c603e9e5734cd2f2a88d0069053fdd806fca01267c1e5136e187dfb704",
+    "work/engine-night-20261210/source-audit/live-producer-map/count_refs.py": "68ad853a78275ac1d66d4407c902ed87c9a3a734410c5d1f2f12dd9c11956536",
+    "work/engine-night-20261210/source-audit/live-producer-map/extend_static.py": "da5dd8e8567fd786a8bc5671ea2ca1cb879d7f742ba9f19db7c81096e2c0725b",
+    "work/engine-night-20261210/source-audit/live-producer-map/inventory_native.py": "e7fe3cc8e9b2ecd94c3ba62dff62e22b61d162bb8d778a31ec8558cf48dfe179",
+    "work/engine-night-20261210/source-audit/live-producer-map/native-inventory.json": "1a9119da1a8a8159dea6d84a2c9a99d20b52013a4a79831e7c360a59b4a3c45d",
+    "work/engine-night-20261210/source-audit/live-producer-map/resolve_static_globals.py": "4c37ab9c6c4e8c463a98b38ba63c782e475ea810a2aeea7bae20c04c7cf2424b",
+    "work/engine-night-20261210/source-audit/live-producer-map/seal_map.py": "86cfea689ca4c632d3f60b41b0657cf1db0ae27ea6b19979610237204672bb3f",
+    "work/engine-night-20261210/source-audit/live-producer-map/selected-global-joins.json": "e61634d33cff3033b075574b00aaca93d4add2c283fbeaf9fda4878a2bbf18df",
+    "work/engine-skin-20261210/build/game/246-full-build-report.json": "653c0080f42e9a65c6b92f7e45fe6bbc170fb6a0e8983b076f849b61fcb02698",
+    "work/engine-skin-20261210/materials/material_bridge.cpp": "451fb7330655879198fce744d2c0bff5c2f6043efc6c473611757c2e060cde74",
+    "work/engine-upgrade-20261208/lighting/headlight-energy-research/energy-static-proof.json": "8460b0dba32e039c49d9ca630130e67fe73d906c62e8ddffb9eb9e3ce73b0215",
+    "work/engine-upgrade-20261208/lighting/headlight-energy-research/energy-vm-proof.json": "526c868027aecdab54db055e406bfb29ed567fd45439eb564c3e94a9ee01b951",
+    "work/engine-upgrade-20261208/lighting/headlights/actual-native-abi-verification.json": "92caaa64919e002e2c9ae511b2016289536f54f882e8340041c2821cb099b613",
+    "work/engine-upgrade-20261208/lighting/headlights/native-interface-proof.json": "d014eb60f8c18186a4e3d6233af46f56e54114deeb1f54be69f719a6c60289ab",
+    "work/engine-upgrade-20261208/lighting/headlights/verify_native_abi.py": "d853847be4aabcc28a59e2eb4e938c67463c190a439b4dc41cbafae251cee41c",
+    "work/engine-upgrade-20261208/lighting/world-boundary-research/audit_boundary.py": "8f6e013201129837211a9cc2a2c84ae38e5a5129dda3ffe8c2b316b1185c3d36",
+    "work/engine-upgrade-feasibility-20261206/native.json": "88bfd72cafe540e684c9ce6d5513f8d0690175b8da11e0da1cbb157cea780c64",
+    "work/engine-upgrade-feasibility-20261206/revc.json": "08010ce9eb44eb19e3d78a7c847800a4db1aba382ff0a96bca156ff506facd0a",
+    "work/render-upgrade-20261207/shadows/prove_consumer.py": "8f621a93003065814626f7a32412b3030886850f8c8f0c525bf6d59f8a1b453e",
+    "work/scene-upgrade-20261206/native-research/audit_shadows.py": "347d4ec205027016bf8f053141b93fbdf3813781de0cd7cf0ac3f631144a3584"
+  },
+  "nativeExternalPrerequisitesNotSourcePayload": [
+    {
+      "path": "work/interior-native-audit/arm64-v8a/libGame.so",
+      "bytes": 8978056,
+      "sha256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+      "closedLibraryNotCopiedIntoThisSourceStage": true
+    },
+    {
+      "path": "work/interior-native-audit/armeabi-v7a/libGame.so",
+      "bytes": 7025288,
+      "sha256": "f0837bbbc850f984a78529e61f2f626adc20aa684b0a97dc8089db0efce91e17",
+      "closedLibraryNotCopiedIntoThisSourceStage": true
+    }
+  ],
+  "ABIs": {
+    "arm64-v8a": {
+      "fileObservedSymbols": {
+        "_ZN12CPointLights8AddLightEh7CVectorS0_ffffhbP7CEntity": {
+          "address": 7166916,
+          "size": 308
+        },
+        "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity": {
+          "address": 7167224,
+          "size": 560
+        },
+        "_ZN9ES2Shader17SetMatrixConstantE24RQShaderMatrixConstantIDPKf": {
+          "address": 2499436,
+          "size": 132
+        },
+        "_ZN9ES2Shader6SelectEv": {
+          "address": 2499984,
+          "size": 1292
+        },
+        "_Z25RQ_Command_rqSelectShaderRPc": {
+          "address": 2502264,
+          "size": 680
+        },
+        "_Z13RQDrawIndexedP8RQShader10RQDrawModejPv": {
+          "address": 2526548,
+          "size": 292
+        },
+        "_Z24RQ_Command_rqDrawIndexedRPc": {
+          "address": 2493780,
+          "size": 660
+        },
+        "_ZN11RenderQueue10InitializeEv": {
+          "address": 2522180,
+          "size": 144
+        },
+        "_ZN11RenderQueue7ProcessEv": {
+          "address": 2521044,
+          "size": 164
+        }
+      },
+      "fileObservedCallEdges": {
+        "_ZN12CPointLights8AddLightEh7CVectorS0_ffffhbP7CEntity": [],
+        "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity": [
+          {
+            "PC": "0x6d5ec8",
+            "symbol": "_Z26AddAnExtraDirectionalLightP7RpWorldffffff",
+            "unresolvedIndirectRegister": null
+          }
+        ],
+        "_ZN9ES2Shader17SetMatrixConstantE24RQShaderMatrixConstantIDPKf": [
+          {
+            "PC": "0x26239c",
+            "symbol": "_ZneRK8RQMatrixS1_",
+            "unresolvedIndirectRegister": null
+          }
+        ],
+        "_ZN9ES2Shader6SelectEv": [
+          {
+            "PC": "0x2625c4",
+            "symbol": "_ZN11RenderQueue5FlushEv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262608",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262614",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262620",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x26262c",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262638",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262644",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262650",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x26265c",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262668",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262674",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262680",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x26268c",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262698",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x2626a4",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x2626b0",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x2626bc",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x2626c8",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x2626d4",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x2626e0",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x2626ec",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x2626f8",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262704",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262710",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x26271c",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262a28",
+            "symbol": "_Z14OS_MutexObtainPv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262a58",
+            "symbol": "_Z15OS_MutexReleasePv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262a68",
+            "symbol": "_ZN11RenderQueue7ProcessEv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262a8c",
+            "symbol": "_ZN11RenderQueue5FlushEv",
+            "unresolvedIndirectRegister": null
+          }
+        ],
+        "_Z25RQ_Command_rqSelectShaderRPc": [
+          {
+            "PC": "0x262ea4",
+            "symbol": "_Z14RQ_CheckThreadv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262ec4",
+            "symbol": "glUseProgram",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262f3c",
+            "symbol": "glUniform1fv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x262fb0",
+            "symbol": "glVertexAttrib4fv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x263000",
+            "symbol": "glUniform2fv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x26301c",
+            "symbol": "glUniform3fv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x263094",
+            "symbol": "glUniformMatrix3fv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x2630b4",
+            "symbol": "glUniformMatrix4fv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x2630d0",
+            "symbol": "glUniform4fv",
+            "unresolvedIndirectRegister": null
+          }
+        ],
+        "_Z13RQDrawIndexedP8RQShader10RQDrawModejPv": [
+          {
+            "PC": "0x268d78",
+            "symbol": null,
+            "unresolvedIndirectRegister": "x8"
+          },
+          {
+            "PC": "0x268dfc",
+            "symbol": "_Z14OS_MutexObtainPv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x268e2c",
+            "symbol": "_Z15OS_MutexReleasePv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x268e3c",
+            "symbol": "_ZN11RenderQueue7ProcessEv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x268e64",
+            "symbol": "_ZN11RenderQueue5FlushEv",
+            "unresolvedIndirectRegister": null
+          }
+        ],
+        "_Z24RQ_Command_rqDrawIndexedRPc": [
+          {
+            "PC": "0x260da0",
+            "symbol": "_Z21ES2BindActiveTexturesv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x260e58",
+            "symbol": "glVertexAttribPointer",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x260e60",
+            "symbol": "glDisableVertexAttribArray",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x260e84",
+            "symbol": "glVertexAttribPointer",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x260e8c",
+            "symbol": "glDisableVertexAttribArray",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x260eb0",
+            "symbol": "glVertexAttribPointer",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x260eb8",
+            "symbol": "glDisableVertexAttribArray",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x260edc",
+            "symbol": "glVertexAttribPointer",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x260ee4",
+            "symbol": "glDisableVertexAttribArray",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x260f08",
+            "symbol": "glVertexAttribPointer",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x260f10",
+            "symbol": "glDisableVertexAttribArray",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x260f34",
+            "symbol": "glVertexAttribPointer",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x260f3c",
+            "symbol": "glDisableVertexAttribArray",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x260f60",
+            "symbol": "glVertexAttribPointer",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x260f68",
+            "symbol": "glDisableVertexAttribArray",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x260f8c",
+            "symbol": "glDrawElements",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x260fb4",
+            "symbol": "glDrawElements",
+            "unresolvedIndirectRegister": null
+          }
+        ],
+        "_ZN11RenderQueue10InitializeEv": [
+          {
+            "PC": "0x267c54",
+            "symbol": "_Znwm",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x267c5c",
+            "symbol": "_ZN11RenderQueueC1Ev",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x267c74",
+            "symbol": "_Z22OS_ThreadUnmakeCurrentv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x267c78",
+            "symbol": "_Z18OS_SemaphoreCreatev",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x267c88",
+            "symbol": "_Z18OS_SemaphoreCreatev",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x267cb8",
+            "symbol": "_Z15OS_ThreadLaunchPFjPvES_jPKci16OSThreadPriority",
+            "unresolvedIndirectRegister": null
+          }
+        ],
+        "_ZN11RenderQueue7ProcessEv": [
+          {
+            "PC": "0x267808",
+            "symbol": null,
+            "unresolvedIndirectRegister": "x8"
+          },
+          {
+            "PC": "0x267824",
+            "symbol": "_Z14OS_MutexObtainPv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x26784c",
+            "symbol": "_Z15OS_MutexReleasePv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x267860",
+            "symbol": "_Z15OS_MutexReleasePv",
+            "unresolvedIndirectRegister": null
+          }
+        ]
+      },
+      "lightRecord": {
+        "capacity": 32,
+        "bytes": 56,
+        "NumLightsBytes": 4,
+        "positionOffset": 0,
+        "directionOffset": 12,
+        "radiusOffset": 24,
+        "effectiveRGBOffset": 28,
+        "entityPointerOffset": 40,
+        "entityPointerBytes": 8,
+        "kindFogShadowBytesOffset": 48,
+        "evidence": "Reused exact-native synthetic ABI proof, not re-executed here; data and current packagedGame bytes match."
+      },
+      "cameraStorage": {
+        "name": "emu_cameraPosition",
+        "address": 8982892,
+        "size": 12,
+        "type": 1,
+        "section": 19
+      },
+      "TheCamera": {
+        "name": "TheCamera",
+        "address": 12298448,
+        "size": 3504,
+        "type": 1,
+        "section": 19
+      },
+      "frameCounter": {
+        "name": "_ZN6CTimer14m_FrameCounterE",
+        "address": 12436880,
+        "size": 4,
+        "type": 1,
+        "section": 19
+      },
+      "RQCheckThreadNoOp": [
+        {
+          "address": "0x267d58",
+          "op": "ret",
+          "args": ""
+        }
+      ],
+      "InitA64CacheOnlyReferences": [
+        "_ZN12CPointLights15aCachedMapReadsE",
+        "_ZN12CPointLights21aCachedMapReadResultsE",
+        "_ZN12CPointLights15NextCachedValueE"
+      ],
+      "nativeCountResetBoundaryProven": false,
+      "nativeCameraFrameContextCoherenceProven": false,
+      "nativeBufferLeaseProven": false
+    },
+    "armeabi-v7a": {
+      "fileObservedSymbols": {
+        "_ZN12CPointLights8AddLightEh7CVectorS0_ffffhbP7CEntity": {
+          "address": 5968853,
+          "size": 420
+        },
+        "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity": {
+          "address": 5969273,
+          "size": 704
+        },
+        "_ZN9ES2Shader17SetMatrixConstantE24RQShaderMatrixConstantIDPKf": {
+          "address": 1888577,
+          "size": 98
+        },
+        "_ZN9ES2Shader6SelectEv": {
+          "address": 1889001,
+          "size": 1216
+        },
+        "_Z25RQ_Command_rqSelectShaderRPc": {
+          "address": 1890969,
+          "size": 468
+        },
+        "_Z13RQDrawIndexedP8RQShader10RQDrawModejPv": {
+          "address": 1913617,
+          "size": 224
+        },
+        "_Z24RQ_Command_rqDrawIndexedRPc": {
+          "address": 1883709,
+          "size": 556
+        },
+        "_ZN11RenderQueue10InitializeEv": {
+          "address": 1909857,
+          "size": 128
+        },
+        "_ZN11RenderQueue7ProcessEv": {
+          "address": 1908785,
+          "size": 116
+        }
+      },
+      "fileObservedCallEdges": {
+        "_ZN12CPointLights8AddLightEh7CVectorS0_ffffhbP7CEntity": [],
+        "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity": [
+          {
+            "PC": "0x5b17bc",
+            "symbol": "_Z26AddAnExtraDirectionalLightP7RpWorldffffff",
+            "unresolvedIndirectRegister": null
+          }
+        ],
+        "_ZN9ES2Shader17SetMatrixConstantE24RQShaderMatrixConstantIDPKf": [
+          {
+            "PC": "0x1cd158",
+            "symbol": "_ZneRK8RQMatrixS1_",
+            "unresolvedIndirectRegister": null
+          }
+        ],
+        "_ZN9ES2Shader6SelectEv": [
+          {
+            "PC": "0x1cd308",
+            "symbol": "_ZN11RenderQueue5FlushEv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd34a",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd354",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd35e",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd368",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd372",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd37c",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd386",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd390",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd39a",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd3a4",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd3ae",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd3b8",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd3c2",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd3cc",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd3d6",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd3e0",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd3ea",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd3f4",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd3fe",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd408",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd412",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd41c",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd426",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd430",
+            "symbol": "_ZN16ES2VectorBinding5ApplyEj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cd778",
+            "symbol": "_ZN11RenderQueue5FlushEv",
+            "unresolvedIndirectRegister": null
+          }
+        ],
+        "_Z25RQ_Command_rqSelectShaderRPc": [
+          {
+            "PC": "0x1cdaac",
+            "symbol": "_Z14RQ_CheckThreadv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cdac8",
+            "symbol": "glUseProgram",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cdb3c",
+            "symbol": "glUniform1fv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cdb6c",
+            "symbol": "glVertexAttrib4fv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cdb80",
+            "symbol": "glUniform2fv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cdb94",
+            "symbol": "glUniform3fv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cdba8",
+            "symbol": "glUniform4fv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cdbe4",
+            "symbol": "glUniformMatrix3fv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cdbfa",
+            "symbol": "glUniformMatrix4fv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cdc0e",
+            "symbol": "glUniform4fv",
+            "unresolvedIndirectRegister": null
+          }
+        ],
+        "_Z13RQDrawIndexedP8RQShader10RQDrawModejPv": [
+          {
+            "PC": "0x1d3322",
+            "symbol": null,
+            "unresolvedIndirectRegister": "r1"
+          },
+          {
+            "PC": "0x1d33e8",
+            "symbol": "_ZN11RenderQueue5FlushEv",
+            "unresolvedIndirectRegister": null
+          }
+        ],
+        "_Z24RQ_Command_rqDrawIndexedRPc": [
+          {
+            "PC": "0x1cbe68",
+            "symbol": "_Z21ES2BindActiveTexturesv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cbeb6",
+            "symbol": "glVertexAttribPointer",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cbebc",
+            "symbol": "glDisableVertexAttribArray",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cbee0",
+            "symbol": "glVertexAttribPointer",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cbee6",
+            "symbol": "glDisableVertexAttribArray",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cbf0c",
+            "symbol": "glVertexAttribPointer",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cbf12",
+            "symbol": "glDisableVertexAttribArray",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cbf38",
+            "symbol": "glVertexAttribPointer",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cbf3e",
+            "symbol": "glDisableVertexAttribArray",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cbf64",
+            "symbol": "glVertexAttribPointer",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cbf6a",
+            "symbol": "glDisableVertexAttribArray",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cbf90",
+            "symbol": "glVertexAttribPointer",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cbf96",
+            "symbol": "glDisableVertexAttribArray",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cbfbc",
+            "symbol": "glVertexAttribPointer",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cbfc2",
+            "symbol": "glDisableVertexAttribArray",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cbff0",
+            "symbol": "glDrawElements",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1cc00e",
+            "symbol": "glDrawElements",
+            "unresolvedIndirectRegister": null
+          }
+        ],
+        "_ZN11RenderQueue10InitializeEv": [
+          {
+            "PC": "0x1d246a",
+            "symbol": "_Znwj",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1d246e",
+            "symbol": "_ZN11RenderQueueC2Ev",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1d2480",
+            "symbol": "_Z22OS_ThreadUnmakeCurrentv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1d2490",
+            "symbol": "_Z18OS_SemaphoreCreatev",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1d2496",
+            "symbol": "_Z18OS_SemaphoreCreatev",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1d24b0",
+            "symbol": "_Z15OS_ThreadLaunchPFjPvES_jPKci16OSThreadPriority",
+            "unresolvedIndirectRegister": null
+          }
+        ],
+        "_ZN11RenderQueue7ProcessEv": [
+          {
+            "PC": "0x1d204e",
+            "symbol": null,
+            "unresolvedIndirectRegister": "r1"
+          },
+          {
+            "PC": "0x1d2062",
+            "symbol": "_Z14OS_MutexObtainPv",
+            "unresolvedIndirectRegister": null
+          },
+          {
+            "PC": "0x1d2082",
+            "symbol": "_Z15OS_MutexReleasePv",
+            "unresolvedIndirectRegister": null
+          }
+        ]
+      },
+      "lightRecord": {
+        "capacity": 32,
+        "bytes": 48,
+        "NumLightsBytes": 4,
+        "positionOffset": 0,
+        "directionOffset": 12,
+        "radiusOffset": 24,
+        "effectiveRGBOffset": 28,
+        "entityPointerOffset": 40,
+        "entityPointerBytes": 4,
+        "kindFogShadowBytesOffset": 44,
+        "evidence": "Reused exact-native synthetic ABI proof, not re-executed here; data and current packagedGame bytes match."
+      },
+      "cameraStorage": {
+        "name": "emu_cameraPosition",
+        "address": 7029096,
+        "size": 12,
+        "type": 1,
+        "section": 19
+      },
+      "TheCamera": {
+        "name": "TheCamera",
+        "address": 9772968,
+        "size": 3328,
+        "type": 1,
+        "section": 19
+      },
+      "frameCounter": {
+        "name": "_ZN6CTimer14m_FrameCounterE",
+        "address": 9876752,
+        "size": 4,
+        "type": 1,
+        "section": 19
+      },
+      "RQCheckThreadNoOp": [
+        {
+          "address": "0x1d2544",
+          "op": "bx",
+          "args": "lr"
+        }
+      ],
+      "InitA64CacheOnlyReferences": [],
+      "nativeCountResetBoundaryProven": false,
+      "nativeCameraFrameContextCoherenceProven": false,
+      "nativeBufferLeaseProven": false
+    }
+  },
+  "revcReferenceNotDropIn": {
+    "declaredCounterBytes": 2,
+    "declaredRecordBytes": 44,
+    "entityParameterAbsent": true,
+    "nativeObservedCounterBytes": 4,
+    "nativeObservedRecordBytes": [
+      48,
+      56
+    ]
+  },
+  "unprovenActivationGates": [
+    "Global light count reset/snapshot boundary and supported kind semantics/selection/legacy-energy preservation.",
+    "Same-pass immutable accepted world lights, object transform, emu_cameraPosition and actual submitted shader constants; frameCounter alone is insufficient.",
+    "RQMatrix semantic ObjMatrix ID/order and exact immutable native queue payload/lifetime; no invented native uniforms or opcodes.",
+    "Actual renderer VBO/index/CPU-source ownership, revision/lifetime/stride/offset/draw range and deforming skin pose.",
+    "Real program/source/location/context generations and context-thread sink; RQ_CheckThread performs no validation.",
+    "Truthful raster/helper/native-material and shader/source/driver/camera uncertainty envelopes; unknown keeps cull OFF/KEEPALL.",
+    "Per-profile channel reservation and exclusion of double-counted native dynamic light contributions."
+  ],
+  "researchStoppedBeforeHardCapUTC": "2026-12-10T01:20:00Z",
+  "nativeFunctionsExecuted": 0,
+  "unknownLiveMemoryReads": 0,
+  "GLOrADBCalls": 0,
+  "hooksOrPatchesInstalled": 0,
+  "GameOrAPKBodyCopied": false,
+  "rawGameBodiesInSourceBinding": false,
+  "runtimeActivated": false,
+  "actualGameFrameObserved": false,
+  "physicalGPUQualified": false,
+  "FPSMeasured": false,
+  "limits": [
+    "All addresses/sizes/calls are exact static file evidence, not instructions to install a hook. Control flow, indirect calls and concurrency are not fully established.",
+    "Prior synthetic native ABI/energy proofs are reused and pinned; no duplicate native execution or emulator Game process occurred.",
+    "Thumb disassembly can contain literal words after return; getter relocation resolution treats its literal pool as data.",
+    "Closed native libraries/current APK remain external prerequisites. No copies were added to the source stage or sourceBinding; only two Game ZIP member bodies were rehashed."
+  ]
+}

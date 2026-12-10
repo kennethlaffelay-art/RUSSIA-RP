@@ -1,0 +1,74 @@
+{
+  "schema": "owned-QA-shutdown-source-only-peer-v1",
+  "createdUTC": "2026-12-10T01:11:30.817473+00:00",
+  "status": "guard-tightening-required-before-execution",
+  "reviewScope": "AST/read-only source review only; never imported either helper and never called CIM/ADB/kill/opened/socket",
+  "sourceBinding": {
+    "work/engine-night-20261210/android-lab/close_owned_qa.py": "4d8fe8078ce0ce974ed0e5a94b2cc48bdfb71e2dafe98cb0d2bd157fdc2ab11d",
+    "work/engine-night-20261210/android-lab/lab_common.py": "26194e13c5a329685267261d89caab3bfdf7674dca301fbe45a91906f51e9a5f",
+    "work/engine-night-20261210/android-lab/start_existing.py": "f73d570e1ebc707898d7770c4f0bb149aaf194df48463290865a3f1c078abed0",
+    "work/engine-night-20261210/android-lab/process.json": "11aa1f2fb5b35f5aefc489021b05b16a36a522067b6d91958712872ae2cff03c"
+  },
+  "ASTNodeCounts": {
+    "close_owned_qa.py": 990,
+    "lab_common.py": 257,
+    "start_existing.py": 932
+  },
+  "commandsExecutedByReview": [
+    "read source bytes",
+    "standard Python AST parse",
+    "SHA256 of named source/receipt",
+    "synthetic package-text membership witness"
+  ],
+  "ADBExecuted": false,
+  "processQueryExecuted": false,
+  "processKillExecuted": false,
+  "privateKeysRead": false,
+  "GameOrAPKExecuted": false,
+  "approvedProperties": [
+    "Final emu kill always uses explicit -P5062 -s emulator-5610 through argv list, with private env socket127.0.0.1:5062.",
+    "Final kill-server explicitly uses -P5062 and same private env, no default5037/5038 command.",
+    "CIM query interpolates validated positive integer receipt PID, not untrusted shell text; ExecutablePath and process name are checked.",
+    "Named AVD/config SHA and1278canonical source hashes are checked before the explicit shutdown calls.",
+    "No delete/settings/activity/user5580 commands exist. Argument arrays are passed without shell=True.",
+    "Current lab_common26194e and start_existingf73d source are benign at module top-level; their main starts only under __name__ guard."
+  ],
+  "requiredTightening": [
+    {
+      "id": "private-server-before-preflight",
+      "finding": "lab.adb runs the ordinary adb client, whose normal behavior can launch a missing ADB server. Current first lab.adb occurs before canonical/package guards. Thus failure of later guards is not strictly side-effect free if5062 has disappeared.",
+      "remedy": "Before first adb call require currently listening owned5062 and5610/5611; preferably bind/recheck the owned private server process, and stop if absent rather than auto-start. Existing exclusive lease/quiescent ownership remains an explicit premise."
+    },
+    {
+      "id": "exact-main-package-state",
+      "finding": "Unanchored substring checks accept versionCode1000/versionName2.4.60 and User0 false if another user has stopped/notLaunched true. pidof empty does not prove never-launched status.",
+      "actualSyntheticWitnessLegacyAccepts": true,
+      "syntheticDump": "versionCode=1000 minSdk=23\nversionName=2.4.60\nUser 0: stopped=false notLaunched=false\nUser 10: stopped=true notLaunched=true\n",
+      "remedy": "Parse exact versionCode100, exact versionName2.4.6, and the User0 row for exact stopped=true and notLaunched=true."
+    }
+  ],
+  "additionalContractNotes": [
+    {
+      "id": "hash-before-import",
+      "finding": "lab_common import and its start_existing import run before lab_common SHA is asserted. Current reviewed bytes are side-effect-free on import, so no current unsafe operation was observed.",
+      "remedy": "For the claimed hash-gated execution contract hash both named files before executing their module bodies, not only lab after import."
+    },
+    {
+      "id": "assert-configuration",
+      "finding": "All substantive guards use Python assert. They require a standard non-optimized interpreter and no inherited PYTHONOPTIMIZE.",
+      "remedy": "Invoke without -O and with PYTHONOPTIMIZE absent, or explicitly abort when __debug__ is false."
+    },
+    {
+      "id": "trusted-quiescent-ownership",
+      "finding": "Process/port/source checks precede shutdown with a time gap. They are evidence under an exclusive unchanged private-owner lease, not an adversarial TOCTOU/PID-reuse proof.",
+      "remedy": "Keep the exclusive lease, optionally recheck PID/port owner immediately before emu kill."
+    },
+    {
+      "id": "failure-after-first-shutdown",
+      "finding": "No receipt is written until both shutdowns and final checks pass. An error after emu kill can leave only outer stderr and no structured receipt.",
+      "remedy": "Preserve outer stdout/stderr and do not blindly rerun; an exclusive initial-intent/finally failure receipt would improve auditability."
+    }
+  ],
+  "packageInventoryScope": "The helper proves presence of four named packages, not absence of any extra packages; state that scope or explicitly enumerate the relevant package prefix.",
+  "reviewDoesNotAuthorizeExecution": true
+}

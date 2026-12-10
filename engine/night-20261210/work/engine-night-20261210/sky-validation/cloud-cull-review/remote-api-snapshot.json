@@ -1,0 +1,173 @@
+{
+  "runs": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "workflow_runs": [
+          {
+            "id": 48446330814,
+            "name": "Independently rebuild the controlled CPU cull renderer composition",
+            "status": "completed",
+            "conclusion": "success",
+            "run_number": 1,
+            "jobs_url": "https://api.github.com/repos/kennethlaffelay-art/RUSSIA-RP/actions/runs/48446330814/jobs",
+            "logs_url": "https://api.github.com/repos/kennethlaffelay-art/RUSSIA-RP/actions/runs/48446330814/logs",
+            "workflow_id": 447755335
+          }
+        ]
+      },
+      "isError": false
+    }
+  },
+  "jobs": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 148810810876,
+            "name": "verify",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 48446330814,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Allow long paths in this disposable Windows runner",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Fetch and authenticate official Windows NDK r27d",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Read exact Git objects and compare all three native artifacts",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Preserve bounded cross-host proof",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              }
+            ]
+          }
+        ]
+      },
+      "isError": false
+    }
+  },
+  "files": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "name: Independently rebuild the controlled CPU cull renderer composition\non:\n  push:\n    branches: [codex/engine-night-20261210]\n    paths: [.github/workflows/verify-cull-composition-night.yml, engine/night-20261210/work/engine-night-20261210/cloud-cull/verify_components_windows.py]\n  workflow_dispatch:\npermissions:\n  contents: read\nconcurrency:\n  group: rrp-night-render-cull-composition\n  cancel-in-progress: false\njobs:\n  verify:\n    if: github.ref == 'refs/heads/codex/engine-night-20261210'\n    runs-on: windows-2022\n    timeout-minutes: 15\n    defaults:\n      run:\n        shell: pwsh\n    steps:\n      - name: Allow long paths in this disposable Windows runner\n        run: git config --global core.longpaths true\n      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683\n        with:\n          persist-credentials: false\n          sparse-checkout: |\n            .github\n          sparse-checkout-cone-mode: true\n      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065\n        with:\n          python-version: '3.12'\n      - name: Fetch and authenticate official Windows NDK r27d\n        run: |\n          $ErrorActionPreference = 'Stop'\n          $componentStage = Join-Path $env:RUNNER_TEMP 'rrp-components-ndk'\n          New-Item -ItemType Directory -Path $componentStage | Out-Null\n          $componentArchive = Join-Path $componentStage 'ndk.zip'\n          & curl.exe --fail --location --retry 2 --max-time 300 https://dl.google.com/android/repository/android-ndk-r27d-windows.zip --output $componentArchive\n          if ($LASTEXITCODE -ne 0) { throw 'Official NDK download failed' }\n          if ((Get-Item -LiteralPath $componentArchive).Length -ne 781506724) { throw 'NDK byte count differs' }\n          if ((Get-FileHash -LiteralPath $componentArchive -Algorithm SHA1).Hash.ToLowerInvariant() -ne '56607cbccd3642d4a1991f6bb3114a00f884f426') { throw 'NDK primary SHA1 differs' }\n          if ((Get-FileHash -LiteralPath $componentArchive -Algorithm SHA256).Hash.ToLowerInvariant() -ne '82094f53e66a76b6a9ec4fc35a5076091a92de3b91d13c5d4a7cfdb226304c59') { throw 'NDK SHA256 differs' }\n          Expand-Archive -LiteralPath $componentArchive -DestinationPath $componentStage\n      - name: Read exact Git objects and compare all three native artifacts\n        run: |\n          $ErrorActionPreference = 'Stop'\n          @'\n          from pathlib import Path\n          import hashlib,os,subprocess\n          root=Path(os.environ['RUNNER_TEMP'])/'rrp-components-ndk'\n          prefix='engine/night-20261210/work/engine-night-20261210/cloud-cull/'\n          for name,digest in [('verify_components_windows.py','827f652233f0a0ebb29c9a84fc51287d80038625eb22c7953c5fc002f324bc3a'),('inputs.json','3663fdca6f773f49242692c62f17ffdaec7c018785a6e5383605eddcb5cf2cbb')]:\n              raw=subprocess.check_output(['git','show',os.environ['GITHUB_SHA']+':'+prefix+name])\n              assert 0<len(raw)<=65536 and hashlib.sha256(raw).hexdigest()==digest\n              with(root/name).open('xb')as f:f.write(raw)\n          '@ | python -\n          if ($LASTEXITCODE -ne 0) { throw 'Immutable Git bootstrap failed' }\n          $componentStage = Join-Path $env:RUNNER_TEMP 'rrp-components-ndk'\n          python (Join-Path $componentStage 'verify_components_windows.py') --manifest (Join-Path $componentStage 'inputs.json') --manifest-sha256 3663fdca6f773f49242692c62f17ffdaec7c018785a6e5383605eddcb5cf2cbb --ndk (Join-Path $componentStage 'android-ndk-r27d') --archive (Join-Path $componentStage 'ndk.zip') --out (Join-Path $componentStage 'proof.json')\n          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n      - name: Preserve bounded cross-host proof\n        if: always()\n        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n        with:\n          name: renderer-cull-composition-windows-${{ github.run_id }}\n          path: ${{ runner.temp }}/rrp-components-ndk/proof.json\n          if-no-files-found: warn\n          retention-days: 14\n",
+          "encoding": "utf-8",
+          "sha": "7efe9a695759014d00d785e038cea3fc7d289be1",
+          "display_url": "https://github.com/kennethlaffelay-art/RUSSIA-RP/blob/ed3dbd1d4f78503d10dfd82878cd648f6d516991/.github/workflows/verify-cull-composition-night.yml",
+          "display_title": "verify-cull-composition-night.yml"
+        },
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "\"\"\"Rebuild exact native components from immutable Git blobs on Windows r27d.\nOnly compilation/static ELF checks are performed; no payload is executed.\n\"\"\"\nfrom pathlib import Path,PurePosixPath\nfrom datetime import datetime,timezone\nimport argparse,hashlib,json,os,re,struct,subprocess,sys,tempfile\nCOMMON=['-std=c++17','-O2','-fno-fast-math','-ffreestanding','-fno-builtin','-fno-exceptions','-fno-rtti','-fno-stack-protector','-fvisibility=hidden','-Wall','-Wextra','-Werror','-fPIC','-shared','-nostdlib','-Wl,--no-undefined','-Wl,-z,max-page-size=16384']\ndef sha(b):return hashlib.sha256(b).hexdigest()\ndef file_hash(p,algorithm='sha256'):\n h=hashlib.new(algorithm)\n with p.open('rb')as f:\n  for b in iter(lambda:f.read(1024**2),b''):h.update(b)\n return h.hexdigest()\ndef safe(name):\n p=PurePosixPath(name);assert p.as_posix()==name and not p.is_absolute()and name.startswith('work/engine-night-20261210/')and all(re.fullmatch('[A-Za-z0-9_.-]+',s)and s not in('.','..')for s in p.parts)\n assert p.suffix not in('.key','.jks','.keystore','.pfx','.p12')and p.name!='.env';return p\ndef run(args):\n p=subprocess.run(list(map(str,args)),capture_output=True,timeout=120)\n if p.returncode:raise RuntimeError('Tool failed: '+str(args[0])+' '+(p.stdout+p.stderr).decode('utf8','replace')[-2500:])\n return p.stdout\ndef main():\n ap=argparse.ArgumentParser();ap.add_argument('--manifest',type=Path,required=True);ap.add_argument('--manifest-sha256',required=True);ap.add_argument('--ndk',type=Path,required=True);ap.add_argument('--archive',type=Path);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--local-workspace',type=Path);a=ap.parse_args()\n proof={'schema':'rrp-night-components-cross-host-native-proof-v1','createdUTC':datetime.now(timezone.utc).isoformat(),'status':'failed','projects':[],'actualGame':False,'AndroidOrGraphicsDriverExecuted':False,'payloadExecuted':False,'runtimeEnabled':False,'privateKeysRead':False,'localDryRun':a.local_workspace is not None};output_allowed=False\n try:\n  assert sys.platform=='win32'and re.fullmatch('[0-9a-f]{64}',a.manifest_sha256)and file_hash(a.manifest)==a.manifest_sha256\n  m=json.loads(a.manifest.read_bytes());assert m['schema']=='rrp-night-components-cross-host-input-v1'and len(m['projects'])==1 and m['sourcePrefix']=='engine/night-20261210/'\n  local=a.local_workspace.resolve()if a.local_workspace else None;commit=os.environ.get('GITHUB_SHA');assert local is not None or re.fullmatch('[0-9a-f]{40}',commit or'')\n  base=(Path(tempfile.gettempdir())/'rrp-components-local-validation')if local else Path(os.environ['RUNNER_TEMP']).resolve();base.mkdir(exist_ok=True,parents=True)\n  assert a.out.resolve().is_relative_to((local/'work/engine-night-20261210/cloud-cull').resolve()if local else base)and not a.out.exists();output_allowed=True\n  ndk=a.ndk.resolve();assert '27.3.13750724'in(ndk/'source.properties').read_text('utf8');bin=ndk/'toolchains/llvm/prebuilt/windows-x86_64/bin';clang=bin/'clang++.exe';nm=bin/'llvm-nm.exe';assert clang.is_file()and nm.is_file()\n  if local:proof['officialArchiveVerifiedInThisDryRun']=False\n  else:\n   expected=m['NDK'];assert a.archive and a.archive.stat().st_size==expected['bytes']and file_hash(a.archive,'sha1')==expected['sha1']and file_hash(a.archive)==expected['sha256'];proof['officialArchiveVerifiedInThisRun']=True;proof['NDK']=expected\n  proof.update(sourceCommit=commit if not local else None,sourceManifestSHA256=a.manifest_sha256,verificationSourceSHA256=file_hash(Path(__file__)),compilerVersion=run([clang,'--version']).decode('utf8','replace')[:1000])\n  def get(name):\n   safe(name)\n   if local:\n    p=local/name;assert p.is_file()and not p.is_symlink()and 0<p.stat().st_size<=2*1024**2;return p.read_bytes()\n   obj=commit+':'+m['sourcePrefix']+name;count=int(run(['git','cat-file','-s',obj]));assert 0<count<=2*1024**2;data=run(['git','show',obj]);assert len(data)==count;return data\n  with tempfile.TemporaryDirectory(prefix='rrp-components-',dir=base)as temporary:\n   temporary=Path(temporary);assert temporary.resolve().parent==base.resolve()and not temporary.is_symlink();source=temporary/'source';source.mkdir();allpins={}\n   for project in m['projects']:\n    assert project['compileFlags']==COMMON and re.fullmatch('[a-z0-9-]+',project['label'])and project['entryCpp']in project['sourceBinding']\n    report=project['sourceBuildReport'];raw=get(report['path']);assert sha(raw)==report['sha256'];assert json.loads(raw)['sourceBinding']==project['sourceBinding']\n    for name,pin in project['sourceBinding'].items():\n     body=get(name);assert re.fullmatch('[a-f0-9]{64}',pin)and sha(body)==pin\n     if name in allpins:assert allpins[name]==pin;continue\n     allpins[name]=pin;target=source/name;target.parent.mkdir(parents=True,exist_ok=True)\n     with target.open('xb')as f:f.write(body)\n   assert len(allpins)<=128 and sum((source/n).stat().st_size for n in allpins)<=8*1024**2\n   assert all(file_hash(source/n)==pin for n,pin in allpins.items());proof.update(sourceInputs=len(allpins),allSourcePinsVerifiedBeforeCompile=True,sourceBinding=allpins)\n   for project in m['projects']:\n    entry={'label':project['label'],'sourceBuildReport':project['sourceBuildReport'],'ABIs':{}}\n    for abi,expected in project['expected'].items():\n     assert abi in('armeabi-v7a','arm64-v8a','x86_64');folder=temporary/project['label']/abi;folder.mkdir(parents=True);artifact=folder/'uniform-cache-tests.so'\n     runtime=Path(run([clang,'--target='+expected['target'],'--print-libgcc-file-name']).decode().strip());assert runtime.is_file()and runtime.is_relative_to(bin.parent)\n     args=[clang,'--target='+expected['target'],*COMMON,source/project['entryCpp'],runtime,'-o',artifact];run(args);body=artifact.read_bytes();assert body[:4]==b'\\x7fELF'and body[4]==expected['elfClass']and int.from_bytes(body[18:20],'little')==expected['machine'];assert len(body)==expected['bytes']and sha(body)==expected['sha256'],'Native ELF bytes differ; exact comparison stays failed'\n     assert not run([nm,'--undefined-only',artifact]).strip();bits=body[4];offset=struct.unpack_from('<Q'if bits==2 else'<I',body,32 if bits==2 else 28)[0];size,count=struct.unpack_from('<HH',body,54 if bits==2 else 42);loads=[]\n     for i in range(count):\n      fields=struct.unpack_from('<IIQQQQQQ'if bits==2 else'<IIIIIIII',body,offset+i*size)\n      if fields[0]==1:\n       pos,address=(fields[2],fields[3])if bits==2 else(fields[1],fields[2]);assert fields[7]>=16384 and(address-pos)%16384==0;loads.append(fields[7])\n     assert loads;entry['ABIs'][abi]={'sha256':sha(body),'bytes':len(body),'byteIdentical':True,'undefinedImports':0,'loadAlignments':loads,'passed':True};print(json.dumps({'project':project['label'],'abi':abi,'sha256':sha(body),'byteIdentical':True}),flush=True)\n    assert len(entry['ABIs'])==3;proof['projects'].append(entry)\n   assert all(file_hash(source/n)==pin for n,pin in allpins.items());proof.update(allSourcePinsUnchangedAfterCompile=True,status='passed')\n except Exception as e:proof['error']=str(e)[:2500]\n finally:\n  proof['limits']=['Cross-host native compilation and static byte/import/alignment checks only. Android, hostGPU, ARMVM and Game scopes remain separate.','Local dry-run does not reverify the781MB official archive; cloud mode requires exact size/SHA1/SHA256 before any compilation.'];print('RRP_NIGHT_COMPONENTS_BEGIN',flush=True);print(json.dumps(proof,sort_keys=True),flush=True);print('RRP_NIGHT_COMPONENTS_END',flush=True)\n  if output_allowed and not a.out.exists():\n   a.out.parent.mkdir(parents=True,exist_ok=True)\n   with a.out.open('x',encoding='utf8',newline='\\n')as f:f.write(json.dumps(proof,indent=2,sort_keys=True)+'\\n')\n return 0 if proof['status']=='passed'else 1\nif __name__=='__main__':raise SystemExit(main())\n",
+          "encoding": "utf-8",
+          "sha": "c7b98553f42d55bbc221a52859797bdf8813033b",
+          "display_url": "https://github.com/kennethlaffelay-art/RUSSIA-RP/blob/ed3dbd1d4f78503d10dfd82878cd648f6d516991/engine/night-20261210/work/engine-night-20261210/cloud-cull/verify_components_windows.py",
+          "display_title": "verify_components_windows.py"
+        },
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\r\n  \"schema\": \"rrp-night-components-cross-host-input-v1\",\r\n  \"sourcePrefix\": \"engine/night-20261210/\",\r\n  \"projects\": [\r\n    {\r\n      \"label\": \"cull-mesh-backend\",\r\n      \"entryCpp\": \"work/engine-night-20261210/cull-mesh-backend-lab/test_driver.cpp\",\r\n      \"sourceBuildReport\": {\r\n        \"path\": \"work/engine-night-20261210/cull-mesh-backend-lab/build/r-f4812699/report.json\",\r\n        \"sha256\": \"54c9096724106ae2ce7892103241e13e065edc806b8f3652a4163467c24c38b3\"\r\n      },\r\n      \"sourceBinding\": {\r\n        \"work/engine-night-20261210/cull-mesh-backend-lab/controlled_plan.h\": \"d3225abd449027ac8835aad90aec67dc9473a7bd7c9929b045d7931486c42303\",\r\n        \"work/engine-night-20261210/cull-mesh-backend-lab/test_driver.cpp\": \"ff144018bc0000f55c4f74825aa02bea9f972e7c3923506b3dd1ff440aa3cfef\",\r\n        \"work/engine-night-20261210/cull-mesh-backend-lab/build_and_test.py\": \"d70660ec4e2ed98a4ad7138ad4e4a210088aac0c17cae31ac3bcaccc02d6e8ee\",\r\n        \"work/engine-night-20261210/light-volume-cull-v1/light_volume_cull.h\": \"cd67cb99b331e0f729a606c3ae050b8868e6547f42ce10926a9f1bce869068b7\",\r\n        \"work/engine-night-20261210/mesh-backend-lab/prepared_mesh.h\": \"f80b161750d3f69a01baff6f5484e401e1be5f1ca6dafaf84bcaaed4f2a36560\",\r\n        \"work/engine-night-20261210/mesh-backend-lab/mesh_fixtures.h\": \"57a4bf38e471a3c91442f4db17e16ac614ea76a2cfa7e85b61609d4660653b85\",\r\n        \"work/engine-night-20261210/mesh-bounds-v1/mesh_bounds.h\": \"daacc1be21360adbebd6cfbe2b189ffcccff3bc54b5f52bb01666aea34cad2f7\",\r\n        \"work/engine-night-20261210/mesh-bounds-v1/range_adapter.h\": \"86c6b8aa7fef35808174485a90c22117db0da27a62238c932fbff59b39bbd204\",\r\n        \"work/engine-night-20261210/light-transport-v7/backend.h\": \"3734e9ce5dc4efd6fd987a9597b3acab8cf241b3bb10140e0b26071be4a2f78d\",\r\n        \"work/engine-night-20261210/light-transport-v7/qualified_sources_v7.h\": \"9996b9b78cf8cfaa9331227bd9d084152e2de6ba90c9eeea5a32102ed5f39651\",\r\n        \"work/engine-night-20261210/uniform-cache-v1/uniform_cache.h\": \"3d4f78b1e9a00fc1baf969e8627c6b8a4d03c6e12030cbb0dc31f08d8d1700e1\",\r\n        \"work/engine-night-20261210/light-transport-v6/light_transport_v6.h\": \"151fe3867a52844f2a2d01b59a957488f1c76d423d252a32c14310de6ea9d2de\",\r\n        \"work/engine-night-20261210/light-transport-v6/qualified_sources_v6.h\": \"639d1459d8d39e9c3f655a2c002dd51a6d637d218db50883790a2a31d5a9a254\",\r\n        \"work/engine-night-20261210/light-transport/light_transport.h\": \"dcb64ea67356974ecefa2555a3da69130e88b609c6ef52ca00f3d32a0eb02fd6\",\r\n        \"work/engine-night-20261210/light-transport/bounded_storage.h\": \"1b81de6815e00424f12d3379f25ab6eef676c0ebd2c1c57ab1bf7f3afe1d42b2\",\r\n        \"work/engine-night-20261210/lights/translation-research/proposal-v6/relative_snapshot.h\": \"bb3b8adbda34db2b0d1b079002f89a5b37eaf93c605a5939efabe6e4589daa2b\",\r\n        \"work/engine-night-20261210/lights/translation-research/proposal-v6/range-contract-v1/range_snapshot.h\": \"549e701e5f95e0372b3cffd013e2d04719ce7f665e57f798519f070c1115a5a6\"\r\n      },\r\n      \"compileFlags\": [\r\n        \"-std=c++17\",\r\n        \"-O2\",\r\n        \"-fno-fast-math\",\r\n        \"-ffreestanding\",\r\n        \"-fno-builtin\",\r\n        \"-fno-exceptions\",\r\n        \"-fno-rtti\",\r\n        \"-fno-stack-protector\",\r\n        \"-fvisibility=hidden\",\r\n        \"-Wall\",\r\n        \"-Wextra\",\r\n        \"-Werror\",\r\n        \"-fPIC\",\r\n        \"-shared\",\r\n        \"-nostdlib\",\r\n        \"-Wl,--no-undefined\",\r\n        \"-Wl,-z,max-page-size=16384\"\r\n      ],\r\n      \"expected\": {\r\n        \"armeabi-v7a\": {\r\n          \"target\": \"armv7a-linux-androideabi26\",\r\n          \"bytes\": 80264,\r\n          \"sha256\": \"19ef689042b4aabc2420fefacf6e2e56bc3fb69f69da6c9e2accf33cc9ff14c4\",\r\n          \"elfClass\": 1,\r\n          \"machine\": 40\r\n        },\r\n        \"arm64-v8a\": {\r\n          \"target\": \"aarch64-linux-android26\",\r\n          \"bytes\": 61648,\r\n          \"sha256\": \"ebcb648fedada843fbec96f90461f9698c206df18e5a139aa0c271c557265078\",\r\n          \"elfClass\": 2,\r\n          \"machine\": 183\r\n        },\r\n        \"x86_64\": {\r\n          \"target\": \"x86_64-linux-android26\",\r\n          \"bytes\": 68840,\r\n          \"sha256\": \"7ce3535bb7399a4bdbc6bd434e33c0cc7d4577e0d1920643c0595b034c52e7e4\",\r\n          \"elfClass\": 2,\r\n          \"machine\": 62\r\n        }\r\n      }\r\n    }\r\n  ],\r\n  \"NDK\": {\r\n    \"revision\": \"27.3.13750724\",\r\n    \"url\": \"https://dl.google.com/android/repository/android-ndk-r27d-windows.zip\",\r\n    \"bytes\": 781506724,\r\n    \"sha1\": \"56607cbccd3642d4a1991f6bb3114a00f884f426\",\r\n    \"sha256\": \"82094f53e66a76b6a9ec4fc35a5076091a92de3b91d13c5d4a7cfdb226304c59\"\r\n  },\r\n  \"runtimeEnabled\": false,\r\n  \"actualGame\": false,\r\n  \"scope\": \"Cross-compile exact native test components only; no APK, Game, Android, GPU, private key or runtime activation.\"\r\n}\r\n",
+          "encoding": "utf-8",
+          "sha": "975337be36b6d26cb40ea16c0f7daa363b642a4c",
+          "display_url": "https://github.com/kennethlaffelay-art/RUSSIA-RP/blob/ed3dbd1d4f78503d10dfd82878cd648f6d516991/engine/night-20261210/work/engine-night-20261210/cloud-cull/inputs.json",
+          "display_title": "inputs.json"
+        },
+        "isError": false
+      }
+    }
+  ]
+}

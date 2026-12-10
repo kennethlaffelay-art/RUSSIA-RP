@@ -1,0 +1,143 @@
+{
+  "schema": "light-volume-cull-independent-Decimal-SVD-properties-v1",
+  "createdUTC": "2026-12-10T00:44:16.981283+00:00",
+  "status": "passed",
+  "sourceBinding": {
+    "work/engine-night-20261210/light-volume-cull-v1/light_volume_cull.h": "cd67cb99b331e0f729a606c3ae050b8868e6547f42ce10926a9f1bce869068b7",
+    "work/engine-night-20261210/light-volume-cull-v1/test_driver.cpp": "1d445775cea62353c1abd4fc53b260a528cad1f95397a279b436a3b5ddb07cea",
+    "work/engine-night-20261210/light-volume-cull-v1/build_and_test.py": "f2c7fa53faafbfab0e5c3fa029e27ed1a14641d7896d78bf72fe86d78f129f8e",
+    "work/engine-night-20261210/mesh-bounds-v1/mesh_bounds.h": "daacc1be21360adbebd6cfbe2b189ffcccff3bc54b5f52bb01666aea34cad2f7",
+    "work/engine-night-20261210/light-transport/light_transport.h": "dcb64ea67356974ecefa2555a3da69130e88b609c6ef52ca00f3d32a0eb02fd6",
+    "work/engine-night-20261210/light-transport/bounded_storage.h": "1b81de6815e00424f12d3379f25ab6eef676c0ebd2c1c57ab1bf7f3afe1d42b2",
+    "work/engine-night-20261210/lights/translation-research/proposal-v6/relative_snapshot.h": "bb3b8adbda34db2b0d1b079002f89a5b37eaf93c605a5939efabe6e4589daa2b",
+    "work/engine-night-20261210/lights/translation-research/proposal-v6/range-contract-v1/range_snapshot.h": "549e701e5f95e0372b3cffd013e2d04719ce7f665e57f798519f070c1115a5a6",
+    "work/engine-night-20261210/light-volume-cull-v1/build/r-35bdfa8a/report.json": "8af155da9f97520b4866cf96ab2b118a60edd1c7edcfbc14b53ed07d08742758",
+    "work/engine-night-20261210/light-volume-cull-v1/test_properties.py": "05933be2106e502f8c6198e42e2e8b1e06dd7c250fe176252b462c035f09aa53",
+    "work/engine-graphics-20261209/research/world-material-preview/postbox1.npz": "e85154b1da6bc5988d132d79493d6dfca17047a574c704312c208e08d416a9bb",
+    "work/engine-graphics-20261209/research/world-material-preview/pumpkin01.npz": "27e81aa962fc499065ba0dd953e68aa1eedf30f00c5f9248f83e58f4fbf68120"
+  },
+  "artifact": {
+    "path": "work/engine-night-20261210/light-volume-cull-v1/build/r-35bdfa8a/light-volume-cull-tests.dll",
+    "bytes": 24064,
+    "sha256": "dcd13a5a457e783b34cac55d8be36bae5b6d4ce1a11c37581a1814af6b51d2ba"
+  },
+  "seed": 24639201,
+  "randomizedInputs": 3000,
+  "DecimalPrecisionDigits": 2500,
+  "counts": {
+    "numericCalls": 3077,
+    "qualified": 2655,
+    "noActive": 375,
+    "uncertain": 27,
+    "quarantine": 20,
+    "worldCornerEnclosures": 7965,
+    "activeSphereProofs": 4584,
+    "clearedLights": 3206,
+    "touchOrOverlapKept": 1378,
+    "SVDNormEnclosures": 21240,
+    "exactF32DecodeChecks": 2048
+  },
+  "witnesses": [
+    {
+      "name": "exact-touch-kept",
+      "mask": 3
+    },
+    {
+      "name": "distance-slack-restores-light",
+      "withoutSlack": 0,
+      "withSlack8": 1
+    }
+  ],
+  "actualStaticModels": [
+    {
+      "model": "postbox1",
+      "vertices": 196,
+      "sourceNPZSHA256": "e85154b1da6bc5988d132d79493d6dfca17047a574c704312c208e08d416a9bb",
+      "staticLocalGeometryOnly": true,
+      "skinBoundsClaimed": false,
+      "cases": [
+        {
+          "transform": "identity",
+          "mask": 1,
+          "cleared": 6
+        },
+        {
+          "transform": "large",
+          "mask": 1,
+          "cleared": 6
+        },
+        {
+          "transform": "mirror",
+          "mask": 1,
+          "cleared": 6
+        },
+        {
+          "transform": "shear",
+          "mask": 1,
+          "cleared": 6
+        },
+        {
+          "transform": "tiny",
+          "mask": 1,
+          "cleared": 6
+        },
+        {
+          "transform": "nonuniform",
+          "mask": 1,
+          "cleared": 6
+        }
+      ]
+    },
+    {
+      "model": "pumpkin01",
+      "vertices": 182,
+      "sourceNPZSHA256": "27e81aa962fc499065ba0dd953e68aa1eedf30f00c5f9248f83e58f4fbf68120",
+      "staticLocalGeometryOnly": true,
+      "skinBoundsClaimed": false,
+      "cases": [
+        {
+          "transform": "identity",
+          "mask": 1,
+          "cleared": 6
+        },
+        {
+          "transform": "large",
+          "mask": 1,
+          "cleared": 6
+        },
+        {
+          "transform": "mirror",
+          "mask": 1,
+          "cleared": 6
+        },
+        {
+          "transform": "shear",
+          "mask": 1,
+          "cleared": 6
+        },
+        {
+          "transform": "tiny",
+          "mask": 1,
+          "cleared": 6
+        },
+        {
+          "transform": "nonuniform",
+          "mask": 1,
+          "cleared": 6
+        }
+      ]
+    }
+  ],
+  "toleranceForCullingProof": 0,
+  "SVDRole": "Independent spectral-norm sanity of8transformedcorners and SVD-generated noncommuting/singular/nonuniform transforms. Exact Decimal corner/distance arithmetic is the conservative admission oracle.",
+  "runtimeEnabled": false,
+  "actualGame": false,
+  "GLOrADBCalls": 0,
+  "errorEnvelopeProducerImplemented": false,
+  "limits": [
+    "Certificates are supplied explicit trusted promises, not observed live shader/driver errors. Unknown/stale camera/program/source/driver context keeps all.",
+    "A qualified numeric cull does not prove original geometry or shader safety; existing range/material/raster admission remains mandatory.",
+    "Computed static local AABBs only; no animated skin bounds or live GPU buffer ownership/mutation tracking.",
+    "No CPU/GPU timing or FPS claim."
+  ]
+}

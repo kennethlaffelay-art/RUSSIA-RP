@@ -1,0 +1,40 @@
+{
+  "parentPath": "work/engine-night-20261210/mesh-bounds-v1/build_and_test.py",
+  "parentSHA256": "045d38348e8f42b6a1f5eab2e6f8937749a630774fde923c03bbcb01f5efdaed",
+  "rules": [
+    [
+      "Compile owned-span parser on host/three Android ABIs, no ADB/GL.",
+      "Compile conservative3light sphere/AABB broadphase; no ADB/GL."
+    ],
+    [
+      "N+'mesh-bounds-v1/'+x",
+      "N+'light-volume-cull-v1/'+x"
+    ],
+    [
+      "('mesh_bounds.h','range_adapter.h','test_driver.cpp','build_and_test.py')",
+      "('light_volume_cull.h','test_driver.cpp','build_and_test.py')"
+    ],
+    [
+      "('light-transport/light_transport.h'",
+      "('mesh-bounds-v1/mesh_bounds.h','light-transport/light_transport.h'"
+    ],
+    [
+      "rrp-owned-static-mesh-bounds-build-v1",
+      "rrp-light-volume-cull-build-v1"
+    ],
+    [
+      "cpp=source/'mesh-bounds-v1/test_driver.cpp'",
+      "cpp=source/'light-volume-cull-v1/test_driver.cpp'"
+    ],
+    [
+      "mesh-bounds-tests",
+      "light-volume-cull-tests"
+    ],
+    [
+      "'resultBytes':lib.GetSizeState(),'positionSpanBytes':lib.GetSizeCommand()",
+      "'inputBytes':lib.GetSizeState(),'envelopeBytes':lib.GetSizeCommand()"
+    ]
+  ],
+  "outputSHA256": "f2c7fa53faafbfab0e5c3fa029e27ed1a14641d7896d78bf72fe86d78f129f8e",
+  "scope": "New OFF component build driver only"
+}

@@ -1,0 +1,266 @@
+{
+  "schema": "bounded-A64-static-NumLights-GOT-snippets-v1",
+  "sourceBinding": {
+    "work/engine-night-20261210/source-audit/live-producer-map/count_refs.py": "68ad853a78275ac1d66d4407c902ed87c9a3a734410c5d1f2f12dd9c11956536",
+    "work/engine-night-20261210/source-audit/live-producer-map/native-inventory.json": "1a9119da1a8a8159dea6d84a2c9a99d20b52013a4a79831e7c360a59b4a3c45d",
+    "work/engine-night-20261210/source-audit/live-producer-map/camera-matrix-frame.json": "f2fdbc80a25ec54a07c3415dbfaf29b6588a82df5e0b05946ccaa34e6c18c6c9",
+    "work/engine-night-20261210/source-audit/live-producer-map/selected-global-joins.json": "e61634d33cff3033b075574b00aaca93d4add2c283fbeaf9fda4878a2bbf18df"
+  },
+  "nativeExternalSHA256": "89b7cc2d546c76d974399ff2e3fc7912bd7b703532b8346bccc003f2b7135942",
+  "functionsInspected": 49,
+  "references": [
+    {
+      "function": "_ZN12CPointLights29GenerateLightsAffectingObjectEPK7CVectorPfP7CEntity",
+      "referencePC": "0x6d5d1c",
+      "GOTSlot": "0x84c1c8",
+      "pointerRegister": "x22",
+      "following8Instructions": [
+        {
+          "address": "0x6d5d24",
+          "op": "mov",
+          "args": "x19, x2"
+        },
+        {
+          "address": "0x6d5d28",
+          "op": "mov",
+          "args": "x20, x1"
+        },
+        {
+          "address": "0x6d5d2c",
+          "op": "mov",
+          "args": "x21, x0"
+        },
+        {
+          "address": "0x6d5d30",
+          "op": "ldr",
+          "args": "w8, [x22]"
+        },
+        {
+          "address": "0x6d5d34",
+          "op": "cmp",
+          "args": "w8, #1"
+        },
+        {
+          "address": "0x6d5d38",
+          "op": "b.lt",
+          "args": "#0x6d5efc"
+        },
+        {
+          "address": "0x6d5d3c",
+          "op": "adrp",
+          "args": "x24, #0x84c000"
+        },
+        {
+          "address": "0x6d5d40",
+          "op": "adrp",
+          "args": "x9, #0x73e000"
+        }
+      ],
+      "candidateZeroStorePCs": [],
+      "notSSAOrControlFlowProven": true
+    },
+    {
+      "function": "_ZN12CPointLights15RenderFogEffectEv",
+      "referencePC": "0x6d6110",
+      "GOTSlot": "0x84c1c8",
+      "pointerRegister": "x8",
+      "following8Instructions": [
+        {
+          "address": "0x6d6118",
+          "op": "ldr",
+          "args": "w8, [x8]"
+        },
+        {
+          "address": "0x6d611c",
+          "op": "cmp",
+          "args": "w8, #1"
+        },
+        {
+          "address": "0x6d6120",
+          "op": "b.lt",
+          "args": "#0x6d676c"
+        },
+        {
+          "address": "0x6d6124",
+          "op": "adrp",
+          "args": "x8, #0x733000"
+        },
+        {
+          "address": "0x6d6128",
+          "op": "ldr",
+          "args": "s0, [x8, #0x85c]"
+        },
+        {
+          "address": "0x6d612c",
+          "op": "adrp",
+          "args": "x9, #0x764000"
+        },
+        {
+          "address": "0x6d6130",
+          "op": "adrp",
+          "args": "x10, #0x73e000"
+        },
+        {
+          "address": "0x6d6134",
+          "op": "adrp",
+          "args": "x11, #0x73b000"
+        }
+      ],
+      "candidateZeroStorePCs": [],
+      "notSSAOrControlFlowProven": true
+    },
+    {
+      "function": "_ZN12CPointLights15RenderFogEffectEv",
+      "referencePC": "0x6d6754",
+      "GOTSlot": "0x84c1c8",
+      "pointerRegister": "x8",
+      "following8Instructions": [
+        {
+          "address": "0x6d675c",
+          "op": "add",
+          "args": "x20, x20, #1"
+        },
+        {
+          "address": "0x6d6760",
+          "op": "ldrsw",
+          "args": "x8, [x8]"
+        },
+        {
+          "address": "0x6d6764",
+          "op": "cmp",
+          "args": "x20, x8"
+        },
+        {
+          "address": "0x6d6768",
+          "op": "b.lt",
+          "args": "#0x6d617c"
+        },
+        {
+          "address": "0x6d676c",
+          "op": "bl",
+          "args": "#0x220ba0"
+        },
+        {
+          "address": "0x6d6770",
+          "op": "ldp",
+          "args": "x29, x30, [sp, #0x170]"
+        },
+        {
+          "address": "0x6d6774",
+          "op": "ldp",
+          "args": "x20, x19, [sp, #0x160]"
+        },
+        {
+          "address": "0x6d6778",
+          "op": "ldp",
+          "args": "x22, x21, [sp, #0x150]"
+        }
+      ],
+      "candidateZeroStorePCs": [],
+      "notSSAOrControlFlowProven": true
+    },
+    {
+      "function": "_ZN12CPointLights18GetLightMultiplierEPK7CVector",
+      "referencePC": "0x6d5f28",
+      "GOTSlot": "0x84c1c8",
+      "pointerRegister": "x8",
+      "following8Instructions": [
+        {
+          "address": "0x6d5f30",
+          "op": "ldr",
+          "args": "w8, [x8]"
+        },
+        {
+          "address": "0x6d5f34",
+          "op": "cmp",
+          "args": "w8, #1"
+        },
+        {
+          "address": "0x6d5f38",
+          "op": "b.lt",
+          "args": "#0x6d6048"
+        },
+        {
+          "address": "0x6d5f3c",
+          "op": "adrp",
+          "args": "x9, #0x73e000"
+        },
+        {
+          "address": "0x6d5f40",
+          "op": "adrp",
+          "args": "x10, #0x84c000"
+        },
+        {
+          "address": "0x6d5f44",
+          "op": "ldr",
+          "args": "s2, [x9, #0x79c]"
+        },
+        {
+          "address": "0x6d5f48",
+          "op": "ldr",
+          "args": "x10, [x10, #0x28]"
+        },
+        {
+          "address": "0x6d5f4c",
+          "op": "fmov",
+          "args": "s3, #1.00000000"
+        }
+      ],
+      "candidateZeroStorePCs": [],
+      "notSSAOrControlFlowProven": true
+    },
+    {
+      "function": "_ZN12CPointLights8AddLightEh7CVectorS0_ffffhbP7CEntity",
+      "referencePC": "0x6d5c1c",
+      "GOTSlot": "0x84c1c8",
+      "pointerRegister": "x8",
+      "following8Instructions": [
+        {
+          "address": "0x6d5c24",
+          "op": "ldr",
+          "args": "w10, [x8]"
+        },
+        {
+          "address": "0x6d5c28",
+          "op": "cmp",
+          "args": "w10, #0x1f"
+        },
+        {
+          "address": "0x6d5c2c",
+          "op": "b.gt",
+          "args": "#0x6d5cf4"
+        },
+        {
+          "address": "0x6d5c30",
+          "op": "ldr",
+          "args": "s19, [x9, #8]"
+        },
+        {
+          "address": "0x6d5c34",
+          "op": "fmul",
+          "args": "s18, s18, s18"
+        },
+        {
+          "address": "0x6d5c38",
+          "op": "fmadd",
+          "args": "s17, s17, s17, s18"
+        },
+        {
+          "address": "0x6d5c3c",
+          "op": "fsub",
+          "args": "s18, s2, s19"
+        },
+        {
+          "address": "0x6d5c40",
+          "op": "fmadd",
+          "args": "s17, s18, s18, s17"
+        }
+      ],
+      "candidateZeroStorePCs": [],
+      "notSSAOrControlFlowProven": true
+    }
+  ],
+  "runtimeMemoryRead": false,
+  "GameCodeExecuted": false,
+  "staticSnippetsNotFullRegisterLivenessProof": true
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "owned-QA-shutdown-source-only-peer-v2",
+  "createdUTC": "2026-12-10T01:13:42.910903+00:00",
+  "status": "passed-source-scoped-exclusive-private-owner",
+  "sourceBinding": {
+    "work/engine-night-20261210/android-lab/close_owned_qa.py": "756fb7dc50dfe4ca086a96fe2e55238b9cf07327483dcb52167480d20940dff5",
+    "work/engine-night-20261210/android-lab/lab_common.py": "26194e13c5a329685267261d89caab3bfdf7674dca301fbe45a91906f51e9a5f",
+    "work/engine-night-20261210/android-lab/start_existing.py": "f73d570e1ebc707898d7770c4f0bb149aaf194df48463290865a3f1c078abed0",
+    "work/engine-night-20261210/android-lab/process.json": "11aa1f2fb5b35f5aefc489021b05b16a36a522067b6d91958712872ae2cff03c",
+    "work/engine-night-20261210/android-lab/shutdown-review.json": "41f0cc9139fdbd8bb4a9ed2c2a51fdd2132d75d557563b4564a802307b8880c2"
+  },
+  "reviewScope": "AST and exact regex/static argv review only; did not import helper/module bodies, query processes, open sockets, call ADB or kill anything.",
+  "guardSourceLines": {
+    "rejectOptimized": [
+      15
+    ],
+    "pinLabBeforeImport": [
+      17,
+      22
+    ],
+    "pinStartBeforeImport": [
+      18
+    ],
+    "execModule": [
+      19
+    ],
+    "portsBeforeFirstADB": [
+      29
+    ],
+    "firstADB": [
+      30
+    ],
+    "emuKill": [
+      44
+    ],
+    "killServer": [
+      48
+    ]
+  },
+  "syntheticPackageCases": [
+    {
+      "case": "good",
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "case": "wrongCodePrefix",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "wrongNamePrefix",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "otherUserDoesNotOverride",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "badStateSuffix",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "missingUser0",
+      "accepted": false,
+      "expected": false
+    }
+  ],
+  "closedV1Findings": [
+    "Both helper SHA pins precede executing any helper module body.",
+    "Explicit non-assert __debug__/sys.flags.optimize hard refusal precedes ownership assertions.",
+    "Already-listening private5062/5610/5611 check precedes first ADB client command.",
+    "VersionCode100 and versionName2.4.6 are exact anchored fields.",
+    "Stopped and never-launched conditions are exact tokens on the User0 row only."
+  ],
+  "sourceOnlyApprovedCommandScope": {
+    "CIM": "positive integer receipt PID only, exact emulator.exe SDK executable path and AVdName/port5610 arguments",
+    "ADB": [
+      "-P5062 -s emulator-5610 emu avd name",
+      "-P5062 -s emulator-5610 shell dumpsys package <four explicitly named packages>",
+      "-P5062 -s emulator-5610 shell pidof com.russiarp.client",
+      "-P5062 -s emulator-5610 emu kill",
+      "-P5062 kill-server"
+    ],
+    "privateEnvironment": "Pinned lab helper uses explicit ADB_SERVER_SOCKET tcp:127.0.0.1:5062 and isolated key path, no default5037/5038.",
+    "destructiveFilesystemCommands": 0,
+    "settingsOrActivityCommands": 0,
+    "user5580Commands": 0
+  },
+  "ADBExecutedByReview": false,
+  "processQueryExecutedByReview": false,
+  "socketOpenedByReview": false,
+  "processKillExecutedByReview": false,
+  "privateKeysReadByReview": false,
+  "GameOrAPKExecutedByReview": false,
+  "rootReportedCurrentProcessObservation": "Parent reported PID17764 exact emulator.exe and child27752 same -avd/port5610; peer did not independently execute CIM.",
+  "remainingTrustedAssumptions": [
+    "Exclusive private-owner lease and stable source/process/ports during preflight remain required. Port/name checks are not an adversarial TOCTOU/PID-reuse proof.",
+    "Four named packages are checked for presence, not a proof of absence of every other installed package.",
+    "An error after emu kill can occur before final receipt write; preserve outer stdout/stderr and inspect state rather than blindly rerun.",
+    "No shutdown was executed by this review. Execution remains parent-owned."
+  ],
+  "historicalV1": {
+    "reviewPath": "work/engine-night-20261210/android-lab/shutdown-review.json",
+    "reviewSHA256": "41f0cc9139fdbd8bb4a9ed2c2a51fdd2132d75d557563b4564a802307b8880c2",
+    "oldHelperSHA256": "4d8fe8078ce0ce974ed0e5a94b2cc48bdfb71e2dafe98cb0d2bd157fdc2ab11d",
+    "oldSourceBindingIsHistorical": true,
+    "oldSourcePathNowUpdated": true,
+    "preservationNeedsExplicitHistoricalAlias": true
+  }
+}

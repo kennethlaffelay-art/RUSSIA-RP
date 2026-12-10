@@ -1,0 +1,327 @@
+{
+  "scope": "Read-only source audit; no compile, APK modification, native replacement or runtime rendering test performed.",
+  "upstream": {
+    "url": "https://github.com/isweikton/revc-android",
+    "commit": "fb26f73474217c94eaa9fa911a91f5b61f86956a",
+    "tree": "846eba953e9b9f9888d9757678eb29c4750c0929",
+    "localGitHEADVerified": true,
+    "trackedTreeClean": true
+  },
+  "finding": "This is source-controlled Vice City/reVC with librw rendering code. It can be a renderer research reference, but is not a drop-in SA/CRMP runtime for the current APK/cache.",
+  "sourceFeatures": [
+    {
+      "feature": "Native renderer and GL backend",
+      "confirmed": "Android CMake builds librevc.so from all native source; librw GL3/SDL2 is forced and EGL/GLESv3 linked for ARM32 and ARM64. Runtime SDL profiles include ES3.1 and ES2.0 fallback; linking GLESv3 alone does not prove a running GLES3 context.",
+      "evidence": [
+        {
+          "path": "app/src/main/cpp/CMakeLists.txt",
+          "line": 14,
+          "endLine": 19,
+          "sha256": "722b67ceba822a73feef700c4dc0896cfc98d5c7c7e5c61d95b9fadc4eae210e",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/app/src/main/cpp/CMakeLists.txt#L14"
+        },
+        {
+          "path": "app/src/main/cpp/CMakeLists.txt",
+          "line": 58,
+          "endLine": 78,
+          "sha256": "722b67ceba822a73feef700c4dc0896cfc98d5c7c7e5c61d95b9fadc4eae210e",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/app/src/main/cpp/CMakeLists.txt#L58"
+        },
+        {
+          "path": "app/src/main/cpp/CMakeLists.txt",
+          "line": 110,
+          "endLine": 124,
+          "sha256": "722b67ceba822a73feef700c4dc0896cfc98d5c7c7e5c61d95b9fadc4eae210e",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/app/src/main/cpp/CMakeLists.txt#L110"
+        },
+        {
+          "path": "app/src/main/cpp/CMakeLists.txt",
+          "line": 140,
+          "endLine": 154,
+          "sha256": "722b67ceba822a73feef700c4dc0896cfc98d5c7c7e5c61d95b9fadc4eae210e",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/app/src/main/cpp/CMakeLists.txt#L140"
+        },
+        {
+          "path": "native/vendor/librw/src/gl/gl3device.cpp",
+          "line": 1559,
+          "endLine": 1594,
+          "sha256": "1de427afd1bb6a2e0910bc60e8a3a06bd6920936ad02aa3e666c8d71b3ee70af",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/vendor/librw/src/gl/gl3device.cpp#L1559"
+        }
+      ]
+    },
+    {
+      "feature": "Material pipelines",
+      "confirmed": "LIBRW enables EXTENDED_PIPELINES and NEW_RENDERER. GL source implements Neo vehicle environment/specular reflection, world lightmap, gloss and rim pipelines. These are explicit shader/pipeline source changes, not UI presets.",
+      "limit": "Existing Neo pipelines are not proof of PBR, roughness/metallic maps, SSR or a tested SA ABI port.",
+      "evidence": [
+        {
+          "path": "native/src/core/config.h",
+          "line": 320,
+          "endLine": 325,
+          "sha256": "76daf9e1204725972898629463406bda176307e157704cfe71d396ade724f285",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/core/config.h#L320"
+        },
+        {
+          "path": "native/src/extras/custompipes_gl.cpp",
+          "line": 38,
+          "endLine": 45,
+          "sha256": "2e3a25f4ca08aa4786f981a69725e441d3fdb857dbba33a31c33a7fe5caa4e2e",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/extras/custompipes_gl.cpp#L38"
+        },
+        {
+          "path": "native/src/extras/custompipes_gl.cpp",
+          "line": 144,
+          "endLine": 167,
+          "sha256": "2e3a25f4ca08aa4786f981a69725e441d3fdb857dbba33a31c33a7fe5caa4e2e",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/extras/custompipes_gl.cpp#L144"
+        },
+        {
+          "path": "native/src/extras/shaders/neoVehicle.frag",
+          "line": 1,
+          "endLine": 32,
+          "sha256": "1fd17837336c876bf6f02fd84c421164d7f9865eecf969c02df4ab80dd5cff63",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/extras/shaders/neoVehicle.frag#L1"
+        },
+        {
+          "path": "native/src/extras/shaders/neoWorldVC.frag",
+          "line": 1,
+          "endLine": 25,
+          "sha256": "0b628852dd01ddf12d7dcc2dd0c462e9f86fba762bb916fe0bf8bf832c9e28c1",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/extras/shaders/neoWorldVC.frag#L1"
+        }
+      ]
+    },
+    {
+      "feature": "Postprocessing",
+      "confirmed": "CPostFX has front/back render-target rasters, GL color filter and contrast shaders, blur and motion-blur paths. EXTENDED_COLOURFILTER/SCREEN_DROPLETS are defined with LIBRW.",
+      "limit": "The inspected implementation does not supply an already integrated modern bloom/FXAA/SSAO stack. Android postFX intensity default is0. A new effect requires its own shader passes, state/lifecycle handling and GPU testing.",
+      "evidence": [
+        {
+          "path": "native/src/extras/postfx.cpp",
+          "line": 50,
+          "endLine": 59,
+          "sha256": "79b85cda27abe7bc124507c7a5c84afc08b50037ca3e69be6a9fa8d1a7afd331",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/extras/postfx.cpp#L50"
+        },
+        {
+          "path": "native/src/extras/postfx.cpp",
+          "line": 158,
+          "endLine": 171,
+          "sha256": "79b85cda27abe7bc124507c7a5c84afc08b50037ca3e69be6a9fa8d1a7afd331",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/extras/postfx.cpp#L158"
+        },
+        {
+          "path": "native/src/extras/postfx.cpp",
+          "line": 264,
+          "endLine": 267,
+          "sha256": "79b85cda27abe7bc124507c7a5c84afc08b50037ca3e69be6a9fa8d1a7afd331",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/extras/postfx.cpp#L264"
+        },
+        {
+          "path": "native/src/extras/postfx.cpp",
+          "line": 394,
+          "endLine": 454,
+          "sha256": "79b85cda27abe7bc124507c7a5c84afc08b50037ca3e69be6a9fa8d1a7afd331",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/extras/postfx.cpp#L394"
+        },
+        {
+          "path": "native/src/core/config.h",
+          "line": 475,
+          "endLine": 478,
+          "sha256": "76daf9e1204725972898629463406bda176307e157704cfe71d396ade724f285",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/core/config.h#L475"
+        }
+      ]
+    },
+    {
+      "feature": "Water",
+      "confirmed": "Water source and optional Android realistic-water sections exist, but ANDROID_REALISTIC_WATER is commented out and environment reflection scale is explicitly0 on Android to avoid shimmer/load.",
+      "limit": "This source is not an automatically enabled modern water renderer; SSR/refraction feature claims require a separately implemented and tested pass.",
+      "evidence": [
+        {
+          "path": "native/src/core/config.h",
+          "line": 460,
+          "endLine": 460,
+          "sha256": "76daf9e1204725972898629463406bda176307e157704cfe71d396ade724f285",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/core/config.h#L460"
+        },
+        {
+          "path": "native/src/renderer/WaterLevel.cpp",
+          "line": 78,
+          "endLine": 105,
+          "sha256": "699f34daa5d87c2e4813f14784ba9568674a8301ba7232f2dae77dd2bbc35aac",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/renderer/WaterLevel.cpp#L78"
+        },
+        {
+          "path": "native/src/renderer/WaterLevel.cpp",
+          "line": 957,
+          "endLine": 957,
+          "sha256": "699f34daa5d87c2e4813f14784ba9568674a8301ba7232f2dae77dd2bbc35aac",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/renderer/WaterLevel.cpp#L957"
+        },
+        {
+          "path": "native/src/renderer/WaterLevel.cpp",
+          "line": 1252,
+          "endLine": 1252,
+          "sha256": "699f34daa5d87c2e4813f14784ba9568674a8301ba7232f2dae77dd2bbc35aac",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/renderer/WaterLevel.cpp#L1252"
+        }
+      ]
+    },
+    {
+      "feature": "Shadows",
+      "confirmed": "CShadows implements projected vehicle/ped/tree/pole shadows; optional cutscene-ped shadow flags are disabled.",
+      "limit": "Do not describe this as an existing modern cascaded shadow-map system. A new dynamic depth-shadow pipeline would need scene passes, depth formats, filtering and compatibility work.",
+      "evidence": [
+        {
+          "path": "native/src/core/config.h",
+          "line": 337,
+          "endLine": 338,
+          "sha256": "76daf9e1204725972898629463406bda176307e157704cfe71d396ade724f285",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/core/config.h#L337"
+        },
+        {
+          "path": "native/src/renderer/Shadows.h",
+          "line": 159,
+          "endLine": 187,
+          "sha256": "7b33ca78b4fb7a0e4683918f79d4c78c1a8e1a68a87b63944bf616cede877782",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/renderer/Shadows.h#L159"
+        },
+        {
+          "path": "native/src/renderer/Shadows.cpp",
+          "line": 489,
+          "endLine": 489,
+          "sha256": "d257baccf380a0463b1d0a16591858ca8b1e6889b3900abedb0741606092a353",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/renderer/Shadows.cpp#L489"
+        },
+        {
+          "path": "native/src/renderer/Shadows.cpp",
+          "line": 850,
+          "endLine": 850,
+          "sha256": "d257baccf380a0463b1d0a16591858ca8b1e6889b3900abedb0741606092a353",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/renderer/Shadows.cpp#L850"
+        }
+      ]
+    },
+    {
+      "feature": "LOD and streaming",
+      "confirmed": "Renderer has 300-unit LOD constant (camera multiplier under the appropriate compile flag), visibility/fade logic. Streaming source loads requests, deletes far-away objects and enforces a256MiB buffer cap on Android.",
+      "limit": "ANDROID_STREAMING_REQUEST_BUDGET/FRAME_TIME_* and related constants at config481-489 have no consumer references in the inspected native/src tree; they are not evidence of working adaptive streaming.",
+      "evidence": [
+        {
+          "path": "native/src/renderer/Renderer.h",
+          "line": 5,
+          "endLine": 11,
+          "sha256": "9d060064e7bf3e7a70187f7f1ca9e260a1e00d29ad5ca26c1af98d2adb3a6bf9",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/renderer/Renderer.h#L5"
+        },
+        {
+          "path": "native/src/renderer/Renderer.cpp",
+          "line": 749,
+          "endLine": 812,
+          "sha256": "f819a70f645693c5f48bc7dcf1ca22a6628cda8922ddfd2fb9213dc9b1aefa9c",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/renderer/Renderer.cpp#L749"
+        },
+        {
+          "path": "native/src/core/Streaming.cpp",
+          "line": 208,
+          "endLine": 231,
+          "sha256": "ba82ac19c802ae02f2d63cfccbd8e607d5a4f86290a10e21d19e5c2a97da8105",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/core/Streaming.cpp#L208"
+        },
+        {
+          "path": "native/src/core/Streaming.cpp",
+          "line": 331,
+          "endLine": 385,
+          "sha256": "ba82ac19c802ae02f2d63cfccbd8e607d5a4f86290a10e21d19e5c2a97da8105",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/core/Streaming.cpp#L331"
+        },
+        {
+          "path": "native/src/core/config.h",
+          "line": 480,
+          "endLine": 489,
+          "sha256": "76daf9e1204725972898629463406bda176307e157704cfe71d396ade724f285",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/core/config.h#L480"
+        }
+      ]
+    },
+    {
+      "feature": "Filtering and Android performance defaults",
+      "confirmed": "ANISOTROPIC_FILTERING is only defined outside Android by default. TexRead contains an Android branch capped by ANDROID_TEXTURE_ANISOTROPY=1 if that feature macro is later enabled.",
+      "limit": "Current Android defaults also set lightmap/gloss/rim multipliers to0 and lower draw-distance scale0.95. Do not equate this checkout with an already maximized graphics upgrade.",
+      "evidence": [
+        {
+          "path": "native/src/core/config.h",
+          "line": 316,
+          "endLine": 318,
+          "sha256": "76daf9e1204725972898629463406bda176307e157704cfe71d396ade724f285",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/core/config.h#L316"
+        },
+        {
+          "path": "native/src/core/config.h",
+          "line": 465,
+          "endLine": 490,
+          "sha256": "76daf9e1204725972898629463406bda176307e157704cfe71d396ade724f285",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/core/config.h#L465"
+        },
+        {
+          "path": "native/src/rw/TexRead.cpp",
+          "line": 59,
+          "endLine": 67,
+          "sha256": "3543214fdee47e79fca68f0ed3031f3f965d7b5960b90f5f2f6e8826aeabd553",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/rw/TexRead.cpp#L59"
+        },
+        {
+          "path": "native/src/renderer/Timecycle.h",
+          "line": 164,
+          "endLine": 171,
+          "sha256": "1dd5232556b7585338dfdcf5821912d6258f40ea0e06b339e4568a2db33e8690",
+          "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/renderer/Timecycle.h#L164"
+        }
+      ]
+    }
+  ],
+  "compatibility": {
+    "game": "config explicitly selects GTAVC_PC_11; model registry is Vice City (player0, vehicle sequence after special ped129), unlike the current SA namespace and runtime assumptions.",
+    "jni": "The app launches org.libsdl.app.SDLActivity/librevc, unlike the preserved WarMedia/Multiplayer SA entry and JNI contract.",
+    "assets": "The source loader uses Vice City model/collision/IDE/IPL/TXD flow. Some common RenderWare payloads may be reusable through a real conversion/registration layer; this is not support for the complete current SA mobile TEXDB/DFF/COL/cache merely by changing library names.",
+    "network": "A bounded text search of native/src found no CNetGame/RakNet/SA-MP or TextureDatabaseRuntime/.dxt.dat/.etc.dat implementation. The substring SAMP also matched irrelevant MULTISAMPLING and PS2 SAMPMAN; these are not network support.",
+    "evidence": [
+      {
+        "path": "native/src/core/config.h",
+        "line": 157,
+        "endLine": 164,
+        "sha256": "76daf9e1204725972898629463406bda176307e157704cfe71d396ade724f285",
+        "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/core/config.h#L157"
+      },
+      {
+        "path": "native/src/modelinfo/ModelIndices.h",
+        "line": 278,
+        "endLine": 299,
+        "sha256": "5aea2e5dc7ecea037b4f3c59cfc8a44acd0841614324d9586efbccd7a63d04e3",
+        "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/modelinfo/ModelIndices.h#L278"
+      },
+      {
+        "path": "native/src/core/FileLoader.cpp",
+        "line": 50,
+        "endLine": 108,
+        "sha256": "6c11f9e40e905860c8014d2b322e8bdc9e499c50b7217377839d98d9afbc0183",
+        "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/native/src/core/FileLoader.cpp#L50"
+      },
+      {
+        "path": "app/src/main/AndroidManifest.xml",
+        "line": 41,
+        "endLine": 41,
+        "sha256": "b2d8e936e6ff7d62d7e7699f53eca7a7edef86893d4c47505ed04574f7efd091",
+        "url": "https://github.com/isweikton/revc-android/blob/fb26f73474217c94eaa9fa911a91f5b61f86956a/app/src/main/AndroidManifest.xml#L41"
+      }
+    ]
+  },
+  "practicalDirection": [
+    "For the running SA/MP client, first prove a separate native rendering extension and stable context/frame/state handoff; keep original gameplay/network/cache IDs until this is tested. Exported symbols or hooks alone do not prove compatibility.",
+    "Use reVC/librw code as a reference or isolated renderer laboratory for shader, filtering, LOD and streaming work; keep experimental VC binaries separate from the current multiplayer APK.",
+    "A full replacement requires a compatible SA gameplay/animation/collision/loader layer plus SA-MP/CRMP network integration and the existing JNI/bootstrap contract. Moving only the renderer does not supply these systems.",
+    "Any claim of better image quality, performance or stable phone startup requires supported physical ARM/GPU tests and frame captures; none were performed by this audit."
+  ]
+}
