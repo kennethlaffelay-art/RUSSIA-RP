@@ -1,0 +1,41 @@
+{
+  "schema": "rrp-native-consumer-fixture-worker-init-order-v2-derivation",
+  "createdUTC": "2026-12-09T23:43:42.912856+00:00",
+  "V1BuildReceiptSHA256": "381f6f292ae2f6e4a4a3ab8269c58b3abdb962eaa75e248fd70ca654b195d63f",
+  "V1ArtifactSHA256": "c3bc1b0a5646ad40f5fcd010a7b8cb15969b21b4b55e5a11fbccdc680243a63d",
+  "V1WasExecuted": false,
+  "V1SnapshotMapping": {
+    "work/engine-night-20261210/light-transport-v6/android/prepare_fixture.py": {
+      "snapshot": "work/engine-night-20261210/light-transport-v6/android/history-v1/source/prepare_fixture.py",
+      "sha256": "91938e027034f9737a70603935a73d801ad0fcf40a7e0fbf5b66e0d45057813a"
+    },
+    "work/engine-night-20261210/light-transport-v6/android/embedded_sources.h": {
+      "snapshot": "work/engine-night-20261210/light-transport-v6/android/history-v1/source/embedded_sources.h",
+      "sha256": "7d9eaad048442d8375d05964bb3a3955c6a6bab45eb244f84d6ee0338531a0bb"
+    },
+    "work/engine-night-20261210/light-transport-v6/android/fixture_body.inc": {
+      "snapshot": "work/engine-night-20261210/light-transport-v6/android/history-v1/source/fixture_body.inc",
+      "sha256": "038afe70fd19e3db189eef99971dd8a3d99b9caa64d8c270237fbb6cd93fcbe8"
+    },
+    "work/engine-night-20261210/light-transport-v6/android/consumer_fixture.cpp": {
+      "snapshot": "work/engine-night-20261210/light-transport-v6/android/history-v1/source/consumer_fixture.cpp",
+      "sha256": "e5f3d5a04fbdb740d61e31f70ca7355d6c47ed4a8068a65da7f9939e90a56404"
+    },
+    "work/engine-night-20261210/light-transport-v6/android/helper-bounds.json": {
+      "snapshot": "work/engine-night-20261210/light-transport-v6/android/history-v1/source/helper-bounds.json",
+      "sha256": "ac8247603dc1e20eaec0dd87000003090adc51457e581725c71436dad4bb2a62"
+    }
+  },
+  "oldBodySHA256": "038afe70fd19e3db189eef99971dd8a3d99b9caa64d8c270237fbb6cd93fcbe8",
+  "newBodySHA256": "aefe090bb1934b37b2630e348c605cce64b9a273b79cd3b45be1176892e5a52c",
+  "boundedChanges": [
+    "Normalize CRLF to LF in fixture body.",
+    "Declare id before mutex/CV/job/flags.",
+    "Construct thread_ last, after every member accessed by its function."
+  ],
+  "shutdownInvariant": "Explicit close joins before GL teardown; destructor close is idempotent and runs before worker-visible member destruction. Runtime/Harness constructed before Worker and outlives Worker.",
+  "coreRangeShaderChanges": false,
+  "ADBUsed": false,
+  "TSANExecuted": false,
+  "sourceSHA256": "264ae067ad7549872457b94cd5f5a4816b2a3a5f4af039119ada9e3eb44477b0"
+}

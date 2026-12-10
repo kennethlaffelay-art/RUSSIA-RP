@@ -1,0 +1,64 @@
+{
+  "schema": "rrp-uniform-cache64-independent-model-probe-v1",
+  "createdUTC": "2026-12-10T00:09:04.664067+00:00",
+  "status": "passed",
+  "checks": 9859,
+  "cacheCapacity": 64,
+  "cacheBytes": 19568,
+  "keyBytes": 104,
+  "independentPhysicalResidencyChecks": true,
+  "interleavedDrawReadyCalls": 400,
+  "outsideWriteWithoutInvalidationFailureWitnessPreserved": true,
+  "freshCacheForBackendRestartForces14Writes": true,
+  "sourceBinding": {
+    "work/engine-night-20261210/uniform-cache-v1/uniform_cache.h": "3d4f78b1e9a00fc1baf969e8627c6b8a4d03c6e12030cbb0dc31f08d8d1700e1",
+    "work/engine-night-20261210/uniform-cache-v1/gpu/cache_bridge.cpp": "89a6cb879d3b3fd5551cbf3f22e260be00cc6305f5b7518f182b7d25bd9cf7fd",
+    "work/engine-night-20261210/sky-validation/uniform-cache-review/model_bridge.cpp": "53b82f4a3aec34570af58e8ee58f6d8d880cff34d85f9015b44094853cc15e49",
+    "work/engine-night-20261210/sky-validation/uniform-cache-review/model_probe.py": "a87dbb6a1910c4897bed6fe6a62feef0d5c801a3d57dd6cf24d77ea7fb78e930"
+  },
+  "artifact": {
+    "path": "work/engine-night-20261210/sky-validation/uniform-cache-review/model_bridge.dll",
+    "bytes": 7168,
+    "sha256": "7bd783a4d8eb05bf75babd59f40b1b8bafae8e90309b5b2ddf4f35b9d9899d5e"
+  },
+  "commands": [
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe",
+      "--target=x86_64-pc-windows-msvc",
+      "-mno-stack-arg-probe",
+      "-std=c++17",
+      "-O2",
+      "-fno-fast-math",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-fno-stack-protector",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\sky-validation\\uniform-cache-review\\model_bridge.cpp",
+      "-o",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\sky-validation\\uniform-cache-review\\model_bridge.obj"
+    ],
+    [
+      "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\ld.lld.exe",
+      "-flavor",
+      "link",
+      "/dll",
+      "/noentry",
+      "/nodefaultlib",
+      "/out:C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\sky-validation\\uniform-cache-review\\model_bridge.dll",
+      "C:\\Users\\vladi\\Documents\\Codex\\2026-12-01\\https-release-assets-githubusercontent-com-github\\work\\engine-night-20261210\\sky-validation\\uniform-cache-review\\model_bridge.obj"
+    ]
+  ],
+  "GLExecuted": false,
+  "ADBUsed": false,
+  "actualGame": false,
+  "limits": [
+    "CPU callback hardware model only. Callbacks always refer to the current synthetic owner; no GL binding/context validation occurs.",
+    "Numeric ticket/context/handle identity may repeat across an owner restart, so an old cache must never carry residency into a fresh backend. Reset/fresh construction is required.",
+    "External writes without invalidation deliberately produce a misleading hit, confirming the documented exclusive-owner/invalidation contract rather than universal mutation detection."
+  ]
+}

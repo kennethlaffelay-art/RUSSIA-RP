@@ -105,6 +105,15 @@ camera with the copied object matrix. The context is ANGLE GLES3 on the host;
 this evidence does not establish a physical mobile GPU or real EGL context loss.
 
 The independent relative-shader/math and range-contract reports remain separate
-evidence. Android execution, if present, has its own source/binary-bound receipt
-and software GLES2 scope. No TSAN pass, phone result, live game frame, FPS gain,
+evidence. The standalone Android software GLES2 ELF also passed: 6,127 checks plus
+252 producer checks on two native threads, all twelve linked source policies,
+33 owned draws, 1,584 uniform-lane readbacks, and 38 native-RGBA-exact comparisons.
+Fifteen unsafe range cases routed original before any V6 upload. Its producer is
+joined before GL teardown and every GL callback runs on the consumer thread.
+All 1,278 canonical 2.4.6 pins, both APK stream hashes, the owned AVD configuration,
+and the four installed package identities remained unchanged; the main client
+stayed stopped with no process. No package or Activity was launched by this lab.
+
+Each Android result has a source/binary-bound receipt and software GLES2 scope.
+No TSAN pass, phone result, live game frame, FPS gain, actual EGL context loss,
 or enabled production renderer is implied by these tests.

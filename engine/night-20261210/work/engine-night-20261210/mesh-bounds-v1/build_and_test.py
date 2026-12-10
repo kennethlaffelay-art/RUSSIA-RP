@@ -1,0 +1,34 @@
+"""Compile owned-span parser on host/three Android ABIs, no ADB/GL."""
+from pathlib import Path
+from datetime import datetime,timezone
+import ctypes,hashlib,json,struct,subprocess,uuid
+R=Path(__file__).resolve().parent;W=R.parents[2];N='work/engine-night-20261210/'
+BIN=Path('C:/Users/vladi/Documents/Codex/rrp-ndk-r27d/toolchains/llvm/prebuilt/windows-x86_64/bin')
+def sha(b):return hashlib.sha256(b).hexdigest()
+def bind(p):return {'path':p.relative_to(W).as_posix(),'bytes':p.stat().st_size,'sha256':sha(p.read_bytes())}
+def run(args,log):
+ p=subprocess.run(list(map(str,args)),capture_output=True,timeout=60,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0));log.write_bytes(p.stdout+p.stderr);assert p.returncode==0,(p.stdout+p.stderr).decode('utf8','replace')[-6000:];return p
+def main():
+ out=R/'build'/('r-'+uuid.uuid4().hex[:8]);out.mkdir(parents=True,exist_ok=False);source=out/'s';source.mkdir();pins={}
+ names=[N+'mesh-bounds-v1/'+x for x in('mesh_bounds.h','range_adapter.h','test_driver.cpp','build_and_test.py')]+[N+x for x in('light-transport/light_transport.h','light-transport/bounded_storage.h','lights/translation-research/proposal-v6/relative_snapshot.h','lights/translation-research/proposal-v6/range-contract-v1/range_snapshot.h')]
+ assert sha((W/(N+'lights/translation-research/proposal-v6/range-contract-v1/range_snapshot.h')).read_bytes())=='549e701e5f95e0372b3cffd013e2d04719ce7f665e57f798519f070c1115a5a6'
+ for name in names:
+  raw=(W/name).read_bytes();pins[name]=sha(raw);p=source/name[len(N):];p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
+ report={'schema':'rrp-owned-static-mesh-bounds-build-v1','startedUTC':datetime.now(timezone.utc).isoformat(),'status':'failed','sourceBinding':pins,'sourceSnapshot':source.relative_to(W).as_posix(),'runtimeEnabled':False,'actualGame':False,'allocationsInPrimitive':0,'MaxSourceSpanBytes':64*1024**2,'MaxReferencedPositions':2**20,'artifacts':{},'commands':[]}
+ try:
+  common=['-std=c++17','-O2','-fno-fast-math','-ffreestanding','-fno-builtin','-fno-exceptions','-fno-rtti','-fno-stack-protector','-fvisibility=hidden','-Wall','-Wextra','-Werror'];cpp=source/'mesh-bounds-v1/test_driver.cpp';obj=out/'tests.obj';dll=out/'mesh-bounds-tests.dll'
+  for args in([BIN/'clang++.exe','--target=x86_64-pc-windows-msvc','-mno-stack-arg-probe',*common,'-c',cpp,'-o',obj],[BIN/'ld.lld.exe','-flavor','link','/dll','/noentry','/nodefaultlib','/out:'+str(dll),obj]):
+   report['commands'].append(list(map(str,args)));run(args,out/('host-'+str(len(report['commands']))+'.log'))
+  raw=dll.read_bytes();pe=struct.unpack_from('<I',raw,0x3c)[0];assert raw[pe:pe+4]==b'PE\0\0'and struct.unpack_from('<II',raw,pe+24+112+8)==(0,0)
+  report['artifacts']['Windows']=bind(dll);report['WindowsImports']=0
+  lib=ctypes.CDLL(str(dll));lib.RunDeterministic.restype=ctypes.c_uint32
+  for name in('GetChecks','GetFailures','GetFirstFailure','GetSizeState','GetSizeCommand'):getattr(lib,name).restype=ctypes.c_uint64
+  result=lib.RunDeterministic();report['deterministic']={'returnCode':result,'checks':lib.GetChecks(),'failures':lib.GetFailures(),'firstFailureCheck':lib.GetFirstFailure(),'resultBytes':lib.GetSizeState(),'positionSpanBytes':lib.GetSizeCommand()};assert result==0 and lib.GetChecks()>200,report['deterministic']
+  for abi,target in(('armeabi-v7a','armv7a-linux-androideabi26'),('arm64-v8a','aarch64-linux-android26'),('x86_64','x86_64-linux-android26')):
+   folder=out/abi;folder.mkdir();artifact=folder/'mesh-bounds-tests.so';runtime=Path(run([BIN/'clang++.exe','--target='+target,'--print-libgcc-file-name'],folder/'compiler-runtime-path.txt').stdout.decode().strip());assert runtime.is_file()and runtime.is_relative_to(BIN.parent)
+   args=[BIN/'clang++.exe','--target='+target,*common,'-fPIC','-shared','-nostdlib','-Wl,--no-undefined','-Wl,-z,max-page-size=16384',cpp,runtime,'-o',artifact];report['commands'].append(list(map(str,args)));run(args,folder/'compile.log');assert not run([BIN/'llvm-nm.exe','--undefined-only',artifact],folder/'undefined.txt').stdout.strip();data=artifact.read_bytes();assert data[:4]==b'\x7fELF';report['artifacts'][abi]={**bind(artifact),'compiledOnly':True,'undefinedImports':0,'elfClass':data[4],'machine':struct.unpack_from('<H',data,18)[0]}
+  assert all(sha((W/name).read_bytes())==pin for name,pin in pins.items());report['status']='passed';report['completedUTC']=datetime.now(timezone.utc).isoformat()
+ except BaseException as e:report['error']=repr(e);raise
+ finally:
+  p=out/'report.json';p.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({'report':p.relative_to(W).as_posix(),'sha256':sha(p.read_bytes()),'status':report['status'],'deterministic':report.get('deterministic')}))
+if __name__=='__main__':main()

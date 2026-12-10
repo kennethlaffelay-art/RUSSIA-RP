@@ -1,0 +1,13 @@
+#include "../../../light-transport-v6/qualified_sources_v6.h"
+using namespace rrp::night;namespace b=rrp::night::lights;namespace v=b::v6_transport;extern "C" void*memset(void*p,int x,usize n){auto*q=(u8*)p;for(usize i=0;i<n;i++)q[i]=u8(x);return p;}extern "C" void*memcpy(void*p,const void*s,usize n){auto*a=(u8*)p;auto*c=(const u8*)s;for(usize i=0;i<n;i++)a[i]=c[i];return p;}extern "C" int _fltused=0;static v::Queue queue;static const b::SourceIdentity pairs[]={{v::digest("3165cc20bde499a247a8ef1db271bbf56288ab12bf2acf867f5d590980f158e9"),v::digest("a94aaaec056e9b150b1483ff648829470b58014156e4d8f726efe69506724f8e")},
+{v::digest("91431f2e301f14e552742e568b0c016e1efeb2580e808f3ab8cfdabf9ec521ff"),v::digest("651bcfe9b70ab42e2b51ccf34a1fc1759bde7e291eac273d9fdd7faca1700e10")},
+{v::digest("91431f2e301f14e552742e568b0c016e1efeb2580e808f3ab8cfdabf9ec521ff"),v::digest("e63f65ae18ac23a8c3966fc31de24721a17c5a9747e07e0a90289e280fcb6938")},
+{v::digest("91431f2e301f14e552742e568b0c016e1efeb2580e808f3ab8cfdabf9ec521ff"),v::digest("7414c0911b8f574f32b8ad2f14a9015534c1690c6cf48b5738dffdb85a1a6d87")},
+{v::digest("f978823ae362615dfd7e2fa74b927fed7f58f6afb5321d3fe23ba72a6ef755ca"),v::digest("c61b01acd86fdab9d57c951da5919c39cb22968e908ae70c48539dfcfd3fde0e")},
+{v::digest("c56ec499aed92e5941f0a22d418c811ba436f45d1a4cdebc2009c3de4f7ad91a"),v::digest("7894c346b7dbc94724f9c7cd9288e4ce05c6a34779ed1dd50f08cd462335e43b")},
+{v::digest("c56ec499aed92e5941f0a22d418c811ba436f45d1a4cdebc2009c3de4f7ad91a"),v::digest("fef88ccf06159550c5ff0f344980cf255787872084dc25e6113bd1f38849c18e")},
+{v::digest("c56ec499aed92e5941f0a22d418c811ba436f45d1a4cdebc2009c3de4f7ad91a"),v::digest("5698efd8418a80f5d93c91f55ea0614d66556cfbb139d35b12eba0b4e1c25c1b")},
+{v::digest("f978823ae362615dfd7e2fa74b927fed7f58f6afb5321d3fe23ba72a6ef755ca"),v::digest("6cf06e78d32b1d18fdcb6b3a3d039f6f76b6add5fa840ed621cc98bf29b3ab11")},
+{v::digest("c56ec499aed92e5941f0a22d418c811ba436f45d1a4cdebc2009c3de4f7ad91a"),v::digest("55bb616ad005ea9ba8534ba6accce61d2943831792ea1cc8d3c8ccbbb77e62eb")},
+{v::digest("c56ec499aed92e5941f0a22d418c811ba436f45d1a4cdebc2009c3de4f7ad91a"),v::digest("d791fecc0808b73169ac5c3a76480f91729c4f28ca1d543a261d5466155d9dd0")},
+{v::digest("c56ec499aed92e5941f0a22d418c811ba436f45d1a4cdebc2009c3de4f7ad91a"),v::digest("70f174877a81294a47e97d7bff6d3cc787043e51f1dcc187b7dfc4a6e2365b62")}};extern "C" __declspec(dllexport) u32 Verify(){v::Producer producer(queue,v::QualifiedSources,v::QualifiedSourceCount);for(u32 i=0;i<12;i++)if(producer.create(100+i,pairs[i])!=b::Submit::Rejected)return i+1;return queue.empty()?0:99;}

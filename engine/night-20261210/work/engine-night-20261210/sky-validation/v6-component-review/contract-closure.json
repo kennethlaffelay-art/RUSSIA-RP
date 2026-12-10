@@ -1,0 +1,46 @@
+{
+  "schema": "rrp-V6-light-component-peer-contract-closure-v1",
+  "createdUTC": "2026-12-09T23:52:32.794494+00:00",
+  "status": "passed-with-explicit-trusted-backend-cleanup-contract",
+  "sourceBinding": {
+    "work/engine-night-20261210/sky-validation/v6-component-review/peer-review.json": "3c3511b891278928a9fa683ec0da55e7966722636171218694e546875ae12f97",
+    "work/engine-night-20261210/light-transport-v6/followup-contract.json": "f9f0380fdf52323f1ddb2edf8d6fe94e768fbb90f62821902f8bfcf5798d878a",
+    "work/engine-night-20261210/light-transport-v6/FOLLOWUP-CONTRACT.md": "86c0c03608aefe06e91664d5f5d14063c71b4b07310dee9290b7ee9fe4ce3f5f",
+    "work/engine-night-20261210/light-transport-v6/component-proof.json": "6fa65f8ee2bd4f9ab8591ea0c35be4aa773a9848a6f1e1a24f1c19873249824b",
+    "work/engine-night-20261210/light-transport-v6/light_transport_v6.h": "151fe3867a52844f2a2d01b59a957488f1c76d423d252a32c14310de6ea9d2de",
+    "work/engine-night-20261210/light-transport-v6/README.md": "c313488cf0fca07419afba07a739c1cb6d93361771ed1605485680fdae22c478",
+    "work/engine-night-20261210/light-transport-v6/source-policy.json": "2ddfb4923705bd636602061124c11fff098d5d1cd0d2eb0c082aa2ee37241c09",
+    "work/engine-night-20261210/light-transport-v6/build/run-4c8ef67b748e/report.json": "24b49bdc0e4eb353fc7d088f4ddb8819313fc5d4dc73cd67cb2fb1f1c656e34f",
+    "work/engine-night-20261210/sky-validation/v6-component-review/close_contract_review.py": "8ac7dbd5a8792de3471ab53b30de6b4225a343e9286b8e15eb98d055d6e7a273"
+  },
+  "upstreamPeerSHA256": "3c3511b891278928a9fa683ec0da55e7966722636171218694e546875ae12f97",
+  "componentSHA256": "6fa65f8ee2bd4f9ab8591ea0c35be4aa773a9848a6f1e1a24f1c19873249824b",
+  "ownershipFindingClosedByDocumentation": true,
+  "coreREADMEPolicyAndProofUnchanged": true,
+  "runtimeChanges": false,
+  "externalToolchainArchivesRehashed": [
+    {
+      "absoluteToolchainPath": "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\lib\\clang\\18\\lib\\linux\\libclang_rt.builtins-arm-android.a",
+      "sha256": "9208011b83409829d4d0cbce16b89bb314032fcf183e45475163d525d1cd9615",
+      "bytes": 226830
+    },
+    {
+      "absoluteToolchainPath": "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\lib\\clang\\18\\lib\\linux\\libclang_rt.builtins-aarch64-android.a",
+      "sha256": "d2fd71724d9dfc2e7c5ee6ad3653167baaf6a95b087014742d2d3fb8763e49c6",
+      "bytes": 488484
+    },
+    {
+      "absoluteToolchainPath": "C:\\Users\\vladi\\Documents\\Codex\\rrp-ndk-r27d\\toolchains\\llvm\\prebuilt\\windows-x86_64\\lib\\clang\\18\\lib\\linux\\libclang_rt.builtins-x86_64-android.a",
+      "sha256": "02f8ed07410903fa31053298699545f4ba7c8d51275cbd6b4766bc5bb0d5b9e4",
+      "bytes": 299344
+    }
+  ],
+  "conclusion": "No blocker for the scoped OFF component. The append-only document makes explicit that backend builds must clean newly allocated unaccepted resources; generic consumer must not retire an unowned/foreign/duplicate raw handle. Actual controlled sinks satisfy that obligation; arbitrary future backend cleanup remains an integration contract.",
+  "actualGame": false,
+  "ADBUsed": false,
+  "newGPUExecution": false,
+  "limits": [
+    "Closure changes documentation only; it adds no ownership callback, automatic cleanup handshake, Game/native integration or stronger concurrency/GPU guarantee.",
+    "The three pinned NDKbuiltins archives are toolchain-only dependencies outside the workspace. They were read and hash-checked without copying or executing them."
+  ]
+}
