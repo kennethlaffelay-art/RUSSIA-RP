@@ -1,0 +1,20 @@
+{
+  "schema": "rrp-portable-input-composition-derivation-v1",
+  "parentHelperSHA256": "b210585d2dcab0d7b34155ec79bbfc271ca513568fde03ce372c27c55a845313",
+  "derivedHelperSHA256": "9d5d9bc185bb70ab14752534eb389d8ed56ceae6b605b75c92836565776dbe5f",
+  "replacements": [
+    "ap.add_argument('--checkpoint-id',required=True);a=ap.parse_args()",
+    "parent_zip=Path(review['archive']['path']);assert sha_file(parent_zip)==PARENT_SHA",
+    "extracted=Path(review['extractedRoot']);stage=extracted/'work/engine-skin-20261210'",
+    "night_zip=Path(checkpoint['plaintext']);assert night_zip.parent.resolve()==night_private.resolve()and night_zip.name.startswith('engine-night-checkpoint-')and night_zip.name.endswith('-'+a.checkpoint_id+'.zip')and night_zip.stat().st_size==checkpoint['bytes'];assert sha_file(night_zip)==NIGHT_SHA",
+    "night_root=night_private/('restore-proof-'+a.checkpoint_id)",
+    "R/('composed-members-'+a.checkpoint_id+'.json')",
+    "R/('composition-'+a.mode+'-'+a.checkpoint_id+'.json')",
+    "'mode':a.mode,"
+  ],
+  "hashOrRangeGuardsRelaxed": false,
+  "overlayPolicyChanged": false,
+  "payloadExecutionEnabled": false,
+  "historicalPrivatePathsUsedAsInputs": false,
+  "privateNewDestinationOnly": true
+}
